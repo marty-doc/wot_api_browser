@@ -1689,7 +1689,37 @@ class WoTApiBrowser(object):
         try:
             def progress(completed, total, current, error):
                 self.ui_queue.put(('client_map_progress', completed, total, current, error))
-            result = scan_client(res_root, CLIENT_MAP_DIR, progress)
+            manifest_path = os.path.join(
+                CLIENT_MAP_DIR, 'client_map_manifest.json')
+            result = None
+            if (os.path.isfile(manifest_path) and not os.path.isfile(
+                    os.path.join(CLIENT_MAP_DIR, 'client_map_incomplete.json'))):
+                try:
+                    with open(manifest_path, 'rb') as manifest_stream:
+                        saved_manifest = json.loads(
+                            manifest_stream.read().decode('utf-8'))
+                    saved_root = saved_manifest.get('client_root', '')
+                    same_root = (
+                        os.path.normcase(os.path.realpath(saved_root)) ==
+                        os.path.normcase(os.path.realpath(res_root)))
+                    local_name = saved_manifest.get('local_map', '')
+                    virtual_name = saved_manifest.get('virtual_map', '')
+                    safe_names = (
+                        local_name and os.path.basename(local_name) == local_name and
+                        virtual_name and os.path.basename(virtual_name) == virtual_name)
+                    maps_exist = (
+                        safe_names and
+                        os.path.isfile(os.path.join(CLIENT_MAP_DIR, local_name)) and
+                        os.path.isfile(os.path.join(CLIENT_MAP_DIR, virtual_name)))
+                    if saved_manifest.get('complete') and same_root and maps_exist:
+                        result = saved_manifest
+                        self.ui_queue.put((
+                            'client_map_progress', 1, 1,
+                            u'Reusing completed resource index; rebuilding catalog and tree.', ''))
+                except Exception:
+                    result = None
+            if result is None:
+                result = scan_client(res_root, CLIENT_MAP_DIR, progress)
             local_path = os.path.join(CLIENT_MAP_DIR, result['local_map'])
             virtual_path = os.path.join(CLIENT_MAP_DIR, result['virtual_map'])
             catalog = build_file_type_catalog(
