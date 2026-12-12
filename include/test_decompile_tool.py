@@ -65,11 +65,19 @@ def run_tests():
         with open(existing_py, 'rb') as stream:
             _assert(stream.read() == b'# keep existing source\n',
                     'Existing .py source must not be overwritten')
-        _assert(stats.get('found') == 2 and stats.get('success') == 1,
+        partial_output = os.path.join(nested, 'partial.py')
+        with open(partial_output, 'rb') as stream:
+            _assert(stream.read() == b'# decompiled output\\n',
+                    'Invalid partial .py output should be replaced')
+        backup = os.path.join(temp_root, 'existing_py_backups',
+                              os.path.join('scripts', 'client', 'nested', 'partial.py.invalid'))
+        _assert(os.path.isfile(backup),
+                'Invalid prior .py output should be preserved in TEMP backup')
+        _assert(stats.get('found') == 3 and stats.get('success') == 2,
                 'Incorrect decompilation statistics')
         _assert(stats.get('skipped_existing') == 1,
                 'Existing .py must be counted as skipped')
-        _assert(len(progress) == 2, 'Progress callback should run for every candidate')
+        _assert(len(progress) == 3, 'Progress callback should run for every candidate')
         _assert(any('Decompile finished:' in item for item in messages),
                 'Final summary is missing from log')
         print('Batch decompile tool tests passed.')
