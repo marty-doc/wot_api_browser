@@ -2179,7 +2179,7 @@ class WoTApiBrowser(object):
                 return
         elif mode == 'clean':
             if not tkMessageBox.askyesno(APP_TITLE,
-                    u'Clean Full Scan will move the current knowledge records, index, and scan checkpoints into wotdata/_system/archive. A new empty knowledge base will then be built from the connected client. Settings, logs, client resource maps, the game installation, and the running client will be preserved. Continue?'):
+                    u'Clean Full Scan will archive the current knowledge records and checkpoints, then rebuild knowledge from project res followed by read-only REPL research. Settings, logs, the game installation, and the running client will be preserved. Continue?'):
                 return
         try:
             self.settings.host = self.host_var.get().strip()
@@ -2424,7 +2424,7 @@ class WoTApiBrowser(object):
                     self.wotdata_error = to_unicode(item[2])
                     self.wotdata_ready = True
                     if self.wotdata_store is not None:
-                        self.status_var.set(u'Knowledge store ready. Full Scan will build resource maps automatically.')
+                        self.status_var.set(u'Knowledge store ready. Full Scan starts with static analysis of project res, then continues through REPL.')
                     else:
                         self.status_var.set(u'Knowledge store maintenance failed: %s' % self.wotdata_error[-300:])
                     self.refresh_scan_readiness()
