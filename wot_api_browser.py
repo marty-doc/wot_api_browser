@@ -1720,12 +1720,14 @@ class WoTApiBrowser(object):
                     result = None
             if result is None:
                 result = scan_client(res_root, CLIENT_MAP_DIR, progress)
-            local_path = os.path.join(CLIENT_MAP_DIR, result['local_map'])
-            virtual_path = os.path.join(CLIENT_MAP_DIR, result['virtual_map'])
+            local_paths = [os.path.join(CLIENT_MAP_DIR, name)
+                           for name in result.get('local_maps', [result['local_map']])]
+            virtual_paths = [os.path.join(CLIENT_MAP_DIR, name)
+                             for name in result.get('virtual_maps', [result['virtual_map']])]
             catalog = build_file_type_catalog(
-                local_path, virtual_path, os.path.join(WOTDATA_DIR, 'FileTypes'))
+                local_paths, virtual_paths, os.path.join(WOTDATA_DIR, 'FileTypes'))
             tree = build_resource_tree(
-                local_path, virtual_path,
+                local_paths, virtual_paths,
                 os.path.join(CLIENT_MAP_DIR, 'resource_tree.json'), res_root)
             result['file_type_catalog'] = catalog
             result['logical_file_count'] = tree.get('logical_file_count', 0)
@@ -2336,7 +2338,12 @@ class WoTApiBrowser(object):
                     self.ui_queue.put(('scan_status', u'File Type Catalog',
                         u'Counting extensions in loose files and PKG directory entries.',
                         0, 0, u'', 0.0, 0, 0))
-                    catalog = build_file_type_catalog(os.path.join(CLIENT_MAP_DIR, map_manifest['local_map']), os.path.join(CLIENT_MAP_DIR, map_manifest['virtual_map']), os.path.join(WOTDATA_DIR, 'FileTypes'))
+                    local_paths = [os.path.join(CLIENT_MAP_DIR, name)
+                                   for name in map_manifest.get('local_maps', [map_manifest['local_map']])]
+                    virtual_paths = [os.path.join(CLIENT_MAP_DIR, name)
+                                     for name in map_manifest.get('virtual_maps', [map_manifest['virtual_map']])]
+                    catalog = build_file_type_catalog(
+                        local_paths, virtual_paths, os.path.join(WOTDATA_DIR, 'FileTypes'))
                     log_message(u'FILE_TYPE_CATALOG_COMPLETE: extensions=%d local=%d package_members=%d' % (catalog.get('extension_count', 0), catalog.get('local_file_count', 0), catalog.get('package_member_count', 0)))
                 if not self.stop_event.is_set():
                     self.ui_queue.put(('scan_status', u'Local Resource Decoding',
