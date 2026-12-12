@@ -52,12 +52,12 @@ if errorlevel 1 (
 if errorlevel 1 (
     echo ERROR: Resource extraction, decoding and persistence self-tests failed.
     exit /b 1
+)
 
 "%PYTHON_EXE%" "include\test_resource_copy_worker.py"
 if errorlevel 1 (
     echo ERROR: Selective resource extraction and replacement self-tests failed.
     exit /b 1
-)
 )
 
 "%PYTHON_EXE%" "include\test_model_viewer_worker.py"
