@@ -250,7 +250,7 @@ class WotDataStore(object):
                 lines.append(u'  - Artifact: ' + _u(row.get('artifact_path')))
             if row.get('source_sha256'):
                 lines.append(u'  - SHA-256: ' + _u(row.get('source_sha256')))
-        if not data.get('resources'):
+        if not data.get('resources') and not data.get('collection_counts', {}).get('resources'):
             lines.append(u'No resource paths recorded yet.')
         lines.extend([u'', u'## Findings', u''])
         for row in data.get('findings', []):
@@ -260,14 +260,14 @@ class WotDataStore(object):
                 for sample in row.get('samples', [])[:30]:
                     lines.append(u'  - %s = %s' % (
                         _u(sample.get('path')), _u(sample.get('value'))[:160]))
-        if not data.get('findings'):
+        if not data.get('findings') and not data.get('collection_counts', {}).get('findings'):
             lines.append(u'No separate findings recorded yet.')
         lines.extend([u'', u'## Relationships', u''])
         for row in data.get('dependencies', []):
             lines.append(u'- %s — %s → %s (%s)' % (
                 _u(row.get('source_name')), _u(row.get('relation_type')),
                 _u(row.get('target_name')), _u(row.get('evidence'))))
-        if not data.get('dependencies'):
+        if not data.get('dependencies') and not data.get('collection_counts', {}).get('dependencies'):
             lines.append(u'No relationships recorded yet.')
         lines.extend([u'', u'## Unknowns and follow-up', u''])
         for row in data.get('unknowns', []):
