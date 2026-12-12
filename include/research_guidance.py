@@ -71,7 +71,6 @@ GUIDANCE = {
     ],
     'stages': [
         {'order': 1, 'name': 'Project res static analysis', 'goal': 'Recursively analyze every .py/.pyc file before any REPL research.'},
-        {'order': 2, 'name': 'Runtime REPL research', 'goal': 'Verify and deepen static findings through safe, serialized read-only client inspection.'},
         {'id': 'python_runtime', 'order': 2, 'name': 'Python Runtime Discovery',
          'goal': 'Establish the Python runtime surface and safe introspection capabilities.'},
         {'id': 'bigworld_core', 'order': 3, 'name': 'BigWorld Core Discovery',
