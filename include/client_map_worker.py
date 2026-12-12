@@ -80,8 +80,12 @@ def _write_jsonl(stream, record):
 
 
 def _package_files(client_root):
+    """Find PKG archives only under the selected res/packages directory."""
     result = []
-    for current_root, dirs, filenames in os.walk(client_root):
+    package_root = os.path.join(client_root, 'packages')
+    if not os.path.isdir(package_root):
+        return result
+    for current_root, dirs, filenames in os.walk(package_root):
         dirs[:] = [name for name in dirs
                    if not os.path.islink(os.path.join(current_root, name))]
         for name in filenames:
@@ -322,6 +326,100 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
     except Exception:
         # Keep .building files for diagnosis; never touch client_root.
         raise
+
+
+def build_resource_tree(local_map_path, virtual_map_path, output_path):
+    """Merge loose res files and PKG members into one logical directory tree.
+
+    Folder names are merged by relative path (case-insensitive, as on Windows).
+    Package names are retained only as source metadata on file records.
+    """
+    root = {'name': 'res', 'kind': 'directory', 'children': {}, 'sources': []}
+
+    def add_file(relative_path, source):
+        relative = _safe_relative(relative_path)
+        parts = relative.split('/')
+        node = root
+        for part in parts[:-1]:
+            key = part.lower()
+            child = node['children'].get(key)
+            if child is None:
+                child = {'name': part, 'kind': 'directory',
+                         'children': {}, 'sources': []}
+                node['children'][key] = child
+            node = child
+            if node['kind'] != 'directory':
+                raise ValueError('Resource path collides with a file: %s' % relative)
+        filename = parts[-1]
+        key = filename.lower()
+        child = node['children'].get(key)
+        if child is None:
+            child = {'name': filename, 'kind': 'file',
+                     'children': {}, 'sources': []}
+            node['children'][key] = child
+        elif child['kind'] != 'file':
+            raise ValueError('Resource file collides with a directory: %s' % relative)
+        if source not in child['sources']:
+            child['sources'].append(source)
+
+    local_count = 0
+    package_count = 0
+    for map_path, source_kind in ((local_map_path, 'local'),
+                                  (virtual_map_path, 'package')):
+        if not os.path.isfile(map_path):
+            raise IOError('Required client resource map is missing: %s' % map_path)
+        stream = open(map_path, 'rb')
+        try:
+            for raw_line in stream:
+                if not raw_line.strip():
+                    continue
+                record = json.loads(raw_line.decode('utf-8'))
+                if source_kind == 'local':
+                    relative = record.get('path', '')
+                    if not relative:
+                        continue
+                    source = {'type': 'local', 'path': relative}
+                    add_file(relative, source)
+                    local_count += 1
+                elif record.get('source_type') == 'package':
+                    relative = record.get('member_path') or record.get('virtual_path', '')
+                    if not relative:
+                        continue
+                    source = {'type': 'package',
+                              'package': record.get('package_path', ''),
+                              'member': relative}
+                    add_file(relative, source)
+                    package_count += 1
+        finally:
+            stream.close()
+
+    def serialize(node):
+        if node['kind'] == 'file':
+            return {'name': node['name'], 'kind': 'file',
+                    'sources': node['sources']}
+        children = list(node['children'].values())
+        children.sort(key=lambda item: (
+            0 if item['kind'] == 'directory' else 1,
+            item['name'].lower(), item['name']))
+        return {'name': node['name'], 'kind': 'directory',
+                'children': [serialize(item) for item in children]}
+
+    payload = {
+        'schema_version': 1,
+        'root': serialize(root),
+        'local_file_occurrences': local_count,
+        'package_member_occurrences': package_count,
+        'logical_file_count': _count_tree_files(root)
+    }
+    _atomic_json(output_path, payload)
+    return payload
+
+
+def _count_tree_files(node):
+    if node.get('kind') == 'file':
+        return 1
+    return sum(_count_tree_files(child)
+               for child in node.get('children', {}).values())
 
 
 def _file_extension(path):
