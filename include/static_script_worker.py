@@ -17,6 +17,7 @@ import time
 import zipfile
 
 MAX_SOURCE_BYTES = 8 * 1024 * 1024
+MAX_KB_FILE_BYTES = 99 * 1024 * 1024
 ANALYSIS_VERSION = 4
 MARKERS = ('scripts/', '/scripts/', 'res_mods/', 'mods/')
 PY27_MAGIC = '\x03\xf3\r\n'
@@ -68,6 +69,8 @@ def _assert_workspace_outside_client(client_root, workspace, label):
                          (label, workspace))
 
 def _atomic(path, payload):
+    if len(payload) > MAX_KB_FILE_BYTES:
+        raise ValueError('Knowledge artifact exceeds the 99 MiB per-file limit: ' + path)
     parent = os.path.dirname(path)
     if not os.path.isdir(parent): os.makedirs(parent)
     temp = path + '.tmp'
@@ -88,8 +91,9 @@ def _atomic(path, payload):
         raise
 
 def _candidate(path):
-    normalized = '/' + _text(path).replace(chr(92), '/').lower().lstrip('/')
-    return normalized.endswith(('.py', '.pyc')) and any(x in normalized for x in MARKERS)
+    """Accept Python source/bytecode at every depth beneath the selected res root."""
+    normalized = _text(path).replace(chr(92), '/').lower()
+    return normalized.endswith(('.py', '.pyc'))
 
 def _expr(node):
     if node is None: return ''
@@ -405,7 +409,7 @@ def _decompile_pyc(raw, work_root, record_id, client_root=None,
         return result, None
     request = json.dumps({'operation': 'decompile', 'input_path': input_path,
                           'output_path': output_path, 'temp_root': work_root,
-                          'client_root': client_root})
+                          'res_root': res_root})
     try:
         process = subprocess.Popen(
             [sys.executable, worker, '--stdio'],
@@ -497,17 +501,17 @@ def _markdown(row):
         lines.extend([u'', u'## Errors', u''] + [u'- ' + x for x in row['errors']])
     return (u'\n'.join(lines) + u'\n').encode('utf-8', 'replace')
 
-def scan_static_scripts(client_root, output_root, progress_callback=None,
+def scan_static_scripts(res_root, output_root, progress_callback=None,
                         stop_event=None, full_scan=False, temp_root=None):
-    """Analyze loose and archive .py/.pyc files incrementally."""
-    client_root = os.path.realpath(os.path.abspath(client_root))
-    if not os.path.isdir(client_root):
-        raise IOError('Selected game client folder does not exist: ' + client_root)
+    """Analyze every .py/.pyc beneath the project res directory; never execute it."""
+    res_root = os.path.realpath(os.path.abspath(res_root))
+    if not os.path.isdir(res_root):
+        raise IOError('Selected project res folder does not exist: ' + res_root)
     output_root = os.path.realpath(os.path.abspath(output_root))
     temp_root = os.path.realpath(os.path.abspath(
         temp_root or os.path.join(output_root, '_temp')))
-    _assert_workspace_outside_client(client_root, output_root, 'Knowledge output')
-    _assert_workspace_outside_client(client_root, temp_root, 'TEMP workspace')
+    _assert_workspace_outside_client(res_root, output_root, 'Knowledge output')
+    _assert_workspace_outside_client(res_root, temp_root, 'TEMP workspace')
     root = os.path.join(output_root, 'StaticScripts')
     files_root = os.path.join(root, 'files')
     decompiled_root = os.path.join(root, 'decompiled')
@@ -520,17 +524,17 @@ def scan_static_scripts(client_root, output_root, progress_callback=None,
     except Exception: state = {'schema_version': 1, 'files': {}}
     previous = state.get('files', {})
     candidates, packages = [], []
-    for current, dirs, names in os.walk(client_root):
+    for current, dirs, names in os.walk(res_root):
         dirs[:] = [x for x in dirs if not os.path.islink(os.path.join(current, x))]
         for filename in names:
             path = os.path.join(current, filename)
             if os.path.islink(path): continue
-            relative = os.path.relpath(path, client_root).replace(chr(92), '/')
+            relative = os.path.relpath(path, res_root).replace(chr(92), '/')
             if _candidate(relative): candidates.append(('loose', relative, path, ''))
             if filename.lower().endswith(('.pkg', '.wotmod', '.zip')):
                 packages.append(path)
     for package in sorted(packages, key=lambda x: x.lower()):
-        package_rel = os.path.relpath(package, client_root).replace(chr(92), '/')
+        package_rel = os.path.relpath(package, res_root).replace(chr(92), '/')
         try:
             archive = zipfile.ZipFile(package, 'r')
             try:
@@ -597,7 +601,7 @@ def scan_static_scripts(client_root, output_root, progress_callback=None,
             decompiler_temp_paths = []
             if relative.lower().endswith('.pyc'):
                 decompilation, decoded_source = _decompile_pyc(
-                    raw, work_root, record_id, client_root, relative)
+                    raw, work_root, record_id, res_root, relative)
                 if decoded_source is not None:
                     decompiler_temp_paths = [decompilation.get('input_path', ''),
                                               decompilation.get('output_path', '')]
@@ -700,7 +704,7 @@ def scan_static_scripts(client_root, output_root, progress_callback=None,
         if progress_callback is not None:
             progress_callback(index + 1, total, relative, analyzed, skipped, errors)
     state.update({
-        'schema_version': 2, 'client_root': client_root,
+        'schema_version': 3, 'res_root': res_root,
         'files': current_state,
         'updated_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'complete': not (stop_event is not None and stop_event.is_set()),
@@ -713,7 +717,7 @@ def scan_static_scripts(client_root, output_root, progress_callback=None,
     _atomic(checkpoint, json.dumps(
         _json_safe(state), ensure_ascii=True, sort_keys=True, indent=2).encode('utf-8'))
     manifest = {
-        'schema_version': 2, 'client_root': client_root,
+        'schema_version': 3, 'res_root': res_root,
         'updated_utc': state['updated_utc'], 'complete': state['complete'],
         'counts': state['counts'], 'records_directory': 'files',
         'decompiled_sources_directory': 'decompiled',
