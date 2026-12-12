@@ -85,3 +85,10 @@ The selected WoT installation is a read-only source. Resource workers may open s
 - The REPL still uses one request at a time, bounded module batches and a 16 MiB response-frame safety limit.
 - Stop checkpoints runtime module work, VFS directory work, resource decoding and partial local/PKG JSONL maps. Scan resumes the incomplete queues and appends only missing map paths/members. Full Scan intentionally rebuilds the resource map.
 - `pyc_decompiler_worker.py` statically decompiles Python 2.7 `.pyc` copies from the relevant project TEMP workspace (for static scripts: `temp/static_pyc/`) with `uncompyle2`; it never executes bytecode.
+
+
+## Client resource JSONL indexes
+
+The client resource inventory is stored as compact JSONL shards. Each shard is rotated before it would exceed 80 MiB (MAX_JSONL_SHARD_BYTES). The client_map_manifest.json file lists every local_maps and virtual_maps part, byte sizes, record counts, and the shard limit. The legacy singular local_map and virtual_map fields point to the first shard for compatibility.
+
+Readers for the logical resource tree and file-type catalog process every listed shard sequentially. Paused scans retain .building shards and the checkpoint lists all parts so a later scan can resume. JSONL rows use compact separators and omit duplicate path/extension fields where the path itself is sufficient. Package members remain separate occurrences when they exist in different PKG archives.
