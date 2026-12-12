@@ -80,6 +80,51 @@ def run_tests():
         _assert(len(progress) == 2, 'Progress callback should run for every candidate')
         _assert(any('Decompile finished:' in item for item in messages),
                 'Final summary is missing from log')
+
+        diagnostic_messages = []
+        def unsupported_worker(request):
+            return {
+                'status': 'unsupported',
+                'code': 'BYTECODE_MAGIC_MISMATCH',
+                'message': 'Test magic mismatch',
+                'details': {
+                    'actual_magic': '00000000',
+                    'expected_magic': '03f30d0a',
+                    'interpreter_version': '2.7.18',
+                    'source_size': 13
+                }
+            }
+        decompile_tree(
+            res_root, temp_root, log_callback=diagnostic_messages.append,
+            worker=unsupported_worker)
+        unsupported_log = '\\n'.join(diagnostic_messages)
+        for field in ('[UNSUPPORTED]', 'Operation:', 'Source:',
+                      'Destination:', 'BYTECODE_MAGIC_MISMATCH',
+                      'Actual Magic:', 'Expected Magic:'):
+            _assert(field in unsupported_log,
+                    'Unsupported diagnostic is missing: ' + field)
+
+        diagnostic_messages = []
+        def failing_worker(request):
+            return {
+                'status': 'error',
+                'code': 'DECOMPILATION_FAILED',
+                'message': 'Synthetic decompiler failure',
+                'details': {
+                    'exception_type': 'RuntimeError',
+                    'traceback': 'Traceback (most recent call last):\\nRuntimeError: test'
+                }
+            }
+        decompile_tree(
+            res_root, temp_root, log_callback=diagnostic_messages.append,
+            worker=failing_worker)
+        error_log = '\\n'.join(diagnostic_messages)
+        for field in ('[ERROR]', 'Operation:', 'Source:',
+                      'Destination:', 'Error type: RuntimeError',
+                      'Error message: Synthetic decompiler failure',
+                      'Traceback:', 'RuntimeError: test'):
+            _assert(field in error_log,
+                    'Structured error diagnostic is missing: ' + field)
         print('Batch decompile tool tests passed.')
     finally:
         shutil.rmtree(root, ignore_errors=True)
