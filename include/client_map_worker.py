@@ -360,7 +360,6 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                     record = {
                         'path': relative, 'size_bytes': int(stat.st_size),
                         'mtime': int(stat.st_mtime),
-                        'extension': os.path.splitext(source_path)[1].lower(),
                         'source_type': 'local'
                     }
                     local_writer.write(record)
@@ -370,7 +369,7 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                         virtual_key = 'loose|' + relative
                         if virtual_key not in virtual_seen:
                             virtual_writer.write({
-                                'virtual_path': relative, 'source_type': 'loose',
+                                'source_type': 'loose',
                                 'source_path': relative, 'size_bytes': int(stat.st_size),
                                 'mtime': int(stat.st_mtime)
                             })
@@ -405,7 +404,7 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                             if virtual_key in virtual_seen:
                                 continue
                             virtual_writer.write({
-                                'virtual_path': member, 'source_type': 'package',
+                                'source_type': 'package',
                                 'package_path': relative_package,
                                 'member_path': member,
                                 'size_bytes': int(info.file_size),
