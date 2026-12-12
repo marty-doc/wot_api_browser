@@ -5,7 +5,10 @@ from __future__ import print_function
 
 import json
 import os
-import Queue
+try:
+    import Queue
+except ImportError:
+    import queue as Queue
 import threading
 
 try:
@@ -16,7 +19,6 @@ try:
 except ImportError:
     import tkinter as tk
     from tkinter import ttk, font as tkFont, messagebox as tkMessageBox
-    import queue as Queue
 
 try:
     from resource_copy_worker import copy_resource_type
@@ -186,9 +188,8 @@ class ResourceMapWindow(object):
 
     def _wheel_target(self, event):
         try:
-            if self.window.winfo_containing(event.x_root, event.y_root) is None:
-                return None
-            if self.window.winfo_toplevel() is not self.window:
+            pointer_widget = self.window.winfo_containing(event.x_root, event.y_root)
+            if pointer_widget is None or pointer_widget.winfo_toplevel() is not self.window:
                 return None
             x, y = event.x_root, event.y_root
             lx, ly = self.tree_frame.winfo_rootx(), self.tree_frame.winfo_rooty()
