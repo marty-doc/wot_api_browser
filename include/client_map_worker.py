@@ -404,7 +404,7 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                             virtual_key = 'package|' + relative_package + '|' + member
                             if virtual_key in virtual_seen:
                                 continue
-                            _write_jsonl(virtual_stream, {
+                            virtual_writer.write({
                                 'virtual_path': member, 'source_type': 'package',
                                 'package_path': relative_package,
                                 'member_path': member,
