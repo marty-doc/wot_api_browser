@@ -370,7 +370,7 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
             for dirname in dirs:
                 directory_path = os.path.join(current_root, dirname)
                 relative_dir = os.path.relpath(
-                    directory_path, res_root).replace('\\\\', '/')
+                    directory_path, res_root).replace(os.sep, '/')
                 node = root
                 for part in relative_dir.split('/'):
                     key = part.lower()
