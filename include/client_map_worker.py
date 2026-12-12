@@ -397,9 +397,9 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
     """Merge loose res files and PKG members into one logical directory tree.
 
     Folder names are merged by relative path (case-insensitive, as on Windows).
-    Package names are retained only as source metadata on file records.
+    Package source details remain in the source maps; the display tree stores paths only.
     """
-    root = {'name': 'res', 'kind': 'directory', 'children': {}, 'sources': []}
+    root = {'name': 'res', 'kind': 'directory', 'children': {}}
 
     def add_file(relative_path):
         relative = _safe_relative(relative_path)
@@ -410,7 +410,7 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
             child = node['children'].get(key)
             if child is None:
                 child = {'name': part, 'kind': 'directory',
-                         'children': {}, 'sources': []}
+                         'children': {}}
                 node['children'][key] = child
             node = child
             if node['kind'] != 'directory':
