@@ -46,6 +46,12 @@ class ResourceMapWindow(object):
         root_node = tree_payload.get('root', {})
         extensions = catalog.get('extensions', [])
 
+        def max_tree_width(node, depth=0):
+            width = len(node.get('name', '')) + depth * 3
+            for child in node.get('children', []):
+                width = max(width, max_tree_width(child, depth + 1))
+            return width
+
         lines = []
         for row in extensions:
             extension = row.get('extension', '[no extension]')
@@ -86,7 +92,8 @@ class ResourceMapWindow(object):
         xbar.grid(row=1, column=0, sticky='ew')
         tree_frame.rowconfigure(0, weight=1)
         tree_frame.columnconfigure(0, weight=1)
-        self.tree.column('#0', stretch=False, width=900, minwidth=300)
+        tree_width = max(900, max_tree_width(root_node) * 8 + 70)
+        self.tree.column('#0', stretch=False, width=tree_width, minwidth=300)
         root_id = self._insert_node('', root_node)
         if root_id:
             self.tree.item(root_id, open=True)
