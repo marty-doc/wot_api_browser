@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Bounded JSON/Markdown knowledge store for read-only WoT REPL observations."""
+"""Bounded JSON/Markdown/JSONL knowledge store for static and read-only REPL research."""
 from __future__ import print_function
 import datetime, hashlib, json, os, re, threading, time
 
@@ -36,7 +36,7 @@ def _slug(value):
     return value[:72] or u'unnamed'
 
 class WotDataStore(object):
-    """One JSON and one Markdown file per coherent module/topic."""
+    """One coherent module/topic with JSON, Markdown and optional JSONL shards."""
     def __init__(self, root, max_file_bytes=MAX_FILE_BYTES, progress_callback=None):
         self.root = os.path.abspath(root)
         self.progress_callback = progress_callback
@@ -54,8 +54,8 @@ class WotDataStore(object):
                 'database_name': 'WoT Client Knowledge',
                 'created_utc': _now(), 'updated_utc': _now(),
                 'policy': {'max_file_size_bytes': self.limit,
-                           'formats': ['json', 'md'], 'evidence_required': True,
-                           'client_access': 'read_only_REPL'},
+                           'formats': ['json', 'md', 'jsonl'], 'evidence_required': True,
+                           'client_access': 'project_res_read_only_plus_read_only_REPL'},
                 'modules': [], 'counts': {'modules': 0, 'symbols': 0,
                 'resources': 0, 'findings': 0, 'unknowns': 0, 'pending_tasks': 0}}))
         if not os.path.isfile(self.index_md):
@@ -85,6 +85,39 @@ class WotDataStore(object):
     def _dump(self, value):
         return _u(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True)).encode('utf-8')
 
+    def _hydrate_jsonl(self, data, path):
+        """Load JSONL shards referenced by a bounded JSON metadata file."""
+        if not isinstance(data, dict):
+            return data
+        shards = data.pop('jsonl_shards', None)
+        data.pop('collection_counts', None)
+        if not isinstance(shards, dict):
+            return data
+        folder = os.path.dirname(path)
+        for field, names in shards.items():
+            rows = []
+            for name in names or []:
+                name = _u(name)
+                if not name or os.path.basename(name) != name:
+                    raise ValueError('Unsafe JSONL shard reference in %s: %s' % (path, name))
+                shard_path = os.path.join(folder, name)
+                if not os.path.isfile(shard_path):
+                    raise IOError('Knowledge JSONL shard is missing: ' + shard_path)
+                with open(shard_path, 'rb') as stream:
+                    raw = stream.read(self.limit + 1)
+                if len(raw) > self.limit:
+                    raise ValueError('Knowledge JSONL shard exceeds 99 MiB: ' + shard_path)
+                for line_number, line in enumerate(raw.splitlines(), 1):
+                    if not line.strip():
+                        continue
+                    try:
+                        rows.append(json.loads(line.decode('utf-8')))
+                    except Exception as exc:
+                        raise ValueError('Invalid JSONL row %d in %s: %s' % (
+                            line_number, shard_path, _u(exc)))
+            data[field] = rows
+        return data
+
     def _read(self, path, default):
         backup = path + '.bak'
         if not os.path.isfile(path) and os.path.isfile(backup):
@@ -102,7 +135,7 @@ class WotDataStore(object):
             if len(raw) > self.limit:
                 raise ValueError('Existing knowledge file exceeds 99 MB: ' + path)
         try:
-            return json.loads(raw.decode('utf-8'))
+            data = json.loads(raw.decode('utf-8'))
         except Exception:
             if not os.path.isfile(backup):
                 raise
@@ -112,7 +145,8 @@ class WotDataStore(object):
                 recovered = stream.read(self.limit + 1)
             if len(recovered) > self.limit:
                 raise ValueError('Backup knowledge file exceeds 99 MB: ' + path)
-            return json.loads(recovered.decode('utf-8'))
+            data = json.loads(recovered.decode('utf-8'))
+        return self._hydrate_jsonl(data, path)
 
     def _atomic(self, path, payload):
         if len(payload) > self.limit:
@@ -182,8 +216,8 @@ class WotDataStore(object):
                  u'- Module: ' + _u(data.get('module')),
                  u'- Status: ' + _u(data.get('status')),
                  u'- Last researched (UTC): ' + _u(data.get('last_researched_utc')),
-                 u'- Symbols: %d' % len(data.get('symbols', [])),
-                 u'- Resources: %d' % len(data.get('resources', [])), u'',
+                 u'- Symbols: %d' % int(data.get('collection_counts', {}).get('symbols', len(data.get('symbols', [])))),
+                 u'- Resources: %d' % int(data.get('collection_counts', {}).get('resources', len(data.get('resources', [])))), u'',
                  u'## Runtime symbols', u'']
         for row in data.get('symbols', []):
             lines.extend([u'### ' + _u(row.get('qualified_name') or row.get('name')), u'',
@@ -247,15 +281,67 @@ class WotDataStore(object):
             lines.append(u'- %s | %s | %s' % (
                 _u(row.get('timestamp_utc')), _u(row.get('classification')),
                 _u(row.get('summary'))))
+        if data.get('jsonl_shards'):
+            lines.extend([u'', u'## Detailed JSONL data', u'',
+                          u'Large collections are stored in separate JSONL shard files:'])
+            counts = data.get('collection_counts', {})
+            for field, names in sorted(data.get('jsonl_shards', {}).items()):
+                lines.append(u'- %s: %s records in %s' % (
+                    _u(field), int(counts.get(field, 0) or 0),
+                    u', '.join(_u(name) for name in names)))
         return (u'\n'.join(lines) + u'\n').encode('utf-8', 'replace')
 
     def _save(self, name, data, update_index=True):
         folder, jp, mp = self._paths(name)
         data['schema_version'] = 2
         data['module'] = name
-        jb, mb = self._dump(data), self._markdown(data)
+        stored = dict(data)
+        stored.pop('jsonl_shards', None)
+        stored.pop('collection_counts', None)
+        fields = ('symbols', 'resources', 'findings', 'examples',
+                  'dependencies', 'unknowns', 'evidence', 'follow_up_tasks')
+        jb, mb = self._dump(stored), self._markdown(stored)
+        shard_paths = []
         if len(jb) > self.limit or len(mb) > self.limit:
-            raise ValueError('Module exceeds the 99 MB JSON/Markdown limit: ' + name)
+            shards = {}
+            collection_counts = {}
+            for field in fields:
+                values = stored.get(field)
+                if not isinstance(values, list) or not values:
+                    continue
+                collection_counts[field] = len(values)
+                names = []
+                chunk = []
+                chunk_bytes = 0
+                part = 1
+                for value in values:
+                    line = _u(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                         separators=(',', ':'))).encode('utf-8') + b'\n'
+                    if len(line) > self.limit:
+                        raise ValueError('Single JSONL row exceeds the 99 MiB limit: %s.%s' % (name, field))
+                    if chunk and chunk_bytes + len(line) > self.limit:
+                        shard_name = os.path.basename(jp)[:-5] + '.' + field + '.%04d.jsonl' % part
+                        shard_path = os.path.join(folder, shard_name)
+                        self._atomic(shard_path, b''.join(chunk))
+                        names.append(shard_name)
+                        shard_paths.append(shard_path)
+                        part += 1
+                        chunk, chunk_bytes = [], 0
+                    chunk.append(line)
+                    chunk_bytes += len(line)
+                if chunk:
+                    shard_name = os.path.basename(jp)[:-5] + '.' + field + '.%04d.jsonl' % part
+                    shard_path = os.path.join(folder, shard_name)
+                    self._atomic(shard_path, b''.join(chunk))
+                    names.append(shard_name)
+                    shard_paths.append(shard_path)
+                shards[field] = names
+                stored[field] = []
+            stored['jsonl_shards'] = shards
+            stored['collection_counts'] = collection_counts
+            jb, mb = self._dump(stored), self._markdown(stored)
+        if len(jb) > self.limit or len(mb) > self.limit:
+            raise ValueError('Module metadata/Markdown exceeds the 99 MiB limit after JSONL partitioning: ' + name)
         if not update_index:
             marker_dir = os.path.dirname(self.index_dirty_path)
             if not os.path.isdir(marker_dir):
@@ -264,6 +350,15 @@ class WotDataStore(object):
                 self._atomic(self.index_dirty_path, self._dump({'dirty': True, 'updated_utc': _now()}))
         self._atomic(jp, jb)
         self._atomic(mp, mb)
+        keep = set(os.path.basename(path) for path in shard_paths)
+        prefix = os.path.basename(jp)[:-5] + '.'
+        if os.path.isdir(folder):
+            for filename in os.listdir(folder):
+                if filename.startswith(prefix) and filename.endswith('.jsonl') and filename not in keep:
+                    try:
+                        os.remove(os.path.join(folder, filename))
+                    except Exception:
+                        pass
         if update_index:
             self._index(name, jp, mp, data)
         else:
