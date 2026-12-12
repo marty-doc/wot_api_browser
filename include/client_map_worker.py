@@ -136,6 +136,69 @@ def _atomic_resource_tree_json(path, root, local_count,
         raise
 
 
+MAX_JSONL_SHARD_BYTES = 80 * 1024 * 1024
+
+
+class JsonlShardWriter(object):
+    """Append compact JSONL records while rotating before the shard size limit."""
+
+    def __init__(self, output_dir, names, building_names, resume=False):
+        self.output_dir = output_dir
+        self.names = list(names or [])
+        self.building_names = list(building_names or [])
+        self.stream = None
+        if not self.names:
+            raise ValueError('At least one JSONL shard name is required')
+        self._open_last('ab' if resume else 'wb')
+
+    def _open_last(self, mode):
+        path = os.path.join(self.output_dir, self.building_names[-1])
+        self.stream = open(path, mode)
+
+    def write(self, record):
+        payload = json.dumps(
+            record, ensure_ascii=True, sort_keys=True,
+            separators=(',', ':')).encode('utf-8') + b'\n'
+        current_path = os.path.join(
+            self.output_dir, self.building_names[-1])
+        current_size = os.path.getsize(current_path) if os.path.isfile(
+            current_path) else 0
+        if current_size and current_size + len(payload) > MAX_JSONL_SHARD_BYTES:
+            self.stream.close()
+            number = len(self.names) + 1
+            base = os.path.splitext(self.names[0])[0]
+            extension = os.path.splitext(self.names[0])[1]
+            name = '%s_%03d%s' % (base.rsplit('_', 1)[0], number, extension)
+            building = name + '.building'
+            self.names.append(name)
+            self.building_names.append(building)
+            self._open_last('wb')
+        self.stream.write(payload)
+
+    def close(self):
+        if self.stream is not None:
+            self.stream.flush()
+            self.stream.close()
+            self.stream = None
+
+    def publish(self):
+        self.close()
+        for building, name in zip(self.building_names, self.names):
+            source = os.path.join(self.output_dir, building)
+            target = os.path.join(self.output_dir, name)
+            if os.path.isfile(source):
+                if os.path.exists(target):
+                    os.remove(target)
+                os.rename(source, target)
+        return list(self.names)
+
+
+def _map_paths(value):
+    if isinstance(value, (list, tuple)):
+        return list(value)
+    return [value] if value else []
+
+
 def _write_jsonl(stream, record):
     stream.write(json.dumps(record, ensure_ascii=True, sort_keys=True).encode('utf-8'))
     stream.write(b'\x0a')
