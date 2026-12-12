@@ -531,7 +531,7 @@ def _persist_record(base, record):
             part = 1
             for value in values:
                 line = json.dumps(_json_safe(value), ensure_ascii=True,
-                                  sort_keys=True, separators=(',', ':')).encode('utf-8') + b'\\n'
+                                  sort_keys=True, separators=(',', ':')).encode('utf-8') + b'\n'
                 if len(line) > MAX_KB_FILE_BYTES:
                     raise ValueError('Single JSONL record exceeds the 99 MiB limit: ' + field)
                 if chunk and chunk_bytes + len(line) > MAX_KB_FILE_BYTES:
