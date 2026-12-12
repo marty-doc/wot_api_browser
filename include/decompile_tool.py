@@ -332,6 +332,8 @@ class DecompileToolWindow(object):
     def _external_worker(self, title, target, operation):
         stats = {'success': 0, 'errors': 0, 'skipped': 0, 'found': 0}
         try:
+            if not os.path.isdir(self.temp_root):
+                os.makedirs(self.temp_root)
             if operation == 'compile_file' or operation == 'compile_dir':
                 files = [target] if operation == 'compile_file' else collect_files(target, '.py')
                 stats['found'] = len(files)
