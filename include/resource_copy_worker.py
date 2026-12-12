@@ -14,7 +14,7 @@ import zlib
 
 
 def _safe_relative(value):
-    value = value.replace('\\\\', '/').strip('/')
+    value = value.replace('\\', '/').strip('/')
     if not value or value.startswith('/') or (len(value) > 1 and value[1] == ':'):
         raise ValueError('Unsafe resource path: %s' % value)
     parts = value.split('/')
@@ -33,7 +33,7 @@ def _inside(root, path):
 
 
 def _extension(path):
-    name = path.replace('\\\\', '/').rsplit('/', 1)[-1]
+    name = path.replace('\\', '/').rsplit('/', 1)[-1]
     return os.path.splitext(name)[1].lower() or '[no extension]'
 
 
