@@ -77,7 +77,7 @@ The **Full Scan** and **Scan** buttons use a strict two-stage workflow.
 
 ## Build
 
-Run ../build_wot_api_browser.bat with the same Python interpreter used to run the browser. The script compiles the main browser and helper bytecode, tests JSON/Markdown merging and recovery, and exercises the TCP client against a local fake REPL server. This does not replace a connection test against the actual game client. Bytecode is interpreter-version-specific; do not copy a .pyc built by a different Python version into the game environment.
+Run ../build_wot_api_browser.bat with the same Python interpreter used to run the browser. The script compiles the main browser and helper bytecode, tests JSON/Markdown/JSONL merging, shard recovery and size limits, and exercises the TCP client against a local fake REPL server. This does not replace a connection test against the actual game client. Bytecode is interpreter-version-specific; do not copy a .pyc built by a different Python version into the game environment.
 
 ## Safety
 
