@@ -1581,8 +1581,10 @@ class WoTApiBrowser(object):
                 return False
             if os.path.normcase(os.path.realpath(selected)) != os.path.normcase(os.path.realpath(mapped_root)):
                 return False
-            for name in (manifest.get('local_map', ''),
-                         manifest.get('virtual_map', '')):
+            map_names = (
+                manifest.get('local_maps', [manifest.get('local_map', '')]) +
+                manifest.get('virtual_maps', [manifest.get('virtual_map', '')]))
+            for name in map_names:
                 if not name or os.path.basename(name) != name:
                     return False
                 if not os.path.isfile(os.path.join(CLIENT_MAP_DIR, name)):
