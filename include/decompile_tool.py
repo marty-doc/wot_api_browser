@@ -21,6 +21,22 @@ import tkMessageBox
 from pyc_decompiler_worker import run_worker
 
 
+def _unicode(value):
+    try:
+        unicode_type = unicode
+    except NameError:
+        unicode_type = str
+    if isinstance(value, unicode_type):
+        return value
+    try:
+        return value.decode('utf-8', 'replace')
+    except Exception:
+        try:
+            return unicode_type(value)
+        except Exception:
+            return unicode_type(repr(value))
+
+
 def collect_pyc_files(root):
     """Return a stable, sorted list of .pyc files below root."""
     result = []
@@ -195,7 +211,7 @@ class DecompileToolWindow(object):
         self._append_log('Ready. Original .pyc files will not be changed.')
 
     def _append_log(self, message):
-        line = str(message)
+        line = _unicode(message)
         self.log_lines.append(line)
         self.log.config(state=tk.NORMAL)
         self.log.insert(tk.END, line + '\n')
