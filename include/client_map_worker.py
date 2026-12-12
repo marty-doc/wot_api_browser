@@ -102,7 +102,7 @@ def _local_files(client_root):
                    if not os.path.islink(os.path.join(current_root, name))]
         for name in sorted(filenames, key=lambda value: value.lower()):
             path = os.path.join(current_root, name)
-            if os.path.islink(path):
+            if os.path.islink(path) or name.lower().endswith('.wotmod'):
                 continue
             yield path
 
