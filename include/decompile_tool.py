@@ -112,7 +112,7 @@ def _format_error_log(operation, source_path, destination_path,
     lines.append('Traceback:')
     lines.append(traceback_text or '<traceback unavailable>')
     lines.append('[/ERROR]')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 
 def _format_unsupported_log(operation, source_path, destination_path,
@@ -135,7 +135,7 @@ def _format_unsupported_log(operation, source_path, destination_path,
         if value is not None and value != '':
             lines.append('%s: %s' % (key.replace('_', ' ').title(), value))
     lines.append('[/UNSUPPORTED]')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 
 def _log_worker_result(log_callback, result):
