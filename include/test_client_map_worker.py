@@ -61,7 +61,7 @@ def main():
             assert os.path.getsize(os.path.join(output, shard_name)) <= client_map_worker.MAX_JSONL_SHARD_BYTES
         catalog = build_file_type_catalog(local_map_paths, virtual_map_paths, catalog_dir)
         tree_path = os.path.join(output, 'resource_tree.json')
-        tree = build_resource_tree(local_map_path, virtual_map_path, tree_path, res_root)
+        tree = build_resource_tree(local_map_paths, virtual_map_paths, tree_path, res_root)
         assert tree['logical_file_count'] >= 3
         assert os.path.isfile(tree_path)
         tree_payload = json.load(open(tree_path, 'rb'))
