@@ -1578,9 +1578,10 @@ class WoTApiBrowser(object):
                     return False
                 if not os.path.isfile(os.path.join(CLIENT_MAP_DIR, name)):
                     return False
-            for name in ('resource_tree.json', 'catalog.json'):
-                if not os.path.isfile(os.path.join(CLIENT_MAP_DIR, name)):
-                    return False
+            if not os.path.isfile(os.path.join(CLIENT_MAP_DIR, 'resource_tree.json')):
+                return False
+            if not os.path.isfile(os.path.join(WOTDATA_DIR, 'FileTypes', 'catalog.json')):
+                return False
             return ('local_file_count' in manifest and
                     'virtual_candidate_count' in manifest)
         except Exception:
@@ -1692,7 +1693,9 @@ class WoTApiBrowser(object):
                 to_unicode(RESOURCE_MAP_VIEWER_IMPORT_ERROR[-1200:]))
             return
         try:
-            open_resource_map(self.root, CLIENT_MAP_DIR)
+            open_resource_map(
+                self.root, CLIENT_MAP_DIR,
+                os.path.join(WOTDATA_DIR, 'FileTypes', 'catalog.json'))
         except Exception:
             tkMessageBox.showerror(
                 APP_TITLE,
@@ -2101,7 +2104,8 @@ class WoTApiBrowser(object):
         except Exception as exc:
             tkMessageBox.showerror(APP_TITLE, u'Invalid REPL settings: %s' % to_unicode(exc))
             return
-        self.settings.client_root = self.client_root_var.get().strip()
+        if self.client_root_var.get().strip():
+            self.settings.client_root = self.client_root_var.get().strip()
         if self.settings.client_root and os.path.isdir(self.settings.client_root):
             for label, workspace in (('wotdata', WOTDATA_DIR),
                                      ('TEMP', TEMP_DIR),
@@ -2478,7 +2482,9 @@ class WoTApiBrowser(object):
         try:
             self.settings.host = self.host_var.get()
             self.settings.port = int(self.port_var.get())
-            self.settings.client_root = self.client_root_var.get().strip()
+            if self.client_root_var.get().strip():
+                self.settings.client_root = self.client_root_var.get().strip()
+            self.settings.res_root = self.res_root_var.get().strip()
             self.settings.python27_path = self.python27_var.get().strip()
             self.settings.save()
             if self.settings.python27_path and os.path.isfile(self.settings.python27_path):
