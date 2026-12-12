@@ -30,6 +30,10 @@ def main():
         stream = open(loose_path, 'wb')
         stream.write(b'<root/>')
         stream.close()
+        ignored_mod = os.path.join(loose_dir, 'ignored.wotmod')
+        mod_stream = open(ignored_mod, 'wb')
+        mod_stream.write(b'not-scanned')
+        mod_stream.close()
 
         pkg_path = os.path.join(package_dir, 'scripts.pkg')
         archive = zipfile.ZipFile(pkg_path, 'w', zipfile.ZIP_STORED)
@@ -57,6 +61,7 @@ def main():
         tree_text = open(tree_path, 'rb').read()
         assert b'scripts' in tree_text and b'loose' in tree_text
         assert b'empty_folder' in tree_text
+        assert b'ignored.wotmod' not in tree_text
         assert catalog['local_file_count'] == manifest['local_file_count']
         assert catalog['package_member_count'] == 2
         assert catalog['total_file_occurrences'] == catalog['local_file_count'] + 2
