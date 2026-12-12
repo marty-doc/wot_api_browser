@@ -349,9 +349,13 @@ class DecompileToolWindow(object):
                     if self.stop_event.is_set():
                         break
                     try:
+                        pyc_path = path + 'c'
+                        replacing_pyc = os.path.isfile(pyc_path)
                         py_compile.compile(path, doraise=True)
                         stats['success'] += 1
-                        self.queue.put(('log', 'COMPILED: %s' % path))
+                        self.queue.put(('log', '%s: %s -> %s' % (
+                            'COMPILED / REPLACED .pyc' if replacing_pyc else 'COMPILED',
+                            path, pyc_path)))
                     except Exception:
                         stats['errors'] += 1
                         self.queue.put(('log', 'COMPILE ERROR: %s\n%s' % (
