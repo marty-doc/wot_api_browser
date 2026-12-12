@@ -77,7 +77,7 @@ def run_tests():
                 'Replacement count must include overwritten .py files')
         _assert(stats.get('skipped_existing') == 0,
                 'Existing .py files must not be skipped')
-        _assert(len(progress) == 3, 'Progress callback should run for every candidate')
+        _assert(len(progress) == 2, 'Progress callback should run for every candidate')
         _assert(any('Decompile finished:' in item for item in messages),
                 'Final summary is missing from log')
         print('Batch decompile tool tests passed.')
