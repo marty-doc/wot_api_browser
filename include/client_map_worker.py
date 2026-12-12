@@ -544,30 +544,33 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
 
     local_count = 0
     package_count = 0
-    for map_path, source_kind in ((local_map_path, 'local'),
-                                  (virtual_map_path, 'package')):
-        if not os.path.isfile(map_path):
-            raise IOError('Required client resource map is missing: %s' % map_path)
-        stream = open(map_path, 'rb')
-        try:
-            for raw_line in stream:
-                if not raw_line.strip():
-                    continue
-                record = json.loads(raw_line.decode('utf-8'))
-                if source_kind == 'local':
-                    relative = record.get('path', '')
-                    if not relative:
+    for map_paths, source_kind in ((_map_paths(local_map_path), 'local'),
+                                   (_map_paths(virtual_map_path), 'package')):
+        if not map_paths:
+            raise IOError('Required client resource map is missing.')
+        for map_path in map_paths:
+            if not os.path.isfile(map_path):
+                raise IOError('Required client resource map is missing: %s' % map_path)
+            stream = open(map_path, 'rb')
+            try:
+                for raw_line in stream:
+                    if not raw_line.strip():
                         continue
-                    add_file(relative)
-                    local_count += 1
-                elif record.get('source_type') == 'package':
-                    relative = record.get('member_path') or record.get('virtual_path', '')
-                    if not relative:
-                        continue
-                    add_file(relative)
-                    package_count += 1
-        finally:
-            stream.close()
+                    record = json.loads(raw_line.decode('utf-8'))
+                    if source_kind == 'local':
+                        relative = record.get('path', '')
+                        if not relative:
+                            continue
+                        add_file(relative)
+                        local_count += 1
+                    elif record.get('source_type') == 'package':
+                        relative = record.get('member_path') or record.get('virtual_path', '')
+                        if not relative:
+                            continue
+                        add_file(relative)
+                        package_count += 1
+            finally:
+                stream.close()
 
     logical_count = _count_tree_files(root)
     _atomic_resource_tree_json(
@@ -605,23 +608,27 @@ def build_file_type_catalog(local_map_path, virtual_map_path, output_dir):
         row[source] += 1
         row['total_count'] += 1
 
-    for map_path, source in ((local_map_path, 'local_count'), (virtual_map_path, 'package_count')):
-        if not os.path.isfile(map_path):
-            raise IOError('Required client resource map is missing: %s' % map_path)
-        stream = open(map_path, 'rb')
-        try:
-            for raw_line in stream:
-                if not raw_line.strip():
-                    continue
-                record = json.loads(raw_line.decode('utf-8'))
-                if source == 'local_count':
-                    add(record.get('path', ''), source)
-                    local_total += 1
-                elif record.get('source_type') == 'package':
-                    add(record.get('member_path') or record.get('virtual_path', ''), source)
-                    package_total += 1
-        finally:
-            stream.close()
+    for map_paths, source in ((_map_paths(local_map_path), 'local_count'),
+                              (_map_paths(virtual_map_path), 'package_count')):
+        if not map_paths:
+            raise IOError('Required client resource map is missing.')
+        for map_path in map_paths:
+            if not os.path.isfile(map_path):
+                raise IOError('Required client resource map is missing: %s' % map_path)
+            stream = open(map_path, 'rb')
+            try:
+                for raw_line in stream:
+                    if not raw_line.strip():
+                        continue
+                    record = json.loads(raw_line.decode('utf-8'))
+                    if source == 'local_count':
+                        add(record.get('path', ''), source)
+                        local_total += 1
+                    elif record.get('source_type') == 'package':
+                        add(record.get('member_path') or record.get('virtual_path', ''), source)
+                        package_total += 1
+            finally:
+                stream.close()
 
     rows = sorted(counts.values(), key=lambda item: (-item['total_count'], item['extension']))
     try:
