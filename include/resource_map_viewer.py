@@ -134,7 +134,6 @@ class ResourceMapWindow(object):
 
     def _bind_scrolling(self, widget):
         widget.bind('<MouseWheel>', self._mouse_wheel)
-        widget.bind('<Shift-MouseWheel>', self._horizontal_wheel)
         widget.bind('<Button-4>', self._wheel_up)
         widget.bind('<Button-5>', self._wheel_down)
         widget.bind('<ButtonPress-1>', self._drag_start)
@@ -144,13 +143,10 @@ class ResourceMapWindow(object):
     def _mouse_wheel(self, event):
         units = int(-event.delta / 120) if event.delta else 0
         if units:
-            event.widget.yview_scroll(units, 'units')
-        return 'break'
-
-    def _horizontal_wheel(self, event):
-        units = int(-event.delta / 120) if event.delta else 0
-        if units and event.widget is self.tree:
-            event.widget.xview_scroll(units, 'units')
+            if event.widget is self.tree and (event.state & 0x0001):
+                event.widget.xview_scroll(units, 'units')
+            else:
+                event.widget.yview_scroll(units, 'units')
         return 'break'
 
     def _wheel_up(self, event):
