@@ -34,6 +34,8 @@ def _inside(root, path):
 
 def _extension(path):
     name = path.replace('\\', '/').rsplit('/', 1)[-1]
+    if name.startswith('.') and len(name) > 1:
+        return 'Hidden files'
     return os.path.splitext(name)[1].lower() or '[no extension]'
 
 
