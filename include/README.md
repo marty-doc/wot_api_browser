@@ -5,7 +5,7 @@ This folder contains helper code and runtime configuration used by the WoT API B
 ## Active helper
 
 - repl_client.py: standalone Python 2.7-compatible persistent framed TCP REPL client. The main browser imports this class, preserving the existing `wot_api_browser.REPLClient` access path.
-- wotdata_store.py: active Python 2.7-compatible JSON/Markdown knowledge writer.
+- wotdata_store.py: active Python 2.7-compatible JSON/Markdown knowledge writer; JSONL shards are supported for large collections.
 - dictionary_worker.py: compact, merge-oriented dictionaries for observed types, file extensions and grouped unknowns.
 - config.json: storage limits, read-only client safety and worker limits.
 - research_profiles.json: reusable research priorities.
@@ -38,21 +38,42 @@ The browser client follows the protocol implemented by `repl/mod_tcpserver.py` a
 - Requests are serialized and command IDs increase within the session. A broken session is closed and reported; an uncertain command is never automatically replayed.
 - The connection test checks the server greeting and sends only a harmless `print()` statement. It does not invoke BigWorld/game methods.
 
-## Runtime behavior
+## Research workflow
 
-- Research is performed only through the REPL connection to the already-running World of Tanks client.
-- REPL commands are serialized: one request at a time. Parallel REPL calls could interfere with the embedded interpreter and are intentionally disabled.
-- The GUI and scan coordinator run in background threads so the interface remains responsive.
-- Runtime REPL discovery does not read arbitrary local folders. The separate Full Scan resource-map stage enumerates the selected WoT client installation read-only and copies only selected resources into the project TEMP workspace.
-- Runtime discoveries are merged into ../wotdata/<module>/<module>.json and .md.
-- Runtime DataSection traversal enumerates `keys()` but calls `child(index)`; the client API does not reliably accept a key name as the child argument.
-- Missing module records in an otherwise successful batch are retried individually and are not marked complete until their result is persisted.
-- VFS resource records are written as they are discovered, while the shared index is flushed every 25 directories and at the end of the VFS stage to avoid rewriting a large index for every directory.
-- Each JSON or Markdown knowledge file is limited to 99 MB.
-- At browser startup, wotdata schema and index are checked; interrupted index updates are rebuilt, missing Markdown guides are regenerated, and legacy guides containing escaped `\\n` separators are repaired without deleting existing findings. The one-time Markdown migration is tracked by `markdown_format_version` in index.json.
-- Existing findings, annotations, unknowns and pending tasks are preserved. Full Scan re-examines and merges; it never deletes the knowledge base.
-- Only compact observations are stored. The browser does not copy complete scripts, XML files, images, textures or other bulk assets into the knowledge base.
-- Old WoT_Client_Knowledge and WoT_Client_Knowledge_New data are retained as legacy material until migration and comparison are verified.
+The **Full Scan** and **Scan** buttons use a strict two-stage workflow.
+
+1. **Static source research** reads the project-local `../res/` directory (the
+   `wot_api_browser\\res` folder) recursively. Every `.py` and `.pyc` file
+   is considered, regardless of whether it is beneath a folder named
+   `scripts`. Python 2.7 bytecode is decompiled only from TEMP copies when the
+   configured Python 2.7 decompiler is available. Client scripts are never
+   imported, evaluated, or executed.
+2. **Runtime REPL research** starts only after the static stage has completed.
+   It inspects the already-running client using one serialized, read-only REPL
+   session. Runtime findings are merged with static findings while retaining
+   their separate evidence provenance.
+
+- **Full Scan** re-analyzes every discovered Python source/bytecode file under
+  `res/`, even when its hash and prior analysis version are unchanged. It
+  updates or supplements existing knowledge and does not delete existing
+  findings, annotations, unknowns, or pending tasks.
+- **Scan** resumes from the last static and runtime checkpoints. Completed,
+  unchanged source files are skipped; interrupted or not-yet-analyzed files
+  continue from the saved state. A changed source hash is analyzed again.
+- If static analysis is paused or fails fatally, the REPL stage is not started.
+  A later **Scan** resumes static analysis first.
+- Static per-file records are stored under `wotdata/StaticScripts/files/`.
+  The static manifest and source checkpoint are stored beside them.
+- Knowledge artifacts may use `.md`, `.json`, and `.jsonl`. Every
+  individual file is limited to 99 MiB (103,809,024 bytes). Large collections
+  are partitioned into multiple files rather than exceeding the limit.
+- Runtime REPL requests are serialized: one request at a time. Parallel REPL
+  calls could interfere with the embedded interpreter and are disabled.
+- The client installation remains read-only. Runtime research does not close
+  or restart the game client, enter battle, change game mode, or mutate
+  resources.
+- Existing Full Scan resource-map and selected-resource tools remain separate
+  from the two-stage Python/API research workflow.
 
 ## Build
 
