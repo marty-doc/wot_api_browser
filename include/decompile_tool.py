@@ -161,8 +161,8 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
             elif status == 'unsupported':
                 stats['unsupported'] += 1
                 if log_callback:
-                    log_callback('UNSUPPORTED: %s -> %s' % (
-                        relative, result.get('message', 'Unsupported bytecode')))
+                    log_callback('UNSUPPORTED: %s' % relative)
+                _log_worker_result(log_callback, result)
             else:
                 stats['errors'] += 1
                 if log_callback:
@@ -392,10 +392,12 @@ class DecompileToolWindow(object):
                         })
                         if result.get('status') == 'success' and os.path.isfile(output):
                             final_path = os.path.splitext(path)[0] + '.py'
+                            backup_base = target if os.path.isdir(target) else os.path.dirname(target)
+                            backup_relative = os.path.relpath(final_path, backup_base)
                             backup_path = _backup_and_install(
                                 output, final_path,
                                 os.path.join(self.temp_root, 'external_backups'),
-                                os.path.basename(final_path))
+                                backup_relative)
                             stats['success'] += 1
                             if backup_path:
                                 stats['replaced'] += 1
