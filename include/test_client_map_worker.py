@@ -55,9 +55,10 @@ def main():
         catalog = build_file_type_catalog(local_map_path, virtual_map_path, catalog_dir)
         tree_path = os.path.join(output, 'resource_tree.json')
         tree = build_resource_tree(local_map_path, virtual_map_path, tree_path, res_root)
-        assert tree['root']['name'] == 'res'
         assert tree['logical_file_count'] >= 3
         assert os.path.isfile(tree_path)
+        tree_payload = json.load(open(tree_path, 'rb'))
+        assert tree_payload['root']['name'] == 'res'
         tree_text = open(tree_path, 'rb').read()
         assert b'scripts' in tree_text and b'loose' in tree_text
         assert b'empty_folder' in tree_text
@@ -136,7 +137,9 @@ def main():
                     return child
             return None
 
-        scripts_node = find_child(resumed_tree['root'], 'scripts')
+        resumed_payload = json.load(open(
+            os.path.join(output, 'resource_tree_resumed.json'), 'rb'))
+        scripts_node = find_child(resumed_payload['root'], 'scripts')
         client_node = find_child(scripts_node, 'client') if scripts_node else None
         assert client_node is not None
         assert find_child(client_node, 'config.xml') is not None
