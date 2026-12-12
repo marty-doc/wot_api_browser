@@ -351,6 +351,8 @@ class Settings(object):
                     candidate = os.path.join(self.client_root, 'res')
                     if os.path.isdir(candidate):
                         self.res_root = candidate
+            if not self.client_root and self.res_root:
+                self.client_root = os.path.dirname(os.path.normpath(self.res_root))
             self.python27_path = _text(data.get('python27_path', self.python27_path))
         except Exception:
             pass
