@@ -61,12 +61,12 @@ class WotDataStore(object):
         if not os.path.isfile(self.index_md):
             self._atomic(self.index_md, (
                 '# WoT Client Knowledge\n\n'
-                'Persistent, evidence-based notes from the running client.\n\n'
+                'Persistent, evidence-based knowledge from static project source and the running client.\n\n'
                 '## Rules\n\n'
-                '- Research through the already-running client using read-only REPL calls.\n'
+                '- First analyze project res Python source, then deepen findings through read-only REPL calls.\n'
                 '- Never close, restart, or change the game state.\n'
                 '- Store concise findings, not copies of scripts, XML or binary assets.\n'
-                '- One JSON and one Markdown file per module/topic; maximum 99 MB each.\n'
+                '- Knowledge uses JSON and Markdown records; large collections may use JSONL shards.\n                '- Every individual knowledge file is limited to 99 MiB.\n'
                 '- Preserve existing findings, unknowns and pending tasks. Full Scan never erases.\n'
             ).encode('utf-8'))
         self.index_dirty_path = os.path.join(self.root, '_system', 'index_dirty.json')
