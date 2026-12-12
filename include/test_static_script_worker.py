@@ -108,7 +108,7 @@ def run_tests():
         os.makedirs(other_dir)
         other_source = os.path.join(other_dir, 'outside_scripts.py')
         with open(other_source, 'wb') as stream:
-            stream.write(b'def outside_marker():\\n    return True\\n')
+            stream.write(b'def outside_marker():\n    return True\n')
 
         package_path = os.path.join(client, 'mods', 'sample.wotmod')
         package_dir = os.path.dirname(package_path)
