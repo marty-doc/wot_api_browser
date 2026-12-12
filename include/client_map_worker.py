@@ -328,7 +328,7 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
         raise
 
 
-def build_resource_tree(local_map_path, virtual_map_path, output_path):
+def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=None):
     """Merge loose res files and PKG members into one logical directory tree.
 
     Folder names are merged by relative path (case-insensitive, as on Windows).
@@ -361,6 +361,25 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path):
             raise ValueError('Resource file collides with a directory: %s' % relative)
         if source not in child['sources']:
             child['sources'].append(source)
+
+    if res_root and os.path.isdir(res_root):
+        res_root = os.path.realpath(os.path.abspath(res_root))
+        for current_root, dirs, _files in os.walk(res_root):
+            dirs[:] = [name for name in dirs
+                       if not os.path.islink(os.path.join(current_root, name))]
+            for dirname in dirs:
+                directory_path = os.path.join(current_root, dirname)
+                relative_dir = os.path.relpath(
+                    directory_path, res_root).replace('\\\\', '/')
+                node = root
+                for part in relative_dir.split('/'):
+                    key = part.lower()
+                    child = node['children'].get(key)
+                    if child is None:
+                        child = {'name': part, 'kind': 'directory',
+                                 'children': {}, 'sources': []}
+                        node['children'][key] = child
+                    node = child
 
     local_count = 0
     package_count = 0
