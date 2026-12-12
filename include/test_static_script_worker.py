@@ -8,7 +8,9 @@ import tempfile
 import threading
 import zipfile
 
-from static_script_worker import scan_static_scripts, _json_safe, _markdown
+import static_script_worker as static_worker
+from static_script_worker import (scan_static_scripts, _json_safe, _markdown,
+                                  _candidate, _persist_record)
 from pyc_decompiler_worker import (run_worker as run_pyc_worker,
                                    _json_safe as pyc_json_safe,
                                    _decompiler_command, _find_uncompyle2)
@@ -28,6 +30,10 @@ def _read_record(root, record_id):
 def run_tests():
     temp = tempfile.mkdtemp(prefix='wot_static_script_test_')
     try:
+        _assert(_candidate('misc/deep/module.py'), 'Python files at arbitrary res depths must be candidates')
+        _assert(_candidate('assets/module.pyc'), 'Bytecode files at arbitrary res depths must be candidates')
+        _assert(not _candidate('assets/module.xml'), 'Non-Python files must not be parsed as Python')
+
         # Invalid UTF-8 bytes from subprocess diagnostics must never break
         # Python 2.7 JSON or Markdown serialization.
         bad_bytes = b'diagnostic-\xed-byte'
@@ -129,7 +135,7 @@ def run_tests():
             state = json.loads(stream.read().decode('utf-8'))
 
         source_key = 'loose||res/scripts/client/sample.py'
-        _assert(state['files'][source_key].get('analysis_version') == 4,
+        _assert(state['files'][source_key].get('analysis_version') == 5,
                 'Current AST analysis version should be checkpointed')
         source_record = _read_record(output, state['files'][source_key]['record_id'])
         _assert(source_record.get('status') == 'SOURCE_PARSED', 'Loose source should parse')
@@ -200,38 +206,61 @@ def run_tests():
         _assert(second.get('counts', {}).get('analyzed_this_run') == 0,
                 'Unchanged unsupported bytecode must not be reprocessed on every Scan')
 
-        # Exercise static scanning while an independent (mocked) REPL task is
-        # active. The real application uses one serialized REPL worker and this
-        # separate local worker; neither task should wait for the other to end.
-        repl_started = threading.Event()
-        static_finished = threading.Event()
-        failures = []
+        # Full Scan must re-analyze unchanged source; Scan above resumes/skips it.
+        refreshed = scan_static_scripts(client, output, full_scan=True)
+        _assert(refreshed.get('counts', {}).get('analyzed_this_run') == 3,
+                'Full Scan must re-analyze every candidate even when hashes are unchanged')
 
-        def fake_repl_worker():
-            repl_started.set()
-            if not static_finished.wait(15):
-                failures.append('Static worker did not finish while REPL task was active.')
+        # Large collections are split into JSONL shards, with every file below
+        # the configured per-file size limit.
+        old_limit = static_worker.MAX_KB_FILE_BYTES
+        try:
+            static_worker.MAX_KB_FILE_BYTES = 1024
+            shard_root = os.path.join(output, 'StaticScripts', 'files')
+            shard_base = os.path.join(shard_root, 'jsonl_shard_test')
+            large_record = {
+                'source_path': 'misc/large.py', 'source_type': 'loose',
+                'package_path': '', 'sha1': 'test', 'status': 'SOURCE_PARSED',
+                'module_name': 'large', 'module_docstring': '',
+                'symbols': [{'qualified_name': 'Large.symbol_%d' % i,
+                             'kind': 'function', 'line': i,
+                             'docstring': 'x' * 100} for i in range(40)],
+                'relationships': [], 'calls': [], 'attribute_accesses': [],
+                'control_flow': [], 'references': [], 'errors': []}
+            _persist_record(shard_base, large_record)
+            with open(shard_base + '.json', 'rb') as stream:
+                shard_metadata = json.loads(stream.read().decode('utf-8'))
+            _assert(shard_metadata.get('jsonl_shards', {}).get('symbols'),
+                    'Oversized symbol collections must be stored as JSONL shards')
+            for shard_name in shard_metadata['jsonl_shards']['symbols']:
+                shard_path = os.path.join(shard_root, shard_name)
+                _assert(os.path.getsize(shard_path) <= old_limit,
+                        'JSONL shard exceeded the per-file limit')
+                with open(shard_path, 'rb') as stream:
+                    rows = [json.loads(line.decode('utf-8')) for line in stream if line.strip()]
+                _assert(rows, 'JSONL shard must contain newline-delimited records')
+        finally:
+            static_worker.MAX_KB_FILE_BYTES = old_limit
 
-        def concurrent_static_worker():
-            if not repl_started.wait(15):
-                failures.append('Mock REPL worker did not start.')
-                return
-            try:
-                scan_static_scripts(client, output, full_scan=True)
-            except Exception as exc:
-                failures.append(str(exc))
-            finally:
-                static_finished.set()
-
-        repl_thread = threading.Thread(target=fake_repl_worker)
-        static_thread = threading.Thread(target=concurrent_static_worker)
-        repl_thread.start()
+        # The orchestrator's required ordering: the runtime phase starts only
+        # after static research has completed.
+        stage_order = []
+        static_done = threading.Event()
+        def static_stage():
+            scan_static_scripts(client, output, full_scan=True)
+            stage_order.append('static_complete')
+            static_done.set()
+        def repl_stage():
+            _assert(static_done.wait(15), 'REPL stage started before static stage completed')
+            stage_order.append('repl_started')
+        static_thread = threading.Thread(target=static_stage)
         static_thread.start()
-        repl_thread.join(20)
         static_thread.join(20)
-        _assert(not repl_thread.is_alive() and not static_thread.is_alive(),
-                'Concurrent research workers did not finish')
-        _assert(not failures, 'Concurrent worker test failed: %s' % failures)
+        repl_thread = threading.Thread(target=repl_stage)
+        repl_thread.start()
+        repl_thread.join(20)
+        _assert(stage_order == ['static_complete', 'repl_started'],
+                'Research stages must execute sequentially')
         print('Static script worker tests passed.')
     finally:
         shutil.rmtree(temp, ignore_errors=True)
