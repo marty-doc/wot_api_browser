@@ -84,6 +84,9 @@ def _package_files(client_root):
     result = []
     package_root = os.path.join(client_root, 'packages')
     if not os.path.isdir(package_root):
+        # Preserve the existing Full Scan caller, which supplies the game root.
+        package_root = os.path.join(client_root, 'res', 'packages')
+    if not os.path.isdir(package_root):
         return result
     for current_root, dirs, filenames in os.walk(package_root):
         dirs[:] = [name for name in dirs
