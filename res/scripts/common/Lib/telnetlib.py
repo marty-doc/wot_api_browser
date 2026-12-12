@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/telnetlib.py
 import errno
 import sys
@@ -81,7 +82,7 @@ NOOPT = chr(0)
 
 class Telnet():
 
-    def __init__(self, host = None, port = 0, timeout = socket._GLOBAL_DEFAULT_TIMEOUT):
+    def __init__(self, host=None, port=0, timeout=socket._GLOBAL_DEFAULT_TIMEOUT):
         self.debuglevel = DEBUGLEVEL
         self.host = host
         self.port = port
@@ -100,7 +101,7 @@ class Telnet():
             self.open(host, port, timeout)
         return
 
-    def open(self, host, port = 0, timeout = socket._GLOBAL_DEFAULT_TIMEOUT):
+    def open(self, host, port=0, timeout=socket._GLOBAL_DEFAULT_TIMEOUT):
         self.eof = 0
         if not port:
             port = TELNET_PORT
@@ -144,7 +145,7 @@ class Telnet():
         self.msg('send %r', buffer)
         self.sock.sendall(buffer)
 
-    def read_until(self, match, timeout = None):
+    def read_until(self, match, timeout=None):
         if self._has_poll:
             return self._read_until_with_poll(match, timeout)
         else:
@@ -195,7 +196,7 @@ class Telnet():
         else:
             return self.read_very_lazy()
 
-    def _read_until_with_select(self, match, timeout = None):
+    def _read_until_with_select(self, match, timeout=None):
         n = len(match)
         self.process_rawq()
         i = self.cookedq.find(match)
@@ -299,7 +300,7 @@ class Telnet():
                         continue
                     else:
                         self.iacseq += c
-                elif len(self.iacseq) == 1:
+                if len(self.iacseq) == 1:
                     if c in (DO,
                      DONT,
                      WILL,
@@ -321,7 +322,7 @@ class Telnet():
                             self.option_callback(self.sock, c, NOOPT)
                         else:
                             self.msg('IAC %d not recognized' % ord(c))
-                elif len(self.iacseq) == 2:
+                if len(self.iacseq) == 2:
                     cmd = self.iacseq[1]
                     self.iacseq = ''
                     opt = c
@@ -369,223 +370,56 @@ class Telnet():
     def sock_avail(self):
         return select.select([self], [], [], 0) == ([self], [], [])
 
-    def interact--- This code section failed: ---
+    def interact(self):
+        if sys.platform == 'win32':
+            self.mt_interact()
+            return
+        while 1:
+            rfd, wfd, xfd = select.select([self, sys.stdin], [], [])
+            if self in rfd:
+                try:
+                    text = self.read_eager()
+                except EOFError:
+                    print '*** Connection closed by remote host ***'
+                    break
 
-0	LOAD_GLOBAL       'sys'
-3	LOAD_ATTR         'platform'
-6	LOAD_CONST        'win32'
-9	COMPARE_OP        '=='
-12	POP_JUMP_IF_FALSE '29'
+                if text:
+                    sys.stdout.write(text)
+                    sys.stdout.flush()
+            if sys.stdin in rfd:
+                line = sys.stdin.readline()
+                if not line:
+                    break
+                self.write(line)
 
-15	LOAD_FAST         'self'
-18	LOAD_ATTR         'mt_interact'
-21	CALL_FUNCTION_0   None
-24	POP_TOP           None
+    def mt_interact(self):
+        import thread
+        thread.start_new_thread(self.listener, ())
+        while 1:
+            line = sys.stdin.readline()
+            if not line:
+                break
+            self.write(line)
 
-25	LOAD_CONST        None
-28	RETURN_END_IF     None
+    def listener(self):
+        while 1:
+            try:
+                data = self.read_eager()
+            except EOFError:
+                print '*** Connection closed by remote host ***'
+                return
 
-29	SETUP_LOOP        '226'
+            if data:
+                sys.stdout.write(data)
+            sys.stdout.flush()
 
-32	LOAD_GLOBAL       'select'
-35	LOAD_ATTR         'select'
-38	LOAD_FAST         'self'
-41	LOAD_GLOBAL       'sys'
-44	LOAD_ATTR         'stdin'
-47	BUILD_LIST_2      None
-50	BUILD_LIST_0      None
-53	BUILD_LIST_0      None
-56	CALL_FUNCTION_3   None
-59	UNPACK_SEQUENCE_3 None
-62	STORE_FAST        'rfd'
-65	STORE_FAST        'wfd'
-68	STORE_FAST        'xfd'
-
-71	LOAD_FAST         'self'
-74	LOAD_FAST         'rfd'
-77	COMPARE_OP        'in'
-80	POP_JUMP_IF_FALSE '166'
-
-83	SETUP_EXCEPT      '102'
-
-86	LOAD_FAST         'self'
-89	LOAD_ATTR         'read_eager'
-92	CALL_FUNCTION_0   None
-95	STORE_FAST        'text'
-98	POP_BLOCK         None
-99	JUMP_FORWARD      '125'
-102_0	COME_FROM         '83'
-
-102	DUP_TOP           None
-103	LOAD_GLOBAL       'EOFError'
-106	COMPARE_OP        'exception match'
-109	POP_JUMP_IF_FALSE '124'
-112	POP_TOP           None
-113	POP_TOP           None
-114	POP_TOP           None
-
-115	LOAD_CONST        '*** Connection closed by remote host ***'
-118	PRINT_ITEM        None
-119	PRINT_NEWLINE_CONT None
-
-120	BREAK_LOOP        None
-121	JUMP_FORWARD      '125'
-124	END_FINALLY       None
-125_0	COME_FROM         '99'
-125_1	COME_FROM         '124'
-
-125	LOAD_FAST         'text'
-128	POP_JUMP_IF_FALSE '166'
-
-131	LOAD_GLOBAL       'sys'
-134	LOAD_ATTR         'stdout'
-137	LOAD_ATTR         'write'
-140	LOAD_FAST         'text'
-143	CALL_FUNCTION_1   None
-146	POP_TOP           None
-
-147	LOAD_GLOBAL       'sys'
-150	LOAD_ATTR         'stdout'
-153	LOAD_ATTR         'flush'
-156	CALL_FUNCTION_0   None
-159	POP_TOP           None
-160	JUMP_ABSOLUTE     '166'
-163	JUMP_FORWARD      '166'
-166_0	COME_FROM         '163'
-
-166	LOAD_GLOBAL       'sys'
-169	LOAD_ATTR         'stdin'
-172	LOAD_FAST         'rfd'
-175	COMPARE_OP        'in'
-178	POP_JUMP_IF_FALSE '32'
-
-181	LOAD_GLOBAL       'sys'
-184	LOAD_ATTR         'stdin'
-187	LOAD_ATTR         'readline'
-190	CALL_FUNCTION_0   None
-193	STORE_FAST        'line'
-
-196	LOAD_FAST         'line'
-199	POP_JUMP_IF_TRUE  '206'
-
-202	BREAK_LOOP        None
-203	JUMP_FORWARD      '206'
-206_0	COME_FROM         '203'
-
-206	LOAD_FAST         'self'
-209	LOAD_ATTR         'write'
-212	LOAD_FAST         'line'
-215	CALL_FUNCTION_1   None
-218	POP_TOP           None
-219	JUMP_BACK         '32'
-222	JUMP_BACK         '32'
-225	POP_BLOCK         None
-226_0	COME_FROM         '29'
-
-Syntax error at or near `POP_BLOCK' token at offset 225
-
-    def mt_interact--- This code section failed: ---
-
-0	LOAD_CONST        -1
-3	LOAD_CONST        None
-6	IMPORT_NAME       'thread'
-9	STORE_FAST        'thread'
-
-12	LOAD_FAST         'thread'
-15	LOAD_ATTR         'start_new_thread'
-18	LOAD_FAST         'self'
-21	LOAD_ATTR         'listener'
-24	LOAD_CONST        ()
-27	CALL_FUNCTION_2   None
-30	POP_TOP           None
-
-31	SETUP_LOOP        '76'
-
-34	LOAD_GLOBAL       'sys'
-37	LOAD_ATTR         'stdin'
-40	LOAD_ATTR         'readline'
-43	CALL_FUNCTION_0   None
-46	STORE_FAST        'line'
-
-49	LOAD_FAST         'line'
-52	POP_JUMP_IF_TRUE  '59'
-
-55	BREAK_LOOP        None
-56	JUMP_FORWARD      '59'
-59_0	COME_FROM         '56'
-
-59	LOAD_FAST         'self'
-62	LOAD_ATTR         'write'
-65	LOAD_FAST         'line'
-68	CALL_FUNCTION_1   None
-71	POP_TOP           None
-72	JUMP_BACK         '34'
-75	POP_BLOCK         None
-76_0	COME_FROM         '31'
-
-Syntax error at or near `POP_BLOCK' token at offset 75
-
-    def listener--- This code section failed: ---
-
-0	SETUP_LOOP        '87'
-
-3	SETUP_EXCEPT      '22'
-
-6	LOAD_FAST         'self'
-9	LOAD_ATTR         'read_eager'
-12	CALL_FUNCTION_0   None
-15	STORE_FAST        'data'
-18	POP_BLOCK         None
-19	JUMP_FORWARD      '45'
-22_0	COME_FROM         '3'
-
-22	DUP_TOP           None
-23	LOAD_GLOBAL       'EOFError'
-26	COMPARE_OP        'exception match'
-29	POP_JUMP_IF_FALSE '44'
-32	POP_TOP           None
-33	POP_TOP           None
-34	POP_TOP           None
-
-35	LOAD_CONST        '*** Connection closed by remote host ***'
-38	PRINT_ITEM        None
-39	PRINT_NEWLINE_CONT None
-
-40	LOAD_CONST        None
-43	RETURN_VALUE      None
-44	END_FINALLY       None
-45_0	COME_FROM         '19'
-45_1	COME_FROM         '44'
-
-45	LOAD_FAST         'data'
-48	POP_JUMP_IF_FALSE '70'
-
-51	LOAD_GLOBAL       'sys'
-54	LOAD_ATTR         'stdout'
-57	LOAD_ATTR         'write'
-60	LOAD_FAST         'data'
-63	CALL_FUNCTION_1   None
-66	POP_TOP           None
-67	JUMP_BACK         '3'
-
-70	LOAD_GLOBAL       'sys'
-73	LOAD_ATTR         'stdout'
-76	LOAD_ATTR         'flush'
-79	CALL_FUNCTION_0   None
-82	POP_TOP           None
-83	JUMP_BACK         '3'
-86	POP_BLOCK         None
-87_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 86
-
-    def expect(self, list, timeout = None):
+    def expect(self, list, timeout=None):
         if self._has_poll:
             return self._expect_with_poll(list, timeout)
         else:
             return self._expect_with_select(list, timeout)
 
-    def _expect_with_poll(self, expect_list, timeout = None):
+    def _expect_with_poll(self, expect_list, timeout=None):
         re = None
         expect_list = expect_list[:]
         indices = range(len(expect_list))
@@ -651,219 +485,48 @@ Syntax error at or near `POP_BLOCK' token at offset 86
                 raise EOFError
             return (-1, None, text)
 
-    def _expect_with_select--- This code section failed: ---
+    def _expect_with_select(self, list, timeout=None):
+        re = None
+        list = list[:]
+        indices = range(len(list))
+        for i in indices:
+            if not hasattr(list[i], 'search'):
+                if not re:
+                    import re
+                list[i] = re.compile(list[i])
 
-0	LOAD_CONST        None
-3	STORE_FAST        're'
+        if timeout is not None:
+            from time import time
+            time_start = time()
+        while 1:
+            self.process_rawq()
+            for i in indices:
+                m = list[i].search(self.cookedq)
+                if m:
+                    e = m.end()
+                    text = self.cookedq[:e]
+                    self.cookedq = self.cookedq[e:]
+                    return (i, m, text)
 
-6	LOAD_FAST         'list'
-9	SLICE+0           None
-10	STORE_FAST        'list'
+            if self.eof:
+                break
+            if timeout is not None:
+                elapsed = time() - time_start
+                if elapsed >= timeout:
+                    break
+                s_args = ([self.fileno()],
+                 [],
+                 [],
+                 timeout - elapsed)
+                r, w, x = select.select(*s_args)
+                if not r:
+                    break
+            self.fill_rawq()
 
-13	LOAD_GLOBAL       'range'
-16	LOAD_GLOBAL       'len'
-19	LOAD_FAST         'list'
-22	CALL_FUNCTION_1   None
-25	CALL_FUNCTION_1   None
-28	STORE_FAST        'indices'
-
-31	SETUP_LOOP        '114'
-34	LOAD_FAST         'indices'
-37	GET_ITER          None
-38	FOR_ITER          '113'
-41	STORE_FAST        'i'
-
-44	LOAD_GLOBAL       'hasattr'
-47	LOAD_FAST         'list'
-50	LOAD_FAST         'i'
-53	BINARY_SUBSCR     None
-54	LOAD_CONST        'search'
-57	CALL_FUNCTION_2   None
-60	POP_JUMP_IF_TRUE  '38'
-
-63	LOAD_FAST         're'
-66	POP_JUMP_IF_TRUE  '84'
-69	LOAD_CONST        -1
-72	LOAD_CONST        None
-75	IMPORT_NAME       're'
-78	STORE_FAST        're'
-81	JUMP_FORWARD      '84'
-84_0	COME_FROM         '81'
-
-84	LOAD_FAST         're'
-87	LOAD_ATTR         'compile'
-90	LOAD_FAST         'list'
-93	LOAD_FAST         'i'
-96	BINARY_SUBSCR     None
-97	CALL_FUNCTION_1   None
-100	LOAD_FAST         'list'
-103	LOAD_FAST         'i'
-106	STORE_SUBSCR      None
-107	JUMP_BACK         '38'
-110	JUMP_BACK         '38'
-113	POP_BLOCK         None
-114_0	COME_FROM         '31'
-
-114	LOAD_FAST         'timeout'
-117	LOAD_CONST        None
-120	COMPARE_OP        'is not'
-123	POP_JUMP_IF_FALSE '154'
-
-126	LOAD_CONST        -1
-129	LOAD_CONST        ('time',)
-132	IMPORT_NAME       'time'
-135	IMPORT_FROM       'time'
-138	STORE_FAST        'time'
-141	POP_TOP           None
-
-142	LOAD_FAST         'time'
-145	CALL_FUNCTION_0   None
-148	STORE_FAST        'time_start'
-151	JUMP_FORWARD      '154'
-154_0	COME_FROM         '151'
-
-154	SETUP_LOOP        '402'
-
-157	LOAD_FAST         'self'
-160	LOAD_ATTR         'process_rawq'
-163	CALL_FUNCTION_0   None
-166	POP_TOP           None
-
-167	SETUP_LOOP        '266'
-170	LOAD_FAST         'indices'
-173	GET_ITER          None
-174	FOR_ITER          '265'
-177	STORE_FAST        'i'
-
-180	LOAD_FAST         'list'
-183	LOAD_FAST         'i'
-186	BINARY_SUBSCR     None
-187	LOAD_ATTR         'search'
-190	LOAD_FAST         'self'
-193	LOAD_ATTR         'cookedq'
-196	CALL_FUNCTION_1   None
-199	STORE_FAST        'm'
-
-202	LOAD_FAST         'm'
-205	POP_JUMP_IF_FALSE '174'
-
-208	LOAD_FAST         'm'
-211	LOAD_ATTR         'end'
-214	CALL_FUNCTION_0   None
-217	STORE_FAST        'e'
-
-220	LOAD_FAST         'self'
-223	LOAD_ATTR         'cookedq'
-226	LOAD_FAST         'e'
-229	SLICE+2           None
-230	STORE_FAST        'text'
-
-233	LOAD_FAST         'self'
-236	LOAD_ATTR         'cookedq'
-239	LOAD_FAST         'e'
-242	SLICE+1           None
-243	LOAD_FAST         'self'
-246	STORE_ATTR        'cookedq'
-
-249	LOAD_FAST         'i'
-252	LOAD_FAST         'm'
-255	LOAD_FAST         'text'
-258	BUILD_TUPLE_3     None
-261	RETURN_END_IF     None
-262	JUMP_BACK         '174'
-265	POP_BLOCK         None
-266_0	COME_FROM         '167'
-
-266	LOAD_FAST         'self'
-269	LOAD_ATTR         'eof'
-272	POP_JUMP_IF_FALSE '279'
-
-275	BREAK_LOOP        None
-276	JUMP_FORWARD      '279'
-279_0	COME_FROM         '276'
-
-279	LOAD_FAST         'timeout'
-282	LOAD_CONST        None
-285	COMPARE_OP        'is not'
-288	POP_JUMP_IF_FALSE '388'
-
-291	LOAD_FAST         'time'
-294	CALL_FUNCTION_0   None
-297	LOAD_FAST         'time_start'
-300	BINARY_SUBTRACT   None
-301	STORE_FAST        'elapsed'
-
-304	LOAD_FAST         'elapsed'
-307	LOAD_FAST         'timeout'
-310	COMPARE_OP        '>='
-313	POP_JUMP_IF_FALSE '320'
-
-316	BREAK_LOOP        None
-317	JUMP_FORWARD      '320'
-320_0	COME_FROM         '317'
-
-320	LOAD_FAST         'self'
-323	LOAD_ATTR         'fileno'
-326	CALL_FUNCTION_0   None
-329	BUILD_LIST_1      None
-332	BUILD_LIST_0      None
-335	BUILD_LIST_0      None
-338	LOAD_FAST         'timeout'
-341	LOAD_FAST         'elapsed'
-344	BINARY_SUBTRACT   None
-345	BUILD_TUPLE_4     None
-348	STORE_FAST        's_args'
-
-351	LOAD_GLOBAL       'select'
-354	LOAD_ATTR         'select'
-357	LOAD_FAST         's_args'
-360	CALL_FUNCTION_VAR_0 None
-363	UNPACK_SEQUENCE_3 None
-366	STORE_FAST        'r'
-369	STORE_FAST        'w'
-372	STORE_FAST        'x'
-
-375	LOAD_FAST         'r'
-378	POP_JUMP_IF_TRUE  '388'
-
-381	BREAK_LOOP        None
-382	JUMP_ABSOLUTE     '388'
-385	JUMP_FORWARD      '388'
-388_0	COME_FROM         '385'
-
-388	LOAD_FAST         'self'
-391	LOAD_ATTR         'fill_rawq'
-394	CALL_FUNCTION_0   None
-397	POP_TOP           None
-398	JUMP_BACK         '157'
-401	POP_BLOCK         None
-402_0	COME_FROM         '154'
-
-402	LOAD_FAST         'self'
-405	LOAD_ATTR         'read_very_lazy'
-408	CALL_FUNCTION_0   None
-411	STORE_FAST        'text'
-
-414	LOAD_FAST         'text'
-417	UNARY_NOT         None
-418	POP_JUMP_IF_FALSE '439'
-421	LOAD_FAST         'self'
-424	LOAD_ATTR         'eof'
-427_0	COME_FROM         '418'
-427	POP_JUMP_IF_FALSE '439'
-
-430	LOAD_GLOBAL       'EOFError'
-433	RAISE_VARARGS_1   None
-436	JUMP_FORWARD      '439'
-439_0	COME_FROM         '436'
-
-439	LOAD_CONST        -1
-442	LOAD_CONST        None
-445	LOAD_FAST         'text'
-448	BUILD_TUPLE_3     None
-451	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 401
+        text = self.read_very_lazy()
+        if not text and self.eof:
+            raise EOFError
+        return (-1, None, text)
 
 
 def test():

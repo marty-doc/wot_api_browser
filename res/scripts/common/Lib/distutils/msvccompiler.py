@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/distutils/msvccompiler.py
 __revision__ = '$Id$'
 import sys
@@ -34,175 +35,45 @@ if _can_read_reg:
      hkey_mod.HKEY_LOCAL_MACHINE,
      hkey_mod.HKEY_CLASSES_ROOT)
 
-def read_keys--- This code section failed: ---
+def read_keys(base, key):
+    try:
+        handle = RegOpenKeyEx(base, key)
+    except RegError:
+        return None
 
-0	SETUP_EXCEPT      '22'
+    L = []
+    i = 0
+    while 1:
+        try:
+            k = RegEnumKey(handle, i)
+        except RegError:
+            break
 
-3	LOAD_GLOBAL       'RegOpenKeyEx'
-6	LOAD_FAST         'base'
-9	LOAD_FAST         'key'
-12	CALL_FUNCTION_2   None
-15	STORE_FAST        'handle'
-18	POP_BLOCK         None
-19	JUMP_FORWARD      '40'
-22_0	COME_FROM         '0'
+        L.append(k)
+        i = i + 1
 
-22	DUP_TOP           None
-23	LOAD_GLOBAL       'RegError'
-26	COMPARE_OP        'exception match'
-29	POP_JUMP_IF_FALSE '39'
-32	POP_TOP           None
-33	POP_TOP           None
-34	POP_TOP           None
-
-35	LOAD_CONST        None
-38	RETURN_VALUE      None
-39	END_FINALLY       None
-40_0	COME_FROM         '19'
-40_1	COME_FROM         '39'
-
-40	BUILD_LIST_0      None
-43	STORE_FAST        'L'
-
-46	LOAD_CONST        0
-49	STORE_FAST        'i'
-
-52	SETUP_LOOP        '122'
-
-55	SETUP_EXCEPT      '77'
-
-58	LOAD_GLOBAL       'RegEnumKey'
-61	LOAD_FAST         'handle'
-64	LOAD_FAST         'i'
-67	CALL_FUNCTION_2   None
-70	STORE_FAST        'k'
-73	POP_BLOCK         None
-74	JUMP_FORWARD      '95'
-77_0	COME_FROM         '55'
-
-77	DUP_TOP           None
-78	LOAD_GLOBAL       'RegError'
-81	COMPARE_OP        'exception match'
-84	POP_JUMP_IF_FALSE '94'
-87	POP_TOP           None
-88	POP_TOP           None
-89	POP_TOP           None
-
-90	BREAK_LOOP        None
-91	JUMP_FORWARD      '95'
-94	END_FINALLY       None
-95_0	COME_FROM         '74'
-95_1	COME_FROM         '94'
-
-95	LOAD_FAST         'L'
-98	LOAD_ATTR         'append'
-101	LOAD_FAST         'k'
-104	CALL_FUNCTION_1   None
-107	POP_TOP           None
-
-108	LOAD_FAST         'i'
-111	LOAD_CONST        1
-114	BINARY_ADD        None
-115	STORE_FAST        'i'
-118	JUMP_BACK         '55'
-121	POP_BLOCK         None
-122_0	COME_FROM         '52'
-
-122	LOAD_FAST         'L'
-125	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 121
+    return L
 
 
-def read_values--- This code section failed: ---
+def read_values(base, key):
+    try:
+        handle = RegOpenKeyEx(base, key)
+    except RegError:
+        return None
 
-0	SETUP_EXCEPT      '22'
+    d = {}
+    i = 0
+    while 1:
+        try:
+            name, value, type = RegEnumValue(handle, i)
+        except RegError:
+            break
 
-3	LOAD_GLOBAL       'RegOpenKeyEx'
-6	LOAD_FAST         'base'
-9	LOAD_FAST         'key'
-12	CALL_FUNCTION_2   None
-15	STORE_FAST        'handle'
-18	POP_BLOCK         None
-19	JUMP_FORWARD      '40'
-22_0	COME_FROM         '0'
+        name = name.lower()
+        d[convert_mbcs(name)] = convert_mbcs(value)
+        i = i + 1
 
-22	DUP_TOP           None
-23	LOAD_GLOBAL       'RegError'
-26	COMPARE_OP        'exception match'
-29	POP_JUMP_IF_FALSE '39'
-32	POP_TOP           None
-33	POP_TOP           None
-34	POP_TOP           None
-
-35	LOAD_CONST        None
-38	RETURN_VALUE      None
-39	END_FINALLY       None
-40_0	COME_FROM         '19'
-40_1	COME_FROM         '39'
-
-40	BUILD_MAP         None
-43	STORE_FAST        'd'
-
-46	LOAD_CONST        0
-49	STORE_FAST        'i'
-
-52	SETUP_LOOP        '152'
-
-55	SETUP_EXCEPT      '86'
-
-58	LOAD_GLOBAL       'RegEnumValue'
-61	LOAD_FAST         'handle'
-64	LOAD_FAST         'i'
-67	CALL_FUNCTION_2   None
-70	UNPACK_SEQUENCE_3 None
-73	STORE_FAST        'name'
-76	STORE_FAST        'value'
-79	STORE_FAST        'type'
-82	POP_BLOCK         None
-83	JUMP_FORWARD      '104'
-86_0	COME_FROM         '55'
-
-86	DUP_TOP           None
-87	LOAD_GLOBAL       'RegError'
-90	COMPARE_OP        'exception match'
-93	POP_JUMP_IF_FALSE '103'
-96	POP_TOP           None
-97	POP_TOP           None
-98	POP_TOP           None
-
-99	BREAK_LOOP        None
-100	JUMP_FORWARD      '104'
-103	END_FINALLY       None
-104_0	COME_FROM         '83'
-104_1	COME_FROM         '103'
-
-104	LOAD_FAST         'name'
-107	LOAD_ATTR         'lower'
-110	CALL_FUNCTION_0   None
-113	STORE_FAST        'name'
-
-116	LOAD_GLOBAL       'convert_mbcs'
-119	LOAD_FAST         'value'
-122	CALL_FUNCTION_1   None
-125	LOAD_FAST         'd'
-128	LOAD_GLOBAL       'convert_mbcs'
-131	LOAD_FAST         'name'
-134	CALL_FUNCTION_1   None
-137	STORE_SUBSCR      None
-
-138	LOAD_FAST         'i'
-141	LOAD_CONST        1
-144	BINARY_ADD        None
-145	STORE_FAST        'i'
-148	JUMP_BACK         '55'
-151	POP_BLOCK         None
-152_0	COME_FROM         '52'
-
-152	LOAD_FAST         'd'
-155	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 151
+    return d
 
 
 def convert_mbcs(s):
@@ -266,16 +137,14 @@ def get_build_version():
     i = string.find(sys.version, prefix)
     if i == -1:
         return 6
-    i = i + len(prefix)
-    s, rest = sys.version[i:].split(' ', 1)
-    majorVersion = int(s[:-2]) - 6
-    minorVersion = int(s[2:3]) / 10.0
-    if majorVersion == 6:
-        minorVersion = 0
-    if majorVersion >= 6:
-        return majorVersion + minorVersion
     else:
-        return None
+        i = i + len(prefix)
+        s, rest = sys.version[i:].split(' ', 1)
+        majorVersion = int(s[:-2]) - 6
+        minorVersion = int(s[2:3]) / 10.0
+        if majorVersion == 6:
+            minorVersion = 0
+        return majorVersion + minorVersion if majorVersion >= 6 else None
 
 
 def get_build_architecture():
@@ -312,7 +181,7 @@ class MSVCCompiler(CCompiler):
     static_lib_format = shared_lib_format = '%s%s'
     exe_extension = '.exe'
 
-    def __init__(self, verbose = 0, dry_run = 0, force = 0):
+    def __init__(self, verbose=0, dry_run=0, force=0):
         CCompiler.__init__(self, verbose, dry_run, force)
         self.__version = get_build_version()
         self.__arch = get_build_architecture()
@@ -400,7 +269,7 @@ class MSVCCompiler(CCompiler):
         self.initialized = True
         return
 
-    def object_filenames(self, source_filenames, strip_dir = 0, output_dir = ''):
+    def object_filenames(self, source_filenames, strip_dir=0, output_dir=''):
         if output_dir is None:
             output_dir = ''
         obj_names = []
@@ -414,14 +283,13 @@ class MSVCCompiler(CCompiler):
                 base = os.path.basename(base)
             if ext in self._rc_extensions:
                 obj_names.append(os.path.join(output_dir, base + self.res_extension))
-            elif ext in self._mc_extensions:
+            if ext in self._mc_extensions:
                 obj_names.append(os.path.join(output_dir, base + self.res_extension))
-            else:
-                obj_names.append(os.path.join(output_dir, base + self.obj_extension))
+            obj_names.append(os.path.join(output_dir, base + self.obj_extension))
 
         return obj_names
 
-    def compile(self, sources, output_dir = None, macros = None, include_dirs = None, debug = 0, extra_preargs = None, extra_postargs = None, depends = None):
+    def compile(self, sources, output_dir=None, macros=None, include_dirs=None, debug=0, extra_preargs=None, extra_postargs=None, depends=None):
         if not self.initialized:
             self.initialize()
         macros, objects, extra_postargs, pp_opts, build = self._setup_compile(output_dir, macros, include_dirs, sources, depends, extra_postargs)
@@ -477,7 +345,7 @@ class MSVCCompiler(CCompiler):
 
         return objects
 
-    def create_static_lib(self, objects, output_libname, output_dir = None, debug = 0, target_lang = None):
+    def create_static_lib(self, objects, output_libname, output_dir=None, debug=0, target_lang=None):
         if not self.initialized:
             self.initialize()
         objects, output_dir = self._fix_object_args(objects, output_dir)
@@ -494,7 +362,7 @@ class MSVCCompiler(CCompiler):
         else:
             log.debug('skipping %s (up-to-date)', output_filename)
 
-    def link(self, target_desc, objects, output_filename, output_dir = None, libraries = None, library_dirs = None, runtime_library_dirs = None, export_symbols = None, debug = 0, extra_preargs = None, extra_postargs = None, build_temp = None, target_lang = None):
+    def link(self, target_desc, objects, output_filename, output_dir=None, libraries=None, library_dirs=None, runtime_library_dirs=None, export_symbols=None, debug=0, extra_preargs=None, extra_postargs=None, build_temp=None, target_lang=None):
         if not self.initialized:
             self.initialize()
         objects, output_dir = self._fix_object_args(objects, output_dir)
@@ -546,7 +414,7 @@ class MSVCCompiler(CCompiler):
     def library_option(self, lib):
         return self.library_filename(lib)
 
-    def find_library_file(self, dirs, lib, debug = 0):
+    def find_library_file(self, dirs, lib, debug=0):
         if debug:
             try_names = [lib + '_d', lib]
         else:
@@ -575,7 +443,7 @@ class MSVCCompiler(CCompiler):
 
         return exe
 
-    def get_msvc_paths(self, path, platform = 'x86'):
+    def get_msvc_paths(self, path, platform='x86'):
         if not _can_read_reg:
             return []
         else:

@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/idlelib/rpc.py
 import sys
 import os
@@ -29,7 +30,7 @@ LOCALHOST = '127.0.0.1'
 
 class RPCServer(SocketServer.TCPServer):
 
-    def __init__(self, addr, handlerclass = None):
+    def __init__(self, addr, handlerclass=None):
         if handlerclass is None:
             handlerclass = RPCHandler
         SocketServer.TCPServer.__init__(self, addr, handlerclass)
@@ -69,7 +70,7 @@ response_queue = Queue.Queue(0)
 class SocketIO(object):
     nextseq = 0
 
-    def __init__(self, sock, objtable = None, debugging = None):
+    def __init__(self, sock, objtable=None, debugging=None):
         self.sockthread = threading.currentThread()
         if debugging is not None:
             self.debugging = debugging
@@ -238,113 +239,29 @@ class SocketIO(object):
     def _proxify(self, obj):
         if isinstance(obj, RemoteProxy):
             return RPCProxy(self, obj.oid)
-        if isinstance(obj, types.ListType):
-            return map(self._proxify, obj)
-        return obj
+        return map(self._proxify, obj) if isinstance(obj, types.ListType) else obj
 
-    def _getresponse--- This code section failed: ---
+    def _getresponse(self, myseq, wait):
+        self.debug('_getresponse:myseq:', myseq)
+        if threading.currentThread() is self.sockthread:
+            while 1:
+                response = self.pollresponse(myseq, wait)
+                if response is not None:
+                    return response
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'debug'
-6	LOAD_CONST        '_getresponse:myseq:'
-9	LOAD_FAST         'myseq'
-12	CALL_FUNCTION_2   None
-15	POP_TOP           None
+        else:
+            cvar = self.cvars[myseq]
+            cvar.acquire()
+            while myseq not in self.responses:
+                cvar.wait()
 
-16	LOAD_GLOBAL       'threading'
-19	LOAD_ATTR         'currentThread'
-22	CALL_FUNCTION_0   None
-25	LOAD_FAST         'self'
-28	LOAD_ATTR         'sockthread'
-31	COMPARE_OP        'is'
-34	POP_JUMP_IF_FALSE '81'
-
-37	SETUP_LOOP        '206'
-
-40	LOAD_FAST         'self'
-43	LOAD_ATTR         'pollresponse'
-46	LOAD_FAST         'myseq'
-49	LOAD_FAST         'wait'
-52	CALL_FUNCTION_2   None
-55	STORE_FAST        'response'
-
-58	LOAD_FAST         'response'
-61	LOAD_CONST        None
-64	COMPARE_OP        'is not'
-67	POP_JUMP_IF_FALSE '40'
-
-70	LOAD_FAST         'response'
-73	RETURN_END_IF     None
-74	JUMP_BACK         '40'
-77	POP_BLOCK         None
-78_0	COME_FROM         '37'
-78	JUMP_FORWARD      '206'
-
-81	LOAD_FAST         'self'
-84	LOAD_ATTR         'cvars'
-87	LOAD_FAST         'myseq'
-90	BINARY_SUBSCR     None
-91	STORE_FAST        'cvar'
-
-94	LOAD_FAST         'cvar'
-97	LOAD_ATTR         'acquire'
-100	CALL_FUNCTION_0   None
-103	POP_TOP           None
-
-104	SETUP_LOOP        '136'
-107	LOAD_FAST         'myseq'
-110	LOAD_FAST         'self'
-113	LOAD_ATTR         'responses'
-116	COMPARE_OP        'not in'
-119	POP_JUMP_IF_FALSE '135'
-
-122	LOAD_FAST         'cvar'
-125	LOAD_ATTR         'wait'
-128	CALL_FUNCTION_0   None
-131	POP_TOP           None
-132	JUMP_BACK         '107'
-135	POP_BLOCK         None
-136_0	COME_FROM         '104'
-
-136	LOAD_FAST         'self'
-139	LOAD_ATTR         'responses'
-142	LOAD_FAST         'myseq'
-145	BINARY_SUBSCR     None
-146	STORE_FAST        'response'
-
-149	LOAD_FAST         'self'
-152	LOAD_ATTR         'debug'
-155	LOAD_CONST        '_getresponse:%s: thread woke up: response: %s'
-
-158	LOAD_FAST         'myseq'
-161	LOAD_FAST         'response'
-164	BUILD_TUPLE_2     None
-167	BINARY_MODULO     None
-168	CALL_FUNCTION_1   None
-171	POP_TOP           None
-
-172	LOAD_FAST         'self'
-175	LOAD_ATTR         'responses'
-178	LOAD_FAST         'myseq'
-181	DELETE_SUBSCR     None
-
-182	LOAD_FAST         'self'
-185	LOAD_ATTR         'cvars'
-188	LOAD_FAST         'myseq'
-191	DELETE_SUBSCR     None
-
-192	LOAD_FAST         'cvar'
-195	LOAD_ATTR         'release'
-198	CALL_FUNCTION_0   None
-201	POP_TOP           None
-
-202	LOAD_FAST         'response'
-205	RETURN_VALUE      None
-206_0	COME_FROM         '78'
-206	LOAD_CONST        None
-209	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 77
+            response = self.responses[myseq]
+            self.debug('_getresponse:%s: thread woke up: response: %s' % (myseq, response))
+            del self.responses[myseq]
+            del self.cvars[myseq]
+            cvar.release()
+            return response
+        return
 
     def newseq(self):
         self.nextseq = seq = self.nextseq + 2
@@ -420,228 +337,51 @@ Syntax error at or near `POP_BLOCK' token at offset 77
 
             return message
 
-    def pollresponse--- This code section failed: ---
+    def pollresponse(self, myseq, wait):
+        while 1:
+            try:
+                qmsg = response_queue.get(0)
+            except Queue.Empty:
+                pass
+            else:
+                seq, response = qmsg
+                message = (seq, ('OK', response))
+                self.putmessage(message)
 
-0	SETUP_LOOP        '443'
+            try:
+                message = self.pollmessage(wait)
+                if message is None:
+                    return
+            except EOFError:
+                self.handle_EOF()
+                return
+            except AttributeError:
+                return
 
-3	SETUP_EXCEPT      '25'
+            seq, resq = message
+            how = resq[0]
+            self.debug('pollresponse:%d:myseq:%s' % (seq, myseq))
+            if how in ('CALL', 'QUEUE'):
+                self.debug('pollresponse:%d:localcall:call:' % seq)
+                response = self.localcall(seq, resq)
+                self.debug('pollresponse:%d:localcall:response:%s' % (seq, response))
+                if how == 'CALL':
+                    self.putmessage((seq, response))
+                if how == 'QUEUE':
+                    pass
+                continue
+            if seq == myseq:
+                return resq
+            cv = self.cvars.get(seq, None)
+            if cv is not None:
+                cv.acquire()
+                self.responses[seq] = resq
+                cv.notify()
+                cv.release()
+            else:
+                continue
 
-6	LOAD_GLOBAL       'response_queue'
-9	LOAD_ATTR         'get'
-12	LOAD_CONST        0
-15	CALL_FUNCTION_1   None
-18	STORE_FAST        'qmsg'
-21	POP_BLOCK         None
-22	JUMP_FORWARD      '45'
-25_0	COME_FROM         '3'
-
-25	DUP_TOP           None
-26	LOAD_GLOBAL       'Queue'
-29	LOAD_ATTR         'Empty'
-32	COMPARE_OP        'exception match'
-35	POP_JUMP_IF_FALSE '44'
-38	POP_TOP           None
-39	POP_TOP           None
-40	POP_TOP           None
-
-41	JUMP_FORWARD      '88'
-44	END_FINALLY       None
-45_0	COME_FROM         '22'
-
-45	LOAD_FAST         'qmsg'
-48	UNPACK_SEQUENCE_2 None
-51	STORE_FAST        'seq'
-54	STORE_FAST        'response'
-
-57	LOAD_FAST         'seq'
-60	LOAD_CONST        'OK'
-63	LOAD_FAST         'response'
-66	BUILD_TUPLE_2     None
-69	BUILD_TUPLE_2     None
-72	STORE_FAST        'message'
-
-75	LOAD_FAST         'self'
-78	LOAD_ATTR         'putmessage'
-81	LOAD_FAST         'message'
-84	CALL_FUNCTION_1   None
-87	POP_TOP           None
-88_0	COME_FROM         '44'
-
-88	SETUP_EXCEPT      '126'
-
-91	LOAD_FAST         'self'
-94	LOAD_ATTR         'pollmessage'
-97	LOAD_FAST         'wait'
-100	CALL_FUNCTION_1   None
-103	STORE_FAST        'message'
-
-106	LOAD_FAST         'message'
-109	LOAD_CONST        None
-112	COMPARE_OP        'is'
-115	POP_JUMP_IF_FALSE '122'
-
-118	LOAD_CONST        None
-121	RETURN_END_IF     None
-122	POP_BLOCK         None
-123	JUMP_FORWARD      '171'
-126_0	COME_FROM         '88'
-
-126	DUP_TOP           None
-127	LOAD_GLOBAL       'EOFError'
-130	COMPARE_OP        'exception match'
-133	POP_JUMP_IF_FALSE '153'
-136	POP_TOP           None
-137	POP_TOP           None
-138	POP_TOP           None
-
-139	LOAD_FAST         'self'
-142	LOAD_ATTR         'handle_EOF'
-145	CALL_FUNCTION_0   None
-148	POP_TOP           None
-
-149	LOAD_CONST        None
-152	RETURN_VALUE      None
-
-153	DUP_TOP           None
-154	LOAD_GLOBAL       'AttributeError'
-157	COMPARE_OP        'exception match'
-160	POP_JUMP_IF_FALSE '170'
-163	POP_TOP           None
-164	POP_TOP           None
-165	POP_TOP           None
-
-166	LOAD_CONST        None
-169	RETURN_VALUE      None
-170	END_FINALLY       None
-171_0	COME_FROM         '123'
-171_1	COME_FROM         '170'
-
-171	LOAD_FAST         'message'
-174	UNPACK_SEQUENCE_2 None
-177	STORE_FAST        'seq'
-180	STORE_FAST        'resq'
-
-183	LOAD_FAST         'resq'
-186	LOAD_CONST        0
-189	BINARY_SUBSCR     None
-190	STORE_FAST        'how'
-
-193	LOAD_FAST         'self'
-196	LOAD_ATTR         'debug'
-199	LOAD_CONST        'pollresponse:%d:myseq:%s'
-202	LOAD_FAST         'seq'
-205	LOAD_FAST         'myseq'
-208	BUILD_TUPLE_2     None
-211	BINARY_MODULO     None
-212	CALL_FUNCTION_1   None
-215	POP_TOP           None
-
-216	LOAD_FAST         'how'
-219	LOAD_CONST        ('CALL', 'QUEUE')
-222	COMPARE_OP        'in'
-225	POP_JUMP_IF_FALSE '341'
-
-228	LOAD_FAST         'self'
-231	LOAD_ATTR         'debug'
-234	LOAD_CONST        'pollresponse:%d:localcall:call:'
-237	LOAD_FAST         'seq'
-240	BINARY_MODULO     None
-241	CALL_FUNCTION_1   None
-244	POP_TOP           None
-
-245	LOAD_FAST         'self'
-248	LOAD_ATTR         'localcall'
-251	LOAD_FAST         'seq'
-254	LOAD_FAST         'resq'
-257	CALL_FUNCTION_2   None
-260	STORE_FAST        'response'
-
-263	LOAD_FAST         'self'
-266	LOAD_ATTR         'debug'
-269	LOAD_CONST        'pollresponse:%d:localcall:response:%s'
-
-272	LOAD_FAST         'seq'
-275	LOAD_FAST         'response'
-278	BUILD_TUPLE_2     None
-281	BINARY_MODULO     None
-282	CALL_FUNCTION_1   None
-285	POP_TOP           None
-
-286	LOAD_FAST         'how'
-289	LOAD_CONST        'CALL'
-292	COMPARE_OP        '=='
-295	POP_JUMP_IF_FALSE '320'
-
-298	LOAD_FAST         'self'
-301	LOAD_ATTR         'putmessage'
-304	LOAD_FAST         'seq'
-307	LOAD_FAST         'response'
-310	BUILD_TUPLE_2     None
-313	CALL_FUNCTION_1   None
-316	POP_TOP           None
-317	JUMP_BACK         '3'
-
-320	LOAD_FAST         'how'
-323	LOAD_CONST        'QUEUE'
-326	COMPARE_OP        '=='
-329	POP_JUMP_IF_FALSE '3'
-
-332	JUMP_BACK         '3'
-
-335	CONTINUE          '3'
-338	JUMP_BACK         '3'
-
-341	LOAD_FAST         'seq'
-344	LOAD_FAST         'myseq'
-347	COMPARE_OP        '=='
-350	POP_JUMP_IF_FALSE '357'
-
-353	LOAD_FAST         'resq'
-356	RETURN_END_IF     None
-
-357	LOAD_FAST         'self'
-360	LOAD_ATTR         'cvars'
-363	LOAD_ATTR         'get'
-366	LOAD_FAST         'seq'
-369	LOAD_CONST        None
-372	CALL_FUNCTION_2   None
-375	STORE_FAST        'cv'
-
-378	LOAD_FAST         'cv'
-381	LOAD_CONST        None
-384	COMPARE_OP        'is not'
-387	POP_JUMP_IF_FALSE '3'
-
-390	LOAD_FAST         'cv'
-393	LOAD_ATTR         'acquire'
-396	CALL_FUNCTION_0   None
-399	POP_TOP           None
-
-400	LOAD_FAST         'resq'
-403	LOAD_FAST         'self'
-406	LOAD_ATTR         'responses'
-409	LOAD_FAST         'seq'
-412	STORE_SUBSCR      None
-
-413	LOAD_FAST         'cv'
-416	LOAD_ATTR         'notify'
-419	CALL_FUNCTION_0   None
-422	POP_TOP           None
-
-423	LOAD_FAST         'cv'
-426	LOAD_ATTR         'release'
-429	CALL_FUNCTION_0   None
-432	POP_TOP           None
-433	JUMP_BACK         '3'
-
-436	CONTINUE          '3'
-439	JUMP_BACK         '3'
-442	POP_BLOCK         None
-443_0	COME_FROM         '0'
-443	LOAD_CONST        None
-446	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 442
+        return
 
     def handle_EOF(self):
         self.EOFhook()
@@ -697,7 +437,7 @@ class RPCClient(SocketIO):
     location = '#C'
     nextseq = 1
 
-    def __init__(self, address, family = socket.AF_INET, type = socket.SOCK_STREAM):
+    def __init__(self, address, family=socket.AF_INET, type=socket.SOCK_STREAM):
         self.listening_sock = socket.socket(family, type)
         self.listening_sock.bind(address)
         self.listening_sock.listen(1)

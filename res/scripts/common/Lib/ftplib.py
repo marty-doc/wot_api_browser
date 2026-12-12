@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/ftplib.py
 import os
 import sys
@@ -50,14 +51,14 @@ class FTP():
     welcome = None
     passiveserver = 1
 
-    def __init__(self, host = '', user = '', passwd = '', acct = '', timeout = _GLOBAL_DEFAULT_TIMEOUT):
+    def __init__(self, host='', user='', passwd='', acct='', timeout=_GLOBAL_DEFAULT_TIMEOUT):
         self.timeout = timeout
         if host:
             self.connect(host)
             if user:
                 self.login(user, passwd, acct)
 
-    def connect(self, host = '', port = 0, timeout = -999):
+    def connect(self, host='', port=0, timeout=-999):
         if host != '':
             self.host = host
         if port > 0:
@@ -119,69 +120,17 @@ class FTP():
             line = line[:-1]
         return line
 
-    def getmultiline--- This code section failed: ---
+    def getmultiline(self):
+        line = self.getline()
+        if line[3:4] == '-':
+            code = line[:3]
+            while 1:
+                nextline = self.getline()
+                line = line + ('\n' + nextline)
+                if nextline[:3] == code and nextline[3:4] != '-':
+                    break
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'getline'
-6	CALL_FUNCTION_0   None
-9	STORE_FAST        'line'
-
-12	LOAD_FAST         'line'
-15	LOAD_CONST        3
-18	LOAD_CONST        4
-21	SLICE+3           None
-22	LOAD_CONST        '-'
-25	COMPARE_OP        '=='
-28	POP_JUMP_IF_FALSE '116'
-
-31	LOAD_FAST         'line'
-34	LOAD_CONST        3
-37	SLICE+2           None
-38	STORE_FAST        'code'
-
-41	SETUP_LOOP        '116'
-
-44	LOAD_FAST         'self'
-47	LOAD_ATTR         'getline'
-50	CALL_FUNCTION_0   None
-53	STORE_FAST        'nextline'
-
-56	LOAD_FAST         'line'
-59	LOAD_CONST        '\n'
-62	LOAD_FAST         'nextline'
-65	BINARY_ADD        None
-66	BINARY_ADD        None
-67	STORE_FAST        'line'
-
-70	LOAD_FAST         'nextline'
-73	LOAD_CONST        3
-76	SLICE+2           None
-77	LOAD_FAST         'code'
-80	COMPARE_OP        '=='
-83	POP_JUMP_IF_FALSE '44'
-
-86	LOAD_FAST         'nextline'
-89	LOAD_CONST        3
-92	LOAD_CONST        4
-95	SLICE+3           None
-96	LOAD_CONST        '-'
-99	COMPARE_OP        '!='
-102_0	COME_FROM         '83'
-102	POP_JUMP_IF_FALSE '44'
-
-105	BREAK_LOOP        None
-106	JUMP_BACK         '44'
-109	JUMP_BACK         '44'
-112	POP_BLOCK         None
-113_0	COME_FROM         '41'
-113	JUMP_FORWARD      '116'
-116_0	COME_FROM         '113'
-
-116	LOAD_FAST         'line'
-119	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 112
+        return line
 
     def getresp(self):
         resp = self.getmultiline()
@@ -282,7 +231,7 @@ Syntax error at or near `POP_BLOCK' token at offset 112
             host, port = parse229(self.sendcmd('EPSV'), self.sock.getpeername())
         return (host, port)
 
-    def ntransfercmd(self, cmd, rest = None):
+    def ntransfercmd(self, cmd, rest=None):
         size = None
         if self.passiveserver:
             host, port = self.makepasv()
@@ -319,10 +268,10 @@ Syntax error at or near `POP_BLOCK' token at offset 112
             size = parse150(resp)
         return (conn, size)
 
-    def transfercmd(self, cmd, rest = None):
+    def transfercmd(self, cmd, rest=None):
         return self.ntransfercmd(cmd, rest)[0]
 
-    def login(self, user = '', passwd = '', acct = ''):
+    def login(self, user='', passwd='', acct=''):
         if not user:
             user = 'anonymous'
         if not passwd:
@@ -340,386 +289,89 @@ Syntax error at or near `POP_BLOCK' token at offset 112
             raise error_reply, resp
         return resp
 
-    def retrbinary--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'voidcmd'
-6	LOAD_CONST        'TYPE I'
-9	CALL_FUNCTION_1   None
-12	POP_TOP           None
-
-13	LOAD_FAST         'self'
-16	LOAD_ATTR         'transfercmd'
-19	LOAD_FAST         'cmd'
-22	LOAD_FAST         'rest'
-25	CALL_FUNCTION_2   None
-28	STORE_FAST        'conn'
-
-31	SETUP_FINALLY     '80'
-
-34	SETUP_LOOP        '76'
-
-37	LOAD_FAST         'conn'
-40	LOAD_ATTR         'recv'
-43	LOAD_FAST         'blocksize'
-46	CALL_FUNCTION_1   None
-49	STORE_FAST        'data'
-
-52	LOAD_FAST         'data'
-55	POP_JUMP_IF_TRUE  '62'
-
-58	BREAK_LOOP        None
-59	JUMP_FORWARD      '62'
-62_0	COME_FROM         '59'
-
-62	LOAD_FAST         'callback'
-65	LOAD_FAST         'data'
-68	CALL_FUNCTION_1   None
-71	POP_TOP           None
-72	JUMP_BACK         '37'
-75	POP_BLOCK         None
-76_0	COME_FROM         '34'
-76	POP_BLOCK         None
-77	LOAD_CONST        None
-80_0	COME_FROM         '31'
-
-80	LOAD_FAST         'conn'
-83	LOAD_ATTR         'close'
-86	CALL_FUNCTION_0   None
-89	POP_TOP           None
-90	END_FINALLY       None
-
-91	LOAD_FAST         'self'
-94	LOAD_ATTR         'voidresp'
-97	CALL_FUNCTION_0   None
-100	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 75
-
-    def retrlines--- This code section failed: ---
-
-0	LOAD_FAST         'callback'
-3	LOAD_CONST        None
-6	COMPARE_OP        'is'
-9	POP_JUMP_IF_FALSE '21'
-12	LOAD_GLOBAL       'print_line'
-15	STORE_FAST        'callback'
-18	JUMP_FORWARD      '21'
-21_0	COME_FROM         '18'
-
-21	LOAD_FAST         'self'
-24	LOAD_ATTR         'sendcmd'
-27	LOAD_CONST        'TYPE A'
-30	CALL_FUNCTION_1   None
-33	STORE_FAST        'resp'
-
-36	LOAD_FAST         'self'
-39	LOAD_ATTR         'transfercmd'
-42	LOAD_FAST         'cmd'
-45	CALL_FUNCTION_1   None
-48	STORE_FAST        'conn'
-
-51	LOAD_CONST        None
-54	STORE_FAST        'fp'
-
-57	SETUP_FINALLY     '262'
-
-60	LOAD_FAST         'conn'
-63	LOAD_ATTR         'makefile'
-66	LOAD_CONST        'rb'
-69	CALL_FUNCTION_1   None
-72	STORE_FAST        'fp'
-
-75	SETUP_LOOP        '258'
-
-78	LOAD_FAST         'fp'
-81	LOAD_ATTR         'readline'
-84	LOAD_FAST         'self'
-87	LOAD_ATTR         'maxline'
-90	LOAD_CONST        1
-93	BINARY_ADD        None
-94	CALL_FUNCTION_1   None
-97	STORE_FAST        'line'
-
-100	LOAD_GLOBAL       'len'
-103	LOAD_FAST         'line'
-106	CALL_FUNCTION_1   None
-109	LOAD_FAST         'self'
-112	LOAD_ATTR         'maxline'
-115	COMPARE_OP        '>'
-118	POP_JUMP_IF_FALSE '143'
-
-121	LOAD_GLOBAL       'Error'
-124	LOAD_CONST        'got more than %d bytes'
-127	LOAD_FAST         'self'
-130	LOAD_ATTR         'maxline'
-133	BINARY_MODULO     None
-134	CALL_FUNCTION_1   None
-137	RAISE_VARARGS_1   None
-140	JUMP_FORWARD      '143'
-143_0	COME_FROM         '140'
-
-143	LOAD_FAST         'self'
-146	LOAD_ATTR         'debugging'
-149	LOAD_CONST        2
-152	COMPARE_OP        '>'
-155	POP_JUMP_IF_FALSE '176'
-158	LOAD_CONST        '*retr*'
-161	PRINT_ITEM        None
-162	LOAD_GLOBAL       'repr'
-165	LOAD_FAST         'line'
-168	CALL_FUNCTION_1   None
-171	PRINT_ITEM_CONT   None
-172	PRINT_NEWLINE_CONT None
-173	JUMP_FORWARD      '176'
-176_0	COME_FROM         '173'
-
-176	LOAD_FAST         'line'
-179	POP_JUMP_IF_TRUE  '186'
-
-182	BREAK_LOOP        None
-183	JUMP_FORWARD      '186'
-186_0	COME_FROM         '183'
-
-186	LOAD_FAST         'line'
-189	LOAD_CONST        -2
-192	SLICE+1           None
-193	LOAD_GLOBAL       'CRLF'
-196	COMPARE_OP        '=='
-199	POP_JUMP_IF_FALSE '215'
-
-202	LOAD_FAST         'line'
-205	LOAD_CONST        -2
-208	SLICE+2           None
-209	STORE_FAST        'line'
-212	JUMP_FORWARD      '244'
-
-215	LOAD_FAST         'line'
-218	LOAD_CONST        -1
-221	SLICE+1           None
-222	LOAD_CONST        '\n'
-225	COMPARE_OP        '=='
-228	POP_JUMP_IF_FALSE '244'
-
-231	LOAD_FAST         'line'
-234	LOAD_CONST        -1
-237	SLICE+2           None
-238	STORE_FAST        'line'
-241	JUMP_FORWARD      '244'
-244_0	COME_FROM         '212'
-244_1	COME_FROM         '241'
-
-244	LOAD_FAST         'callback'
-247	LOAD_FAST         'line'
-250	CALL_FUNCTION_1   None
-253	POP_TOP           None
-254	JUMP_BACK         '78'
-257	POP_BLOCK         None
-258_0	COME_FROM         '75'
-258	POP_BLOCK         None
-259	LOAD_CONST        None
-262_0	COME_FROM         '57'
-
-262	LOAD_FAST         'fp'
-265	POP_JUMP_IF_FALSE '281'
-
-268	LOAD_FAST         'fp'
-271	LOAD_ATTR         'close'
-274	CALL_FUNCTION_0   None
-277	POP_TOP           None
-278	JUMP_FORWARD      '281'
-281_0	COME_FROM         '278'
-
-281	LOAD_FAST         'conn'
-284	LOAD_ATTR         'close'
-287	CALL_FUNCTION_0   None
-290	POP_TOP           None
-291	END_FINALLY       None
-
-292	LOAD_FAST         'self'
-295	LOAD_ATTR         'voidresp'
-298	CALL_FUNCTION_0   None
-301	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 257
-
-    def storbinary--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'voidcmd'
-6	LOAD_CONST        'TYPE I'
-9	CALL_FUNCTION_1   None
-12	POP_TOP           None
-
-13	LOAD_FAST         'self'
-16	LOAD_ATTR         'transfercmd'
-19	LOAD_FAST         'cmd'
-22	LOAD_FAST         'rest'
-25	CALL_FUNCTION_2   None
-28	STORE_FAST        'conn'
-
-31	SETUP_FINALLY     '102'
-
-34	SETUP_LOOP        '98'
-
-37	LOAD_FAST         'fp'
-40	LOAD_ATTR         'read'
-43	LOAD_FAST         'blocksize'
-46	CALL_FUNCTION_1   None
-49	STORE_FAST        'buf'
-
-52	LOAD_FAST         'buf'
-55	POP_JUMP_IF_TRUE  '62'
-58	BREAK_LOOP        None
-59	JUMP_FORWARD      '62'
-62_0	COME_FROM         '59'
-
-62	LOAD_FAST         'conn'
-65	LOAD_ATTR         'sendall'
-68	LOAD_FAST         'buf'
-71	CALL_FUNCTION_1   None
-74	POP_TOP           None
-
-75	LOAD_FAST         'callback'
-78	POP_JUMP_IF_FALSE '37'
-81	LOAD_FAST         'callback'
-84	LOAD_FAST         'buf'
-87	CALL_FUNCTION_1   None
-90	POP_TOP           None
-91	JUMP_BACK         '37'
-94	JUMP_BACK         '37'
-97	POP_BLOCK         None
-98_0	COME_FROM         '34'
-98	POP_BLOCK         None
-99	LOAD_CONST        None
-102_0	COME_FROM         '31'
-
-102	LOAD_FAST         'conn'
-105	LOAD_ATTR         'close'
-108	CALL_FUNCTION_0   None
-111	POP_TOP           None
-112	END_FINALLY       None
-
-113	LOAD_FAST         'self'
-116	LOAD_ATTR         'voidresp'
-119	CALL_FUNCTION_0   None
-122	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 97
-
-    def storlines--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'voidcmd'
-6	LOAD_CONST        'TYPE A'
-9	CALL_FUNCTION_1   None
-12	POP_TOP           None
-
-13	LOAD_FAST         'self'
-16	LOAD_ATTR         'transfercmd'
-19	LOAD_FAST         'cmd'
-22	CALL_FUNCTION_1   None
-25	STORE_FAST        'conn'
-
-28	SETUP_FINALLY     '207'
-
-31	SETUP_LOOP        '203'
-
-34	LOAD_FAST         'fp'
-37	LOAD_ATTR         'readline'
-40	LOAD_FAST         'self'
-43	LOAD_ATTR         'maxline'
-46	LOAD_CONST        1
-49	BINARY_ADD        None
-50	CALL_FUNCTION_1   None
-53	STORE_FAST        'buf'
-
-56	LOAD_GLOBAL       'len'
-59	LOAD_FAST         'buf'
-62	CALL_FUNCTION_1   None
-65	LOAD_FAST         'self'
-68	LOAD_ATTR         'maxline'
-71	COMPARE_OP        '>'
-74	POP_JUMP_IF_FALSE '99'
-
-77	LOAD_GLOBAL       'Error'
-80	LOAD_CONST        'got more than %d bytes'
-83	LOAD_FAST         'self'
-86	LOAD_ATTR         'maxline'
-89	BINARY_MODULO     None
-90	CALL_FUNCTION_1   None
-93	RAISE_VARARGS_1   None
-96	JUMP_FORWARD      '99'
-99_0	COME_FROM         '96'
-
-99	LOAD_FAST         'buf'
-102	POP_JUMP_IF_TRUE  '109'
-105	BREAK_LOOP        None
-106	JUMP_FORWARD      '109'
-109_0	COME_FROM         '106'
-
-109	LOAD_FAST         'buf'
-112	LOAD_CONST        -2
-115	SLICE+1           None
-116	LOAD_GLOBAL       'CRLF'
-119	COMPARE_OP        '!='
-122	POP_JUMP_IF_FALSE '167'
-
-125	LOAD_FAST         'buf'
-128	LOAD_CONST        -1
-131	BINARY_SUBSCR     None
-132	LOAD_GLOBAL       'CRLF'
-135	COMPARE_OP        'in'
-138	POP_JUMP_IF_FALSE '154'
-141	LOAD_FAST         'buf'
-144	LOAD_CONST        -1
-147	SLICE+2           None
-148	STORE_FAST        'buf'
-151	JUMP_FORWARD      '154'
-154_0	COME_FROM         '151'
-
-154	LOAD_FAST         'buf'
-157	LOAD_GLOBAL       'CRLF'
-160	BINARY_ADD        None
-161	STORE_FAST        'buf'
-164	JUMP_FORWARD      '167'
-167_0	COME_FROM         '164'
-
-167	LOAD_FAST         'conn'
-170	LOAD_ATTR         'sendall'
-173	LOAD_FAST         'buf'
-176	CALL_FUNCTION_1   None
-179	POP_TOP           None
-
-180	LOAD_FAST         'callback'
-183	POP_JUMP_IF_FALSE '34'
-186	LOAD_FAST         'callback'
-189	LOAD_FAST         'buf'
-192	CALL_FUNCTION_1   None
-195	POP_TOP           None
-196	JUMP_BACK         '34'
-199	JUMP_BACK         '34'
-202	POP_BLOCK         None
-203_0	COME_FROM         '31'
-203	POP_BLOCK         None
-204	LOAD_CONST        None
-207_0	COME_FROM         '28'
-
-207	LOAD_FAST         'conn'
-210	LOAD_ATTR         'close'
-213	CALL_FUNCTION_0   None
-216	POP_TOP           None
-217	END_FINALLY       None
-
-218	LOAD_FAST         'self'
-221	LOAD_ATTR         'voidresp'
-224	CALL_FUNCTION_0   None
-227	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 202
+    def retrbinary(self, cmd, callback, blocksize=8192, rest=None):
+        self.voidcmd('TYPE I')
+        conn = self.transfercmd(cmd, rest)
+        try:
+            while 1:
+                data = conn.recv(blocksize)
+                if not data:
+                    break
+                callback(data)
+
+        finally:
+            conn.close()
+
+        return self.voidresp()
+
+    def retrlines(self, cmd, callback=None):
+        if callback is None:
+            callback = print_line
+        resp = self.sendcmd('TYPE A')
+        conn = self.transfercmd(cmd)
+        fp = None
+        try:
+            fp = conn.makefile('rb')
+            while 1:
+                line = fp.readline(self.maxline + 1)
+                if len(line) > self.maxline:
+                    raise Error('got more than %d bytes' % self.maxline)
+                if self.debugging > 2:
+                    print '*retr*', repr(line)
+                if not line:
+                    break
+                if line[-2:] == CRLF:
+                    line = line[:-2]
+                elif line[-1:] == '\n':
+                    line = line[:-1]
+                callback(line)
+
+        finally:
+            if fp:
+                fp.close()
+            conn.close()
+
+        return self.voidresp()
+
+    def storbinary(self, cmd, fp, blocksize=8192, callback=None, rest=None):
+        self.voidcmd('TYPE I')
+        conn = self.transfercmd(cmd, rest)
+        try:
+            while 1:
+                buf = fp.read(blocksize)
+                if not buf:
+                    break
+                conn.sendall(buf)
+                if callback:
+                    callback(buf)
+
+        finally:
+            conn.close()
+
+        return self.voidresp()
+
+    def storlines(self, cmd, fp, callback=None):
+        self.voidcmd('TYPE A')
+        conn = self.transfercmd(cmd)
+        try:
+            while 1:
+                buf = fp.readline(self.maxline + 1)
+                if len(buf) > self.maxline:
+                    raise Error('got more than %d bytes' % self.maxline)
+                if not buf:
+                    break
+                if buf[-2:] != CRLF:
+                    if buf[-1] in CRLF:
+                        buf = buf[:-1]
+                    buf = buf + CRLF
+                conn.sendall(buf)
+                if callback:
+                    callback(buf)
+
+        finally:
+            conn.close()
+
+        return self.voidresp()
 
     def acct(self, password):
         cmd = 'ACCT ' + password
@@ -820,7 +472,7 @@ else:
     class FTP_TLS(FTP):
         ssl_version = ssl.PROTOCOL_SSLv23
 
-        def __init__(self, host = '', user = '', passwd = '', acct = '', keyfile = None, certfile = None, context = None, timeout = _GLOBAL_DEFAULT_TIMEOUT, source_address = None):
+        def __init__(self, host='', user='', passwd='', acct='', keyfile=None, certfile=None, context=None, timeout=_GLOBAL_DEFAULT_TIMEOUT, source_address=None):
             if context is not None and keyfile is not None:
                 raise ValueError('context and keyfile arguments are mutually exclusive')
             if context is not None and certfile is not None:
@@ -834,7 +486,7 @@ else:
             FTP.__init__(self, host, user, passwd, acct, timeout)
             return
 
-        def login(self, user = '', passwd = '', acct = '', secure = True):
+        def login(self, user='', passwd='', acct='', secure=True):
             if secure and not isinstance(self.sock, ssl.SSLSocket):
                 self.auth()
             return FTP.login(self, user, passwd, acct)
@@ -861,440 +513,101 @@ else:
             self._prot_p = False
             return resp
 
-        def ntransfercmd(self, cmd, rest = None):
+        def ntransfercmd(self, cmd, rest=None):
             conn, size = FTP.ntransfercmd(self, cmd, rest)
             if self._prot_p:
                 conn = self.context.wrap_socket(conn, server_hostname=self.host)
             return (conn, size)
 
-        def retrbinary--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'voidcmd'
-6	LOAD_CONST        'TYPE I'
-9	CALL_FUNCTION_1   None
-12	POP_TOP           None
-
-13	LOAD_FAST         'self'
-16	LOAD_ATTR         'transfercmd'
-19	LOAD_FAST         'cmd'
-22	LOAD_FAST         'rest'
-25	CALL_FUNCTION_2   None
-28	STORE_FAST        'conn'
-
-31	SETUP_FINALLY     '111'
-
-34	SETUP_LOOP        '76'
-
-37	LOAD_FAST         'conn'
-40	LOAD_ATTR         'recv'
-43	LOAD_FAST         'blocksize'
-46	CALL_FUNCTION_1   None
-49	STORE_FAST        'data'
-
-52	LOAD_FAST         'data'
-55	POP_JUMP_IF_TRUE  '62'
-
-58	BREAK_LOOP        None
-59	JUMP_FORWARD      '62'
-62_0	COME_FROM         '59'
-
-62	LOAD_FAST         'callback'
-65	LOAD_FAST         'data'
-68	CALL_FUNCTION_1   None
-71	POP_TOP           None
-72	JUMP_BACK         '37'
-75	POP_BLOCK         None
-76_0	COME_FROM         '34'
-
-76	LOAD_GLOBAL       'isinstance'
-79	LOAD_FAST         'conn'
-82	LOAD_GLOBAL       'ssl'
-85	LOAD_ATTR         'SSLSocket'
-88	CALL_FUNCTION_2   None
-91	POP_JUMP_IF_FALSE '107'
-
-94	LOAD_FAST         'conn'
-97	LOAD_ATTR         'unwrap'
-100	CALL_FUNCTION_0   None
-103	POP_TOP           None
-104	JUMP_FORWARD      '107'
-107_0	COME_FROM         '104'
-107	POP_BLOCK         None
-108	LOAD_CONST        None
-111_0	COME_FROM         '31'
-
-111	LOAD_FAST         'conn'
-114	LOAD_ATTR         'close'
-117	CALL_FUNCTION_0   None
-120	POP_TOP           None
-121	END_FINALLY       None
-
-122	LOAD_FAST         'self'
-125	LOAD_ATTR         'voidresp'
-128	CALL_FUNCTION_0   None
-131	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 75
-
-        def retrlines--- This code section failed: ---
-
-0	LOAD_FAST         'callback'
-3	LOAD_CONST        None
-6	COMPARE_OP        'is'
-9	POP_JUMP_IF_FALSE '21'
-12	LOAD_GLOBAL       'print_line'
-15	STORE_FAST        'callback'
-18	JUMP_FORWARD      '21'
-21_0	COME_FROM         '18'
-
-21	LOAD_FAST         'self'
-24	LOAD_ATTR         'sendcmd'
-27	LOAD_CONST        'TYPE A'
-30	CALL_FUNCTION_1   None
-33	STORE_FAST        'resp'
-
-36	LOAD_FAST         'self'
-39	LOAD_ATTR         'transfercmd'
-42	LOAD_FAST         'cmd'
-45	CALL_FUNCTION_1   None
-48	STORE_FAST        'conn'
-
-51	LOAD_FAST         'conn'
-54	LOAD_ATTR         'makefile'
-57	LOAD_CONST        'rb'
-60	CALL_FUNCTION_1   None
-63	STORE_FAST        'fp'
-
-66	SETUP_FINALLY     '287'
-
-69	SETUP_LOOP        '252'
-
-72	LOAD_FAST         'fp'
-75	LOAD_ATTR         'readline'
-78	LOAD_FAST         'self'
-81	LOAD_ATTR         'maxline'
-84	LOAD_CONST        1
-87	BINARY_ADD        None
-88	CALL_FUNCTION_1   None
-91	STORE_FAST        'line'
-
-94	LOAD_GLOBAL       'len'
-97	LOAD_FAST         'line'
-100	CALL_FUNCTION_1   None
-103	LOAD_FAST         'self'
-106	LOAD_ATTR         'maxline'
-109	COMPARE_OP        '>'
-112	POP_JUMP_IF_FALSE '137'
-
-115	LOAD_GLOBAL       'Error'
-118	LOAD_CONST        'got more than %d bytes'
-121	LOAD_FAST         'self'
-124	LOAD_ATTR         'maxline'
-127	BINARY_MODULO     None
-128	CALL_FUNCTION_1   None
-131	RAISE_VARARGS_1   None
-134	JUMP_FORWARD      '137'
-137_0	COME_FROM         '134'
-
-137	LOAD_FAST         'self'
-140	LOAD_ATTR         'debugging'
-143	LOAD_CONST        2
-146	COMPARE_OP        '>'
-149	POP_JUMP_IF_FALSE '170'
-152	LOAD_CONST        '*retr*'
-155	PRINT_ITEM        None
-156	LOAD_GLOBAL       'repr'
-159	LOAD_FAST         'line'
-162	CALL_FUNCTION_1   None
-165	PRINT_ITEM_CONT   None
-166	PRINT_NEWLINE_CONT None
-167	JUMP_FORWARD      '170'
-170_0	COME_FROM         '167'
-
-170	LOAD_FAST         'line'
-173	POP_JUMP_IF_TRUE  '180'
-
-176	BREAK_LOOP        None
-177	JUMP_FORWARD      '180'
-180_0	COME_FROM         '177'
-
-180	LOAD_FAST         'line'
-183	LOAD_CONST        -2
-186	SLICE+1           None
-187	LOAD_GLOBAL       'CRLF'
-190	COMPARE_OP        '=='
-193	POP_JUMP_IF_FALSE '209'
-
-196	LOAD_FAST         'line'
-199	LOAD_CONST        -2
-202	SLICE+2           None
-203	STORE_FAST        'line'
-206	JUMP_FORWARD      '238'
-
-209	LOAD_FAST         'line'
-212	LOAD_CONST        -1
-215	SLICE+1           None
-216	LOAD_CONST        '\n'
-219	COMPARE_OP        '=='
-222	POP_JUMP_IF_FALSE '238'
-
-225	LOAD_FAST         'line'
-228	LOAD_CONST        -1
-231	SLICE+2           None
-232	STORE_FAST        'line'
-235	JUMP_FORWARD      '238'
-238_0	COME_FROM         '206'
-238_1	COME_FROM         '235'
-
-238	LOAD_FAST         'callback'
-241	LOAD_FAST         'line'
-244	CALL_FUNCTION_1   None
-247	POP_TOP           None
-248	JUMP_BACK         '72'
-251	POP_BLOCK         None
-252_0	COME_FROM         '69'
-
-252	LOAD_GLOBAL       'isinstance'
-255	LOAD_FAST         'conn'
-258	LOAD_GLOBAL       'ssl'
-261	LOAD_ATTR         'SSLSocket'
-264	CALL_FUNCTION_2   None
-267	POP_JUMP_IF_FALSE '283'
-
-270	LOAD_FAST         'conn'
-273	LOAD_ATTR         'unwrap'
-276	CALL_FUNCTION_0   None
-279	POP_TOP           None
-280	JUMP_FORWARD      '283'
-283_0	COME_FROM         '280'
-283	POP_BLOCK         None
-284	LOAD_CONST        None
-287_0	COME_FROM         '66'
-
-287	LOAD_FAST         'fp'
-290	LOAD_ATTR         'close'
-293	CALL_FUNCTION_0   None
-296	POP_TOP           None
-
-297	LOAD_FAST         'conn'
-300	LOAD_ATTR         'close'
-303	CALL_FUNCTION_0   None
-306	POP_TOP           None
-307	END_FINALLY       None
-
-308	LOAD_FAST         'self'
-311	LOAD_ATTR         'voidresp'
-314	CALL_FUNCTION_0   None
-317	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 251
-
-        def storbinary--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'voidcmd'
-6	LOAD_CONST        'TYPE I'
-9	CALL_FUNCTION_1   None
-12	POP_TOP           None
-
-13	LOAD_FAST         'self'
-16	LOAD_ATTR         'transfercmd'
-19	LOAD_FAST         'cmd'
-22	LOAD_FAST         'rest'
-25	CALL_FUNCTION_2   None
-28	STORE_FAST        'conn'
-
-31	SETUP_FINALLY     '133'
-
-34	SETUP_LOOP        '98'
-
-37	LOAD_FAST         'fp'
-40	LOAD_ATTR         'read'
-43	LOAD_FAST         'blocksize'
-46	CALL_FUNCTION_1   None
-49	STORE_FAST        'buf'
-
-52	LOAD_FAST         'buf'
-55	POP_JUMP_IF_TRUE  '62'
-58	BREAK_LOOP        None
-59	JUMP_FORWARD      '62'
-62_0	COME_FROM         '59'
-
-62	LOAD_FAST         'conn'
-65	LOAD_ATTR         'sendall'
-68	LOAD_FAST         'buf'
-71	CALL_FUNCTION_1   None
-74	POP_TOP           None
-
-75	LOAD_FAST         'callback'
-78	POP_JUMP_IF_FALSE '37'
-81	LOAD_FAST         'callback'
-84	LOAD_FAST         'buf'
-87	CALL_FUNCTION_1   None
-90	POP_TOP           None
-91	JUMP_BACK         '37'
-94	JUMP_BACK         '37'
-97	POP_BLOCK         None
-98_0	COME_FROM         '34'
-
-98	LOAD_GLOBAL       'isinstance'
-101	LOAD_FAST         'conn'
-104	LOAD_GLOBAL       'ssl'
-107	LOAD_ATTR         'SSLSocket'
-110	CALL_FUNCTION_2   None
-113	POP_JUMP_IF_FALSE '129'
-
-116	LOAD_FAST         'conn'
-119	LOAD_ATTR         'unwrap'
-122	CALL_FUNCTION_0   None
-125	POP_TOP           None
-126	JUMP_FORWARD      '129'
-129_0	COME_FROM         '126'
-129	POP_BLOCK         None
-130	LOAD_CONST        None
-133_0	COME_FROM         '31'
-
-133	LOAD_FAST         'conn'
-136	LOAD_ATTR         'close'
-139	CALL_FUNCTION_0   None
-142	POP_TOP           None
-143	END_FINALLY       None
-
-144	LOAD_FAST         'self'
-147	LOAD_ATTR         'voidresp'
-150	CALL_FUNCTION_0   None
-153	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 97
-
-        def storlines--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'voidcmd'
-6	LOAD_CONST        'TYPE A'
-9	CALL_FUNCTION_1   None
-12	POP_TOP           None
-
-13	LOAD_FAST         'self'
-16	LOAD_ATTR         'transfercmd'
-19	LOAD_FAST         'cmd'
-22	CALL_FUNCTION_1   None
-25	STORE_FAST        'conn'
-
-28	SETUP_FINALLY     '238'
-
-31	SETUP_LOOP        '203'
-
-34	LOAD_FAST         'fp'
-37	LOAD_ATTR         'readline'
-40	LOAD_FAST         'self'
-43	LOAD_ATTR         'maxline'
-46	LOAD_CONST        1
-49	BINARY_ADD        None
-50	CALL_FUNCTION_1   None
-53	STORE_FAST        'buf'
-
-56	LOAD_GLOBAL       'len'
-59	LOAD_FAST         'buf'
-62	CALL_FUNCTION_1   None
-65	LOAD_FAST         'self'
-68	LOAD_ATTR         'maxline'
-71	COMPARE_OP        '>'
-74	POP_JUMP_IF_FALSE '99'
-
-77	LOAD_GLOBAL       'Error'
-80	LOAD_CONST        'got more than %d bytes'
-83	LOAD_FAST         'self'
-86	LOAD_ATTR         'maxline'
-89	BINARY_MODULO     None
-90	CALL_FUNCTION_1   None
-93	RAISE_VARARGS_1   None
-96	JUMP_FORWARD      '99'
-99_0	COME_FROM         '96'
-
-99	LOAD_FAST         'buf'
-102	POP_JUMP_IF_TRUE  '109'
-105	BREAK_LOOP        None
-106	JUMP_FORWARD      '109'
-109_0	COME_FROM         '106'
-
-109	LOAD_FAST         'buf'
-112	LOAD_CONST        -2
-115	SLICE+1           None
-116	LOAD_GLOBAL       'CRLF'
-119	COMPARE_OP        '!='
-122	POP_JUMP_IF_FALSE '167'
-
-125	LOAD_FAST         'buf'
-128	LOAD_CONST        -1
-131	BINARY_SUBSCR     None
-132	LOAD_GLOBAL       'CRLF'
-135	COMPARE_OP        'in'
-138	POP_JUMP_IF_FALSE '154'
-141	LOAD_FAST         'buf'
-144	LOAD_CONST        -1
-147	SLICE+2           None
-148	STORE_FAST        'buf'
-151	JUMP_FORWARD      '154'
-154_0	COME_FROM         '151'
-
-154	LOAD_FAST         'buf'
-157	LOAD_GLOBAL       'CRLF'
-160	BINARY_ADD        None
-161	STORE_FAST        'buf'
-164	JUMP_FORWARD      '167'
-167_0	COME_FROM         '164'
-
-167	LOAD_FAST         'conn'
-170	LOAD_ATTR         'sendall'
-173	LOAD_FAST         'buf'
-176	CALL_FUNCTION_1   None
-179	POP_TOP           None
-
-180	LOAD_FAST         'callback'
-183	POP_JUMP_IF_FALSE '34'
-186	LOAD_FAST         'callback'
-189	LOAD_FAST         'buf'
-192	CALL_FUNCTION_1   None
-195	POP_TOP           None
-196	JUMP_BACK         '34'
-199	JUMP_BACK         '34'
-202	POP_BLOCK         None
-203_0	COME_FROM         '31'
-
-203	LOAD_GLOBAL       'isinstance'
-206	LOAD_FAST         'conn'
-209	LOAD_GLOBAL       'ssl'
-212	LOAD_ATTR         'SSLSocket'
-215	CALL_FUNCTION_2   None
-218	POP_JUMP_IF_FALSE '234'
-
-221	LOAD_FAST         'conn'
-224	LOAD_ATTR         'unwrap'
-227	CALL_FUNCTION_0   None
-230	POP_TOP           None
-231	JUMP_FORWARD      '234'
-234_0	COME_FROM         '231'
-234	POP_BLOCK         None
-235	LOAD_CONST        None
-238_0	COME_FROM         '28'
-
-238	LOAD_FAST         'conn'
-241	LOAD_ATTR         'close'
-244	CALL_FUNCTION_0   None
-247	POP_TOP           None
-248	END_FINALLY       None
-
-249	LOAD_FAST         'self'
-252	LOAD_ATTR         'voidresp'
-255	CALL_FUNCTION_0   None
-258	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 202
+        def retrbinary(self, cmd, callback, blocksize=8192, rest=None):
+            self.voidcmd('TYPE I')
+            conn = self.transfercmd(cmd, rest)
+            try:
+                while 1:
+                    data = conn.recv(blocksize)
+                    if not data:
+                        break
+                    callback(data)
+
+                if isinstance(conn, ssl.SSLSocket):
+                    conn.unwrap()
+            finally:
+                conn.close()
+
+            return self.voidresp()
+
+        def retrlines(self, cmd, callback=None):
+            if callback is None:
+                callback = print_line
+            resp = self.sendcmd('TYPE A')
+            conn = self.transfercmd(cmd)
+            fp = conn.makefile('rb')
+            try:
+                while 1:
+                    line = fp.readline(self.maxline + 1)
+                    if len(line) > self.maxline:
+                        raise Error('got more than %d bytes' % self.maxline)
+                    if self.debugging > 2:
+                        print '*retr*', repr(line)
+                    if not line:
+                        break
+                    if line[-2:] == CRLF:
+                        line = line[:-2]
+                    elif line[-1:] == '\n':
+                        line = line[:-1]
+                    callback(line)
+
+                if isinstance(conn, ssl.SSLSocket):
+                    conn.unwrap()
+            finally:
+                fp.close()
+                conn.close()
+
+            return self.voidresp()
+
+        def storbinary(self, cmd, fp, blocksize=8192, callback=None, rest=None):
+            self.voidcmd('TYPE I')
+            conn = self.transfercmd(cmd, rest)
+            try:
+                while 1:
+                    buf = fp.read(blocksize)
+                    if not buf:
+                        break
+                    conn.sendall(buf)
+                    if callback:
+                        callback(buf)
+
+                if isinstance(conn, ssl.SSLSocket):
+                    conn.unwrap()
+            finally:
+                conn.close()
+
+            return self.voidresp()
+
+        def storlines(self, cmd, fp, callback=None):
+            self.voidcmd('TYPE A')
+            conn = self.transfercmd(cmd)
+            try:
+                while 1:
+                    buf = fp.readline(self.maxline + 1)
+                    if len(buf) > self.maxline:
+                        raise Error('got more than %d bytes' % self.maxline)
+                    if not buf:
+                        break
+                    if buf[-2:] != CRLF:
+                        if buf[-1] in CRLF:
+                            buf = buf[:-1]
+                        buf = buf + CRLF
+                    conn.sendall(buf)
+                    if callback:
+                        callback(buf)
+
+                if isinstance(conn, ssl.SSLSocket):
+                    conn.unwrap()
+            finally:
+                conn.close()
+
+            return self.voidresp()
 
 
     __all__.append('FTP_TLS')
@@ -1386,7 +699,7 @@ def print_line(line):
     print line
 
 
-def ftpcp(source, sourcename, target, targetname = '', type = 'I'):
+def ftpcp(source, sourcename, target, targetname='', type='I'):
     if not targetname:
         targetname = sourcename
     type = 'TYPE ' + type
@@ -1409,380 +722,73 @@ class Netrc():
     __defpasswd = None
     __defacct = None
 
-    def __init__--- This code section failed: ---
+    def __init__(self, filename=None):
+        if filename is None:
+            if 'HOME' in os.environ:
+                filename = os.path.join(os.environ['HOME'], '.netrc')
+            else:
+                raise IOError, 'specify file to load or set $HOME'
+        self.__hosts = {}
+        self.__macros = {}
+        fp = open(filename, 'r')
+        in_macro = 0
+        while 1:
+            line = fp.readline(self.maxline + 1)
+            if len(line) > self.maxline:
+                raise Error('got more than %d bytes' % self.maxline)
+            if not line:
+                break
+            if in_macro and line.strip():
+                macro_lines.append(line)
+                continue
+            elif in_macro:
+                self.__macros[macro_name] = tuple(macro_lines)
+                in_macro = 0
+            words = line.split()
+            host = user = passwd = acct = None
+            default = 0
+            i = 0
+            while i < len(words):
+                w1 = words[i]
+                if i + 1 < len(words):
+                    w2 = words[i + 1]
+                else:
+                    w2 = None
+                if w1 == 'default':
+                    default = 1
+                elif w1 == 'machine' and w2:
+                    host = w2.lower()
+                    i = i + 1
+                elif w1 == 'login' and w2:
+                    user = w2
+                    i = i + 1
+                elif w1 == 'password' and w2:
+                    passwd = w2
+                    i = i + 1
+                elif w1 == 'account' and w2:
+                    acct = w2
+                    i = i + 1
+                elif w1 == 'macdef' and w2:
+                    macro_name = w2
+                    macro_lines = []
+                    in_macro = 1
+                    break
+                i = i + 1
 
-0	LOAD_FAST         'filename'
-3	LOAD_CONST        None
-6	COMPARE_OP        'is'
-9	POP_JUMP_IF_FALSE '70'
+            if default:
+                self.__defuser = user or self.__defuser
+                self.__defpasswd = passwd or self.__defpasswd
+                self.__defacct = acct or self.__defacct
+            if host:
+                if host in self.__hosts:
+                    ouser, opasswd, oacct = self.__hosts[host]
+                    user = user or ouser
+                    passwd = passwd or opasswd
+                    acct = acct or oacct
+                self.__hosts[host] = (user, passwd, acct)
 
-12	LOAD_CONST        'HOME'
-15	LOAD_GLOBAL       'os'
-18	LOAD_ATTR         'environ'
-21	COMPARE_OP        'in'
-24	POP_JUMP_IF_FALSE '58'
-
-27	LOAD_GLOBAL       'os'
-30	LOAD_ATTR         'path'
-33	LOAD_ATTR         'join'
-36	LOAD_GLOBAL       'os'
-39	LOAD_ATTR         'environ'
-42	LOAD_CONST        'HOME'
-45	BINARY_SUBSCR     None
-
-46	LOAD_CONST        '.netrc'
-49	CALL_FUNCTION_2   None
-52	STORE_FAST        'filename'
-55	JUMP_ABSOLUTE     '70'
-
-58	LOAD_GLOBAL       'IOError'
-
-61	LOAD_CONST        'specify file to load or set $HOME'
-64	RAISE_VARARGS_2   None
-67	JUMP_FORWARD      '70'
-70_0	COME_FROM         '67'
-
-70	BUILD_MAP         None
-73	LOAD_FAST         'self'
-76	STORE_ATTR        '__hosts'
-
-79	BUILD_MAP         None
-82	LOAD_FAST         'self'
-85	STORE_ATTR        '__macros'
-
-88	LOAD_GLOBAL       'open'
-91	LOAD_FAST         'filename'
-94	LOAD_CONST        'r'
-97	CALL_FUNCTION_2   None
-100	STORE_FAST        'fp'
-
-103	LOAD_CONST        0
-106	STORE_FAST        'in_macro'
-
-109	SETUP_LOOP        '779'
-
-112	LOAD_FAST         'fp'
-115	LOAD_ATTR         'readline'
-118	LOAD_FAST         'self'
-121	LOAD_ATTR         'maxline'
-124	LOAD_CONST        1
-127	BINARY_ADD        None
-128	CALL_FUNCTION_1   None
-131	STORE_FAST        'line'
-
-134	LOAD_GLOBAL       'len'
-137	LOAD_FAST         'line'
-140	CALL_FUNCTION_1   None
-143	LOAD_FAST         'self'
-146	LOAD_ATTR         'maxline'
-149	COMPARE_OP        '>'
-152	POP_JUMP_IF_FALSE '177'
-
-155	LOAD_GLOBAL       'Error'
-158	LOAD_CONST        'got more than %d bytes'
-161	LOAD_FAST         'self'
-164	LOAD_ATTR         'maxline'
-167	BINARY_MODULO     None
-168	CALL_FUNCTION_1   None
-171	RAISE_VARARGS_1   None
-174	JUMP_FORWARD      '177'
-177_0	COME_FROM         '174'
-
-177	LOAD_FAST         'line'
-180	POP_JUMP_IF_TRUE  '187'
-183	BREAK_LOOP        None
-184	JUMP_FORWARD      '187'
-187_0	COME_FROM         '184'
-
-187	LOAD_FAST         'in_macro'
-190	POP_JUMP_IF_FALSE '224'
-193	LOAD_FAST         'line'
-196	LOAD_ATTR         'strip'
-199	CALL_FUNCTION_0   None
-202_0	COME_FROM         '190'
-202	POP_JUMP_IF_FALSE '224'
-
-205	LOAD_FAST         'macro_lines'
-208	LOAD_ATTR         'append'
-211	LOAD_FAST         'line'
-214	CALL_FUNCTION_1   None
-217	POP_TOP           None
-
-218	CONTINUE          '112'
-221	JUMP_FORWARD      '258'
-
-224	LOAD_FAST         'in_macro'
-227	POP_JUMP_IF_FALSE '258'
-
-230	LOAD_GLOBAL       'tuple'
-233	LOAD_FAST         'macro_lines'
-236	CALL_FUNCTION_1   None
-239	LOAD_FAST         'self'
-242	LOAD_ATTR         '__macros'
-245	LOAD_FAST         'macro_name'
-248	STORE_SUBSCR      None
-
-249	LOAD_CONST        0
-252	STORE_FAST        'in_macro'
-255	JUMP_FORWARD      '258'
-258_0	COME_FROM         '221'
-258_1	COME_FROM         '255'
-
-258	LOAD_FAST         'line'
-261	LOAD_ATTR         'split'
-264	CALL_FUNCTION_0   None
-267	STORE_FAST        'words'
-
-270	LOAD_CONST        None
-273	DUP_TOP           None
-274	STORE_FAST        'host'
-277	DUP_TOP           None
-278	STORE_FAST        'user'
-281	DUP_TOP           None
-282	STORE_FAST        'passwd'
-285	STORE_FAST        'acct'
-
-288	LOAD_CONST        0
-291	STORE_FAST        'default'
-
-294	LOAD_CONST        0
-297	STORE_FAST        'i'
-
-300	SETUP_LOOP        '605'
-303	LOAD_FAST         'i'
-306	LOAD_GLOBAL       'len'
-309	LOAD_FAST         'words'
-312	CALL_FUNCTION_1   None
-315	COMPARE_OP        '<'
-318	POP_JUMP_IF_FALSE '604'
-
-321	LOAD_FAST         'words'
-324	LOAD_FAST         'i'
-327	BINARY_SUBSCR     None
-328	STORE_FAST        'w1'
-
-331	LOAD_FAST         'i'
-334	LOAD_CONST        1
-337	BINARY_ADD        None
-338	LOAD_GLOBAL       'len'
-341	LOAD_FAST         'words'
-344	CALL_FUNCTION_1   None
-347	COMPARE_OP        '<'
-350	POP_JUMP_IF_FALSE '370'
-
-353	LOAD_FAST         'words'
-356	LOAD_FAST         'i'
-359	LOAD_CONST        1
-362	BINARY_ADD        None
-363	BINARY_SUBSCR     None
-364	STORE_FAST        'w2'
-367	JUMP_FORWARD      '376'
-
-370	LOAD_CONST        None
-373	STORE_FAST        'w2'
-376_0	COME_FROM         '367'
-
-376	LOAD_FAST         'w1'
-379	LOAD_CONST        'default'
-382	COMPARE_OP        '=='
-385	POP_JUMP_IF_FALSE '397'
-
-388	LOAD_CONST        1
-391	STORE_FAST        'default'
-394	JUMP_FORWARD      '591'
-
-397	LOAD_FAST         'w1'
-400	LOAD_CONST        'machine'
-403	COMPARE_OP        '=='
-406	POP_JUMP_IF_FALSE '440'
-409	LOAD_FAST         'w2'
-412_0	COME_FROM         '406'
-412	POP_JUMP_IF_FALSE '440'
-
-415	LOAD_FAST         'w2'
-418	LOAD_ATTR         'lower'
-421	CALL_FUNCTION_0   None
-424	STORE_FAST        'host'
-
-427	LOAD_FAST         'i'
-430	LOAD_CONST        1
-433	BINARY_ADD        None
-434	STORE_FAST        'i'
-437	JUMP_FORWARD      '591'
-
-440	LOAD_FAST         'w1'
-443	LOAD_CONST        'login'
-446	COMPARE_OP        '=='
-449	POP_JUMP_IF_FALSE '477'
-452	LOAD_FAST         'w2'
-455_0	COME_FROM         '449'
-455	POP_JUMP_IF_FALSE '477'
-
-458	LOAD_FAST         'w2'
-461	STORE_FAST        'user'
-
-464	LOAD_FAST         'i'
-467	LOAD_CONST        1
-470	BINARY_ADD        None
-471	STORE_FAST        'i'
-474	JUMP_FORWARD      '591'
-
-477	LOAD_FAST         'w1'
-480	LOAD_CONST        'password'
-483	COMPARE_OP        '=='
-486	POP_JUMP_IF_FALSE '514'
-489	LOAD_FAST         'w2'
-492_0	COME_FROM         '486'
-492	POP_JUMP_IF_FALSE '514'
-
-495	LOAD_FAST         'w2'
-498	STORE_FAST        'passwd'
-
-501	LOAD_FAST         'i'
-504	LOAD_CONST        1
-507	BINARY_ADD        None
-508	STORE_FAST        'i'
-511	JUMP_FORWARD      '591'
-
-514	LOAD_FAST         'w1'
-517	LOAD_CONST        'account'
-520	COMPARE_OP        '=='
-523	POP_JUMP_IF_FALSE '551'
-526	LOAD_FAST         'w2'
-529_0	COME_FROM         '523'
-529	POP_JUMP_IF_FALSE '551'
-
-532	LOAD_FAST         'w2'
-535	STORE_FAST        'acct'
-
-538	LOAD_FAST         'i'
-541	LOAD_CONST        1
-544	BINARY_ADD        None
-545	STORE_FAST        'i'
-548	JUMP_FORWARD      '591'
-
-551	LOAD_FAST         'w1'
-554	LOAD_CONST        'macdef'
-557	COMPARE_OP        '=='
-560	POP_JUMP_IF_FALSE '591'
-563	LOAD_FAST         'w2'
-566_0	COME_FROM         '560'
-566	POP_JUMP_IF_FALSE '591'
-
-569	LOAD_FAST         'w2'
-572	STORE_FAST        'macro_name'
-
-575	BUILD_LIST_0      None
-578	STORE_FAST        'macro_lines'
-
-581	LOAD_CONST        1
-584	STORE_FAST        'in_macro'
-
-587	BREAK_LOOP        None
-588	JUMP_FORWARD      '591'
-591_0	COME_FROM         '394'
-591_1	COME_FROM         '437'
-591_2	COME_FROM         '474'
-591_3	COME_FROM         '511'
-591_4	COME_FROM         '548'
-591_5	COME_FROM         '588'
-
-591	LOAD_FAST         'i'
-594	LOAD_CONST        1
-597	BINARY_ADD        None
-598	STORE_FAST        'i'
-601	JUMP_BACK         '303'
-604	POP_BLOCK         None
-605_0	COME_FROM         '300'
-
-605	LOAD_FAST         'default'
-608	POP_JUMP_IF_FALSE '668'
-
-611	LOAD_FAST         'user'
-614	JUMP_IF_TRUE_OR_POP '623'
-617	LOAD_FAST         'self'
-620	LOAD_ATTR         '__defuser'
-623_0	COME_FROM         '614'
-623	LOAD_FAST         'self'
-626	STORE_ATTR        '__defuser'
-
-629	LOAD_FAST         'passwd'
-632	JUMP_IF_TRUE_OR_POP '641'
-635	LOAD_FAST         'self'
-638	LOAD_ATTR         '__defpasswd'
-641_0	COME_FROM         '632'
-641	LOAD_FAST         'self'
-644	STORE_ATTR        '__defpasswd'
-
-647	LOAD_FAST         'acct'
-650	JUMP_IF_TRUE_OR_POP '659'
-653	LOAD_FAST         'self'
-656	LOAD_ATTR         '__defacct'
-659_0	COME_FROM         '650'
-659	LOAD_FAST         'self'
-662	STORE_ATTR        '__defacct'
-665	JUMP_FORWARD      '668'
-668_0	COME_FROM         '665'
-
-668	LOAD_FAST         'host'
-671	POP_JUMP_IF_FALSE '112'
-
-674	LOAD_FAST         'host'
-677	LOAD_FAST         'self'
-680	LOAD_ATTR         '__hosts'
-683	COMPARE_OP        'in'
-686	POP_JUMP_IF_FALSE '750'
-
-689	LOAD_FAST         'self'
-692	LOAD_ATTR         '__hosts'
-695	LOAD_FAST         'host'
-698	BINARY_SUBSCR     None
-699	UNPACK_SEQUENCE_3 None
-702	STORE_FAST        'ouser'
-705	STORE_FAST        'opasswd'
-708	STORE_FAST        'oacct'
-
-711	LOAD_FAST         'user'
-714	JUMP_IF_TRUE_OR_POP '720'
-717	LOAD_FAST         'ouser'
-720_0	COME_FROM         '714'
-720	STORE_FAST        'user'
-
-723	LOAD_FAST         'passwd'
-726	JUMP_IF_TRUE_OR_POP '732'
-729	LOAD_FAST         'opasswd'
-732_0	COME_FROM         '726'
-732	STORE_FAST        'passwd'
-
-735	LOAD_FAST         'acct'
-738	JUMP_IF_TRUE_OR_POP '744'
-741	LOAD_FAST         'oacct'
-744_0	COME_FROM         '738'
-744	STORE_FAST        'acct'
-747	JUMP_FORWARD      '750'
-750_0	COME_FROM         '747'
-
-750	LOAD_FAST         'user'
-753	LOAD_FAST         'passwd'
-756	LOAD_FAST         'acct'
-759	BUILD_TUPLE_3     None
-762	LOAD_FAST         'self'
-765	LOAD_ATTR         '__hosts'
-768	LOAD_FAST         'host'
-771	STORE_SUBSCR      None
-772	JUMP_BACK         '112'
-775	JUMP_BACK         '112'
-778	POP_BLOCK         None
-779_0	COME_FROM         '109'
-
-779	LOAD_FAST         'fp'
-782	LOAD_ATTR         'close'
-785	CALL_FUNCTION_0   None
-788	POP_TOP           None
-789	LOAD_CONST        None
-792	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 778
+        fp.close()
+        return
 
     def get_hosts(self):
         return self.__hosts.keys()
@@ -1836,15 +842,14 @@ def test():
     for file in sys.argv[2:]:
         if file[:2] == '-l':
             ftp.dir(file[2:])
-        elif file[:2] == '-d':
+        if file[:2] == '-d':
             cmd = 'CWD'
             if file[2:]:
                 cmd = cmd + ' ' + file[2:]
             resp = ftp.sendcmd(cmd)
-        elif file == '-p':
+        if file == '-p':
             ftp.set_pasv(not ftp.passiveserver)
-        else:
-            ftp.retrbinary('RETR ' + file, sys.stdout.write, 1024)
+        ftp.retrbinary('RETR ' + file, sys.stdout.write, 1024)
 
     ftp.quit()
     return

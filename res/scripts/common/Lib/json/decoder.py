@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/json/decoder.py
 import re
 import sys
@@ -12,8 +13,8 @@ __all__ = ['JSONDecoder']
 FLAGS = re.VERBOSE | re.MULTILINE | re.DOTALL
 
 def _floatconstants():
-    nan, = struct.unpack('>d', '\x7f\xf8\x00\x00\x00\x00\x00\x00')
-    inf, = struct.unpack('>d', '\x7f\xf0\x00\x00\x00\x00\x00\x00')
+    nan = struct.unpack('>d', '\x7f\xf8\x00\x00\x00\x00\x00\x00')
+    inf = struct.unpack('>d', '\x7f\xf0\x00\x00\x00\x00\x00\x00')
     return (nan, inf, -inf)
 
 
@@ -28,7 +29,7 @@ def linecol(doc, pos):
     return (lineno, colno)
 
 
-def errmsg(msg, doc, pos, end = None):
+def errmsg(msg, doc, pos, end=None):
     lineno, colno = linecol(doc, pos)
     if end is None:
         fmt = '{0}: line {1} column {2} (char {3})'
@@ -65,331 +66,63 @@ def _decode_uXXXX(s, pos):
     raise ValueError(errmsg(msg, s, pos))
 
 
-def py_scanstring--- This code section failed: ---
+def py_scanstring(s, end, encoding=None, strict=True, _b=BACKSLASH, _m=STRINGCHUNK.match):
+    if encoding is None:
+        encoding = DEFAULT_ENCODING
+    chunks = []
+    _append = chunks.append
+    begin = end - 1
+    while 1:
+        chunk = _m(s, end)
+        if chunk is None:
+            raise ValueError(errmsg('Unterminated string starting at', s, begin))
+        end = chunk.end()
+        content, terminator = chunk.groups()
+        if content:
+            if not isinstance(content, unicode):
+                content = unicode(content, encoding)
+            _append(content)
+        if terminator == '"':
+            break
+        elif terminator != '\\':
+            if strict:
+                msg = 'Invalid control character {0!r} at'.format(terminator)
+                raise ValueError(errmsg(msg, s, end))
+            else:
+                _append(terminator)
+                continue
+        try:
+            esc = s[end]
+        except IndexError:
+            raise ValueError(errmsg('Unterminated string starting at', s, begin))
 
-0	LOAD_FAST         'encoding'
-3	LOAD_CONST        None
-6	COMPARE_OP        'is'
-9	POP_JUMP_IF_FALSE '21'
+        if esc != 'u':
+            try:
+                char = _b[esc]
+            except KeyError:
+                msg = 'Invalid \\escape: ' + repr(esc)
+                raise ValueError(errmsg(msg, s, end))
 
-12	LOAD_GLOBAL       'DEFAULT_ENCODING'
-15	STORE_FAST        'encoding'
-18	JUMP_FORWARD      '21'
-21_0	COME_FROM         '18'
+            end += 1
+        else:
+            uni = _decode_uXXXX(s, end)
+            end += 5
+            if sys.maxunicode > 65535 and 55296 <= uni <= 56319 and s[end:end + 2] == '\\u':
+                uni2 = _decode_uXXXX(s, end + 1)
+                if 56320 <= uni2 <= 57343:
+                    uni = 65536 + (uni - 55296 << 10 | uni2 - 56320)
+                    end += 6
+            char = unichr(uni)
+        _append(char)
 
-21	BUILD_LIST_0      None
-24	STORE_FAST        'chunks'
-
-27	LOAD_FAST         'chunks'
-30	LOAD_ATTR         'append'
-33	STORE_FAST        '_append'
-
-36	LOAD_FAST         'end'
-39	LOAD_CONST        1
-42	BINARY_SUBTRACT   None
-43	STORE_FAST        'begin'
-
-46	SETUP_LOOP        '640'
-
-49	LOAD_FAST         '_m'
-52	LOAD_FAST         's'
-55	LOAD_FAST         'end'
-58	CALL_FUNCTION_2   None
-61	STORE_FAST        'chunk'
-
-64	LOAD_FAST         'chunk'
-67	LOAD_CONST        None
-70	COMPARE_OP        'is'
-73	POP_JUMP_IF_FALSE '103'
-
-76	LOAD_GLOBAL       'ValueError'
-
-79	LOAD_GLOBAL       'errmsg'
-82	LOAD_CONST        'Unterminated string starting at'
-85	LOAD_FAST         's'
-88	LOAD_FAST         'begin'
-91	CALL_FUNCTION_3   None
-94	CALL_FUNCTION_1   None
-97	RAISE_VARARGS_1   None
-100	JUMP_FORWARD      '103'
-103_0	COME_FROM         '100'
-
-103	LOAD_FAST         'chunk'
-106	LOAD_ATTR         'end'
-109	CALL_FUNCTION_0   None
-112	STORE_FAST        'end'
-
-115	LOAD_FAST         'chunk'
-118	LOAD_ATTR         'groups'
-121	CALL_FUNCTION_0   None
-124	UNPACK_SEQUENCE_2 None
-127	STORE_FAST        'content'
-130	STORE_FAST        'terminator'
-
-133	LOAD_FAST         'content'
-136	POP_JUMP_IF_FALSE '185'
-
-139	LOAD_GLOBAL       'isinstance'
-142	LOAD_FAST         'content'
-145	LOAD_GLOBAL       'unicode'
-148	CALL_FUNCTION_2   None
-151	POP_JUMP_IF_TRUE  '172'
-
-154	LOAD_GLOBAL       'unicode'
-157	LOAD_FAST         'content'
-160	LOAD_FAST         'encoding'
-163	CALL_FUNCTION_2   None
-166	STORE_FAST        'content'
-169	JUMP_FORWARD      '172'
-172_0	COME_FROM         '169'
-
-172	LOAD_FAST         '_append'
-175	LOAD_FAST         'content'
-178	CALL_FUNCTION_1   None
-181	POP_TOP           None
-182	JUMP_FORWARD      '185'
-185_0	COME_FROM         '182'
-
-185	LOAD_FAST         'terminator'
-188	LOAD_CONST        '"'
-191	COMPARE_OP        '=='
-194	POP_JUMP_IF_FALSE '201'
-
-197	BREAK_LOOP        None
-198	JUMP_FORWARD      '277'
-
-201	LOAD_FAST         'terminator'
-204	LOAD_CONST        '\\'
-207	COMPARE_OP        '!='
-210	POP_JUMP_IF_FALSE '277'
-
-213	LOAD_FAST         'strict'
-216	POP_JUMP_IF_FALSE '261'
-
-219	LOAD_CONST        'Invalid control character {0!r} at'
-222	LOAD_ATTR         'format'
-225	LOAD_FAST         'terminator'
-228	CALL_FUNCTION_1   None
-231	STORE_FAST        'msg'
-
-234	LOAD_GLOBAL       'ValueError'
-237	LOAD_GLOBAL       'errmsg'
-240	LOAD_FAST         'msg'
-243	LOAD_FAST         's'
-246	LOAD_FAST         'end'
-249	CALL_FUNCTION_3   None
-252	CALL_FUNCTION_1   None
-255	RAISE_VARARGS_1   None
-258	JUMP_ABSOLUTE     '277'
-
-261	LOAD_FAST         '_append'
-264	LOAD_FAST         'terminator'
-267	CALL_FUNCTION_1   None
-270	POP_TOP           None
-
-271	CONTINUE          '49'
-274	JUMP_FORWARD      '277'
-277_0	COME_FROM         '198'
-277_1	COME_FROM         '274'
-
-277	SETUP_EXCEPT      '294'
-
-280	LOAD_FAST         's'
-283	LOAD_FAST         'end'
-286	BINARY_SUBSCR     None
-287	STORE_FAST        'esc'
-290	POP_BLOCK         None
-291	JUMP_FORWARD      '335'
-294_0	COME_FROM         '277'
-
-294	DUP_TOP           None
-295	LOAD_GLOBAL       'IndexError'
-298	COMPARE_OP        'exception match'
-301	POP_JUMP_IF_FALSE '334'
-304	POP_TOP           None
-305	POP_TOP           None
-306	POP_TOP           None
-
-307	LOAD_GLOBAL       'ValueError'
-
-310	LOAD_GLOBAL       'errmsg'
-313	LOAD_CONST        'Unterminated string starting at'
-316	LOAD_FAST         's'
-319	LOAD_FAST         'begin'
-322	CALL_FUNCTION_3   None
-325	CALL_FUNCTION_1   None
-328	RAISE_VARARGS_1   None
-331	JUMP_FORWARD      '335'
-334	END_FINALLY       None
-335_0	COME_FROM         '291'
-335_1	COME_FROM         '334'
-
-335	LOAD_FAST         'esc'
-338	LOAD_CONST        'u'
-341	COMPARE_OP        '!='
-344	POP_JUMP_IF_FALSE '434'
-
-347	SETUP_EXCEPT      '364'
-
-350	LOAD_FAST         '_b'
-353	LOAD_FAST         'esc'
-356	BINARY_SUBSCR     None
-357	STORE_FAST        'char'
-360	POP_BLOCK         None
-361	JUMP_FORWARD      '421'
-364_0	COME_FROM         '347'
-
-364	DUP_TOP           None
-365	LOAD_GLOBAL       'KeyError'
-368	COMPARE_OP        'exception match'
-371	POP_JUMP_IF_FALSE '420'
-374	POP_TOP           None
-375	POP_TOP           None
-376	POP_TOP           None
-
-377	LOAD_CONST        'Invalid \\escape: '
-380	LOAD_GLOBAL       'repr'
-383	LOAD_FAST         'esc'
-386	CALL_FUNCTION_1   None
-389	BINARY_ADD        None
-390	STORE_FAST        'msg'
-
-393	LOAD_GLOBAL       'ValueError'
-396	LOAD_GLOBAL       'errmsg'
-399	LOAD_FAST         'msg'
-402	LOAD_FAST         's'
-405	LOAD_FAST         'end'
-408	CALL_FUNCTION_3   None
-411	CALL_FUNCTION_1   None
-414	RAISE_VARARGS_1   None
-417	JUMP_FORWARD      '421'
-420	END_FINALLY       None
-421_0	COME_FROM         '361'
-421_1	COME_FROM         '420'
-
-421	LOAD_FAST         'end'
-424	LOAD_CONST        1
-427	INPLACE_ADD       None
-428	STORE_FAST        'end'
-431	JUMP_FORWARD      '626'
-
-434	LOAD_GLOBAL       '_decode_uXXXX'
-437	LOAD_FAST         's'
-440	LOAD_FAST         'end'
-443	CALL_FUNCTION_2   None
-446	STORE_FAST        'uni'
-
-449	LOAD_FAST         'end'
-452	LOAD_CONST        5
-455	INPLACE_ADD       None
-456	STORE_FAST        'end'
-
-459	LOAD_GLOBAL       'sys'
-462	LOAD_ATTR         'maxunicode'
-465	LOAD_CONST        65535
-468	COMPARE_OP        '>'
-471	POP_JUMP_IF_FALSE '614'
-
-474	LOAD_CONST        55296
-477	LOAD_FAST         'uni'
-480	DUP_TOP           None
-481	ROT_THREE         None
-482	COMPARE_OP        '<='
-485	JUMP_IF_FALSE_OR_POP '497'
-488	LOAD_CONST        56319
-491	COMPARE_OP        '<='
-494	JUMP_FORWARD      '499'
-497_0	COME_FROM         '485'
-497	ROT_TWO           None
-498	POP_TOP           None
-499_0	COME_FROM         '494'
-499	POP_JUMP_IF_FALSE '614'
-502	LOAD_FAST         's'
-505	LOAD_FAST         'end'
-508	LOAD_FAST         'end'
-511	LOAD_CONST        2
-514	BINARY_ADD        None
-515	SLICE+3           None
-516	LOAD_CONST        '\\u'
-519	COMPARE_OP        '=='
-522_0	COME_FROM         '471'
-522_1	COME_FROM         '499'
-522	POP_JUMP_IF_FALSE '614'
-
-525	LOAD_GLOBAL       '_decode_uXXXX'
-528	LOAD_FAST         's'
-531	LOAD_FAST         'end'
-534	LOAD_CONST        1
-537	BINARY_ADD        None
-538	CALL_FUNCTION_2   None
-541	STORE_FAST        'uni2'
-
-544	LOAD_CONST        56320
-547	LOAD_FAST         'uni2'
-550	DUP_TOP           None
-551	ROT_THREE         None
-552	COMPARE_OP        '<='
-555	JUMP_IF_FALSE_OR_POP '567'
-558	LOAD_CONST        57343
-561	COMPARE_OP        '<='
-564	JUMP_FORWARD      '569'
-567_0	COME_FROM         '555'
-567	ROT_TWO           None
-568	POP_TOP           None
-569_0	COME_FROM         '564'
-569	POP_JUMP_IF_FALSE '614'
-
-572	LOAD_CONST        65536
-575	LOAD_FAST         'uni'
-578	LOAD_CONST        55296
-581	BINARY_SUBTRACT   None
-582	LOAD_CONST        10
-585	BINARY_LSHIFT     None
-586	LOAD_FAST         'uni2'
-589	LOAD_CONST        56320
-592	BINARY_SUBTRACT   None
-593	BINARY_OR         None
-594	BINARY_ADD        None
-595	STORE_FAST        'uni'
-
-598	LOAD_FAST         'end'
-601	LOAD_CONST        6
-604	INPLACE_ADD       None
-605	STORE_FAST        'end'
-608	JUMP_ABSOLUTE     '614'
-611	JUMP_FORWARD      '614'
-614_0	COME_FROM         '611'
-
-614	LOAD_GLOBAL       'unichr'
-617	LOAD_FAST         'uni'
-620	CALL_FUNCTION_1   None
-623	STORE_FAST        'char'
-626_0	COME_FROM         '431'
-
-626	LOAD_FAST         '_append'
-629	LOAD_FAST         'char'
-632	CALL_FUNCTION_1   None
-635	POP_TOP           None
-636	JUMP_BACK         '49'
-639	POP_BLOCK         None
-640_0	COME_FROM         '46'
-
-640	LOAD_CONST        u''
-643	LOAD_ATTR         'join'
-646	LOAD_FAST         'chunks'
-649	CALL_FUNCTION_1   None
-652	LOAD_FAST         'end'
-655	BUILD_TUPLE_2     None
-658	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 639
+    return (u''.join(chunks), end)
 
 
 scanstring = c_scanstring or py_scanstring
 WHITESPACE = re.compile('[ \\t\\n\\r]*', FLAGS)
 WHITESPACE_STR = ' \t\n\r'
 
-def JSONObject(s_and_end, encoding, strict, scan_once, object_hook, object_pairs_hook, _w = WHITESPACE.match, _ws = WHITESPACE_STR):
+def JSONObject(s_and_end, encoding, strict, scan_once, object_hook, object_pairs_hook, _w=WHITESPACE.match, _ws=WHITESPACE_STR):
     s, end = s_and_end
     pairs = []
     pairs_append = pairs.append
@@ -468,7 +201,7 @@ def JSONObject(s_and_end, encoding, strict, scan_once, object_hook, object_pairs
         return (pairs, end)
 
 
-def JSONArray(s_and_end, scan_once, _w = WHITESPACE.match, _ws = WHITESPACE_STR):
+def JSONArray(s_and_end, scan_once, _w=WHITESPACE.match, _ws=WHITESPACE_STR):
     s, end = s_and_end
     values = []
     nextchar = s[end:end + 1]
@@ -507,7 +240,7 @@ def JSONArray(s_and_end, scan_once, _w = WHITESPACE.match, _ws = WHITESPACE_STR)
 
 class JSONDecoder(object):
 
-    def __init__(self, encoding = None, object_hook = None, parse_float = None, parse_int = None, parse_constant = None, strict = True, object_pairs_hook = None):
+    def __init__(self, encoding=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, strict=True, object_pairs_hook=None):
         self.encoding = encoding
         self.object_hook = object_hook
         self.object_pairs_hook = object_pairs_hook
@@ -520,14 +253,14 @@ class JSONDecoder(object):
         self.parse_string = scanstring
         self.scan_once = scanner.make_scanner(self)
 
-    def decode(self, s, _w = WHITESPACE.match):
+    def decode(self, s, _w=WHITESPACE.match):
         obj, end = self.raw_decode(s, idx=_w(s, 0).end())
         end = _w(s, end).end()
         if end != len(s):
             raise ValueError(errmsg('Extra data', s, end, len(s)))
         return obj
 
-    def raw_decode(self, s, idx = 0):
+    def raw_decode(self, s, idx=0):
         try:
             obj, end = self.scan_once(s, idx)
         except StopIteration:

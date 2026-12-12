@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/idlelib/run.py
 import sys
 import linecache
@@ -19,7 +20,7 @@ import __main__
 LOCALHOST = '127.0.0.1'
 import warnings
 
-def idle_showwarning_subproc(message, category, filename, lineno, file = None, line = None):
+def idle_showwarning_subproc(message, category, filename, lineno, file=None, line=None):
     if file is None:
         file = sys.stderr
     try:
@@ -49,264 +50,57 @@ exit_now = False
 quitting = False
 interruptable = False
 
-def main--- This code section failed: ---
+def main(del_exitfunc=False):
+    global no_exitfunc
+    global exit_now
+    global quitting
+    no_exitfunc = del_exitfunc
+    try:
+        port = int(sys.argv[-1])
+    except:
+        print >> sys.stderr, 'IDLE Subprocess: no IP port passed in sys.argv.'
+        return
 
-0	LOAD_FAST         'del_exitfunc'
-3	STORE_GLOBAL      'no_exitfunc'
+    capture_warnings(True)
+    sys.argv[:] = ['']
+    sockthread = threading.Thread(target=manage_socket, name='SockThread', args=((LOCALHOST, port),))
+    sockthread.setDaemon(True)
+    sockthread.start()
+    while 1:
+        try:
+            if exit_now:
+                try:
+                    exit()
+                except KeyboardInterrupt:
+                    continue
 
-6	SETUP_EXCEPT      '32'
+            try:
+                seq, request = rpc.request_queue.get(block=True, timeout=0.05)
+            except Queue.Empty:
+                continue
 
-9	LOAD_GLOBAL       'int'
-12	LOAD_GLOBAL       'sys'
-15	LOAD_ATTR         'argv'
-18	LOAD_CONST        -1
-21	BINARY_SUBSCR     None
-22	CALL_FUNCTION_1   None
-25	STORE_FAST        'port'
-28	POP_BLOCK         None
-29	JUMP_FORWARD      '53'
-32_0	COME_FROM         '6'
+            method, args, kwargs = request
+            ret = method(*args, **kwargs)
+            rpc.response_queue.put((seq, ret))
+        except KeyboardInterrupt:
+            if quitting:
+                exit_now = True
+            continue
+        except SystemExit:
+            capture_warnings(False)
+            raise
+        except:
+            type, value, tb = sys.exc_info()
+            try:
+                print_exception()
+                rpc.response_queue.put((seq, None))
+            except:
+                traceback.print_exception(type, value, tb, file=sys.__stderr__)
+                exit()
+            else:
+                continue
 
-32	POP_TOP           None
-33	POP_TOP           None
-34	POP_TOP           None
-
-35	LOAD_GLOBAL       'sys'
-38	LOAD_ATTR         'stderr'
-41	DUP_TOP           None
-42	LOAD_CONST        'IDLE Subprocess: no IP port passed in sys.argv.'
-45	ROT_TWO           None
-46	PRINT_ITEM_TO     None
-47	PRINT_NEWLINE_TO  None
-
-48	LOAD_CONST        None
-51	RETURN_VALUE      None
-52	END_FINALLY       None
-53_0	COME_FROM         '29'
-53_1	COME_FROM         '52'
-
-53	LOAD_GLOBAL       'capture_warnings'
-56	LOAD_GLOBAL       'True'
-59	CALL_FUNCTION_1   None
-62	POP_TOP           None
-
-63	LOAD_CONST        ''
-66	BUILD_LIST_1      None
-69	LOAD_GLOBAL       'sys'
-72	LOAD_ATTR         'argv'
-75	STORE_SLICE+0     None
-
-76	LOAD_GLOBAL       'threading'
-79	LOAD_ATTR         'Thread'
-82	LOAD_CONST        'target'
-85	LOAD_GLOBAL       'manage_socket'
-88	LOAD_CONST        'name'
-
-91	LOAD_CONST        'SockThread'
-94	LOAD_CONST        'args'
-
-97	LOAD_GLOBAL       'LOCALHOST'
-100	LOAD_FAST         'port'
-103	BUILD_TUPLE_2     None
-106	BUILD_TUPLE_1     None
-109	CALL_FUNCTION_768 None
-112	STORE_FAST        'sockthread'
-
-115	LOAD_FAST         'sockthread'
-118	LOAD_ATTR         'setDaemon'
-121	LOAD_GLOBAL       'True'
-124	CALL_FUNCTION_1   None
-127	POP_TOP           None
-
-128	LOAD_FAST         'sockthread'
-131	LOAD_ATTR         'start'
-134	CALL_FUNCTION_0   None
-137	POP_TOP           None
-
-138	SETUP_LOOP        '482'
-
-141	SETUP_EXCEPT      '306'
-
-144	LOAD_GLOBAL       'exit_now'
-147	POP_JUMP_IF_FALSE '187'
-
-150	SETUP_EXCEPT      '164'
-
-153	LOAD_GLOBAL       'exit'
-156	CALL_FUNCTION_0   None
-159	POP_TOP           None
-160	POP_BLOCK         None
-161	JUMP_ABSOLUTE     '187'
-164_0	COME_FROM         '150'
-
-164	DUP_TOP           None
-165	LOAD_GLOBAL       'KeyboardInterrupt'
-168	COMPARE_OP        'exception match'
-171	POP_JUMP_IF_FALSE '183'
-174	POP_TOP           None
-175	POP_TOP           None
-176	POP_TOP           None
-
-177	CONTINUE_LOOP     '141'
-180	JUMP_ABSOLUTE     '187'
-183	END_FINALLY       None
-184_0	COME_FROM         '183'
-184	JUMP_FORWARD      '187'
-187_0	COME_FROM         '184'
-
-187	SETUP_EXCEPT      '227'
-
-190	LOAD_GLOBAL       'rpc'
-193	LOAD_ATTR         'request_queue'
-196	LOAD_ATTR         'get'
-199	LOAD_CONST        'block'
-202	LOAD_GLOBAL       'True'
-205	LOAD_CONST        'timeout'
-208	LOAD_CONST        0.05
-211	CALL_FUNCTION_512 None
-214	UNPACK_SEQUENCE_2 None
-217	STORE_FAST        'seq'
-220	STORE_FAST        'request'
-223	POP_BLOCK         None
-224	JUMP_FORWARD      '250'
-227_0	COME_FROM         '187'
-
-227	DUP_TOP           None
-228	LOAD_GLOBAL       'Queue'
-231	LOAD_ATTR         'Empty'
-234	COMPARE_OP        'exception match'
-237	POP_JUMP_IF_FALSE '249'
-240	POP_TOP           None
-241	POP_TOP           None
-242	POP_TOP           None
-
-243	CONTINUE_LOOP     '141'
-246	JUMP_FORWARD      '250'
-249	END_FINALLY       None
-250_0	COME_FROM         '224'
-250_1	COME_FROM         '249'
-
-250	LOAD_FAST         'request'
-253	UNPACK_SEQUENCE_3 None
-256	STORE_FAST        'method'
-259	STORE_FAST        'args'
-262	STORE_FAST        'kwargs'
-
-265	LOAD_FAST         'method'
-268	LOAD_FAST         'args'
-271	LOAD_FAST         'kwargs'
-274	CALL_FUNCTION_VAR_KW_0 None
-277	STORE_FAST        'ret'
-
-280	LOAD_GLOBAL       'rpc'
-283	LOAD_ATTR         'response_queue'
-286	LOAD_ATTR         'put'
-289	LOAD_FAST         'seq'
-292	LOAD_FAST         'ret'
-295	BUILD_TUPLE_2     None
-298	CALL_FUNCTION_1   None
-301	POP_TOP           None
-302	POP_BLOCK         None
-303	JUMP_BACK         '141'
-306_0	COME_FROM         '141'
-
-306	DUP_TOP           None
-307	LOAD_GLOBAL       'KeyboardInterrupt'
-310	COMPARE_OP        'exception match'
-313	POP_JUMP_IF_FALSE '340'
-316	POP_TOP           None
-317	POP_TOP           None
-318	POP_TOP           None
-
-319	LOAD_GLOBAL       'quitting'
-322	POP_JUMP_IF_FALSE '141'
-
-325	LOAD_GLOBAL       'True'
-328	STORE_GLOBAL      'exit_now'
-331	JUMP_BACK         '141'
-
-334	CONTINUE          '141'
-337	JUMP_BACK         '141'
-
-340	DUP_TOP           None
-341	LOAD_GLOBAL       'SystemExit'
-344	COMPARE_OP        'exception match'
-347	POP_JUMP_IF_FALSE '369'
-350	POP_TOP           None
-351	POP_TOP           None
-352	POP_TOP           None
-
-353	LOAD_GLOBAL       'capture_warnings'
-356	LOAD_GLOBAL       'False'
-359	CALL_FUNCTION_1   None
-362	POP_TOP           None
-
-363	RAISE_VARARGS_0   None
-366	JUMP_BACK         '141'
-
-369	POP_TOP           None
-370	POP_TOP           None
-371	POP_TOP           None
-
-372	LOAD_GLOBAL       'sys'
-375	LOAD_ATTR         'exc_info'
-378	CALL_FUNCTION_0   None
-381	UNPACK_SEQUENCE_3 None
-384	STORE_FAST        'type'
-387	STORE_FAST        'value'
-390	STORE_FAST        'tb'
-
-393	SETUP_EXCEPT      '429'
-
-396	LOAD_GLOBAL       'print_exception'
-399	CALL_FUNCTION_0   None
-402	POP_TOP           None
-
-403	LOAD_GLOBAL       'rpc'
-406	LOAD_ATTR         'response_queue'
-409	LOAD_ATTR         'put'
-412	LOAD_FAST         'seq'
-415	LOAD_CONST        None
-418	BUILD_TUPLE_2     None
-421	CALL_FUNCTION_1   None
-424	POP_TOP           None
-425	POP_BLOCK         None
-426	JUMP_BACK         '141'
-429_0	COME_FROM         '393'
-
-429	POP_TOP           None
-430	POP_TOP           None
-431	POP_TOP           None
-
-432	LOAD_GLOBAL       'traceback'
-435	LOAD_ATTR         'print_exception'
-438	LOAD_FAST         'type'
-441	LOAD_FAST         'value'
-444	LOAD_FAST         'tb'
-447	LOAD_CONST        'file'
-450	LOAD_GLOBAL       'sys'
-453	LOAD_ATTR         '__stderr__'
-456	CALL_FUNCTION_259 None
-459	POP_TOP           None
-
-460	LOAD_GLOBAL       'exit'
-463	CALL_FUNCTION_0   None
-466	POP_TOP           None
-467	JUMP_ABSOLUTE     '478'
-470	END_FINALLY       None
-
-471	CONTINUE          '141'
-474_0	COME_FROM         '470'
-474	JUMP_BACK         '141'
-477	END_FINALLY       None
-478_0	COME_FROM         '477'
-478	JUMP_BACK         '141'
-481	POP_BLOCK         None
-482_0	COME_FROM         '138'
-482	LOAD_CONST        None
-485	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 481
+    return
 
 
 def manage_socket(address):
@@ -431,8 +225,8 @@ def fix_scaling(root):
 class MyRPCServer(rpc.RPCServer):
 
     def handle_error(self, request, client_address):
-        global quitting
         global exit_now
+        global quitting
         try:
             raise
         except SystemExit:
@@ -531,7 +325,7 @@ class Executive(object):
     def get_the_completion_list(self, what, mode):
         return self.autocomplete.fetch_completions(what, mode)
 
-    def stackviewer(self, flist_oid = None):
+    def stackviewer(self, flist_oid=None):
         if self.usr_exc_info:
             typ, val, tb = self.usr_exc_info
         else:

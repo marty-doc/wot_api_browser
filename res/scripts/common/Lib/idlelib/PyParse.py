@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/idlelib/PyParse.py
 import re
 import sys
@@ -43,607 +44,123 @@ class Parser:
         self.str = str
         self.study_level = 0
 
-    def find_good_parse_start--- This code section failed: ---
+    def find_good_parse_start(self, is_char_in_string=None, _synchre=_synchre):
+        str, pos = self.str, None
+        if not is_char_in_string:
+            return
+        else:
+            limit = len(str)
+            for tries in range(5):
+                i = str.rfind(':\n', 0, limit)
+                if i < 0:
+                    break
+                i = str.rfind('\n', 0, i) + 1
+                m = _synchre(str, i, limit)
+                if m and not is_char_in_string(m.start()):
+                    pos = m.start()
+                    break
+                limit = i
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'str'
-6	LOAD_CONST        None
-9	ROT_TWO           None
-10	STORE_FAST        'str'
-13	STORE_FAST        'pos'
+            if pos is None:
+                m = _synchre(str)
+                if m and not is_char_in_string(m.start()):
+                    pos = m.start()
+                return pos
+            i = pos + 1
+            while 1:
+                m = _synchre(str, i)
+                if m:
+                    s, i = m.span()
+                    if not is_char_in_string(s):
+                        pos = s
+                break
 
-16	LOAD_FAST         'is_char_in_string'
-19	POP_JUMP_IF_TRUE  '26'
-
-22	LOAD_CONST        None
-25	RETURN_END_IF     None
-
-26	LOAD_GLOBAL       'len'
-29	LOAD_FAST         'str'
-32	CALL_FUNCTION_1   None
-35	STORE_FAST        'limit'
-
-38	SETUP_LOOP        '188'
-41	LOAD_GLOBAL       'range'
-44	LOAD_CONST        5
-47	CALL_FUNCTION_1   None
-50	GET_ITER          None
-51	FOR_ITER          '187'
-54	STORE_FAST        'tries'
-
-57	LOAD_FAST         'str'
-60	LOAD_ATTR         'rfind'
-63	LOAD_CONST        ':\n'
-66	LOAD_CONST        0
-69	LOAD_FAST         'limit'
-72	CALL_FUNCTION_3   None
-75	STORE_FAST        'i'
-
-78	LOAD_FAST         'i'
-81	LOAD_CONST        0
-84	COMPARE_OP        '<'
-87	POP_JUMP_IF_FALSE '94'
-
-90	BREAK_LOOP        None
-91	JUMP_FORWARD      '94'
-94_0	COME_FROM         '91'
-
-94	LOAD_FAST         'str'
-97	LOAD_ATTR         'rfind'
-100	LOAD_CONST        '\n'
-103	LOAD_CONST        0
-106	LOAD_FAST         'i'
-109	CALL_FUNCTION_3   None
-112	LOAD_CONST        1
-115	BINARY_ADD        None
-116	STORE_FAST        'i'
-
-119	LOAD_FAST         '_synchre'
-122	LOAD_FAST         'str'
-125	LOAD_FAST         'i'
-128	LOAD_FAST         'limit'
-131	CALL_FUNCTION_3   None
-134	STORE_FAST        'm'
-
-137	LOAD_FAST         'm'
-140	POP_JUMP_IF_FALSE '178'
-143	LOAD_FAST         'is_char_in_string'
-146	LOAD_FAST         'm'
-149	LOAD_ATTR         'start'
-152	CALL_FUNCTION_0   None
-155	CALL_FUNCTION_1   None
-158	UNARY_NOT         None
-159_0	COME_FROM         '140'
-159	POP_JUMP_IF_FALSE '178'
-
-162	LOAD_FAST         'm'
-165	LOAD_ATTR         'start'
-168	CALL_FUNCTION_0   None
-171	STORE_FAST        'pos'
-
-174	BREAK_LOOP        None
-175	JUMP_FORWARD      '178'
-178_0	COME_FROM         '175'
-
-178	LOAD_FAST         'i'
-181	STORE_FAST        'limit'
-184	JUMP_BACK         '51'
-187	POP_BLOCK         None
-188_0	COME_FROM         '38'
-
-188	LOAD_FAST         'pos'
-191	LOAD_CONST        None
-194	COMPARE_OP        'is'
-197	POP_JUMP_IF_FALSE '256'
-
-200	LOAD_FAST         '_synchre'
-203	LOAD_FAST         'str'
-206	CALL_FUNCTION_1   None
-209	STORE_FAST        'm'
-
-212	LOAD_FAST         'm'
-215	POP_JUMP_IF_FALSE '252'
-218	LOAD_FAST         'is_char_in_string'
-221	LOAD_FAST         'm'
-224	LOAD_ATTR         'start'
-227	CALL_FUNCTION_0   None
-230	CALL_FUNCTION_1   None
-233	UNARY_NOT         None
-234_0	COME_FROM         '215'
-234	POP_JUMP_IF_FALSE '252'
-
-237	LOAD_FAST         'm'
-240	LOAD_ATTR         'start'
-243	CALL_FUNCTION_0   None
-246	STORE_FAST        'pos'
-249	JUMP_FORWARD      '252'
-252_0	COME_FROM         '249'
-
-252	LOAD_FAST         'pos'
-255	RETURN_END_IF     None
-
-256	LOAD_FAST         'pos'
-259	LOAD_CONST        1
-262	BINARY_ADD        None
-263	STORE_FAST        'i'
-
-266	SETUP_LOOP        '337'
-
-269	LOAD_FAST         '_synchre'
-272	LOAD_FAST         'str'
-275	LOAD_FAST         'i'
-278	CALL_FUNCTION_2   None
-281	STORE_FAST        'm'
-
-284	LOAD_FAST         'm'
-287	POP_JUMP_IF_FALSE '332'
-
-290	LOAD_FAST         'm'
-293	LOAD_ATTR         'span'
-296	CALL_FUNCTION_0   None
-299	UNPACK_SEQUENCE_2 None
-302	STORE_FAST        's'
-305	STORE_FAST        'i'
-
-308	LOAD_FAST         'is_char_in_string'
-311	LOAD_FAST         's'
-314	CALL_FUNCTION_1   None
-317	POP_JUMP_IF_TRUE  '333'
-
-320	LOAD_FAST         's'
-323	STORE_FAST        'pos'
-326	JUMP_ABSOLUTE     '333'
-329	JUMP_BACK         '269'
-
-332	BREAK_LOOP        None
-333	JUMP_BACK         '269'
-336	POP_BLOCK         None
-337_0	COME_FROM         '266'
-
-337	LOAD_FAST         'pos'
-340	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 336
+            return pos
 
     def set_lo(self, lo):
         if lo > 0:
             self.str = self.str[lo:]
 
-    def _study1--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'study_level'
-6	LOAD_CONST        1
-9	COMPARE_OP        '>='
-12	POP_JUMP_IF_FALSE '19'
-
-15	LOAD_CONST        None
-18	RETURN_END_IF     None
-
-19	LOAD_CONST        1
-22	LOAD_FAST         'self'
-25	STORE_ATTR        'study_level'
-
-28	LOAD_FAST         'self'
-31	LOAD_ATTR         'str'
-34	STORE_FAST        'str'
-
-37	LOAD_FAST         'str'
-40	LOAD_ATTR         'translate'
-43	LOAD_GLOBAL       '_tran'
-46	CALL_FUNCTION_1   None
-49	STORE_FAST        'str'
-
-52	LOAD_FAST         'str'
-55	LOAD_ATTR         'replace'
-58	LOAD_CONST        'xxxxxxxx'
-61	LOAD_CONST        'x'
-64	CALL_FUNCTION_2   None
-67	STORE_FAST        'str'
-
-70	LOAD_FAST         'str'
-73	LOAD_ATTR         'replace'
-76	LOAD_CONST        'xxxx'
-79	LOAD_CONST        'x'
-82	CALL_FUNCTION_2   None
-85	STORE_FAST        'str'
-
-88	LOAD_FAST         'str'
-91	LOAD_ATTR         'replace'
-94	LOAD_CONST        'xx'
-97	LOAD_CONST        'x'
-100	CALL_FUNCTION_2   None
-103	STORE_FAST        'str'
-
-106	LOAD_FAST         'str'
-109	LOAD_ATTR         'replace'
-112	LOAD_CONST        'xx'
-115	LOAD_CONST        'x'
-118	CALL_FUNCTION_2   None
-121	STORE_FAST        'str'
-
-124	LOAD_FAST         'str'
-127	LOAD_ATTR         'replace'
-130	LOAD_CONST        '\nx'
-133	LOAD_CONST        '\n'
-136	CALL_FUNCTION_2   None
-139	STORE_FAST        'str'
-
-142	LOAD_GLOBAL       'C_NONE'
-145	STORE_FAST        'continuation'
-
-148	LOAD_CONST        0
-151	DUP_TOP           None
-152	STORE_FAST        'level'
-155	STORE_FAST        'lno'
-
-158	LOAD_CONST        0
-161	BUILD_LIST_1      None
-164	DUP_TOP           None
-165	LOAD_FAST         'self'
-168	STORE_ATTR        'goodlines'
-171	STORE_FAST        'goodlines'
-
-174	LOAD_FAST         'goodlines'
-177	LOAD_ATTR         'append'
-180	STORE_FAST        'push_good'
-
-183	LOAD_CONST        0
-186	LOAD_GLOBAL       'len'
-189	LOAD_FAST         'str'
-192	CALL_FUNCTION_1   None
-195	ROT_TWO           None
-196	STORE_FAST        'i'
-199	STORE_FAST        'n'
-
-202	SETUP_LOOP        '844'
-205	LOAD_FAST         'i'
-208	LOAD_FAST         'n'
-211	COMPARE_OP        '<'
-214	POP_JUMP_IF_FALSE '843'
-
-217	LOAD_FAST         'str'
-220	LOAD_FAST         'i'
-223	BINARY_SUBSCR     None
-224	STORE_FAST        'ch'
-
-227	LOAD_FAST         'i'
-230	LOAD_CONST        1
-233	BINARY_ADD        None
-234	STORE_FAST        'i'
-
-237	LOAD_FAST         'ch'
-240	LOAD_CONST        'x'
-243	COMPARE_OP        '=='
-246	POP_JUMP_IF_FALSE '255'
-
-249	CONTINUE          '205'
-252	JUMP_FORWARD      '255'
-255_0	COME_FROM         '252'
-
-255	LOAD_FAST         'ch'
-258	LOAD_CONST        '\n'
-261	COMPARE_OP        '=='
-264	POP_JUMP_IF_FALSE '308'
-
-267	LOAD_FAST         'lno'
-270	LOAD_CONST        1
-273	BINARY_ADD        None
-274	STORE_FAST        'lno'
-
-277	LOAD_FAST         'level'
-280	LOAD_CONST        0
-283	COMPARE_OP        '=='
-286	POP_JUMP_IF_FALSE '205'
-
-289	LOAD_FAST         'push_good'
-292	LOAD_FAST         'lno'
-295	CALL_FUNCTION_1   None
-298	POP_TOP           None
-299	JUMP_BACK         '205'
-
-302	CONTINUE          '205'
-305	JUMP_FORWARD      '308'
-308_0	COME_FROM         '305'
-
-308	LOAD_FAST         'ch'
-311	LOAD_CONST        '('
-314	COMPARE_OP        '=='
-317	POP_JUMP_IF_FALSE '336'
-
-320	LOAD_FAST         'level'
-323	LOAD_CONST        1
-326	BINARY_ADD        None
-327	STORE_FAST        'level'
-
-330	CONTINUE          '205'
-333	JUMP_FORWARD      '336'
-336_0	COME_FROM         '333'
-
-336	LOAD_FAST         'ch'
-339	LOAD_CONST        ')'
-342	COMPARE_OP        '=='
-345	POP_JUMP_IF_FALSE '373'
-
-348	LOAD_FAST         'level'
-351	POP_JUMP_IF_FALSE '205'
-
-354	LOAD_FAST         'level'
-357	LOAD_CONST        1
-360	BINARY_SUBTRACT   None
-361	STORE_FAST        'level'
-364	JUMP_BACK         '205'
-
-367	CONTINUE          '205'
-370	JUMP_FORWARD      '373'
-373_0	COME_FROM         '370'
-
-373	LOAD_FAST         'ch'
-376	LOAD_CONST        '"'
-379	COMPARE_OP        '=='
-382	POP_JUMP_IF_TRUE  '397'
-385	LOAD_FAST         'ch'
-388	LOAD_CONST        "'"
-391	COMPARE_OP        '=='
-394_0	COME_FROM         '382'
-394	POP_JUMP_IF_FALSE '740'
-
-397	LOAD_FAST         'ch'
-400	STORE_FAST        'quote'
-
-403	LOAD_FAST         'str'
-406	LOAD_FAST         'i'
-409	LOAD_CONST        1
-412	BINARY_SUBTRACT   None
-413	LOAD_FAST         'i'
-416	LOAD_CONST        2
-419	BINARY_ADD        None
-420	SLICE+3           None
-421	LOAD_FAST         'quote'
-424	LOAD_CONST        3
-427	BINARY_MULTIPLY   None
-428	COMPARE_OP        '=='
-431	POP_JUMP_IF_FALSE '447'
-
-434	LOAD_FAST         'quote'
-437	LOAD_CONST        3
-440	BINARY_MULTIPLY   None
-441	STORE_FAST        'quote'
-444	JUMP_FORWARD      '447'
-447_0	COME_FROM         '444'
-
-447	LOAD_FAST         'lno'
-450	STORE_FAST        'firstlno'
-
-453	LOAD_GLOBAL       'len'
-456	LOAD_FAST         'quote'
-459	CALL_FUNCTION_1   None
-462	LOAD_CONST        1
-465	BINARY_SUBTRACT   None
-466	STORE_FAST        'w'
-
-469	LOAD_FAST         'i'
-472	LOAD_FAST         'w'
-475	BINARY_ADD        None
-476	STORE_FAST        'i'
-
-479	SETUP_LOOP        '734'
-482	LOAD_FAST         'i'
-485	LOAD_FAST         'n'
-488	COMPARE_OP        '<'
-491	POP_JUMP_IF_FALSE '702'
-
-494	LOAD_FAST         'str'
-497	LOAD_FAST         'i'
-500	BINARY_SUBSCR     None
-501	STORE_FAST        'ch'
-
-504	LOAD_FAST         'i'
-507	LOAD_CONST        1
-510	BINARY_ADD        None
-511	STORE_FAST        'i'
-
-514	LOAD_FAST         'ch'
-517	LOAD_CONST        'x'
-520	COMPARE_OP        '=='
-523	POP_JUMP_IF_FALSE '532'
-
-526	CONTINUE          '482'
-529	JUMP_FORWARD      '532'
-532_0	COME_FROM         '529'
-
-532	LOAD_FAST         'str'
-535	LOAD_FAST         'i'
-538	LOAD_CONST        1
-541	BINARY_SUBTRACT   None
-542	LOAD_FAST         'i'
-545	LOAD_FAST         'w'
-548	BINARY_ADD        None
-549	SLICE+3           None
-550	LOAD_FAST         'quote'
-553	COMPARE_OP        '=='
-556	POP_JUMP_IF_FALSE '573'
-
-559	LOAD_FAST         'i'
-562	LOAD_FAST         'w'
-565	BINARY_ADD        None
-566	STORE_FAST        'i'
-
-569	BREAK_LOOP        None
-570	JUMP_FORWARD      '573'
-573_0	COME_FROM         '570'
-
-573	LOAD_FAST         'ch'
-576	LOAD_CONST        '\n'
-579	COMPARE_OP        '=='
-582	POP_JUMP_IF_FALSE '642'
-
-585	LOAD_FAST         'lno'
-588	LOAD_CONST        1
-591	BINARY_ADD        None
-592	STORE_FAST        'lno'
-
-595	LOAD_FAST         'w'
-598	LOAD_CONST        0
-601	COMPARE_OP        '=='
-604	POP_JUMP_IF_FALSE '482'
-
-607	LOAD_FAST         'level'
-610	LOAD_CONST        0
-613	COMPARE_OP        '=='
-616	POP_JUMP_IF_FALSE '632'
-
-619	LOAD_FAST         'push_good'
-622	LOAD_FAST         'lno'
-625	CALL_FUNCTION_1   None
-628	POP_TOP           None
-629	JUMP_FORWARD      '632'
-632_0	COME_FROM         '629'
-
-632	BREAK_LOOP        None
-633	JUMP_BACK         '482'
-
-636	CONTINUE          '482'
-639	JUMP_FORWARD      '642'
-642_0	COME_FROM         '639'
-
-642	LOAD_FAST         'ch'
-645	LOAD_CONST        '\\'
-648	COMPARE_OP        '=='
-651	POP_JUMP_IF_FALSE '482'
-
-654	LOAD_FAST         'str'
-657	LOAD_FAST         'i'
-660	BINARY_SUBSCR     None
-661	LOAD_CONST        '\n'
-664	COMPARE_OP        '=='
-667	POP_JUMP_IF_FALSE '683'
-
-670	LOAD_FAST         'lno'
-673	LOAD_CONST        1
-676	BINARY_ADD        None
-677	STORE_FAST        'lno'
-680	JUMP_FORWARD      '683'
-683_0	COME_FROM         '680'
-
-683	LOAD_FAST         'i'
-686	LOAD_CONST        1
-689	BINARY_ADD        None
-690	STORE_FAST        'i'
-
-693	CONTINUE          '482'
-696	JUMP_BACK         '482'
-699	JUMP_BACK         '482'
-702	POP_BLOCK         None
-
-703	LOAD_FAST         'lno'
-706	LOAD_CONST        1
-709	BINARY_SUBTRACT   None
-710	LOAD_FAST         'firstlno'
-713	COMPARE_OP        '=='
-716	POP_JUMP_IF_FALSE '728'
-
-719	LOAD_GLOBAL       'C_STRING_FIRST_LINE'
-722	STORE_FAST        'continuation'
-725	JUMP_BACK         '205'
-
-728	LOAD_GLOBAL       'C_STRING_NEXT_LINES'
-731	STORE_FAST        'continuation'
-734_0	COME_FROM         '479'
-
-734	CONTINUE          '205'
-737	JUMP_FORWARD      '740'
-740_0	COME_FROM         '737'
-
-740	LOAD_FAST         'ch'
-743	LOAD_CONST        '#'
-746	COMPARE_OP        '=='
-749	POP_JUMP_IF_FALSE '776'
-
-752	LOAD_FAST         'str'
-755	LOAD_ATTR         'find'
-758	LOAD_CONST        '\n'
-761	LOAD_FAST         'i'
-764	CALL_FUNCTION_2   None
-767	STORE_FAST        'i'
-
-770	CONTINUE          '205'
-773	JUMP_FORWARD      '776'
-776_0	COME_FROM         '773'
-
-776	LOAD_FAST         'str'
-779	LOAD_FAST         'i'
-782	BINARY_SUBSCR     None
-783	LOAD_CONST        '\n'
-786	COMPARE_OP        '=='
-789	POP_JUMP_IF_FALSE '830'
-
-792	LOAD_FAST         'lno'
-795	LOAD_CONST        1
-798	BINARY_ADD        None
-799	STORE_FAST        'lno'
-
-802	LOAD_FAST         'i'
-805	LOAD_CONST        1
-808	BINARY_ADD        None
-809	LOAD_FAST         'n'
-812	COMPARE_OP        '=='
-815	POP_JUMP_IF_FALSE '830'
-
-818	LOAD_GLOBAL       'C_BACKSLASH'
-821	STORE_FAST        'continuation'
-824	JUMP_ABSOLUTE     '830'
-827	JUMP_FORWARD      '830'
-830_0	COME_FROM         '827'
-
-830	LOAD_FAST         'i'
-833	LOAD_CONST        1
-836	BINARY_ADD        None
-837	STORE_FAST        'i'
-840	JUMP_BACK         '205'
-843	POP_BLOCK         None
-844_0	COME_FROM         '202'
-
-844	LOAD_FAST         'continuation'
-847	LOAD_GLOBAL       'C_STRING_FIRST_LINE'
-850	COMPARE_OP        '!='
-853	POP_JUMP_IF_FALSE '889'
-
-856	LOAD_FAST         'continuation'
-859	LOAD_GLOBAL       'C_STRING_NEXT_LINES'
-862	COMPARE_OP        '!='
-865	POP_JUMP_IF_FALSE '889'
-868	LOAD_FAST         'level'
-871	LOAD_CONST        0
-874	COMPARE_OP        '>'
-877_0	COME_FROM         '853'
-877_1	COME_FROM         '865'
-877	POP_JUMP_IF_FALSE '889'
-
-880	LOAD_GLOBAL       'C_BRACKET'
-883	STORE_FAST        'continuation'
-886	JUMP_FORWARD      '889'
-889_0	COME_FROM         '886'
-
-889	LOAD_FAST         'continuation'
-892	LOAD_FAST         'self'
-895	STORE_ATTR        'continuation'
-
-898	LOAD_FAST         'goodlines'
-901	LOAD_CONST        -1
-904	BINARY_SUBSCR     None
-905	LOAD_FAST         'lno'
-908	COMPARE_OP        '!='
-911	POP_JUMP_IF_FALSE '927'
-
-914	LOAD_FAST         'push_good'
-917	LOAD_FAST         'lno'
-920	CALL_FUNCTION_1   None
-923	POP_TOP           None
-924	JUMP_FORWARD      '927'
-927_0	COME_FROM         '924'
-
-Syntax error at or near `COME_FROM' token at offset 734_0
+    def _study1(self):
+        if self.study_level >= 1:
+            return
+        self.study_level = 1
+        str = self.str
+        str = str.translate(_tran)
+        str = str.replace('xxxxxxxx', 'x')
+        str = str.replace('xxxx', 'x')
+        str = str.replace('xx', 'x')
+        str = str.replace('xx', 'x')
+        str = str.replace('\nx', '\n')
+        continuation = C_NONE
+        level = lno = 0
+        self.goodlines = goodlines = [0]
+        push_good = goodlines.append
+        i, n = 0, len(str)
+        while i < n:
+            ch = str[i]
+            i = i + 1
+            if ch == 'x':
+                continue
+            if ch == '\n':
+                lno = lno + 1
+                if level == 0:
+                    push_good(lno)
+                continue
+            if ch == '(':
+                level = level + 1
+                continue
+            if ch == ')':
+                if level:
+                    level = level - 1
+                continue
+            if ch == '"' or ch == "'":
+                quote = ch
+                if str[i - 1:i + 2] == quote * 3:
+                    quote = quote * 3
+                firstlno = lno
+                w = len(quote) - 1
+                i = i + w
+                while i < n:
+                    ch = str[i]
+                    i = i + 1
+                    if ch == 'x':
+                        continue
+                    if str[i - 1:i + w] == quote:
+                        i = i + w
+                        break
+                    if ch == '\n':
+                        lno = lno + 1
+                        if w == 0:
+                            if level == 0:
+                                push_good(lno)
+                            break
+                        continue
+                    if ch == '\\':
+                        if str[i] == '\n':
+                            lno = lno + 1
+                        i = i + 1
+                        continue
+                else:
+                    if lno - 1 == firstlno:
+                        continuation = C_STRING_FIRST_LINE
+                    continuation = C_STRING_NEXT_LINES
+
+                continue
+            if ch == '#':
+                i = str.find('\n', i)
+                continue
+            if str[i] == '\n':
+                lno = lno + 1
+                if i + 1 == n:
+                    continuation = C_BACKSLASH
+            i = i + 1
+
+        if continuation != C_STRING_FIRST_LINE and continuation != C_STRING_NEXT_LINES and level > 0:
+            continuation = C_BRACKET
+        self.continuation = continuation
+        if goodlines[-1] != lno:
+            push_good(lno)
 
     def get_continuation_type(self):
         self._study1()
@@ -664,8 +181,7 @@ Syntax error at or near `COME_FROM' token at offset 734_0
 
             if _junkre(str, p):
                 i = i - 1
-            else:
-                break
+            break
 
         if i == 0:
             q = p
@@ -735,8 +251,7 @@ Syntax error at or near `COME_FROM' token at offset 734_0
                 j = m.end() - 1
                 extra = 0
                 break
-            else:
-                i = j = str.find('\n', j) + 1
+            i = j = str.find('\n', j) + 1
         else:
             j = i = origi
             while str[j] in ' \t':
@@ -766,19 +281,18 @@ Syntax error at or near `COME_FROM' token at offset 734_0
             if ch in '([{':
                 level = level + 1
                 i = i + 1
-            elif ch in ')]}':
+            if ch in ')]}':
                 if level:
                     level = level - 1
                 i = i + 1
-            elif ch == '"' or ch == "'":
+            if ch == '"' or ch == "'":
                 i = _match_stringre(str, i, endpos).end()
-            elif ch == '#':
+            if ch == '#':
                 break
-            elif level == 0 and ch == '=' and (i == 0 or str[i - 1] not in '=<>!') and str[i + 1] != '=':
+            if level == 0 and ch == '=' and (i == 0 or str[i - 1] not in '=<>!') and str[i + 1] != '=':
                 found = 1
                 break
-            else:
-                i = i + 1
+            i = i + 1
 
         if found:
             i = i + 1

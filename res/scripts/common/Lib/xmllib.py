@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/xmllib.py
 import re
 import string
@@ -89,7 +90,7 @@ class XMLParser():
                 start, end = self.elements.get(tag, (None, None))
                 if start is None:
                     self.elements[tag] = (getattr(self, key), end)
-            elif key[:4] == 'end_':
+            if key[:4] == 'end_':
                 tag = key[4:]
                 start, end = self.elements.get(tag, (None, None))
                 if end is None:
@@ -128,255 +129,53 @@ class XMLParser():
             self.__fixed = 0
             del self.elements
 
-    def translate_references--- This code section failed: ---
+    def translate_references(self, data, all=1):
+        if not self.__translate_attribute_references:
+            return data
+        else:
+            i = 0
+            while 1:
+                res = amp.search(data, i)
+                if res is None:
+                    return data
+                s = res.start(0)
+                res = ref.match(data, s)
+                if res is None:
+                    self.syntax_error("bogus `&'")
+                    i = s + 1
+                    continue
+                i = res.end(0)
+                str = res.group(1)
+                rescan = 0
+                if str[0] == '#':
+                    if str[1] == 'x':
+                        str = chr(int(str[2:], 16))
+                    else:
+                        str = chr(int(str[1:]))
+                    if data[i - 1] != ';':
+                        self.syntax_error("`;' missing after char reference")
+                        i = i - 1
+                elif all:
+                    if str in self.entitydefs:
+                        str = self.entitydefs[str]
+                        rescan = 1
+                    elif data[i - 1] != ';':
+                        self.syntax_error("bogus `&'")
+                        i = s + 1
+                        continue
+                    else:
+                        self.syntax_error("reference to unknown entity `&%s;'" % str)
+                        str = '&' + str + ';'
+                elif data[i - 1] != ';':
+                    self.syntax_error("bogus `&'")
+                    i = s + 1
+                    continue
+                data = data[:s] + str + data[i:]
+                if rescan:
+                    i = s
+                i = s + len(str)
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         '__translate_attribute_references'
-6	POP_JUMP_IF_TRUE  '13'
-
-9	LOAD_FAST         'data'
-12	RETURN_END_IF     None
-
-13	LOAD_CONST        0
-16	STORE_FAST        'i'
-
-19	SETUP_LOOP        '529'
-
-22	LOAD_GLOBAL       'amp'
-25	LOAD_ATTR         'search'
-28	LOAD_FAST         'data'
-31	LOAD_FAST         'i'
-34	CALL_FUNCTION_2   None
-37	STORE_FAST        'res'
-
-40	LOAD_FAST         'res'
-43	LOAD_CONST        None
-46	COMPARE_OP        'is'
-49	POP_JUMP_IF_FALSE '56'
-
-52	LOAD_FAST         'data'
-55	RETURN_END_IF     None
-
-56	LOAD_FAST         'res'
-59	LOAD_ATTR         'start'
-62	LOAD_CONST        0
-65	CALL_FUNCTION_1   None
-68	STORE_FAST        's'
-
-71	LOAD_GLOBAL       'ref'
-74	LOAD_ATTR         'match'
-77	LOAD_FAST         'data'
-80	LOAD_FAST         's'
-83	CALL_FUNCTION_2   None
-86	STORE_FAST        'res'
-
-89	LOAD_FAST         'res'
-92	LOAD_CONST        None
-95	COMPARE_OP        'is'
-98	POP_JUMP_IF_FALSE '130'
-
-101	LOAD_FAST         'self'
-104	LOAD_ATTR         'syntax_error'
-107	LOAD_CONST        "bogus `&'"
-110	CALL_FUNCTION_1   None
-113	POP_TOP           None
-
-114	LOAD_FAST         's'
-117	LOAD_CONST        1
-120	BINARY_ADD        None
-121	STORE_FAST        'i'
-
-124	CONTINUE          '22'
-127	JUMP_FORWARD      '130'
-130_0	COME_FROM         '127'
-
-130	LOAD_FAST         'res'
-133	LOAD_ATTR         'end'
-136	LOAD_CONST        0
-139	CALL_FUNCTION_1   None
-142	STORE_FAST        'i'
-
-145	LOAD_FAST         'res'
-148	LOAD_ATTR         'group'
-151	LOAD_CONST        1
-154	CALL_FUNCTION_1   None
-157	STORE_FAST        'str'
-
-160	LOAD_CONST        0
-163	STORE_FAST        'rescan'
-
-166	LOAD_FAST         'str'
-169	LOAD_CONST        0
-172	BINARY_SUBSCR     None
-173	LOAD_CONST        '#'
-176	COMPARE_OP        '=='
-179	POP_JUMP_IF_FALSE '297'
-
-182	LOAD_FAST         'str'
-185	LOAD_CONST        1
-188	BINARY_SUBSCR     None
-189	LOAD_CONST        'x'
-192	COMPARE_OP        '=='
-195	POP_JUMP_IF_FALSE '226'
-
-198	LOAD_GLOBAL       'chr'
-201	LOAD_GLOBAL       'int'
-204	LOAD_FAST         'str'
-207	LOAD_CONST        2
-210	SLICE+1           None
-211	LOAD_CONST        16
-214	CALL_FUNCTION_2   None
-217	CALL_FUNCTION_1   None
-220	STORE_FAST        'str'
-223	JUMP_FORWARD      '248'
-
-226	LOAD_GLOBAL       'chr'
-229	LOAD_GLOBAL       'int'
-232	LOAD_FAST         'str'
-235	LOAD_CONST        1
-238	SLICE+1           None
-239	CALL_FUNCTION_1   None
-242	CALL_FUNCTION_1   None
-245	STORE_FAST        'str'
-248_0	COME_FROM         '223'
-
-248	LOAD_FAST         'data'
-251	LOAD_FAST         'i'
-254	LOAD_CONST        1
-257	BINARY_SUBTRACT   None
-258	BINARY_SUBSCR     None
-259	LOAD_CONST        ';'
-262	COMPARE_OP        '!='
-265	POP_JUMP_IF_FALSE '472'
-
-268	LOAD_FAST         'self'
-271	LOAD_ATTR         'syntax_error'
-274	LOAD_CONST        "`;' missing after char reference"
-277	CALL_FUNCTION_1   None
-280	POP_TOP           None
-
-281	LOAD_FAST         'i'
-284	LOAD_CONST        1
-287	BINARY_SUBTRACT   None
-288	STORE_FAST        'i'
-291	JUMP_ABSOLUTE     '472'
-294	JUMP_FORWARD      '472'
-
-297	LOAD_FAST         'all'
-300	POP_JUMP_IF_FALSE '423'
-
-303	LOAD_FAST         'str'
-306	LOAD_FAST         'self'
-309	LOAD_ATTR         'entitydefs'
-312	COMPARE_OP        'in'
-315	POP_JUMP_IF_FALSE '340'
-
-318	LOAD_FAST         'self'
-321	LOAD_ATTR         'entitydefs'
-324	LOAD_FAST         'str'
-327	BINARY_SUBSCR     None
-328	STORE_FAST        'str'
-
-331	LOAD_CONST        1
-334	STORE_FAST        'rescan'
-337	JUMP_ABSOLUTE     '472'
-
-340	LOAD_FAST         'data'
-343	LOAD_FAST         'i'
-346	LOAD_CONST        1
-349	BINARY_SUBTRACT   None
-350	BINARY_SUBSCR     None
-351	LOAD_CONST        ';'
-354	COMPARE_OP        '!='
-357	POP_JUMP_IF_FALSE '389'
-
-360	LOAD_FAST         'self'
-363	LOAD_ATTR         'syntax_error'
-366	LOAD_CONST        "bogus `&'"
-369	CALL_FUNCTION_1   None
-372	POP_TOP           None
-
-373	LOAD_FAST         's'
-376	LOAD_CONST        1
-379	BINARY_ADD        None
-380	STORE_FAST        'i'
-
-383	CONTINUE          '22'
-386	JUMP_ABSOLUTE     '472'
-
-389	LOAD_FAST         'self'
-392	LOAD_ATTR         'syntax_error'
-395	LOAD_CONST        "reference to unknown entity `&%s;'"
-398	LOAD_FAST         'str'
-401	BINARY_MODULO     None
-402	CALL_FUNCTION_1   None
-405	POP_TOP           None
-
-406	LOAD_CONST        '&'
-409	LOAD_FAST         'str'
-412	BINARY_ADD        None
-413	LOAD_CONST        ';'
-416	BINARY_ADD        None
-417	STORE_FAST        'str'
-420	JUMP_FORWARD      '472'
-
-423	LOAD_FAST         'data'
-426	LOAD_FAST         'i'
-429	LOAD_CONST        1
-432	BINARY_SUBTRACT   None
-433	BINARY_SUBSCR     None
-434	LOAD_CONST        ';'
-437	COMPARE_OP        '!='
-440	POP_JUMP_IF_FALSE '472'
-
-443	LOAD_FAST         'self'
-446	LOAD_ATTR         'syntax_error'
-449	LOAD_CONST        "bogus `&'"
-452	CALL_FUNCTION_1   None
-455	POP_TOP           None
-
-456	LOAD_FAST         's'
-459	LOAD_CONST        1
-462	BINARY_ADD        None
-463	STORE_FAST        'i'
-
-466	CONTINUE          '22'
-469	JUMP_FORWARD      '472'
-472_0	COME_FROM         '294'
-472_1	COME_FROM         '420'
-472_2	COME_FROM         '469'
-
-472	LOAD_FAST         'data'
-475	LOAD_FAST         's'
-478	SLICE+2           None
-479	LOAD_FAST         'str'
-482	BINARY_ADD        None
-483	LOAD_FAST         'data'
-486	LOAD_FAST         'i'
-489	SLICE+1           None
-490	BINARY_ADD        None
-491	STORE_FAST        'data'
-
-494	LOAD_FAST         'rescan'
-497	POP_JUMP_IF_FALSE '509'
-
-500	LOAD_FAST         's'
-503	STORE_FAST        'i'
-506	JUMP_BACK         '22'
-
-509	LOAD_FAST         's'
-512	LOAD_GLOBAL       'len'
-515	LOAD_FAST         'str'
-518	CALL_FUNCTION_1   None
-521	BINARY_ADD        None
-522	STORE_FAST        'i'
-525	JUMP_BACK         '22'
-528	POP_BLOCK         None
-529_0	COME_FROM         '19'
-529	LOAD_CONST        None
-532	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 528
+            return
 
     def getnamespace(self):
         nsdict = {}
@@ -721,8 +520,8 @@ Syntax error at or near `POP_BLOCK' token at offset 528
             if attrvalue is None:
                 self.syntax_error("no value specified for attribute `%s'" % attrname)
                 attrvalue = attrname
-            elif attrvalue[:1] == "'" == attrvalue[-1:] or attrvalue[:1] == '"' == attrvalue[-1:]:
-                attrvalue = attrvalue[1:-1]
+            elif not attrvalue[:1] == "'" == attrvalue[-1:]:
+                attrvalue = attrvalue[:1] == '"' == attrvalue[-1:] and attrvalue[1:-1]
             elif not self.__accept_unquoted_attributes:
                 self.syntax_error("attribute `%s' value not quoted" % attrname)
             res = xmlns.match(attrname)
@@ -845,10 +644,9 @@ Syntax error at or near `POP_BLOCK' token at offset 528
                 tag = res.group(0)
                 if self.__map_case:
                     tag = tag.lower()
-                if self.literal:
-                    if not self.stack or tag != self.stack[-1][0]:
-                        self.handle_data(rawdata[i])
-                        return i + 1
+                if self.literal and (not self.stack or tag != self.stack[-1][0]):
+                    self.handle_data(rawdata[i])
+                    return i + 1
                 k = res.end(0)
             if endbracket.match(rawdata, k) is None:
                 self.syntax_error('garbage in end tag')
@@ -1026,7 +824,7 @@ class TestXMLParser(XMLParser):
         self.flush()
 
 
-def test(args = None):
+def test(args=None):
     import sys, getopt
     from time import time
     if not args:
@@ -1037,7 +835,7 @@ def test(args = None):
     for o, a in opts:
         if o == '-s':
             klass = XMLParser
-        elif o == '-t':
+        if o == '-t':
             do_time = 1
 
     if args:

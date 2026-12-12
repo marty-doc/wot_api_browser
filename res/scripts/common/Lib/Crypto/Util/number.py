@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/Crypto/Util/number.py
 __revision__ = '$Id$'
 from Crypto.pct_warnings import GetRandomNumber_DeprecationWarning, PowmInsecureWarning
@@ -23,12 +24,12 @@ def size(N):
     return bits
 
 
-def getRandomNumber(N, randfunc = None):
+def getRandomNumber(N, randfunc=None):
     warnings.warn('Crypto.Util.number.getRandomNumber has confusing semantics' + 'and has been deprecated.  Use getRandomInteger or getRandomNBitInteger instead.', GetRandomNumber_DeprecationWarning)
     return getRandomNBitInteger(N, randfunc)
 
 
-def getRandomInteger(N, randfunc = None):
+def getRandomInteger(N, randfunc=None):
     if randfunc is None:
         _import_Random()
         randfunc = Random.new().read
@@ -41,7 +42,7 @@ def getRandomInteger(N, randfunc = None):
     return value
 
 
-def getRandomRange(a, b, randfunc = None):
+def getRandomRange(a, b, randfunc=None):
     range_ = b - a - 1
     bits = size(range_)
     value = getRandomInteger(bits, randfunc)
@@ -51,7 +52,7 @@ def getRandomRange(a, b, randfunc = None):
     return a + value
 
 
-def getRandomNBitInteger(N, randfunc = None):
+def getRandomNBitInteger(N, randfunc=None):
     value = getRandomInteger(N - 1, randfunc)
     value |= 2L ** (N - 1)
     return value
@@ -80,7 +81,7 @@ def inverse(u, v):
     return u1
 
 
-def getPrime(N, randfunc = None):
+def getPrime(N, randfunc=None):
     if randfunc is None:
         _import_Random()
         randfunc = Random.new().read
@@ -91,7 +92,7 @@ def getPrime(N, randfunc = None):
     return number
 
 
-def _rabinMillerTest(n, rounds, randfunc = None):
+def _rabinMillerTest(n, rounds, randfunc=None):
     if n < 3 or n & 1 == 0:
         return n == 2
     n_1 = n - 1
@@ -123,411 +124,71 @@ def _rabinMillerTest(n, rounds, randfunc = None):
         if composite:
             return 0
 
-    return 1
+
+def getStrongPrime(N, e=0, false_positive_prob=1e-06, randfunc=None):
+    if _fastmath is not None:
+        return _fastmath.getStrongPrime(long(N), long(e), false_positive_prob, randfunc)
+    else:
+        if N < 512 or N % 128 != 0:
+            raise ValueError('bits must be multiple of 128 and > 512')
+        rabin_miller_rounds = int(math.ceil(-math.log(false_positive_prob) / math.log(4)))
+        x = N - 512 >> 7
+        lower_bound = divmod(14142135623730950489L * 2L ** (511 + 128 * x), 10000000000000000000L)[0]
+        upper_bound = (1L << 512 + 128 * x) - 1
+        X = getRandomRange(lower_bound, upper_bound, randfunc)
+        p = [0, 0]
+        for i in (0, 1):
+            y = getRandomNBitInteger(101, randfunc)
+            field = [0] * 5 * len(sieve_base)
+            for prime in sieve_base:
+                offset = y % prime
+                for j in xrange((prime - offset) % prime, len(field), prime):
+                    field[j] = 1
+
+            result = 0
+            for j in range(len(field)):
+                composite = field[j]
+                if composite:
+                    continue
+                tmp = y + j
+                result = _rabinMillerTest(tmp, rabin_miller_rounds)
+                if result > 0:
+                    p[i] = tmp
+                    break
+
+            if result == 0:
+                raise RuntimeError("Couln't find prime in field. Developer: Increase field_size")
+
+        tmp1 = inverse(p[1], p[0]) * p[1]
+        tmp2 = inverse(p[0], p[1]) * p[0]
+        R = tmp1 - tmp2
+        increment = p[0] * p[1]
+        X = X + (R - X % increment)
+        while 1:
+            is_possible_prime = 1
+            for prime in sieve_base:
+                if X % prime == 0:
+                    is_possible_prime = 0
+                    break
+
+            if e and is_possible_prime:
+                if e & 1:
+                    if GCD(e, X - 1) != 1:
+                        is_possible_prime = 0
+                elif GCD(e, divmod(X - 1, 2)[0]) != 1:
+                    is_possible_prime = 0
+            if is_possible_prime:
+                result = _rabinMillerTest(X, rabin_miller_rounds)
+                if result > 0:
+                    break
+            X += increment
+            if X >= 1L << N:
+                raise RuntimeError("Couln't find prime in field. Developer: Increase field_size")
+
+        return X
 
 
-def getStrongPrime--- This code section failed: ---
-
-0	LOAD_GLOBAL       '_fastmath'
-3	LOAD_CONST        None
-6	COMPARE_OP        'is not'
-9	POP_JUMP_IF_FALSE '46'
-
-12	LOAD_GLOBAL       '_fastmath'
-15	LOAD_ATTR         'getStrongPrime'
-18	LOAD_GLOBAL       'long'
-21	LOAD_FAST         'N'
-24	CALL_FUNCTION_1   None
-27	LOAD_GLOBAL       'long'
-30	LOAD_FAST         'e'
-33	CALL_FUNCTION_1   None
-36	LOAD_FAST         'false_positive_prob'
-
-39	LOAD_FAST         'randfunc'
-42	CALL_FUNCTION_4   None
-45	RETURN_END_IF     None
-
-46	LOAD_FAST         'N'
-49	LOAD_CONST        512
-52	COMPARE_OP        '<'
-55	POP_JUMP_IF_TRUE  '74'
-58	LOAD_FAST         'N'
-61	LOAD_CONST        128
-64	BINARY_MODULO     None
-65	LOAD_CONST        0
-68	COMPARE_OP        '!='
-71_0	COME_FROM         '55'
-71	POP_JUMP_IF_FALSE '89'
-
-74	LOAD_GLOBAL       'ValueError'
-77	LOAD_CONST        'bits must be multiple of 128 and > 512'
-80	CALL_FUNCTION_1   None
-83	RAISE_VARARGS_1   None
-86	JUMP_FORWARD      '89'
-89_0	COME_FROM         '86'
-
-89	LOAD_GLOBAL       'int'
-92	LOAD_GLOBAL       'math'
-95	LOAD_ATTR         'ceil'
-98	LOAD_GLOBAL       'math'
-101	LOAD_ATTR         'log'
-104	LOAD_FAST         'false_positive_prob'
-107	CALL_FUNCTION_1   None
-110	UNARY_NEGATIVE    None
-111	LOAD_GLOBAL       'math'
-114	LOAD_ATTR         'log'
-117	LOAD_CONST        4
-120	CALL_FUNCTION_1   None
-123	BINARY_DIVIDE     None
-124	CALL_FUNCTION_1   None
-127	CALL_FUNCTION_1   None
-130	STORE_FAST        'rabin_miller_rounds'
-
-133	LOAD_FAST         'N'
-136	LOAD_CONST        512
-139	BINARY_SUBTRACT   None
-140	LOAD_CONST        7
-143	BINARY_RSHIFT     None
-144	STORE_FAST        'x'
-
-147	LOAD_GLOBAL       'divmod'
-150	LOAD_CONST        14142135623730950489L
-153	LOAD_CONST        2L
-156	LOAD_CONST        511
-159	LOAD_CONST        128
-162	LOAD_FAST         'x'
-165	BINARY_MULTIPLY   None
-166	BINARY_ADD        None
-167	BINARY_POWER      None
-168	BINARY_MULTIPLY   None
-
-169	LOAD_CONST        10000000000000000000L
-172	CALL_FUNCTION_2   None
-175	LOAD_CONST        0
-178	BINARY_SUBSCR     None
-179	STORE_FAST        'lower_bound'
-
-182	LOAD_CONST        1L
-185	LOAD_CONST        512
-188	LOAD_CONST        128
-191	LOAD_FAST         'x'
-194	BINARY_MULTIPLY   None
-195	BINARY_ADD        None
-196	BINARY_LSHIFT     None
-197	LOAD_CONST        1
-200	BINARY_SUBTRACT   None
-201	STORE_FAST        'upper_bound'
-
-204	LOAD_GLOBAL       'getRandomRange'
-207	LOAD_FAST         'lower_bound'
-210	LOAD_FAST         'upper_bound'
-213	LOAD_FAST         'randfunc'
-216	CALL_FUNCTION_3   None
-219	STORE_FAST        'X'
-
-222	LOAD_CONST        0
-225	LOAD_CONST        0
-228	BUILD_LIST_2      None
-231	STORE_FAST        'p'
-
-234	SETUP_LOOP        '504'
-237	LOAD_CONST        (0, 1)
-240	GET_ITER          None
-241	FOR_ITER          '503'
-244	STORE_FAST        'i'
-
-247	LOAD_GLOBAL       'getRandomNBitInteger'
-250	LOAD_CONST        101
-253	LOAD_FAST         'randfunc'
-256	CALL_FUNCTION_2   None
-259	STORE_FAST        'y'
-
-262	LOAD_CONST        0
-265	BUILD_LIST_1      None
-268	LOAD_CONST        5
-271	BINARY_MULTIPLY   None
-272	LOAD_GLOBAL       'len'
-275	LOAD_GLOBAL       'sieve_base'
-278	CALL_FUNCTION_1   None
-281	BINARY_MULTIPLY   None
-282	STORE_FAST        'field'
-
-285	SETUP_LOOP        '365'
-288	LOAD_GLOBAL       'sieve_base'
-291	GET_ITER          None
-292	FOR_ITER          '364'
-295	STORE_FAST        'prime'
-
-298	LOAD_FAST         'y'
-301	LOAD_FAST         'prime'
-304	BINARY_MODULO     None
-305	STORE_FAST        'offset'
-
-308	SETUP_LOOP        '361'
-311	LOAD_GLOBAL       'xrange'
-314	LOAD_FAST         'prime'
-317	LOAD_FAST         'offset'
-320	BINARY_SUBTRACT   None
-321	LOAD_FAST         'prime'
-324	BINARY_MODULO     None
-325	LOAD_GLOBAL       'len'
-328	LOAD_FAST         'field'
-331	CALL_FUNCTION_1   None
-334	LOAD_FAST         'prime'
-337	CALL_FUNCTION_3   None
-340	GET_ITER          None
-341	FOR_ITER          '360'
-344	STORE_FAST        'j'
-
-347	LOAD_CONST        1
-350	LOAD_FAST         'field'
-353	LOAD_FAST         'j'
-356	STORE_SUBSCR      None
-357	JUMP_BACK         '341'
-360	POP_BLOCK         None
-361_0	COME_FROM         '308'
-361	JUMP_BACK         '292'
-364	POP_BLOCK         None
-365_0	COME_FROM         '285'
-
-365	LOAD_CONST        0
-368	STORE_FAST        'result'
-
-371	SETUP_LOOP        '473'
-374	LOAD_GLOBAL       'range'
-377	LOAD_GLOBAL       'len'
-380	LOAD_FAST         'field'
-383	CALL_FUNCTION_1   None
-386	CALL_FUNCTION_1   None
-389	GET_ITER          None
-390	FOR_ITER          '472'
-393	STORE_FAST        'j'
-
-396	LOAD_FAST         'field'
-399	LOAD_FAST         'j'
-402	BINARY_SUBSCR     None
-403	STORE_FAST        'composite'
-
-406	LOAD_FAST         'composite'
-409	POP_JUMP_IF_FALSE '418'
-
-412	CONTINUE          '390'
-415	JUMP_FORWARD      '418'
-418_0	COME_FROM         '415'
-
-418	LOAD_FAST         'y'
-421	LOAD_FAST         'j'
-424	BINARY_ADD        None
-425	STORE_FAST        'tmp'
-
-428	LOAD_GLOBAL       '_rabinMillerTest'
-431	LOAD_FAST         'tmp'
-434	LOAD_FAST         'rabin_miller_rounds'
-437	CALL_FUNCTION_2   None
-440	STORE_FAST        'result'
-
-443	LOAD_FAST         'result'
-446	LOAD_CONST        0
-449	COMPARE_OP        '>'
-452	POP_JUMP_IF_FALSE '390'
-
-455	LOAD_FAST         'tmp'
-458	LOAD_FAST         'p'
-461	LOAD_FAST         'i'
-464	STORE_SUBSCR      None
-
-465	BREAK_LOOP        None
-466	JUMP_BACK         '390'
-469	JUMP_BACK         '390'
-472	POP_BLOCK         None
-473_0	COME_FROM         '371'
-
-473	LOAD_FAST         'result'
-476	LOAD_CONST        0
-479	COMPARE_OP        '=='
-482	POP_JUMP_IF_FALSE '241'
-
-485	LOAD_GLOBAL       'RuntimeError'
-488	LOAD_CONST        "Couln't find prime in field. Developer: Increase field_size"
-491	CALL_FUNCTION_1   None
-494	RAISE_VARARGS_1   None
-497	JUMP_BACK         '241'
-500	JUMP_BACK         '241'
-503	POP_BLOCK         None
-504_0	COME_FROM         '234'
-
-504	LOAD_GLOBAL       'inverse'
-507	LOAD_FAST         'p'
-510	LOAD_CONST        1
-513	BINARY_SUBSCR     None
-514	LOAD_FAST         'p'
-517	LOAD_CONST        0
-520	BINARY_SUBSCR     None
-521	CALL_FUNCTION_2   None
-524	LOAD_FAST         'p'
-527	LOAD_CONST        1
-530	BINARY_SUBSCR     None
-531	BINARY_MULTIPLY   None
-532	STORE_FAST        'tmp1'
-
-535	LOAD_GLOBAL       'inverse'
-538	LOAD_FAST         'p'
-541	LOAD_CONST        0
-544	BINARY_SUBSCR     None
-545	LOAD_FAST         'p'
-548	LOAD_CONST        1
-551	BINARY_SUBSCR     None
-552	CALL_FUNCTION_2   None
-555	LOAD_FAST         'p'
-558	LOAD_CONST        0
-561	BINARY_SUBSCR     None
-562	BINARY_MULTIPLY   None
-563	STORE_FAST        'tmp2'
-
-566	LOAD_FAST         'tmp1'
-569	LOAD_FAST         'tmp2'
-572	BINARY_SUBTRACT   None
-573	STORE_FAST        'R'
-
-576	LOAD_FAST         'p'
-579	LOAD_CONST        0
-582	BINARY_SUBSCR     None
-583	LOAD_FAST         'p'
-586	LOAD_CONST        1
-589	BINARY_SUBSCR     None
-590	BINARY_MULTIPLY   None
-591	STORE_FAST        'increment'
-
-594	LOAD_FAST         'X'
-597	LOAD_FAST         'R'
-600	LOAD_FAST         'X'
-603	LOAD_FAST         'increment'
-606	BINARY_MODULO     None
-607	BINARY_SUBTRACT   None
-608	BINARY_ADD        None
-609	STORE_FAST        'X'
-
-612	SETUP_LOOP        '858'
-
-615	LOAD_CONST        1
-618	STORE_FAST        'is_possible_prime'
-
-621	SETUP_LOOP        '664'
-624	LOAD_GLOBAL       'sieve_base'
-627	GET_ITER          None
-628	FOR_ITER          '663'
-631	STORE_FAST        'prime'
-
-634	LOAD_FAST         'X'
-637	LOAD_FAST         'prime'
-640	BINARY_MODULO     None
-641	LOAD_CONST        0
-644	COMPARE_OP        '=='
-647	POP_JUMP_IF_FALSE '628'
-
-650	LOAD_CONST        0
-653	STORE_FAST        'is_possible_prime'
-
-656	BREAK_LOOP        None
-657	JUMP_BACK         '628'
-660	JUMP_BACK         '628'
-663	POP_BLOCK         None
-664_0	COME_FROM         '621'
-
-664	LOAD_FAST         'e'
-667	POP_JUMP_IF_FALSE '773'
-670	LOAD_FAST         'is_possible_prime'
-673_0	COME_FROM         '667'
-673	POP_JUMP_IF_FALSE '773'
-
-676	LOAD_FAST         'e'
-679	LOAD_CONST        1
-682	BINARY_AND        None
-683	POP_JUMP_IF_FALSE '723'
-
-686	LOAD_GLOBAL       'GCD'
-689	LOAD_FAST         'e'
-692	LOAD_FAST         'X'
-695	LOAD_CONST        1
-698	BINARY_SUBTRACT   None
-699	CALL_FUNCTION_2   None
-702	LOAD_CONST        1
-705	COMPARE_OP        '!='
-708	POP_JUMP_IF_FALSE '770'
-
-711	LOAD_CONST        0
-714	STORE_FAST        'is_possible_prime'
-717	JUMP_ABSOLUTE     '770'
-720	JUMP_ABSOLUTE     '773'
-
-723	LOAD_GLOBAL       'GCD'
-726	LOAD_FAST         'e'
-729	LOAD_GLOBAL       'divmod'
-732	LOAD_FAST         'X'
-735	LOAD_CONST        1
-738	BINARY_SUBTRACT   None
-739	LOAD_CONST        2
-742	CALL_FUNCTION_2   None
-745	LOAD_CONST        0
-748	BINARY_SUBSCR     None
-749	CALL_FUNCTION_2   None
-752	LOAD_CONST        1
-755	COMPARE_OP        '!='
-758	POP_JUMP_IF_FALSE '773'
-
-761	LOAD_CONST        0
-764	STORE_FAST        'is_possible_prime'
-767	JUMP_ABSOLUTE     '773'
-770	JUMP_FORWARD      '773'
-773_0	COME_FROM         '770'
-
-773	LOAD_FAST         'is_possible_prime'
-776	POP_JUMP_IF_FALSE '813'
-
-779	LOAD_GLOBAL       '_rabinMillerTest'
-782	LOAD_FAST         'X'
-785	LOAD_FAST         'rabin_miller_rounds'
-788	CALL_FUNCTION_2   None
-791	STORE_FAST        'result'
-
-794	LOAD_FAST         'result'
-797	LOAD_CONST        0
-800	COMPARE_OP        '>'
-803	POP_JUMP_IF_FALSE '813'
-
-806	BREAK_LOOP        None
-807	JUMP_ABSOLUTE     '813'
-810	JUMP_FORWARD      '813'
-813_0	COME_FROM         '810'
-
-813	LOAD_FAST         'X'
-816	LOAD_FAST         'increment'
-819	INPLACE_ADD       None
-820	STORE_FAST        'X'
-
-823	LOAD_FAST         'X'
-826	LOAD_CONST        1L
-829	LOAD_FAST         'N'
-832	BINARY_LSHIFT     None
-833	COMPARE_OP        '>='
-836	POP_JUMP_IF_FALSE '615'
-
-839	LOAD_GLOBAL       'RuntimeError'
-842	LOAD_CONST        "Couln't find prime in field. Developer: Increase field_size"
-845	CALL_FUNCTION_1   None
-848	RAISE_VARARGS_1   None
-851	JUMP_BACK         '615'
-854	JUMP_BACK         '615'
-857	POP_BLOCK         None
-858_0	COME_FROM         '612'
-
-858	LOAD_FAST         'X'
-861	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 857
-
-
-def isPrime(N, false_positive_prob = 1e-06, randfunc = None):
+def isPrime(N, false_positive_prob=1e-06, randfunc=None):
     if _fastmath is not None:
         return _fastmath.isPrime(long(N), false_positive_prob, randfunc)
     elif N < 3 or N & 1 == 0:
@@ -545,7 +206,7 @@ def isPrime(N, false_positive_prob = 1e-06, randfunc = None):
 
 import struct
 
-def long_to_bytes(n, blocksize = 0):
+def long_to_bytes(n, blocksize=0):
     s = b('')
     n = long(n)
     pack = struct.pack
@@ -582,7 +243,7 @@ def bytes_to_long(s):
 
 import warnings
 
-def long2str(n, blocksize = 0):
+def long2str(n, blocksize=0):
     warnings.warn('long2str() has been replaced by long_to_bytes()')
     return long_to_bytes(n, blocksize)
 

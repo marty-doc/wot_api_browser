@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/bsddb/__init__.py
 import sys
 absolute_import = sys.version_info[0] >= 3
@@ -45,354 +46,71 @@ class _iter_mixin(MutableMapping):
     def _gen_cref_cleaner(self, key):
         return lambda ref: self._cursor_refs.pop(key, None)
 
-    def __iter__--- This code section failed: ---
+    def __iter__(self):
+        self._kill_iteration = False
+        self._in_iter += 1
+        try:
+            try:
+                cur = self._make_iter_cursor()
+                key = _DeadlockWrap(cur.first, 0, 0, 0)[0]
+                yield key
+                next = getattr(cur, 'next')
+                while 1:
+                    try:
+                        key = _DeadlockWrap(next, 0, 0, 0)[0]
+                        yield key
+                    except _bsddb.DBCursorClosedError:
+                        if self._kill_iteration:
+                            raise RuntimeError('Database changed size during iteration.')
+                        cur = self._make_iter_cursor()
+                        _DeadlockWrap(cur.set, key, 0, 0, 0)
+                        next = getattr(cur, 'next')
 
-0	LOAD_GLOBAL       'False'
-3	LOAD_FAST         'self'
-6	STORE_ATTR        '_kill_iteration'
+            except _bsddb.DBNotFoundError:
+                pass
+            except _bsddb.DBCursorClosedError:
+                pass
 
-9	LOAD_FAST         'self'
-12	DUP_TOP           None
-13	LOAD_ATTR         '_in_iter'
-16	LOAD_CONST        1
-19	INPLACE_ADD       None
-20	ROT_TWO           None
-21	STORE_ATTR        '_in_iter'
+        except:
+            self._in_iter -= 1
+            raise
 
-24	SETUP_EXCEPT      '277'
+        self._in_iter -= 1
 
-27	SETUP_EXCEPT      '234'
+    def iteritems(self):
+        if not self.db:
+            return
+        self._kill_iteration = False
+        self._in_iter += 1
+        try:
+            try:
+                cur = self._make_iter_cursor()
+                kv = _DeadlockWrap(cur.first)
+                key = kv[0]
+                yield kv
+                next = getattr(cur, 'next')
+                while 1:
+                    try:
+                        kv = _DeadlockWrap(next)
+                        key = kv[0]
+                        yield kv
+                    except _bsddb.DBCursorClosedError:
+                        if self._kill_iteration:
+                            raise RuntimeError('Database changed size during iteration.')
+                        cur = self._make_iter_cursor()
+                        _DeadlockWrap(cur.set, key, 0, 0, 0)
+                        next = getattr(cur, 'next')
 
-30	LOAD_FAST         'self'
-33	LOAD_ATTR         '_make_iter_cursor'
-36	CALL_FUNCTION_0   None
-39	STORE_FAST        'cur'
+            except _bsddb.DBNotFoundError:
+                pass
+            except _bsddb.DBCursorClosedError:
+                pass
 
-42	LOAD_GLOBAL       '_DeadlockWrap'
-45	LOAD_FAST         'cur'
-48	LOAD_ATTR         'first'
-51	LOAD_CONST        0
-54	LOAD_CONST        0
-57	LOAD_CONST        0
-60	CALL_FUNCTION_4   None
-63	LOAD_CONST        0
-66	BINARY_SUBSCR     None
-67	STORE_FAST        'key'
+        except:
+            self._in_iter -= 1
+            raise
 
-70	LOAD_FAST         'key'
-73	YIELD_VALUE       None
-74	POP_TOP           None
-
-75	LOAD_GLOBAL       'getattr'
-78	LOAD_FAST         'cur'
-81	LOAD_CONST        'next'
-84	CALL_FUNCTION_2   None
-87	STORE_FAST        'next'
-
-90	SETUP_LOOP        '230'
-
-93	SETUP_EXCEPT      '130'
-
-96	LOAD_GLOBAL       '_DeadlockWrap'
-99	LOAD_FAST         'next'
-102	LOAD_CONST        0
-105	LOAD_CONST        0
-108	LOAD_CONST        0
-111	CALL_FUNCTION_4   None
-114	LOAD_CONST        0
-117	BINARY_SUBSCR     None
-118	STORE_FAST        'key'
-
-121	LOAD_FAST         'key'
-124	YIELD_VALUE       None
-125	POP_TOP           None
-126	POP_BLOCK         None
-127	JUMP_BACK         '93'
-130_0	COME_FROM         '93'
-
-130	DUP_TOP           None
-131	LOAD_GLOBAL       '_bsddb'
-134	LOAD_ATTR         'DBCursorClosedError'
-137	COMPARE_OP        'exception match'
-140	POP_JUMP_IF_FALSE '225'
-143	POP_TOP           None
-144	POP_TOP           None
-145	POP_TOP           None
-
-146	LOAD_FAST         'self'
-149	LOAD_ATTR         '_kill_iteration'
-152	POP_JUMP_IF_FALSE '170'
-
-155	LOAD_GLOBAL       'RuntimeError'
-158	LOAD_CONST        'Database changed size during iteration.'
-161	CALL_FUNCTION_1   None
-164	RAISE_VARARGS_1   None
-167	JUMP_FORWARD      '170'
-170_0	COME_FROM         '167'
-
-170	LOAD_FAST         'self'
-173	LOAD_ATTR         '_make_iter_cursor'
-176	CALL_FUNCTION_0   None
-179	STORE_FAST        'cur'
-
-182	LOAD_GLOBAL       '_DeadlockWrap'
-185	LOAD_FAST         'cur'
-188	LOAD_ATTR         'set'
-191	LOAD_FAST         'key'
-194	LOAD_CONST        0
-197	LOAD_CONST        0
-200	LOAD_CONST        0
-203	CALL_FUNCTION_5   None
-206	POP_TOP           None
-
-207	LOAD_GLOBAL       'getattr'
-210	LOAD_FAST         'cur'
-213	LOAD_CONST        'next'
-216	CALL_FUNCTION_2   None
-219	STORE_FAST        'next'
-222	JUMP_BACK         '93'
-225	END_FINALLY       None
-226_0	COME_FROM         '225'
-226	JUMP_BACK         '93'
-229	POP_BLOCK         None
-230_0	COME_FROM         '90'
-230	POP_BLOCK         None
-231	JUMP_FORWARD      '273'
-234_0	COME_FROM         '27'
-
-234	DUP_TOP           None
-235	LOAD_GLOBAL       '_bsddb'
-238	LOAD_ATTR         'DBNotFoundError'
-241	COMPARE_OP        'exception match'
-244	POP_JUMP_IF_FALSE '253'
-247	POP_TOP           None
-248	POP_TOP           None
-249	POP_TOP           None
-
-250	JUMP_FORWARD      '273'
-
-253	DUP_TOP           None
-254	LOAD_GLOBAL       '_bsddb'
-257	LOAD_ATTR         'DBCursorClosedError'
-260	COMPARE_OP        'exception match'
-263	POP_JUMP_IF_FALSE '272'
-266	POP_TOP           None
-267	POP_TOP           None
-268	POP_TOP           None
-
-269	JUMP_FORWARD      '273'
-272	END_FINALLY       None
-273_0	COME_FROM         '231'
-273_1	COME_FROM         '272'
-273	POP_BLOCK         None
-274	JUMP_FORWARD      '302'
-277_0	COME_FROM         '24'
-
-277	POP_TOP           None
-278	POP_TOP           None
-279	POP_TOP           None
-
-280	LOAD_FAST         'self'
-283	DUP_TOP           None
-284	LOAD_ATTR         '_in_iter'
-287	LOAD_CONST        1
-290	INPLACE_SUBTRACT  None
-291	ROT_TWO           None
-292	STORE_ATTR        '_in_iter'
-
-295	RAISE_VARARGS_0   None
-298	JUMP_FORWARD      '302'
-301	END_FINALLY       None
-302_0	COME_FROM         '274'
-302_1	COME_FROM         '301'
-
-302	LOAD_FAST         'self'
-305	DUP_TOP           None
-306	LOAD_ATTR         '_in_iter'
-309	LOAD_CONST        1
-312	INPLACE_SUBTRACT  None
-313	ROT_TWO           None
-314	STORE_ATTR        '_in_iter'
-
-Syntax error at or near `POP_BLOCK' token at offset 229
-
-    def iteritems--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'db'
-6	POP_JUMP_IF_TRUE  '13'
-
-9	LOAD_CONST        None
-12	RETURN_END_IF     None
-
-13	LOAD_GLOBAL       'False'
-16	LOAD_FAST         'self'
-19	STORE_ATTR        '_kill_iteration'
-
-22	LOAD_FAST         'self'
-25	DUP_TOP           None
-26	LOAD_ATTR         '_in_iter'
-29	LOAD_CONST        1
-32	INPLACE_ADD       None
-33	ROT_TWO           None
-34	STORE_ATTR        '_in_iter'
-
-37	SETUP_EXCEPT      '284'
-
-40	SETUP_EXCEPT      '241'
-
-43	LOAD_FAST         'self'
-46	LOAD_ATTR         '_make_iter_cursor'
-49	CALL_FUNCTION_0   None
-52	STORE_FAST        'cur'
-
-55	LOAD_GLOBAL       '_DeadlockWrap'
-58	LOAD_FAST         'cur'
-61	LOAD_ATTR         'first'
-64	CALL_FUNCTION_1   None
-67	STORE_FAST        'kv'
-
-70	LOAD_FAST         'kv'
-73	LOAD_CONST        0
-76	BINARY_SUBSCR     None
-77	STORE_FAST        'key'
-
-80	LOAD_FAST         'kv'
-83	YIELD_VALUE       None
-84	POP_TOP           None
-
-85	LOAD_GLOBAL       'getattr'
-88	LOAD_FAST         'cur'
-91	LOAD_CONST        'next'
-94	CALL_FUNCTION_2   None
-97	STORE_FAST        'next'
-
-100	SETUP_LOOP        '237'
-
-103	SETUP_EXCEPT      '137'
-
-106	LOAD_GLOBAL       '_DeadlockWrap'
-109	LOAD_FAST         'next'
-112	CALL_FUNCTION_1   None
-115	STORE_FAST        'kv'
-
-118	LOAD_FAST         'kv'
-121	LOAD_CONST        0
-124	BINARY_SUBSCR     None
-125	STORE_FAST        'key'
-
-128	LOAD_FAST         'kv'
-131	YIELD_VALUE       None
-132	POP_TOP           None
-133	POP_BLOCK         None
-134	JUMP_BACK         '103'
-137_0	COME_FROM         '103'
-
-137	DUP_TOP           None
-138	LOAD_GLOBAL       '_bsddb'
-141	LOAD_ATTR         'DBCursorClosedError'
-144	COMPARE_OP        'exception match'
-147	POP_JUMP_IF_FALSE '232'
-150	POP_TOP           None
-151	POP_TOP           None
-152	POP_TOP           None
-
-153	LOAD_FAST         'self'
-156	LOAD_ATTR         '_kill_iteration'
-159	POP_JUMP_IF_FALSE '177'
-
-162	LOAD_GLOBAL       'RuntimeError'
-165	LOAD_CONST        'Database changed size during iteration.'
-168	CALL_FUNCTION_1   None
-171	RAISE_VARARGS_1   None
-174	JUMP_FORWARD      '177'
-177_0	COME_FROM         '174'
-
-177	LOAD_FAST         'self'
-180	LOAD_ATTR         '_make_iter_cursor'
-183	CALL_FUNCTION_0   None
-186	STORE_FAST        'cur'
-
-189	LOAD_GLOBAL       '_DeadlockWrap'
-192	LOAD_FAST         'cur'
-195	LOAD_ATTR         'set'
-198	LOAD_FAST         'key'
-201	LOAD_CONST        0
-204	LOAD_CONST        0
-207	LOAD_CONST        0
-210	CALL_FUNCTION_5   None
-213	POP_TOP           None
-
-214	LOAD_GLOBAL       'getattr'
-217	LOAD_FAST         'cur'
-220	LOAD_CONST        'next'
-223	CALL_FUNCTION_2   None
-226	STORE_FAST        'next'
-229	JUMP_BACK         '103'
-232	END_FINALLY       None
-233_0	COME_FROM         '232'
-233	JUMP_BACK         '103'
-236	POP_BLOCK         None
-237_0	COME_FROM         '100'
-237	POP_BLOCK         None
-238	JUMP_FORWARD      '280'
-241_0	COME_FROM         '40'
-
-241	DUP_TOP           None
-242	LOAD_GLOBAL       '_bsddb'
-245	LOAD_ATTR         'DBNotFoundError'
-248	COMPARE_OP        'exception match'
-251	POP_JUMP_IF_FALSE '260'
-254	POP_TOP           None
-255	POP_TOP           None
-256	POP_TOP           None
-
-257	JUMP_FORWARD      '280'
-
-260	DUP_TOP           None
-261	LOAD_GLOBAL       '_bsddb'
-264	LOAD_ATTR         'DBCursorClosedError'
-267	COMPARE_OP        'exception match'
-270	POP_JUMP_IF_FALSE '279'
-273	POP_TOP           None
-274	POP_TOP           None
-275	POP_TOP           None
-
-276	JUMP_FORWARD      '280'
-279	END_FINALLY       None
-280_0	COME_FROM         '238'
-280_1	COME_FROM         '279'
-280	POP_BLOCK         None
-281	JUMP_FORWARD      '309'
-284_0	COME_FROM         '37'
-
-284	POP_TOP           None
-285	POP_TOP           None
-286	POP_TOP           None
-
-287	LOAD_FAST         'self'
-290	DUP_TOP           None
-291	LOAD_ATTR         '_in_iter'
-294	LOAD_CONST        1
-297	INPLACE_SUBTRACT  None
-298	ROT_TWO           None
-299	STORE_ATTR        '_in_iter'
-
-302	RAISE_VARARGS_0   None
-305	JUMP_FORWARD      '309'
-308	END_FINALLY       None
-309_0	COME_FROM         '281'
-309_1	COME_FROM         '308'
-
-309	LOAD_FAST         'self'
-312	DUP_TOP           None
-313	LOAD_ATTR         '_in_iter'
-316	LOAD_CONST        1
-319	INPLACE_SUBTRACT  None
-320	ROT_TWO           None
-321	STORE_ATTR        '_in_iter'
-
-Syntax error at or near `POP_BLOCK' token at offset 236
+        self._in_iter -= 1
 
 
 class _DBWithCursor(_iter_mixin):
@@ -418,7 +136,7 @@ class _DBWithCursor(_iter_mixin):
                 self.saved_dbc_key = None
         return
 
-    def _closeCursors(self, save = 1):
+    def _closeCursors(self, save=1):
         if self.dbc:
             c = self.dbc
             self.dbc = None
@@ -452,9 +170,7 @@ class _DBWithCursor(_iter_mixin):
     if sys.version_info >= (2, 6):
 
         def __repr__(self):
-            if self.isOpen():
-                return repr(dict(_DeadlockWrap(self.db.items)))
-            return repr(dict())
+            return repr(dict(_DeadlockWrap(self.db.items))) if self.isOpen() else repr(dict())
 
     def __getitem__(self, key):
         self._checkOpen()
@@ -540,7 +256,7 @@ class _DBWithCursor(_iter_mixin):
         return _DeadlockWrap(self.db.sync)
 
 
-def hashopen(file, flag = 'c', mode = 438, pgsize = None, ffactor = None, nelem = None, cachesize = None, lorder = None, hflags = 0):
+def hashopen(file, flag='c', mode=438, pgsize=None, ffactor=None, nelem=None, cachesize=None, lorder=None, hflags=0):
     flags = _checkflag(flag, file)
     e = _openDBEnv(cachesize)
     d = db.DB(e)
@@ -557,7 +273,7 @@ def hashopen(file, flag = 'c', mode = 438, pgsize = None, ffactor = None, nelem 
     return _DBWithCursor(d)
 
 
-def btopen(file, flag = 'c', mode = 438, btflags = 0, cachesize = None, maxkeypage = None, minkeypage = None, pgsize = None, lorder = None):
+def btopen(file, flag='c', mode=438, btflags=0, cachesize=None, maxkeypage=None, minkeypage=None, pgsize=None, lorder=None):
     flags = _checkflag(flag, file)
     e = _openDBEnv(cachesize)
     d = db.DB(e)
@@ -574,7 +290,7 @@ def btopen(file, flag = 'c', mode = 438, btflags = 0, cachesize = None, maxkeypa
     return _DBWithCursor(d)
 
 
-def rnopen(file, flag = 'c', mode = 438, rnflags = 0, cachesize = None, pgsize = None, lorder = None, rlen = None, delim = None, source = None, pad = None):
+def rnopen(file, flag='c', mode=438, rnflags=0, cachesize=None, pgsize=None, lorder=None, rlen=None, delim=None, source=None, pad=None):
     flags = _checkflag(flag, file)
     e = _openDBEnv(cachesize)
     d = db.DB(e)

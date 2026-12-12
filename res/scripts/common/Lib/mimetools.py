@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/mimetools.py
 import os
 import sys
@@ -18,7 +19,7 @@ __all__ = ['Message',
 
 class Message(rfc822.Message):
 
-    def __init__(self, fp, seekable = 1):
+    def __init__(self, fp, seekable=1):
         rfc822.Message.__init__(self, fp, seekable)
         self.encodingheader = self.getheader('content-transfer-encoding')
         self.typeheader = self.getheader('content-type')
@@ -82,10 +83,7 @@ class Message(rfc822.Message):
         return result
 
     def getencoding(self):
-        if self.encodingheader is None:
-            return '7bit'
-        else:
-            return self.encodingheader.lower()
+        return '7bit' if self.encodingheader is None else self.encodingheader.lower()
 
     def gettype(self):
         return self.type
@@ -208,59 +206,18 @@ def pipethrough(input, command, output):
     os.unlink(tempname)
 
 
-def copyliteral--- This code section failed: ---
-
-0	SETUP_LOOP        '42'
-
-3	LOAD_FAST         'input'
-6	LOAD_ATTR         'readline'
-9	CALL_FUNCTION_0   None
-12	STORE_FAST        'line'
-
-15	LOAD_FAST         'line'
-18	POP_JUMP_IF_TRUE  '25'
-21	BREAK_LOOP        None
-22	JUMP_FORWARD      '25'
-25_0	COME_FROM         '22'
-
-25	LOAD_FAST         'output'
-28	LOAD_ATTR         'write'
-31	LOAD_FAST         'line'
-34	CALL_FUNCTION_1   None
-37	POP_TOP           None
-38	JUMP_BACK         '3'
-41	POP_BLOCK         None
-42_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 41
+def copyliteral(input, output):
+    while 1:
+        line = input.readline()
+        if not line:
+            break
+        output.write(line)
 
 
-def copybinary--- This code section failed: ---
-
-0	LOAD_CONST        8192
-3	STORE_FAST        'BUFSIZE'
-
-6	SETUP_LOOP        '51'
-
-9	LOAD_FAST         'input'
-12	LOAD_ATTR         'read'
-15	LOAD_FAST         'BUFSIZE'
-18	CALL_FUNCTION_1   None
-21	STORE_FAST        'line'
-
-24	LOAD_FAST         'line'
-27	POP_JUMP_IF_TRUE  '34'
-30	BREAK_LOOP        None
-31	JUMP_FORWARD      '34'
-34_0	COME_FROM         '31'
-
-34	LOAD_FAST         'output'
-37	LOAD_ATTR         'write'
-40	LOAD_FAST         'line'
-43	CALL_FUNCTION_1   None
-46	POP_TOP           None
-47	JUMP_BACK         '9'
-50	POP_BLOCK         None
-51_0	COME_FROM         '6'
-
-Syntax error at or near `POP_BLOCK' token at offset 50
+def copybinary(input, output):
+    BUFSIZE = 8192
+    while 1:
+        line = input.read(BUFSIZE)
+        if not line:
+            break
+        output.write(line)

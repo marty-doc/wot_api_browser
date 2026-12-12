@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/mailcap.py
 import os
 __all__ = ['getcaps', 'findmatch']
@@ -15,8 +16,7 @@ def getcaps():
         for key, value in morecaps.iteritems():
             if key not in caps:
                 caps[key] = value
-            else:
-                caps[key] = caps[key] + value
+            caps[key] = caps[key] + value
 
     return caps
 
@@ -37,156 +37,34 @@ def listmailcapfiles():
     return mailcaps
 
 
-def readmailcapfile--- This code section failed: ---
+def readmailcapfile(fp):
+    caps = {}
+    while 1:
+        line = fp.readline()
+        if not line:
+            break
+        if line[0] == '#' or line.strip() == '':
+            continue
+        nextline = line
+        while nextline[-2:] == '\\\n':
+            nextline = fp.readline()
+            if not nextline:
+                nextline = '\n'
+            line = line[:-2] + nextline
 
-0	BUILD_MAP         None
-3	STORE_FAST        'caps'
+        key, fields = parseline(line)
+        if not (key and fields):
+            continue
+        types = key.split('/')
+        for j in range(len(types)):
+            types[j] = types[j].strip()
 
-6	SETUP_LOOP        '311'
+        key = '/'.join(types).lower()
+        if key in caps:
+            caps[key].append(fields)
+        caps[key] = [fields]
 
-9	LOAD_FAST         'fp'
-12	LOAD_ATTR         'readline'
-15	CALL_FUNCTION_0   None
-18	STORE_FAST        'line'
-
-21	LOAD_FAST         'line'
-24	POP_JUMP_IF_TRUE  '31'
-27	BREAK_LOOP        None
-28	JUMP_FORWARD      '31'
-31_0	COME_FROM         '28'
-
-31	LOAD_FAST         'line'
-34	LOAD_CONST        0
-37	BINARY_SUBSCR     None
-38	LOAD_CONST        '#'
-41	COMPARE_OP        '=='
-44	POP_JUMP_IF_TRUE  '9'
-47	LOAD_FAST         'line'
-50	LOAD_ATTR         'strip'
-53	CALL_FUNCTION_0   None
-56	LOAD_CONST        ''
-59	COMPARE_OP        '=='
-62_0	COME_FROM         '44'
-62	POP_JUMP_IF_FALSE '71'
-
-65	CONTINUE          '9'
-68	JUMP_FORWARD      '71'
-71_0	COME_FROM         '68'
-
-71	LOAD_FAST         'line'
-74	STORE_FAST        'nextline'
-
-77	SETUP_LOOP        '141'
-80	LOAD_FAST         'nextline'
-83	LOAD_CONST        -2
-86	SLICE+1           None
-87	LOAD_CONST        '\\\n'
-90	COMPARE_OP        '=='
-93	POP_JUMP_IF_FALSE '140'
-
-96	LOAD_FAST         'fp'
-99	LOAD_ATTR         'readline'
-102	CALL_FUNCTION_0   None
-105	STORE_FAST        'nextline'
-
-108	LOAD_FAST         'nextline'
-111	POP_JUMP_IF_TRUE  '123'
-114	LOAD_CONST        '\n'
-117	STORE_FAST        'nextline'
-120	JUMP_FORWARD      '123'
-123_0	COME_FROM         '120'
-
-123	LOAD_FAST         'line'
-126	LOAD_CONST        -2
-129	SLICE+2           None
-130	LOAD_FAST         'nextline'
-133	BINARY_ADD        None
-134	STORE_FAST        'line'
-137	JUMP_BACK         '80'
-140	POP_BLOCK         None
-141_0	COME_FROM         '77'
-
-141	LOAD_GLOBAL       'parseline'
-144	LOAD_FAST         'line'
-147	CALL_FUNCTION_1   None
-150	UNPACK_SEQUENCE_2 None
-153	STORE_FAST        'key'
-156	STORE_FAST        'fields'
-
-159	LOAD_FAST         'key'
-162	JUMP_IF_FALSE_OR_POP '168'
-165	LOAD_FAST         'fields'
-168_0	COME_FROM         '162'
-168	POP_JUMP_IF_TRUE  '177'
-
-171	CONTINUE          '9'
-174	JUMP_FORWARD      '177'
-177_0	COME_FROM         '174'
-
-177	LOAD_FAST         'key'
-180	LOAD_ATTR         'split'
-183	LOAD_CONST        '/'
-186	CALL_FUNCTION_1   None
-189	STORE_FAST        'types'
-
-192	SETUP_LOOP        '241'
-195	LOAD_GLOBAL       'range'
-198	LOAD_GLOBAL       'len'
-201	LOAD_FAST         'types'
-204	CALL_FUNCTION_1   None
-207	CALL_FUNCTION_1   None
-210	GET_ITER          None
-211	FOR_ITER          '240'
-214	STORE_FAST        'j'
-
-217	LOAD_FAST         'types'
-220	LOAD_FAST         'j'
-223	BINARY_SUBSCR     None
-224	LOAD_ATTR         'strip'
-227	CALL_FUNCTION_0   None
-230	LOAD_FAST         'types'
-233	LOAD_FAST         'j'
-236	STORE_SUBSCR      None
-237	JUMP_BACK         '211'
-240	POP_BLOCK         None
-241_0	COME_FROM         '192'
-
-241	LOAD_CONST        '/'
-244	LOAD_ATTR         'join'
-247	LOAD_FAST         'types'
-250	CALL_FUNCTION_1   None
-253	LOAD_ATTR         'lower'
-256	CALL_FUNCTION_0   None
-259	STORE_FAST        'key'
-
-262	LOAD_FAST         'key'
-265	LOAD_FAST         'caps'
-268	COMPARE_OP        'in'
-271	POP_JUMP_IF_FALSE '294'
-
-274	LOAD_FAST         'caps'
-277	LOAD_FAST         'key'
-280	BINARY_SUBSCR     None
-281	LOAD_ATTR         'append'
-284	LOAD_FAST         'fields'
-287	CALL_FUNCTION_1   None
-290	POP_TOP           None
-291	JUMP_BACK         '9'
-
-294	LOAD_FAST         'fields'
-297	BUILD_LIST_1      None
-300	LOAD_FAST         'caps'
-303	LOAD_FAST         'key'
-306	STORE_SUBSCR      None
-307	JUMP_BACK         '9'
-310	POP_BLOCK         None
-311_0	COME_FROM         '6'
-
-311	LOAD_FAST         'caps'
-314	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 310
+    return caps
 
 
 def parseline(line):
@@ -212,8 +90,7 @@ def parseline(line):
                 fvalue = field[i + 1:].strip()
             if fkey in fields:
                 pass
-            else:
-                fields[fkey] = fvalue
+            fields[fkey] = fvalue
 
         return (key, fields)
 
@@ -224,15 +101,14 @@ def parsefield(line, i, n):
         c = line[i]
         if c == ';':
             break
-        elif c == '\\':
+        if c == '\\':
             i = i + 2
-        else:
-            i = i + 1
+        i = i + 1
 
     return (line[start:i].strip(), i)
 
 
-def findmatch(caps, MIMEtype, key = 'view', filename = '/dev/null', plist = []):
+def findmatch(caps, MIMEtype, key='view', filename='/dev/null', plist=[]):
     entries = lookup(caps, MIMEtype, key)
     for e in entries:
         if 'test' in e:
@@ -245,7 +121,7 @@ def findmatch(caps, MIMEtype, key = 'view', filename = '/dev/null', plist = []):
     return (None, None)
 
 
-def lookup(caps, MIMEtype, key = None):
+def lookup(caps, MIMEtype, key=None):
     entries = []
     if MIMEtype in caps:
         entries = entries + caps[MIMEtype]
@@ -254,11 +130,11 @@ def lookup(caps, MIMEtype, key = None):
     if MIMEtype in caps:
         entries = entries + caps[MIMEtype]
     if key is not None:
-        entries = filter(lambda e, key = key: key in e, entries)
+        entries = filter(lambda e, key=key: key in e, entries)
     return entries
 
 
-def subst(field, MIMEtype, filename, plist = []):
+def subst(field, MIMEtype, filename, plist=[]):
     res = ''
     i, n = 0, len(field)
     while i < n:
@@ -269,25 +145,23 @@ def subst(field, MIMEtype, filename, plist = []):
                 c = field[i:i + 1]
                 i = i + 1
             res = res + c
-        else:
-            c = field[i]
-            i = i + 1
-            if c == '%':
-                res = res + c
-            elif c == 's':
-                res = res + filename
-            elif c == 't':
-                res = res + MIMEtype
-            elif c == '{':
-                start = i
-                while i < n and field[i] != '}':
-                    i = i + 1
-
-                name = field[start:i]
+        c = field[i]
+        i = i + 1
+        if c == '%':
+            res = res + c
+        if c == 's':
+            res = res + filename
+        if c == 't':
+            res = res + MIMEtype
+        if c == '{':
+            start = i
+            while i < n and field[i] != '}':
                 i = i + 1
-                res = res + findparam(name, plist)
-            else:
-                res = res + '%' + c
+
+            name = field[start:i]
+            i = i + 1
+            res = res + findparam(name, plist)
+        res = res + '%' + c
 
     return res
 
@@ -298,8 +172,6 @@ def findparam(name, plist):
     for p in plist:
         if p[:n].lower() == name:
             return p[n:]
-
-    return ''
 
 
 def test():
@@ -318,11 +190,10 @@ def test():
         command, e = findmatch(caps, MIMEtype, 'view', file)
         if not command:
             print 'No viewer found for', type
-        else:
-            print 'Executing:', command
-            sts = os.system(command)
-            if sts:
-                print 'Exit status:', sts
+        print 'Executing:', command
+        sts = os.system(command)
+        if sts:
+            print 'Exit status:', sts
 
 
 def show(caps):

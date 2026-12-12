@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/mhlib.py
 from warnings import warnpy3k
 warnpy3k('the mhlib module has been removed in Python 3.0; use the mailbox module instead', stacklevel=2)
@@ -24,7 +25,7 @@ class Error(Exception):
 
 class MH():
 
-    def __init__(self, path = None, profile = None):
+    def __init__(self, path=None, profile=None):
         if profile is None:
             profile = MH_PROFILE
         self.profile = os.path.expanduser(profile)
@@ -195,114 +196,26 @@ class Folder():
             self.last = 0
         return messages
 
-    def getsequences--- This code section failed: ---
+    def getsequences(self):
+        sequences = {}
+        fullname = self.getsequencesfilename()
+        try:
+            f = open(fullname, 'r')
+        except IOError:
+            return sequences
 
-0	BUILD_MAP         None
-3	STORE_FAST        'sequences'
+        while 1:
+            line = f.readline()
+            if not line:
+                break
+            fields = line.split(':')
+            if len(fields) != 2:
+                self.error('bad sequence in %s: %s' % (fullname, line.strip()))
+            key = fields[0].strip()
+            value = IntSet(fields[1].strip(), ' ').tolist()
+            sequences[key] = value
 
-6	LOAD_FAST         'self'
-9	LOAD_ATTR         'getsequencesfilename'
-12	CALL_FUNCTION_0   None
-15	STORE_FAST        'fullname'
-
-18	SETUP_EXCEPT      '40'
-
-21	LOAD_GLOBAL       'open'
-24	LOAD_FAST         'fullname'
-27	LOAD_CONST        'r'
-30	CALL_FUNCTION_2   None
-33	STORE_FAST        'f'
-36	POP_BLOCK         None
-37	JUMP_FORWARD      '58'
-40_0	COME_FROM         '18'
-
-40	DUP_TOP           None
-41	LOAD_GLOBAL       'IOError'
-44	COMPARE_OP        'exception match'
-47	POP_JUMP_IF_FALSE '57'
-50	POP_TOP           None
-51	POP_TOP           None
-52	POP_TOP           None
-
-53	LOAD_FAST         'sequences'
-56	RETURN_VALUE      None
-57	END_FINALLY       None
-58_0	COME_FROM         '37'
-58_1	COME_FROM         '57'
-
-58	SETUP_LOOP        '209'
-
-61	LOAD_FAST         'f'
-64	LOAD_ATTR         'readline'
-67	CALL_FUNCTION_0   None
-70	STORE_FAST        'line'
-
-73	LOAD_FAST         'line'
-76	POP_JUMP_IF_TRUE  '83'
-79	BREAK_LOOP        None
-80	JUMP_FORWARD      '83'
-83_0	COME_FROM         '80'
-
-83	LOAD_FAST         'line'
-86	LOAD_ATTR         'split'
-89	LOAD_CONST        ':'
-92	CALL_FUNCTION_1   None
-95	STORE_FAST        'fields'
-
-98	LOAD_GLOBAL       'len'
-101	LOAD_FAST         'fields'
-104	CALL_FUNCTION_1   None
-107	LOAD_CONST        2
-110	COMPARE_OP        '!='
-113	POP_JUMP_IF_FALSE '148'
-
-116	LOAD_FAST         'self'
-119	LOAD_ATTR         'error'
-122	LOAD_CONST        'bad sequence in %s: %s'
-
-125	LOAD_FAST         'fullname'
-128	LOAD_FAST         'line'
-131	LOAD_ATTR         'strip'
-134	CALL_FUNCTION_0   None
-137	BUILD_TUPLE_2     None
-140	BINARY_MODULO     None
-141	CALL_FUNCTION_1   None
-144	POP_TOP           None
-145	JUMP_FORWARD      '148'
-148_0	COME_FROM         '145'
-
-148	LOAD_FAST         'fields'
-151	LOAD_CONST        0
-154	BINARY_SUBSCR     None
-155	LOAD_ATTR         'strip'
-158	CALL_FUNCTION_0   None
-161	STORE_FAST        'key'
-
-164	LOAD_GLOBAL       'IntSet'
-167	LOAD_FAST         'fields'
-170	LOAD_CONST        1
-173	BINARY_SUBSCR     None
-174	LOAD_ATTR         'strip'
-177	CALL_FUNCTION_0   None
-180	LOAD_CONST        ' '
-183	CALL_FUNCTION_2   None
-186	LOAD_ATTR         'tolist'
-189	CALL_FUNCTION_0   None
-192	STORE_FAST        'value'
-
-195	LOAD_FAST         'value'
-198	LOAD_FAST         'sequences'
-201	LOAD_FAST         'key'
-204	STORE_SUBSCR      None
-205	JUMP_BACK         '61'
-208	POP_BLOCK         None
-209_0	COME_FROM         '58'
-
-209	LOAD_FAST         'sequences'
-212	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 208
+        return sequences
 
     def putsequences(self, sequences):
         fullname = self.getsequencesfilename()
@@ -469,7 +382,7 @@ Syntax error at or near `POP_BLOCK' token at offset 208
             else:
                 raise os.error, ('multiple errors:', errors)
 
-    def refilemessages(self, list, tofolder, keepsequences = 0):
+    def refilemessages(self, list, tofolder, keepsequences=0):
         errors = []
         refiled = {}
         for n in list:
@@ -585,128 +498,32 @@ Syntax error at or near `POP_BLOCK' token at offset 208
 
         return
 
-    def createmessage--- This code section failed: ---
+    def createmessage(self, n, txt):
+        path = self.getmessagefilename(n)
+        backuppath = self.getmessagefilename(',%d' % n)
+        try:
+            os.rename(path, backuppath)
+        except os.error:
+            pass
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'getmessagefilename'
-6	LOAD_FAST         'n'
-9	CALL_FUNCTION_1   None
-12	STORE_FAST        'path'
+        ok = 0
+        BUFSIZE = 16384
+        try:
+            f = open(path, 'w')
+            while 1:
+                buf = txt.read(BUFSIZE)
+                if not buf:
+                    break
+                f.write(buf)
 
-15	LOAD_FAST         'self'
-18	LOAD_ATTR         'getmessagefilename'
-21	LOAD_CONST        ',%d'
-24	LOAD_FAST         'n'
-27	BINARY_MODULO     None
-28	CALL_FUNCTION_1   None
-31	STORE_FAST        'backuppath'
-
-34	SETUP_EXCEPT      '57'
-
-37	LOAD_GLOBAL       'os'
-40	LOAD_ATTR         'rename'
-43	LOAD_FAST         'path'
-46	LOAD_FAST         'backuppath'
-49	CALL_FUNCTION_2   None
-52	POP_TOP           None
-53	POP_BLOCK         None
-54	JUMP_FORWARD      '77'
-57_0	COME_FROM         '34'
-
-57	DUP_TOP           None
-58	LOAD_GLOBAL       'os'
-61	LOAD_ATTR         'error'
-64	COMPARE_OP        'exception match'
-67	POP_JUMP_IF_FALSE '76'
-70	POP_TOP           None
-71	POP_TOP           None
-72	POP_TOP           None
-
-73	JUMP_FORWARD      '77'
-76	END_FINALLY       None
-77_0	COME_FROM         '54'
-77_1	COME_FROM         '76'
-
-77	LOAD_CONST        0
-80	STORE_FAST        'ok'
-
-83	LOAD_CONST        16384
-86	STORE_FAST        'BUFSIZE'
-
-89	SETUP_FINALLY     '172'
-
-92	LOAD_GLOBAL       'open'
-95	LOAD_FAST         'path'
-98	LOAD_CONST        'w'
-101	CALL_FUNCTION_2   None
-104	STORE_FAST        'f'
-
-107	SETUP_LOOP        '152'
-
-110	LOAD_FAST         'txt'
-113	LOAD_ATTR         'read'
-116	LOAD_FAST         'BUFSIZE'
-119	CALL_FUNCTION_1   None
-122	STORE_FAST        'buf'
-
-125	LOAD_FAST         'buf'
-128	POP_JUMP_IF_TRUE  '135'
-
-131	BREAK_LOOP        None
-132	JUMP_FORWARD      '135'
-135_0	COME_FROM         '132'
-
-135	LOAD_FAST         'f'
-138	LOAD_ATTR         'write'
-141	LOAD_FAST         'buf'
-144	CALL_FUNCTION_1   None
-147	POP_TOP           None
-148	JUMP_BACK         '110'
-151	POP_BLOCK         None
-152_0	COME_FROM         '107'
-
-152	LOAD_FAST         'f'
-155	LOAD_ATTR         'close'
-158	CALL_FUNCTION_0   None
-161	POP_TOP           None
-
-162	LOAD_CONST        1
-165	STORE_FAST        'ok'
-168	POP_BLOCK         None
-169	LOAD_CONST        None
-172_0	COME_FROM         '89'
-
-172	LOAD_FAST         'ok'
-175	POP_JUMP_IF_TRUE  '221'
-
-178	SETUP_EXCEPT      '198'
-
-181	LOAD_GLOBAL       'os'
-184	LOAD_ATTR         'unlink'
-187	LOAD_FAST         'path'
-190	CALL_FUNCTION_1   None
-193	POP_TOP           None
-194	POP_BLOCK         None
-195	JUMP_ABSOLUTE     '221'
-198_0	COME_FROM         '178'
-
-198	DUP_TOP           None
-199	LOAD_GLOBAL       'os'
-202	LOAD_ATTR         'error'
-205	COMPARE_OP        'exception match'
-208	POP_JUMP_IF_FALSE '217'
-211	POP_TOP           None
-212	POP_TOP           None
-213	POP_TOP           None
-
-214	JUMP_ABSOLUTE     '221'
-217	END_FINALLY       None
-218_0	COME_FROM         '217'
-218	JUMP_FORWARD      '221'
-221_0	COME_FROM         '218'
-221	END_FINALLY       None
-
-Syntax error at or near `POP_BLOCK' token at offset 151
+            f.close()
+            ok = 1
+        finally:
+            if not ok:
+                try:
+                    os.unlink(path)
+                except os.error:
+                    pass
 
     def removefromallsequences(self, list):
         if hasattr(self, 'last') and self.last in list:
@@ -742,7 +559,7 @@ Syntax error at or near `POP_BLOCK' token at offset 151
 
 class Message(mimetools.Message):
 
-    def __init__(self, f, n, fp = None):
+    def __init__(self, f, n, fp=None):
         self.folder = f
         self.number = n
         if fp is None:
@@ -754,7 +571,7 @@ class Message(mimetools.Message):
     def __repr__(self):
         return 'Message(%s, %s)' % (repr(self.folder), self.number)
 
-    def getheadertext(self, pred = None):
+    def getheadertext(self, pred=None):
         if pred is None:
             return ''.join(self.headers)
         else:
@@ -770,7 +587,7 @@ class Message(mimetools.Message):
 
             return ''.join(headers)
 
-    def getbodytext(self, decode = 1):
+    def getbodytext(self, decode=1):
         self.fp.seek(self.startofbody)
         encoding = self.getencoding()
         if not decode or encoding in ('', '7bit', '8bit', 'binary'):
@@ -823,15 +640,13 @@ class SubMessage(Message):
         f, n, fp = self.folder, self.number, self.fp
         return 'SubMessage(%s, %s, %s)' % (f, n, fp)
 
-    def getbodytext(self, decode = 1):
+    def getbodytext(self, decode=1):
         if not decode:
             return self.bodyencoded
-        if type(self.body) == type(''):
-            return self.body
+        return self.body if type(self.body) == type('') else None
 
     def getbodyparts(self):
-        if type(self.body) == type([]):
-            return self.body
+        return self.body if type(self.body) == type([]) else None
 
     def getbody(self):
         return self.body
@@ -839,7 +654,7 @@ class SubMessage(Message):
 
 class IntSet():
 
-    def __init__(self, data = None, sep = ',', rng = '-'):
+    def __init__(self, data=None, sep=',', rng='-'):
         self.pairs = []
         self.sep = sep
         self.rng = rng
@@ -866,8 +681,7 @@ class IntSet():
             blo, bhi = self.pairs[i]
             if ahi >= blo - 1:
                 self.pairs[i - 1:i + 1] = [(alo, max(ahi, bhi))]
-            else:
-                i = i + 1
+            i = i + 1
 
     def tostring(self):
         s = ''
@@ -878,8 +692,7 @@ class IntSet():
                 t = repr(lo) + self.rng + repr(hi)
             if s:
                 s = s + (self.sep + t)
-            else:
-                s = t
+            s = t
 
         return s
 
@@ -951,135 +764,40 @@ class IntSet():
 
             if len(list) == 1:
                 new.append((list[0], list[0]))
-            elif len(list) == 2 and list[0] <= list[1]:
+            if len(list) == 2 and list[0] <= list[1]:
                 new.append((list[0], list[1]))
-            else:
-                raise ValueError, 'bad data passed to IntSet'
+            raise ValueError, 'bad data passed to IntSet'
 
         self.pairs = self.pairs + new
         self.normalize()
 
 
-def pickline--- This code section failed: ---
+def pickline(file, key, casefold=1):
+    try:
+        f = open(file, 'r')
+    except IOError:
+        return None
 
-0	SETUP_EXCEPT      '22'
+    pat = re.escape(key) + ':'
+    prog = re.compile(pat, casefold and re.IGNORECASE)
+    while 1:
+        line = f.readline()
+        if not line:
+            break
+        if prog.match(line):
+            text = line[len(key) + 1:]
+            while 1:
+                line = f.readline()
+                if not line or not line[0].isspace():
+                    break
+                text = text + line
 
-3	LOAD_GLOBAL       'open'
-6	LOAD_FAST         'file'
-9	LOAD_CONST        'r'
-12	CALL_FUNCTION_2   None
-15	STORE_FAST        'f'
-18	POP_BLOCK         None
-19	JUMP_FORWARD      '40'
-22_0	COME_FROM         '0'
+            return text.strip()
 
-22	DUP_TOP           None
-23	LOAD_GLOBAL       'IOError'
-26	COMPARE_OP        'exception match'
-29	POP_JUMP_IF_FALSE '39'
-32	POP_TOP           None
-33	POP_TOP           None
-34	POP_TOP           None
-
-35	LOAD_CONST        None
-38	RETURN_VALUE      None
-39	END_FINALLY       None
-40_0	COME_FROM         '19'
-40_1	COME_FROM         '39'
-
-40	LOAD_GLOBAL       're'
-43	LOAD_ATTR         'escape'
-46	LOAD_FAST         'key'
-49	CALL_FUNCTION_1   None
-52	LOAD_CONST        ':'
-55	BINARY_ADD        None
-56	STORE_FAST        'pat'
-
-59	LOAD_GLOBAL       're'
-62	LOAD_ATTR         'compile'
-65	LOAD_FAST         'pat'
-68	LOAD_FAST         'casefold'
-71	JUMP_IF_FALSE_OR_POP '80'
-74	LOAD_GLOBAL       're'
-77	LOAD_ATTR         'IGNORECASE'
-80_0	COME_FROM         '71'
-80	CALL_FUNCTION_2   None
-83	STORE_FAST        'prog'
-
-86	SETUP_LOOP        '217'
-
-89	LOAD_FAST         'f'
-92	LOAD_ATTR         'readline'
-95	CALL_FUNCTION_0   None
-98	STORE_FAST        'line'
-
-101	LOAD_FAST         'line'
-104	POP_JUMP_IF_TRUE  '111'
-107	BREAK_LOOP        None
-108	JUMP_FORWARD      '111'
-111_0	COME_FROM         '108'
-
-111	LOAD_FAST         'prog'
-114	LOAD_ATTR         'match'
-117	LOAD_FAST         'line'
-120	CALL_FUNCTION_1   None
-123	POP_JUMP_IF_FALSE '89'
-
-126	LOAD_FAST         'line'
-129	LOAD_GLOBAL       'len'
-132	LOAD_FAST         'key'
-135	CALL_FUNCTION_1   None
-138	LOAD_CONST        1
-141	BINARY_ADD        None
-142	SLICE+1           None
-143	STORE_FAST        'text'
-
-146	SETUP_LOOP        '203'
-
-149	LOAD_FAST         'f'
-152	LOAD_ATTR         'readline'
-155	CALL_FUNCTION_0   None
-158	STORE_FAST        'line'
-
-161	LOAD_FAST         'line'
-164	UNARY_NOT         None
-165	POP_JUMP_IF_TRUE  '185'
-168	LOAD_FAST         'line'
-171	LOAD_CONST        0
-174	BINARY_SUBSCR     None
-175	LOAD_ATTR         'isspace'
-178	CALL_FUNCTION_0   None
-181	UNARY_NOT         None
-182_0	COME_FROM         '165'
-182	POP_JUMP_IF_FALSE '189'
-
-185	BREAK_LOOP        None
-186	JUMP_FORWARD      '189'
-189_0	COME_FROM         '186'
-
-189	LOAD_FAST         'text'
-192	LOAD_FAST         'line'
-195	BINARY_ADD        None
-196	STORE_FAST        'text'
-199	JUMP_BACK         '149'
-202	POP_BLOCK         None
-203_0	COME_FROM         '146'
-
-203	LOAD_FAST         'text'
-206	LOAD_ATTR         'strip'
-209	CALL_FUNCTION_0   None
-212	RETURN_END_IF     None
-213	JUMP_BACK         '89'
-216	POP_BLOCK         None
-217_0	COME_FROM         '86'
-
-217	LOAD_CONST        None
-220	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 202
+    return None
 
 
-def updateline(file, key, value, casefold = 1):
+def updateline(file, key, value, casefold=1):
     try:
         f = open(file, 'r')
         lines = f.readlines()

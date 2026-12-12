@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/pdb.py
 import sys
 import linecache
@@ -26,105 +27,33 @@ __all__ = ['run',
  'post_mortem',
  'help']
 
-def find_function--- This code section failed: ---
+def find_function(funcname, filename):
+    cre = re.compile('def\\s+%s\\s*[(]' % re.escape(funcname))
+    try:
+        fp = open(filename)
+    except IOError:
+        return
 
-0	LOAD_GLOBAL       're'
-3	LOAD_ATTR         'compile'
-6	LOAD_CONST        'def\\s+%s\\s*[(]'
-9	LOAD_GLOBAL       're'
-12	LOAD_ATTR         'escape'
-15	LOAD_FAST         'funcname'
-18	CALL_FUNCTION_1   None
-21	BINARY_MODULO     None
-22	CALL_FUNCTION_1   None
-25	STORE_FAST        'cre'
+    lineno = 1
+    answer = None
+    while 1:
+        line = fp.readline()
+        if line == '':
+            break
+        if cre.match(line):
+            answer = (funcname, filename, lineno)
+            break
+        lineno = lineno + 1
 
-28	SETUP_EXCEPT      '47'
-
-31	LOAD_GLOBAL       'open'
-34	LOAD_FAST         'filename'
-37	CALL_FUNCTION_1   None
-40	STORE_FAST        'fp'
-43	POP_BLOCK         None
-44	JUMP_FORWARD      '65'
-47_0	COME_FROM         '28'
-
-47	DUP_TOP           None
-48	LOAD_GLOBAL       'IOError'
-51	COMPARE_OP        'exception match'
-54	POP_JUMP_IF_FALSE '64'
-57	POP_TOP           None
-58	POP_TOP           None
-59	POP_TOP           None
-
-60	LOAD_CONST        None
-63	RETURN_VALUE      None
-64	END_FINALLY       None
-65_0	COME_FROM         '44'
-65_1	COME_FROM         '64'
-
-65	LOAD_CONST        1
-68	STORE_FAST        'lineno'
-
-71	LOAD_CONST        None
-74	STORE_FAST        'answer'
-
-77	SETUP_LOOP        '156'
-
-80	LOAD_FAST         'fp'
-83	LOAD_ATTR         'readline'
-86	CALL_FUNCTION_0   None
-89	STORE_FAST        'line'
-
-92	LOAD_FAST         'line'
-95	LOAD_CONST        ''
-98	COMPARE_OP        '=='
-101	POP_JUMP_IF_FALSE '108'
-
-104	BREAK_LOOP        None
-105	JUMP_FORWARD      '108'
-108_0	COME_FROM         '105'
-
-108	LOAD_FAST         'cre'
-111	LOAD_ATTR         'match'
-114	LOAD_FAST         'line'
-117	CALL_FUNCTION_1   None
-120	POP_JUMP_IF_FALSE '142'
-
-123	LOAD_FAST         'funcname'
-126	LOAD_FAST         'filename'
-129	LOAD_FAST         'lineno'
-132	BUILD_TUPLE_3     None
-135	STORE_FAST        'answer'
-
-138	BREAK_LOOP        None
-139	JUMP_FORWARD      '142'
-142_0	COME_FROM         '139'
-
-142	LOAD_FAST         'lineno'
-145	LOAD_CONST        1
-148	BINARY_ADD        None
-149	STORE_FAST        'lineno'
-152	JUMP_BACK         '80'
-155	POP_BLOCK         None
-156_0	COME_FROM         '77'
-
-156	LOAD_FAST         'fp'
-159	LOAD_ATTR         'close'
-162	CALL_FUNCTION_0   None
-165	POP_TOP           None
-
-166	LOAD_FAST         'answer'
-169	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 155
+    fp.close()
+    return answer
 
 
 line_prefix = '\n-> '
 
 class Pdb(bdb.Bdb, cmd.Cmd):
 
-    def __init__(self, completekey = 'tab', stdin = None, stdout = None, skip = None):
+    def __init__(self, completekey='tab', stdin=None, stdout=None, skip=None):
         bdb.Bdb.__init__(self, skip=skip)
         cmd.Cmd.__init__(self, completekey, stdin, stdout)
         if stdout:
@@ -370,7 +299,7 @@ class Pdb(bdb.Bdb, cmd.Cmd):
             self.commands_defining = False
             self.prompt = prompt_back
 
-    def do_break(self, arg, temporary = 0):
+    def do_break(self, arg, temporary=0):
         if not arg:
             if self.breaks:
                 print >> self.stdout, 'Num Type         Disp Enb   Where'
@@ -624,8 +553,7 @@ class Pdb(bdb.Bdb, cmd.Cmd):
             err = self.clear_bpbynumber(i)
             if err:
                 print >> self.stdout, '***', err
-            else:
-                print >> self.stdout, 'Deleted breakpoint', i
+            print >> self.stdout, 'Deleted breakpoint', i
 
     do_cl = do_clear
 
@@ -663,19 +591,16 @@ class Pdb(bdb.Bdb, cmd.Cmd):
 
     def do_until(self, arg):
         self.set_until(self.curframe)
-        return 1
 
     do_unt = do_until
 
     def do_step(self, arg):
         self.set_step()
-        return 1
 
     do_s = do_step
 
     def do_next(self, arg):
         self.set_next(self.curframe)
-        return 1
 
     do_n = do_next
 
@@ -691,13 +616,11 @@ class Pdb(bdb.Bdb, cmd.Cmd):
 
     def do_return(self, arg):
         self.set_return(self.curframe)
-        return 1
 
     do_r = do_return
 
     def do_continue(self, arg):
         self.set_continue()
-        return 1
 
     do_c = do_cont = do_continue
 
@@ -735,7 +658,6 @@ class Pdb(bdb.Bdb, cmd.Cmd):
     def do_quit(self, arg):
         self._user_requested_quit = 1
         self.set_quit()
-        return 1
 
     do_q = do_quit
     do_exit = do_quit
@@ -744,7 +666,6 @@ class Pdb(bdb.Bdb, cmd.Cmd):
         print >> self.stdout
         self._user_requested_quit = 1
         self.set_quit()
-        return 1
 
     def do_args(self, arg):
         co = self.curframe.f_code
@@ -759,8 +680,7 @@ class Pdb(bdb.Bdb, cmd.Cmd):
             print >> self.stdout, name, '=',
             if name in dict:
                 print >> self.stdout, dict[name]
-            else:
-                print >> self.stdout, '*** undefined ***'
+            print >> self.stdout, '*** undefined ***'
 
     do_a = do_args
 
@@ -828,18 +748,17 @@ class Pdb(bdb.Bdb, cmd.Cmd):
                 if not line:
                     print >> self.stdout, '[EOF]'
                     break
+                s = repr(lineno).rjust(3)
+                if len(s) < 4:
+                    s = s + ' '
+                if lineno in breaklist:
+                    s = s + 'B'
                 else:
-                    s = repr(lineno).rjust(3)
-                    if len(s) < 4:
-                        s = s + ' '
-                    if lineno in breaklist:
-                        s = s + 'B'
-                    else:
-                        s = s + ' '
-                    if lineno == self.curframe.f_lineno:
-                        s = s + '->'
-                    print >> self.stdout, s + '\t' + line,
-                    self.lineno = lineno
+                    s = s + ' '
+                if lineno == self.curframe.f_lineno:
+                    s = s + '->'
+                print >> self.stdout, s + '\t' + line,
+                self.lineno = lineno
 
         except KeyboardInterrupt:
             pass
@@ -917,7 +836,7 @@ class Pdb(bdb.Bdb, cmd.Cmd):
         except KeyboardInterrupt:
             pass
 
-    def print_stack_entry(self, frame_lineno, prompt_prefix = line_prefix):
+    def print_stack_entry(self, frame_lineno, prompt_prefix=line_prefix):
         frame, lineno = frame_lineno
         if frame is self.curframe:
             print >> self.stdout, '>',
@@ -1108,11 +1027,11 @@ class Pdb(bdb.Bdb, cmd.Cmd):
         self.run(statement)
 
 
-def run(statement, globals = None, locals = None):
+def run(statement, globals=None, locals=None):
     Pdb().run(statement, globals, locals)
 
 
-def runeval(expression, globals = None, locals = None):
+def runeval(expression, globals=None, locals=None):
     return Pdb().runeval(expression, globals, locals)
 
 
@@ -1128,7 +1047,7 @@ def set_trace():
     Pdb().set_trace(sys._getframe().f_back)
 
 
-def post_mortem(t = None):
+def post_mortem(t=None):
     if t is None:
         t = sys.exc_info()[2]
         if t is None:

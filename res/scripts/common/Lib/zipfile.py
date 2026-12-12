@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/zipfile.py
 import struct, os, time, sys, shutil
 import binascii, cStringIO, stat
@@ -119,9 +120,7 @@ def _strip_extra(extra, xids):
             modified = True
         i = j
 
-    if not modified:
-        return extra
-    return ''.join(buffer)
+    return extra if not modified else ''.join(buffer)
 
 
 def _check_zipfile(fp):
@@ -215,7 +214,7 @@ def _EndRecData(fpin):
 class ZipInfo(object):
     __slots__ = ('orig_filename', 'filename', 'date_time', 'compress_type', 'comment', 'extra', 'create_system', 'create_version', 'extract_version', 'reserved', 'flag_bits', 'volume', 'internal_attr', 'external_attr', 'header_offset', 'CRC', 'compress_size', 'file_size', '_raw_time')
 
-    def __init__(self, filename = 'NoName', date_time = (1980, 1, 1, 0, 0, 0)):
+    def __init__(self, filename='NoName', date_time=(1980, 1, 1, 0, 0, 0)):
         self.orig_filename = filename
         null_byte = filename.find(chr(0))
         if null_byte >= 0:
@@ -241,7 +240,7 @@ class ZipInfo(object):
         self.internal_attr = 0
         self.external_attr = 0
 
-    def FileHeader(self, zip64 = None):
+    def FileHeader(self, zip64=None):
         dt = self.date_time
         dosdate = dt[0] - 1980 << 9 | dt[1] << 5 | dt[2]
         dostime = dt[3] << 11 | dt[4] << 5 | dt[5] // 2
@@ -324,8 +323,7 @@ class _ZipDecrypter():
             for j in range(8):
                 if crc & 1:
                     crc = crc >> 1 & 2147483647 ^ poly
-                else:
-                    crc = crc >> 1 & 2147483647
+                crc = crc >> 1 & 2147483647
 
             table[i] = crc
 
@@ -381,7 +379,7 @@ class ZipExtFile(io.BufferedIOBase):
     MIN_READ_SIZE = 4096
     PATTERN = re.compile('^(?P<chunk>[^\\r\\n]+)|(?P<newline>\\n|\\r\\n?)')
 
-    def __init__(self, fileobj, mode, zipinfo, decrypter = None, close_fileobj = False):
+    def __init__(self, fileobj, mode, zipinfo, decrypter=None, close_fileobj=False):
         self._fileobj = fileobj
         self._decrypter = decrypter
         self._close_fileobj = close_fileobj
@@ -412,7 +410,7 @@ class ZipExtFile(io.BufferedIOBase):
             self._expected_crc = None
         return
 
-    def readline(self, limit = -1):
+    def readline(self, limit=-1):
         if not self._universal and limit < 0:
             i = self._readbuffer.find('\n', self._offset) + 1
             if i > 0:
@@ -444,7 +442,7 @@ class ZipExtFile(io.BufferedIOBase):
 
             return line
 
-    def peek(self, n = 1):
+    def peek(self, n=1):
         if n > len(self._readbuffer) - self._offset:
             chunk = self.read(n)
             if len(chunk) > self._offset:
@@ -457,7 +455,7 @@ class ZipExtFile(io.BufferedIOBase):
     def readable(self):
         return True
 
-    def read(self, n = -1):
+    def read(self, n=-1):
         buf = ''
         if n is None:
             n = -1
@@ -525,7 +523,7 @@ class ZipExtFile(io.BufferedIOBase):
 class ZipFile(object):
     fp = None
 
-    def __init__(self, file, mode = 'r', compression = ZIP_STORED, allowZip64 = False):
+    def __init__(self, file, mode='r', compression=ZIP_STORED, allowZip64=False):
         if mode not in ('r', 'w', 'a'):
             raise RuntimeError('ZipFile() requires mode "r", "w", or "a"')
         if compression == ZIP_STORED:
@@ -699,10 +697,10 @@ class ZipFile(object):
         self._comment = comment
         self._didModify = True
 
-    def read(self, name, pwd = None):
+    def read(self, name, pwd=None):
         return self.open(name, 'r', pwd).read()
 
-    def open(self, name, mode = 'r', pwd = None):
+    def open(self, name, mode='r', pwd=None):
         if mode not in ('r', 'U', 'rU'):
             raise RuntimeError, 'open() requires mode "r", "U", or "rU"'
         if not self.fp:
@@ -754,14 +752,14 @@ class ZipFile(object):
 
         return
 
-    def extract(self, member, path = None, pwd = None):
+    def extract(self, member, path=None, pwd=None):
         if not isinstance(member, ZipInfo):
             member = self.getinfo(member)
         if path is None:
             path = os.getcwd()
         return self._extract_member(member, path, pwd)
 
-    def extractall(self, path = None, members = None, pwd = None):
+    def extractall(self, path=None, members=None, pwd=None):
         if members is None:
             members = self.namelist()
         for zipinfo in members:
@@ -822,471 +820,88 @@ class ZipFile(object):
                 raise LargeZipFile(requires_zip64 + ' would require ZIP64 extensions')
         return
 
-    def write--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'fp'
-6	POP_JUMP_IF_TRUE  '24'
-
-9	LOAD_GLOBAL       'RuntimeError'
-
-12	LOAD_CONST        'Attempt to write to ZIP archive that was already closed'
-15	CALL_FUNCTION_1   None
-18	RAISE_VARARGS_1   None
-21	JUMP_FORWARD      '24'
-24_0	COME_FROM         '21'
-
-24	LOAD_GLOBAL       'os'
-27	LOAD_ATTR         'stat'
-30	LOAD_FAST         'filename'
-33	CALL_FUNCTION_1   None
-36	STORE_FAST        'st'
-
-39	LOAD_GLOBAL       'stat'
-42	LOAD_ATTR         'S_ISDIR'
-45	LOAD_FAST         'st'
-48	LOAD_ATTR         'st_mode'
-51	CALL_FUNCTION_1   None
-54	STORE_FAST        'isdir'
-
-57	LOAD_GLOBAL       'time'
-60	LOAD_ATTR         'localtime'
-63	LOAD_FAST         'st'
-66	LOAD_ATTR         'st_mtime'
-69	CALL_FUNCTION_1   None
-72	STORE_FAST        'mtime'
-
-75	LOAD_FAST         'mtime'
-78	LOAD_CONST        0
-81	LOAD_CONST        6
-84	SLICE+3           None
-85	STORE_FAST        'date_time'
-
-88	LOAD_FAST         'arcname'
-91	LOAD_CONST        None
-94	COMPARE_OP        'is'
-97	POP_JUMP_IF_FALSE '109'
-
-100	LOAD_FAST         'filename'
-103	STORE_FAST        'arcname'
-106	JUMP_FORWARD      '109'
-109_0	COME_FROM         '106'
-
-109	LOAD_GLOBAL       'os'
-112	LOAD_ATTR         'path'
-115	LOAD_ATTR         'normpath'
-118	LOAD_GLOBAL       'os'
-121	LOAD_ATTR         'path'
-124	LOAD_ATTR         'splitdrive'
-127	LOAD_FAST         'arcname'
-130	CALL_FUNCTION_1   None
-133	LOAD_CONST        1
-136	BINARY_SUBSCR     None
-137	CALL_FUNCTION_1   None
-140	STORE_FAST        'arcname'
-
-143	SETUP_LOOP        '188'
-146	LOAD_FAST         'arcname'
-149	LOAD_CONST        0
-152	BINARY_SUBSCR     None
-153	LOAD_GLOBAL       'os'
-156	LOAD_ATTR         'sep'
-159	LOAD_GLOBAL       'os'
-162	LOAD_ATTR         'altsep'
-165	BUILD_TUPLE_2     None
-168	COMPARE_OP        'in'
-171	POP_JUMP_IF_FALSE '187'
-
-174	LOAD_FAST         'arcname'
-177	LOAD_CONST        1
-180	SLICE+1           None
-181	STORE_FAST        'arcname'
-184	JUMP_BACK         '146'
-187	POP_BLOCK         None
-188_0	COME_FROM         '143'
-
-188	LOAD_FAST         'isdir'
-191	POP_JUMP_IF_FALSE '207'
-
-194	LOAD_FAST         'arcname'
-197	LOAD_CONST        '/'
-200	INPLACE_ADD       None
-201	STORE_FAST        'arcname'
-204	JUMP_FORWARD      '207'
-207_0	COME_FROM         '204'
-
-207	LOAD_GLOBAL       'ZipInfo'
-210	LOAD_FAST         'arcname'
-213	LOAD_FAST         'date_time'
-216	CALL_FUNCTION_2   None
-219	STORE_FAST        'zinfo'
-
-222	LOAD_FAST         'st'
-225	LOAD_CONST        0
-228	BINARY_SUBSCR     None
-229	LOAD_CONST        65535
-232	BINARY_AND        None
-233	LOAD_CONST        16L
-236	BINARY_LSHIFT     None
-237	LOAD_FAST         'zinfo'
-240	STORE_ATTR        'external_attr'
-
-243	LOAD_FAST         'isdir'
-246	POP_JUMP_IF_FALSE '261'
-
-249	LOAD_GLOBAL       'ZIP_STORED'
-252	LOAD_FAST         'zinfo'
-255	STORE_ATTR        'compress_type'
-258	JUMP_FORWARD      '297'
-
-261	LOAD_FAST         'compress_type'
-264	LOAD_CONST        None
-267	COMPARE_OP        'is'
-270	POP_JUMP_IF_FALSE '288'
-
-273	LOAD_FAST         'self'
-276	LOAD_ATTR         'compression'
-279	LOAD_FAST         'zinfo'
-282	STORE_ATTR        'compress_type'
-285	JUMP_FORWARD      '297'
-
-288	LOAD_FAST         'compress_type'
-291	LOAD_FAST         'zinfo'
-294	STORE_ATTR        'compress_type'
-297_0	COME_FROM         '258'
-297_1	COME_FROM         '285'
-
-297	LOAD_FAST         'st'
-300	LOAD_ATTR         'st_size'
-303	LOAD_FAST         'zinfo'
-306	STORE_ATTR        'file_size'
-
-309	LOAD_CONST        0
-312	LOAD_FAST         'zinfo'
-315	STORE_ATTR        'flag_bits'
-
-318	LOAD_FAST         'self'
-321	LOAD_ATTR         'fp'
-324	LOAD_ATTR         'tell'
-327	CALL_FUNCTION_0   None
-330	LOAD_FAST         'zinfo'
-333	STORE_ATTR        'header_offset'
-
-336	LOAD_FAST         'self'
-339	LOAD_ATTR         '_writecheck'
-342	LOAD_FAST         'zinfo'
-345	CALL_FUNCTION_1   None
-348	POP_TOP           None
-
-349	LOAD_GLOBAL       'True'
-352	LOAD_FAST         'self'
-355	STORE_ATTR        '_didModify'
-
-358	LOAD_FAST         'isdir'
-361	POP_JUMP_IF_FALSE '467'
-
-364	LOAD_CONST        0
-367	LOAD_FAST         'zinfo'
-370	STORE_ATTR        'file_size'
-
-373	LOAD_CONST        0
-376	LOAD_FAST         'zinfo'
-379	STORE_ATTR        'compress_size'
-
-382	LOAD_CONST        0
-385	LOAD_FAST         'zinfo'
-388	STORE_ATTR        'CRC'
-
-391	LOAD_FAST         'zinfo'
-394	DUP_TOP           None
-395	LOAD_ATTR         'external_attr'
-398	LOAD_CONST        16
-401	INPLACE_OR        None
-402	ROT_TWO           None
-403	STORE_ATTR        'external_attr'
-
-406	LOAD_FAST         'self'
-409	LOAD_ATTR         'filelist'
-412	LOAD_ATTR         'append'
-415	LOAD_FAST         'zinfo'
-418	CALL_FUNCTION_1   None
-421	POP_TOP           None
-
-422	LOAD_FAST         'zinfo'
-425	LOAD_FAST         'self'
-428	LOAD_ATTR         'NameToInfo'
-431	LOAD_FAST         'zinfo'
-434	LOAD_ATTR         'filename'
-437	STORE_SUBSCR      None
-
-438	LOAD_FAST         'self'
-441	LOAD_ATTR         'fp'
-444	LOAD_ATTR         'write'
-447	LOAD_FAST         'zinfo'
-450	LOAD_ATTR         'FileHeader'
-453	LOAD_GLOBAL       'False'
-456	CALL_FUNCTION_1   None
-459	CALL_FUNCTION_1   None
-462	POP_TOP           None
-
-463	LOAD_CONST        None
-466	RETURN_END_IF     None
-
-467	LOAD_GLOBAL       'open'
-470	LOAD_FAST         'filename'
-473	LOAD_CONST        'rb'
-476	CALL_FUNCTION_2   None
-479	SETUP_WITH        '748'
-482	STORE_FAST        'fp'
-
-485	LOAD_CONST        0
-488	DUP_TOP           None
-489	LOAD_FAST         'zinfo'
-492	STORE_ATTR        'CRC'
-495	STORE_FAST        'CRC'
-
-498	LOAD_CONST        0
-501	DUP_TOP           None
-502	LOAD_FAST         'zinfo'
-505	STORE_ATTR        'compress_size'
-508	STORE_FAST        'compress_size'
-
-511	LOAD_FAST         'self'
-514	LOAD_ATTR         '_allowZip64'
-517	JUMP_IF_FALSE_OR_POP '536'
-
-520	LOAD_FAST         'zinfo'
-523	LOAD_ATTR         'file_size'
-526	LOAD_CONST        1.05
-529	BINARY_MULTIPLY   None
-530	LOAD_GLOBAL       'ZIP64_LIMIT'
-533	COMPARE_OP        '>'
-536_0	COME_FROM         '517'
-536	STORE_FAST        'zip64'
-
-539	LOAD_FAST         'self'
-542	LOAD_ATTR         'fp'
-545	LOAD_ATTR         'write'
-548	LOAD_FAST         'zinfo'
-551	LOAD_ATTR         'FileHeader'
-554	LOAD_FAST         'zip64'
-557	CALL_FUNCTION_1   None
-560	CALL_FUNCTION_1   None
-563	POP_TOP           None
-
-564	LOAD_FAST         'zinfo'
-567	LOAD_ATTR         'compress_type'
-570	LOAD_GLOBAL       'ZIP_DEFLATED'
-573	COMPARE_OP        '=='
-576	POP_JUMP_IF_FALSE '609'
-
-579	LOAD_GLOBAL       'zlib'
-582	LOAD_ATTR         'compressobj'
-585	LOAD_GLOBAL       'zlib'
-588	LOAD_ATTR         'Z_DEFAULT_COMPRESSION'
-
-591	LOAD_GLOBAL       'zlib'
-594	LOAD_ATTR         'DEFLATED'
-597	LOAD_CONST        -15
-600	CALL_FUNCTION_3   None
-603	STORE_FAST        'cmpr'
-606	JUMP_FORWARD      '615'
-
-609	LOAD_CONST        None
-612	STORE_FAST        'cmpr'
-615_0	COME_FROM         '606'
-
-615	LOAD_CONST        0
-618	STORE_FAST        'file_size'
-
-621	SETUP_LOOP        '744'
-
-624	LOAD_FAST         'fp'
-627	LOAD_ATTR         'read'
-630	LOAD_CONST        8192
-633	CALL_FUNCTION_1   None
-636	STORE_FAST        'buf'
-
-639	LOAD_FAST         'buf'
-642	POP_JUMP_IF_TRUE  '649'
-
-645	BREAK_LOOP        None
-646	JUMP_FORWARD      '649'
-649_0	COME_FROM         '646'
-
-649	LOAD_FAST         'file_size'
-652	LOAD_GLOBAL       'len'
-655	LOAD_FAST         'buf'
-658	CALL_FUNCTION_1   None
-661	BINARY_ADD        None
-662	STORE_FAST        'file_size'
-
-665	LOAD_GLOBAL       'crc32'
-668	LOAD_FAST         'buf'
-671	LOAD_FAST         'CRC'
-674	CALL_FUNCTION_2   None
-677	LOAD_CONST        4294967295L
-680	BINARY_AND        None
-681	STORE_FAST        'CRC'
-
-684	LOAD_FAST         'cmpr'
-687	POP_JUMP_IF_FALSE '724'
-
-690	LOAD_FAST         'cmpr'
-693	LOAD_ATTR         'compress'
-696	LOAD_FAST         'buf'
-699	CALL_FUNCTION_1   None
-702	STORE_FAST        'buf'
-
-705	LOAD_FAST         'compress_size'
-708	LOAD_GLOBAL       'len'
-711	LOAD_FAST         'buf'
-714	CALL_FUNCTION_1   None
-717	BINARY_ADD        None
-718	STORE_FAST        'compress_size'
-721	JUMP_FORWARD      '724'
-724_0	COME_FROM         '721'
-
-724	LOAD_FAST         'self'
-727	LOAD_ATTR         'fp'
-730	LOAD_ATTR         'write'
-733	LOAD_FAST         'buf'
-736	CALL_FUNCTION_1   None
-739	POP_TOP           None
-740	JUMP_BACK         '624'
-743	POP_BLOCK         None
-744_0	COME_FROM         '621'
-744	POP_BLOCK         None
-745	LOAD_CONST        None
-748_0	COME_FROM         '479'
-748	WITH_CLEANUP      None
-749	END_FINALLY       None
-
-750	LOAD_FAST         'cmpr'
-753	POP_JUMP_IF_FALSE '812'
-
-756	LOAD_FAST         'cmpr'
-759	LOAD_ATTR         'flush'
-762	CALL_FUNCTION_0   None
-765	STORE_FAST        'buf'
-
-768	LOAD_FAST         'compress_size'
-771	LOAD_GLOBAL       'len'
-774	LOAD_FAST         'buf'
-777	CALL_FUNCTION_1   None
-780	BINARY_ADD        None
-781	STORE_FAST        'compress_size'
-
-784	LOAD_FAST         'self'
-787	LOAD_ATTR         'fp'
-790	LOAD_ATTR         'write'
-793	LOAD_FAST         'buf'
-796	CALL_FUNCTION_1   None
-799	POP_TOP           None
-
-800	LOAD_FAST         'compress_size'
-803	LOAD_FAST         'zinfo'
-806	STORE_ATTR        'compress_size'
-809	JUMP_FORWARD      '821'
-
-812	LOAD_FAST         'file_size'
-815	LOAD_FAST         'zinfo'
-818	STORE_ATTR        'compress_size'
-821_0	COME_FROM         '809'
-
-821	LOAD_FAST         'CRC'
-824	LOAD_FAST         'zinfo'
-827	STORE_ATTR        'CRC'
-
-830	LOAD_FAST         'file_size'
-833	LOAD_FAST         'zinfo'
-836	STORE_ATTR        'file_size'
-
-839	LOAD_FAST         'zip64'
-842	UNARY_NOT         None
-843	POP_JUMP_IF_FALSE '912'
-846	LOAD_FAST         'self'
-849	LOAD_ATTR         '_allowZip64'
-852_0	COME_FROM         '843'
-852	POP_JUMP_IF_FALSE '912'
-
-855	LOAD_FAST         'file_size'
-858	LOAD_GLOBAL       'ZIP64_LIMIT'
-861	COMPARE_OP        '>'
-864	POP_JUMP_IF_FALSE '882'
-
-867	LOAD_GLOBAL       'RuntimeError'
-870	LOAD_CONST        'File size has increased during compressing'
-873	CALL_FUNCTION_1   None
-876	RAISE_VARARGS_1   None
-879	JUMP_FORWARD      '882'
-882_0	COME_FROM         '879'
-
-882	LOAD_FAST         'compress_size'
-885	LOAD_GLOBAL       'ZIP64_LIMIT'
-888	COMPARE_OP        '>'
-891	POP_JUMP_IF_FALSE '912'
-
-894	LOAD_GLOBAL       'RuntimeError'
-897	LOAD_CONST        'Compressed size larger than uncompressed size'
-900	CALL_FUNCTION_1   None
-903	RAISE_VARARGS_1   None
-906	JUMP_ABSOLUTE     '912'
-909	JUMP_FORWARD      '912'
-912_0	COME_FROM         '909'
-
-912	LOAD_FAST         'self'
-915	LOAD_ATTR         'fp'
-918	LOAD_ATTR         'tell'
-921	CALL_FUNCTION_0   None
-924	STORE_FAST        'position'
-
-927	LOAD_FAST         'self'
-930	LOAD_ATTR         'fp'
-933	LOAD_ATTR         'seek'
-936	LOAD_FAST         'zinfo'
-939	LOAD_ATTR         'header_offset'
-942	LOAD_CONST        0
-945	CALL_FUNCTION_2   None
-948	POP_TOP           None
-
-949	LOAD_FAST         'self'
-952	LOAD_ATTR         'fp'
-955	LOAD_ATTR         'write'
-958	LOAD_FAST         'zinfo'
-961	LOAD_ATTR         'FileHeader'
-964	LOAD_FAST         'zip64'
-967	CALL_FUNCTION_1   None
-970	CALL_FUNCTION_1   None
-973	POP_TOP           None
-
-974	LOAD_FAST         'self'
-977	LOAD_ATTR         'fp'
-980	LOAD_ATTR         'seek'
-983	LOAD_FAST         'position'
-986	LOAD_CONST        0
-989	CALL_FUNCTION_2   None
-992	POP_TOP           None
-
-993	LOAD_FAST         'self'
-996	LOAD_ATTR         'filelist'
-999	LOAD_ATTR         'append'
-1002	LOAD_FAST         'zinfo'
-1005	CALL_FUNCTION_1   None
-1008	POP_TOP           None
-
-1009	LOAD_FAST         'zinfo'
-1012	LOAD_FAST         'self'
-1015	LOAD_ATTR         'NameToInfo'
-1018	LOAD_FAST         'zinfo'
-1021	LOAD_ATTR         'filename'
-1024	STORE_SUBSCR      None
-1025	LOAD_CONST        None
-1028	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 743
-
-    def writestr(self, zinfo_or_arcname, bytes, compress_type = None):
+    def write(self, filename, arcname=None, compress_type=None):
+        if not self.fp:
+            raise RuntimeError('Attempt to write to ZIP archive that was already closed')
+        st = os.stat(filename)
+        isdir = stat.S_ISDIR(st.st_mode)
+        mtime = time.localtime(st.st_mtime)
+        date_time = mtime[0:6]
+        if arcname is None:
+            arcname = filename
+        arcname = os.path.normpath(os.path.splitdrive(arcname)[1])
+        while arcname[0] in (os.sep, os.altsep):
+            arcname = arcname[1:]
+
+        if isdir:
+            arcname += '/'
+        zinfo = ZipInfo(arcname, date_time)
+        zinfo.external_attr = (st[0] & 65535) << 16L
+        if isdir:
+            zinfo.compress_type = ZIP_STORED
+        elif compress_type is None:
+            zinfo.compress_type = self.compression
+        else:
+            zinfo.compress_type = compress_type
+        zinfo.file_size = st.st_size
+        zinfo.flag_bits = 0
+        zinfo.header_offset = self.fp.tell()
+        self._writecheck(zinfo)
+        self._didModify = True
+        if isdir:
+            zinfo.file_size = 0
+            zinfo.compress_size = 0
+            zinfo.CRC = 0
+            zinfo.external_attr |= 16
+            self.filelist.append(zinfo)
+            self.NameToInfo[zinfo.filename] = zinfo
+            self.fp.write(zinfo.FileHeader(False))
+            return
+        else:
+            with open(filename, 'rb') as fp:
+                zinfo.CRC = CRC = 0
+                zinfo.compress_size = compress_size = 0
+                zip64 = self._allowZip64 and zinfo.file_size * 1.05 > ZIP64_LIMIT
+                self.fp.write(zinfo.FileHeader(zip64))
+                if zinfo.compress_type == ZIP_DEFLATED:
+                    cmpr = zlib.compressobj(zlib.Z_DEFAULT_COMPRESSION, zlib.DEFLATED, -15)
+                else:
+                    cmpr = None
+                file_size = 0
+                while 1:
+                    buf = fp.read(8192)
+                    if not buf:
+                        break
+                    file_size = file_size + len(buf)
+                    CRC = crc32(buf, CRC) & 4294967295L
+                    if cmpr:
+                        buf = cmpr.compress(buf)
+                        compress_size = compress_size + len(buf)
+                    self.fp.write(buf)
+
+            if cmpr:
+                buf = cmpr.flush()
+                compress_size = compress_size + len(buf)
+                self.fp.write(buf)
+                zinfo.compress_size = compress_size
+            else:
+                zinfo.compress_size = file_size
+            zinfo.CRC = CRC
+            zinfo.file_size = file_size
+            if not zip64 and self._allowZip64:
+                if file_size > ZIP64_LIMIT:
+                    raise RuntimeError('File size has increased during compressing')
+                if compress_size > ZIP64_LIMIT:
+                    raise RuntimeError('Compressed size larger than uncompressed size')
+            position = self.fp.tell()
+            self.fp.seek(zinfo.header_offset, 0)
+            self.fp.write(zinfo.FileHeader(zip64))
+            self.fp.seek(position, 0)
+            self.filelist.append(zinfo)
+            self.NameToInfo[zinfo.filename] = zinfo
+            return
+
+    def writestr(self, zinfo_or_arcname, bytes, compress_type=None):
         if not isinstance(zinfo_or_arcname, ZipInfo):
             zinfo = ZipInfo(filename=zinfo_or_arcname, date_time=time.localtime(time.time())[:6])
             zinfo.compress_type = self.compression
@@ -1429,7 +1044,7 @@ Syntax error at or near `POP_BLOCK' token at offset 743
 
 class PyZipFile(ZipFile):
 
-    def writepy(self, pathname, basename = ''):
+    def writepy(self, pathname, basename=''):
         dir, name = os.path.split(pathname)
         if os.path.isdir(pathname):
             initname = os.path.join(pathname, '__init__.py')
@@ -1452,7 +1067,7 @@ class PyZipFile(ZipFile):
                     if os.path.isdir(path):
                         if os.path.isfile(os.path.join(path, '__init__.py')):
                             self.writepy(path, basename)
-                    elif ext == '.py':
+                    if ext == '.py':
                         fname, arcname = self._get_codename(path[0:-3], basename)
                         if self.debug:
                             print 'Adding', arcname
@@ -1502,7 +1117,7 @@ class PyZipFile(ZipFile):
         return (fname, archivename)
 
 
-def main(args = None):
+def main(args=None):
     import textwrap
     USAGE = textwrap.dedent('        Usage:\n            zipfile.py -l zipfile.zip        # Show listing of a zipfile\n            zipfile.py -t zipfile.zip        # Test if a zipfile is valid\n            zipfile.py -e zipfile.zip target # Extract zipfile into target dir\n            zipfile.py -c zipfile.zip src ... # Create zipfile from sources\n        ')
     if args is None:

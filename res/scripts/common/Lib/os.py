@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/os.py
 import sys, errno
 _names = sys.builtin_module_names
@@ -101,7 +102,7 @@ SEEK_SET = 0
 SEEK_CUR = 1
 SEEK_END = 2
 
-def makedirs(name, mode = 511):
+def makedirs(name, mode=511):
     head, tail = path.split(name)
     if not tail:
         head, tail = path.split(head)
@@ -146,7 +147,7 @@ def renames(old, new):
 
 __all__.extend(['makedirs', 'removedirs', 'renames'])
 
-def walk(top, topdown = True, onerror = None, followlinks = False):
+def walk(top, topdown=True, onerror=None, followlinks=False):
     islink, join, isdir = path.islink, path.join, path.isdir
     try:
         names = listdir(top)
@@ -159,8 +160,7 @@ def walk(top, topdown = True, onerror = None, followlinks = False):
     for name in names:
         if isdir(join(top, name)):
             dirs.append(name)
-        else:
-            nondirs.append(name)
+        nondirs.append(name)
 
     if topdown:
         yield (top, dirs, nondirs)
@@ -214,7 +214,7 @@ __all__.extend(['execl',
  'execvp',
  'execvpe'])
 
-def _execvpe(file, args, env = None):
+def _execvpe(file, args, env=None):
     if env is not None:
         func = execve
         argrest = (args, env)
@@ -309,10 +309,10 @@ else:
             def __contains__(self, key):
                 return key.upper() in self.data
 
-            def get(self, key, failobj = None):
+            def get(self, key, failobj=None):
                 return self.data.get(key.upper(), failobj)
 
-            def update(self, dict = None, **kwargs):
+            def update(self, dict=None, **kwargs):
                 if dict:
                     try:
                         keys = dict.keys()
@@ -343,7 +343,7 @@ else:
                 putenv(key, item)
                 self.data[key] = item
 
-            def update(self, dict = None, **kwargs):
+            def update(self, dict=None, **kwargs):
                 if dict:
                     try:
                         keys = dict.keys()
@@ -383,7 +383,7 @@ else:
 
     environ = _Environ(environ)
 
-def getenv(key, default = None):
+def getenv(key, default=None):
     return environ.get(key, default)
 
 
@@ -397,111 +397,31 @@ if _exists('fork') and not _exists('spawnv') and _exists('execv'):
     P_WAIT = 0
     P_NOWAIT = P_NOWAITO = 1
 
-    def _spawnvef--- This code section failed: ---
+    def _spawnvef(mode, file, args, env, func):
+        pid = fork()
+        if not pid:
+            try:
+                if env is None:
+                    func(file, args)
+                else:
+                    func(file, args, env)
+            except:
+                _exit(127)
 
-0	LOAD_GLOBAL       'fork'
-3	CALL_FUNCTION_0   None
-6	STORE_FAST        'pid'
+        else:
+            if mode == P_NOWAIT:
+                return pid
+            while 1:
+                wpid, sts = waitpid(pid, 0)
+                if WIFSTOPPED(sts):
+                    continue
+                if WIFSIGNALED(sts):
+                    return -WTERMSIG(sts)
+                if WIFEXITED(sts):
+                    return WEXITSTATUS(sts)
+                raise error, 'Not stopped, signaled or exited???'
 
-9	LOAD_FAST         'pid'
-12	POP_JUMP_IF_TRUE  '86'
-
-15	SETUP_EXCEPT      '66'
-
-18	LOAD_FAST         'env'
-21	LOAD_CONST        None
-24	COMPARE_OP        'is'
-27	POP_JUMP_IF_FALSE '46'
-
-30	LOAD_FAST         'func'
-33	LOAD_FAST         'file'
-36	LOAD_FAST         'args'
-39	CALL_FUNCTION_2   None
-42	POP_TOP           None
-43	JUMP_FORWARD      '62'
-
-46	LOAD_FAST         'func'
-49	LOAD_FAST         'file'
-52	LOAD_FAST         'args'
-55	LOAD_FAST         'env'
-58	CALL_FUNCTION_3   None
-61	POP_TOP           None
-62_0	COME_FROM         '43'
-62	POP_BLOCK         None
-63	JUMP_ABSOLUTE     '202'
-66_0	COME_FROM         '15'
-
-66	POP_TOP           None
-67	POP_TOP           None
-68	POP_TOP           None
-
-69	LOAD_GLOBAL       '_exit'
-72	LOAD_CONST        127
-75	CALL_FUNCTION_1   None
-78	POP_TOP           None
-79	JUMP_ABSOLUTE     '202'
-82	END_FINALLY       None
-83_0	COME_FROM         '82'
-83	JUMP_FORWARD      '202'
-
-86	LOAD_FAST         'mode'
-89	LOAD_GLOBAL       'P_NOWAIT'
-92	COMPARE_OP        '=='
-95	POP_JUMP_IF_FALSE '102'
-
-98	LOAD_FAST         'pid'
-101	RETURN_END_IF     None
-
-102	SETUP_LOOP        '202'
-
-105	LOAD_GLOBAL       'waitpid'
-108	LOAD_FAST         'pid'
-111	LOAD_CONST        0
-114	CALL_FUNCTION_2   None
-117	UNPACK_SEQUENCE_2 None
-120	STORE_FAST        'wpid'
-123	STORE_FAST        'sts'
-
-126	LOAD_GLOBAL       'WIFSTOPPED'
-129	LOAD_FAST         'sts'
-132	CALL_FUNCTION_1   None
-135	POP_JUMP_IF_FALSE '144'
-
-138	CONTINUE          '105'
-141	JUMP_BACK         '105'
-
-144	LOAD_GLOBAL       'WIFSIGNALED'
-147	LOAD_FAST         'sts'
-150	CALL_FUNCTION_1   None
-153	POP_JUMP_IF_FALSE '167'
-
-156	LOAD_GLOBAL       'WTERMSIG'
-159	LOAD_FAST         'sts'
-162	CALL_FUNCTION_1   None
-165	UNARY_NEGATIVE    None
-166	RETURN_END_IF     None
-
-167	LOAD_GLOBAL       'WIFEXITED'
-170	LOAD_FAST         'sts'
-173	CALL_FUNCTION_1   None
-176	POP_JUMP_IF_FALSE '189'
-
-179	LOAD_GLOBAL       'WEXITSTATUS'
-182	LOAD_FAST         'sts'
-185	CALL_FUNCTION_1   None
-188	RETURN_END_IF     None
-
-189	LOAD_GLOBAL       'error'
-192	LOAD_CONST        'Not stopped, signaled or exited???'
-195	RAISE_VARARGS_2   None
-198	JUMP_BACK         '105'
-201	POP_BLOCK         None
-202_0	COME_FROM         '83'
-202_1	COME_FROM         '102'
-202	LOAD_CONST        None
-205	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 201
+        return
 
 
     def spawnv(mode, file, args):
@@ -553,7 +473,7 @@ if _exists('spawnvp'):
 if _exists('fork'):
     if not _exists('popen2'):
 
-        def popen2(cmd, mode = 't', bufsize = -1):
+        def popen2(cmd, mode='t', bufsize=-1):
             import warnings
             msg = 'os.popen2 is deprecated.  Use the subprocess module.'
             warnings.warn(msg, DeprecationWarning, stacklevel=2)
@@ -566,7 +486,7 @@ if _exists('fork'):
         __all__.append('popen2')
     if not _exists('popen3'):
 
-        def popen3(cmd, mode = 't', bufsize = -1):
+        def popen3(cmd, mode='t', bufsize=-1):
             import warnings
             msg = 'os.popen3 is deprecated.  Use the subprocess module.'
             warnings.warn(msg, DeprecationWarning, stacklevel=2)
@@ -579,7 +499,7 @@ if _exists('fork'):
         __all__.append('popen3')
     if not _exists('popen4'):
 
-        def popen4(cmd, mode = 't', bufsize = -1):
+        def popen4(cmd, mode='t', bufsize=-1):
             import warnings
             msg = 'os.popen4 is deprecated.  Use the subprocess module.'
             warnings.warn(msg, DeprecationWarning, stacklevel=2)

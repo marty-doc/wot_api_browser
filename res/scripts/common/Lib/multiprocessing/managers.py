@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/multiprocessing/managers.py
 __all__ = ['BaseManager',
  'SyncManager',
@@ -42,7 +43,7 @@ class Token(object):
         return 'Token(typeid=%r, address=%r, id=%r)' % (self.typeid, self.address, self.id)
 
 
-def dispatch(c, id, methodname, args = (), kwds = {}):
+def dispatch(c, id, methodname, args=(), kwds={}):
     c.send((id,
      methodname,
      args,
@@ -107,102 +108,26 @@ class Server(object):
         self.stop = 0
         return
 
-    def serve_forever--- This code section failed: ---
+    def serve_forever(self):
+        current_process()._manager_server = self
+        try:
+            try:
+                while 1:
+                    try:
+                        c = self.listener.accept()
+                    except (OSError, IOError):
+                        continue
 
-0	LOAD_FAST         'self'
-3	LOAD_GLOBAL       'current_process'
-6	CALL_FUNCTION_0   None
-9	STORE_ATTR        '_manager_server'
+                    t = threading.Thread(target=self.handle_request, args=(c,))
+                    t.daemon = True
+                    t.start()
 
-12	SETUP_FINALLY     '153'
+            except (KeyboardInterrupt, SystemExit):
+                pass
 
-15	SETUP_EXCEPT      '126'
-
-18	SETUP_LOOP        '122'
-
-21	SETUP_EXCEPT      '43'
-
-24	LOAD_FAST         'self'
-27	LOAD_ATTR         'listener'
-30	LOAD_ATTR         'accept'
-33	CALL_FUNCTION_0   None
-36	STORE_FAST        'c'
-39	POP_BLOCK         None
-40	JUMP_FORWARD      '69'
-43_0	COME_FROM         '21'
-
-43	DUP_TOP           None
-44	LOAD_GLOBAL       'OSError'
-47	LOAD_GLOBAL       'IOError'
-50	BUILD_TUPLE_2     None
-53	COMPARE_OP        'exception match'
-56	POP_JUMP_IF_FALSE '68'
-59	POP_TOP           None
-60	POP_TOP           None
-61	POP_TOP           None
-
-62	CONTINUE          '21'
-65	JUMP_FORWARD      '69'
-68	END_FINALLY       None
-69_0	COME_FROM         '40'
-69_1	COME_FROM         '68'
-
-69	LOAD_GLOBAL       'threading'
-72	LOAD_ATTR         'Thread'
-75	LOAD_CONST        'target'
-78	LOAD_FAST         'self'
-81	LOAD_ATTR         'handle_request'
-84	LOAD_CONST        'args'
-87	LOAD_FAST         'c'
-90	BUILD_TUPLE_1     None
-93	CALL_FUNCTION_512 None
-96	STORE_FAST        't'
-
-99	LOAD_GLOBAL       'True'
-102	LOAD_FAST         't'
-105	STORE_ATTR        'daemon'
-
-108	LOAD_FAST         't'
-111	LOAD_ATTR         'start'
-114	CALL_FUNCTION_0   None
-117	POP_TOP           None
-118	JUMP_BACK         '21'
-121	POP_BLOCK         None
-122_0	COME_FROM         '18'
-122	POP_BLOCK         None
-123	JUMP_FORWARD      '149'
-126_0	COME_FROM         '15'
-
-126	DUP_TOP           None
-127	LOAD_GLOBAL       'KeyboardInterrupt'
-130	LOAD_GLOBAL       'SystemExit'
-133	BUILD_TUPLE_2     None
-136	COMPARE_OP        'exception match'
-139	POP_JUMP_IF_FALSE '148'
-142	POP_TOP           None
-143	POP_TOP           None
-144	POP_TOP           None
-
-145	JUMP_FORWARD      '149'
-148	END_FINALLY       None
-149_0	COME_FROM         '123'
-149_1	COME_FROM         '148'
-149	POP_BLOCK         None
-150	LOAD_CONST        None
-153_0	COME_FROM         '12'
-
-153	LOAD_CONST        999
-156	LOAD_FAST         'self'
-159	STORE_ATTR        'stop'
-
-162	LOAD_FAST         'self'
-165	LOAD_ATTR         'listener'
-168	LOAD_ATTR         'close'
-171	CALL_FUNCTION_0   None
-174	POP_TOP           None
-175	END_FINALLY       None
-
-Syntax error at or near `POP_BLOCK' token at offset 121
+        finally:
+            self.stop = 999
+            self.listener.close()
 
     def handle_request(self, c):
         funcname = result = request = None
@@ -331,26 +256,28 @@ Syntax error at or near `POP_BLOCK' token at offset 121
 
     def shutdown(self, c):
         try:
-            util.debug('manager received shutdown message')
-            c.send(('#RETURN', None))
-            if sys.stdout != sys.__stdout__:
-                util.debug('resetting stdout, stderr')
-                sys.stdout = sys.__stdout__
-                sys.stderr = sys.__stderr__
-            util._run_finalizers(0)
-            for p in active_children():
-                util.debug('terminating a child process of manager')
-                p.terminate()
+            try:
+                util.debug('manager received shutdown message')
+                c.send(('#RETURN', None))
+                if sys.stdout != sys.__stdout__:
+                    util.debug('resetting stdout, stderr')
+                    sys.stdout = sys.__stdout__
+                    sys.stderr = sys.__stderr__
+                util._run_finalizers(0)
+                for p in active_children():
+                    util.debug('terminating a child process of manager')
+                    p.terminate()
 
-            for p in active_children():
-                util.debug('terminating a child process of manager')
-                p.join()
+                for p in active_children():
+                    util.debug('terminating a child process of manager')
+                    p.join()
 
-            util._run_finalizers()
-            util.info('manager exiting with exitcode 0')
-        except:
-            import traceback
-            traceback.print_exc()
+                util._run_finalizers()
+                util.info('manager exiting with exitcode 0')
+            except:
+                import traceback
+                traceback.print_exc()
+
         finally:
             exit(0)
 
@@ -422,7 +349,7 @@ class BaseManager(object):
     _registry = {}
     _Server = Server
 
-    def __init__(self, address = None, authkey = None, serializer = 'pickle'):
+    def __init__(self, address=None, authkey=None, serializer='pickle'):
         if authkey is None:
             authkey = current_process().authkey
         self._address = address
@@ -446,7 +373,7 @@ class BaseManager(object):
         self._state.value = State.STARTED
         return
 
-    def start(self, initializer = None, initargs = ()):
+    def start(self, initializer=None, initargs=()):
         if initializer is not None and not hasattr(initializer, '__call__'):
             raise TypeError('initializer must be a callable')
         reader, writer = connection.Pipe(duplex=False)
@@ -472,7 +399,7 @@ class BaseManager(object):
         return
 
     @classmethod
-    def _run_server(cls, registry, address, authkey, serializer, writer, initializer = None, initargs = ()):
+    def _run_server(cls, registry, address, authkey, serializer, writer, initializer=None, initargs=()):
         if initializer is not None:
             initializer(*initargs)
         server = cls._Server(registry, address, authkey, serializer)
@@ -491,7 +418,7 @@ class BaseManager(object):
 
         return (Token(typeid, self._address, id), exposed)
 
-    def join(self, timeout = None):
+    def join(self, timeout=None):
         self._process.join(timeout)
 
     def _debug_info(self):
@@ -552,7 +479,7 @@ class BaseManager(object):
     address = property(lambda self: self._address)
 
     @classmethod
-    def register(cls, typeid, callable = None, proxytype = None, exposed = None, method_to_typeid = None, create_method = True):
+    def register(cls, typeid, callable=None, proxytype=None, exposed=None, method_to_typeid=None, create_method=True):
         if '_registry' not in cls.__dict__:
             cls._registry = cls._registry.copy()
         if proxytype is None:
@@ -595,7 +522,7 @@ class BaseProxy(object):
     _address_to_local = {}
     _mutex = util.ForkAwareThreadLock()
 
-    def __init__(self, token, serializer, manager = None, authkey = None, exposed = None, incref = True):
+    def __init__(self, token, serializer, manager=None, authkey=None, exposed=None, incref=True):
         BaseProxy._mutex.acquire()
         try:
             tls_idset = BaseProxy._address_to_local.get(token.address, None)
@@ -633,7 +560,7 @@ class BaseProxy(object):
         self._tls.connection = conn
         return
 
-    def _callmethod(self, methodname, args = (), kwds = {}):
+    def _callmethod(self, methodname, args=(), kwds={}):
         try:
             conn = self._tls.connection
         except AttributeError:
@@ -744,7 +671,7 @@ def RebuildProxy(func, token, serializer, kwds):
         return
 
 
-def MakeProxyType(name, exposed, _cache = {}):
+def MakeProxyType(name, exposed, _cache={}):
     exposed = tuple(exposed)
     try:
         return _cache[name, exposed]
@@ -761,7 +688,7 @@ def MakeProxyType(name, exposed, _cache = {}):
     return ProxyType
 
 
-def AutoProxy(token, serializer, manager = None, authkey = None, exposed = None, incref = True):
+def AutoProxy(token, serializer, manager=None, authkey=None, exposed=None, incref=True):
     _Client = listener_client[serializer][1]
     if exposed is None:
         conn = _Client(token.address, authkey=authkey)
@@ -798,7 +725,7 @@ class Namespace(object):
 
 class Value(object):
 
-    def __init__(self, typecode, value, lock = True):
+    def __init__(self, typecode, value, lock=True):
         self._typecode = typecode
         self._value = value
 
@@ -814,7 +741,7 @@ class Value(object):
     value = property(get, set)
 
 
-def Array(typecode, sequence, lock = True):
+def Array(typecode, sequence, lock=True):
     return array.array(typecode, sequence)
 
 
@@ -843,7 +770,7 @@ class IteratorProxy(BaseProxy):
 class AcquirerProxy(BaseProxy):
     _exposed_ = ('acquire', 'release')
 
-    def acquire(self, blocking = True):
+    def acquire(self, blocking=True):
         return self._callmethod('acquire', (blocking,))
 
     def release(self):
@@ -859,7 +786,7 @@ class AcquirerProxy(BaseProxy):
 class ConditionProxy(AcquirerProxy):
     _exposed_ = ('acquire', 'release', 'wait', 'notify', 'notify_all')
 
-    def wait(self, timeout = None):
+    def wait(self, timeout=None):
         return self._callmethod('wait', (timeout,))
 
     def notify(self):
@@ -881,7 +808,7 @@ class EventProxy(BaseProxy):
     def clear(self):
         return self._callmethod('clear')
 
-    def wait(self, timeout = None):
+    def wait(self, timeout=None):
         return self._callmethod('wait', (timeout,))
 
 

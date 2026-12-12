@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/compiler/transformer.py
 from compiler.ast import *
 import parser
@@ -18,7 +19,7 @@ def parseFile(path):
     return parse(src)
 
 
-def parse(buf, mode = 'exec'):
+def parse(buf, mode='exec'):
     if mode == 'exec' or mode == 'single':
         return Transformer().parsesuite(buf)
     if mode == 'eval':
@@ -31,12 +32,11 @@ def asList(nodes):
     for item in nodes:
         if hasattr(item, 'asList'):
             l.append(item.asList())
-        elif type(item) is type((None, None)):
+        if type(item) is type((None, None)):
             l.append(tuple(asList(item)))
-        elif type(item) is type([]):
+        if type(item) is type([]):
             l.append(asList(item))
-        else:
-            l.append(item)
+        l.append(item)
 
     return l
 
@@ -124,9 +124,7 @@ class Transformer():
 
     def single_input(self, node):
         n = node[0][0]
-        if n != token.NEWLINE:
-            return self.com_stmt(node[0])
-        return Pass()
+        return self.com_stmt(node[0]) if n != token.NEWLINE else Pass()
 
     def file_input(self, nodelist):
         doc = self.get_docstring(nodelist, symbol.file_input)
@@ -296,10 +294,7 @@ class Transformer():
         for i in range(start, len(nodelist), 2):
             items.append(self.com_node(nodelist[i]))
 
-        if nodelist[-1][0] == token.COMMA:
-            return Print(items, dest, lineno=nodelist[0][2])
-        else:
-            return Printnl(items, dest, lineno=nodelist[0][2])
+        return Print(items, dest, lineno=nodelist[0][2]) if nodelist[-1][0] == token.COMMA else Printnl(items, dest, lineno=nodelist[0][2])
 
     def del_stmt(self, nodelist):
         return self.com_assign(nodelist[1], OP_DELETE)
@@ -314,10 +309,7 @@ class Transformer():
         return Continue(lineno=nodelist[0][2])
 
     def return_stmt(self, nodelist):
-        if len(nodelist) < 2:
-            return Return(Const(None), lineno=nodelist[0][2])
-        else:
-            return Return(self.com_node(nodelist[1]), lineno=nodelist[0][2])
+        return Return(Const(None), lineno=nodelist[0][2]) if len(nodelist) < 2 else Return(self.com_node(nodelist[1]), lineno=nodelist[0][2])
 
     def yield_stmt(self, nodelist):
         expr = self.com_node(nodelist[0])
@@ -471,9 +463,7 @@ class Transformer():
         return then
 
     def or_test(self, nodelist):
-        if len(nodelist) == 1 and nodelist[0][0] == symbol.lambdef:
-            return self.lambdef(nodelist[0])
-        return self.com_binary(Or, nodelist)
+        return self.lambdef(nodelist[0]) if len(nodelist) == 1 and nodelist[0][0] == symbol.lambdef else self.com_binary(Or, nodelist)
 
     old_test = or_test
 
@@ -482,9 +472,7 @@ class Transformer():
 
     def not_test(self, nodelist):
         result = self.com_node(nodelist[-1])
-        if len(nodelist) == 2:
-            return Not(result, lineno=nodelist[0][2])
-        return result
+        return Not(result, lineno=nodelist[0][2]) if len(nodelist) == 2 else result
 
     def comparison(self, nodelist):
         node = self.com_node(nodelist[0])
@@ -523,10 +511,9 @@ class Transformer():
             right = self.com_node(nodelist[i])
             if nodelist[i - 1][0] == token.LEFTSHIFT:
                 node = LeftShift([node, right], lineno=nodelist[1][2])
-            elif nodelist[i - 1][0] == token.RIGHTSHIFT:
+            if nodelist[i - 1][0] == token.RIGHTSHIFT:
                 node = RightShift([node, right], lineno=nodelist[1][2])
-            else:
-                raise ValueError, 'unexpected token: %s' % nodelist[i - 1][0]
+            raise ValueError, 'unexpected token: %s' % nodelist[i - 1][0]
 
         return node
 
@@ -536,10 +523,9 @@ class Transformer():
             right = self.com_node(nodelist[i])
             if nodelist[i - 1][0] == token.PLUS:
                 node = Add([node, right], lineno=nodelist[1][2])
-            elif nodelist[i - 1][0] == token.MINUS:
+            if nodelist[i - 1][0] == token.MINUS:
                 node = Sub([node, right], lineno=nodelist[1][2])
-            else:
-                raise ValueError, 'unexpected token: %s' % nodelist[i - 1][0]
+            raise ValueError, 'unexpected token: %s' % nodelist[i - 1][0]
 
         return node
 
@@ -588,19 +574,13 @@ class Transformer():
         return self._atom_dispatch[nodelist[0][0]](nodelist)
 
     def atom_lpar(self, nodelist):
-        if nodelist[1][0] == token.RPAR:
-            return Tuple((), lineno=nodelist[0][2])
-        return self.com_node(nodelist[1])
+        return Tuple((), lineno=nodelist[0][2]) if nodelist[1][0] == token.RPAR else self.com_node(nodelist[1])
 
     def atom_lsqb(self, nodelist):
-        if nodelist[1][0] == token.RSQB:
-            return List((), lineno=nodelist[0][2])
-        return self.com_list_constructor(nodelist[1])
+        return List((), lineno=nodelist[0][2]) if nodelist[1][0] == token.RSQB else self.com_list_constructor(nodelist[1])
 
     def atom_lbrace(self, nodelist):
-        if nodelist[1][0] == token.RBRACE:
-            return Dict((), lineno=nodelist[0][2])
-        return self.com_dictorsetmaker(nodelist[1])
+        return Dict((), lineno=nodelist[0][2]) if nodelist[1][0] == token.RBRACE else self.com_dictorsetmaker(nodelist[1])
 
     def atom_backquote(self, nodelist):
         return Backquote(self.com_node(nodelist[1]))
@@ -671,9 +651,7 @@ class Transformer():
         return (names, defaults, flags)
 
     def com_fpdef(self, node):
-        if node[1][0] == token.LPAR:
-            return self.com_fplist(node[2])
-        return node[1][1]
+        return self.com_fplist(node[2]) if node[1][0] == token.LPAR else node[1][1]
 
     def com_fplist(self, node):
         if len(node) == 2:
@@ -695,10 +673,7 @@ class Transformer():
     def com_dotted_as_name(self, node):
         node = node[1:]
         dot = self.com_dotted_name(node[0][1:])
-        if len(node) == 1:
-            return (dot, None)
-        else:
-            return (dot, node[2][1])
+        return (dot, None) if len(node) == 1 else (dot, node[2][1])
 
     def com_dotted_as_names(self, node):
         node = node[1:]
@@ -710,10 +685,7 @@ class Transformer():
 
     def com_import_as_name(self, node):
         node = node[1:]
-        if len(node) == 1:
-            return (node[0][1], None)
-        else:
-            return (node[0][1], node[2][1])
+        return (node[0][1], None) if len(node) == 1 else (node[0][1], node[2][1])
 
     def com_import_as_names(self, node):
         node = node[1:]
@@ -789,268 +761,49 @@ class Transformer():
             return l
         raise SyntaxError, "can't assign to %s" % l.__class__.__name__
 
-    def com_assign--- This code section failed: ---
+    def com_assign(self, node, assigning):
+        while 1:
+            t = node[0]
+            if t in (symbol.exprlist,
+             symbol.testlist,
+             symbol.testlist_safe,
+             symbol.testlist_comp):
+                if len(node) > 2:
+                    return self.com_assign_tuple(node, assigning)
+                node = node[1]
+            if t in _assign_types:
+                if len(node) > 2:
+                    raise SyntaxError, "can't assign to operator"
+                node = node[1]
+            if t == symbol.power:
+                if node[1][0] != symbol.atom:
+                    raise SyntaxError, "can't assign to operator"
+                if len(node) > 2:
+                    primary = self.com_node(node[1])
+                    for i in range(2, len(node) - 1):
+                        ch = node[i]
+                        if ch[0] == token.DOUBLESTAR:
+                            raise SyntaxError, "can't assign to operator"
+                        primary = self.com_apply_trailer(primary, ch)
 
-0	SETUP_LOOP        '593'
-
-3	LOAD_FAST         'node'
-6	LOAD_CONST        0
-9	BINARY_SUBSCR     None
-10	STORE_FAST        't'
-
-13	LOAD_FAST         't'
-16	LOAD_GLOBAL       'symbol'
-19	LOAD_ATTR         'exprlist'
-22	LOAD_GLOBAL       'symbol'
-25	LOAD_ATTR         'testlist'
-28	LOAD_GLOBAL       'symbol'
-31	LOAD_ATTR         'testlist_safe'
-34	LOAD_GLOBAL       'symbol'
-37	LOAD_ATTR         'testlist_comp'
-40	BUILD_TUPLE_4     None
-43	COMPARE_OP        'in'
-46	POP_JUMP_IF_FALSE '96'
-
-49	LOAD_GLOBAL       'len'
-52	LOAD_FAST         'node'
-55	CALL_FUNCTION_1   None
-58	LOAD_CONST        2
-61	COMPARE_OP        '>'
-64	POP_JUMP_IF_FALSE '83'
-
-67	LOAD_FAST         'self'
-70	LOAD_ATTR         'com_assign_tuple'
-73	LOAD_FAST         'node'
-76	LOAD_FAST         'assigning'
-79	CALL_FUNCTION_2   None
-82	RETURN_END_IF     None
-
-83	LOAD_FAST         'node'
-86	LOAD_CONST        1
-89	BINARY_SUBSCR     None
-90	STORE_FAST        'node'
-93	JUMP_BACK         '3'
-
-96	LOAD_FAST         't'
-99	LOAD_GLOBAL       '_assign_types'
-102	COMPARE_OP        'in'
-105	POP_JUMP_IF_FALSE '151'
-
-108	LOAD_GLOBAL       'len'
-111	LOAD_FAST         'node'
-114	CALL_FUNCTION_1   None
-117	LOAD_CONST        2
-120	COMPARE_OP        '>'
-123	POP_JUMP_IF_FALSE '138'
-
-126	LOAD_GLOBAL       'SyntaxError'
-129	LOAD_CONST        "can't assign to operator"
-132	RAISE_VARARGS_2   None
-135	JUMP_FORWARD      '138'
-138_0	COME_FROM         '135'
-
-138	LOAD_FAST         'node'
-141	LOAD_CONST        1
-144	BINARY_SUBSCR     None
-145	STORE_FAST        'node'
-148	JUMP_BACK         '3'
-
-151	LOAD_FAST         't'
-154	LOAD_GLOBAL       'symbol'
-157	LOAD_ATTR         'power'
-160	COMPARE_OP        '=='
-163	POP_JUMP_IF_FALSE '369'
-
-166	LOAD_FAST         'node'
-169	LOAD_CONST        1
-172	BINARY_SUBSCR     None
-173	LOAD_CONST        0
-176	BINARY_SUBSCR     None
-177	LOAD_GLOBAL       'symbol'
-180	LOAD_ATTR         'atom'
-183	COMPARE_OP        '!='
-186	POP_JUMP_IF_FALSE '201'
-
-189	LOAD_GLOBAL       'SyntaxError'
-192	LOAD_CONST        "can't assign to operator"
-195	RAISE_VARARGS_2   None
-198	JUMP_FORWARD      '201'
-201_0	COME_FROM         '198'
-
-201	LOAD_GLOBAL       'len'
-204	LOAD_FAST         'node'
-207	CALL_FUNCTION_1   None
-210	LOAD_CONST        2
-213	COMPARE_OP        '>'
-216	POP_JUMP_IF_FALSE '356'
-
-219	LOAD_FAST         'self'
-222	LOAD_ATTR         'com_node'
-225	LOAD_FAST         'node'
-228	LOAD_CONST        1
-231	BINARY_SUBSCR     None
-232	CALL_FUNCTION_1   None
-235	STORE_FAST        'primary'
-
-238	SETUP_LOOP        '333'
-241	LOAD_GLOBAL       'range'
-244	LOAD_CONST        2
-247	LOAD_GLOBAL       'len'
-250	LOAD_FAST         'node'
-253	CALL_FUNCTION_1   None
-256	LOAD_CONST        1
-259	BINARY_SUBTRACT   None
-260	CALL_FUNCTION_2   None
-263	GET_ITER          None
-264	FOR_ITER          '332'
-267	STORE_FAST        'i'
-
-270	LOAD_FAST         'node'
-273	LOAD_FAST         'i'
-276	BINARY_SUBSCR     None
-277	STORE_FAST        'ch'
-
-280	LOAD_FAST         'ch'
-283	LOAD_CONST        0
-286	BINARY_SUBSCR     None
-287	LOAD_GLOBAL       'token'
-290	LOAD_ATTR         'DOUBLESTAR'
-293	COMPARE_OP        '=='
-296	POP_JUMP_IF_FALSE '311'
-
-299	LOAD_GLOBAL       'SyntaxError'
-302	LOAD_CONST        "can't assign to operator"
-305	RAISE_VARARGS_2   None
-308	JUMP_FORWARD      '311'
-311_0	COME_FROM         '308'
-
-311	LOAD_FAST         'self'
-314	LOAD_ATTR         'com_apply_trailer'
-317	LOAD_FAST         'primary'
-320	LOAD_FAST         'ch'
-323	CALL_FUNCTION_2   None
-326	STORE_FAST        'primary'
-329	JUMP_BACK         '264'
-332	POP_BLOCK         None
-333_0	COME_FROM         '238'
-
-333	LOAD_FAST         'self'
-336	LOAD_ATTR         'com_assign_trailer'
-339	LOAD_FAST         'primary'
-342	LOAD_FAST         'node'
-345	LOAD_CONST        -1
-348	BINARY_SUBSCR     None
-
-349	LOAD_FAST         'assigning'
-352	CALL_FUNCTION_3   None
-355	RETURN_END_IF     None
-
-356	LOAD_FAST         'node'
-359	LOAD_CONST        1
-362	BINARY_SUBSCR     None
-363	STORE_FAST        'node'
-366	JUMP_BACK         '3'
-
-369	LOAD_FAST         't'
-372	LOAD_GLOBAL       'symbol'
-375	LOAD_ATTR         'atom'
-378	COMPARE_OP        '=='
-381	POP_JUMP_IF_FALSE '576'
-
-384	LOAD_FAST         'node'
-387	LOAD_CONST        1
-390	BINARY_SUBSCR     None
-391	LOAD_CONST        0
-394	BINARY_SUBSCR     None
-395	STORE_FAST        't'
-
-398	LOAD_FAST         't'
-401	LOAD_GLOBAL       'token'
-404	LOAD_ATTR         'LPAR'
-407	COMPARE_OP        '=='
-410	POP_JUMP_IF_FALSE '457'
-
-413	LOAD_FAST         'node'
-416	LOAD_CONST        2
-419	BINARY_SUBSCR     None
-420	STORE_FAST        'node'
-
-423	LOAD_FAST         'node'
-426	LOAD_CONST        0
-429	BINARY_SUBSCR     None
-430	LOAD_GLOBAL       'token'
-433	LOAD_ATTR         'RPAR'
-436	COMPARE_OP        '=='
-439	POP_JUMP_IF_FALSE '573'
-
-442	LOAD_GLOBAL       'SyntaxError'
-445	LOAD_CONST        "can't assign to ()"
-448	RAISE_VARARGS_2   None
-451	JUMP_ABSOLUTE     '573'
-454	JUMP_ABSOLUTE     '589'
-
-457	LOAD_FAST         't'
-460	LOAD_GLOBAL       'token'
-463	LOAD_ATTR         'LSQB'
-466	COMPARE_OP        '=='
-469	POP_JUMP_IF_FALSE '529'
-
-472	LOAD_FAST         'node'
-475	LOAD_CONST        2
-478	BINARY_SUBSCR     None
-479	STORE_FAST        'node'
-
-482	LOAD_FAST         'node'
-485	LOAD_CONST        0
-488	BINARY_SUBSCR     None
-489	LOAD_GLOBAL       'token'
-492	LOAD_ATTR         'RSQB'
-495	COMPARE_OP        '=='
-498	POP_JUMP_IF_FALSE '513'
-
-501	LOAD_GLOBAL       'SyntaxError'
-504	LOAD_CONST        "can't assign to []"
-507	RAISE_VARARGS_2   None
-510	JUMP_FORWARD      '513'
-513_0	COME_FROM         '510'
-
-513	LOAD_FAST         'self'
-516	LOAD_ATTR         'com_assign_list'
-519	LOAD_FAST         'node'
-522	LOAD_FAST         'assigning'
-525	CALL_FUNCTION_2   None
-528	RETURN_END_IF     None
-
-529	LOAD_FAST         't'
-532	LOAD_GLOBAL       'token'
-535	LOAD_ATTR         'NAME'
-538	COMPARE_OP        '=='
-541	POP_JUMP_IF_FALSE '564'
-
-544	LOAD_FAST         'self'
-547	LOAD_ATTR         'com_assign_name'
-550	LOAD_FAST         'node'
-553	LOAD_CONST        1
-556	BINARY_SUBSCR     None
-557	LOAD_FAST         'assigning'
-560	CALL_FUNCTION_2   None
-563	RETURN_END_IF     None
-
-564	LOAD_GLOBAL       'SyntaxError'
-567	LOAD_CONST        "can't assign to literal"
-570	RAISE_VARARGS_2   None
-573	JUMP_BACK         '3'
-
-576	LOAD_GLOBAL       'SyntaxError'
-579	LOAD_CONST        'bad assignment (%s)'
-582	LOAD_FAST         't'
-585	BINARY_MODULO     None
-586	RAISE_VARARGS_2   None
-589	JUMP_BACK         '3'
-592	POP_BLOCK         None
-593_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 592
+                    return self.com_assign_trailer(primary, node[-1], assigning)
+                node = node[1]
+            if t == symbol.atom:
+                t = node[1][0]
+                if t == token.LPAR:
+                    node = node[2]
+                    if node[0] == token.RPAR:
+                        raise SyntaxError, "can't assign to ()"
+                else:
+                    if t == token.LSQB:
+                        node = node[2]
+                        if node[0] == token.RSQB:
+                            raise SyntaxError, "can't assign to []"
+                        return self.com_assign_list(node, assigning)
+                    if t == token.NAME:
+                        return self.com_assign_name(node[1], assigning)
+                    raise SyntaxError, "can't assign to literal"
+            raise SyntaxError, 'bad assignment (%s)' % t
 
     def com_assign_tuple(self, node, assigning):
         assigns = []
@@ -1099,9 +852,7 @@ Syntax error at or near `POP_BLOCK' token at offset 592
 
     def com_stmt(self, node):
         result = self.lookup_node(node)(node[1:])
-        if isinstance(result, Stmt):
-            return result
-        return Stmt([result])
+        return result if isinstance(result, Stmt) else Stmt([result])
 
     def com_append_stmt(self, stmts, node):
         result = self.lookup_node(node)(node[1:])
@@ -1141,7 +892,7 @@ Syntax error at or near `POP_BLOCK' token at offset 592
                     node = self.com_list_iter(node[5])
                 else:
                     node = self.com_comp_iter(node[5])
-            elif t == 'if':
+            if t == 'if':
                 test = self.com_node(node[2])
                 newif = ListCompIf(test, lineno=node[1][2])
                 newfor.ifs.append(newif)
@@ -1151,8 +902,7 @@ Syntax error at or near `POP_BLOCK' token at offset 592
                     node = self.com_list_iter(node[3])
                 else:
                     node = self.com_comp_iter(node[3])
-            else:
-                raise SyntaxError, 'unexpected comprehension element: %s %d' % (node, lineno)
+            raise SyntaxError, 'unexpected comprehension element: %s %d' % (node, lineno)
 
         if type == 'list':
             return ListComp(expr1, fors, lineno=lineno)
@@ -1184,7 +934,7 @@ Syntax error at or near `POP_BLOCK' token at offset 592
                     node = None
                 else:
                     node = self.com_comp_iter(node[5])
-            elif t == 'if':
+            if t == 'if':
                 test = self.com_node(node[2])
                 newif = GenExprIf(test, lineno=node[1][2])
                 newfor.ifs.append(newif)
@@ -1192,8 +942,7 @@ Syntax error at or near `POP_BLOCK' token at offset 592
                     node = None
                 else:
                     node = self.com_comp_iter(node[3])
-            else:
-                raise SyntaxError, 'unexpected generator expression element: %s %d' % (node, lineno)
+            raise SyntaxError, 'unexpected generator expression element: %s %d' % (node, lineno)
 
         fors[0].is_outmost = True
         return GenExpr(GenExprInner(expr, fors), lineno=lineno)
@@ -1303,9 +1052,7 @@ Syntax error at or near `POP_BLOCK' token at offset 592
         t = ch[0]
         if t == token.DOT and node[2][0] == token.DOT:
             return Ellipsis()
-        if t == token.COLON or len(node) > 2:
-            return self.com_sliceobj(node)
-        return self.com_node(ch)
+        return self.com_sliceobj(node) if t == token.COLON or len(node) > 2 else self.com_node(ch)
 
     def com_sliceobj(self, node):
         items = []
@@ -1324,8 +1071,7 @@ Syntax error at or near `POP_BLOCK' token at offset 592
             ch = node[j]
             if len(ch) == 2:
                 items.append(Const(None))
-            else:
-                items.append(self.com_node(ch[2]))
+            items.append(self.com_node(ch[2]))
 
         return Sliceobj(items, lineno=extractLineNo(node))
 
@@ -1341,7 +1087,7 @@ Syntax error at or near `POP_BLOCK' token at offset 592
             upper = self.com_node(node[3])
         return Slice(primary, assigning, lower, upper, lineno=extractLineNo(node))
 
-    def get_docstring(self, node, n = None):
+    def get_docstring(self, node, n=None):
         if n is None:
             n = node[0]
             node = node[1:]
@@ -1369,10 +1115,8 @@ Syntax error at or near `POP_BLOCK' token at offset 592
             return
         elif n == symbol.stmt or n == symbol.simple_stmt or n == symbol.small_stmt:
             return self.get_docstring(node[0])
-        elif n in _doc_nodes and len(node) == 1:
-            return self.get_docstring(node[0])
         else:
-            return
+            return self.get_docstring(node[0]) if n in _doc_nodes and len(node) == 1 else None
 
 
 _doc_nodes = [symbol.expr_stmt,
@@ -1467,9 +1211,8 @@ def debug_tree(tree):
     for elt in tree:
         if isinstance(elt, (int, long)):
             l.append(_names.get(elt, elt))
-        elif isinstance(elt, str):
+        if isinstance(elt, str):
             l.append(elt)
-        else:
-            l.append(debug_tree(elt))
+        l.append(debug_tree(elt))
 
     return l

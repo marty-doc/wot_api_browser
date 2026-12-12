@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/UnitRoster.py
 from __future__ import absolute_import
 import struct
@@ -22,7 +23,7 @@ class BaseUnitRoster:
     MIN_VEHICLES = 1
     MAX_VEHICLES = 1
 
-    def __init__(self, limitsDefs = None, slotDefs = None, slotCount = None, packedRoster = ''):
+    def __init__(self, limitsDefs=None, slotDefs=None, slotCount=None, packedRoster=''):
         if limitsDefs is None:
             limitsDefs = {}
         if self.SLOT_TYPE is None and self.LIMITS_TYPE is None:
@@ -87,7 +88,7 @@ class BaseUnitRoster:
     def isDefaultSlot(self, slot):
         return slot.pack() == self.DEFAULT_SLOT_PACK
 
-    def checkVehicleList(self, vehTypeCompDescrList, unitSlotIdx = None):
+    def checkVehicleList(self, vehTypeCompDescrList, unitSlotIdx=None):
         for vehTypeCompDescr in vehTypeCompDescrList:
             res, _ = self.checkVehicle(vehTypeCompDescr, unitSlotIdx)
             if res:
@@ -95,7 +96,7 @@ class BaseUnitRoster:
 
         return False
 
-    def matchVehicleList(self, vehTypeCompDescrList, unitSlotIdx = None):
+    def matchVehicleList(self, vehTypeCompDescrList, unitSlotIdx=None):
         matchList = []
         for vehTypeCompDescr in vehTypeCompDescrList:
             res, _ = self.checkVehicle(vehTypeCompDescr, unitSlotIdx)
@@ -104,7 +105,7 @@ class BaseUnitRoster:
 
         return matchList
 
-    def matchVehicleListToSlotList(self, vehTypeCompDescrList, unitSlotIdxList = ()):
+    def matchVehicleListToSlotList(self, vehTypeCompDescrList, unitSlotIdxList=()):
         matchDict = {}
         for vehTypeCompDescr in vehTypeCompDescrList:
             if not self.limits.checkVehicle(vehTypeCompDescr):
@@ -128,7 +129,7 @@ class BaseUnitRoster:
 
         return matchList
 
-    def checkVehicle(self, vehTypeCompDescr, unitSlotIdx = None):
+    def checkVehicle(self, vehTypeCompDescr, unitSlotIdx=None):
         if not self.limits.checkVehicle(vehTypeCompDescr):
             return (False, unitSlotIdx)
         else:
@@ -153,9 +154,7 @@ class BaseUnitRoster:
         vehLevel = vehicles.getVehicleType(vehTypeCompDescr).level
         if not self.limits.checkVehicleLevel(vehClassIdx, vehLevel):
             return False
-        if not self.SLOT_TYPE.DEFAULT_LEVELS[0] <= vehLevel <= self.SLOT_TYPE.DEFAULT_LEVELS[1]:
-            return False
-        return True
+        return False if not self.SLOT_TYPE.DEFAULT_LEVELS[0] <= vehLevel <= self.SLOT_TYPE.DEFAULT_LEVELS[1] else True
 
     def getLegionariesMaxCount(self):
         return self.MAX_LEGIONARIES_COUNT
@@ -170,7 +169,7 @@ class BaseUnitRoster:
         return (False, unitSlotIdx)
 
 
-def _makeBitMask(nameList, nameIndex, power = 8):
+def _makeBitMask(nameList, nameIndex, power=8):
     mask = 0
     if nameList:
         for name in nameList:
@@ -230,7 +229,7 @@ class BaseUnitRosterSlot(object):
     NATION_MASK_POWER = 16
     VEH_CLASS_MASK_POWER = 8
 
-    def __init__(self, vehTypeCompDescr = None, nationNames = None, levels = None, vehClassNames = None, packed = ''):
+    def __init__(self, vehTypeCompDescr=None, nationNames=None, levels=None, vehClassNames=None, packed=''):
         if nationNames is None:
             nationNames = self.DEFAULT_NATIONS
         if levels is None:
@@ -304,25 +303,21 @@ class BaseUnitRosterSlot(object):
 
     @staticmethod
     def getPackSize(firstByte):
-        if firstByte != BaseUnitRosterSlot.__EXACT_TYPE_PREFIX:
-            return BaseUnitRosterSlot._VEHICLE_MASKS_SIZE
-        return BaseUnitRosterSlot._VEHICLE_TYPE_SIZE
+        return BaseUnitRosterSlot._VEHICLE_MASKS_SIZE if firstByte != BaseUnitRosterSlot.__EXACT_TYPE_PREFIX else BaseUnitRosterSlot._VEHICLE_TYPE_SIZE
 
     def checkVehicle(self, vehTypeCompDescr):
         if self.vehTypeCompDescr is not None:
             return self.vehTypeCompDescr == vehTypeCompDescr
-        vehType = vehicles.getVehicleType(vehTypeCompDescr)
-        if not self.nationMask & 1 << vehType.id[0]:
-            return False
-        level = vehType.level
-        if not self.levels[0] <= level <= self.levels[1]:
-            return False
-        classTag = vehicles.getVehicleClass(vehTypeCompDescr)
-        classIndex = VEHICLE_CLASS_INDICES.get(classTag, _BAD_CLASS_INDEX)
-        if not self.vehClassMask & 1 << classIndex:
-            return False
         else:
-            return True
+            vehType = vehicles.getVehicleType(vehTypeCompDescr)
+            if not self.nationMask & 1 << vehType.id[0]:
+                return False
+            level = vehType.level
+            if not self.levels[0] <= level <= self.levels[1]:
+                return False
+            classTag = vehicles.getVehicleClass(vehTypeCompDescr)
+            classIndex = VEHICLE_CLASS_INDICES.get(classTag, _BAD_CLASS_INDEX)
+            return False if not self.vehClassMask & 1 << classIndex else True
 
 
 _DEFAULT_ROSTER_SLOT_PACK = BaseUnitRosterSlot().pack()
@@ -365,9 +360,7 @@ class BaseUnitRosterLimits(object):
             return
 
     def __repr__(self):
-        if self.mask != 0:
-            return str(self.limits)
-        return 'NO LIMITS'
+        return str(self.limits) if self.mask != 0 else 'NO LIMITS'
 
     def _packLimit(self, limitName):
         limitValue = self.limits.get(limitName)
@@ -424,119 +417,34 @@ class BaseUnitRosterLimits(object):
 
         return packed
 
-    def get(self, limitName, defaultValue = None):
+    def get(self, limitName, defaultValue=None):
+        return defaultValue if self.mask == 0 else self.limits.get(limitName, defaultValue)
+
+    def checkVehicleLevel(self, vehicleClassIdx, vehicleLevel):
         if self.mask == 0:
-            return defaultValue
-        return self.limits.get(limitName, defaultValue)
-
-    def checkVehicleLevel--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'mask'
-6	LOAD_CONST        0
-9	COMPARE_OP        '=='
-12	POP_JUMP_IF_FALSE '19'
-
-15	LOAD_GLOBAL       'True'
-18	RETURN_END_IF     None
-
-19	LOAD_FAST         'self'
-22	LOAD_ATTR         'limits'
-25	LOAD_ATTR         'get'
-28	LOAD_CONST        'vehicleLevelLimitsByClass'
-31	LOAD_CONST        None
-34	CALL_FUNCTION_2   None
-37	STORE_FAST        'vehicleLevelLimitsByClass'
-
-40	LOAD_FAST         'vehicleLevelLimitsByClass'
-43	LOAD_CONST        None
-46	COMPARE_OP        'is not'
-49	POP_JUMP_IF_FALSE '117'
-
-52	LOAD_FAST         'vehicleLevelLimitsByClass'
-55	LOAD_ATTR         'get'
-58	LOAD_FAST         'vehicleClassIdx'
-61	LOAD_CONST        None
-64	CALL_FUNCTION_2   None
-67	STORE_FAST        'vehicleLevelClassLimits'
-
-70	LOAD_FAST         'vehicleLevelClassLimits'
-73	LOAD_CONST        None
-76	COMPARE_OP        'is not'
-79	POP_JUMP_IF_FALSE '117'
-
-82	LOAD_FAST         'vehicleLevelClassLimits'
-85	LOAD_CONST        0
-88	BINARY_SUBSCR     None
-89	LOAD_FAST         'vehicleLevel'
-92	DUP_TOP           None
-93	ROT_THREE         None
-94	COMPARE_OP        '<='
-97	JUMP_IF_FALSE_OR_POP '111'
-100	LOAD_FAST         'vehicleLevelClassLimits'
-103	LOAD_CONST        1
-106	BINARY_SUBSCR     None
-107	COMPARE_OP        '<='
-110	RETURN_VALUE      None
-111_0	COME_FROM         '97'
-111	ROT_TWO           None
-112	POP_TOP           None
-113	RETURN_END_IF     None
-114	JUMP_FORWARD      '117'
-117_0	COME_FROM         '114'
-
-117	LOAD_FAST         'self'
-120	LOAD_ATTR         'limits'
-123	LOAD_ATTR         'get'
-126	LOAD_CONST        'vehicleLevelLimits'
-129	LOAD_CONST        None
-132	CALL_FUNCTION_2   None
-135	STORE_FAST        'vehicleLevelLimits'
-
-138	LOAD_FAST         'vehicleLevelLimits'
-141	LOAD_CONST        None
-144	COMPARE_OP        'is not'
-147	POP_JUMP_IF_FALSE '184'
-150	LOAD_FAST         'vehicleLevelLimits'
-153	LOAD_CONST        0
-156	BINARY_SUBSCR     None
-157	LOAD_FAST         'vehicleLevel'
-160	DUP_TOP           None
-161	ROT_THREE         None
-162	COMPARE_OP        '<='
-165	JUMP_IF_FALSE_OR_POP '181'
-168	LOAD_FAST         'vehicleLevelLimits'
-171	LOAD_CONST        1
-174	BINARY_SUBSCR     None
-175	COMPARE_OP        '<='
-178	JUMP_ABSOLUTE     '187'
-181_0	COME_FROM         '165'
-181	ROT_TWO           None
-182	POP_TOP           None
-183	RETURN_END_IF     None
-184	LOAD_GLOBAL       'True'
-187	RETURN_VALUE      None
-
-Syntax error at or near `JUMP_ABSOLUTE' token at offset 178
+            return True
+        vehicleLevelLimitsByClass = self.limits.get('vehicleLevelLimitsByClass', None)
+        if vehicleLevelLimitsByClass is not None:
+            vehicleLevelClassLimits = vehicleLevelLimitsByClass.get(vehicleClassIdx, None)
+            if vehicleLevelClassLimits is not None:
+                return vehicleLevelClassLimits[0] <= vehicleLevel <= vehicleLevelClassLimits[1]
+        vehicleLevelLimits = self.limits.get('vehicleLevelLimits', None)
+        if vehicleLevelLimits is not None:
+            return vehicleLevelLimits[0] <= vehicleLevel <= vehicleLevelLimits[1]
+        else:
+            return True
 
     def _checkVehicleClass(self, vehicleClassIdx):
         vehicleClasses = self.limits.get('vehicleClasses', 0)
-        if vehicleClasses == 0:
-            return True
-        return vehicleClasses & 1 << vehicleClassIdx
+        return True if vehicleClasses == 0 else vehicleClasses & 1 << vehicleClassIdx
 
     def _checkVehicleNation(self, vehicleNationIdx):
         vehicleNations = self.limits.get('vehicleNations', 0)
-        if vehicleNations == 0:
-            return True
-        return vehicleNations & 1 << vehicleNationIdx
+        return True if vehicleNations == 0 else vehicleNations & 1 << vehicleNationIdx
 
     def _checkVehicleType(self, vehTypeCompDescr):
         vehicleTypes = self.limits.get('vehicleTypes', None)
-        if vehicleTypes is None:
-            return True
-        else:
-            return vehTypeCompDescr in vehicleTypes
+        return True if vehicleTypes is None else vehTypeCompDescr in vehicleTypes
 
     def checkVehicle(self, vehTypeCompDescr):
         if self.mask == 0:
@@ -551,6 +459,4 @@ Syntax error at or near `JUMP_ABSOLUTE' token at offset 178
         if not self._checkVehicleClass(vehClassIdx):
             return False
         vehLevel = vehType.level
-        if not self.checkVehicleLevel(vehClassIdx, vehLevel):
-            return False
-        return True
+        return False if not self.checkVehicleLevel(vehClassIdx, vehLevel) else True

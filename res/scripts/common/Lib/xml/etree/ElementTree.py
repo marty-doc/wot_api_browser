@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/xml/etree/ElementTree.py
 __all__ = ['Comment',
  'dump',
@@ -27,21 +28,18 @@ import warnings
 
 class _SimpleElementPath(object):
 
-    def find(self, element, tag, namespaces = None):
+    def find(self, element, tag, namespaces=None):
         for elem in element:
             if elem.tag == tag:
                 return elem
 
         return None
 
-    def findtext(self, element, tag, default = None, namespaces = None):
+    def findtext(self, element, tag, default=None, namespaces=None):
         elem = self.find(element, tag)
-        if elem is None:
-            return default
-        else:
-            return elem.text or ''
+        return default if elem is None else elem.text or ''
 
-    def iterfind(self, element, tag, namespaces = None):
+    def iterfind(self, element, tag, namespaces=None):
         if tag[:3] == './/':
             for elem in element.iter(tag[3:]):
                 yield elem
@@ -50,7 +48,7 @@ class _SimpleElementPath(object):
             if elem.tag == tag:
                 yield elem
 
-    def findall(self, element, tag, namespaces = None):
+    def findall(self, element, tag, namespaces=None):
         return list(self.iterfind(element, tag, namespaces))
 
 
@@ -73,7 +71,7 @@ class Element(object):
     text = None
     tail = None
 
-    def __init__(self, tag, attrib = {}, **extra):
+    def __init__(self, tag, attrib={}, **extra):
         attrib = attrib.copy()
         attrib.update(extra)
         self.tag = tag
@@ -125,16 +123,16 @@ class Element(object):
         warnings.warn("This method will be removed in future versions.  Use 'list(elem)' or iteration over elem instead.", DeprecationWarning, stacklevel=2)
         return self._children
 
-    def find(self, path, namespaces = None):
+    def find(self, path, namespaces=None):
         return ElementPath.find(self, path, namespaces)
 
-    def findtext(self, path, default = None, namespaces = None):
+    def findtext(self, path, default=None, namespaces=None):
         return ElementPath.findtext(self, path, default, namespaces)
 
-    def findall(self, path, namespaces = None):
+    def findall(self, path, namespaces=None):
         return ElementPath.findall(self, path, namespaces)
 
-    def iterfind(self, path, namespaces = None):
+    def iterfind(self, path, namespaces=None):
         return ElementPath.iterfind(self, path, namespaces)
 
     def clear(self):
@@ -143,7 +141,7 @@ class Element(object):
         self.text = self.tail = None
         return
 
-    def get(self, key, default = None):
+    def get(self, key, default=None):
         return self.attrib.get(key, default)
 
     def set(self, key, value):
@@ -155,7 +153,7 @@ class Element(object):
     def items(self):
         return self.attrib.items()
 
-    def iter(self, tag = None):
+    def iter(self, tag=None):
         if tag == '*':
             tag = None
         if tag is None or self.tag == tag:
@@ -166,7 +164,7 @@ class Element(object):
 
         return
 
-    def getiterator(self, tag = None):
+    def getiterator(self, tag=None):
         warnings.warn("This method will be removed in future versions.  Use 'elem.iter()' or 'list(elem.iter())' instead.", PendingDeprecationWarning, stacklevel=2)
         return list(self.iter(tag))
 
@@ -189,7 +187,7 @@ class Element(object):
 
 _Element = _ElementInterface = Element
 
-def SubElement(parent, tag, attrib = {}, **extra):
+def SubElement(parent, tag, attrib={}, **extra):
     attrib = attrib.copy()
     attrib.update(extra)
     element = parent.makeelement(tag, attrib)
@@ -197,13 +195,13 @@ def SubElement(parent, tag, attrib = {}, **extra):
     return element
 
 
-def Comment(text = None):
+def Comment(text=None):
     element = Element(Comment)
     element.text = text
     return element
 
 
-def ProcessingInstruction(target, text = None):
+def ProcessingInstruction(target, text=None):
     element = Element(ProcessingInstruction)
     element.text = target
     if text:
@@ -215,7 +213,7 @@ PI = ProcessingInstruction
 
 class QName(object):
 
-    def __init__(self, text_or_uri, tag = None):
+    def __init__(self, text_or_uri, tag=None):
         if tag:
             text_or_uri = '{%s}%s' % (text_or_uri, tag)
         self.text = text_or_uri
@@ -227,14 +225,12 @@ class QName(object):
         return hash(self.text)
 
     def __cmp__(self, other):
-        if isinstance(other, QName):
-            return cmp(self.text, other.text)
-        return cmp(self.text, other)
+        return cmp(self.text, other.text) if isinstance(other, QName) else cmp(self.text, other)
 
 
 class ElementTree(object):
 
-    def __init__(self, element = None, file = None):
+    def __init__(self, element=None, file=None):
         self._root = element
         if file:
             self.parse(file)
@@ -245,124 +241,58 @@ class ElementTree(object):
     def _setroot(self, element):
         self._root = element
 
-    def parse--- This code section failed: ---
+    def parse(self, source, parser=None):
+        close_source = False
+        if not hasattr(source, 'read'):
+            source = open(source, 'rb')
+            close_source = True
+        try:
+            if not parser:
+                parser = XMLParser(target=TreeBuilder())
+            while 1:
+                data = source.read(65536)
+                if not data:
+                    break
+                parser.feed(data)
 
-0	LOAD_GLOBAL       'False'
-3	STORE_FAST        'close_source'
+            self._root = parser.close()
+            return self._root
+        finally:
+            if close_source:
+                source.close()
 
-6	LOAD_GLOBAL       'hasattr'
-9	LOAD_FAST         'source'
-12	LOAD_CONST        'read'
-15	CALL_FUNCTION_2   None
-18	POP_JUMP_IF_TRUE  '45'
-
-21	LOAD_GLOBAL       'open'
-24	LOAD_FAST         'source'
-27	LOAD_CONST        'rb'
-30	CALL_FUNCTION_2   None
-33	STORE_FAST        'source'
-
-36	LOAD_GLOBAL       'True'
-39	STORE_FAST        'close_source'
-42	JUMP_FORWARD      '45'
-45_0	COME_FROM         '42'
-
-45	SETUP_FINALLY     '146'
-
-48	LOAD_FAST         'parser'
-51	POP_JUMP_IF_TRUE  '75'
-
-54	LOAD_GLOBAL       'XMLParser'
-57	LOAD_CONST        'target'
-60	LOAD_GLOBAL       'TreeBuilder'
-63	CALL_FUNCTION_0   None
-66	CALL_FUNCTION_256 None
-69	STORE_FAST        'parser'
-72	JUMP_FORWARD      '75'
-75_0	COME_FROM         '72'
-
-75	SETUP_LOOP        '120'
-
-78	LOAD_FAST         'source'
-81	LOAD_ATTR         'read'
-84	LOAD_CONST        65536
-87	CALL_FUNCTION_1   None
-90	STORE_FAST        'data'
-
-93	LOAD_FAST         'data'
-96	POP_JUMP_IF_TRUE  '103'
-
-99	BREAK_LOOP        None
-100	JUMP_FORWARD      '103'
-103_0	COME_FROM         '100'
-
-103	LOAD_FAST         'parser'
-106	LOAD_ATTR         'feed'
-109	LOAD_FAST         'data'
-112	CALL_FUNCTION_1   None
-115	POP_TOP           None
-116	JUMP_BACK         '78'
-119	POP_BLOCK         None
-120_0	COME_FROM         '75'
-
-120	LOAD_FAST         'parser'
-123	LOAD_ATTR         'close'
-126	CALL_FUNCTION_0   None
-129	LOAD_FAST         'self'
-132	STORE_ATTR        '_root'
-
-135	LOAD_FAST         'self'
-138	LOAD_ATTR         '_root'
-141	RETURN_VALUE      None
-142	POP_BLOCK         None
-143	LOAD_CONST        None
-146_0	COME_FROM         '45'
-
-146	LOAD_FAST         'close_source'
-149	POP_JUMP_IF_FALSE '165'
-
-152	LOAD_FAST         'source'
-155	LOAD_ATTR         'close'
-158	CALL_FUNCTION_0   None
-161	POP_TOP           None
-162	JUMP_FORWARD      '165'
-165_0	COME_FROM         '162'
-165	END_FINALLY       None
-
-Syntax error at or near `POP_BLOCK' token at offset 119
-
-    def iter(self, tag = None):
+    def iter(self, tag=None):
         return self._root.iter(tag)
 
-    def getiterator(self, tag = None):
+    def getiterator(self, tag=None):
         warnings.warn("This method will be removed in future versions.  Use 'tree.iter()' or 'list(tree.iter())' instead.", PendingDeprecationWarning, stacklevel=2)
         return list(self.iter(tag))
 
-    def find(self, path, namespaces = None):
+    def find(self, path, namespaces=None):
         if path[:1] == '/':
             path = '.' + path
             warnings.warn('This search is broken in 1.3 and earlier, and will be fixed in a future version.  If you rely on the current behaviour, change it to %r' % path, FutureWarning, stacklevel=2)
         return self._root.find(path, namespaces)
 
-    def findtext(self, path, default = None, namespaces = None):
+    def findtext(self, path, default=None, namespaces=None):
         if path[:1] == '/':
             path = '.' + path
             warnings.warn('This search is broken in 1.3 and earlier, and will be fixed in a future version.  If you rely on the current behaviour, change it to %r' % path, FutureWarning, stacklevel=2)
         return self._root.findtext(path, default, namespaces)
 
-    def findall(self, path, namespaces = None):
+    def findall(self, path, namespaces=None):
         if path[:1] == '/':
             path = '.' + path
             warnings.warn('This search is broken in 1.3 and earlier, and will be fixed in a future version.  If you rely on the current behaviour, change it to %r' % path, FutureWarning, stacklevel=2)
         return self._root.findall(path, namespaces)
 
-    def iterfind(self, path, namespaces = None):
+    def iterfind(self, path, namespaces=None):
         if path[:1] == '/':
             path = '.' + path
             warnings.warn('This search is broken in 1.3 and earlier, and will be fixed in a future version.  If you rely on the current behaviour, change it to %r' % path, FutureWarning, stacklevel=2)
         return self._root.iterfind(path, namespaces)
 
-    def write(self, file_or_filename, encoding = None, xml_declaration = None, default_namespace = None, method = None):
+    def write(self, file_or_filename, encoding=None, xml_declaration=None, default_namespace=None, method=None):
         if not method:
             method = 'xml'
         elif method not in _serialize:
@@ -394,7 +324,7 @@ Syntax error at or near `POP_BLOCK' token at offset 119
         return self.write(file, method='c14n')
 
 
-def _namespaces(elem, encoding, default_namespace = None):
+def _namespaces(elem, encoding, default_namespace=None):
     qnames = {None: None}
     namespaces = {}
     if default_namespace:
@@ -659,7 +589,7 @@ def _escape_attrib_html(text, encoding):
         _raise_serialization_error(text)
 
 
-def tostring(element, encoding = None, method = None):
+def tostring(element, encoding=None, method=None):
 
     class dummy:
         pass
@@ -671,7 +601,7 @@ def tostring(element, encoding = None, method = None):
     return ''.join(data)
 
 
-def tostringlist(element, encoding = None, method = None):
+def tostringlist(element, encoding=None, method=None):
 
     class dummy:
         pass
@@ -692,13 +622,13 @@ def dump(elem):
         sys.stdout.write('\n')
 
 
-def parse(source, parser = None):
+def parse(source, parser=None):
     tree = ElementTree()
     tree.parse(source, parser)
     return tree
 
 
-def iterparse(source, events = None, parser = None):
+def iterparse(source, events=None, parser=None):
     close_source = False
     if not hasattr(source, 'read'):
         source = open(source, 'rb')
@@ -715,7 +645,7 @@ def iterparse(source, events = None, parser = None):
 
 class _IterParseIterator(object):
 
-    def __init__(self, source, events, parser, close_source = False):
+    def __init__(self, source, events, parser, close_source=False):
         self._file = source
         self._close_file = close_source
         self._events = []
@@ -733,26 +663,26 @@ class _IterParseIterator(object):
                     parser.ordered_attributes = 1
                     parser.specified_attributes = 1
 
-                    def handler(tag, attrib_in, event = event, append = append, start = self._parser._start_list):
+                    def handler(tag, attrib_in, event=event, append=append, start=self._parser._start_list):
                         append((event, start(tag, attrib_in)))
 
                     parser.StartElementHandler = handler
                 except AttributeError:
 
-                    def handler(tag, attrib_in, event = event, append = append, start = self._parser._start):
+                    def handler(tag, attrib_in, event=event, append=append, start=self._parser._start):
                         append((event, start(tag, attrib_in)))
 
                     parser.StartElementHandler = handler
 
-            elif event == 'end':
+            if event == 'end':
 
-                def handler(tag, event = event, append = append, end = self._parser._end):
+                def handler(tag, event=event, append=append, end=self._parser._end):
                     append((event, end(tag)))
 
                 parser.EndElementHandler = handler
-            elif event == 'start-ns':
+            if event == 'start-ns':
 
-                def handler(prefix, uri, event = event, append = append):
+                def handler(prefix, uri, event=event, append=append):
                     try:
                         uri = (uri or '').encode('ascii')
                     except UnicodeError:
@@ -761,208 +691,68 @@ class _IterParseIterator(object):
                     append((event, (prefix or '', uri or '')))
 
                 parser.StartNamespaceDeclHandler = handler
-            elif event == 'end-ns':
+            if event == 'end-ns':
 
-                def handler(prefix, event = event, append = append):
+                def handler(prefix, event=event, append=append):
                     append((event, None))
                     return
 
                 parser.EndNamespaceDeclHandler = handler
-            else:
-                raise ValueError('unknown event %r' % event)
+            raise ValueError('unknown event %r' % event)
 
         return
 
-    def next--- This code section failed: ---
+    def next(self):
+        try:
+            while 1:
+                try:
+                    item = self._events[self._index]
+                    self._index += 1
+                    return item
+                except IndexError:
+                    pass
 
-0	SETUP_EXCEPT      '261'
+                if self._error:
+                    e = self._error
+                    self._error = None
+                    raise e
+                if self._parser is None:
+                    self.root = self._root
+                    break
+                del self._events[:]
+                self._index = 0
+                data = self._file.read(16384)
+                if data:
+                    try:
+                        self._parser.feed(data)
+                    except SyntaxError as exc:
+                        self._error = exc
 
-3	SETUP_LOOP        '257'
+                self._root = self._parser.close()
+                self._parser = None
 
-6	SETUP_EXCEPT      '48'
+        except:
+            if self._close_file:
+                self._file.close()
+            raise
 
-9	LOAD_FAST         'self'
-12	LOAD_ATTR         '_events'
-15	LOAD_FAST         'self'
-18	LOAD_ATTR         '_index'
-21	BINARY_SUBSCR     None
-22	STORE_FAST        'item'
-
-25	LOAD_FAST         'self'
-28	DUP_TOP           None
-29	LOAD_ATTR         '_index'
-32	LOAD_CONST        1
-35	INPLACE_ADD       None
-36	ROT_TWO           None
-37	STORE_ATTR        '_index'
-
-40	LOAD_FAST         'item'
-43	RETURN_VALUE      None
-44	POP_BLOCK         None
-45	JUMP_FORWARD      '65'
-48_0	COME_FROM         '6'
-
-48	DUP_TOP           None
-49	LOAD_GLOBAL       'IndexError'
-52	COMPARE_OP        'exception match'
-55	POP_JUMP_IF_FALSE '64'
-58	POP_TOP           None
-59	POP_TOP           None
-60	POP_TOP           None
-
-61	JUMP_FORWARD      '65'
-64	END_FINALLY       None
-65_0	COME_FROM         '45'
-65_1	COME_FROM         '64'
-
-65	LOAD_FAST         'self'
-68	LOAD_ATTR         '_error'
-71	POP_JUMP_IF_FALSE '101'
-
-74	LOAD_FAST         'self'
-77	LOAD_ATTR         '_error'
-80	STORE_FAST        'e'
-
-83	LOAD_CONST        None
-86	LOAD_FAST         'self'
-89	STORE_ATTR        '_error'
-
-92	LOAD_FAST         'e'
-95	RAISE_VARARGS_1   None
-98	JUMP_FORWARD      '101'
-101_0	COME_FROM         '98'
-
-101	LOAD_FAST         'self'
-104	LOAD_ATTR         '_parser'
-107	LOAD_CONST        None
-110	COMPARE_OP        'is'
-113	POP_JUMP_IF_FALSE '132'
-
-116	LOAD_FAST         'self'
-119	LOAD_ATTR         '_root'
-122	LOAD_FAST         'self'
-125	STORE_ATTR        'root'
-
-128	BREAK_LOOP        None
-129	JUMP_FORWARD      '132'
-132_0	COME_FROM         '129'
-
-132	LOAD_FAST         'self'
-135	LOAD_ATTR         '_events'
-138	DELETE_SLICE+0    None
-
-139	LOAD_CONST        0
-142	LOAD_FAST         'self'
-145	STORE_ATTR        '_index'
-
-148	LOAD_FAST         'self'
-151	LOAD_ATTR         '_file'
-154	LOAD_ATTR         'read'
-157	LOAD_CONST        16384
-160	CALL_FUNCTION_1   None
-163	STORE_FAST        'data'
-
-166	LOAD_FAST         'data'
-169	POP_JUMP_IF_FALSE '226'
-
-172	SETUP_EXCEPT      '195'
-
-175	LOAD_FAST         'self'
-178	LOAD_ATTR         '_parser'
-181	LOAD_ATTR         'feed'
-184	LOAD_FAST         'data'
-187	CALL_FUNCTION_1   None
-190	POP_TOP           None
-191	POP_BLOCK         None
-192	JUMP_ABSOLUTE     '253'
-195_0	COME_FROM         '172'
-
-195	DUP_TOP           None
-196	LOAD_GLOBAL       'SyntaxError'
-199	COMPARE_OP        'exception match'
-202	POP_JUMP_IF_FALSE '222'
-205	POP_TOP           None
-206	STORE_FAST        'exc'
-209	POP_TOP           None
-
-210	LOAD_FAST         'exc'
-213	LOAD_FAST         'self'
-216	STORE_ATTR        '_error'
-219	JUMP_ABSOLUTE     '253'
-222	END_FINALLY       None
-223_0	COME_FROM         '222'
-223	JUMP_BACK         '6'
-
-226	LOAD_FAST         'self'
-229	LOAD_ATTR         '_parser'
-232	LOAD_ATTR         'close'
-235	CALL_FUNCTION_0   None
-238	LOAD_FAST         'self'
-241	STORE_ATTR        '_root'
-
-244	LOAD_CONST        None
-247	LOAD_FAST         'self'
-250	STORE_ATTR        '_parser'
-253	JUMP_BACK         '6'
-256	POP_BLOCK         None
-257_0	COME_FROM         '3'
-257	POP_BLOCK         None
-258	JUMP_FORWARD      '296'
-261_0	COME_FROM         '0'
-
-261	POP_TOP           None
-262	POP_TOP           None
-263	POP_TOP           None
-
-264	LOAD_FAST         'self'
-267	LOAD_ATTR         '_close_file'
-270	POP_JUMP_IF_FALSE '289'
-
-273	LOAD_FAST         'self'
-276	LOAD_ATTR         '_file'
-279	LOAD_ATTR         'close'
-282	CALL_FUNCTION_0   None
-285	POP_TOP           None
-286	JUMP_FORWARD      '289'
-289_0	COME_FROM         '286'
-
-289	RAISE_VARARGS_0   None
-292	JUMP_FORWARD      '296'
-295	END_FINALLY       None
-296_0	COME_FROM         '258'
-296_1	COME_FROM         '295'
-
-296	LOAD_FAST         'self'
-299	LOAD_ATTR         '_close_file'
-302	POP_JUMP_IF_FALSE '321'
-
-305	LOAD_FAST         'self'
-308	LOAD_ATTR         '_file'
-311	LOAD_ATTR         'close'
-314	CALL_FUNCTION_0   None
-317	POP_TOP           None
-318	JUMP_FORWARD      '321'
-321_0	COME_FROM         '318'
-
-321	LOAD_GLOBAL       'StopIteration'
-324	RAISE_VARARGS_1   None
-327	LOAD_CONST        None
-330	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 256
+        if self._close_file:
+            self._file.close()
+        raise StopIteration
+        return
 
     def __iter__(self):
         return self
 
 
-def XML(text, parser = None):
+def XML(text, parser=None):
     if not parser:
         parser = XMLParser(target=TreeBuilder())
     parser.feed(text)
     return parser.close()
 
 
-def XMLID(text, parser = None):
+def XMLID(text, parser=None):
     if not parser:
         parser = XMLParser(target=TreeBuilder())
     parser.feed(text)
@@ -978,7 +768,7 @@ def XMLID(text, parser = None):
 
 fromstring = XML
 
-def fromstringlist(sequence, parser = None):
+def fromstringlist(sequence, parser=None):
     if not parser:
         parser = XMLParser(target=TreeBuilder())
     for text in sequence:
@@ -989,7 +779,7 @@ def fromstringlist(sequence, parser = None):
 
 class TreeBuilder(object):
 
-    def __init__(self, element_factory = None):
+    def __init__(self, element_factory=None):
         self._data = []
         self._elem = []
         self._last = None
@@ -1036,7 +826,7 @@ _sentinel = ['sentinel']
 
 class XMLParser(object):
 
-    def __init__(self, html = _sentinel, target = None, encoding = None):
+    def __init__(self, html=_sentinel, target=None, encoding=None):
         if html is not _sentinel:
             warnings.warnpy3k('The html argument of XMLParser() is deprecated', DeprecationWarning, stacklevel=2)
         try:

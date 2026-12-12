@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/audiodev.py
 from warnings import warnpy3k
 warnpy3k('the audiodev module has been removed in Python 3.0', stacklevel=2)
@@ -216,126 +217,28 @@ def AudioDev():
         return Play_Audio_sgi()
 
 
-def test--- This code section failed: ---
+def test(fn=None):
+    import sys
+    if sys.argv[1:]:
+        fn = sys.argv[1]
+    else:
+        fn = 'f:just samples:just.aif'
+    import aifc
+    af = aifc.open(fn, 'r')
+    print fn, af.getparams()
+    p = AudioDev()
+    p.setoutrate(af.getframerate())
+    p.setsampwidth(af.getsampwidth())
+    p.setnchannels(af.getnchannels())
+    BUFSIZ = af.getframerate() / af.getsampwidth() / af.getnchannels()
+    while 1:
+        data = af.readframes(BUFSIZ)
+        if not data:
+            break
+        print len(data)
+        p.writeframes(data)
 
-0	LOAD_CONST        -1
-3	LOAD_CONST        None
-6	IMPORT_NAME       'sys'
-9	STORE_FAST        'sys'
-
-12	LOAD_FAST         'sys'
-15	LOAD_ATTR         'argv'
-18	LOAD_CONST        1
-21	SLICE+1           None
-22	POP_JUMP_IF_FALSE '41'
-
-25	LOAD_FAST         'sys'
-28	LOAD_ATTR         'argv'
-31	LOAD_CONST        1
-34	BINARY_SUBSCR     None
-35	STORE_FAST        'fn'
-38	JUMP_FORWARD      '47'
-
-41	LOAD_CONST        'f:just samples:just.aif'
-44	STORE_FAST        'fn'
-47_0	COME_FROM         '38'
-
-47	LOAD_CONST        -1
-50	LOAD_CONST        None
-53	IMPORT_NAME       'aifc'
-56	STORE_FAST        'aifc'
-
-59	LOAD_FAST         'aifc'
-62	LOAD_ATTR         'open'
-65	LOAD_FAST         'fn'
-68	LOAD_CONST        'r'
-71	CALL_FUNCTION_2   None
-74	STORE_FAST        'af'
-
-77	LOAD_FAST         'fn'
-80	PRINT_ITEM        None
-81	LOAD_FAST         'af'
-84	LOAD_ATTR         'getparams'
-87	CALL_FUNCTION_0   None
-90	PRINT_ITEM_CONT   None
-91	PRINT_NEWLINE_CONT None
-
-92	LOAD_GLOBAL       'AudioDev'
-95	CALL_FUNCTION_0   None
-98	STORE_FAST        'p'
-
-101	LOAD_FAST         'p'
-104	LOAD_ATTR         'setoutrate'
-107	LOAD_FAST         'af'
-110	LOAD_ATTR         'getframerate'
-113	CALL_FUNCTION_0   None
-116	CALL_FUNCTION_1   None
-119	POP_TOP           None
-
-120	LOAD_FAST         'p'
-123	LOAD_ATTR         'setsampwidth'
-126	LOAD_FAST         'af'
-129	LOAD_ATTR         'getsampwidth'
-132	CALL_FUNCTION_0   None
-135	CALL_FUNCTION_1   None
-138	POP_TOP           None
-
-139	LOAD_FAST         'p'
-142	LOAD_ATTR         'setnchannels'
-145	LOAD_FAST         'af'
-148	LOAD_ATTR         'getnchannels'
-151	CALL_FUNCTION_0   None
-154	CALL_FUNCTION_1   None
-157	POP_TOP           None
-
-158	LOAD_FAST         'af'
-161	LOAD_ATTR         'getframerate'
-164	CALL_FUNCTION_0   None
-167	LOAD_FAST         'af'
-170	LOAD_ATTR         'getsampwidth'
-173	CALL_FUNCTION_0   None
-176	BINARY_DIVIDE     None
-177	LOAD_FAST         'af'
-180	LOAD_ATTR         'getnchannels'
-183	CALL_FUNCTION_0   None
-186	BINARY_DIVIDE     None
-187	STORE_FAST        'BUFSIZ'
-
-190	SETUP_LOOP        '246'
-
-193	LOAD_FAST         'af'
-196	LOAD_ATTR         'readframes'
-199	LOAD_FAST         'BUFSIZ'
-202	CALL_FUNCTION_1   None
-205	STORE_FAST        'data'
-
-208	LOAD_FAST         'data'
-211	POP_JUMP_IF_TRUE  '218'
-214	BREAK_LOOP        None
-215	JUMP_FORWARD      '218'
-218_0	COME_FROM         '215'
-
-218	LOAD_GLOBAL       'len'
-221	LOAD_FAST         'data'
-224	CALL_FUNCTION_1   None
-227	PRINT_ITEM        None
-228	PRINT_NEWLINE_CONT None
-
-229	LOAD_FAST         'p'
-232	LOAD_ATTR         'writeframes'
-235	LOAD_FAST         'data'
-238	CALL_FUNCTION_1   None
-241	POP_TOP           None
-242	JUMP_BACK         '193'
-245	POP_BLOCK         None
-246_0	COME_FROM         '190'
-
-246	LOAD_FAST         'p'
-249	LOAD_ATTR         'wait'
-252	CALL_FUNCTION_0   None
-255	POP_TOP           None
-
-Syntax error at or near `POP_BLOCK' token at offset 245
+    p.wait()
 
 
 if __name__ == '__main__':

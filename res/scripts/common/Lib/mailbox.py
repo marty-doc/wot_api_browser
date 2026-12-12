@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/mailbox.py
 import sys
 import os
@@ -42,7 +43,7 @@ __all__ = ['Mailbox',
 
 class Mailbox():
 
-    def __init__(self, path, factory = None, create = True):
+    def __init__(self, path, factory=None, create=True):
         self._path = os.path.abspath(os.path.expanduser(path))
         self._factory = factory
 
@@ -64,7 +65,7 @@ class Mailbox():
     def __setitem__(self, key, message):
         raise NotImplementedError('Method must be implemented by subclass')
 
-    def get(self, key, default = None):
+    def get(self, key, default=None):
         try:
             return self.__getitem__(key)
         except KeyError:
@@ -131,7 +132,7 @@ class Mailbox():
         for key in self.iterkeys():
             self.discard(key)
 
-    def pop(self, key, default = None):
+    def pop(self, key, default=None):
         try:
             result = self[key]
         except KeyError:
@@ -146,7 +147,7 @@ class Mailbox():
         else:
             raise KeyError('No messages in mailbox')
 
-    def update(self, arg = None):
+    def update(self, arg=None):
         if hasattr(arg, 'iteritems'):
             source = arg.iteritems()
         elif hasattr(arg, 'items'):
@@ -177,7 +178,7 @@ class Mailbox():
 
     _append_newline = False
 
-    def _dump_message(self, message, target, mangle_from_ = False):
+    def _dump_message(self, message, target, mangle_from_=False):
         if isinstance(message, email.message.Message):
             buffer = StringIO.StringIO()
             gen = email.generator.Generator(buffer, mangle_from_, 0)
@@ -216,7 +217,7 @@ class Mailbox():
 class Maildir(Mailbox):
     colon = ':'
 
-    def __init__(self, dirname, factory = rfc822.Message, create = True):
+    def __init__(self, dirname, factory=rfc822.Message, create=True):
         Mailbox.__init__(self, dirname, factory, create)
         self._paths = {'tmp': os.path.join(self._path, 'tmp'),
          'new': os.path.join(self._path, 'new'),
@@ -491,7 +492,7 @@ class Maildir(Mailbox):
 
 class _singlefileMailbox(Mailbox):
 
-    def __init__(self, path, factory = None, create = True):
+    def __init__(self, path, factory=None, create=True):
         Mailbox.__init__(self, path, factory, create)
         try:
             f = open(self._path, 'rb+')
@@ -628,7 +629,7 @@ class _singlefileMailbox(Mailbox):
             finally:
                 self._file.close()
 
-    def _lookup(self, key = None):
+    def _lookup(self, key=None):
         if self._toc is None:
             self._generate_toc()
         if key is not None:
@@ -669,7 +670,7 @@ class _mboxMMDF(_singlefileMailbox):
         msg.set_from(from_line[5:])
         return msg
 
-    def get_string(self, key, from_ = False):
+    def get_string(self, key, from_=False):
         start, stop = self._lookup(key)
         self._file.seek(start)
         if not from_:
@@ -677,7 +678,7 @@ class _mboxMMDF(_singlefileMailbox):
         string = self._file.read(stop - self._file.tell())
         return string.replace(os.linesep, '\n')
 
-    def get_file(self, key, from_ = False):
+    def get_file(self, key, from_=False):
         start, stop = self._lookup(key)
         self._file.seek(start)
         if not from_:
@@ -711,7 +712,7 @@ class mbox(_mboxMMDF):
     _mangle_from_ = True
     _append_newline = True
 
-    def __init__(self, path, factory = None, create = True):
+    def __init__(self, path, factory=None, create=True):
         self._message_factory = mboxMessage
         _mboxMMDF.__init__(self, path, factory, create)
 
@@ -733,16 +734,15 @@ class mbox(_mboxMMDF):
                         stops.append(line_pos)
                 starts.append(line_pos)
                 last_was_empty = False
-            elif not line:
+            if not line:
                 if last_was_empty:
                     stops.append(line_pos - len(os.linesep))
                 else:
                     stops.append(line_pos)
                 break
-            elif line == os.linesep:
+            if line == os.linesep:
                 last_was_empty = True
-            else:
-                last_was_empty = False
+            last_was_empty = False
 
         self._toc = dict(enumerate(zip(starts, stops)))
         self._next_key = len(self._toc)
@@ -751,7 +751,7 @@ class mbox(_mboxMMDF):
 
 class MMDF(_mboxMMDF):
 
-    def __init__(self, path, factory = None, create = True):
+    def __init__(self, path, factory=None, create=True):
         self._message_factory = MMDFMessage
         _mboxMMDF.__init__(self, path, factory, create)
 
@@ -778,11 +778,11 @@ class MMDF(_mboxMMDF):
                     if line == '\x01\x01\x01\x01' + os.linesep:
                         stops.append(line_pos - len(os.linesep))
                         break
-                    elif line == '':
+                    if line == '':
                         stops.append(line_pos)
                         break
 
-            elif line == '':
+            if line == '':
                 break
 
         self._toc = dict(enumerate(zip(starts, stops)))
@@ -793,7 +793,7 @@ class MMDF(_mboxMMDF):
 
 class MH(Mailbox):
 
-    def __init__(self, path, factory = None, create = True):
+    def __init__(self, path, factory=None, create=True):
         Mailbox.__init__(self, path, factory, create)
         if not os.path.exists(self._path):
             if create:
@@ -1007,9 +1007,8 @@ class MH(Mailbox):
                     for spec in contents.split():
                         if spec.isdigit():
                             keys.add(int(spec))
-                        else:
-                            start, stop = (int(x) for x in spec.split('-'))
-                            keys.update(range(start, stop + 1))
+                        start, stop = (int(x) for x in spec.split('-'))
+                        keys.update(range(start, stop + 1))
 
                     results[name] = [ key for key in sorted(keys) if key in all_keys ]
                     if len(results[name]) == 0:
@@ -1046,8 +1045,7 @@ class MH(Mailbox):
 
                 if completing:
                     f.write(str(prev) + '\n')
-                else:
-                    f.write('\n')
+                f.write('\n')
 
         finally:
             _sync_close(f)
@@ -1084,7 +1082,7 @@ class MH(Mailbox):
         for name, key_list in all_sequences.iteritems():
             if name in pending_sequences:
                 key_list.append(key)
-            elif key in key_list:
+            if key in key_list:
                 del key_list[key_list.index(key)]
 
         for sequence in pending_sequences:
@@ -1097,7 +1095,7 @@ class MH(Mailbox):
 class Babyl(_singlefileMailbox):
     _special_labels = frozenset(('unseen', 'deleted', 'filed', 'answered', 'forwarded', 'edited', 'resent'))
 
-    def __init__(self, path, factory = None, create = True):
+    def __init__(self, path, factory=None, create=True):
         _singlefileMailbox.__init__(self, path, factory, create)
         self._labels = {}
 
@@ -1187,10 +1185,10 @@ class Babyl(_singlefileMailbox):
                 starts.append(next_pos)
                 labels = [ label.strip() for label in self._file.readline()[1:].split(',') if label.strip() != '' ]
                 label_lists.append(labels)
-            elif line == '\x1f' or line == '\x1f' + os.linesep:
+            if line == '\x1f' or line == '\x1f' + os.linesep:
                 if len(stops) < len(starts):
                     stops.append(line_pos - len(os.linesep))
-            elif line == '':
+            if line == '':
                 stops.append(line_pos - len(os.linesep))
                 break
 
@@ -1220,8 +1218,7 @@ class Babyl(_singlefileMailbox):
             for label in message.get_labels():
                 if label in self._special_labels:
                     special_labels.append(label)
-                else:
-                    labels.append(label)
+                labels.append(label)
 
             self._file.write('1')
             for label in special_labels:
@@ -1308,7 +1305,7 @@ class Babyl(_singlefileMailbox):
 
 class Message(email.message.Message):
 
-    def __init__(self, message = None):
+    def __init__(self, message=None):
         if isinstance(message, email.message.Message):
             self._become_message(copy.deepcopy(message))
             if isinstance(message, Message):
@@ -1335,7 +1332,7 @@ class Message(email.message.Message):
 
 class MaildirMessage(Message):
 
-    def __init__(self, message = None):
+    def __init__(self, message=None):
         self._subdir = 'new'
         self._info = ''
         self._date = time.time()
@@ -1428,7 +1425,7 @@ class MaildirMessage(Message):
 
 class _mboxMMDFMessage(Message):
 
-    def __init__(self, message = None):
+    def __init__(self, message=None):
         self.set_from('MAILER-DAEMON', True)
         if isinstance(message, email.message.Message):
             unixfrom = message.get_unixfrom()
@@ -1440,7 +1437,7 @@ class _mboxMMDFMessage(Message):
     def get_from(self):
         return self._from
 
-    def set_from(self, from_, time_ = None):
+    def set_from(self, from_, time_=None):
         if time_ is not None:
             if time_ is True:
                 time_ = time.gmtime()
@@ -1538,7 +1535,7 @@ class mboxMessage(_mboxMMDFMessage):
 
 class MHMessage(Message):
 
-    def __init__(self, message = None):
+    def __init__(self, message=None):
         self._sequences = []
         Message.__init__(self, message)
 
@@ -1601,7 +1598,7 @@ class MHMessage(Message):
 
 class BabylMessage(Message):
 
-    def __init__(self, message = None):
+    def __init__(self, message=None):
         self._labels = []
         self._visible = Message()
         Message.__init__(self, message)
@@ -1635,8 +1632,7 @@ class BabylMessage(Message):
         for header in self._visible.keys():
             if header in self:
                 self._visible.replace_header(header, self[header])
-            else:
-                del self._visible[header]
+            del self._visible[header]
 
         for header in ('Date', 'From', 'Reply-To', 'To', 'CC', 'Subject'):
             if header in self and header not in self._visible:
@@ -1689,7 +1685,7 @@ class MMDFMessage(_mboxMMDFMessage):
 
 class _ProxyFile():
 
-    def __init__(self, f, pos = None):
+    def __init__(self, f, pos=None):
         self._file = f
         if pos is None:
             self._pos = f.tell()
@@ -1697,13 +1693,13 @@ class _ProxyFile():
             self._pos = pos
         return
 
-    def read(self, size = None):
+    def read(self, size=None):
         return self._read(size, self._file.read)
 
-    def readline(self, size = None):
+    def readline(self, size=None):
         return self._read(size, self._file.readline)
 
-    def readlines(self, sizehint = None):
+    def readlines(self, sizehint=None):
         result = []
         for line in self:
             result.append(line)
@@ -1720,7 +1716,7 @@ class _ProxyFile():
     def tell(self):
         return self._pos
 
-    def seek(self, offset, whence = 0):
+    def seek(self, offset, whence=0):
         if whence == 1:
             self._file.seek(self._pos)
         self._file.seek(offset, whence)
@@ -1743,7 +1739,7 @@ class _ProxyFile():
 
 class _PartialFile(_ProxyFile):
 
-    def __init__(self, f, start = None, stop = None):
+    def __init__(self, f, start=None, stop=None):
         _ProxyFile.__init__(self, f, start)
         self._start = start
         self._stop = stop
@@ -1751,7 +1747,7 @@ class _PartialFile(_ProxyFile):
     def tell(self):
         return _ProxyFile.tell(self) - self._start
 
-    def seek(self, offset, whence = 0):
+    def seek(self, offset, whence=0):
         if whence == 0:
             self._pos = self._start
             whence = 1
@@ -1774,7 +1770,7 @@ class _PartialFile(_ProxyFile):
             del self._file
 
 
-def _lock_file(f, dotlock = True):
+def _lock_file(f, dotlock=True):
     dotlock_done = False
     try:
         if fcntl:
@@ -1853,7 +1849,7 @@ def _sync_close(f):
 
 class _Mailbox():
 
-    def __init__(self, fp, factory = rfc822.Message):
+    def __init__(self, fp, factory=rfc822.Message):
         self.fp = fp
         self.seekp = 0
         self.factory = factory
@@ -1861,203 +1857,46 @@ class _Mailbox():
     def __iter__(self):
         return iter(self.next, None)
 
-    def next--- This code section failed: ---
+    def next(self):
+        while 1:
+            self.fp.seek(self.seekp)
+            try:
+                self._search_start()
+            except EOFError:
+                self.seekp = self.fp.tell()
+                return None
 
-0	SETUP_LOOP        '142'
+            start = self.fp.tell()
+            self._search_end()
+            self.seekp = stop = self.fp.tell()
+            if start != stop:
+                break
 
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'fp'
-9	LOAD_ATTR         'seek'
-12	LOAD_FAST         'self'
-15	LOAD_ATTR         'seekp'
-18	CALL_FUNCTION_1   None
-21	POP_TOP           None
-
-22	SETUP_EXCEPT      '39'
-
-25	LOAD_FAST         'self'
-28	LOAD_ATTR         '_search_start'
-31	CALL_FUNCTION_0   None
-34	POP_TOP           None
-35	POP_BLOCK         None
-36	JUMP_FORWARD      '75'
-39_0	COME_FROM         '22'
-
-39	DUP_TOP           None
-40	LOAD_GLOBAL       'EOFError'
-43	COMPARE_OP        'exception match'
-46	POP_JUMP_IF_FALSE '74'
-49	POP_TOP           None
-50	POP_TOP           None
-51	POP_TOP           None
-
-52	LOAD_FAST         'self'
-55	LOAD_ATTR         'fp'
-58	LOAD_ATTR         'tell'
-61	CALL_FUNCTION_0   None
-64	LOAD_FAST         'self'
-67	STORE_ATTR        'seekp'
-
-70	LOAD_CONST        None
-73	RETURN_VALUE      None
-74	END_FINALLY       None
-75_0	COME_FROM         '36'
-75_1	COME_FROM         '74'
-
-75	LOAD_FAST         'self'
-78	LOAD_ATTR         'fp'
-81	LOAD_ATTR         'tell'
-84	CALL_FUNCTION_0   None
-87	STORE_FAST        'start'
-
-90	LOAD_FAST         'self'
-93	LOAD_ATTR         '_search_end'
-96	CALL_FUNCTION_0   None
-99	POP_TOP           None
-
-100	LOAD_FAST         'self'
-103	LOAD_ATTR         'fp'
-106	LOAD_ATTR         'tell'
-109	CALL_FUNCTION_0   None
-112	DUP_TOP           None
-113	LOAD_FAST         'self'
-116	STORE_ATTR        'seekp'
-119	STORE_FAST        'stop'
-
-122	LOAD_FAST         'start'
-125	LOAD_FAST         'stop'
-128	COMPARE_OP        '!='
-131	POP_JUMP_IF_FALSE '3'
-
-134	BREAK_LOOP        None
-135	JUMP_BACK         '3'
-138	JUMP_BACK         '3'
-141	POP_BLOCK         None
-142_0	COME_FROM         '0'
-
-142	LOAD_FAST         'self'
-145	LOAD_ATTR         'factory'
-148	LOAD_GLOBAL       '_PartialFile'
-151	LOAD_FAST         'self'
-154	LOAD_ATTR         'fp'
-157	LOAD_FAST         'start'
-160	LOAD_FAST         'stop'
-163	CALL_FUNCTION_3   None
-166	CALL_FUNCTION_1   None
-169	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 141
+        return self.factory(_PartialFile(self.fp, start, stop))
 
 
 class UnixMailbox(_Mailbox):
 
-    def _search_start--- This code section failed: ---
+    def _search_start(self):
+        while 1:
+            pos = self.fp.tell()
+            line = self.fp.readline()
+            if not line:
+                raise EOFError
+            if line[:5] == 'From ' and self._isrealfromline(line):
+                self.fp.seek(pos)
+                return
 
-0	SETUP_LOOP        '103'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'fp'
-9	LOAD_ATTR         'tell'
-12	CALL_FUNCTION_0   None
-15	STORE_FAST        'pos'
-
-18	LOAD_FAST         'self'
-21	LOAD_ATTR         'fp'
-24	LOAD_ATTR         'readline'
-27	CALL_FUNCTION_0   None
-30	STORE_FAST        'line'
-
-33	LOAD_FAST         'line'
-36	POP_JUMP_IF_TRUE  '48'
-
-39	LOAD_GLOBAL       'EOFError'
-42	RAISE_VARARGS_1   None
-45	JUMP_FORWARD      '48'
-48_0	COME_FROM         '45'
-
-48	LOAD_FAST         'line'
-51	LOAD_CONST        5
-54	SLICE+2           None
-55	LOAD_CONST        'From '
-58	COMPARE_OP        '=='
-61	POP_JUMP_IF_FALSE '3'
-64	LOAD_FAST         'self'
-67	LOAD_ATTR         '_isrealfromline'
-70	LOAD_FAST         'line'
-73	CALL_FUNCTION_1   None
-76_0	COME_FROM         '61'
-76	POP_JUMP_IF_FALSE '3'
-
-79	LOAD_FAST         'self'
-82	LOAD_ATTR         'fp'
-85	LOAD_ATTR         'seek'
-88	LOAD_FAST         'pos'
-91	CALL_FUNCTION_1   None
-94	POP_TOP           None
-
-95	LOAD_CONST        None
-98	RETURN_END_IF     None
-99	JUMP_BACK         '3'
-102	POP_BLOCK         None
-103_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 102
-
-    def _search_end--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'fp'
-6	LOAD_ATTR         'readline'
-9	CALL_FUNCTION_0   None
-12	POP_TOP           None
-
-13	SETUP_LOOP        '111'
-
-16	LOAD_FAST         'self'
-19	LOAD_ATTR         'fp'
-22	LOAD_ATTR         'tell'
-25	CALL_FUNCTION_0   None
-28	STORE_FAST        'pos'
-
-31	LOAD_FAST         'self'
-34	LOAD_ATTR         'fp'
-37	LOAD_ATTR         'readline'
-40	CALL_FUNCTION_0   None
-43	STORE_FAST        'line'
-
-46	LOAD_FAST         'line'
-49	POP_JUMP_IF_TRUE  '56'
-
-52	LOAD_CONST        None
-55	RETURN_END_IF     None
-
-56	LOAD_FAST         'line'
-59	LOAD_CONST        5
-62	SLICE+2           None
-63	LOAD_CONST        'From '
-66	COMPARE_OP        '=='
-69	POP_JUMP_IF_FALSE '16'
-72	LOAD_FAST         'self'
-75	LOAD_ATTR         '_isrealfromline'
-78	LOAD_FAST         'line'
-81	CALL_FUNCTION_1   None
-84_0	COME_FROM         '69'
-84	POP_JUMP_IF_FALSE '16'
-
-87	LOAD_FAST         'self'
-90	LOAD_ATTR         'fp'
-93	LOAD_ATTR         'seek'
-96	LOAD_FAST         'pos'
-99	CALL_FUNCTION_1   None
-102	POP_TOP           None
-
-103	LOAD_CONST        None
-106	RETURN_END_IF     None
-107	JUMP_BACK         '16'
-110	POP_BLOCK         None
-111_0	COME_FROM         '13'
-
-Syntax error at or near `POP_BLOCK' token at offset 110
+    def _search_end(self):
+        self.fp.readline()
+        while 1:
+            pos = self.fp.tell()
+            line = self.fp.readline()
+            if not line:
+                return
+            if line[:5] == 'From ' and self._isrealfromline(line):
+                self.fp.seek(pos)
+                return
 
     _fromlinepattern = 'From \\s*[^\\s]+\\s+\\w\\w\\w\\s+\\w\\w\\w\\s+\\d?\\d\\s+\\d?\\d:\\d\\d(:\\d\\d)?(\\s+[^\\s]+)?\\s+\\d\\d\\d\\d\\s*[^\\s]*\\s*$'
     _regexp = None
@@ -2080,85 +1919,28 @@ class PortableUnixMailbox(UnixMailbox):
 
 class MmdfMailbox(_Mailbox):
 
-    def _search_start--- This code section failed: ---
+    def _search_start(self):
+        while 1:
+            line = self.fp.readline()
+            if not line:
+                raise EOFError
+            if line[:5] == '\x01\x01\x01\x01\n':
+                return
 
-0	SETUP_LOOP        '57'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'fp'
-9	LOAD_ATTR         'readline'
-12	CALL_FUNCTION_0   None
-15	STORE_FAST        'line'
-
-18	LOAD_FAST         'line'
-21	POP_JUMP_IF_TRUE  '33'
-
-24	LOAD_GLOBAL       'EOFError'
-27	RAISE_VARARGS_1   None
-30	JUMP_FORWARD      '33'
-33_0	COME_FROM         '30'
-
-33	LOAD_FAST         'line'
-36	LOAD_CONST        5
-39	SLICE+2           None
-40	LOAD_CONST        '\x01\x01\x01\x01\n'
-43	COMPARE_OP        '=='
-46	POP_JUMP_IF_FALSE '3'
-
-49	LOAD_CONST        None
-52	RETURN_END_IF     None
-53	JUMP_BACK         '3'
-56	POP_BLOCK         None
-57_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 56
-
-    def _search_end--- This code section failed: ---
-
-0	SETUP_LOOP        '79'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'fp'
-9	LOAD_ATTR         'tell'
-12	CALL_FUNCTION_0   None
-15	STORE_FAST        'pos'
-
-18	LOAD_FAST         'self'
-21	LOAD_ATTR         'fp'
-24	LOAD_ATTR         'readline'
-27	CALL_FUNCTION_0   None
-30	STORE_FAST        'line'
-
-33	LOAD_FAST         'line'
-36	POP_JUMP_IF_TRUE  '43'
-
-39	LOAD_CONST        None
-42	RETURN_END_IF     None
-
-43	LOAD_FAST         'line'
-46	LOAD_CONST        '\x01\x01\x01\x01\n'
-49	COMPARE_OP        '=='
-52	POP_JUMP_IF_FALSE '3'
-
-55	LOAD_FAST         'self'
-58	LOAD_ATTR         'fp'
-61	LOAD_ATTR         'seek'
-64	LOAD_FAST         'pos'
-67	CALL_FUNCTION_1   None
-70	POP_TOP           None
-
-71	LOAD_CONST        None
-74	RETURN_END_IF     None
-75	JUMP_BACK         '3'
-78	POP_BLOCK         None
-79_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 78
+    def _search_end(self):
+        while 1:
+            pos = self.fp.tell()
+            line = self.fp.readline()
+            if not line:
+                return
+            if line == '\x01\x01\x01\x01\n':
+                self.fp.seek(pos)
+                return
 
 
 class MHMailbox():
 
-    def __init__(self, dirname, factory = rfc822.Message):
+    def __init__(self, dirname, factory=rfc822.Message):
         import re
         pat = re.compile('^[1-9][0-9]*$')
         self.dirname = dirname
@@ -2190,83 +1972,23 @@ class MHMailbox():
 
 class BabylMailbox(_Mailbox):
 
-    def _search_start--- This code section failed: ---
+    def _search_start(self):
+        while 1:
+            line = self.fp.readline()
+            if not line:
+                raise EOFError
+            if line == '*** EOOH ***\n':
+                return
 
-0	SETUP_LOOP        '53'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'fp'
-9	LOAD_ATTR         'readline'
-12	CALL_FUNCTION_0   None
-15	STORE_FAST        'line'
-
-18	LOAD_FAST         'line'
-21	POP_JUMP_IF_TRUE  '33'
-
-24	LOAD_GLOBAL       'EOFError'
-27	RAISE_VARARGS_1   None
-30	JUMP_FORWARD      '33'
-33_0	COME_FROM         '30'
-
-33	LOAD_FAST         'line'
-36	LOAD_CONST        '*** EOOH ***\n'
-39	COMPARE_OP        '=='
-42	POP_JUMP_IF_FALSE '3'
-
-45	LOAD_CONST        None
-48	RETURN_END_IF     None
-49	JUMP_BACK         '3'
-52	POP_BLOCK         None
-53_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 52
-
-    def _search_end--- This code section failed: ---
-
-0	SETUP_LOOP        '91'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'fp'
-9	LOAD_ATTR         'tell'
-12	CALL_FUNCTION_0   None
-15	STORE_FAST        'pos'
-
-18	LOAD_FAST         'self'
-21	LOAD_ATTR         'fp'
-24	LOAD_ATTR         'readline'
-27	CALL_FUNCTION_0   None
-30	STORE_FAST        'line'
-
-33	LOAD_FAST         'line'
-36	POP_JUMP_IF_TRUE  '43'
-
-39	LOAD_CONST        None
-42	RETURN_END_IF     None
-
-43	LOAD_FAST         'line'
-46	LOAD_CONST        '\x1f\x0c\n'
-49	COMPARE_OP        '=='
-52	POP_JUMP_IF_TRUE  '67'
-55	LOAD_FAST         'line'
-58	LOAD_CONST        '\x1f'
-61	COMPARE_OP        '=='
-64_0	COME_FROM         '52'
-64	POP_JUMP_IF_FALSE '3'
-
-67	LOAD_FAST         'self'
-70	LOAD_ATTR         'fp'
-73	LOAD_ATTR         'seek'
-76	LOAD_FAST         'pos'
-79	CALL_FUNCTION_1   None
-82	POP_TOP           None
-
-83	LOAD_CONST        None
-86	RETURN_END_IF     None
-87	JUMP_BACK         '3'
-90	POP_BLOCK         None
-91_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 90
+    def _search_end(self):
+        while 1:
+            pos = self.fp.tell()
+            line = self.fp.readline()
+            if not line:
+                return
+            if line == '\x1f\x0c\n' or line == '\x1f':
+                self.fp.seek(pos)
+                return
 
 
 class Error(Exception):

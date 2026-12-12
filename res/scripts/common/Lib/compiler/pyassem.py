@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/compiler/pyassem.py
 import dis
 import types
@@ -24,7 +25,7 @@ class FlowGraph():
             print repr(block)
         self.current = block
 
-    def nextBlock(self, block = None):
+    def nextBlock(self, block=None):
         if block is None:
             block = self.newBlock()
         self.current.addNext(block)
@@ -72,228 +73,59 @@ class FlowGraph():
         return l
 
 
-def order_blocks--- This code section failed: ---
+def order_blocks(start_block, exit_block):
+    order = []
+    remaining = set()
+    todo = [start_block]
+    while todo:
+        b = todo.pop()
+        if b in remaining:
+            continue
+        remaining.add(b)
+        for c in b.get_children():
+            if c not in remaining:
+                todo.append(c)
 
-0	BUILD_LIST_0      None
-3	STORE_FAST        'order'
+    dominators = {}
+    for b in remaining:
+        if __debug__ and b.next:
+            pass
+        dominators.setdefault(b, set())
+        for c in b.get_followers():
+            while 1:
+                dominators.setdefault(c, set()).add(b)
+                if c.prev and c.prev[0] is not b:
+                    c = c.prev[0]
+                break
 
-6	LOAD_GLOBAL       'set'
-9	CALL_FUNCTION_0   None
-12	STORE_DEREF       'remaining'
+    def find_next():
+        for b in remaining:
+            for c in dominators[b]:
+                if c in remaining:
+                    break
+            else:
+                return b
 
-15	LOAD_FAST         'start_block'
-18	BUILD_LIST_1      None
-21	STORE_FAST        'todo'
+    b = start_block
+    while 1:
+        order.append(b)
+        remaining.discard(b)
+        if b.next:
+            b = b.next[0]
+            continue
+        elif b is not exit_block and not b.has_unconditional_transfer():
+            order.append(exit_block)
+        if not remaining:
+            break
+        b = find_next()
 
-24	SETUP_LOOP        '131'
-27	LOAD_FAST         'todo'
-30	POP_JUMP_IF_FALSE '130'
-
-33	LOAD_FAST         'todo'
-36	LOAD_ATTR         'pop'
-39	CALL_FUNCTION_0   None
-42	STORE_FAST        'b'
-
-45	LOAD_FAST         'b'
-48	LOAD_DEREF        'remaining'
-51	COMPARE_OP        'in'
-54	POP_JUMP_IF_FALSE '63'
-
-57	CONTINUE          '27'
-60	JUMP_FORWARD      '63'
-63_0	COME_FROM         '60'
-
-63	LOAD_DEREF        'remaining'
-66	LOAD_ATTR         'add'
-69	LOAD_FAST         'b'
-72	CALL_FUNCTION_1   None
-75	POP_TOP           None
-
-76	SETUP_LOOP        '127'
-79	LOAD_FAST         'b'
-82	LOAD_ATTR         'get_children'
-85	CALL_FUNCTION_0   None
-88	GET_ITER          None
-89	FOR_ITER          '126'
-92	STORE_FAST        'c'
-
-95	LOAD_FAST         'c'
-98	LOAD_DEREF        'remaining'
-101	COMPARE_OP        'not in'
-104	POP_JUMP_IF_FALSE '89'
-
-107	LOAD_FAST         'todo'
-110	LOAD_ATTR         'append'
-113	LOAD_FAST         'c'
-116	CALL_FUNCTION_1   None
-119	POP_TOP           None
-120	JUMP_BACK         '89'
-123	JUMP_BACK         '89'
-126	POP_BLOCK         None
-127_0	COME_FROM         '76'
-127	JUMP_BACK         '27'
-130	POP_BLOCK         None
-131_0	COME_FROM         '24'
-
-131	BUILD_MAP         None
-134	STORE_DEREF       'dominators'
-
-137	SETUP_LOOP        '294'
-140	LOAD_DEREF        'remaining'
-143	GET_ITER          None
-144	FOR_ITER          '293'
-147	STORE_FAST        'b'
-
-150	LOAD_GLOBAL       '__debug__'
-153	POP_JUMP_IF_FALSE '168'
-156	LOAD_FAST         'b'
-159	LOAD_ATTR         'next'
-162_0	COME_FROM         '153'
-162	POP_JUMP_IF_FALSE '168'
-
-165	JUMP_FORWARD      '168'
-168_0	COME_FROM         '165'
-
-168	LOAD_DEREF        'dominators'
-171	LOAD_ATTR         'setdefault'
-174	LOAD_FAST         'b'
-177	LOAD_GLOBAL       'set'
-180	CALL_FUNCTION_0   None
-183	CALL_FUNCTION_2   None
-186	POP_TOP           None
-
-187	SETUP_LOOP        '290'
-190	LOAD_FAST         'b'
-193	LOAD_ATTR         'get_followers'
-196	CALL_FUNCTION_0   None
-199	GET_ITER          None
-200	FOR_ITER          '289'
-203	STORE_FAST        'c'
-
-206	SETUP_LOOP        '286'
-
-209	LOAD_DEREF        'dominators'
-212	LOAD_ATTR         'setdefault'
-215	LOAD_FAST         'c'
-218	LOAD_GLOBAL       'set'
-221	CALL_FUNCTION_0   None
-224	CALL_FUNCTION_2   None
-227	LOAD_ATTR         'add'
-230	LOAD_FAST         'b'
-233	CALL_FUNCTION_1   None
-236	POP_TOP           None
-
-237	LOAD_FAST         'c'
-240	LOAD_ATTR         'prev'
-243	POP_JUMP_IF_FALSE '281'
-246	LOAD_FAST         'c'
-249	LOAD_ATTR         'prev'
-252	LOAD_CONST        0
-255	BINARY_SUBSCR     None
-256	LOAD_FAST         'b'
-259	COMPARE_OP        'is not'
-262_0	COME_FROM         '243'
-262	POP_JUMP_IF_FALSE '281'
-
-265	LOAD_FAST         'c'
-268	LOAD_ATTR         'prev'
-271	LOAD_CONST        0
-274	BINARY_SUBSCR     None
-275	STORE_FAST        'c'
-278	JUMP_BACK         '209'
-
-281	BREAK_LOOP        None
-282	JUMP_BACK         '209'
-285	POP_BLOCK         None
-286_0	COME_FROM         '206'
-286	JUMP_BACK         '200'
-289	POP_BLOCK         None
-290_0	COME_FROM         '187'
-290	JUMP_BACK         '144'
-293	POP_BLOCK         None
-294_0	COME_FROM         '137'
-
-294	LOAD_CLOSURE      'dominators'
-297	LOAD_CLOSURE      'remaining'
-303	LOAD_CONST        '<code_object find_next>'
-306	MAKE_CLOSURE_0    None
-309	STORE_FAST        'find_next'
-
-312	LOAD_FAST         'start_block'
-315	STORE_FAST        'b'
-
-318	SETUP_LOOP        '439'
-
-321	LOAD_FAST         'order'
-324	LOAD_ATTR         'append'
-327	LOAD_FAST         'b'
-330	CALL_FUNCTION_1   None
-333	POP_TOP           None
-
-334	LOAD_DEREF        'remaining'
-337	LOAD_ATTR         'discard'
-340	LOAD_FAST         'b'
-343	CALL_FUNCTION_1   None
-346	POP_TOP           None
-
-347	LOAD_FAST         'b'
-350	LOAD_ATTR         'next'
-353	POP_JUMP_IF_FALSE '375'
-
-356	LOAD_FAST         'b'
-359	LOAD_ATTR         'next'
-362	LOAD_CONST        0
-365	BINARY_SUBSCR     None
-366	STORE_FAST        'b'
-
-369	CONTINUE          '321'
-372	JUMP_FORWARD      '416'
-
-375	LOAD_FAST         'b'
-378	LOAD_FAST         'exit_block'
-381	COMPARE_OP        'is not'
-384	POP_JUMP_IF_FALSE '416'
-387	LOAD_FAST         'b'
-390	LOAD_ATTR         'has_unconditional_transfer'
-393	CALL_FUNCTION_0   None
-396	UNARY_NOT         None
-397_0	COME_FROM         '384'
-397	POP_JUMP_IF_FALSE '416'
-
-400	LOAD_FAST         'order'
-403	LOAD_ATTR         'append'
-406	LOAD_FAST         'exit_block'
-409	CALL_FUNCTION_1   None
-412	POP_TOP           None
-413	JUMP_FORWARD      '416'
-416_0	COME_FROM         '372'
-416_1	COME_FROM         '413'
-
-416	LOAD_DEREF        'remaining'
-419	POP_JUMP_IF_TRUE  '426'
-
-422	BREAK_LOOP        None
-423	JUMP_FORWARD      '426'
-426_0	COME_FROM         '423'
-
-426	LOAD_FAST         'find_next'
-429	CALL_FUNCTION_0   None
-432	STORE_FAST        'b'
-435	JUMP_BACK         '321'
-438	POP_BLOCK         None
-439_0	COME_FROM         '318'
-
-439	LOAD_FAST         'order'
-442	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 285
+    return order
 
 
 class Block():
     _count = 0
 
-    def __init__(self, label = ''):
+    def __init__(self, label=''):
         self.insts = []
         self.outEdges = set()
         self.label = label
@@ -367,7 +199,7 @@ DONE = 'DONE'
 class PyFlowGraph(FlowGraph):
     super_init = FlowGraph.__init__
 
-    def __init__(self, name, filename, args = (), optimized = 0, klass = None):
+    def __init__(self, name, filename, args=(), optimized=0, klass=None):
         self.super_init()
         self.name = name
         self.filename = filename
@@ -402,8 +234,7 @@ class PyFlowGraph(FlowGraph):
             self.argcount = self.argcount - 1
 
     def checkFlag(self, flag):
-        if self.flags & flag:
-            return 1
+        return 1 if self.flags & flag else None
 
     def setFreeVars(self, names):
         self.freevars = list(names)
@@ -418,7 +249,7 @@ class PyFlowGraph(FlowGraph):
         self.makeByteCode()
         return self.newCodeObject()
 
-    def dump(self, io = None):
+    def dump(self, io=None):
         if io:
             save = sys.stdout
             sys.stdout = io
@@ -430,9 +261,8 @@ class PyFlowGraph(FlowGraph):
             if len(t) == 1:
                 print '\t', '%3d' % pc, opname
                 pc = pc + 1
-            else:
-                print '\t', '%3d' % pc, opname, t[1]
-                pc = pc + 3
+            print '\t', '%3d' % pc, opname, t[1]
+            pc = pc + 3
 
         if io:
             sys.stdout = save
@@ -472,7 +302,7 @@ class PyFlowGraph(FlowGraph):
                 insts.append(inst)
                 if len(inst) == 1:
                     pc = pc + 1
-                elif inst[0] != 'SET_LINENO':
+                if inst[0] != 'SET_LINENO':
                     pc = pc + 3
 
             end[b] = pc
@@ -489,7 +319,7 @@ class PyFlowGraph(FlowGraph):
                 oparg = inst[1]
                 offset = begin[oparg] - pc
                 insts[i] = (opname, offset)
-            elif opname in self.hasjabs:
+            if opname in self.hasjabs:
                 insts[i] = (opname, begin[inst[1]])
 
         self.stage = FLAT
@@ -605,18 +435,17 @@ class PyFlowGraph(FlowGraph):
             opname = t[0]
             if len(t) == 1:
                 lnotab.addCode(self.opnum[opname])
-            else:
-                oparg = t[1]
-                if opname == 'SET_LINENO':
-                    lnotab.nextLine(oparg)
-                    continue
-                hi, lo = twobyte(oparg)
-                try:
-                    lnotab.addCode(self.opnum[opname], lo, hi)
-                except ValueError:
-                    print opname, oparg
-                    print self.opnum[opname], lo, hi
-                    raise
+            oparg = t[1]
+            if opname == 'SET_LINENO':
+                lnotab.nextLine(oparg)
+                continue
+            hi, lo = twobyte(oparg)
+            try:
+                lnotab.addCode(self.opnum[opname], lo, hi)
+            except ValueError:
+                print opname, oparg
+                print self.opnum[opname], lo, hi
+                raise
 
         self.stage = DONE
 
@@ -647,8 +476,7 @@ class PyFlowGraph(FlowGraph):
 
 
 def isJump(opname):
-    if opname[:4] == 'JUMP':
-        return 1
+    return 1 if opname[:4] == 'JUMP' else None
 
 
 class TupleArg():
@@ -730,7 +558,7 @@ class LineAddrTable():
 
 class StackDepthTracker():
 
-    def findDepth(self, insts, debug = 0):
+    def findDepth(self, insts, debug=0):
         depth = 0
         maxDepth = 0
         for i in insts:
@@ -832,8 +660,7 @@ class StackDepthTracker():
     def BUILD_SLICE(self, argc):
         if argc == 2:
             return -1
-        if argc == 3:
-            return -2
+        return -2 if argc == 3 else None
 
     def DUP_TOPX(self, argc):
         return argc

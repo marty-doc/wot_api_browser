@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/binhex.py
 import sys
 import os
@@ -78,7 +79,7 @@ except ImportError:
             pass
 
         def read(self, *args):
-            return ''
+            pass
 
         def write(self, *args):
             pass
@@ -232,98 +233,27 @@ class BinHex:
             return
 
 
-def binhex--- This code section failed: ---
+def binhex(inp, out):
+    finfo = getfileinfo(inp)
+    ofp = BinHex(finfo, out)
+    ifp = open(inp, 'rb')
+    while 1:
+        d = ifp.read(128000)
+        if not d:
+            break
+        ofp.write(d)
 
-0	LOAD_GLOBAL       'getfileinfo'
-3	LOAD_FAST         'inp'
-6	CALL_FUNCTION_1   None
-9	STORE_FAST        'finfo'
+    ofp.close_data()
+    ifp.close()
+    ifp = openrsrc(inp, 'rb')
+    while 1:
+        d = ifp.read(128000)
+        if not d:
+            break
+        ofp.write_rsrc(d)
 
-12	LOAD_GLOBAL       'BinHex'
-15	LOAD_FAST         'finfo'
-18	LOAD_FAST         'out'
-21	CALL_FUNCTION_2   None
-24	STORE_FAST        'ofp'
-
-27	LOAD_GLOBAL       'open'
-30	LOAD_FAST         'inp'
-33	LOAD_CONST        'rb'
-36	CALL_FUNCTION_2   None
-39	STORE_FAST        'ifp'
-
-42	SETUP_LOOP        '87'
-
-45	LOAD_FAST         'ifp'
-48	LOAD_ATTR         'read'
-51	LOAD_CONST        128000
-54	CALL_FUNCTION_1   None
-57	STORE_FAST        'd'
-
-60	LOAD_FAST         'd'
-63	POP_JUMP_IF_TRUE  '70'
-66	BREAK_LOOP        None
-67	JUMP_FORWARD      '70'
-70_0	COME_FROM         '67'
-
-70	LOAD_FAST         'ofp'
-73	LOAD_ATTR         'write'
-76	LOAD_FAST         'd'
-79	CALL_FUNCTION_1   None
-82	POP_TOP           None
-83	JUMP_BACK         '45'
-86	POP_BLOCK         None
-87_0	COME_FROM         '42'
-
-87	LOAD_FAST         'ofp'
-90	LOAD_ATTR         'close_data'
-93	CALL_FUNCTION_0   None
-96	POP_TOP           None
-
-97	LOAD_FAST         'ifp'
-100	LOAD_ATTR         'close'
-103	CALL_FUNCTION_0   None
-106	POP_TOP           None
-
-107	LOAD_GLOBAL       'openrsrc'
-110	LOAD_FAST         'inp'
-113	LOAD_CONST        'rb'
-116	CALL_FUNCTION_2   None
-119	STORE_FAST        'ifp'
-
-122	SETUP_LOOP        '167'
-
-125	LOAD_FAST         'ifp'
-128	LOAD_ATTR         'read'
-131	LOAD_CONST        128000
-134	CALL_FUNCTION_1   None
-137	STORE_FAST        'd'
-
-140	LOAD_FAST         'd'
-143	POP_JUMP_IF_TRUE  '150'
-146	BREAK_LOOP        None
-147	JUMP_FORWARD      '150'
-150_0	COME_FROM         '147'
-
-150	LOAD_FAST         'ofp'
-153	LOAD_ATTR         'write_rsrc'
-156	LOAD_FAST         'd'
-159	CALL_FUNCTION_1   None
-162	POP_TOP           None
-163	JUMP_BACK         '125'
-166	POP_BLOCK         None
-167_0	COME_FROM         '122'
-
-167	LOAD_FAST         'ofp'
-170	LOAD_ATTR         'close'
-173	CALL_FUNCTION_0   None
-176	POP_TOP           None
-
-177	LOAD_FAST         'ifp'
-180	LOAD_ATTR         'close'
-183	CALL_FUNCTION_0   None
-186	POP_TOP           None
-
-Syntax error at or near `POP_BLOCK' token at offset 86
+    ofp.close()
+    ifp.close()
 
 
 class _Hqxdecoderengine:
@@ -332,133 +262,32 @@ class _Hqxdecoderengine:
         self.ifp = ifp
         self.eof = 0
 
-    def read--- This code section failed: ---
+    def read(self, totalwtd):
+        decdata = ''
+        wtd = totalwtd
+        while wtd > 0:
+            if self.eof:
+                return decdata
+            wtd = (wtd + 2) // 3 * 4
+            data = self.ifp.read(wtd)
+            while 1:
+                try:
+                    decdatacur, self.eof = binascii.a2b_hqx(data)
+                    break
+                except binascii.Incomplete:
+                    pass
 
-0	LOAD_CONST        ''
-3	STORE_FAST        'decdata'
+                newdata = self.ifp.read(1)
+                if not newdata:
+                    raise Error, 'Premature EOF on binhex file'
+                data = data + newdata
 
-6	LOAD_FAST         'totalwtd'
-9	STORE_FAST        'wtd'
+            decdata = decdata + decdatacur
+            wtd = totalwtd - len(decdata)
+            if not decdata and not self.eof:
+                raise Error, 'Premature EOF on binhex file'
 
-12	SETUP_LOOP        '240'
-15	LOAD_FAST         'wtd'
-18	LOAD_CONST        0
-21	COMPARE_OP        '>'
-24	POP_JUMP_IF_FALSE '239'
-
-27	LOAD_FAST         'self'
-30	LOAD_ATTR         'eof'
-33	POP_JUMP_IF_FALSE '40'
-36	LOAD_FAST         'decdata'
-39	RETURN_END_IF     None
-
-40	LOAD_FAST         'wtd'
-43	LOAD_CONST        2
-46	BINARY_ADD        None
-47	LOAD_CONST        3
-50	BINARY_FLOOR_DIVIDE None
-51	LOAD_CONST        4
-54	BINARY_MULTIPLY   None
-55	STORE_FAST        'wtd'
-
-58	LOAD_FAST         'self'
-61	LOAD_ATTR         'ifp'
-64	LOAD_ATTR         'read'
-67	LOAD_FAST         'wtd'
-70	CALL_FUNCTION_1   None
-73	STORE_FAST        'data'
-
-76	SETUP_LOOP        '181'
-
-79	SETUP_EXCEPT      '111'
-
-82	LOAD_GLOBAL       'binascii'
-85	LOAD_ATTR         'a2b_hqx'
-88	LOAD_FAST         'data'
-91	CALL_FUNCTION_1   None
-94	UNPACK_SEQUENCE_2 None
-97	STORE_FAST        'decdatacur'
-100	LOAD_FAST         'self'
-103	STORE_ATTR        'eof'
-
-106	BREAK_LOOP        None
-107	POP_BLOCK         None
-108	JUMP_FORWARD      '131'
-111_0	COME_FROM         '79'
-
-111	DUP_TOP           None
-112	LOAD_GLOBAL       'binascii'
-115	LOAD_ATTR         'Incomplete'
-118	COMPARE_OP        'exception match'
-121	POP_JUMP_IF_FALSE '130'
-124	POP_TOP           None
-125	POP_TOP           None
-126	POP_TOP           None
-
-127	JUMP_FORWARD      '131'
-130	END_FINALLY       None
-131_0	COME_FROM         '108'
-131_1	COME_FROM         '130'
-
-131	LOAD_FAST         'self'
-134	LOAD_ATTR         'ifp'
-137	LOAD_ATTR         'read'
-140	LOAD_CONST        1
-143	CALL_FUNCTION_1   None
-146	STORE_FAST        'newdata'
-
-149	LOAD_FAST         'newdata'
-152	POP_JUMP_IF_TRUE  '167'
-
-155	LOAD_GLOBAL       'Error'
-
-158	LOAD_CONST        'Premature EOF on binhex file'
-161	RAISE_VARARGS_2   None
-164	JUMP_FORWARD      '167'
-167_0	COME_FROM         '164'
-
-167	LOAD_FAST         'data'
-170	LOAD_FAST         'newdata'
-173	BINARY_ADD        None
-174	STORE_FAST        'data'
-177	JUMP_BACK         '79'
-180	POP_BLOCK         None
-181_0	COME_FROM         '76'
-
-181	LOAD_FAST         'decdata'
-184	LOAD_FAST         'decdatacur'
-187	BINARY_ADD        None
-188	STORE_FAST        'decdata'
-
-191	LOAD_FAST         'totalwtd'
-194	LOAD_GLOBAL       'len'
-197	LOAD_FAST         'decdata'
-200	CALL_FUNCTION_1   None
-203	BINARY_SUBTRACT   None
-204	STORE_FAST        'wtd'
-
-207	LOAD_FAST         'decdata'
-210	UNARY_NOT         None
-211	POP_JUMP_IF_FALSE '15'
-214	LOAD_FAST         'self'
-217	LOAD_ATTR         'eof'
-220	UNARY_NOT         None
-221_0	COME_FROM         '211'
-221	POP_JUMP_IF_FALSE '15'
-
-224	LOAD_GLOBAL       'Error'
-227	LOAD_CONST        'Premature EOF on binhex file'
-230	RAISE_VARARGS_2   None
-233	JUMP_BACK         '15'
-236	JUMP_BACK         '15'
-239	POP_BLOCK         None
-240_0	COME_FROM         '12'
-
-240	LOAD_FAST         'decdata'
-243	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 180
+        return decdata
 
     def close(self):
         self.ifp.close()
@@ -505,94 +334,24 @@ class _Rledecoderengine:
 
 class HexBin:
 
-    def __init__--- This code section failed: ---
+    def __init__(self, ifp):
+        if type(ifp) == type(''):
+            ifp = open(ifp)
+        while 1:
+            ch = ifp.read(1)
+            if not ch:
+                raise Error, 'No binhex data found'
+            if ch == '\r':
+                continue
+            if ch == ':':
+                break
+            if ch != '\n':
+                dummy = ifp.readline()
 
-0	LOAD_GLOBAL       'type'
-3	LOAD_FAST         'ifp'
-6	CALL_FUNCTION_1   None
-9	LOAD_GLOBAL       'type'
-12	LOAD_CONST        ''
-15	CALL_FUNCTION_1   None
-18	COMPARE_OP        '=='
-21	POP_JUMP_IF_FALSE '39'
-
-24	LOAD_GLOBAL       'open'
-27	LOAD_FAST         'ifp'
-30	CALL_FUNCTION_1   None
-33	STORE_FAST        'ifp'
-36	JUMP_FORWARD      '39'
-39_0	COME_FROM         '36'
-
-39	SETUP_LOOP        '140'
-
-42	LOAD_FAST         'ifp'
-45	LOAD_ATTR         'read'
-48	LOAD_CONST        1
-51	CALL_FUNCTION_1   None
-54	STORE_FAST        'ch'
-
-57	LOAD_FAST         'ch'
-60	POP_JUMP_IF_TRUE  '75'
-
-63	LOAD_GLOBAL       'Error'
-66	LOAD_CONST        'No binhex data found'
-69	RAISE_VARARGS_2   None
-72	JUMP_FORWARD      '75'
-75_0	COME_FROM         '72'
-
-75	LOAD_FAST         'ch'
-78	LOAD_CONST        '\r'
-81	COMPARE_OP        '=='
-84	POP_JUMP_IF_FALSE '93'
-
-87	CONTINUE          '42'
-90	JUMP_FORWARD      '93'
-93_0	COME_FROM         '90'
-
-93	LOAD_FAST         'ch'
-96	LOAD_CONST        ':'
-99	COMPARE_OP        '=='
-102	POP_JUMP_IF_FALSE '109'
-
-105	BREAK_LOOP        None
-106	JUMP_FORWARD      '109'
-109_0	COME_FROM         '106'
-
-109	LOAD_FAST         'ch'
-112	LOAD_CONST        '\n'
-115	COMPARE_OP        '!='
-118	POP_JUMP_IF_FALSE '42'
-
-121	LOAD_FAST         'ifp'
-124	LOAD_ATTR         'readline'
-127	CALL_FUNCTION_0   None
-130	STORE_FAST        'dummy'
-133	JUMP_BACK         '42'
-136	JUMP_BACK         '42'
-139	POP_BLOCK         None
-140_0	COME_FROM         '39'
-
-140	LOAD_GLOBAL       '_Hqxdecoderengine'
-143	LOAD_FAST         'ifp'
-146	CALL_FUNCTION_1   None
-149	STORE_FAST        'hqxifp'
-
-152	LOAD_GLOBAL       '_Rledecoderengine'
-155	LOAD_FAST         'hqxifp'
-158	CALL_FUNCTION_1   None
-161	LOAD_FAST         'self'
-164	STORE_ATTR        'ifp'
-
-167	LOAD_CONST        0
-170	LOAD_FAST         'self'
-173	STORE_ATTR        'crc'
-
-176	LOAD_FAST         'self'
-179	LOAD_ATTR         '_readheader'
-182	CALL_FUNCTION_0   None
-185	POP_TOP           None
-
-Syntax error at or near `POP_BLOCK' token at offset 139
+        hqxifp = _Hqxdecoderengine(ifp)
+        self.ifp = _Rledecoderengine(hqxifp)
+        self.crc = 0
+        self._readheader()
 
     def _read(self, len):
         data = self.ifp.read(len)
@@ -674,122 +433,32 @@ Syntax error at or near `POP_BLOCK' token at offset 139
             return
 
 
-def hexbin--- This code section failed: ---
+def hexbin(inp, out):
+    ifp = HexBin(inp)
+    finfo = ifp.FInfo
+    if not out:
+        out = ifp.FName
+    ofp = open(out, 'wb')
+    while 1:
+        d = ifp.read(128000)
+        if not d:
+            break
+        ofp.write(d)
 
-0	LOAD_GLOBAL       'HexBin'
-3	LOAD_FAST         'inp'
-6	CALL_FUNCTION_1   None
-9	STORE_FAST        'ifp'
+    ofp.close()
+    ifp.close_data()
+    d = ifp.read_rsrc(128000)
+    if d:
+        ofp = openrsrc(out, 'wb')
+        ofp.write(d)
+        while 1:
+            d = ifp.read_rsrc(128000)
+            if not d:
+                break
+            ofp.write(d)
 
-12	LOAD_FAST         'ifp'
-15	LOAD_ATTR         'FInfo'
-18	STORE_FAST        'finfo'
-
-21	LOAD_FAST         'out'
-24	POP_JUMP_IF_TRUE  '39'
-
-27	LOAD_FAST         'ifp'
-30	LOAD_ATTR         'FName'
-33	STORE_FAST        'out'
-36	JUMP_FORWARD      '39'
-39_0	COME_FROM         '36'
-
-39	LOAD_GLOBAL       'open'
-42	LOAD_FAST         'out'
-45	LOAD_CONST        'wb'
-48	CALL_FUNCTION_2   None
-51	STORE_FAST        'ofp'
-
-54	SETUP_LOOP        '99'
-
-57	LOAD_FAST         'ifp'
-60	LOAD_ATTR         'read'
-63	LOAD_CONST        128000
-66	CALL_FUNCTION_1   None
-69	STORE_FAST        'd'
-
-72	LOAD_FAST         'd'
-75	POP_JUMP_IF_TRUE  '82'
-78	BREAK_LOOP        None
-79	JUMP_FORWARD      '82'
-82_0	COME_FROM         '79'
-
-82	LOAD_FAST         'ofp'
-85	LOAD_ATTR         'write'
-88	LOAD_FAST         'd'
-91	CALL_FUNCTION_1   None
-94	POP_TOP           None
-95	JUMP_BACK         '57'
-98	POP_BLOCK         None
-99_0	COME_FROM         '54'
-
-99	LOAD_FAST         'ofp'
-102	LOAD_ATTR         'close'
-105	CALL_FUNCTION_0   None
-108	POP_TOP           None
-
-109	LOAD_FAST         'ifp'
-112	LOAD_ATTR         'close_data'
-115	CALL_FUNCTION_0   None
-118	POP_TOP           None
-
-119	LOAD_FAST         'ifp'
-122	LOAD_ATTR         'read_rsrc'
-125	LOAD_CONST        128000
-128	CALL_FUNCTION_1   None
-131	STORE_FAST        'd'
-
-134	LOAD_FAST         'd'
-137	POP_JUMP_IF_FALSE '226'
-
-140	LOAD_GLOBAL       'openrsrc'
-143	LOAD_FAST         'out'
-146	LOAD_CONST        'wb'
-149	CALL_FUNCTION_2   None
-152	STORE_FAST        'ofp'
-
-155	LOAD_FAST         'ofp'
-158	LOAD_ATTR         'write'
-161	LOAD_FAST         'd'
-164	CALL_FUNCTION_1   None
-167	POP_TOP           None
-
-168	SETUP_LOOP        '213'
-
-171	LOAD_FAST         'ifp'
-174	LOAD_ATTR         'read_rsrc'
-177	LOAD_CONST        128000
-180	CALL_FUNCTION_1   None
-183	STORE_FAST        'd'
-
-186	LOAD_FAST         'd'
-189	POP_JUMP_IF_TRUE  '196'
-192	BREAK_LOOP        None
-193	JUMP_FORWARD      '196'
-196_0	COME_FROM         '193'
-
-196	LOAD_FAST         'ofp'
-199	LOAD_ATTR         'write'
-202	LOAD_FAST         'd'
-205	CALL_FUNCTION_1   None
-208	POP_TOP           None
-209	JUMP_BACK         '171'
-212	POP_BLOCK         None
-213_0	COME_FROM         '168'
-
-213	LOAD_FAST         'ofp'
-216	LOAD_ATTR         'close'
-219	CALL_FUNCTION_0   None
-222	POP_TOP           None
-223	JUMP_FORWARD      '226'
-226_0	COME_FROM         '223'
-
-226	LOAD_FAST         'ifp'
-229	LOAD_ATTR         'close'
-232	CALL_FUNCTION_0   None
-235	POP_TOP           None
-
-Syntax error at or near `POP_BLOCK' token at offset 98
+        ofp.close()
+    ifp.close()
 
 
 def _test():

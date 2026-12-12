@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/distutils/file_util.py
 __revision__ = '$Id$'
 import os
@@ -7,244 +8,49 @@ _copy_action = {None: 'copying',
  'hard': 'hard linking',
  'sym': 'symbolically linking'}
 
-def _copy_file_contents--- This code section failed: ---
+def _copy_file_contents(src, dst, buffer_size=16384):
+    fsrc = None
+    fdst = None
+    try:
+        try:
+            fsrc = open(src, 'rb')
+        except os.error as (errno, errstr):
+            raise DistutilsFileError("could not open '%s': %s" % (src, errstr))
 
-0	LOAD_CONST        None
-3	STORE_FAST        'fsrc'
+        if os.path.exists(dst):
+            try:
+                os.unlink(dst)
+            except os.error as (errno, errstr):
+                raise DistutilsFileError("could not delete '%s': %s" % (dst, errstr))
 
-6	LOAD_CONST        None
-9	STORE_FAST        'fdst'
+        try:
+            fdst = open(dst, 'wb')
+        except os.error as (errno, errstr):
+            raise DistutilsFileError("could not create '%s': %s" % (dst, errstr))
 
-12	SETUP_FINALLY     '413'
+        while 1:
+            try:
+                buf = fsrc.read(buffer_size)
+            except os.error as (errno, errstr):
+                raise DistutilsFileError("could not read from '%s': %s" % (src, errstr))
 
-15	SETUP_EXCEPT      '37'
+            if not buf:
+                break
+            try:
+                fdst.write(buf)
+            except os.error as (errno, errstr):
+                raise DistutilsFileError("could not write to '%s': %s" % (dst, errstr))
 
-18	LOAD_GLOBAL       'open'
-21	LOAD_FAST         'src'
-24	LOAD_CONST        'rb'
-27	CALL_FUNCTION_2   None
-30	STORE_FAST        'fsrc'
-33	POP_BLOCK         None
-34	JUMP_FORWARD      '87'
-37_0	COME_FROM         '15'
+    finally:
+        if fdst:
+            fdst.close()
+        if fsrc:
+            fsrc.close()
 
-37	DUP_TOP           None
-38	LOAD_GLOBAL       'os'
-41	LOAD_ATTR         'error'
-44	COMPARE_OP        'exception match'
-47	POP_JUMP_IF_FALSE '86'
-50	POP_TOP           None
-51	UNPACK_SEQUENCE_2 None
-54	STORE_FAST        'errno'
-57	STORE_FAST        'errstr'
-60	POP_TOP           None
-
-61	LOAD_GLOBAL       'DistutilsFileError'
-64	LOAD_CONST        "could not open '%s': %s"
-67	LOAD_FAST         'src'
-70	LOAD_FAST         'errstr'
-73	BUILD_TUPLE_2     None
-76	BINARY_MODULO     None
-77	CALL_FUNCTION_1   None
-80	RAISE_VARARGS_1   None
-83	JUMP_FORWARD      '87'
-86	END_FINALLY       None
-87_0	COME_FROM         '34'
-87_1	COME_FROM         '86'
-
-87	LOAD_GLOBAL       'os'
-90	LOAD_ATTR         'path'
-93	LOAD_ATTR         'exists'
-96	LOAD_FAST         'dst'
-99	CALL_FUNCTION_1   None
-102	POP_JUMP_IF_FALSE '178'
-
-105	SETUP_EXCEPT      '125'
-
-108	LOAD_GLOBAL       'os'
-111	LOAD_ATTR         'unlink'
-114	LOAD_FAST         'dst'
-117	CALL_FUNCTION_1   None
-120	POP_TOP           None
-121	POP_BLOCK         None
-122	JUMP_ABSOLUTE     '178'
-125_0	COME_FROM         '105'
-
-125	DUP_TOP           None
-126	LOAD_GLOBAL       'os'
-129	LOAD_ATTR         'error'
-132	COMPARE_OP        'exception match'
-135	POP_JUMP_IF_FALSE '174'
-138	POP_TOP           None
-139	UNPACK_SEQUENCE_2 None
-142	STORE_FAST        'errno'
-145	STORE_FAST        'errstr'
-148	POP_TOP           None
-
-149	LOAD_GLOBAL       'DistutilsFileError'
-
-152	LOAD_CONST        "could not delete '%s': %s"
-155	LOAD_FAST         'dst'
-158	LOAD_FAST         'errstr'
-161	BUILD_TUPLE_2     None
-164	BINARY_MODULO     None
-165	CALL_FUNCTION_1   None
-168	RAISE_VARARGS_1   None
-171	JUMP_ABSOLUTE     '178'
-174	END_FINALLY       None
-175_0	COME_FROM         '174'
-175	JUMP_FORWARD      '178'
-178_0	COME_FROM         '175'
-
-178	SETUP_EXCEPT      '200'
-
-181	LOAD_GLOBAL       'open'
-184	LOAD_FAST         'dst'
-187	LOAD_CONST        'wb'
-190	CALL_FUNCTION_2   None
-193	STORE_FAST        'fdst'
-196	POP_BLOCK         None
-197	JUMP_FORWARD      '250'
-200_0	COME_FROM         '178'
-
-200	DUP_TOP           None
-201	LOAD_GLOBAL       'os'
-204	LOAD_ATTR         'error'
-207	COMPARE_OP        'exception match'
-210	POP_JUMP_IF_FALSE '249'
-213	POP_TOP           None
-214	UNPACK_SEQUENCE_2 None
-217	STORE_FAST        'errno'
-220	STORE_FAST        'errstr'
-223	POP_TOP           None
-
-224	LOAD_GLOBAL       'DistutilsFileError'
-
-227	LOAD_CONST        "could not create '%s': %s"
-230	LOAD_FAST         'dst'
-233	LOAD_FAST         'errstr'
-236	BUILD_TUPLE_2     None
-239	BINARY_MODULO     None
-240	CALL_FUNCTION_1   None
-243	RAISE_VARARGS_1   None
-246	JUMP_FORWARD      '250'
-249	END_FINALLY       None
-250_0	COME_FROM         '197'
-250_1	COME_FROM         '249'
-
-250	SETUP_LOOP        '409'
-
-253	SETUP_EXCEPT      '275'
-
-256	LOAD_FAST         'fsrc'
-259	LOAD_ATTR         'read'
-262	LOAD_FAST         'buffer_size'
-265	CALL_FUNCTION_1   None
-268	STORE_FAST        'buf'
-271	POP_BLOCK         None
-272	JUMP_FORWARD      '325'
-275_0	COME_FROM         '253'
-
-275	DUP_TOP           None
-276	LOAD_GLOBAL       'os'
-279	LOAD_ATTR         'error'
-282	COMPARE_OP        'exception match'
-285	POP_JUMP_IF_FALSE '324'
-288	POP_TOP           None
-289	UNPACK_SEQUENCE_2 None
-292	STORE_FAST        'errno'
-295	STORE_FAST        'errstr'
-298	POP_TOP           None
-
-299	LOAD_GLOBAL       'DistutilsFileError'
-
-302	LOAD_CONST        "could not read from '%s': %s"
-305	LOAD_FAST         'src'
-308	LOAD_FAST         'errstr'
-311	BUILD_TUPLE_2     None
-314	BINARY_MODULO     None
-315	CALL_FUNCTION_1   None
-318	RAISE_VARARGS_1   None
-321	JUMP_FORWARD      '325'
-324	END_FINALLY       None
-325_0	COME_FROM         '272'
-325_1	COME_FROM         '324'
-
-325	LOAD_FAST         'buf'
-328	POP_JUMP_IF_TRUE  '335'
-
-331	BREAK_LOOP        None
-332	JUMP_FORWARD      '335'
-335_0	COME_FROM         '332'
-
-335	SETUP_EXCEPT      '355'
-
-338	LOAD_FAST         'fdst'
-341	LOAD_ATTR         'write'
-344	LOAD_FAST         'buf'
-347	CALL_FUNCTION_1   None
-350	POP_TOP           None
-351	POP_BLOCK         None
-352	JUMP_BACK         '253'
-355_0	COME_FROM         '335'
-
-355	DUP_TOP           None
-356	LOAD_GLOBAL       'os'
-359	LOAD_ATTR         'error'
-362	COMPARE_OP        'exception match'
-365	POP_JUMP_IF_FALSE '404'
-368	POP_TOP           None
-369	UNPACK_SEQUENCE_2 None
-372	STORE_FAST        'errno'
-375	STORE_FAST        'errstr'
-378	POP_TOP           None
-
-379	LOAD_GLOBAL       'DistutilsFileError'
-
-382	LOAD_CONST        "could not write to '%s': %s"
-385	LOAD_FAST         'dst'
-388	LOAD_FAST         'errstr'
-391	BUILD_TUPLE_2     None
-394	BINARY_MODULO     None
-395	CALL_FUNCTION_1   None
-398	RAISE_VARARGS_1   None
-401	JUMP_BACK         '253'
-404	END_FINALLY       None
-405_0	COME_FROM         '404'
-405	JUMP_BACK         '253'
-408	POP_BLOCK         None
-409_0	COME_FROM         '250'
-409	POP_BLOCK         None
-410	LOAD_CONST        None
-413_0	COME_FROM         '12'
-
-413	LOAD_FAST         'fdst'
-416	POP_JUMP_IF_FALSE '432'
-
-419	LOAD_FAST         'fdst'
-422	LOAD_ATTR         'close'
-425	CALL_FUNCTION_0   None
-428	POP_TOP           None
-429	JUMP_FORWARD      '432'
-432_0	COME_FROM         '429'
-
-432	LOAD_FAST         'fsrc'
-435	POP_JUMP_IF_FALSE '451'
-
-438	LOAD_FAST         'fsrc'
-441	LOAD_ATTR         'close'
-444	CALL_FUNCTION_0   None
-447	POP_TOP           None
-448	JUMP_FORWARD      '451'
-451_0	COME_FROM         '448'
-451	END_FINALLY       None
-452	LOAD_CONST        None
-455	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 408
+    return
 
 
-def copy_file(src, dst, preserve_mode = 1, preserve_times = 1, update = 0, link = None, verbose = 1, dry_run = 0):
+def copy_file(src, dst, preserve_mode=1, preserve_times=1, update=0, link=None, verbose=1, dry_run=0):
     from distutils.dep_util import newer
     from stat import ST_ATIME, ST_MTIME, ST_MODE, S_IMODE
     if not os.path.isfile(src):
@@ -292,7 +98,7 @@ def copy_file(src, dst, preserve_mode = 1, preserve_times = 1, update = 0, link 
     return (dst, 1)
 
 
-def move_file(src, dst, verbose = 1, dry_run = 0):
+def move_file(src, dst, verbose=1, dry_run=0):
     from os.path import exists, isfile, isdir, basename, dirname
     import errno
     if verbose >= 1:

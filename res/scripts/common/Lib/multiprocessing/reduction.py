@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/multiprocessing/reduction.py
 __all__ = []
 import os
@@ -73,100 +74,20 @@ def _get_listener():
     return _listener
 
 
-def _serve--- This code section failed: ---
-
-0	LOAD_CONST        1
-3	LOAD_CONST        ('is_exiting', 'sub_warning')
-6	IMPORT_NAME       'util'
-9	IMPORT_FROM       'is_exiting'
-12	STORE_FAST        'is_exiting'
-15	IMPORT_FROM       'sub_warning'
-18	STORE_FAST        'sub_warning'
-21	POP_TOP           None
-
-22	SETUP_LOOP        '186'
-
-25	SETUP_EXCEPT      '111'
-
-28	LOAD_GLOBAL       '_listener'
-31	LOAD_ATTR         'accept'
-34	CALL_FUNCTION_0   None
-37	STORE_FAST        'conn'
-
-40	LOAD_FAST         'conn'
-43	LOAD_ATTR         'recv'
-46	CALL_FUNCTION_0   None
-49	UNPACK_SEQUENCE_2 None
-52	STORE_FAST        'handle_wanted'
-55	STORE_FAST        'destination_pid'
-
-58	LOAD_GLOBAL       '_cache'
-61	LOAD_ATTR         'remove'
-64	LOAD_FAST         'handle_wanted'
-67	CALL_FUNCTION_1   None
-70	POP_TOP           None
-
-71	LOAD_GLOBAL       'send_handle'
-74	LOAD_FAST         'conn'
-77	LOAD_FAST         'handle_wanted'
-80	LOAD_FAST         'destination_pid'
-83	CALL_FUNCTION_3   None
-86	POP_TOP           None
-
-87	LOAD_GLOBAL       'close'
-90	LOAD_FAST         'handle_wanted'
-93	CALL_FUNCTION_1   None
-96	POP_TOP           None
-
-97	LOAD_FAST         'conn'
-100	LOAD_ATTR         'close'
-103	CALL_FUNCTION_0   None
-106	POP_TOP           None
-107	POP_BLOCK         None
-108	JUMP_BACK         '25'
-111_0	COME_FROM         '25'
-
-111	POP_TOP           None
-112	POP_TOP           None
-113	POP_TOP           None
-
-114	LOAD_FAST         'is_exiting'
-117	CALL_FUNCTION_0   None
-120	POP_JUMP_IF_TRUE  '182'
-
-123	LOAD_CONST        -1
-126	LOAD_CONST        None
-129	IMPORT_NAME       'traceback'
-132	STORE_FAST        'traceback'
-
-135	LOAD_FAST         'sub_warning'
-
-138	LOAD_CONST        'thread for sharing handles raised exception :\n'
-141	LOAD_CONST        '-'
-144	LOAD_CONST        79
-147	BINARY_MULTIPLY   None
-148	BINARY_ADD        None
-149	LOAD_CONST        '\n'
-152	BINARY_ADD        None
-153	LOAD_FAST         'traceback'
-156	LOAD_ATTR         'format_exc'
-159	CALL_FUNCTION_0   None
-162	BINARY_ADD        None
-163	LOAD_CONST        '-'
-166	LOAD_CONST        79
-169	BINARY_MULTIPLY   None
-170	BINARY_ADD        None
-171	CALL_FUNCTION_1   None
-174	POP_TOP           None
-175	JUMP_ABSOLUTE     '182'
-178	JUMP_BACK         '25'
-181	END_FINALLY       None
-182_0	COME_FROM         '181'
-182	JUMP_BACK         '25'
-185	POP_BLOCK         None
-186_0	COME_FROM         '22'
-
-Syntax error at or near `POP_BLOCK' token at offset 185
+def _serve():
+    from .util import is_exiting, sub_warning
+    while 1:
+        try:
+            conn = _listener.accept()
+            handle_wanted, destination_pid = conn.recv()
+            _cache.remove(handle_wanted)
+            send_handle(conn, handle_wanted, destination_pid)
+            close(handle_wanted)
+            conn.close()
+        except:
+            if not is_exiting():
+                import traceback
+                sub_warning('thread for sharing handles raised exception :\n' + '-' * 79 + '\n' + traceback.format_exc() + '-' * 79)
 
 
 def reduce_handle(handle):
@@ -203,7 +124,7 @@ def rebuild_connection(reduced_handle, readable, writable):
 
 ForkingPickler.register(_multiprocessing.Connection, reduce_connection)
 
-def fromfd(fd, family, type_, proto = 0):
+def fromfd(fd, family, type_, proto=0):
     s = socket.fromfd(fd, family, type_, proto)
     if s.__class__ is not socket.socket:
         s = socket.socket(_sock=s)

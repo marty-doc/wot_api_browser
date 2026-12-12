@@ -1,343 +1,534 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/smtplib.py
---- This code section failed: ---
+import socket
+import re
+import email.utils
+import base64
+import hmac
+from email.base64mime import encode as encode_base64
+from sys import stderr
+__all__ = ['SMTPException',
+ 'SMTPServerDisconnected',
+ 'SMTPResponseException',
+ 'SMTPSenderRefused',
+ 'SMTPRecipientsRefused',
+ 'SMTPDataError',
+ 'SMTPConnectError',
+ 'SMTPHeloError',
+ 'SMTPAuthenticationError',
+ 'quoteaddr',
+ 'quotedata',
+ 'SMTP']
+SMTP_PORT = 25
+SMTP_SSL_PORT = 465
+CRLF = '\r\n'
+_MAXLINE = 8192
+OLDSTYLE_AUTH = re.compile('auth=(.*)', re.I)
 
-0	LOAD_CONST        -1
-3	LOAD_CONST        None
-6	IMPORT_NAME       'socket'
-9	STORE_NAME        'socket'
+class SMTPException(Exception):
+    pass
 
-12	LOAD_CONST        -1
-15	LOAD_CONST        None
-18	IMPORT_NAME       're'
-21	STORE_NAME        're'
 
-24	LOAD_CONST        -1
-27	LOAD_CONST        None
-30	IMPORT_NAME       'email.utils'
-33	STORE_NAME        'email'
+class SMTPServerDisconnected(SMTPException):
+    pass
 
-36	LOAD_CONST        -1
-39	LOAD_CONST        None
-42	IMPORT_NAME       'base64'
-45	STORE_NAME        'base64'
 
-48	LOAD_CONST        -1
-51	LOAD_CONST        None
-54	IMPORT_NAME       'hmac'
-57	STORE_NAME        'hmac'
+class SMTPResponseException(SMTPException):
 
-60	LOAD_CONST        -1
-63	LOAD_CONST        ('encode',)
-66	IMPORT_NAME       'email.base64mime'
-69	IMPORT_FROM       'encode'
-72	STORE_NAME        'encode_base64'
-75	POP_TOP           None
+    def __init__(self, code, msg):
+        self.smtp_code = code
+        self.smtp_error = msg
+        self.args = (code, msg)
 
-76	LOAD_CONST        -1
-79	LOAD_CONST        ('stderr',)
-82	IMPORT_NAME       'sys'
-85	IMPORT_FROM       'stderr'
-88	STORE_NAME        'stderr'
-91	POP_TOP           None
 
-92	LOAD_CONST        'SMTPException'
-95	LOAD_CONST        'SMTPServerDisconnected'
-98	LOAD_CONST        'SMTPResponseException'
+class SMTPSenderRefused(SMTPResponseException):
 
-101	LOAD_CONST        'SMTPSenderRefused'
-104	LOAD_CONST        'SMTPRecipientsRefused'
-107	LOAD_CONST        'SMTPDataError'
+    def __init__(self, code, msg, sender):
+        self.smtp_code = code
+        self.smtp_error = msg
+        self.sender = sender
+        self.args = (code, msg, sender)
 
-110	LOAD_CONST        'SMTPConnectError'
-113	LOAD_CONST        'SMTPHeloError'
-116	LOAD_CONST        'SMTPAuthenticationError'
 
-119	LOAD_CONST        'quoteaddr'
-122	LOAD_CONST        'quotedata'
-125	LOAD_CONST        'SMTP'
-128	BUILD_LIST_12     None
-131	STORE_NAME        '__all__'
+class SMTPRecipientsRefused(SMTPException):
 
-134	LOAD_CONST        25
-137	STORE_NAME        'SMTP_PORT'
+    def __init__(self, recipients):
+        self.recipients = recipients
+        self.args = (recipients,)
 
-140	LOAD_CONST        465
-143	STORE_NAME        'SMTP_SSL_PORT'
 
-146	LOAD_CONST        '\r\n'
-149	STORE_NAME        'CRLF'
+class SMTPDataError(SMTPResponseException):
+    pass
 
-152	LOAD_CONST        8192
-155	STORE_NAME        '_MAXLINE'
 
-158	LOAD_NAME         're'
-161	LOAD_ATTR         'compile'
-164	LOAD_CONST        'auth=(.*)'
-167	LOAD_NAME         're'
-170	LOAD_ATTR         'I'
-173	CALL_FUNCTION_2   None
-176	STORE_NAME        'OLDSTYLE_AUTH'
+class SMTPConnectError(SMTPResponseException):
+    pass
 
-179	LOAD_CONST        'SMTPException'
-182	LOAD_NAME         'Exception'
-185	BUILD_TUPLE_1     None
-188	LOAD_CONST        '<code_object SMTPException>'
-191	MAKE_FUNCTION_0   None
-194	CALL_FUNCTION_0   None
-197	BUILD_CLASS       None
-198	STORE_NAME        'SMTPException'
 
-201	LOAD_CONST        'SMTPServerDisconnected'
-204	LOAD_NAME         'SMTPException'
-207	BUILD_TUPLE_1     None
-210	LOAD_CONST        '<code_object SMTPServerDisconnected>'
-213	MAKE_FUNCTION_0   None
-216	CALL_FUNCTION_0   None
-219	BUILD_CLASS       None
-220	STORE_NAME        'SMTPServerDisconnected'
+class SMTPHeloError(SMTPResponseException):
+    pass
 
-223	LOAD_CONST        'SMTPResponseException'
-226	LOAD_NAME         'SMTPException'
-229	BUILD_TUPLE_1     None
-232	LOAD_CONST        '<code_object SMTPResponseException>'
-235	MAKE_FUNCTION_0   None
-238	CALL_FUNCTION_0   None
-241	BUILD_CLASS       None
-242	STORE_NAME        'SMTPResponseException'
 
-245	LOAD_CONST        'SMTPSenderRefused'
-248	LOAD_NAME         'SMTPResponseException'
-251	BUILD_TUPLE_1     None
-254	LOAD_CONST        '<code_object SMTPSenderRefused>'
-257	MAKE_FUNCTION_0   None
-260	CALL_FUNCTION_0   None
-263	BUILD_CLASS       None
-264	STORE_NAME        'SMTPSenderRefused'
+class SMTPAuthenticationError(SMTPResponseException):
+    pass
 
-267	LOAD_CONST        'SMTPRecipientsRefused'
-270	LOAD_NAME         'SMTPException'
-273	BUILD_TUPLE_1     None
-276	LOAD_CONST        '<code_object SMTPRecipientsRefused>'
-279	MAKE_FUNCTION_0   None
-282	CALL_FUNCTION_0   None
-285	BUILD_CLASS       None
-286	STORE_NAME        'SMTPRecipientsRefused'
 
-289	LOAD_CONST        'SMTPDataError'
-292	LOAD_NAME         'SMTPResponseException'
-295	BUILD_TUPLE_1     None
-298	LOAD_CONST        '<code_object SMTPDataError>'
-301	MAKE_FUNCTION_0   None
-304	CALL_FUNCTION_0   None
-307	BUILD_CLASS       None
-308	STORE_NAME        'SMTPDataError'
+def quoteaddr(addr):
+    m = (None, None)
+    try:
+        m = email.utils.parseaddr(addr)[1]
+    except AttributeError:
+        pass
 
-311	LOAD_CONST        'SMTPConnectError'
-314	LOAD_NAME         'SMTPResponseException'
-317	BUILD_TUPLE_1     None
-320	LOAD_CONST        '<code_object SMTPConnectError>'
-323	MAKE_FUNCTION_0   None
-326	CALL_FUNCTION_0   None
-329	BUILD_CLASS       None
-330	STORE_NAME        'SMTPConnectError'
+    if m == (None, None):
+        return '<%s>' % addr
+    elif m is None:
+        return '<>'
+    else:
+        return '<%s>' % m
+        return
 
-333	LOAD_CONST        'SMTPHeloError'
-336	LOAD_NAME         'SMTPResponseException'
-339	BUILD_TUPLE_1     None
-342	LOAD_CONST        '<code_object SMTPHeloError>'
-345	MAKE_FUNCTION_0   None
-348	CALL_FUNCTION_0   None
-351	BUILD_CLASS       None
-352	STORE_NAME        'SMTPHeloError'
 
-355	LOAD_CONST        'SMTPAuthenticationError'
-358	LOAD_NAME         'SMTPResponseException'
-361	BUILD_TUPLE_1     None
-364	LOAD_CONST        '<code_object SMTPAuthenticationError>'
-367	MAKE_FUNCTION_0   None
-370	CALL_FUNCTION_0   None
-373	BUILD_CLASS       None
-374	STORE_NAME        'SMTPAuthenticationError'
+def _addr_only(addrstring):
+    displayname, addr = email.utils.parseaddr(addrstring)
+    return addrstring if (displayname, addr) == ('', '') else addr
 
-377	LOAD_CONST        '<code_object quoteaddr>'
-380	MAKE_FUNCTION_0   None
-383	STORE_NAME        'quoteaddr'
 
-386	LOAD_CONST        '<code_object _addr_only>'
-389	MAKE_FUNCTION_0   None
-392	STORE_NAME        '_addr_only'
+def quotedata(data):
+    return re.sub('(?m)^\\.', '..', re.sub('(?:\\r\\n|\\n|\\r(?!\\n))', CRLF, data))
 
-395	LOAD_CONST        '<code_object quotedata>'
-398	MAKE_FUNCTION_0   None
-401	STORE_NAME        'quotedata'
 
-404	SETUP_EXCEPT      '423'
+try:
+    import ssl
+except ImportError:
+    _have_ssl = False
+else:
 
-407	LOAD_CONST        -1
-410	LOAD_CONST        None
-413	IMPORT_NAME       'ssl'
-416	STORE_NAME        'ssl'
-419	POP_BLOCK         None
-420	JUMP_FORWARD      '446'
-423_0	COME_FROM         '404'
+    class SSLFakeFile():
 
-423	DUP_TOP           None
-424	LOAD_NAME         'ImportError'
-427	COMPARE_OP        'exception match'
-430	POP_JUMP_IF_FALSE '445'
-433	POP_TOP           None
-434	POP_TOP           None
-435	POP_TOP           None
+        def __init__(self, sslobj):
+            self.sslobj = sslobj
 
-436	LOAD_NAME         'False'
-439	STORE_NAME        '_have_ssl'
-442	JUMP_FORWARD      '471'
-445	END_FINALLY       None
-446_0	COME_FROM         '420'
+        def readline(self, size=-1):
+            if size < 0:
+                size = None
+            str = ''
+            chr = None
+            while chr != '\n':
+                if size is not None and len(str) >= size:
+                    break
+                chr = self.sslobj.read(1)
+                if not chr:
+                    break
+                str += chr
 
-446	LOAD_CONST        'SSLFakeFile'
-449	BUILD_TUPLE_0     None
-452	LOAD_CONST        '<code_object SSLFakeFile>'
-455	MAKE_FUNCTION_0   None
-458	CALL_FUNCTION_0   None
-461	BUILD_CLASS       None
-462	STORE_NAME        'SSLFakeFile'
+            return str
 
-465	LOAD_NAME         'True'
-468	STORE_NAME        '_have_ssl'
-471_0	COME_FROM         '445'
+        def close(self):
+            pass
 
-471	LOAD_CONST        'SMTP'
-474	BUILD_TUPLE_0     None
-477	LOAD_CONST        '<code_object SMTP>'
-480	MAKE_FUNCTION_0   None
-483	CALL_FUNCTION_0   None
-486	BUILD_CLASS       None
-487	STORE_NAME        'SMTP'
 
-490	LOAD_NAME         '_have_ssl'
-493	POP_JUMP_IF_FALSE '534'
+    _have_ssl = True
 
-496	LOAD_CONST        'SMTP_SSL'
-499	LOAD_NAME         'SMTP'
-502	BUILD_TUPLE_1     None
-505	LOAD_CONST        '<code_object SMTP_SSL>'
-508	MAKE_FUNCTION_0   None
-511	CALL_FUNCTION_0   None
-514	BUILD_CLASS       None
-515	STORE_NAME        'SMTP_SSL'
+class SMTP():
+    debuglevel = 0
+    file = None
+    helo_resp = None
+    ehlo_msg = 'ehlo'
+    ehlo_resp = None
+    does_esmtp = 0
+    default_port = SMTP_PORT
 
-518	LOAD_NAME         '__all__'
-521	LOAD_ATTR         'append'
-524	LOAD_CONST        'SMTP_SSL'
-527	CALL_FUNCTION_1   None
-530	POP_TOP           None
-531	JUMP_FORWARD      '534'
-534_0	COME_FROM         '531'
+    def __init__(self, host='', port=0, local_hostname=None, timeout=socket._GLOBAL_DEFAULT_TIMEOUT):
+        self.timeout = timeout
+        self.esmtp_features = {}
+        if host:
+            code, msg = self.connect(host, port)
+            if code != 220:
+                self.close()
+                raise SMTPConnectError(code, msg)
+        if local_hostname is not None:
+            self.local_hostname = local_hostname
+        else:
+            fqdn = socket.getfqdn()
+            if '.' in fqdn:
+                self.local_hostname = fqdn
+            else:
+                addr = '127.0.0.1'
+                try:
+                    addr = socket.gethostbyname(socket.gethostname())
+                except socket.gaierror:
+                    pass
 
-534	LOAD_CONST        2003
-537	STORE_NAME        'LMTP_PORT'
+                self.local_hostname = '[%s]' % addr
+        return
 
-540	LOAD_CONST        'LMTP'
-543	LOAD_NAME         'SMTP'
-546	BUILD_TUPLE_1     None
-549	LOAD_CONST        '<code_object LMTP>'
-552	MAKE_FUNCTION_0   None
-555	CALL_FUNCTION_0   None
-558	BUILD_CLASS       None
-559	STORE_NAME        'LMTP'
+    def set_debuglevel(self, debuglevel):
+        self.debuglevel = debuglevel
 
-562	LOAD_NAME         '__name__'
-565	LOAD_CONST        '__main__'
-568	COMPARE_OP        '=='
-571	POP_JUMP_IF_FALSE '754'
+    def _get_socket(self, host, port, timeout):
+        if self.debuglevel > 0:
+            print >> stderr, 'connect:', (host, port)
+        return socket.create_connection((host, port), timeout)
 
-574	LOAD_CONST        -1
-577	LOAD_CONST        None
-580	IMPORT_NAME       'sys'
-583	STORE_NAME        'sys'
+    def connect(self, host='localhost', port=0):
+        if not port and host.find(':') == host.rfind(':'):
+            i = host.rfind(':')
+            if i >= 0:
+                host, port = host[:i], host[i + 1:]
+                try:
+                    port = int(port)
+                except ValueError:
+                    raise socket.error, 'nonnumeric port'
 
-586	LOAD_CONST        '<code_object prompt>'
-589	MAKE_FUNCTION_0   None
-592	STORE_NAME        'prompt'
+        if not port:
+            port = self.default_port
+        if self.debuglevel > 0:
+            print >> stderr, 'connect:', (host, port)
+        self.sock = self._get_socket(host, port, self.timeout)
+        code, msg = self.getreply()
+        if self.debuglevel > 0:
+            print >> stderr, 'connect:', msg
+        return (code, msg)
 
-595	LOAD_NAME         'prompt'
-598	LOAD_CONST        'From'
-601	CALL_FUNCTION_1   None
-604	STORE_NAME        'fromaddr'
+    def send(self, str):
+        if self.debuglevel > 0:
+            print >> stderr, 'send:', repr(str)
+        if hasattr(self, 'sock') and self.sock:
+            try:
+                self.sock.sendall(str)
+            except socket.error:
+                self.close()
+                raise SMTPServerDisconnected('Server not connected')
 
-607	LOAD_NAME         'prompt'
-610	LOAD_CONST        'To'
-613	CALL_FUNCTION_1   None
-616	LOAD_ATTR         'split'
-619	LOAD_CONST        ','
-622	CALL_FUNCTION_1   None
-625	STORE_NAME        'toaddrs'
+        else:
+            raise SMTPServerDisconnected('please run connect() first')
 
-628	LOAD_CONST        'Enter message, end with ^D:'
-631	PRINT_ITEM        None
-632	PRINT_NEWLINE_CONT None
+    def putcmd(self, cmd, args=''):
+        if args == '':
+            str = '%s%s' % (cmd, CRLF)
+        else:
+            str = '%s %s%s' % (cmd, args, CRLF)
+        self.send(str)
 
-633	LOAD_CONST        ''
-636	STORE_NAME        'msg'
+    def getreply(self):
+        resp = []
+        if self.file is None:
+            self.file = self.sock.makefile('rb')
+        while 1:
+            try:
+                line = self.file.readline(_MAXLINE + 1)
+            except socket.error as e:
+                self.close()
+                raise SMTPServerDisconnected('Connection unexpectedly closed: ' + str(e))
 
-639	SETUP_LOOP        '682'
+            if line == '':
+                self.close()
+                raise SMTPServerDisconnected('Connection unexpectedly closed')
+            if self.debuglevel > 0:
+                print >> stderr, 'reply:', repr(line)
+            if len(line) > _MAXLINE:
+                raise SMTPResponseException(500, 'Line too long.')
+            resp.append(line[4:].strip())
+            code = line[:3]
+            try:
+                errcode = int(code)
+            except ValueError:
+                errcode = -1
+                break
 
-642	LOAD_NAME         'sys'
-645	LOAD_ATTR         'stdin'
-648	LOAD_ATTR         'readline'
-651	CALL_FUNCTION_0   None
-654	STORE_NAME        'line'
+            if line[3:4] != '-':
+                break
 
-657	LOAD_NAME         'line'
-660	UNARY_NOT         None
-661	POP_JUMP_IF_FALSE '668'
+        errmsg = '\n'.join(resp)
+        if self.debuglevel > 0:
+            print >> stderr, 'reply: retcode (%s); Msg: %s' % (errcode, errmsg)
+        return (errcode, errmsg)
 
-664	BREAK_LOOP        None
-665	JUMP_FORWARD      '668'
-668_0	COME_FROM         '665'
+    def docmd(self, cmd, args=''):
+        self.putcmd(cmd, args)
+        return self.getreply()
 
-668	LOAD_NAME         'msg'
-671	LOAD_NAME         'line'
-674	BINARY_ADD        None
-675	STORE_NAME        'msg'
-678	JUMP_BACK         '642'
-681	POP_BLOCK         None
-682_0	COME_FROM         '639'
+    def helo(self, name=''):
+        self.putcmd('helo', name or self.local_hostname)
+        code, msg = self.getreply()
+        self.helo_resp = msg
+        return (code, msg)
 
-682	LOAD_CONST        'Message length is %d'
-685	LOAD_NAME         'len'
-688	LOAD_NAME         'msg'
-691	CALL_FUNCTION_1   None
-694	BINARY_MODULO     None
-695	PRINT_ITEM        None
-696	PRINT_NEWLINE_CONT None
+    def ehlo(self, name=''):
+        self.esmtp_features = {}
+        self.putcmd(self.ehlo_msg, name or self.local_hostname)
+        code, msg = self.getreply()
+        if code == -1 and len(msg) == 0:
+            self.close()
+            raise SMTPServerDisconnected('Server not connected')
+        self.ehlo_resp = msg
+        if code != 250:
+            return (code, msg)
+        self.does_esmtp = 1
+        resp = self.ehlo_resp.split('\n')
+        del resp[0]
+        for each in resp:
+            auth_match = OLDSTYLE_AUTH.match(each)
+            if auth_match:
+                self.esmtp_features['auth'] = self.esmtp_features.get('auth', '') + ' ' + auth_match.groups(0)[0]
+                continue
+            m = re.match('(?P<feature>[A-Za-z0-9][A-Za-z0-9\\-]*) ?', each)
+            if m:
+                feature = m.group('feature').lower()
+                params = m.string[m.end('feature'):].strip()
+                if feature == 'auth':
+                    self.esmtp_features[feature] = self.esmtp_features.get(feature, '') + ' ' + params
+                else:
+                    self.esmtp_features[feature] = params
 
-697	LOAD_NAME         'SMTP'
-700	LOAD_CONST        'localhost'
-703	CALL_FUNCTION_1   None
-706	STORE_NAME        'server'
+        return (code, msg)
 
-709	LOAD_NAME         'server'
-712	LOAD_ATTR         'set_debuglevel'
-715	LOAD_CONST        1
-718	CALL_FUNCTION_1   None
-721	POP_TOP           None
+    def has_extn(self, opt):
+        return opt.lower() in self.esmtp_features
 
-722	LOAD_NAME         'server'
-725	LOAD_ATTR         'sendmail'
-728	LOAD_NAME         'fromaddr'
-731	LOAD_NAME         'toaddrs'
-734	LOAD_NAME         'msg'
-737	CALL_FUNCTION_3   None
-740	POP_TOP           None
+    def help(self, args=''):
+        self.putcmd('help', args)
+        return self.getreply()[1]
 
-741	LOAD_NAME         'server'
-744	LOAD_ATTR         'quit'
-747	CALL_FUNCTION_0   None
-750	POP_TOP           None
-751	JUMP_FORWARD      '754'
-754_0	COME_FROM         '751'
+    def rset(self):
+        return self.docmd('rset')
 
-Syntax error at or near `POP_BLOCK' token at offset 681
+    def noop(self):
+        return self.docmd('noop')
 
+    def mail(self, sender, options=[]):
+        optionlist = ''
+        if options and self.does_esmtp:
+            optionlist = ' ' + ' '.join(options)
+        self.putcmd('mail', 'FROM:%s%s' % (quoteaddr(sender), optionlist))
+        return self.getreply()
+
+    def rcpt(self, recip, options=[]):
+        optionlist = ''
+        if options and self.does_esmtp:
+            optionlist = ' ' + ' '.join(options)
+        self.putcmd('rcpt', 'TO:%s%s' % (quoteaddr(recip), optionlist))
+        return self.getreply()
+
+    def data(self, msg):
+        self.putcmd('data')
+        code, repl = self.getreply()
+        if self.debuglevel > 0:
+            print >> stderr, 'data:', (code, repl)
+        if code != 354:
+            raise SMTPDataError(code, repl)
+        else:
+            q = quotedata(msg)
+            if q[-2:] != CRLF:
+                q = q + CRLF
+            q = q + '.' + CRLF
+            self.send(q)
+            code, msg = self.getreply()
+            if self.debuglevel > 0:
+                print >> stderr, 'data:', (code, msg)
+            return (code, msg)
+
+    def verify(self, address):
+        self.putcmd('vrfy', _addr_only(address))
+        return self.getreply()
+
+    vrfy = verify
+
+    def expn(self, address):
+        self.putcmd('expn', _addr_only(address))
+        return self.getreply()
+
+    def ehlo_or_helo_if_needed(self):
+        if self.helo_resp is None and self.ehlo_resp is None:
+            if not 200 <= self.ehlo()[0] <= 299:
+                code, resp = self.helo()
+                if not 200 <= code <= 299:
+                    raise SMTPHeloError(code, resp)
+        return
+
+    def login(self, user, password):
+
+        def encode_cram_md5(challenge, user, password):
+            challenge = base64.decodestring(challenge)
+            response = user + ' ' + hmac.HMAC(password, challenge).hexdigest()
+            return encode_base64(response, eol='')
+
+        def encode_plain(user, password):
+            return encode_base64('\x00%s\x00%s' % (user, password), eol='')
+
+        AUTH_PLAIN = 'PLAIN'
+        AUTH_CRAM_MD5 = 'CRAM-MD5'
+        AUTH_LOGIN = 'LOGIN'
+        self.ehlo_or_helo_if_needed()
+        if not self.has_extn('auth'):
+            raise SMTPException('SMTP AUTH extension not supported by server.')
+        authlist = self.esmtp_features['auth'].split()
+        preferred_auths = [AUTH_CRAM_MD5, AUTH_PLAIN, AUTH_LOGIN]
+        authmethod = None
+        for method in preferred_auths:
+            if method in authlist:
+                authmethod = method
+                break
+
+        if authmethod == AUTH_CRAM_MD5:
+            code, resp = self.docmd('AUTH', AUTH_CRAM_MD5)
+            if code == 503:
+                return (code, resp)
+            code, resp = self.docmd(encode_cram_md5(resp, user, password))
+        elif authmethod == AUTH_PLAIN:
+            code, resp = self.docmd('AUTH', AUTH_PLAIN + ' ' + encode_plain(user, password))
+        elif authmethod == AUTH_LOGIN:
+            code, resp = self.docmd('AUTH', '%s %s' % (AUTH_LOGIN, encode_base64(user, eol='')))
+            if code != 334:
+                raise SMTPAuthenticationError(code, resp)
+            code, resp = self.docmd(encode_base64(password, eol=''))
+        elif authmethod is None:
+            raise SMTPException('No suitable authentication method found.')
+        if code not in (235, 503):
+            raise SMTPAuthenticationError(code, resp)
+        return (code, resp)
+
+    def starttls(self, keyfile=None, certfile=None):
+        self.ehlo_or_helo_if_needed()
+        if not self.has_extn('starttls'):
+            raise SMTPException('STARTTLS extension not supported by server.')
+        resp, reply = self.docmd('STARTTLS')
+        if resp == 220:
+            if not _have_ssl:
+                raise RuntimeError('No SSL support included in this Python')
+            self.sock = ssl.wrap_socket(self.sock, keyfile, certfile)
+            self.file = SSLFakeFile(self.sock)
+            self.helo_resp = None
+            self.ehlo_resp = None
+            self.esmtp_features = {}
+            self.does_esmtp = 0
+        else:
+            raise SMTPResponseException(resp, reply)
+        return (resp, reply)
+
+    def sendmail(self, from_addr, to_addrs, msg, mail_options=[], rcpt_options=[]):
+        self.ehlo_or_helo_if_needed()
+        esmtp_opts = []
+        if self.does_esmtp:
+            if self.has_extn('size'):
+                esmtp_opts.append('size=%d' % len(msg))
+            for option in mail_options:
+                esmtp_opts.append(option)
+
+        code, resp = self.mail(from_addr, esmtp_opts)
+        if code != 250:
+            self.rset()
+            raise SMTPSenderRefused(code, resp, from_addr)
+        senderrs = {}
+        if isinstance(to_addrs, basestring):
+            to_addrs = [to_addrs]
+        for each in to_addrs:
+            code, resp = self.rcpt(each, rcpt_options)
+            if code != 250 and code != 251:
+                senderrs[each] = (code, resp)
+
+        if len(senderrs) == len(to_addrs):
+            self.rset()
+            raise SMTPRecipientsRefused(senderrs)
+        code, resp = self.data(msg)
+        if code != 250:
+            self.rset()
+            raise SMTPDataError(code, resp)
+        return senderrs
+
+    def close(self):
+        try:
+            file = self.file
+            self.file = None
+            if file:
+                file.close()
+        finally:
+            sock = self.sock
+            self.sock = None
+            if sock:
+                sock.close()
+
+        return
+
+    def quit(self):
+        res = self.docmd('quit')
+        self.ehlo_resp = self.helo_resp = None
+        self.esmtp_features = {}
+        self.does_esmtp = False
+        self.close()
+        return res
+
+
+if _have_ssl:
+
+    class SMTP_SSL(SMTP):
+        default_port = SMTP_SSL_PORT
+
+        def __init__(self, host='', port=0, local_hostname=None, keyfile=None, certfile=None, timeout=socket._GLOBAL_DEFAULT_TIMEOUT):
+            self.keyfile = keyfile
+            self.certfile = certfile
+            SMTP.__init__(self, host, port, local_hostname, timeout)
+
+        def _get_socket(self, host, port, timeout):
+            if self.debuglevel > 0:
+                print >> stderr, 'connect:', (host, port)
+            new_socket = socket.create_connection((host, port), timeout)
+            new_socket = ssl.wrap_socket(new_socket, self.keyfile, self.certfile)
+            self.file = SSLFakeFile(new_socket)
+            return new_socket
+
+
+    __all__.append('SMTP_SSL')
+LMTP_PORT = 2003
+
+class LMTP(SMTP):
+    ehlo_msg = 'lhlo'
+
+    def __init__(self, host='', port=LMTP_PORT, local_hostname=None):
+        SMTP.__init__(self, host, port, local_hostname)
+
+    def connect(self, host='localhost', port=0):
+        if host[0] != '/':
+            return SMTP.connect(self, host, port)
+        else:
+            try:
+                self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                self.sock.connect(host)
+            except socket.error:
+                if self.debuglevel > 0:
+                    print >> stderr, 'connect fail:', host
+                if self.sock:
+                    self.sock.close()
+                self.sock = None
+                raise
+
+            code, msg = self.getreply()
+            if self.debuglevel > 0:
+                print >> stderr, 'connect:', msg
+            return (code, msg)
+
+
+if __name__ == '__main__':
+    import sys
+
+    def prompt(prompt):
+        sys.stdout.write(prompt + ': ')
+        return sys.stdin.readline().strip()
+
+
+    fromaddr = prompt('From')
+    toaddrs = prompt('To').split(',')
+    print 'Enter message, end with ^D:'
+    msg = ''
+    while 1:
+        line = sys.stdin.readline()
+        if not line:
+            break
+        msg = msg + line
+
+    print 'Message length is %d' % len(msg)
+    server = SMTP('localhost')
+    server.set_debuglevel(1)
+    server.sendmail(fromaddr, toaddrs, msg)
+    server.quit()

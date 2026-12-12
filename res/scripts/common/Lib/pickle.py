@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/pickle.py
 __version__ = '$Revision: 72223 $'
 from types import *
@@ -117,7 +118,7 @@ del x
 
 class Pickler():
 
-    def __init__(self, file, protocol = None):
+    def __init__(self, file, protocol=None):
         if protocol is None:
             protocol = 0
         if protocol < 0:
@@ -147,7 +148,7 @@ class Pickler():
         self.write(self.put(memo_len))
         self.memo[id(obj)] = (memo_len, obj)
 
-    def put(self, i, pack = struct.pack):
+    def put(self, i, pack=struct.pack):
         if self.bin:
             if i < 256:
                 return BINPUT + chr(i)
@@ -155,7 +156,7 @@ class Pickler():
                 return LONG_BINPUT + pack('<i', i)
         return PUT + repr(i) + '\n'
 
-    def get(self, i, pack = struct.pack):
+    def get(self, i, pack=struct.pack):
         if self.bin:
             if i < 256:
                 return BINGET + chr(i)
@@ -220,7 +221,7 @@ class Pickler():
         else:
             self.write(PERSID + str(pid) + '\n')
 
-    def save_reduce(self, func, args, state = None, listitems = None, dictitems = None, obj = None):
+    def save_reduce(self, func, args, state=None, listitems=None, dictitems=None, obj=None):
         if not isinstance(args, TupleType):
             raise PicklingError('args from reduce() should be a tuple')
         if not hasattr(func, '__call__'):
@@ -270,7 +271,7 @@ class Pickler():
 
     dispatch[bool] = save_bool
 
-    def save_int(self, obj, pack = struct.pack):
+    def save_int(self, obj, pack=struct.pack):
         if self.bin:
             if obj >= 0:
                 if obj <= 255:
@@ -287,7 +288,7 @@ class Pickler():
 
     dispatch[IntType] = save_int
 
-    def save_long(self, obj, pack = struct.pack):
+    def save_long(self, obj, pack=struct.pack):
         if self.proto >= 2:
             bytes = encode_long(obj)
             n = len(bytes)
@@ -300,7 +301,7 @@ class Pickler():
 
     dispatch[LongType] = save_long
 
-    def save_float(self, obj, pack = struct.pack):
+    def save_float(self, obj, pack=struct.pack):
         if self.bin:
             self.write(BINFLOAT + pack('>d', obj))
         else:
@@ -308,7 +309,7 @@ class Pickler():
 
     dispatch[FloatType] = save_float
 
-    def save_string(self, obj, pack = struct.pack):
+    def save_string(self, obj, pack=struct.pack):
         if self.bin:
             n = len(obj)
             if n < 256:
@@ -321,7 +322,7 @@ class Pickler():
 
     dispatch[StringType] = save_string
 
-    def save_unicode(self, obj, pack = struct.pack):
+    def save_unicode(self, obj, pack=struct.pack):
         if self.bin:
             encoding = obj.encode('utf-8')
             n = len(encoding)
@@ -335,7 +336,7 @@ class Pickler():
     dispatch[UnicodeType] = save_unicode
     if StringType is UnicodeType:
 
-        def save_string(self, obj, pack = struct.pack):
+        def save_string(self, obj, pack=struct.pack):
             unicode = obj.isunicode()
             if self.bin:
                 if unicode:
@@ -442,7 +443,7 @@ class Pickler():
                         save(x)
 
                     write(APPENDS)
-                elif n:
+                if n:
                     save(tmp[0])
                     write(APPEND)
 
@@ -490,7 +491,7 @@ class Pickler():
                         save(v)
 
                     write(SETITEMS)
-                elif n:
+                if n:
                     k, v = tmp[0]
                     save(k)
                     save(v)
@@ -535,7 +536,7 @@ class Pickler():
 
     dispatch[InstanceType] = save_inst
 
-    def save_global(self, obj, name = None, pack = struct.pack):
+    def save_global(self, obj, name=None, pack=struct.pack):
         write = self.write
         memo = self.memo
         if name is None:
@@ -608,69 +609,19 @@ class Unpickler():
         self.read = file.read
         self.memo = {}
 
-    def load--- This code section failed: ---
+    def load(self):
+        self.mark = object()
+        self.stack = []
+        self.append = self.stack.append
+        read = self.read
+        dispatch = self.dispatch
+        try:
+            while 1:
+                key = read(1)
+                dispatch[key](self)
 
-0	LOAD_GLOBAL       'object'
-3	CALL_FUNCTION_0   None
-6	LOAD_FAST         'self'
-9	STORE_ATTR        'mark'
-
-12	BUILD_LIST_0      None
-15	LOAD_FAST         'self'
-18	STORE_ATTR        'stack'
-
-21	LOAD_FAST         'self'
-24	LOAD_ATTR         'stack'
-27	LOAD_ATTR         'append'
-30	LOAD_FAST         'self'
-33	STORE_ATTR        'append'
-
-36	LOAD_FAST         'self'
-39	LOAD_ATTR         'read'
-42	STORE_FAST        'read'
-
-45	LOAD_FAST         'self'
-48	LOAD_ATTR         'dispatch'
-51	STORE_FAST        'dispatch'
-
-54	SETUP_EXCEPT      '94'
-
-57	SETUP_LOOP        '90'
-
-60	LOAD_FAST         'read'
-63	LOAD_CONST        1
-66	CALL_FUNCTION_1   None
-69	STORE_FAST        'key'
-
-72	LOAD_FAST         'dispatch'
-75	LOAD_FAST         'key'
-78	BINARY_SUBSCR     None
-79	LOAD_FAST         'self'
-82	CALL_FUNCTION_1   None
-85	POP_TOP           None
-86	JUMP_BACK         '60'
-89	POP_BLOCK         None
-90_0	COME_FROM         '57'
-90	POP_BLOCK         None
-91	JUMP_FORWARD      '117'
-94_0	COME_FROM         '54'
-
-94	DUP_TOP           None
-95	LOAD_GLOBAL       '_Stop'
-98	COMPARE_OP        'exception match'
-101	POP_JUMP_IF_FALSE '116'
-104	POP_TOP           None
-105	STORE_FAST        'stopinst'
-108	POP_TOP           None
-
-109	LOAD_FAST         'stopinst'
-112	LOAD_ATTR         'value'
-115	RETURN_VALUE      None
-116	END_FINALLY       None
-117_0	COME_FROM         '91'
-117_1	COME_FROM         '116'
-
-Syntax error at or near `POP_BLOCK' token at offset 89
+        except _Stop as stopinst:
+            return stopinst.value
 
     def marker(self):
         stack = self.stack
@@ -778,7 +729,7 @@ Syntax error at or near `POP_BLOCK' token at offset 89
 
     dispatch[FLOAT] = load_float
 
-    def load_binfloat(self, unpack = struct.unpack):
+    def load_binfloat(self, unpack=struct.unpack):
         self.append(unpack('>d', self.read(8))[0])
 
     dispatch[BINFLOAT] = load_binfloat
@@ -1162,11 +1113,11 @@ try:
 except ImportError:
     from StringIO import StringIO
 
-def dump(obj, file, protocol = None):
+def dump(obj, file, protocol=None):
     Pickler(file, protocol).dump(obj)
 
 
-def dumps(obj, protocol = None):
+def dumps(obj, protocol=None):
     file = StringIO()
     Pickler(file, protocol).dump(obj)
     return file.getvalue()

@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/imaplib.py
 __version__ = '2.58'
 import binascii, errno, random, re, socket, subprocess, sys, time
@@ -83,7 +84,7 @@ class IMAP4():
 
     mustquote = re.compile("[^\\w!#$%&'*+,.:;<=>?^`|~-]")
 
-    def __init__(self, host = '', port = IMAP4_PORT):
+    def __init__(self, host='', port=IMAP4_PORT):
         self.debug = Debug
         self.state = 'LOGOUT'
         self.literal = None
@@ -120,7 +121,7 @@ class IMAP4():
             return getattr(self, attr.lower())
         raise AttributeError("Unknown IMAP4 command: '%s'" % attr)
 
-    def open(self, host = '', port = IMAP4_PORT):
+    def open(self, host='', port=IMAP4_PORT):
         self.host = host
         self.port = port
         self.sock = socket.create_connection((host, port))
@@ -141,10 +142,12 @@ class IMAP4():
     def shutdown(self):
         self.file.close()
         try:
-            self.sock.shutdown(socket.SHUT_RDWR)
-        except socket.error as e:
-            if e.errno not in (errno.ENOTCONN, 10022):
-                raise
+            try:
+                self.sock.shutdown(socket.SHUT_RDWR)
+            except socket.error as e:
+                if e.errno not in (errno.ENOTCONN, 10022):
+                    raise
+
         finally:
             self.sock.close()
 
@@ -244,7 +247,7 @@ class IMAP4():
         typ, quotaroot = self._untagged_response(typ, dat, 'QUOTAROOT')
         return (typ, [quotaroot, quota])
 
-    def list(self, directory = '""', pattern = '*'):
+    def list(self, directory='""', pattern='*'):
         name = 'LIST'
         typ, dat = self._simple_command(name, directory, pattern)
         return self._untagged_response(typ, dat, name)
@@ -272,11 +275,9 @@ class IMAP4():
             typ, dat = 'NO', ['%s: %s' % sys.exc_info()[:2]]
 
         self.shutdown()
-        if 'BYE' in self.untagged_responses:
-            return ('BYE', self.untagged_responses['BYE'])
-        return (typ, dat)
+        return ('BYE', self.untagged_responses['BYE']) if 'BYE' in self.untagged_responses else (typ, dat)
 
-    def lsub(self, directory = '""', pattern = '*'):
+    def lsub(self, directory='""', pattern='*'):
         name = 'LSUB'
         typ, dat = self._simple_command(name, directory, pattern)
         return self._untagged_response(typ, dat, name)
@@ -313,7 +314,7 @@ class IMAP4():
             typ, dat = self._simple_command(name, *criteria)
         return self._untagged_response(typ, dat, name)
 
-    def select(self, mailbox = 'INBOX', readonly = False):
+    def select(self, mailbox='INBOX', readonly=False):
         self.untagged_responses = {}
         self.is_readonly = readonly
         if readonly:
@@ -405,292 +406,56 @@ class IMAP4():
         if bye:
             raise self.abort(bye[-1])
 
-    def _command--- This code section failed: ---
+    def _command(self, name, *args):
+        if self.state not in Commands[name]:
+            self.literal = None
+            raise self.error('command %s illegal in state %s, only allowed in states %s' % (name, self.state, ', '.join(Commands[name])))
+        for typ in ('OK', 'NO', 'BAD'):
+            if typ in self.untagged_responses:
+                del self.untagged_responses[typ]
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'state'
-6	LOAD_GLOBAL       'Commands'
-9	LOAD_FAST         'name'
-12	BINARY_SUBSCR     None
-13	COMPARE_OP        'not in'
-16	POP_JUMP_IF_FALSE '75'
+        if 'READ-ONLY' in self.untagged_responses and not self.is_readonly:
+            raise self.readonly('mailbox status changed to READ-ONLY')
+        tag = self._new_tag()
+        data = '%s %s' % (tag, name)
+        for arg in args:
+            if arg is None:
+                continue
+            data = '%s %s' % (data, self._checkquote(arg))
 
-19	LOAD_CONST        None
-22	LOAD_FAST         'self'
-25	STORE_ATTR        'literal'
+        literal = self.literal
+        if literal is not None:
+            self.literal = None
+            if type(literal) is type(self._command):
+                literator = literal
+            else:
+                literator = None
+                data = '%s {%s}' % (data, len(literal))
+        try:
+            self.send('%s%s' % (data, CRLF))
+        except (socket.error, OSError) as val:
+            raise self.abort('socket error: %s' % val)
 
-28	LOAD_FAST         'self'
-31	LOAD_ATTR         'error'
-34	LOAD_CONST        'command %s illegal in state %s, only allowed in states %s'
+        if literal is None:
+            return tag
+        else:
+            while 1:
+                while self._get_response():
+                    if self.tagged_commands[tag]:
+                        return tag
 
-37	LOAD_FAST         'name'
-40	LOAD_FAST         'self'
-43	LOAD_ATTR         'state'
+                if literator:
+                    literal = literator(self.continuation_response)
+                try:
+                    self.send(literal)
+                    self.send(CRLF)
+                except (socket.error, OSError) as val:
+                    raise self.abort('socket error: %s' % val)
 
-46	LOAD_CONST        ', '
-49	LOAD_ATTR         'join'
-52	LOAD_GLOBAL       'Commands'
-55	LOAD_FAST         'name'
-58	BINARY_SUBSCR     None
-59	CALL_FUNCTION_1   None
-62	BUILD_TUPLE_3     None
-65	BINARY_MODULO     None
-66	CALL_FUNCTION_1   None
-69	RAISE_VARARGS_1   None
-72	JUMP_FORWARD      '75'
-75_0	COME_FROM         '72'
+                if not literator:
+                    break
 
-75	SETUP_LOOP        '120'
-78	LOAD_CONST        ('OK', 'NO', 'BAD')
-81	GET_ITER          None
-82	FOR_ITER          '119'
-85	STORE_FAST        'typ'
-
-88	LOAD_FAST         'typ'
-91	LOAD_FAST         'self'
-94	LOAD_ATTR         'untagged_responses'
-97	COMPARE_OP        'in'
-100	POP_JUMP_IF_FALSE '82'
-
-103	LOAD_FAST         'self'
-106	LOAD_ATTR         'untagged_responses'
-109	LOAD_FAST         'typ'
-112	DELETE_SUBSCR     None
-113	JUMP_BACK         '82'
-116	JUMP_BACK         '82'
-119	POP_BLOCK         None
-120_0	COME_FROM         '75'
-
-120	LOAD_CONST        'READ-ONLY'
-123	LOAD_FAST         'self'
-126	LOAD_ATTR         'untagged_responses'
-129	COMPARE_OP        'in'
-132	POP_JUMP_IF_FALSE '163'
-
-135	LOAD_FAST         'self'
-138	LOAD_ATTR         'is_readonly'
-141	UNARY_NOT         None
-142_0	COME_FROM         '132'
-142	POP_JUMP_IF_FALSE '163'
-
-145	LOAD_FAST         'self'
-148	LOAD_ATTR         'readonly'
-151	LOAD_CONST        'mailbox status changed to READ-ONLY'
-154	CALL_FUNCTION_1   None
-157	RAISE_VARARGS_1   None
-160	JUMP_FORWARD      '163'
-163_0	COME_FROM         '160'
-
-163	LOAD_FAST         'self'
-166	LOAD_ATTR         '_new_tag'
-169	CALL_FUNCTION_0   None
-172	STORE_FAST        'tag'
-
-175	LOAD_CONST        '%s %s'
-178	LOAD_FAST         'tag'
-181	LOAD_FAST         'name'
-184	BUILD_TUPLE_2     None
-187	BINARY_MODULO     None
-188	STORE_FAST        'data'
-
-191	SETUP_LOOP        '251'
-194	LOAD_FAST         'args'
-197	GET_ITER          None
-198	FOR_ITER          '250'
-201	STORE_FAST        'arg'
-
-204	LOAD_FAST         'arg'
-207	LOAD_CONST        None
-210	COMPARE_OP        'is'
-213	POP_JUMP_IF_FALSE '222'
-216	CONTINUE          '198'
-219	JUMP_FORWARD      '222'
-222_0	COME_FROM         '219'
-
-222	LOAD_CONST        '%s %s'
-225	LOAD_FAST         'data'
-228	LOAD_FAST         'self'
-231	LOAD_ATTR         '_checkquote'
-234	LOAD_FAST         'arg'
-237	CALL_FUNCTION_1   None
-240	BUILD_TUPLE_2     None
-243	BINARY_MODULO     None
-244	STORE_FAST        'data'
-247	JUMP_BACK         '198'
-250	POP_BLOCK         None
-251_0	COME_FROM         '191'
-
-251	LOAD_FAST         'self'
-254	LOAD_ATTR         'literal'
-257	STORE_FAST        'literal'
-
-260	LOAD_FAST         'literal'
-263	LOAD_CONST        None
-266	COMPARE_OP        'is not'
-269	POP_JUMP_IF_FALSE '348'
-
-272	LOAD_CONST        None
-275	LOAD_FAST         'self'
-278	STORE_ATTR        'literal'
-
-281	LOAD_GLOBAL       'type'
-284	LOAD_FAST         'literal'
-287	CALL_FUNCTION_1   None
-290	LOAD_GLOBAL       'type'
-293	LOAD_FAST         'self'
-296	LOAD_ATTR         '_command'
-299	CALL_FUNCTION_1   None
-302	COMPARE_OP        'is'
-305	POP_JUMP_IF_FALSE '317'
-
-308	LOAD_FAST         'literal'
-311	STORE_FAST        'literator'
-314	JUMP_ABSOLUTE     '348'
-
-317	LOAD_CONST        None
-320	STORE_FAST        'literator'
-
-323	LOAD_CONST        '%s {%s}'
-326	LOAD_FAST         'data'
-329	LOAD_GLOBAL       'len'
-332	LOAD_FAST         'literal'
-335	CALL_FUNCTION_1   None
-338	BUILD_TUPLE_2     None
-341	BINARY_MODULO     None
-342	STORE_FAST        'data'
-345	JUMP_FORWARD      '348'
-348_0	COME_FROM         '345'
-
-348	SETUP_EXCEPT      '378'
-
-351	LOAD_FAST         'self'
-354	LOAD_ATTR         'send'
-357	LOAD_CONST        '%s%s'
-360	LOAD_FAST         'data'
-363	LOAD_GLOBAL       'CRLF'
-366	BUILD_TUPLE_2     None
-369	BINARY_MODULO     None
-370	CALL_FUNCTION_1   None
-373	POP_TOP           None
-374	POP_BLOCK         None
-375	JUMP_FORWARD      '425'
-378_0	COME_FROM         '348'
-
-378	DUP_TOP           None
-379	LOAD_GLOBAL       'socket'
-382	LOAD_ATTR         'error'
-385	LOAD_GLOBAL       'OSError'
-388	BUILD_TUPLE_2     None
-391	COMPARE_OP        'exception match'
-394	POP_JUMP_IF_FALSE '424'
-397	POP_TOP           None
-398	STORE_FAST        'val'
-401	POP_TOP           None
-
-402	LOAD_FAST         'self'
-405	LOAD_ATTR         'abort'
-408	LOAD_CONST        'socket error: %s'
-411	LOAD_FAST         'val'
-414	BINARY_MODULO     None
-415	CALL_FUNCTION_1   None
-418	RAISE_VARARGS_1   None
-421	JUMP_FORWARD      '425'
-424	END_FINALLY       None
-425_0	COME_FROM         '375'
-425_1	COME_FROM         '424'
-
-425	LOAD_FAST         'literal'
-428	LOAD_CONST        None
-431	COMPARE_OP        'is'
-434	POP_JUMP_IF_FALSE '441'
-
-437	LOAD_FAST         'tag'
-440	RETURN_END_IF     None
-
-441	SETUP_LOOP        '598'
-
-444	SETUP_LOOP        '480'
-447	LOAD_FAST         'self'
-450	LOAD_ATTR         '_get_response'
-453	CALL_FUNCTION_0   None
-456	POP_JUMP_IF_FALSE '479'
-
-459	LOAD_FAST         'self'
-462	LOAD_ATTR         'tagged_commands'
-465	LOAD_FAST         'tag'
-468	BINARY_SUBSCR     None
-469	POP_JUMP_IF_FALSE '447'
-
-472	LOAD_FAST         'tag'
-475	RETURN_END_IF     None
-476	JUMP_BACK         '447'
-479	POP_BLOCK         None
-480_0	COME_FROM         '444'
-
-480	LOAD_FAST         'literator'
-483	POP_JUMP_IF_FALSE '504'
-
-486	LOAD_FAST         'literator'
-489	LOAD_FAST         'self'
-492	LOAD_ATTR         'continuation_response'
-495	CALL_FUNCTION_1   None
-498	STORE_FAST        'literal'
-501	JUMP_FORWARD      '504'
-504_0	COME_FROM         '501'
-
-504	SETUP_EXCEPT      '537'
-
-507	LOAD_FAST         'self'
-510	LOAD_ATTR         'send'
-513	LOAD_FAST         'literal'
-516	CALL_FUNCTION_1   None
-519	POP_TOP           None
-
-520	LOAD_FAST         'self'
-523	LOAD_ATTR         'send'
-526	LOAD_GLOBAL       'CRLF'
-529	CALL_FUNCTION_1   None
-532	POP_TOP           None
-533	POP_BLOCK         None
-534	JUMP_FORWARD      '584'
-537_0	COME_FROM         '504'
-
-537	DUP_TOP           None
-538	LOAD_GLOBAL       'socket'
-541	LOAD_ATTR         'error'
-544	LOAD_GLOBAL       'OSError'
-547	BUILD_TUPLE_2     None
-550	COMPARE_OP        'exception match'
-553	POP_JUMP_IF_FALSE '583'
-556	POP_TOP           None
-557	STORE_FAST        'val'
-560	POP_TOP           None
-
-561	LOAD_FAST         'self'
-564	LOAD_ATTR         'abort'
-567	LOAD_CONST        'socket error: %s'
-570	LOAD_FAST         'val'
-573	BINARY_MODULO     None
-574	CALL_FUNCTION_1   None
-577	RAISE_VARARGS_1   None
-580	JUMP_FORWARD      '584'
-583	END_FINALLY       None
-584_0	COME_FROM         '534'
-584_1	COME_FROM         '583'
-
-584	LOAD_FAST         'literator'
-587	POP_JUMP_IF_TRUE  '444'
-
-590	BREAK_LOOP        None
-591	JUMP_BACK         '444'
-594	JUMP_BACK         '444'
-597	POP_BLOCK         None
-598_0	COME_FROM         '441'
-
-598	LOAD_FAST         'tag'
-601	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 597
+            return tag
 
     def _command_complete(self, name, tag):
         if name != 'LOGOUT':
@@ -744,64 +509,19 @@ Syntax error at or near `POP_BLOCK' token at offset 597
             self._append_untagged(self.mo.group('type'), self.mo.group('data'))
         return resp
 
-    def _get_tagged_response--- This code section failed: ---
+    def _get_tagged_response(self, tag):
+        while 1:
+            result = self.tagged_commands[tag]
+            if result is not None:
+                del self.tagged_commands[tag]
+                return result
+            self._check_bye()
+            try:
+                self._get_response()
+            except self.abort as val:
+                raise
 
-0	SETUP_LOOP        '98'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'tagged_commands'
-9	LOAD_FAST         'tag'
-12	BINARY_SUBSCR     None
-13	STORE_FAST        'result'
-
-16	LOAD_FAST         'result'
-19	LOAD_CONST        None
-22	COMPARE_OP        'is not'
-25	POP_JUMP_IF_FALSE '42'
-
-28	LOAD_FAST         'self'
-31	LOAD_ATTR         'tagged_commands'
-34	LOAD_FAST         'tag'
-37	DELETE_SUBSCR     None
-
-38	LOAD_FAST         'result'
-41	RETURN_END_IF     None
-
-42	LOAD_FAST         'self'
-45	LOAD_ATTR         '_check_bye'
-48	CALL_FUNCTION_0   None
-51	POP_TOP           None
-
-52	SETUP_EXCEPT      '69'
-
-55	LOAD_FAST         'self'
-58	LOAD_ATTR         '_get_response'
-61	CALL_FUNCTION_0   None
-64	POP_TOP           None
-65	POP_BLOCK         None
-66	JUMP_BACK         '3'
-69_0	COME_FROM         '52'
-
-69	DUP_TOP           None
-70	LOAD_FAST         'self'
-73	LOAD_ATTR         'abort'
-76	COMPARE_OP        'exception match'
-79	POP_JUMP_IF_FALSE '93'
-82	POP_TOP           None
-83	STORE_FAST        'val'
-86	POP_TOP           None
-
-87	RAISE_VARARGS_0   None
-90	JUMP_BACK         '3'
-93	END_FINALLY       None
-94_0	COME_FROM         '93'
-94	JUMP_BACK         '3'
-97	POP_BLOCK         None
-98_0	COME_FROM         '0'
-98	LOAD_CONST        None
-101	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 97
+        return
 
     def _get_line(self):
         line = self.readline()
@@ -827,10 +547,8 @@ Syntax error at or near `POP_BLOCK' token at offset 97
             return arg
         elif len(arg) >= 2 and (arg[0], arg[-1]) in (('(', ')'), ('"', '"')):
             return arg
-        elif arg and self.mustquote.search(arg) is None:
-            return arg
         else:
-            return self._quote(arg)
+            return arg if arg and self.mustquote.search(arg) is None else self._quote(arg)
 
     def _quote(self, arg):
         arg = arg.replace('\\', '\\\\')
@@ -858,12 +576,12 @@ else:
 
     class IMAP4_SSL(IMAP4):
 
-        def __init__(self, host = '', port = IMAP4_SSL_PORT, keyfile = None, certfile = None):
+        def __init__(self, host='', port=IMAP4_SSL_PORT, keyfile=None, certfile=None):
             self.keyfile = keyfile
             self.certfile = certfile
             IMAP4.__init__(self, host, port)
 
-        def open(self, host = '', port = IMAP4_SSL_PORT):
+        def open(self, host='', port=IMAP4_SSL_PORT):
             self.host = host
             self.port = port
             self.sock = socket.create_connection((host, port))
@@ -898,7 +616,7 @@ class IMAP4_stream(IMAP4):
         self.command = command
         IMAP4.__init__(self)
 
-    def open(self, host = None, port = None):
+    def open(self, host=None, port=None):
         self.host = None
         self.port = None
         self.sock = None
@@ -931,10 +649,7 @@ class _Authenticator():
 
     def process(self, data):
         ret = self.mech(self.decode(data))
-        if ret is None:
-            return '*'
-        else:
-            return self.encode(ret)
+        return '*' if ret is None else self.encode(ret)
 
     def encode(self, inp):
         oup = ''
@@ -952,9 +667,7 @@ class _Authenticator():
         return oup
 
     def decode(self, inp):
-        if not inp:
-            return ''
-        return binascii.a2b_base64(inp)
+        return '' if not inp else binascii.a2b_base64(inp)
 
 
 Mon2num = {'Jan': 1,
@@ -1018,9 +731,7 @@ def Int2AP(num):
 
 def ParseFlags(resp):
     mo = Flags.match(resp)
-    if not mo:
-        return ()
-    return tuple(mo.group('flags').split())
+    return () if not mo else tuple(mo.group('flags').split())
 
 
 def Time2Internaldate(date_time):

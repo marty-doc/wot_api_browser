@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/weakref.py
 import UserDict
 from _weakref import getweakrefcount, getweakrefs, ref, proxy, CallableProxyType, ProxyType, ReferenceType, _remove_dead_weakref
@@ -27,7 +28,7 @@ class WeakValueDictionary(UserDict.UserDict):
         if len(args) > 1:
             raise TypeError('expected at most 1 arguments, got %d' % len(args))
 
-        def remove(wr, selfref = ref(self), _atomic_removal = _remove_dead_weakref):
+        def remove(wr, selfref=ref(self), _atomic_removal=_remove_dead_weakref):
             self = selfref()
             if self is not None:
                 if self._iterating:
@@ -121,7 +122,7 @@ class WeakValueDictionary(UserDict.UserDict):
 
         return new
 
-    def get(self, key, default = None):
+    def get(self, key, default=None):
         if self._pending_removals:
             self._commit_removals()
         try:
@@ -185,49 +186,16 @@ class WeakValueDictionary(UserDict.UserDict):
 
         return
 
-    def popitem--- This code section failed: ---
+    def popitem(self):
+        if self._pending_removals:
+            self._commit_removals()
+        while 1:
+            key, wr = self.data.popitem()
+            o = wr()
+            if o is not None:
+                return (key, o)
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         '_pending_removals'
-6	POP_JUMP_IF_FALSE '22'
-
-9	LOAD_FAST         'self'
-12	LOAD_ATTR         '_commit_removals'
-15	CALL_FUNCTION_0   None
-18	POP_TOP           None
-19	JUMP_FORWARD      '22'
-22_0	COME_FROM         '19'
-
-22	SETUP_LOOP        '81'
-
-25	LOAD_FAST         'self'
-28	LOAD_ATTR         'data'
-31	LOAD_ATTR         'popitem'
-34	CALL_FUNCTION_0   None
-37	UNPACK_SEQUENCE_2 None
-40	STORE_FAST        'key'
-43	STORE_FAST        'wr'
-
-46	LOAD_FAST         'wr'
-49	CALL_FUNCTION_0   None
-52	STORE_FAST        'o'
-
-55	LOAD_FAST         'o'
-58	LOAD_CONST        None
-61	COMPARE_OP        'is not'
-64	POP_JUMP_IF_FALSE '25'
-
-67	LOAD_FAST         'key'
-70	LOAD_FAST         'o'
-73	BUILD_TUPLE_2     None
-76	RETURN_END_IF     None
-77	JUMP_BACK         '25'
-80	POP_BLOCK         None
-81_0	COME_FROM         '22'
-81	LOAD_CONST        None
-84	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 80
+        return
 
     def pop(self, key, *args):
         if self._pending_removals:
@@ -245,7 +213,7 @@ Syntax error at or near `POP_BLOCK' token at offset 80
             return o
         return
 
-    def setdefault(self, key, default = None):
+    def setdefault(self, key, default=None):
         if self._pending_removals:
             self._commit_removals()
         try:
@@ -312,10 +280,10 @@ class KeyedRef(ref):
 
 class WeakKeyDictionary(UserDict.UserDict):
 
-    def __init__(self, dict = None):
+    def __init__(self, dict=None):
         self.data = {}
 
-        def remove(k, selfref = ref(self)):
+        def remove(k, selfref=ref(self)):
             self = selfref()
             if self is not None:
                 if self._iterating:
@@ -373,7 +341,7 @@ class WeakKeyDictionary(UserDict.UserDict):
 
         return new
 
-    def get(self, key, default = None):
+    def get(self, key, default=None):
         return self.data.get(ref(key), default)
 
     def has_key(self, key):
@@ -443,46 +411,22 @@ class WeakKeyDictionary(UserDict.UserDict):
 
         return L
 
-    def popitem--- This code section failed: ---
+    def popitem(self):
+        while 1:
+            key, value = self.data.popitem()
+            o = key()
+            if o is not None:
+                return (o, value)
 
-0	SETUP_LOOP        '59'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'data'
-9	LOAD_ATTR         'popitem'
-12	CALL_FUNCTION_0   None
-15	UNPACK_SEQUENCE_2 None
-18	STORE_FAST        'key'
-21	STORE_FAST        'value'
-
-24	LOAD_FAST         'key'
-27	CALL_FUNCTION_0   None
-30	STORE_FAST        'o'
-
-33	LOAD_FAST         'o'
-36	LOAD_CONST        None
-39	COMPARE_OP        'is not'
-42	POP_JUMP_IF_FALSE '3'
-
-45	LOAD_FAST         'o'
-48	LOAD_FAST         'value'
-51	BUILD_TUPLE_2     None
-54	RETURN_END_IF     None
-55	JUMP_BACK         '3'
-58	POP_BLOCK         None
-59_0	COME_FROM         '0'
-59	LOAD_CONST        None
-62	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 58
+        return
 
     def pop(self, key, *args):
         return self.data.pop(ref(key), *args)
 
-    def setdefault(self, key, default = None):
+    def setdefault(self, key, default=None):
         return self.data.setdefault(ref(key, self._remove), default)
 
-    def update(self, dict = None, **kwargs):
+    def update(self, dict=None, **kwargs):
         d = self.data
         if dict is not None:
             if not hasattr(dict, 'items'):

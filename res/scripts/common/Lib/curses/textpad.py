@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/curses/textpad.py
 import curses
 import curses.ascii
@@ -15,7 +16,7 @@ def rectangle(win, uly, ulx, lry, lrx):
 
 class Textbox:
 
-    def __init__(self, win, insert_mode = False):
+    def __init__(self, win, insert_mode=False):
         self.win = win
         self.insert_mode = insert_mode
         self._update_max_yx()
@@ -130,7 +131,6 @@ class Textbox:
                     self.win.move(y - 1, x)
                     if x > self._end_of_line(y - 1):
                         self.win.move(y - 1, self._end_of_line(y - 1))
-        return 1
 
     def gather(self):
         result = ''
@@ -150,59 +150,18 @@ class Textbox:
 
         return result
 
-    def edit--- This code section failed: ---
+    def edit(self, validate=None):
+        while 1:
+            ch = self.win.getch()
+            if validate:
+                ch = validate(ch)
+            if not ch:
+                continue
+            if not self.do_command(ch):
+                break
+            self.win.refresh()
 
-0	SETUP_LOOP        '87'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'win'
-9	LOAD_ATTR         'getch'
-12	CALL_FUNCTION_0   None
-15	STORE_FAST        'ch'
-
-18	LOAD_FAST         'validate'
-21	POP_JUMP_IF_FALSE '39'
-
-24	LOAD_FAST         'validate'
-27	LOAD_FAST         'ch'
-30	CALL_FUNCTION_1   None
-33	STORE_FAST        'ch'
-36	JUMP_FORWARD      '39'
-39_0	COME_FROM         '36'
-
-39	LOAD_FAST         'ch'
-42	POP_JUMP_IF_TRUE  '51'
-
-45	CONTINUE          '3'
-48	JUMP_FORWARD      '51'
-51_0	COME_FROM         '48'
-
-51	LOAD_FAST         'self'
-54	LOAD_ATTR         'do_command'
-57	LOAD_FAST         'ch'
-60	CALL_FUNCTION_1   None
-63	POP_JUMP_IF_TRUE  '70'
-
-66	BREAK_LOOP        None
-67	JUMP_FORWARD      '70'
-70_0	COME_FROM         '67'
-
-70	LOAD_FAST         'self'
-73	LOAD_ATTR         'win'
-76	LOAD_ATTR         'refresh'
-79	CALL_FUNCTION_0   None
-82	POP_TOP           None
-83	JUMP_BACK         '3'
-86	POP_BLOCK         None
-87_0	COME_FROM         '0'
-
-87	LOAD_FAST         'self'
-90	LOAD_ATTR         'gather'
-93	CALL_FUNCTION_0   None
-96	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 86
+        return self.gather()
 
 
 if __name__ == '__main__':

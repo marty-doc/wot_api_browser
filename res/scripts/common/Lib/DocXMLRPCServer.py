@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/DocXMLRPCServer.py
 import pydoc
 import inspect
@@ -16,216 +17,39 @@ def _html_escape_quote(s):
 
 class ServerHTMLDoc(pydoc.HTMLDoc):
 
-    def markup--- This code section failed: ---
+    def markup(self, text, escape=None, funcs={}, classes={}, methods={}):
+        escape = escape or self.escape
+        results = []
+        here = 0
+        pattern = re.compile('\\b((http|ftp)://\\S+[\\w/]|RFC[- ]?(\\d+)|PEP[- ]?(\\d+)|(self\\.)?((?:\\w|\\.)+))\\b')
+        while 1:
+            match = pattern.search(text, here)
+            if not match:
+                break
+            start, end = match.span()
+            results.append(escape(text[here:start]))
+            all, scheme, rfc, pep, selfdot, name = match.groups()
+            if scheme:
+                url = escape(all).replace('"', '&quot;')
+                results.append('<a href="%s">%s</a>' % (url, url))
+            elif rfc:
+                url = 'http://www.rfc-editor.org/rfc/rfc%d.txt' % int(rfc)
+                results.append('<a href="%s">%s</a>' % (url, escape(all)))
+            elif pep:
+                url = 'http://www.python.org/dev/peps/pep-%04d/' % int(pep)
+                results.append('<a href="%s">%s</a>' % (url, escape(all)))
+            elif text[end:end + 1] == '(':
+                results.append(self.namelink(name, methods, funcs, classes))
+            elif selfdot:
+                results.append('self.<strong>%s</strong>' % name)
+            else:
+                results.append(self.namelink(name, classes))
+            here = end
 
-0	LOAD_FAST         'escape'
-3	JUMP_IF_TRUE_OR_POP '12'
-6	LOAD_FAST         'self'
-9	LOAD_ATTR         'escape'
-12_0	COME_FROM         '3'
-12	STORE_FAST        'escape'
+        results.append(escape(text[here:]))
+        return ''.join(results)
 
-15	BUILD_LIST_0      None
-18	STORE_FAST        'results'
-
-21	LOAD_CONST        0
-24	STORE_FAST        'here'
-
-27	LOAD_GLOBAL       're'
-30	LOAD_ATTR         'compile'
-33	LOAD_CONST        '\\b((http|ftp)://\\S+[\\w/]|RFC[- ]?(\\d+)|PEP[- ]?(\\d+)|(self\\.)?((?:\\w|\\.)+))\\b'
-36	CALL_FUNCTION_1   None
-39	STORE_FAST        'pattern'
-
-42	SETUP_LOOP        '429'
-
-45	LOAD_FAST         'pattern'
-48	LOAD_ATTR         'search'
-51	LOAD_FAST         'text'
-54	LOAD_FAST         'here'
-57	CALL_FUNCTION_2   None
-60	STORE_FAST        'match'
-
-63	LOAD_FAST         'match'
-66	POP_JUMP_IF_TRUE  '73'
-69	BREAK_LOOP        None
-70	JUMP_FORWARD      '73'
-73_0	COME_FROM         '70'
-
-73	LOAD_FAST         'match'
-76	LOAD_ATTR         'span'
-79	CALL_FUNCTION_0   None
-82	UNPACK_SEQUENCE_2 None
-85	STORE_FAST        'start'
-88	STORE_FAST        'end'
-
-91	LOAD_FAST         'results'
-94	LOAD_ATTR         'append'
-97	LOAD_FAST         'escape'
-100	LOAD_FAST         'text'
-103	LOAD_FAST         'here'
-106	LOAD_FAST         'start'
-109	SLICE+3           None
-110	CALL_FUNCTION_1   None
-113	CALL_FUNCTION_1   None
-116	POP_TOP           None
-
-117	LOAD_FAST         'match'
-120	LOAD_ATTR         'groups'
-123	CALL_FUNCTION_0   None
-126	UNPACK_SEQUENCE_6 None
-129	STORE_FAST        'all'
-132	STORE_FAST        'scheme'
-135	STORE_FAST        'rfc'
-138	STORE_FAST        'pep'
-141	STORE_FAST        'selfdot'
-144	STORE_FAST        'name'
-
-147	LOAD_FAST         'scheme'
-150	POP_JUMP_IF_FALSE '203'
-
-153	LOAD_FAST         'escape'
-156	LOAD_FAST         'all'
-159	CALL_FUNCTION_1   None
-162	LOAD_ATTR         'replace'
-165	LOAD_CONST        '"'
-168	LOAD_CONST        '&quot;'
-171	CALL_FUNCTION_2   None
-174	STORE_FAST        'url'
-
-177	LOAD_FAST         'results'
-180	LOAD_ATTR         'append'
-183	LOAD_CONST        '<a href="%s">%s</a>'
-186	LOAD_FAST         'url'
-189	LOAD_FAST         'url'
-192	BUILD_TUPLE_2     None
-195	BINARY_MODULO     None
-196	CALL_FUNCTION_1   None
-199	POP_TOP           None
-200	JUMP_FORWARD      '419'
-
-203	LOAD_FAST         'rfc'
-206	POP_JUMP_IF_FALSE '257'
-
-209	LOAD_CONST        'http://www.rfc-editor.org/rfc/rfc%d.txt'
-212	LOAD_GLOBAL       'int'
-215	LOAD_FAST         'rfc'
-218	CALL_FUNCTION_1   None
-221	BINARY_MODULO     None
-222	STORE_FAST        'url'
-
-225	LOAD_FAST         'results'
-228	LOAD_ATTR         'append'
-231	LOAD_CONST        '<a href="%s">%s</a>'
-234	LOAD_FAST         'url'
-237	LOAD_FAST         'escape'
-240	LOAD_FAST         'all'
-243	CALL_FUNCTION_1   None
-246	BUILD_TUPLE_2     None
-249	BINARY_MODULO     None
-250	CALL_FUNCTION_1   None
-253	POP_TOP           None
-254	JUMP_FORWARD      '419'
-
-257	LOAD_FAST         'pep'
-260	POP_JUMP_IF_FALSE '311'
-
-263	LOAD_CONST        'http://www.python.org/dev/peps/pep-%04d/'
-266	LOAD_GLOBAL       'int'
-269	LOAD_FAST         'pep'
-272	CALL_FUNCTION_1   None
-275	BINARY_MODULO     None
-276	STORE_FAST        'url'
-
-279	LOAD_FAST         'results'
-282	LOAD_ATTR         'append'
-285	LOAD_CONST        '<a href="%s">%s</a>'
-288	LOAD_FAST         'url'
-291	LOAD_FAST         'escape'
-294	LOAD_FAST         'all'
-297	CALL_FUNCTION_1   None
-300	BUILD_TUPLE_2     None
-303	BINARY_MODULO     None
-304	CALL_FUNCTION_1   None
-307	POP_TOP           None
-308	JUMP_FORWARD      '419'
-
-311	LOAD_FAST         'text'
-314	LOAD_FAST         'end'
-317	LOAD_FAST         'end'
-320	LOAD_CONST        1
-323	BINARY_ADD        None
-324	SLICE+3           None
-325	LOAD_CONST        '('
-328	COMPARE_OP        '=='
-331	POP_JUMP_IF_FALSE '368'
-
-334	LOAD_FAST         'results'
-337	LOAD_ATTR         'append'
-340	LOAD_FAST         'self'
-343	LOAD_ATTR         'namelink'
-346	LOAD_FAST         'name'
-349	LOAD_FAST         'methods'
-352	LOAD_FAST         'funcs'
-355	LOAD_FAST         'classes'
-358	CALL_FUNCTION_4   None
-361	CALL_FUNCTION_1   None
-364	POP_TOP           None
-365	JUMP_FORWARD      '419'
-
-368	LOAD_FAST         'selfdot'
-371	POP_JUMP_IF_FALSE '394'
-
-374	LOAD_FAST         'results'
-377	LOAD_ATTR         'append'
-380	LOAD_CONST        'self.<strong>%s</strong>'
-383	LOAD_FAST         'name'
-386	BINARY_MODULO     None
-387	CALL_FUNCTION_1   None
-390	POP_TOP           None
-391	JUMP_FORWARD      '419'
-
-394	LOAD_FAST         'results'
-397	LOAD_ATTR         'append'
-400	LOAD_FAST         'self'
-403	LOAD_ATTR         'namelink'
-406	LOAD_FAST         'name'
-409	LOAD_FAST         'classes'
-412	CALL_FUNCTION_2   None
-415	CALL_FUNCTION_1   None
-418	POP_TOP           None
-419_0	COME_FROM         '200'
-419_1	COME_FROM         '254'
-419_2	COME_FROM         '308'
-419_3	COME_FROM         '365'
-419_4	COME_FROM         '391'
-
-419	LOAD_FAST         'end'
-422	STORE_FAST        'here'
-425	JUMP_BACK         '45'
-428	POP_BLOCK         None
-429_0	COME_FROM         '42'
-
-429	LOAD_FAST         'results'
-432	LOAD_ATTR         'append'
-435	LOAD_FAST         'escape'
-438	LOAD_FAST         'text'
-441	LOAD_FAST         'here'
-444	SLICE+1           None
-445	CALL_FUNCTION_1   None
-448	CALL_FUNCTION_1   None
-451	POP_TOP           None
-
-452	LOAD_CONST        ''
-455	LOAD_ATTR         'join'
-458	LOAD_FAST         'results'
-461	CALL_FUNCTION_1   None
-464	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 428
-
-    def docroutine(self, object, name, mod = None, funcs = {}, classes = {}, methods = {}, cl = None):
+    def docroutine(self, object, name, mod=None, funcs={}, classes={}, methods={}, cl=None):
         anchor = (cl and cl.__name__ or '') + '-' + name
         note = ''
         title = '<a name="%s"><strong>%s</strong></a>' % (self.escape(anchor), self.escape(name))
@@ -330,7 +154,7 @@ class DocXMLRPCRequestHandler(SimpleXMLRPCRequestHandler):
 
 class DocXMLRPCServer(SimpleXMLRPCServer, XMLRPCDocGenerator):
 
-    def __init__(self, addr, requestHandler = DocXMLRPCRequestHandler, logRequests = 1, allow_none = False, encoding = None, bind_and_activate = True):
+    def __init__(self, addr, requestHandler=DocXMLRPCRequestHandler, logRequests=1, allow_none=False, encoding=None, bind_and_activate=True):
         SimpleXMLRPCServer.__init__(self, addr, requestHandler, logRequests, allow_none, encoding, bind_and_activate)
         XMLRPCDocGenerator.__init__(self)
 

@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/mimetypes.py
 import os
 import sys
@@ -28,7 +29,7 @@ _db = None
 
 class MimeTypes:
 
-    def __init__(self, filenames = (), strict = True):
+    def __init__(self, filenames=(), strict=True):
         global inited
         if not inited:
             init()
@@ -45,13 +46,13 @@ class MimeTypes:
         for name in filenames:
             self.read(name, strict)
 
-    def add_type(self, type, ext, strict = True):
+    def add_type(self, type, ext, strict=True):
         self.types_map[strict][ext] = type
         exts = self.types_map_inv[strict].setdefault(type, [])
         if ext not in exts:
             exts.append(ext)
 
-    def guess_type(self, url, strict = True):
+    def guess_type(self, url, strict=True):
         scheme, url = urllib.splittype(url)
         if scheme == 'data':
             comma = url.find(',')
@@ -90,7 +91,7 @@ class MimeTypes:
             return (None, encoding)
             return
 
-    def guess_all_extensions(self, type, strict = True):
+    def guess_all_extensions(self, type, strict=True):
         type = type.lower()
         extensions = self.types_map_inv[True].get(type, [])
         if not strict:
@@ -100,109 +101,32 @@ class MimeTypes:
 
         return extensions
 
-    def guess_extension(self, type, strict = True):
+    def guess_extension(self, type, strict=True):
         extensions = self.guess_all_extensions(type, strict)
-        if not extensions:
-            return None
-        else:
-            return extensions[0]
+        return None if not extensions else extensions[0]
 
-    def read(self, filename, strict = True):
+    def read(self, filename, strict=True):
         with open(filename) as fp:
             self.readfp(fp, strict)
 
-    def readfp--- This code section failed: ---
+    def readfp(self, fp, strict=True):
+        while 1:
+            line = fp.readline()
+            if not line:
+                break
+            words = line.split()
+            for i in range(len(words)):
+                if words[i][0] == '#':
+                    del words[i:]
+                    break
 
-0	SETUP_LOOP        '174'
+            if not words:
+                continue
+            type, suffixes = words[0], words[1:]
+            for suff in suffixes:
+                self.add_type(type, '.' + suff, strict)
 
-3	LOAD_FAST         'fp'
-6	LOAD_ATTR         'readline'
-9	CALL_FUNCTION_0   None
-12	STORE_FAST        'line'
-
-15	LOAD_FAST         'line'
-18	POP_JUMP_IF_TRUE  '25'
-
-21	BREAK_LOOP        None
-22	JUMP_FORWARD      '25'
-25_0	COME_FROM         '22'
-
-25	LOAD_FAST         'line'
-28	LOAD_ATTR         'split'
-31	CALL_FUNCTION_0   None
-34	STORE_FAST        'words'
-
-37	SETUP_LOOP        '97'
-40	LOAD_GLOBAL       'range'
-43	LOAD_GLOBAL       'len'
-46	LOAD_FAST         'words'
-49	CALL_FUNCTION_1   None
-52	CALL_FUNCTION_1   None
-55	GET_ITER          None
-56	FOR_ITER          '96'
-59	STORE_FAST        'i'
-
-62	LOAD_FAST         'words'
-65	LOAD_FAST         'i'
-68	BINARY_SUBSCR     None
-69	LOAD_CONST        0
-72	BINARY_SUBSCR     None
-73	LOAD_CONST        '#'
-76	COMPARE_OP        '=='
-79	POP_JUMP_IF_FALSE '56'
-
-82	LOAD_FAST         'words'
-85	LOAD_FAST         'i'
-88	DELETE_SLICE+1    None
-
-89	BREAK_LOOP        None
-90	JUMP_BACK         '56'
-93	JUMP_BACK         '56'
-96	POP_BLOCK         None
-97_0	COME_FROM         '37'
-
-97	LOAD_FAST         'words'
-100	POP_JUMP_IF_TRUE  '109'
-
-103	CONTINUE          '3'
-106	JUMP_FORWARD      '109'
-109_0	COME_FROM         '106'
-
-109	LOAD_FAST         'words'
-112	LOAD_CONST        0
-115	BINARY_SUBSCR     None
-116	LOAD_FAST         'words'
-119	LOAD_CONST        1
-122	SLICE+1           None
-123	ROT_TWO           None
-124	STORE_FAST        'type'
-127	STORE_FAST        'suffixes'
-
-130	SETUP_LOOP        '170'
-133	LOAD_FAST         'suffixes'
-136	GET_ITER          None
-137	FOR_ITER          '169'
-140	STORE_FAST        'suff'
-
-143	LOAD_FAST         'self'
-146	LOAD_ATTR         'add_type'
-149	LOAD_FAST         'type'
-152	LOAD_CONST        '.'
-155	LOAD_FAST         'suff'
-158	BINARY_ADD        None
-159	LOAD_FAST         'strict'
-162	CALL_FUNCTION_3   None
-165	POP_TOP           None
-166	JUMP_BACK         '137'
-169	POP_BLOCK         None
-170_0	COME_FROM         '130'
-170	JUMP_BACK         '3'
-173	POP_BLOCK         None
-174_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 173
-
-    def read_windows_registry(self, strict = True):
+    def read_windows_registry(self, strict=True):
         if not _winreg:
             return
 
@@ -239,32 +163,32 @@ Syntax error at or near `POP_BLOCK' token at offset 173
                     continue
 
 
-def guess_type(url, strict = True):
+def guess_type(url, strict=True):
     global _db
     if _db is None:
         init()
     return _db.guess_type(url, strict)
 
 
-def guess_all_extensions(type, strict = True):
+def guess_all_extensions(type, strict=True):
     if _db is None:
         init()
     return _db.guess_all_extensions(type, strict)
 
 
-def guess_extension(type, strict = True):
+def guess_extension(type, strict=True):
     if _db is None:
         init()
     return _db.guess_extension(type, strict)
 
 
-def add_type(type, ext, strict = True):
+def add_type(type, ext, strict=True):
     if _db is None:
         init()
     return _db.add_type(type, ext, strict)
 
 
-def init(files = None):
+def init(files=None):
     global types_map
     global inited
     global encodings_map
@@ -460,7 +384,7 @@ if __name__ == '__main__':
     import getopt
     USAGE = 'Usage: mimetypes.py [options] type\n\nOptions:\n    --help / -h       -- print this message and exit\n    --lenient / -l    -- additionally search of some common, but non-standard\n                         types.\n    --extension / -e  -- guess extension instead of type\n\nMore than one type argument may be given.\n'
 
-    def usage(code, msg = ''):
+    def usage(code, msg=''):
         print USAGE
         if msg:
             print msg
@@ -477,9 +401,9 @@ if __name__ == '__main__':
     for opt, arg in opts:
         if opt in ('-h', '--help'):
             usage(0)
-        elif opt in ('-l', '--lenient'):
+        if opt in ('-l', '--lenient'):
             strict = 0
-        elif opt in ('-e', '--extension'):
+        if opt in ('-e', '--extension'):
             extension = 1
 
     for gtype in args:
@@ -489,9 +413,7 @@ if __name__ == '__main__':
                 print "I don't know anything about type", gtype
             else:
                 print guess
-        else:
-            guess, encoding = guess_type(gtype, strict)
-            if not guess:
-                print "I don't know anything about type", gtype
-            else:
-                print 'type:', guess, 'encoding:', encoding
+        guess, encoding = guess_type(gtype, strict)
+        if not guess:
+            print "I don't know anything about type", gtype
+        print 'type:', guess, 'encoding:', encoding

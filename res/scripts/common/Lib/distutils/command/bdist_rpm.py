@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/distutils/command/bdist_rpm.py
 __revision__ = '$Id$'
 import sys
@@ -159,589 +160,104 @@ class bdist_rpm(Command):
         self.ensure_string_list('obsoletes')
         self.ensure_string('force_arch')
 
-    def run--- This code section failed: ---
-
-0	LOAD_GLOBAL       'DEBUG'
-3	POP_JUMP_IF_FALSE '62'
-
-6	LOAD_CONST        'before _get_package_data():'
-9	PRINT_ITEM        None
-10	PRINT_NEWLINE_CONT None
-
-11	LOAD_CONST        'vendor ='
-14	PRINT_ITEM        None
-15	LOAD_FAST         'self'
-18	LOAD_ATTR         'vendor'
-21	PRINT_ITEM_CONT   None
-22	PRINT_NEWLINE_CONT None
-
-23	LOAD_CONST        'packager ='
-26	PRINT_ITEM        None
-27	LOAD_FAST         'self'
-30	LOAD_ATTR         'packager'
-33	PRINT_ITEM_CONT   None
-34	PRINT_NEWLINE_CONT None
-
-35	LOAD_CONST        'doc_files ='
-38	PRINT_ITEM        None
-39	LOAD_FAST         'self'
-42	LOAD_ATTR         'doc_files'
-45	PRINT_ITEM_CONT   None
-46	PRINT_NEWLINE_CONT None
-
-47	LOAD_CONST        'changelog ='
-50	PRINT_ITEM        None
-51	LOAD_FAST         'self'
-54	LOAD_ATTR         'changelog'
-57	PRINT_ITEM_CONT   None
-58	PRINT_NEWLINE_CONT None
-59	JUMP_FORWARD      '62'
-62_0	COME_FROM         '59'
-
-62	LOAD_FAST         'self'
-65	LOAD_ATTR         'spec_only'
-68	POP_JUMP_IF_FALSE '96'
-
-71	LOAD_FAST         'self'
-74	LOAD_ATTR         'dist_dir'
-77	STORE_FAST        'spec_dir'
-
-80	LOAD_FAST         'self'
-83	LOAD_ATTR         'mkpath'
-86	LOAD_FAST         'spec_dir'
-89	CALL_FUNCTION_1   None
-92	POP_TOP           None
-93	JUMP_FORWARD      '174'
-
-96	BUILD_MAP         None
-99	STORE_FAST        'rpm_dir'
-
-102	SETUP_LOOP        '164'
-105	LOAD_CONST        ('SOURCES', 'SPECS', 'BUILD', 'RPMS', 'SRPMS')
-108	GET_ITER          None
-109	FOR_ITER          '163'
-112	STORE_FAST        'd'
-
-115	LOAD_GLOBAL       'os'
-118	LOAD_ATTR         'path'
-121	LOAD_ATTR         'join'
-124	LOAD_FAST         'self'
-127	LOAD_ATTR         'rpm_base'
-130	LOAD_FAST         'd'
-133	CALL_FUNCTION_2   None
-136	LOAD_FAST         'rpm_dir'
-139	LOAD_FAST         'd'
-142	STORE_SUBSCR      None
-
-143	LOAD_FAST         'self'
-146	LOAD_ATTR         'mkpath'
-149	LOAD_FAST         'rpm_dir'
-152	LOAD_FAST         'd'
-155	BINARY_SUBSCR     None
-156	CALL_FUNCTION_1   None
-159	POP_TOP           None
-160	JUMP_BACK         '109'
-163	POP_BLOCK         None
-164_0	COME_FROM         '102'
-
-164	LOAD_FAST         'rpm_dir'
-167	LOAD_CONST        'SPECS'
-170	BINARY_SUBSCR     None
-171	STORE_FAST        'spec_dir'
-174_0	COME_FROM         '93'
-
-174	LOAD_GLOBAL       'os'
-177	LOAD_ATTR         'path'
-180	LOAD_ATTR         'join'
-183	LOAD_FAST         'spec_dir'
-
-186	LOAD_CONST        '%s.spec'
-189	LOAD_FAST         'self'
-192	LOAD_ATTR         'distribution'
-195	LOAD_ATTR         'get_name'
-198	CALL_FUNCTION_0   None
-201	BINARY_MODULO     None
-202	CALL_FUNCTION_2   None
-205	STORE_FAST        'spec_path'
-
-208	LOAD_FAST         'self'
-211	LOAD_ATTR         'execute'
-214	LOAD_GLOBAL       'write_file'
-
-217	LOAD_FAST         'spec_path'
-
-220	LOAD_FAST         'self'
-223	LOAD_ATTR         '_make_spec_file'
-226	CALL_FUNCTION_0   None
-229	BUILD_TUPLE_2     None
-
-232	LOAD_CONST        "writing '%s'"
-235	LOAD_FAST         'spec_path'
-238	BINARY_MODULO     None
-239	CALL_FUNCTION_3   None
-242	POP_TOP           None
-
-243	LOAD_FAST         'self'
-246	LOAD_ATTR         'spec_only'
-249	POP_JUMP_IF_FALSE '256'
-
-252	LOAD_CONST        None
-255	RETURN_END_IF     None
-
-256	LOAD_FAST         'self'
-259	LOAD_ATTR         'distribution'
-262	LOAD_ATTR         'dist_files'
-265	SLICE+0           None
-266	STORE_FAST        'saved_dist_files'
-
-269	LOAD_FAST         'self'
-272	LOAD_ATTR         'reinitialize_command'
-275	LOAD_CONST        'sdist'
-278	CALL_FUNCTION_1   None
-281	STORE_FAST        'sdist'
-
-284	LOAD_FAST         'self'
-287	LOAD_ATTR         'use_bzip2'
-290	POP_JUMP_IF_FALSE '308'
-
-293	LOAD_CONST        'bztar'
-296	BUILD_LIST_1      None
-299	LOAD_FAST         'sdist'
-302	STORE_ATTR        'formats'
-305	JUMP_FORWARD      '320'
-
-308	LOAD_CONST        'gztar'
-311	BUILD_LIST_1      None
-314	LOAD_FAST         'sdist'
-317	STORE_ATTR        'formats'
-320_0	COME_FROM         '305'
-
-320	LOAD_FAST         'self'
-323	LOAD_ATTR         'run_command'
-326	LOAD_CONST        'sdist'
-329	CALL_FUNCTION_1   None
-332	POP_TOP           None
-
-333	LOAD_FAST         'saved_dist_files'
-336	LOAD_FAST         'self'
-339	LOAD_ATTR         'distribution'
-342	STORE_ATTR        'dist_files'
-
-345	LOAD_FAST         'sdist'
-348	LOAD_ATTR         'get_archive_files'
-351	CALL_FUNCTION_0   None
-354	LOAD_CONST        0
-357	BINARY_SUBSCR     None
-358	STORE_FAST        'source'
-
-361	LOAD_FAST         'rpm_dir'
-364	LOAD_CONST        'SOURCES'
-367	BINARY_SUBSCR     None
-368	STORE_FAST        'source_dir'
-
-371	LOAD_FAST         'self'
-374	LOAD_ATTR         'copy_file'
-377	LOAD_FAST         'source'
-380	LOAD_FAST         'source_dir'
-383	CALL_FUNCTION_2   None
-386	POP_TOP           None
-
-387	LOAD_FAST         'self'
-390	LOAD_ATTR         'icon'
-393	POP_JUMP_IF_FALSE '458'
-
-396	LOAD_GLOBAL       'os'
-399	LOAD_ATTR         'path'
-402	LOAD_ATTR         'exists'
-405	LOAD_FAST         'self'
-408	LOAD_ATTR         'icon'
-411	CALL_FUNCTION_1   None
-414	POP_JUMP_IF_FALSE '439'
-
-417	LOAD_FAST         'self'
-420	LOAD_ATTR         'copy_file'
-423	LOAD_FAST         'self'
-426	LOAD_ATTR         'icon'
-429	LOAD_FAST         'source_dir'
-432	CALL_FUNCTION_2   None
-435	POP_TOP           None
-436	JUMP_ABSOLUTE     '458'
-
-439	LOAD_GLOBAL       'DistutilsFileError'
-
-442	LOAD_CONST        "icon file '%s' does not exist"
-445	LOAD_FAST         'self'
-448	LOAD_ATTR         'icon'
-451	BINARY_MODULO     None
-452	RAISE_VARARGS_2   None
-455	JUMP_FORWARD      '458'
-458_0	COME_FROM         '455'
-
-458	LOAD_GLOBAL       'log'
-461	LOAD_ATTR         'info'
-464	LOAD_CONST        'building RPMs'
-467	CALL_FUNCTION_1   None
-470	POP_TOP           None
-
-471	LOAD_CONST        'rpm'
-474	BUILD_LIST_1      None
-477	STORE_FAST        'rpm_cmd'
-
-480	LOAD_GLOBAL       'os'
-483	LOAD_ATTR         'path'
-486	LOAD_ATTR         'exists'
-489	LOAD_CONST        '/usr/bin/rpmbuild'
-492	CALL_FUNCTION_1   None
-495	POP_JUMP_IF_TRUE  '516'
-
-498	LOAD_GLOBAL       'os'
-501	LOAD_ATTR         'path'
-504	LOAD_ATTR         'exists'
-507	LOAD_CONST        '/bin/rpmbuild'
-510	CALL_FUNCTION_1   None
-513_0	COME_FROM         '495'
-513	POP_JUMP_IF_FALSE '528'
-
-516	LOAD_CONST        'rpmbuild'
-519	BUILD_LIST_1      None
-522	STORE_FAST        'rpm_cmd'
-525	JUMP_FORWARD      '528'
-528_0	COME_FROM         '525'
-
-528	LOAD_FAST         'self'
-531	LOAD_ATTR         'source_only'
-534	POP_JUMP_IF_FALSE '553'
-
-537	LOAD_FAST         'rpm_cmd'
-540	LOAD_ATTR         'append'
-543	LOAD_CONST        '-bs'
-546	CALL_FUNCTION_1   None
-549	POP_TOP           None
-550	JUMP_FORWARD      '591'
-
-553	LOAD_FAST         'self'
-556	LOAD_ATTR         'binary_only'
-559	POP_JUMP_IF_FALSE '578'
-
-562	LOAD_FAST         'rpm_cmd'
-565	LOAD_ATTR         'append'
-568	LOAD_CONST        '-bb'
-571	CALL_FUNCTION_1   None
-574	POP_TOP           None
-575	JUMP_FORWARD      '591'
-
-578	LOAD_FAST         'rpm_cmd'
-581	LOAD_ATTR         'append'
-584	LOAD_CONST        '-ba'
-587	CALL_FUNCTION_1   None
-590	POP_TOP           None
-591_0	COME_FROM         '550'
-591_1	COME_FROM         '575'
-
-591	LOAD_FAST         'self'
-594	LOAD_ATTR         'rpm3_mode'
-597	POP_JUMP_IF_FALSE '641'
-
-600	LOAD_FAST         'rpm_cmd'
-603	LOAD_ATTR         'extend'
-606	LOAD_CONST        '--define'
-
-609	LOAD_CONST        '_topdir %s'
-612	LOAD_GLOBAL       'os'
-615	LOAD_ATTR         'path'
-618	LOAD_ATTR         'abspath'
-621	LOAD_FAST         'self'
-624	LOAD_ATTR         'rpm_base'
-627	CALL_FUNCTION_1   None
-630	BINARY_MODULO     None
-631	BUILD_LIST_2      None
-634	CALL_FUNCTION_1   None
-637	POP_TOP           None
-638	JUMP_FORWARD      '641'
-641_0	COME_FROM         '638'
-
-641	LOAD_FAST         'self'
-644	LOAD_ATTR         'keep_temp'
-647	POP_JUMP_IF_TRUE  '666'
-
-650	LOAD_FAST         'rpm_cmd'
-653	LOAD_ATTR         'append'
-656	LOAD_CONST        '--clean'
-659	CALL_FUNCTION_1   None
-662	POP_TOP           None
-663	JUMP_FORWARD      '666'
-666_0	COME_FROM         '663'
-
-666	LOAD_FAST         'self'
-669	LOAD_ATTR         'quiet'
-672	POP_JUMP_IF_FALSE '691'
-
-675	LOAD_FAST         'rpm_cmd'
-678	LOAD_ATTR         'append'
-681	LOAD_CONST        '--quiet'
-684	CALL_FUNCTION_1   None
-687	POP_TOP           None
-688	JUMP_FORWARD      '691'
-691_0	COME_FROM         '688'
-
-691	LOAD_FAST         'rpm_cmd'
-694	LOAD_ATTR         'append'
-697	LOAD_FAST         'spec_path'
-700	CALL_FUNCTION_1   None
-703	POP_TOP           None
-
-704	LOAD_CONST        '%{name}-%{version}-%{release}'
-707	STORE_FAST        'nvr_string'
-
-710	LOAD_FAST         'nvr_string'
-713	LOAD_CONST        '.src.rpm'
-716	BINARY_ADD        None
-717	STORE_FAST        'src_rpm'
-
-720	LOAD_CONST        '%{arch}/'
-723	LOAD_FAST         'nvr_string'
-726	BINARY_ADD        None
-727	LOAD_CONST        '.%{arch}.rpm'
-730	BINARY_ADD        None
-731	STORE_FAST        'non_src_rpm'
-
-734	LOAD_CONST        "rpm -q --qf '%s %s\\n' --specfile '%s'"
-
-737	LOAD_FAST         'src_rpm'
-740	LOAD_FAST         'non_src_rpm'
-743	LOAD_FAST         'spec_path'
-746	BUILD_TUPLE_3     None
-749	BINARY_MODULO     None
-750	STORE_FAST        'q_cmd'
-
-753	LOAD_GLOBAL       'os'
-756	LOAD_ATTR         'popen'
-759	LOAD_FAST         'q_cmd'
-762	CALL_FUNCTION_1   None
-765	STORE_FAST        'out'
-
-768	SETUP_FINALLY     '925'
-
-771	BUILD_LIST_0      None
-774	STORE_FAST        'binary_rpms'
-
-777	LOAD_CONST        None
-780	STORE_FAST        'source_rpm'
-
-783	SETUP_LOOP        '878'
-
-786	LOAD_FAST         'out'
-789	LOAD_ATTR         'readline'
-792	CALL_FUNCTION_0   None
-795	STORE_FAST        'line'
-
-798	LOAD_FAST         'line'
-801	POP_JUMP_IF_TRUE  '808'
-
-804	BREAK_LOOP        None
-805	JUMP_FORWARD      '808'
-808_0	COME_FROM         '805'
-
-808	LOAD_GLOBAL       'string'
-811	LOAD_ATTR         'split'
-814	LOAD_GLOBAL       'string'
-817	LOAD_ATTR         'strip'
-820	LOAD_FAST         'line'
-823	CALL_FUNCTION_1   None
-826	CALL_FUNCTION_1   None
-829	STORE_FAST        'l'
-
-832	LOAD_FAST         'binary_rpms'
-835	LOAD_ATTR         'append'
-838	LOAD_FAST         'l'
-841	LOAD_CONST        1
-844	BINARY_SUBSCR     None
-845	CALL_FUNCTION_1   None
-848	POP_TOP           None
-
-849	LOAD_FAST         'source_rpm'
-852	LOAD_CONST        None
-855	COMPARE_OP        'is'
-858	POP_JUMP_IF_FALSE '786'
-
-861	LOAD_FAST         'l'
-864	LOAD_CONST        0
-867	BINARY_SUBSCR     None
-868	STORE_FAST        'source_rpm'
-871	JUMP_BACK         '786'
-874	JUMP_BACK         '786'
-877	POP_BLOCK         None
-878_0	COME_FROM         '783'
-
-878	LOAD_FAST         'out'
-881	LOAD_ATTR         'close'
-884	CALL_FUNCTION_0   None
-887	STORE_FAST        'status'
-
-890	LOAD_FAST         'status'
-893	POP_JUMP_IF_FALSE '921'
-
-896	LOAD_GLOBAL       'DistutilsExecError'
-899	LOAD_CONST        'Failed to execute: %s'
-902	LOAD_GLOBAL       'repr'
-905	LOAD_FAST         'q_cmd'
-908	CALL_FUNCTION_1   None
-911	BINARY_MODULO     None
-912	CALL_FUNCTION_1   None
-915	RAISE_VARARGS_1   None
-918	JUMP_FORWARD      '921'
-921_0	COME_FROM         '918'
-921	POP_BLOCK         None
-922	LOAD_CONST        None
-925_0	COME_FROM         '768'
-
-925	LOAD_FAST         'out'
-928	LOAD_ATTR         'close'
-931	CALL_FUNCTION_0   None
-934	POP_TOP           None
-935	END_FINALLY       None
-
-936	LOAD_FAST         'self'
-939	LOAD_ATTR         'spawn'
-942	LOAD_FAST         'rpm_cmd'
-945	CALL_FUNCTION_1   None
-948	POP_TOP           None
-
-949	LOAD_FAST         'self'
-952	LOAD_ATTR         'dry_run'
-955	POP_JUMP_IF_TRUE  '1260'
-
-958	LOAD_FAST         'self'
-961	LOAD_ATTR         'distribution'
-964	LOAD_ATTR         'has_ext_modules'
-967	CALL_FUNCTION_0   None
-970	POP_JUMP_IF_FALSE '985'
-
-973	LOAD_GLOBAL       'get_python_version'
-976	CALL_FUNCTION_0   None
-979	STORE_FAST        'pyversion'
-982	JUMP_FORWARD      '991'
-
-985	LOAD_CONST        'any'
-988	STORE_FAST        'pyversion'
-991_0	COME_FROM         '982'
-
-991	LOAD_FAST         'self'
-994	LOAD_ATTR         'binary_only'
-997	POP_JUMP_IF_TRUE  '1099'
-
-1000	LOAD_GLOBAL       'os'
-1003	LOAD_ATTR         'path'
-1006	LOAD_ATTR         'join'
-1009	LOAD_FAST         'rpm_dir'
-1012	LOAD_CONST        'SRPMS'
-1015	BINARY_SUBSCR     None
-1016	LOAD_FAST         'source_rpm'
-1019	CALL_FUNCTION_2   None
-1022	STORE_FAST        'srpm'
-
-1025	LOAD_FAST         'self'
-1028	LOAD_ATTR         'move_file'
-1031	LOAD_FAST         'srpm'
-1034	LOAD_FAST         'self'
-1037	LOAD_ATTR         'dist_dir'
-1040	CALL_FUNCTION_2   None
-1043	POP_TOP           None
-
-1044	LOAD_GLOBAL       'os'
-1047	LOAD_ATTR         'path'
-1050	LOAD_ATTR         'join'
-1053	LOAD_FAST         'self'
-1056	LOAD_ATTR         'dist_dir'
-1059	LOAD_FAST         'source_rpm'
-1062	CALL_FUNCTION_2   None
-1065	STORE_FAST        'filename'
-
-1068	LOAD_FAST         'self'
-1071	LOAD_ATTR         'distribution'
-1074	LOAD_ATTR         'dist_files'
-1077	LOAD_ATTR         'append'
-
-1080	LOAD_CONST        'bdist_rpm'
-1083	LOAD_FAST         'pyversion'
-1086	LOAD_FAST         'filename'
-1089	BUILD_TUPLE_3     None
-1092	CALL_FUNCTION_1   None
-1095	POP_TOP           None
-1096	JUMP_FORWARD      '1099'
-1099_0	COME_FROM         '1096'
-
-1099	LOAD_FAST         'self'
-1102	LOAD_ATTR         'source_only'
-1105	POP_JUMP_IF_TRUE  '1260'
-
-1108	SETUP_LOOP        '1257'
-1111	LOAD_FAST         'binary_rpms'
-1114	GET_ITER          None
-1115	FOR_ITER          '1253'
-1118	STORE_FAST        'rpm'
-
-1121	LOAD_GLOBAL       'os'
-1124	LOAD_ATTR         'path'
-1127	LOAD_ATTR         'join'
-1130	LOAD_FAST         'rpm_dir'
-1133	LOAD_CONST        'RPMS'
-1136	BINARY_SUBSCR     None
-1137	LOAD_FAST         'rpm'
-1140	CALL_FUNCTION_2   None
-1143	STORE_FAST        'rpm'
-
-1146	LOAD_GLOBAL       'os'
-1149	LOAD_ATTR         'path'
-1152	LOAD_ATTR         'exists'
-1155	LOAD_FAST         'rpm'
-1158	CALL_FUNCTION_1   None
-1161	POP_JUMP_IF_FALSE '1115'
-
-1164	LOAD_FAST         'self'
-1167	LOAD_ATTR         'move_file'
-1170	LOAD_FAST         'rpm'
-1173	LOAD_FAST         'self'
-1176	LOAD_ATTR         'dist_dir'
-1179	CALL_FUNCTION_2   None
-1182	POP_TOP           None
-
-1183	LOAD_GLOBAL       'os'
-1186	LOAD_ATTR         'path'
-1189	LOAD_ATTR         'join'
-1192	LOAD_FAST         'self'
-1195	LOAD_ATTR         'dist_dir'
-
-1198	LOAD_GLOBAL       'os'
-1201	LOAD_ATTR         'path'
-1204	LOAD_ATTR         'basename'
-1207	LOAD_FAST         'rpm'
-1210	CALL_FUNCTION_1   None
-1213	CALL_FUNCTION_2   None
-1216	STORE_FAST        'filename'
-
-1219	LOAD_FAST         'self'
-1222	LOAD_ATTR         'distribution'
-1225	LOAD_ATTR         'dist_files'
-1228	LOAD_ATTR         'append'
-
-1231	LOAD_CONST        'bdist_rpm'
-1234	LOAD_FAST         'pyversion'
-1237	LOAD_FAST         'filename'
-1240	BUILD_TUPLE_3     None
-1243	CALL_FUNCTION_1   None
-1246	POP_TOP           None
-1247	JUMP_BACK         '1115'
-1250	JUMP_BACK         '1115'
-1253	POP_BLOCK         None
-1254_0	COME_FROM         '1108'
-1254	JUMP_ABSOLUTE     '1260'
-1257	JUMP_FORWARD      '1260'
-1260_0	COME_FROM         '1257'
-1260	LOAD_CONST        None
-1263	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 877
+    def run(self):
+        if DEBUG:
+            print 'before _get_package_data():'
+            print 'vendor =', self.vendor
+            print 'packager =', self.packager
+            print 'doc_files =', self.doc_files
+            print 'changelog =', self.changelog
+        if self.spec_only:
+            spec_dir = self.dist_dir
+            self.mkpath(spec_dir)
+        else:
+            rpm_dir = {}
+            for d in ('SOURCES', 'SPECS', 'BUILD', 'RPMS', 'SRPMS'):
+                rpm_dir[d] = os.path.join(self.rpm_base, d)
+                self.mkpath(rpm_dir[d])
+
+            spec_dir = rpm_dir['SPECS']
+        spec_path = os.path.join(spec_dir, '%s.spec' % self.distribution.get_name())
+        self.execute(write_file, (spec_path, self._make_spec_file()), "writing '%s'" % spec_path)
+        if self.spec_only:
+            return
+        else:
+            saved_dist_files = self.distribution.dist_files[:]
+            sdist = self.reinitialize_command('sdist')
+            if self.use_bzip2:
+                sdist.formats = ['bztar']
+            else:
+                sdist.formats = ['gztar']
+            self.run_command('sdist')
+            self.distribution.dist_files = saved_dist_files
+            source = sdist.get_archive_files()[0]
+            source_dir = rpm_dir['SOURCES']
+            self.copy_file(source, source_dir)
+            if self.icon:
+                if os.path.exists(self.icon):
+                    self.copy_file(self.icon, source_dir)
+                else:
+                    raise DistutilsFileError, "icon file '%s' does not exist" % self.icon
+            log.info('building RPMs')
+            rpm_cmd = ['rpm']
+            if os.path.exists('/usr/bin/rpmbuild') or os.path.exists('/bin/rpmbuild'):
+                rpm_cmd = ['rpmbuild']
+            if self.source_only:
+                rpm_cmd.append('-bs')
+            elif self.binary_only:
+                rpm_cmd.append('-bb')
+            else:
+                rpm_cmd.append('-ba')
+            if self.rpm3_mode:
+                rpm_cmd.extend(['--define', '_topdir %s' % os.path.abspath(self.rpm_base)])
+            if not self.keep_temp:
+                rpm_cmd.append('--clean')
+            if self.quiet:
+                rpm_cmd.append('--quiet')
+            rpm_cmd.append(spec_path)
+            nvr_string = '%{name}-%{version}-%{release}'
+            src_rpm = nvr_string + '.src.rpm'
+            non_src_rpm = '%{arch}/' + nvr_string + '.%{arch}.rpm'
+            q_cmd = "rpm -q --qf '%s %s\\n' --specfile '%s'" % (src_rpm, non_src_rpm, spec_path)
+            out = os.popen(q_cmd)
+            try:
+                binary_rpms = []
+                source_rpm = None
+                while 1:
+                    line = out.readline()
+                    if not line:
+                        break
+                    l = string.split(string.strip(line))
+                    binary_rpms.append(l[1])
+                    if source_rpm is None:
+                        source_rpm = l[0]
+
+                status = out.close()
+                if status:
+                    raise DistutilsExecError('Failed to execute: %s' % repr(q_cmd))
+            finally:
+                out.close()
+
+            self.spawn(rpm_cmd)
+            if not self.dry_run:
+                if self.distribution.has_ext_modules():
+                    pyversion = get_python_version()
+                else:
+                    pyversion = 'any'
+                if not self.binary_only:
+                    srpm = os.path.join(rpm_dir['SRPMS'], source_rpm)
+                    self.move_file(srpm, self.dist_dir)
+                    filename = os.path.join(self.dist_dir, source_rpm)
+                    self.distribution.dist_files.append(('bdist_rpm', pyversion, filename))
+                if not self.source_only:
+                    for rpm in binary_rpms:
+                        rpm = os.path.join(rpm_dir['RPMS'], rpm)
+                        if os.path.exists(rpm):
+                            self.move_file(rpm, self.dist_dir)
+                            filename = os.path.join(self.dist_dir, os.path.basename(rpm))
+                            self.distribution.dist_files.append(('bdist_rpm', pyversion, filename))
+
+            return
 
     def _dist_path(self, path):
         return os.path.join(self.dist_dir, os.path.basename(path))
@@ -771,7 +287,7 @@ Syntax error at or near `POP_BLOCK' token at offset 877
             val = getattr(self, string.lower(field))
             if isinstance(val, list):
                 spec_file.append('%s: %s' % (field, string.join(val)))
-            elif val is not None:
+            if val is not None:
                 spec_file.append('%s: %s' % (field, val))
 
         if self.distribution.get_url() != 'UNKNOWN':
@@ -824,10 +340,9 @@ Syntax error at or near `POP_BLOCK' token at offset 877
             line = string.strip(line)
             if line[0] == '*':
                 new_changelog.extend(['', line])
-            elif line[0] == '-':
+            if line[0] == '-':
                 new_changelog.append(line)
-            else:
-                new_changelog.append('  ' + line)
+            new_changelog.append('  ' + line)
 
         if not new_changelog[0]:
             del new_changelog[0]

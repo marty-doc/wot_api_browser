@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/idlelib/EditorWindow.py
 import sys
 import os
@@ -33,7 +34,7 @@ def _sphinx_version():
     return release
 
 
-def _find_module(fullname, path = None):
+def _find_module(fullname, path=None):
     file = None
     for tgt in fullname.split('.'):
         if file is not None:
@@ -71,7 +72,7 @@ class HelpDialog(object):
         self.dlg = None
         return
 
-    def display(self, parent, near = None):
+    def display(self, parent, near=None):
         import warnings as w
         w.warn('EditorWindow.HelpDialog is no longer used by Idle.\nIt will be removed in 3.6 or later.\nIt has been replaced by private help.HelpWindow\n', DeprecationWarning, stacklevel=2)
         if self.dlg is None:
@@ -94,7 +95,7 @@ class HelpDialog(object):
         dlg.deiconify()
         dlg.lift()
 
-    def destroy(self, ev = None):
+    def destroy(self, ev=None):
         self.dlg = None
         self.parent = None
         return
@@ -112,7 +113,7 @@ class EditorWindow(object):
     from idlelib.MultiStatusBar import MultiStatusBar
     help_url = None
 
-    def __init__(self, flist = None, filename = None, key = None, root = None):
+    def __init__(self, flist=None, filename=None, key=None, root=None):
         if EditorWindow.help_url is None:
             dochome = os.path.join(sys.prefix, 'Doc', 'index.html')
             if sys.platform.count('linux'):
@@ -282,7 +283,6 @@ class EditorWindow(object):
     def new_callback(self, event):
         dirname, basename = self.io.defaultfilename()
         self.flist.new(dirname)
-        return 'break'
 
     def home_callback(self, event):
         if event.state & 4 != 0 and event.keysym == 'Home':
@@ -318,7 +318,6 @@ class EditorWindow(object):
             self.text.tag_add('sel', first, last)
         self.text.mark_set('insert', dest)
         self.text.see('insert')
-        return 'break'
 
     def set_status_bar(self):
         self.status_bar = self.MultiStatusBar(self.top)
@@ -333,7 +332,7 @@ class EditorWindow(object):
         self.text.event_add('<<set-line-and-column>>', '<KeyRelease>', '<ButtonRelease>')
         self.text.after_idle(self.set_line_and_column)
 
-    def set_line_and_column(self, event = None):
+    def set_line_and_column(self, event=None):
         line, column = self.text.index(INSERT).split('.')
         self.status_bar.set_label('column', 'Col: %s' % column)
         self.status_bar.set_label('line', 'Ln: %s' % line)
@@ -406,12 +405,11 @@ class EditorWindow(object):
             label, eventname = item[0], item[1]
             if label is not None:
 
-                def command(text = self.text, eventname = eventname):
+                def command(text=self.text, eventname=eventname):
                     text.event_generate(eventname)
 
                 rmenu.add_command(label=label, command=command)
-            else:
-                rmenu.add_separator()
+            rmenu.add_separator()
 
         self.rmenu = rmenu
         return
@@ -438,20 +436,20 @@ class EditorWindow(object):
 
         return 'normal'
 
-    def about_dialog(self, event = None):
+    def about_dialog(self, event=None):
         aboutDialog.AboutDialog(self.top, 'About IDLE')
 
-    def config_dialog(self, event = None):
+    def config_dialog(self, event=None):
         configDialog.ConfigDialog(self.top, 'Settings')
 
-    def help_dialog(self, event = None):
+    def help_dialog(self, event=None):
         if self.root:
             parent = self.root
         else:
             parent = self.top
         help.show_idlehelp(parent)
 
-    def python_docs(self, event = None):
+    def python_docs(self, event=None):
         if sys.platform[:3] == 'win':
             try:
                 os.startfile(self.help_url)
@@ -460,30 +458,25 @@ class EditorWindow(object):
 
         else:
             webbrowser.open(self.help_url)
-        return 'break'
 
     def cut(self, event):
         self.text.event_generate('<<Cut>>')
-        return 'break'
 
     def copy(self, event):
         if not self.text.tag_ranges('sel'):
             return
         self.text.event_generate('<<Copy>>')
-        return 'break'
 
     def paste(self, event):
         self.text.event_generate('<<Paste>>')
         self.text.see('insert')
-        return 'break'
 
-    def select_all(self, event = None):
+    def select_all(self, event=None):
         self.text.tag_add('sel', '1.0', 'end-1c')
         self.text.mark_set('insert', '1.0')
         self.text.see('insert')
-        return 'break'
 
-    def remove_selection(self, event = None):
+    def remove_selection(self, event=None):
         self.text.tag_remove('sel', '1.0', 'end')
         self.text.see('insert')
 
@@ -504,31 +497,24 @@ class EditorWindow(object):
 
     def del_word_left(self, event):
         self.text.event_generate('<Meta-Delete>')
-        return 'break'
 
     def del_word_right(self, event):
         self.text.event_generate('<Meta-d>')
-        return 'break'
 
     def find_event(self, event):
         SearchDialog.find(self.text)
-        return 'break'
 
     def find_again_event(self, event):
         SearchDialog.find_again(self.text)
-        return 'break'
 
     def find_selection_event(self, event):
         SearchDialog.find_selection(self.text)
-        return 'break'
 
     def find_in_files_event(self, event):
         GrepDialog.grep(self.text, self.io, self.flist)
-        return 'break'
 
     def replace_event(self, event):
         ReplaceDialog.replace(self.text)
-        return 'break'
 
     def goto_line_event(self, event):
         text = self.text
@@ -543,7 +529,7 @@ class EditorWindow(object):
             text.see('insert')
             return
 
-    def open_module(self, event = None):
+    def open_module(self, event=None):
         try:
             name = self.text.get('sel.first', 'sel.last')
         except TclError:
@@ -573,7 +559,7 @@ class EditorWindow(object):
             self.io.loadfile(file_path)
         return file_path
 
-    def open_class_browser(self, event = None):
+    def open_class_browser(self, event=None):
         filename = self.io.filename
         if not (self.__class__.__name__ == 'PyShellEditorWindow' and filename):
             filename = self.open_module()
@@ -585,7 +571,7 @@ class EditorWindow(object):
         ClassBrowser.ClassBrowser(self.flist, base, [head])
         return
 
-    def open_path_browser(self, event = None):
+    def open_path_browser(self, event=None):
         from idlelib import PathBrowser
         PathBrowser.PathBrowser(self.flist)
 
@@ -728,7 +714,7 @@ class EditorWindow(object):
 
     def __extra_help_callback(self, helpfile):
 
-        def display_extra_help(helpfile = helpfile):
+        def display_extra_help(helpfile=helpfile):
             if not helpfile.startswith(('www', 'http')):
                 helpfile = os.path.normpath(helpfile)
             if sys.platform[:3] == 'win':
@@ -742,7 +728,7 @@ class EditorWindow(object):
 
         return display_extra_help
 
-    def update_recent_files_list(self, new_file = None):
+    def update_recent_files_list(self, new_file=None):
         rf_list = []
         if os.path.exists(self.recent_files_path):
             with open(self.recent_files_path, 'r') as rf_list_file:
@@ -779,7 +765,7 @@ class EditorWindow(object):
 
     def __recent_file_callback(self, file_name):
 
-        def open_recent_file(fn_closure = file_name):
+        def open_recent_file(fn_closure=file_name):
             self.io.open(editFile=fn_closure)
 
         return open_recent_file
@@ -825,7 +811,7 @@ class EditorWindow(object):
     def center_insert_event(self, event):
         self.center()
 
-    def center(self, mark = 'insert'):
+    def center(self, mark='insert'):
         text = self.text
         top, bot = self.getwindowlines()
         lineno = self.getlineno(mark)
@@ -842,7 +828,7 @@ class EditorWindow(object):
             bot = top + height - 1
         return (top, bot)
 
-    def getlineno(self, mark = 'insert'):
+    def getlineno(self, mark='insert'):
         text = self.text
         return int(float(text.index(mark)))
 
@@ -940,7 +926,7 @@ class EditorWindow(object):
                 if hasattr(ins, methodname):
                     self.text.bind(vevent, getattr(ins, methodname))
 
-    def apply_bindings(self, keydefs = None):
+    def apply_bindings(self, keydefs=None):
         if keydefs is None:
             keydefs = self.Bindings.default_keydefs
         text = self.text
@@ -951,7 +937,7 @@ class EditorWindow(object):
 
         return
 
-    def fill_menus(self, menudefs = None, keydefs = None):
+    def fill_menus(self, menudefs=None, keydefs=None):
         if menudefs is None:
             menudefs = self.Bindings.menudefs
         if keydefs is None:
@@ -965,22 +951,20 @@ class EditorWindow(object):
             for entry in entrylist:
                 if not entry:
                     menu.add_separator()
-                else:
-                    label, eventname = entry
-                    checkbutton = label[:1] == '!'
-                    if checkbutton:
-                        label = label[1:]
-                    underline, label = prepstr(label)
-                    accelerator = get_accelerator(keydefs, eventname)
+                label, eventname = entry
+                checkbutton = label[:1] == '!'
+                if checkbutton:
+                    label = label[1:]
+                underline, label = prepstr(label)
+                accelerator = get_accelerator(keydefs, eventname)
 
-                    def command(text = text, eventname = eventname):
-                        text.event_generate(eventname)
+                def command(text=text, eventname=eventname):
+                    text.event_generate(eventname)
 
-                    if checkbutton:
-                        var = self.get_var_obj(eventname, BooleanVar)
-                        menu.add_checkbutton(label=label, underline=underline, command=command, accelerator=accelerator, variable=var)
-                    else:
-                        menu.add_command(label=label, underline=underline, command=command, accelerator=accelerator)
+                if checkbutton:
+                    var = self.get_var_obj(eventname, BooleanVar)
+                    menu.add_checkbutton(label=label, underline=underline, command=command, accelerator=accelerator, variable=var)
+                menu.add_command(label=label, underline=underline, command=command, accelerator=accelerator)
 
         return
 
@@ -991,14 +975,14 @@ class EditorWindow(object):
             return value
         raise NameError, name
 
-    def setvar(self, name, value, vartype = None):
+    def setvar(self, name, value, vartype=None):
         var = self.get_var_obj(name, vartype)
         if var:
             var.set(value)
         else:
             raise NameError, name
 
-    def get_var_obj(self, name, vartype = None):
+    def get_var_obj(self, name, vartype=None):
         var = self.tkinter_vars.get(name)
         if not var and vartype:
             self.tkinter_vars[name] = var = vartype(self.text)
@@ -1030,7 +1014,7 @@ class EditorWindow(object):
             pixels = text.tk.call('font', 'measure', text['font'], '-displayof', text.master, 'n' * newtabwidth)
             text.configure(tabs=pixels)
 
-    def set_indentation_params(self, ispythonsource, guess = True):
+    def set_indentation_params(self, ispythonsource, guess=True):
         if guess and ispythonsource:
             i = self.guess_indent()
             if 2 <= i <= 8:
@@ -1039,227 +1023,45 @@ class EditorWindow(object):
                 self.usetabs = False
         self.set_tabwidth(self.tabwidth)
 
-    def smart_backspace_event--- This code section failed: ---
+    def smart_backspace_event(self, event):
+        text = self.text
+        first, last = self.get_selection_indices()
+        if first and last:
+            text.delete(first, last)
+            text.mark_set('insert', first)
+            return 'break'
+        chars = text.get('insert linestart', 'insert')
+        if chars == '':
+            if text.compare('insert', '>', '1.0'):
+                text.delete('insert-1c')
+            else:
+                text.bell()
+            return 'break'
+        if chars[-1] not in ' \t':
+            text.delete('insert-1c')
+            return 'break'
+        tabwidth = self.tabwidth
+        have = len(chars.expandtabs(tabwidth))
+        want = (have - 1) // self.indentwidth * self.indentwidth
+        if self.context_use_ps1:
+            last_line_of_prompt = sys.ps1.split('\n')[-1]
+        else:
+            last_line_of_prompt = ''
+        ncharsdeleted = 0
+        while 1:
+            if chars == last_line_of_prompt:
+                break
+            chars = chars[:-1]
+            ncharsdeleted = ncharsdeleted + 1
+            have = len(chars.expandtabs(tabwidth))
+            if have <= want or chars[-1] not in ' \t':
+                break
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'text'
-6	STORE_FAST        'text'
-
-9	LOAD_FAST         'self'
-12	LOAD_ATTR         'get_selection_indices'
-15	CALL_FUNCTION_0   None
-18	UNPACK_SEQUENCE_2 None
-21	STORE_FAST        'first'
-24	STORE_FAST        'last'
-
-27	LOAD_FAST         'first'
-30	POP_JUMP_IF_FALSE '75'
-33	LOAD_FAST         'last'
-36_0	COME_FROM         '30'
-36	POP_JUMP_IF_FALSE '75'
-
-39	LOAD_FAST         'text'
-42	LOAD_ATTR         'delete'
-45	LOAD_FAST         'first'
-48	LOAD_FAST         'last'
-51	CALL_FUNCTION_2   None
-54	POP_TOP           None
-
-55	LOAD_FAST         'text'
-58	LOAD_ATTR         'mark_set'
-61	LOAD_CONST        'insert'
-64	LOAD_FAST         'first'
-67	CALL_FUNCTION_2   None
-70	POP_TOP           None
-
-71	LOAD_CONST        'break'
-74	RETURN_END_IF     None
-
-75	LOAD_FAST         'text'
-78	LOAD_ATTR         'get'
-81	LOAD_CONST        'insert linestart'
-84	LOAD_CONST        'insert'
-87	CALL_FUNCTION_2   None
-90	STORE_FAST        'chars'
-
-93	LOAD_FAST         'chars'
-96	LOAD_CONST        ''
-99	COMPARE_OP        '=='
-102	POP_JUMP_IF_FALSE '156'
-
-105	LOAD_FAST         'text'
-108	LOAD_ATTR         'compare'
-111	LOAD_CONST        'insert'
-114	LOAD_CONST        '>'
-117	LOAD_CONST        '1.0'
-120	CALL_FUNCTION_3   None
-123	POP_JUMP_IF_FALSE '142'
-
-126	LOAD_FAST         'text'
-129	LOAD_ATTR         'delete'
-132	LOAD_CONST        'insert-1c'
-135	CALL_FUNCTION_1   None
-138	POP_TOP           None
-139	JUMP_FORWARD      '152'
-
-142	LOAD_FAST         'text'
-145	LOAD_ATTR         'bell'
-148	CALL_FUNCTION_0   None
-151	POP_TOP           None
-152_0	COME_FROM         '139'
-
-152	LOAD_CONST        'break'
-155	RETURN_END_IF     None
-
-156	LOAD_FAST         'chars'
-159	LOAD_CONST        -1
-162	BINARY_SUBSCR     None
-163	LOAD_CONST        ' \t'
-166	COMPARE_OP        'not in'
-169	POP_JUMP_IF_FALSE '189'
-
-172	LOAD_FAST         'text'
-175	LOAD_ATTR         'delete'
-178	LOAD_CONST        'insert-1c'
-181	CALL_FUNCTION_1   None
-184	POP_TOP           None
-
-185	LOAD_CONST        'break'
-188	RETURN_END_IF     None
-
-189	LOAD_FAST         'self'
-192	LOAD_ATTR         'tabwidth'
-195	STORE_FAST        'tabwidth'
-
-198	LOAD_GLOBAL       'len'
-201	LOAD_FAST         'chars'
-204	LOAD_ATTR         'expandtabs'
-207	LOAD_FAST         'tabwidth'
-210	CALL_FUNCTION_1   None
-213	CALL_FUNCTION_1   None
-216	STORE_FAST        'have'
-
-219	LOAD_FAST         'have'
-222	LOAD_CONST        1
-225	BINARY_SUBTRACT   None
-226	LOAD_FAST         'self'
-229	LOAD_ATTR         'indentwidth'
-232	BINARY_FLOOR_DIVIDE None
-233	LOAD_FAST         'self'
-236	LOAD_ATTR         'indentwidth'
-239	BINARY_MULTIPLY   None
-240	STORE_FAST        'want'
-
-243	LOAD_FAST         'self'
-246	LOAD_ATTR         'context_use_ps1'
-249	POP_JUMP_IF_FALSE '277'
-
-252	LOAD_GLOBAL       'sys'
-255	LOAD_ATTR         'ps1'
-258	LOAD_ATTR         'split'
-261	LOAD_CONST        '\n'
-264	CALL_FUNCTION_1   None
-267	LOAD_CONST        -1
-270	BINARY_SUBSCR     None
-271	STORE_FAST        'last_line_of_prompt'
-274	JUMP_FORWARD      '283'
-
-277	LOAD_CONST        ''
-280	STORE_FAST        'last_line_of_prompt'
-283_0	COME_FROM         '274'
-
-283	LOAD_CONST        0
-286	STORE_FAST        'ncharsdeleted'
-
-289	SETUP_LOOP        '385'
-
-292	LOAD_FAST         'chars'
-295	LOAD_FAST         'last_line_of_prompt'
-298	COMPARE_OP        '=='
-301	POP_JUMP_IF_FALSE '308'
-
-304	BREAK_LOOP        None
-305	JUMP_FORWARD      '308'
-308_0	COME_FROM         '305'
-
-308	LOAD_FAST         'chars'
-311	LOAD_CONST        -1
-314	SLICE+2           None
-315	STORE_FAST        'chars'
-
-318	LOAD_FAST         'ncharsdeleted'
-321	LOAD_CONST        1
-324	BINARY_ADD        None
-325	STORE_FAST        'ncharsdeleted'
-
-328	LOAD_GLOBAL       'len'
-331	LOAD_FAST         'chars'
-334	LOAD_ATTR         'expandtabs'
-337	LOAD_FAST         'tabwidth'
-340	CALL_FUNCTION_1   None
-343	CALL_FUNCTION_1   None
-346	STORE_FAST        'have'
-
-349	LOAD_FAST         'have'
-352	LOAD_FAST         'want'
-355	COMPARE_OP        '<='
-358	POP_JUMP_IF_TRUE  '377'
-361	LOAD_FAST         'chars'
-364	LOAD_CONST        -1
-367	BINARY_SUBSCR     None
-368	LOAD_CONST        ' \t'
-371	COMPARE_OP        'not in'
-374_0	COME_FROM         '358'
-374	POP_JUMP_IF_FALSE '292'
-
-377	BREAK_LOOP        None
-378	JUMP_BACK         '292'
-381	JUMP_BACK         '292'
-384	POP_BLOCK         None
-385_0	COME_FROM         '289'
-
-385	LOAD_FAST         'text'
-388	LOAD_ATTR         'undo_block_start'
-391	CALL_FUNCTION_0   None
-394	POP_TOP           None
-
-395	LOAD_FAST         'text'
-398	LOAD_ATTR         'delete'
-401	LOAD_CONST        'insert-%dc'
-404	LOAD_FAST         'ncharsdeleted'
-407	BINARY_MODULO     None
-408	LOAD_CONST        'insert'
-411	CALL_FUNCTION_2   None
-414	POP_TOP           None
-
-415	LOAD_FAST         'have'
-418	LOAD_FAST         'want'
-421	COMPARE_OP        '<'
-424	POP_JUMP_IF_FALSE '454'
-
-427	LOAD_FAST         'text'
-430	LOAD_ATTR         'insert'
-433	LOAD_CONST        'insert'
-436	LOAD_CONST        ' '
-439	LOAD_FAST         'want'
-442	LOAD_FAST         'have'
-445	BINARY_SUBTRACT   None
-446	BINARY_MULTIPLY   None
-447	CALL_FUNCTION_2   None
-450	POP_TOP           None
-451	JUMP_FORWARD      '454'
-454_0	COME_FROM         '451'
-
-454	LOAD_FAST         'text'
-457	LOAD_ATTR         'undo_block_stop'
-460	CALL_FUNCTION_0   None
-463	POP_TOP           None
-
-464	LOAD_CONST        'break'
-467	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 384
+        text.undo_block_start()
+        text.delete('insert-%dc' % ncharsdeleted, 'insert')
+        if have < want:
+            text.insert('insert', ' ' * (want - have))
+        text.undo_block_stop()
 
     def smart_indent_event(self, event):
         text = self.text
@@ -1368,7 +1170,7 @@ Syntax error at or near `POP_BLOCK' token at offset 384
 
     def _build_char_in_string_func(self, startindex):
 
-        def inner(offset, _startindex = startindex, _icis = self.is_char_in_string):
+        def inner(offset, _startindex=startindex, _icis=self.is_char_in_string):
             return _icis(_startindex + '+%dc' % offset)
 
         return inner
@@ -1383,7 +1185,6 @@ Syntax error at or near `POP_BLOCK' token at offset 384
                 lines[pos] = self._make_blanks(effective) + line[raw:]
 
         self.set_region(head, tail, chars, lines)
-        return 'break'
 
     def dedent_region_event(self, event):
         head, tail, chars, lines = self.get_region()
@@ -1395,7 +1196,6 @@ Syntax error at or near `POP_BLOCK' token at offset 384
                 lines[pos] = self._make_blanks(effective) + line[raw:]
 
         self.set_region(head, tail, chars, lines)
-        return 'break'
 
     def comment_region_event(self, event):
         head, tail, chars, lines = self.get_region()
@@ -1451,13 +1251,11 @@ Syntax error at or near `POP_BLOCK' token at offset 384
         if self.askyesno('Toggle tabs', 'Turn tabs ' + ('on', 'off')[self.usetabs] + '?\nIndent width ' + ('will be', 'remains at')[self.usetabs] + ' 8.' + '\n Note: a tab is always 8 columns', parent=self.text):
             self.usetabs = not self.usetabs
             self.indentwidth = 8
-        return 'break'
 
     def change_indentwidth_event(self, event):
         new = self.askinteger('Indent width', 'New indent width (2-16)\n(Always use 8 when using tabs)', parent=self.text, initialvalue=self.indentwidth, minvalue=2, maxvalue=16)
         if new and new != self.indentwidth and not self.usetabs:
             self.indentwidth = new
-        return 'break'
 
     def get_region(self):
         text = self.text
@@ -1528,11 +1326,10 @@ def classifyws(s, tabwidth):
         if ch == ' ':
             raw = raw + 1
             effective = effective + 1
-        elif ch == '\t':
+        if ch == '\t':
             raw = raw + 1
             effective = (effective // tabwidth + 1) * tabwidth
-        else:
-            break
+        break
 
     return (raw, effective)
 
@@ -1555,11 +1352,9 @@ class IndentSearcher(object):
             return ''
         i = self.i = self.i + 1
         mark = repr(i) + '.0'
-        if self.text.compare(mark, '>=', 'end'):
-            return ''
-        return self.text.get(mark, mark + ' lineend+1c')
+        return '' if self.text.compare(mark, '>=', 'end') else self.text.get(mark, mark + ' lineend+1c')
 
-    def tokeneater(self, type, token, start, end, line, INDENT = _tokenize.INDENT, NAME = _tokenize.NAME, OPENERS = ('class', 'def', 'for', 'if', 'try', 'while')):
+    def tokeneater(self, type, token, start, end, line, INDENT=_tokenize.INDENT, NAME=_tokenize.NAME, OPENERS=('class', 'def', 'for', 'if', 'try', 'while')):
         if self.finished:
             pass
         elif type == NAME and token in OPENERS:
@@ -1572,9 +1367,11 @@ class IndentSearcher(object):
         save_tabsize = _tokenize.tabsize
         _tokenize.tabsize = self.tabwidth
         try:
-            _tokenize.tokenize(self.readline, self.tokeneater)
-        except (_tokenize.TokenError, SyntaxError):
-            pass
+            try:
+                _tokenize.tokenize(self.readline, self.tokeneater)
+            except (_tokenize.TokenError, SyntaxError):
+                pass
+
         finally:
             _tokenize.tabsize = save_tabsize
 

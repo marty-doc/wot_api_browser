@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/xml/dom/expatbuilder.py
 from xml.dom import xmlbuilder, minidom, Node
 from xml.dom import EMPTY_NAMESPACE, EMPTY_PREFIX, XMLNS_NAMESPACE
@@ -26,7 +27,7 @@ _typeinfo_map = {'CDATA': minidom.TypeInfo(None, 'cdata'),
 class ElementInfo(object):
     __slots__ = ('_attr_info', '_model', 'tagName')
 
-    def __init__(self, tagName, model = None):
+    def __init__(self, tagName, model=None):
         self.tagName = tagName
         self._attr_info = []
         self._model = model
@@ -100,7 +101,7 @@ def _parse_ns_name(builder, name):
 
 class ExpatBuilder():
 
-    def __init__(self, options = None):
+    def __init__(self, options=None):
         if options is None:
             options = xmlbuilder.Options()
         self._options = options
@@ -154,102 +155,27 @@ class ExpatBuilder():
         parser.ElementDeclHandler = self.element_decl_handler
         parser.AttlistDeclHandler = self.attlist_decl_handler
 
-    def parseFile--- This code section failed: ---
+    def parseFile(self, file):
+        parser = self.getParser()
+        first_buffer = True
+        try:
+            while 1:
+                buffer = file.read(16384)
+                if not buffer:
+                    break
+                parser.Parse(buffer, 0)
+                if first_buffer and self.document.documentElement:
+                    self._setup_subset(buffer)
+                first_buffer = False
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'getParser'
-6	CALL_FUNCTION_0   None
-9	STORE_FAST        'parser'
+            parser.Parse('', True)
+        except ParseEscape:
+            pass
 
-12	LOAD_GLOBAL       'True'
-15	STORE_FAST        'first_buffer'
-
-18	SETUP_EXCEPT      '129'
-
-21	SETUP_LOOP        '109'
-
-24	LOAD_FAST         'file'
-27	LOAD_ATTR         'read'
-30	LOAD_CONST        16384
-33	CALL_FUNCTION_1   None
-36	STORE_FAST        'buffer'
-
-39	LOAD_FAST         'buffer'
-42	POP_JUMP_IF_TRUE  '49'
-
-45	BREAK_LOOP        None
-46	JUMP_FORWARD      '49'
-49_0	COME_FROM         '46'
-
-49	LOAD_FAST         'parser'
-52	LOAD_ATTR         'Parse'
-55	LOAD_FAST         'buffer'
-58	LOAD_CONST        0
-61	CALL_FUNCTION_2   None
-64	POP_TOP           None
-
-65	LOAD_FAST         'first_buffer'
-68	POP_JUMP_IF_FALSE '99'
-71	LOAD_FAST         'self'
-74	LOAD_ATTR         'document'
-77	LOAD_ATTR         'documentElement'
-80_0	COME_FROM         '68'
-80	POP_JUMP_IF_FALSE '99'
-
-83	LOAD_FAST         'self'
-86	LOAD_ATTR         '_setup_subset'
-89	LOAD_FAST         'buffer'
-92	CALL_FUNCTION_1   None
-95	POP_TOP           None
-96	JUMP_FORWARD      '99'
-99_0	COME_FROM         '96'
-
-99	LOAD_GLOBAL       'False'
-102	STORE_FAST        'first_buffer'
-105	JUMP_BACK         '24'
-108	POP_BLOCK         None
-109_0	COME_FROM         '21'
-
-109	LOAD_FAST         'parser'
-112	LOAD_ATTR         'Parse'
-115	LOAD_CONST        ''
-118	LOAD_GLOBAL       'True'
-121	CALL_FUNCTION_2   None
-124	POP_TOP           None
-125	POP_BLOCK         None
-126	JUMP_FORWARD      '146'
-129_0	COME_FROM         '18'
-
-129	DUP_TOP           None
-130	LOAD_GLOBAL       'ParseEscape'
-133	COMPARE_OP        'exception match'
-136	POP_JUMP_IF_FALSE '145'
-139	POP_TOP           None
-140	POP_TOP           None
-141	POP_TOP           None
-
-142	JUMP_FORWARD      '146'
-145	END_FINALLY       None
-146_0	COME_FROM         '126'
-146_1	COME_FROM         '145'
-
-146	LOAD_FAST         'self'
-149	LOAD_ATTR         'document'
-152	STORE_FAST        'doc'
-
-155	LOAD_FAST         'self'
-158	LOAD_ATTR         'reset'
-161	CALL_FUNCTION_0   None
-164	POP_TOP           None
-
-165	LOAD_CONST        None
-168	LOAD_FAST         'self'
-171	STORE_ATTR        '_parser'
-
-174	LOAD_FAST         'doc'
-177	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 108
+        doc = self.document
+        self.reset()
+        self._parser = None
+        return doc
 
     def parseString(self, string):
         parser = self.getParser()
@@ -374,7 +300,7 @@ Syntax error at or near `POP_BLOCK' token at offset 108
         self._cdata_continue = False
 
     def external_entity_ref_handler(self, context, base, systemId, publicId):
-        return 1
+        pass
 
     def first_element_handler(self, name, attributes):
         if self._filter is None and not self._elem_info:
@@ -591,7 +517,7 @@ _FRAGMENT_BUILDER_TEMPLATE = '<!DOCTYPE wrapper\n  %%s [\n  <!ENTITY fragment-bu
 
 class FragmentBuilder(ExpatBuilder):
 
-    def __init__(self, context, options = None):
+    def __init__(self, context, options=None):
         if context.nodeType == DOCUMENT_NODE:
             self.originalDocument = context
             self.context = context
@@ -644,8 +570,7 @@ class FragmentBuilder(ExpatBuilder):
                 s = '%s<!NOTATION %s' % (s, notation.nodeName)
                 if notation.publicId:
                     s = '%s PUBLIC "%s"\n             "%s">' % (s, notation.publicId, notation.systemId)
-                else:
-                    s = '%s SYSTEM "%s">' % (s, notation.systemId)
+                s = '%s SYSTEM "%s">' % (s, notation.systemId)
 
             for i in range(doctype.entities.length):
                 entity = doctype.entities.item(i)
@@ -665,7 +590,7 @@ class FragmentBuilder(ExpatBuilder):
         return s
 
     def _getNSattrs(self):
-        return ''
+        pass
 
     def external_entity_ref_handler(self, context, base, systemId, publicId):
         if systemId == _FRAGMENT_BUILDER_INTERNAL_SYSTEM_ID:
@@ -786,8 +711,7 @@ class FragmentBuilderNS(Namespaces, FragmentBuilder):
                         declname = 'xmlns'
                     if attrs:
                         attrs = "%s\n    %s='%s'" % (attrs, declname, uri)
-                    else:
-                        attrs = " %s='%s'" % (declname, uri)
+                    attrs = " %s='%s'" % (declname, uri)
 
             context = context.parentNode
 
@@ -838,7 +762,7 @@ class InternalSubsetExtractor(ExpatBuilder):
         raise ParseEscape()
 
 
-def parse(file, namespaces = True):
+def parse(file, namespaces=True):
     if namespaces:
         builder = ExpatBuilderNS()
     else:
@@ -855,7 +779,7 @@ def parse(file, namespaces = True):
     return result
 
 
-def parseString(string, namespaces = True):
+def parseString(string, namespaces=True):
     if namespaces:
         builder = ExpatBuilderNS()
     else:
@@ -863,7 +787,7 @@ def parseString(string, namespaces = True):
     return builder.parseString(string)
 
 
-def parseFragment(file, context, namespaces = True):
+def parseFragment(file, context, namespaces=True):
     if namespaces:
         builder = FragmentBuilderNS(context)
     else:
@@ -880,7 +804,7 @@ def parseFragment(file, context, namespaces = True):
     return result
 
 
-def parseFragmentString(string, context, namespaces = True):
+def parseFragmentString(string, context, namespaces=True):
     if namespaces:
         builder = FragmentBuilderNS(context)
     else:

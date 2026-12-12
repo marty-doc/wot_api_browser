@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/xdrlib.py
 import struct
 try:
@@ -219,58 +220,18 @@ class Unpacker:
     unpack_opaque = unpack_string
     unpack_bytes = unpack_string
 
-    def unpack_list--- This code section failed: ---
+    def unpack_list(self, unpack_item):
+        list = []
+        while 1:
+            x = self.unpack_uint()
+            if x == 0:
+                break
+            if x != 1:
+                raise ConversionError, '0 or 1 expected, got %r' % (x,)
+            item = unpack_item()
+            list.append(item)
 
-0	BUILD_LIST_0      None
-3	STORE_FAST        'list'
-
-6	SETUP_LOOP        '94'
-
-9	LOAD_FAST         'self'
-12	LOAD_ATTR         'unpack_uint'
-15	CALL_FUNCTION_0   None
-18	STORE_FAST        'x'
-
-21	LOAD_FAST         'x'
-24	LOAD_CONST        0
-27	COMPARE_OP        '=='
-30	POP_JUMP_IF_FALSE '37'
-33	BREAK_LOOP        None
-34	JUMP_FORWARD      '37'
-37_0	COME_FROM         '34'
-
-37	LOAD_FAST         'x'
-40	LOAD_CONST        1
-43	COMPARE_OP        '!='
-46	POP_JUMP_IF_FALSE '68'
-
-49	LOAD_GLOBAL       'ConversionError'
-52	LOAD_CONST        '0 or 1 expected, got %r'
-55	LOAD_FAST         'x'
-58	BUILD_TUPLE_1     None
-61	BINARY_MODULO     None
-62	RAISE_VARARGS_2   None
-65	JUMP_FORWARD      '68'
-68_0	COME_FROM         '65'
-
-68	LOAD_FAST         'unpack_item'
-71	CALL_FUNCTION_0   None
-74	STORE_FAST        'item'
-
-77	LOAD_FAST         'list'
-80	LOAD_ATTR         'append'
-83	LOAD_FAST         'item'
-86	CALL_FUNCTION_1   None
-89	POP_TOP           None
-90	JUMP_BACK         '9'
-93	POP_BLOCK         None
-94_0	COME_FROM         '6'
-
-94	LOAD_FAST         'list'
-97	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 93
+        return list
 
     def unpack_farray(self, n, unpack_item):
         list = []

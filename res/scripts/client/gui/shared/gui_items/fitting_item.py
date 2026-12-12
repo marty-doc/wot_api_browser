@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/client/gui/shared/gui_items/fitting_item.py
 from __future__ import absolute_import
 import typing
@@ -55,7 +56,7 @@ class RentalInfoProvider(_RentalInfoProvider):
     seasonsController = dependency.descriptor(ISeasonsController)
 
     @staticmethod
-    def __new__(cls, additionalData = None, time = 0, battles = 0, wins = 0, seasonRent = None, isRented = False, *args, **kwargs):
+    def __new__(cls, additionalData=None, time=0, battles=0, wins=0, seasonRent=None, isRented=False, *args, **kwargs):
         additionalData = additionalData or {}
         seasonRent = seasonRent or {}
         isRented = isRented or False
@@ -116,89 +117,10 @@ class RentalInfoProvider(_RentalInfoProvider):
             return float(time_utils.getTimeDeltaFromNow(time_utils.makeLocalServerTime(expiryTime)))
         return float('inf')
 
-    def getExpiryState--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'anyExpires'
-6	POP_JUMP_IF_FALSE '108'
-
-9	LOAD_FAST         'self'
-12	LOAD_ATTR         'rentExpiryTime'
-15	LOAD_GLOBAL       'float'
-18	LOAD_CONST        'inf'
-21	CALL_FUNCTION_1   None
-24	COMPARE_OP        '!='
-27	POP_JUMP_IF_FALSE '48'
-30	LOAD_FAST         'self'
-33	LOAD_ATTR         'getTimeLeft'
-36	CALL_FUNCTION_0   None
-39	LOAD_CONST        0
-42	COMPARE_OP        '<='
-45_0	COME_FROM         '27'
-45	JUMP_IF_TRUE_OR_POP '107'
-48	LOAD_FAST         'self'
-51	LOAD_ATTR         'battlesLeft'
-54	LOAD_CONST        0
-57	COMPARE_OP        '<='
-60	JUMP_IF_TRUE_OR_POP '107'
-
-63	LOAD_FAST         'self'
-66	LOAD_ATTR         'winsLeft'
-69	LOAD_CONST        0
-72	COMPARE_OP        '<='
-75	JUMP_IF_TRUE_OR_POP '107'
-78	LOAD_FAST         'self'
-81	LOAD_ATTR         'seasonRent'
-84	BUILD_MAP         None
-87	COMPARE_OP        '!='
-90	POP_JUMP_IF_FALSE '104'
-93	LOAD_FAST         'self'
-96	LOAD_ATTR         'getActiveSeasonRent'
-99	CALL_FUNCTION_0   None
-102	UNARY_NOT         None
-103	RETURN_END_IF     None
-104	LOAD_GLOBAL       'False'
-107_0	COME_FROM         '45'
-107_1	COME_FROM         '60'
-107_2	COME_FROM         '75'
-107	RETURN_END_IF     None
-
-108	LOAD_FAST         'self'
-111	LOAD_ATTR         'rentExpiryTime'
-114	LOAD_GLOBAL       'float'
-117	LOAD_CONST        'inf'
-120	CALL_FUNCTION_1   None
-123	COMPARE_OP        '!='
-126	JUMP_IF_FALSE_OR_POP '187'
-129	LOAD_FAST         'self'
-132	LOAD_ATTR         'battlesLeft'
-135	LOAD_CONST        0
-138	COMPARE_OP        '<='
-141	JUMP_IF_FALSE_OR_POP '187'
-
-144	LOAD_FAST         'self'
-147	LOAD_ATTR         'winsLeft'
-150	LOAD_CONST        0
-153	COMPARE_OP        '<='
-156	JUMP_IF_FALSE_OR_POP '187'
-159	LOAD_FAST         'self'
-162	LOAD_ATTR         'getTimeLeft'
-165	CALL_FUNCTION_0   None
-168	LOAD_CONST        0
-171	COMPARE_OP        '<='
-174	JUMP_IF_FALSE_OR_POP '187'
-177	LOAD_FAST         'self'
-180	LOAD_ATTR         'getActiveSeasonRent'
-183	CALL_FUNCTION_0   None
-186	UNARY_NOT         None
-187_0	COME_FROM         '126'
-187_1	COME_FROM         '141'
-187_2	COME_FROM         '156'
-187_3	COME_FROM         '174'
-187	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `RETURN_END_IF' token at offset 103
+    def getExpiryState(self):
+        if self.anyExpires:
+            return self.rentExpiryTime != float('inf') and self.getTimeLeft() <= 0 or (self.battlesLeft <= 0 or (self.winsLeft <= 0 or (not self.getActiveSeasonRent() if self.seasonRent != {} else False)))
+        return self.rentExpiryTime != float('inf') and self.battlesLeft <= 0 and self.winsLeft <= 0 and self.getTimeLeft() <= 0 and not self.getActiveSeasonRent()
 
     def getRentalPeriodInCycles(self):
         activeSeasonRentInfo = self.getActiveSeasonRent()
@@ -250,7 +172,6 @@ Syntax error at or near `RETURN_END_IF' token at offset 103
             if lastFutureCycleRent:
                 return lastFutureCycleRent.expiryTime
             return activeSeasonRent.expiryTime
-        return 0
 
 
 class FittingItem(GUIItem):
@@ -263,7 +184,7 @@ class FittingItem(GUIItem):
 
     _MECHANICS_FACTORY = tuple()
 
-    def __init__(self, intCompactDescr, proxy = None, isBoughtForAltPrice = False, strCD = None):
+    def __init__(self, intCompactDescr, proxy=None, isBoughtForAltPrice=False, strCD=None):
         super(FittingItem, self).__init__(intCD=HasIntCD(intCompactDescr), strCD=strCD)
         self._isBoughtForAltPrice = isBoughtForAltPrice
         self._rentInfo = RentalInfoProvider(None, None, None, None, None, None)
@@ -301,10 +222,7 @@ class FittingItem(GUIItem):
         return
 
     def __eq__(self, other):
-        if other is None:
-            return False
-        else:
-            return self.intCD == other.intCD
+        return False if other is None else self.intCD == other.intCD
 
     def __ne__(self, other):
         return not self == other
@@ -411,7 +329,7 @@ class FittingItem(GUIItem):
 
     @property
     def rentLeftTime(self):
-        return 0
+        pass
 
     def isPreviewAllowed(self):
         return False
@@ -460,19 +378,17 @@ class FittingItem(GUIItem):
     def isInInventory(self):
         return self.inventoryCount > 0
 
-    def getShortInfo(self, vehicle = None, expanded = False):
-        if not GUI_SETTINGS.technicalInfo:
-            return ''
-        return self._getShortInfo(vehicle, expanded)
+    def getShortInfo(self, vehicle=None, expanded=False):
+        return '' if not GUI_SETTINGS.technicalInfo else self._getShortInfo(vehicle, expanded)
 
-    def getParams(self, vehicle = None):
+    def getParams(self, vehicle=None):
         return dict(params_helper.get(self, vehicle.descriptor if vehicle is not None else None))
 
-    def getRentPackage(self, rentID = None):
+    def getRentPackage(self, rentID=None):
         return None
 
     def getGUIEmblemID(self):
-        return 'notFound'
+        pass
 
     @property
     def icon(self):
@@ -480,7 +396,7 @@ class FittingItem(GUIItem):
          'subtype': '',
          'unicName': self.name.replace(':', '-')}
 
-    def getExtraIconInfo(self, _ = None):
+    def getExtraIconInfo(self, _=None):
         return None
 
     @property
@@ -489,13 +405,13 @@ class FittingItem(GUIItem):
          'subtype': 'small/',
          'unicName': self.name.replace(':', '-')}
 
-    def getBonusIcon(self, size = 'small'):
+    def getBonusIcon(self, size='small'):
         return self.icon
 
     def getShopIcon(self, size):
-        return ''
+        pass
 
-    def getBuyPrice(self, preferred = True):
+    def getBuyPrice(self, preferred=True):
         if self.buyPrices.hasAltPrice():
             if preferred:
                 if self.isBoughtForAltPrice:
@@ -504,34 +420,34 @@ class FittingItem(GUIItem):
                 return self.buyPrices.itemAltPrice
         return self.buyPrices.itemPrice
 
-    def getSellPrice(self, preferred = True):
+    def getSellPrice(self, preferred=True):
         return self.sellPrices.itemPrice
 
-    def getHighlightType(self, vehicle = None):
+    def getHighlightType(self, vehicle=None):
         return SLOT_HIGHLIGHT_TYPES.NO_HIGHLIGHT
 
-    def getBigHighlightType(self, vehicle = None):
+    def getBigHighlightType(self, vehicle=None):
         return _BIG_HIGHLIGHT_TYPES_MAP[self.getHighlightType(vehicle)]
 
-    def getOverlayType(self, vehicle = None):
+    def getOverlayType(self, vehicle=None):
         return self.getHighlightType(vehicle)
 
-    def getBigOverlayType(self, vehicle = None):
+    def getBigOverlayType(self, vehicle=None):
         return _BIG_HIGHLIGHT_TYPES_MAP[self.getOverlayType(vehicle)]
 
-    def getMechanics(self, vehDescr = None, withOverrides = False):
+    def getMechanics(self, vehDescr=None, withOverrides=False):
         return chain.from_iterable((factory.getMechanics(self, vehDescr, withOverrides=withOverrides) for factory in self._MECHANICS_FACTORY))
 
-    def isInstalled(self, vehicle, slotIdx = None):
+    def isInstalled(self, vehicle, slotIdx=None):
         return False
 
-    def isInSetup(self, vehicle, setupIndex = None, slotIdx = None):
+    def isInSetup(self, vehicle, setupIndex=None, slotIdx=None):
         return False
 
     def isInOtherLayout(self, vehicle):
         return False
 
-    def mayInstall(self, vehicle, slotIdx = None):
+    def mayInstall(self, vehicle, slotIdx=None):
         optDevicesLayouts = None
         if vehicle.optDevices.setupLayouts.capacity > 1:
             optDevicesLayouts = []
@@ -560,9 +476,7 @@ class FittingItem(GUIItem):
             mayPurchase, reason = self.mayPurchase(money)
         if mayRent or mayPurchase:
             return (True, GUI_ITEM_ECONOMY_CODE.UNDEFINED)
-        if self.isRentable and not mayRent:
-            return (mayRent, rentReason)
-        return (mayPurchase, reason)
+        return (mayRent, rentReason) if self.isRentable and not mayRent else (mayPurchase, reason)
 
     def mayPurchaseWithExchange(self, money, exchangeRate):
         canBuy, reason = self.mayPurchase(money)
@@ -579,9 +493,7 @@ class FittingItem(GUIItem):
         canRent, _ = self.mayRent(money)
         if canRent:
             return True
-        if self.isRestoreAvailable() and self.mayRestoreWithExchange(money, proxy.defaults.exchangeRate):
-            return True
-        return self.mayPurchaseWithExchange(money, proxy.exchangeRate)
+        return True if self.isRestoreAvailable() and self.mayRestoreWithExchange(money, proxy.defaults.exchangeRate) else self.mayPurchaseWithExchange(money, proxy.exchangeRate)
 
     def mayPurchase(self, money):
         buyPrice = self.getBuyPrice(preferred=True).price
@@ -597,12 +509,10 @@ class FittingItem(GUIItem):
     def getTarget(self, vehicle):
         if self.isInstalled(vehicle):
             return self.TARGETS.CURRENT
-        if self.isInInventory:
-            return self.TARGETS.IN_INVENTORY
-        return self.TARGETS.OTHER
+        return self.TARGETS.IN_INVENTORY if self.isInInventory else self.TARGETS.OTHER
 
     def getConflictedEquipments(self, vehicle):
-        return ()
+        pass
 
     def getInstalledVehicles(self, vehicles):
         return set()
@@ -620,9 +530,7 @@ class FittingItem(GUIItem):
          GUI_ITEM_TYPE.BATTLE_BOOSTER,
          GUI_ITEM_TYPE.CREW_BOOKS) and not self.isUnlocked and not self.isCollectible:
             return (False, GUI_ITEM_ECONOMY_CODE.UNLOCK_ERROR)
-        if self.isHidden:
-            return (False, GUI_ITEM_ECONOMY_CODE.ITEM_IS_HIDDEN)
-        return self._isEnoughMoney(price, money)
+        return (False, GUI_ITEM_ECONOMY_CODE.ITEM_IS_HIDDEN) if self.isHidden else self._isEnoughMoney(price, money)
 
     @classmethod
     def _isEnoughMoney(cls, price, money):
@@ -635,12 +543,12 @@ class FittingItem(GUIItem):
         return (True, GUI_ITEM_ECONOMY_CODE.UNDEFINED)
 
     def _sortByType(self, other):
-        return 0
+        pass
 
     def _getDescriptor(self):
         return vehicles.getItemByCompactDescr(self.intCD)
 
-    def _getShortInfo(self, vehicle = None, expanded = False):
+    def _getShortInfo(self, vehicle=None, expanded=False):
         try:
             description = i18n.makeString(self._getShortInfoKey() + ('Full' if expanded else ''))
             vehicleDescr = vehicle.descriptor if vehicle is not None else None

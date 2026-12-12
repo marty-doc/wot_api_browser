@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/multiprocessing/forking.py
 import os
 import sys
@@ -86,7 +87,7 @@ if sys.platform != 'win32':
                 os._exit(code)
             return
 
-        def poll(self, flag = os.WNOHANG):
+        def poll(self, flag=os.WNOHANG):
             if self.returncode is None:
                 while True:
                     try:
@@ -105,83 +106,23 @@ if sys.platform != 'win32':
                         self.returncode = os.WEXITSTATUS(sts)
             return self.returncode
 
-        def wait--- This code section failed: ---
+        def wait(self, timeout=None):
+            if timeout is None:
+                return self.poll(0)
+            else:
+                deadline = time.time() + timeout
+                delay = 0.0005
+                while 1:
+                    res = self.poll()
+                    if res is not None:
+                        break
+                    remaining = deadline - time.time()
+                    if remaining <= 0:
+                        break
+                    delay = min(delay * 2, remaining, 0.05)
+                    time.sleep(delay)
 
-0	LOAD_FAST         'timeout'
-3	LOAD_CONST        None
-6	COMPARE_OP        'is'
-9	POP_JUMP_IF_FALSE '25'
-
-12	LOAD_FAST         'self'
-15	LOAD_ATTR         'poll'
-18	LOAD_CONST        0
-21	CALL_FUNCTION_1   None
-24	RETURN_END_IF     None
-
-25	LOAD_GLOBAL       'time'
-28	LOAD_ATTR         'time'
-31	CALL_FUNCTION_0   None
-34	LOAD_FAST         'timeout'
-37	BINARY_ADD        None
-38	STORE_FAST        'deadline'
-
-41	LOAD_CONST        0.0005
-44	STORE_FAST        'delay'
-
-47	SETUP_LOOP        '149'
-
-50	LOAD_FAST         'self'
-53	LOAD_ATTR         'poll'
-56	CALL_FUNCTION_0   None
-59	STORE_FAST        'res'
-
-62	LOAD_FAST         'res'
-65	LOAD_CONST        None
-68	COMPARE_OP        'is not'
-71	POP_JUMP_IF_FALSE '78'
-
-74	BREAK_LOOP        None
-75	JUMP_FORWARD      '78'
-78_0	COME_FROM         '75'
-
-78	LOAD_FAST         'deadline'
-81	LOAD_GLOBAL       'time'
-84	LOAD_ATTR         'time'
-87	CALL_FUNCTION_0   None
-90	BINARY_SUBTRACT   None
-91	STORE_FAST        'remaining'
-
-94	LOAD_FAST         'remaining'
-97	LOAD_CONST        0
-100	COMPARE_OP        '<='
-103	POP_JUMP_IF_FALSE '110'
-
-106	BREAK_LOOP        None
-107	JUMP_FORWARD      '110'
-110_0	COME_FROM         '107'
-
-110	LOAD_GLOBAL       'min'
-113	LOAD_FAST         'delay'
-116	LOAD_CONST        2
-119	BINARY_MULTIPLY   None
-120	LOAD_FAST         'remaining'
-123	LOAD_CONST        0.05
-126	CALL_FUNCTION_3   None
-129	STORE_FAST        'delay'
-
-132	LOAD_GLOBAL       'time'
-135	LOAD_ATTR         'sleep'
-138	LOAD_FAST         'delay'
-141	CALL_FUNCTION_1   None
-144	POP_TOP           None
-145	JUMP_BACK         '50'
-148	POP_BLOCK         None
-149_0	COME_FROM         '47'
-
-149	LOAD_FAST         'res'
-152	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 148
+                return res
 
         def terminate(self):
             if self.returncode is None:
@@ -207,7 +148,7 @@ else:
     from .util import Finalize
     from pickle import load, HIGHEST_PROTOCOL
 
-    def dump(obj, file, protocol = None):
+    def dump(obj, file, protocol=None):
         ForkingPickler(file, protocol).dump(obj)
 
 
@@ -226,7 +167,7 @@ else:
         _python_exe = exe
 
 
-    def duplicate(handle, target_process = None, inheritable = False):
+    def duplicate(handle, target_process=None, inheritable=False):
         if target_process is None:
             target_process = _subprocess.GetCurrentProcess()
         return _subprocess.DuplicateHandle(_subprocess.GetCurrentProcess(), handle, target_process, 0, inheritable, _subprocess.DUPLICATE_SAME_ACCESS).Detach()
@@ -267,7 +208,7 @@ else:
         def duplicate_for_child(handle):
             return duplicate(handle, Popen._tls.process_handle)
 
-        def wait(self, timeout = None):
+        def wait(self, timeout=None):
             if self.returncode is None:
                 if timeout is None:
                     msecs = _subprocess.INFINITE
@@ -338,13 +279,13 @@ else:
         d = dict(name=name, sys_path=sys.path, sys_argv=sys.argv, log_to_stderr=_log_to_stderr, orig_dir=process.ORIGINAL_DIR, authkey=process.current_process().authkey)
         if _logger is not None:
             d['log_level'] = _logger.getEffectiveLevel()
-        if not WINEXE and not WINSERVICE and not d['sys_argv'][0].lower().endswith('pythonservice.exe'):
-            main_path = getattr(sys.modules['__main__'], '__file__', None)
-            if not main_path and sys.argv[0] not in ('', '-c'):
-                main_path = sys.argv[0]
-            if main_path is not None:
-                if not os.path.isabs(main_path) and process.ORIGINAL_DIR is not None:
-                    main_path = os.path.join(process.ORIGINAL_DIR, main_path)
+        if not WINEXE and not WINSERVICE:
+            if not d['sys_argv'][0].lower().endswith('pythonservice.exe'):
+                main_path = getattr(sys.modules['__main__'], '__file__', None)
+                if not main_path and sys.argv[0] not in ('', '-c'):
+                    main_path = sys.argv[0]
+                if main_path is not None:
+                    main_path = not os.path.isabs(main_path) and process.ORIGINAL_DIR is not None and os.path.join(process.ORIGINAL_DIR, main_path)
                 d['main_path'] = os.path.normpath(main_path)
         return d
 

@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/client_common/hints/battle/schemas/base.py
 from __future__ import absolute_import
 import logging
@@ -38,35 +39,8 @@ class ClientHintTextModel(models.Model):
         return self._message
 
     @staticmethod
-    def _createMessage--- This code section failed: ---
-
-0	LOAD_FAST         'raw'
-3	JUMP_IF_TRUE_OR_POP '55'
-6	LOAD_FAST         'key'
-9	POP_JUMP_IF_FALSE '27'
-12	LOAD_GLOBAL       'i18n'
-15	LOAD_ATTR         'makeString'
-18	LOAD_FAST         'key'
-21	CALL_FUNCTION_1   None
-24	JUMP_FORWARD      '30'
-27	LOAD_CONST        ''
-30_0	COME_FROM         '24'
-30	JUMP_IF_TRUE_OR_POP '55'
-
-33	LOAD_FAST         'template'
-36	POP_JUMP_IF_FALSE '52'
-39	LOAD_GLOBAL       'makeHtmlString'
-42	LOAD_GLOBAL       'HTML_TEMPLATE_PATH'
-45	LOAD_FAST         'template'
-48	CALL_FUNCTION_2   None
-51	RETURN_END_IF     None
-52	LOAD_CONST        ''
-55_0	COME_FROM         '3'
-55_1	COME_FROM         '30'
-55	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `RETURN_END_IF' token at offset 51
+    def _createMessage(raw='', key='', template=''):
+        return raw or (i18n.makeString(key) if key else '') or (makeHtmlString(HTML_TEMPLATE_PATH, template) if template else '')
 
     def _reprArgs(self):
         return 'raw={}, key={}, template={}, highlight={}, msg={}'.format(self.raw, self.key, self.template, self.highlight, self._message)
@@ -175,7 +149,7 @@ class ClientHintModel(CommonHintModel[HMCPropsType, HMCContextType], patched_typ
         visitor = self._sessionProvider.arenaVisitor
         return super(ClientHintModel, self).validate(visitor.getArenaBonusType(), visitor.type.getGamePlayName(), *args, **kwargs)
 
-    def canBeShown(self, historyStorage = None):
+    def canBeShown(self, historyStorage=None):
         if historyStorage is not None and self.history is not None:
             if self.history.totalDisplayCount:
                 totalDisplayCount = historyStorage.getTotalDisplayCount(self.uniqueName)
@@ -189,7 +163,7 @@ class ClientHintModel(CommonHintModel[HMCPropsType, HMCContextType], patched_typ
                     return False
         return True
 
-    def createVO(self, data = None):
+    def createVO(self, data=None):
         data = data or {}
         try:
             return self._createVO(data)
@@ -215,8 +189,6 @@ class ClientHintModel(CommonHintModel[HMCPropsType, HMCContextType], patched_typ
             return message.format(**data)
         except KeyError:
             _logger.error('[%s]. Incorrect message format for: %s', self.uniqueName, str(data))
-
-        return ''
 
     def _reprArgs(self):
         return '{}, {}'.format(super(ClientHintModel, self)._reprArgs(), 'text={}, visual={}, sound={}, lifecycle={}, history={}'.format(self.text, self.visual, self.sound, self.lifecycle, self.history))
@@ -258,7 +230,7 @@ def validateHintModel(model):
 class ClientHintTextSchema(schemas.Schema[CHMTextType]):
     __slots__ = ()
 
-    def __init__(self, modelClass = ClientHintTextModel, checkUnknown = True, serializedValidators = None, deserializedValidators = None):
+    def __init__(self, modelClass=ClientHintTextModel, checkUnknown=True, serializedValidators=None, deserializedValidators=None):
         super(ClientHintTextSchema, self).__init__(fields={'raw': fields.String(required=False, default='', deserializedValidators=validate.Length(minValue=1, maxValue=500)),
          'key': fields.String(required=False, default='', deserializedValidators=[validate.Length(minValue=1, maxValue=100), validateHintTextKey]),
          'template': fields.String(required=False, default='', deserializedValidators=[validate.Length(minValue=1, maxValue=100), validateHintTextTemplate]),
@@ -268,14 +240,14 @@ class ClientHintTextSchema(schemas.Schema[CHMTextType]):
 class ClientHintVisualSchema(schemas.Schema[CHMVisualType]):
     __slots__ = ()
 
-    def __init__(self, modelClass = ClientHintVisualModel, checkUnknown = True, serializedValidators = None, deserializedValidators = None):
+    def __init__(self, modelClass=ClientHintVisualModel, checkUnknown=True, serializedValidators=None, deserializedValidators=None):
         super(ClientHintVisualSchema, self).__init__(fields={'image': fields.String(required=False, default='', deserializedValidators=validate.Length(minValue=1, maxValue=100))}, checkUnknown=checkUnknown, serializedValidators=serializedValidators, deserializedValidators=deserializedValidators, modelClass=modelClass)
 
 
 class ClientHintSoundSchema(schemas.Schema[CHMSoundType]):
     __slots__ = ()
 
-    def __init__(self, modelClass = ClientHintSoundModel, checkUnknown = True, serializedValidators = None, deserializedValidators = None):
+    def __init__(self, modelClass=ClientHintSoundModel, checkUnknown=True, serializedValidators=None, deserializedValidators=None):
         super(ClientHintSoundSchema, self).__init__(fields={'fx': fields.String(required=False, default='', deserializedValidators=validate.Length(minValue=1, maxValue=100)),
          'notify': fields.String(required=False, default='', deserializedValidators=validate.Length(minValue=1, maxValue=100)),
          'aliveOnly': fields.Boolean(default=False, required=False)}, checkUnknown=checkUnknown, serializedValidators=serializedValidators, deserializedValidators=deserializedValidators, modelClass=modelClass)
@@ -284,7 +256,7 @@ class ClientHintSoundSchema(schemas.Schema[CHMSoundType]):
 class ClientHintHistorySchema(schemas.Schema[CHMHistoryType]):
     __slots__ = ()
 
-    def __init__(self, modelClass = ClientHintHistoryModel, checkUnknown = True, serializedValidators = None, deserializedValidators = None):
+    def __init__(self, modelClass=ClientHintHistoryModel, checkUnknown=True, serializedValidators=None, deserializedValidators=None):
         super(ClientHintHistorySchema, self).__init__(fields={'modifyPriority': fields.Boolean(required=False, default=False),
          'cooldown': fields.Float(required=False, default=DEFAULT_COOLDOWN_TIME, deserializedValidators=validate.Range(minValue=0)),
          'totalDisplayCount': fields.Integer(required=False, default=_DEFAULT_DISPLAY_COUNT, deserializedValidators=validate.Range(minValue=1)),
@@ -302,7 +274,7 @@ clientHintLifecycleSchema = schemas.Schema[ClientHintLifecycleModel](fields={'sh
 class ClientHintSchema(CommonHintSchema[CHMType]):
     __slots__ = ('textSchema', 'visualSchema', 'soundSchema', 'historySchema')
 
-    def __init__(self, modelClass = ClientHintModel, propsSchema = None, contextSchema = None, textSchema = None, visualSchema = None, soundSchema = None, historySchema = None, serializedValidators = None, deserializedValidators = None):
+    def __init__(self, modelClass=ClientHintModel, propsSchema=None, contextSchema=None, textSchema=None, visualSchema=None, soundSchema=None, historySchema=None, serializedValidators=None, deserializedValidators=None):
         super(ClientHintSchema, self).__init__(propsSchema=propsSchema, contextSchema=contextSchema, serializedValidators=serializedValidators, deserializedValidators=[validateHintModel] + validate.prepareValidators(deserializedValidators), modelClass=modelClass)
         self.textSchema = textSchema or clientHintTextSchema
         self.visualSchema = visualSchema or clientHintVisualSchema

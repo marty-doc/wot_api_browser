@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/distutils/command/config.py
 __revision__ = '$Id$'
 import os
@@ -87,7 +88,7 @@ class config(Command):
         src = self._gen_temp_sourcefile(body, headers, lang)
         if self.dump_source:
             dump_file(src, "compiling '%s':" % src)
-        obj, = self.compiler.object_filenames([src])
+        obj = self.compiler.object_filenames([src])
         self.temp_files.extend([src, obj])
         self.compiler.compile([src], include_dirs=include_dirs)
         return (src, obj)
@@ -112,7 +113,7 @@ class config(Command):
             except OSError:
                 pass
 
-    def try_cpp(self, body = None, headers = None, include_dirs = None, lang = 'c'):
+    def try_cpp(self, body=None, headers=None, include_dirs=None, lang='c'):
         from distutils.ccompiler import CompileError
         self._check_compiler()
         ok = 1
@@ -124,94 +125,26 @@ class config(Command):
         self._clean()
         return ok
 
-    def search_cpp--- This code section failed: ---
+    def search_cpp(self, pattern, body=None, headers=None, include_dirs=None, lang='c'):
+        self._check_compiler()
+        src, out = self._preprocess(body, headers, include_dirs, lang)
+        if isinstance(pattern, str):
+            pattern = re.compile(pattern)
+        file = open(out)
+        match = 0
+        while 1:
+            line = file.readline()
+            if line == '':
+                break
+            if pattern.search(line):
+                match = 1
+                break
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         '_check_compiler'
-6	CALL_FUNCTION_0   None
-9	POP_TOP           None
+        file.close()
+        self._clean()
+        return match
 
-10	LOAD_FAST         'self'
-13	LOAD_ATTR         '_preprocess'
-16	LOAD_FAST         'body'
-19	LOAD_FAST         'headers'
-22	LOAD_FAST         'include_dirs'
-25	LOAD_FAST         'lang'
-28	CALL_FUNCTION_4   None
-31	UNPACK_SEQUENCE_2 None
-34	STORE_FAST        'src'
-37	STORE_FAST        'out'
-
-40	LOAD_GLOBAL       'isinstance'
-43	LOAD_FAST         'pattern'
-46	LOAD_GLOBAL       'str'
-49	CALL_FUNCTION_2   None
-52	POP_JUMP_IF_FALSE '73'
-
-55	LOAD_GLOBAL       're'
-58	LOAD_ATTR         'compile'
-61	LOAD_FAST         'pattern'
-64	CALL_FUNCTION_1   None
-67	STORE_FAST        'pattern'
-70	JUMP_FORWARD      '73'
-73_0	COME_FROM         '70'
-
-73	LOAD_GLOBAL       'open'
-76	LOAD_FAST         'out'
-79	CALL_FUNCTION_1   None
-82	STORE_FAST        'file'
-
-85	LOAD_CONST        0
-88	STORE_FAST        'match'
-
-91	SETUP_LOOP        '151'
-
-94	LOAD_FAST         'file'
-97	LOAD_ATTR         'readline'
-100	CALL_FUNCTION_0   None
-103	STORE_FAST        'line'
-
-106	LOAD_FAST         'line'
-109	LOAD_CONST        ''
-112	COMPARE_OP        '=='
-115	POP_JUMP_IF_FALSE '122'
-
-118	BREAK_LOOP        None
-119	JUMP_FORWARD      '122'
-122_0	COME_FROM         '119'
-
-122	LOAD_FAST         'pattern'
-125	LOAD_ATTR         'search'
-128	LOAD_FAST         'line'
-131	CALL_FUNCTION_1   None
-134	POP_JUMP_IF_FALSE '94'
-
-137	LOAD_CONST        1
-140	STORE_FAST        'match'
-
-143	BREAK_LOOP        None
-144	JUMP_BACK         '94'
-147	JUMP_BACK         '94'
-150	POP_BLOCK         None
-151_0	COME_FROM         '91'
-
-151	LOAD_FAST         'file'
-154	LOAD_ATTR         'close'
-157	CALL_FUNCTION_0   None
-160	POP_TOP           None
-
-161	LOAD_FAST         'self'
-164	LOAD_ATTR         '_clean'
-167	CALL_FUNCTION_0   None
-170	POP_TOP           None
-
-171	LOAD_FAST         'match'
-174	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 150
-
-    def try_compile(self, body, headers = None, include_dirs = None, lang = 'c'):
+    def try_compile(self, body, headers=None, include_dirs=None, lang='c'):
         from distutils.ccompiler import CompileError
         self._check_compiler()
         try:
@@ -224,7 +157,7 @@ Syntax error at or near `POP_BLOCK' token at offset 150
         self._clean()
         return ok
 
-    def try_link(self, body, headers = None, include_dirs = None, libraries = None, library_dirs = None, lang = 'c'):
+    def try_link(self, body, headers=None, include_dirs=None, libraries=None, library_dirs=None, lang='c'):
         from distutils.ccompiler import CompileError, LinkError
         self._check_compiler()
         try:
@@ -237,7 +170,7 @@ Syntax error at or near `POP_BLOCK' token at offset 150
         self._clean()
         return ok
 
-    def try_run(self, body, headers = None, include_dirs = None, libraries = None, library_dirs = None, lang = 'c'):
+    def try_run(self, body, headers=None, include_dirs=None, libraries=None, library_dirs=None, lang='c'):
         from distutils.ccompiler import CompileError, LinkError
         self._check_compiler()
         try:
@@ -251,7 +184,7 @@ Syntax error at or near `POP_BLOCK' token at offset 150
         self._clean()
         return ok
 
-    def check_func(self, func, headers = None, include_dirs = None, libraries = None, library_dirs = None, decl = 0, call = 0):
+    def check_func(self, func, headers=None, include_dirs=None, libraries=None, library_dirs=None, decl=0, call=0):
         self._check_compiler()
         body = []
         if decl:
@@ -265,15 +198,15 @@ Syntax error at or near `POP_BLOCK' token at offset 150
         body = '\n'.join(body) + '\n'
         return self.try_link(body, headers, include_dirs, libraries, library_dirs)
 
-    def check_lib(self, library, library_dirs = None, headers = None, include_dirs = None, other_libraries = []):
+    def check_lib(self, library, library_dirs=None, headers=None, include_dirs=None, other_libraries=[]):
         self._check_compiler()
         return self.try_link('int main (void) { }', headers, include_dirs, [library] + other_libraries, library_dirs)
 
-    def check_header(self, header, include_dirs = None, library_dirs = None, lang = 'c'):
+    def check_header(self, header, include_dirs=None, library_dirs=None, lang='c'):
         return self.try_cpp(body='/* No body */', headers=[header], include_dirs=include_dirs)
 
 
-def dump_file(filename, head = None):
+def dump_file(filename, head=None):
     if head is None:
         log.info('%s' % filename)
     else:

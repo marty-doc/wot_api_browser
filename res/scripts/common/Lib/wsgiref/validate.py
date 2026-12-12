@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/wsgiref/validate.py
 __all__ = ['validator']
 import re
@@ -76,29 +77,12 @@ class InputWrapper:
 
         return lines
 
-    def __iter__--- This code section failed: ---
-
-0	SETUP_LOOP        '34'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'readline'
-9	CALL_FUNCTION_0   None
-12	STORE_FAST        'line'
-
-15	LOAD_FAST         'line'
-18	POP_JUMP_IF_TRUE  '25'
-
-21	LOAD_CONST        None
-24	RETURN_END_IF     None
-
-25	LOAD_FAST         'line'
-28	YIELD_VALUE       None
-29	POP_TOP           None
-30	JUMP_BACK         '3'
-33	POP_BLOCK         None
-34_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 33
+    def __iter__(self):
+        while 1:
+            line = self.readline()
+            if not line:
+                return
+            yield line
 
     def close(self):
         assert_(0, 'input.close() must not be called')

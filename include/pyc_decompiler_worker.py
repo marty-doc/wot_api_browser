@@ -91,7 +91,7 @@ def run_worker(request):
     destination = request.get('output_path')
     result = {'status': 'error', 'input_path': source,
               'output_path': destination, 'message': '',
-              'details': {'interpreter_version': sys.version.replace('\\n', ' '),
+              'details': {'interpreter_version': sys.version.replace('\n', ' '),
                           'python_version': sys.version.split()[0]}}
     try:
         if not source or not os.path.isfile(source):
@@ -136,7 +136,7 @@ def run_worker(request):
                     ''.join('%02x' % ord(item) for item in expected_magic)),
                 'details': {'actual_magic': ''.join('%02x' % ord(item) for item in magic),
                             'expected_magic': ''.join('%02x' % ord(item) for item in expected_magic),
-                            'interpreter_version': sys.version.replace('\\n', ' '),
+                            'interpreter_version': sys.version.replace('\n', ' '),
                             'python_version': sys.version.split()[0],
                             'source_size': os.path.getsize(source)}
             })
@@ -192,12 +192,46 @@ def run_worker(request):
                     break
             if candidate is None:
                 files = []
+                failed_outputs = []
                 accepted_extensions = ('.py', '.dis', '.pyc_dis')
                 for root, _dirs, names in os.walk(work_dir):
-                    files.extend([
-                        os.path.join(root, name) for name in names
-                        if name.lower().endswith(accepted_extensions)
-                    ])
+                    for name in names:
+                        full_path = os.path.join(root, name)
+                        lower_name = name.lower()
+                        if lower_name.endswith(accepted_extensions):
+                            files.append(full_path)
+                        elif lower_name.endswith('_failed'):
+                            failed_outputs.append(full_path)
+
+                # uncompyle2 writes parser diagnostics and any partial output
+                # to "<output>_failed" when parsing fails. Its CLI still exits
+                # with code 0 in this case, so preserve this information before
+                # the scratch directory is removed below.
+                if failed_outputs:
+                    failed_outputs.sort()
+                    diagnostic_parts = []
+                    for failed_path in failed_outputs:
+                        try:
+                            with open(failed_path, 'rb') as stream:
+                                diagnostic = stream.read()
+                            diagnostic_parts.append(
+                                '=== %s ===\n%s' % (
+                                    os.path.basename(failed_path),
+                                    _json_safe(diagnostic)))
+                        except Exception as read_error:
+                            diagnostic_parts.append(
+                                '=== %s ===\n[Could not read diagnostic: %s]' % (
+                                    os.path.basename(failed_path),
+                                    _exception_text(read_error)))
+                    result['details']['decompiler_failure_artifacts'] = [
+                        os.path.basename(item) for item in failed_outputs]
+                    result['details']['decompiler_failure_output'] = (
+                        '\n\n'.join(diagnostic_parts))[:20000]
+                    raise RuntimeError(
+                        'uncompyle2 reported a parser/decompilation failure; '
+                        'diagnostic captured from %s' % len(failed_outputs) +
+                        ' _failed artifact(s)')
+
                 if len(files) != 1:
                     raise RuntimeError(
                         'Decompiler did not produce one unambiguous source output; found %s' %

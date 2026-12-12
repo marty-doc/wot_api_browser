@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/multifile.py
 from warnings import warn
 warn('the multifile module has been deprecated since Python 2.5', DeprecationWarning, stacklevel=2)
@@ -11,7 +12,7 @@ class Error(Exception):
 class MultiFile:
     seekable = 0
 
-    def __init__(self, fp, seekable = 1):
+    def __init__(self, fp, seekable=1):
         self.fp = fp
         self.stack = []
         self.level = 0
@@ -22,11 +23,9 @@ class MultiFile:
             self.posstack = []
 
     def tell(self):
-        if self.level > 0:
-            return self.lastpos
-        return self.fp.tell() - self.start
+        return self.lastpos if self.level > 0 else self.fp.tell() - self.start
 
-    def seek(self, pos, whence = 0):
+    def seek(self, pos, whence=0):
         here = self.tell()
         if whence:
             if whence == 1:
@@ -59,7 +58,7 @@ class MultiFile:
             if marker == self.section_divider(sep):
                 self.last = 0
                 break
-            elif marker == self.end_marker(sep):
+            if marker == self.end_marker(sep):
                 self.last = 1
                 break
         else:
@@ -70,40 +69,16 @@ class MultiFile:
         self.level = i + 1
         if self.level > 1:
             raise Error, 'Missing endmarker in MultiFile.readline()'
-        return ''
 
-    def readlines--- This code section failed: ---
+    def readlines(self):
+        list = []
+        while 1:
+            line = self.readline()
+            if not line:
+                break
+            list.append(line)
 
-0	BUILD_LIST_0      None
-3	STORE_FAST        'list'
-
-6	SETUP_LOOP        '48'
-
-9	LOAD_FAST         'self'
-12	LOAD_ATTR         'readline'
-15	CALL_FUNCTION_0   None
-18	STORE_FAST        'line'
-
-21	LOAD_FAST         'line'
-24	POP_JUMP_IF_TRUE  '31'
-27	BREAK_LOOP        None
-28	JUMP_FORWARD      '31'
-31_0	COME_FROM         '28'
-
-31	LOAD_FAST         'list'
-34	LOAD_ATTR         'append'
-37	LOAD_FAST         'line'
-40	CALL_FUNCTION_1   None
-43	POP_TOP           None
-44	JUMP_BACK         '9'
-47	POP_BLOCK         None
-48_0	COME_FROM         '6'
-
-48	LOAD_FAST         'list'
-51	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 47
+        return list
 
     def read(self):
         return ''.join(self.readlines())
@@ -118,7 +93,6 @@ Syntax error at or near `POP_BLOCK' token at offset 47
         self.last = 0
         if self.seekable:
             self.start = self.fp.tell()
-        return 1
 
     def push(self, sep):
         if self.level > 0:

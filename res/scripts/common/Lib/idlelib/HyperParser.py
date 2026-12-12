@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/idlelib/HyperParser.py
 import string
 import keyword
@@ -47,8 +48,8 @@ class HyperParser:
             raise ValueError('Index %s precedes the analyzed statement' % index)
         self.indexinrawtext = indexinrawtext
         self.indexbracket = 0
-        while self.indexbracket < len(self.bracketing) - 1 and self.bracketing[self.indexbracket + 1][0] < self.indexinrawtext:
-            self.indexbracket += 1
+        while 1:
+            self.indexbracket < len(self.bracketing) - 1 and self.bracketing[self.indexbracket + 1][0] < self.indexinrawtext and self.indexbracket += 1
 
         if self.indexbracket < len(self.bracketing) - 1 and self.bracketing[self.indexbracket + 1][0] == self.indexinrawtext and not self.isopener[self.indexbracket + 1]:
             self.indexbracket += 1
@@ -59,18 +60,18 @@ class HyperParser:
     def is_in_code(self):
         return not self.isopener[self.indexbracket] or self.rawtext[self.bracketing[self.indexbracket][0]] not in ('#', '"', "'")
 
-    def get_surrounding_brackets(self, openers = '([{', mustclose = False):
+    def get_surrounding_brackets(self, openers='([{', mustclose=False):
         bracketinglevel = self.bracketing[self.indexbracket][1]
         before = self.indexbracket
-        while not self.isopener[before] or self.rawtext[self.bracketing[before][0]] not in openers or self.bracketing[before][1] > bracketinglevel:
-            before -= 1
-            if before < 0:
-                return None
+        while 1:
+            if not self.isopener[before] or self.rawtext[self.bracketing[before][0]] not in openers or self.bracketing[before][1] > bracketinglevel:
+                before -= 1
+                return before < 0 and None
             bracketinglevel = min(bracketinglevel, self.bracketing[before][1])
 
         after = self.indexbracket + 1
-        while after < len(self.bracketing) and self.bracketing[after][1] >= bracketinglevel:
-            after += 1
+        while 1:
+            after < len(self.bracketing) and self.bracketing[after][1] >= bracketinglevel and after += 1
 
         beforeindex = self.text.index('%s-%dc' % (self.stopatindex, len(self.rawtext) - self.bracketing[before][0]))
         if after >= len(self.bracketing) or self.bracketing[after][0] > len(self.rawtext):
@@ -94,316 +95,59 @@ class HyperParser:
             i = pos
         return pos - i
 
-    def get_expression--- This code section failed: ---
+    def get_expression(self):
+        if not self.is_in_code():
+            raise ValueError('get_expression should only be called if index is inside a code.')
+        rawtext = self.rawtext
+        bracketing = self.bracketing
+        brck_index = self.indexbracket
+        brck_limit = bracketing[brck_index][0]
+        pos = self.indexinrawtext
+        last_identifier_pos = pos
+        postdot_phase = True
+        while 1:
+            while 1:
+                if pos > brck_limit and rawtext[pos - 1] in self._whitespace_chars:
+                    pos -= 1
+                if not postdot_phase and pos > brck_limit and rawtext[pos - 1] == '.':
+                    pos -= 1
+                    postdot_phase = True
+                if pos == brck_limit and brck_index > 0 and rawtext[bracketing[brck_index - 1][0]] == '#':
+                    brck_index -= 2
+                    brck_limit = bracketing[brck_index][0]
+                    pos = bracketing[brck_index + 1][0]
+                break
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'is_in_code'
-6	CALL_FUNCTION_0   None
-9	POP_JUMP_IF_TRUE  '27'
+            if not postdot_phase:
+                break
+            ret = self._eat_identifier(rawtext, brck_limit, pos)
+            if ret:
+                pos = pos - ret
+                last_identifier_pos = pos
+                postdot_phase = False
+            if pos == brck_limit:
+                level = bracketing[brck_index][1]
+                while brck_index > 0 and bracketing[brck_index - 1][1] > level:
+                    brck_index -= 1
 
-12	LOAD_GLOBAL       'ValueError'
-15	LOAD_CONST        'get_expression should only be called if index is inside a code.'
-18	CALL_FUNCTION_1   None
-21	RAISE_VARARGS_1   None
-24	JUMP_FORWARD      '27'
-27_0	COME_FROM         '24'
+                if bracketing[brck_index][0] == brck_limit:
+                    break
+                pos = bracketing[brck_index][0]
+                brck_index -= 1
+                brck_limit = bracketing[brck_index][0]
+                last_identifier_pos = pos
+                if rawtext[pos] in '([':
+                    pass
+                else:
+                    if rawtext[pos] in '\'"':
+                        while pos > 0 and rawtext[pos - 1] in 'rRbBuU':
+                            pos -= 1
 
-27	LOAD_FAST         'self'
-30	LOAD_ATTR         'rawtext'
-33	STORE_FAST        'rawtext'
+                        last_identifier_pos = pos
+                    break
+            break
 
-36	LOAD_FAST         'self'
-39	LOAD_ATTR         'bracketing'
-42	STORE_FAST        'bracketing'
-
-45	LOAD_FAST         'self'
-48	LOAD_ATTR         'indexbracket'
-51	STORE_FAST        'brck_index'
-
-54	LOAD_FAST         'bracketing'
-57	LOAD_FAST         'brck_index'
-60	BINARY_SUBSCR     None
-61	LOAD_CONST        0
-64	BINARY_SUBSCR     None
-65	STORE_FAST        'brck_limit'
-
-68	LOAD_FAST         'self'
-71	LOAD_ATTR         'indexinrawtext'
-74	STORE_FAST        'pos'
-
-77	LOAD_FAST         'pos'
-80	STORE_FAST        'last_identifier_pos'
-
-83	LOAD_GLOBAL       'True'
-86	STORE_FAST        'postdot_phase'
-
-89	SETUP_LOOP        '614'
-
-92	SETUP_LOOP        '303'
-
-95	LOAD_FAST         'pos'
-98	LOAD_FAST         'brck_limit'
-101	COMPARE_OP        '>'
-104	POP_JUMP_IF_FALSE '143'
-107	LOAD_FAST         'rawtext'
-110	LOAD_FAST         'pos'
-113	LOAD_CONST        1
-116	BINARY_SUBTRACT   None
-117	BINARY_SUBSCR     None
-118	LOAD_FAST         'self'
-121	LOAD_ATTR         '_whitespace_chars'
-124	COMPARE_OP        'in'
-127_0	COME_FROM         '104'
-127	POP_JUMP_IF_FALSE '143'
-
-130	LOAD_FAST         'pos'
-133	LOAD_CONST        1
-136	INPLACE_SUBTRACT  None
-137	STORE_FAST        'pos'
-140	JUMP_BACK         '95'
-
-143	LOAD_FAST         'postdot_phase'
-146	UNARY_NOT         None
-147	POP_JUMP_IF_FALSE '201'
-
-150	LOAD_FAST         'pos'
-153	LOAD_FAST         'brck_limit'
-156	COMPARE_OP        '>'
-159	POP_JUMP_IF_FALSE '201'
-162	LOAD_FAST         'rawtext'
-165	LOAD_FAST         'pos'
-168	LOAD_CONST        1
-171	BINARY_SUBTRACT   None
-172	BINARY_SUBSCR     None
-173	LOAD_CONST        '.'
-176	COMPARE_OP        '=='
-179_0	COME_FROM         '147'
-179_1	COME_FROM         '159'
-179	POP_JUMP_IF_FALSE '201'
-
-182	LOAD_FAST         'pos'
-185	LOAD_CONST        1
-188	INPLACE_SUBTRACT  None
-189	STORE_FAST        'pos'
-
-192	LOAD_GLOBAL       'True'
-195	STORE_FAST        'postdot_phase'
-198	JUMP_BACK         '95'
-
-201	LOAD_FAST         'pos'
-204	LOAD_FAST         'brck_limit'
-207	COMPARE_OP        '=='
-210	POP_JUMP_IF_FALSE '298'
-213	LOAD_FAST         'brck_index'
-216	LOAD_CONST        0
-219	COMPARE_OP        '>'
-222	POP_JUMP_IF_FALSE '298'
-
-225	LOAD_FAST         'rawtext'
-228	LOAD_FAST         'bracketing'
-231	LOAD_FAST         'brck_index'
-234	LOAD_CONST        1
-237	BINARY_SUBTRACT   None
-238	BINARY_SUBSCR     None
-239	LOAD_CONST        0
-242	BINARY_SUBSCR     None
-243	BINARY_SUBSCR     None
-244	LOAD_CONST        '#'
-247	COMPARE_OP        '=='
-250_0	COME_FROM         '210'
-250_1	COME_FROM         '222'
-250	POP_JUMP_IF_FALSE '298'
-
-253	LOAD_FAST         'brck_index'
-256	LOAD_CONST        2
-259	INPLACE_SUBTRACT  None
-260	STORE_FAST        'brck_index'
-
-263	LOAD_FAST         'bracketing'
-266	LOAD_FAST         'brck_index'
-269	BINARY_SUBSCR     None
-270	LOAD_CONST        0
-273	BINARY_SUBSCR     None
-274	STORE_FAST        'brck_limit'
-
-277	LOAD_FAST         'bracketing'
-280	LOAD_FAST         'brck_index'
-283	LOAD_CONST        1
-286	BINARY_ADD        None
-287	BINARY_SUBSCR     None
-288	LOAD_CONST        0
-291	BINARY_SUBSCR     None
-292	STORE_FAST        'pos'
-295	JUMP_BACK         '95'
-
-298	BREAK_LOOP        None
-299	JUMP_BACK         '95'
-302	POP_BLOCK         None
-303_0	COME_FROM         '92'
-
-303	LOAD_FAST         'postdot_phase'
-306	POP_JUMP_IF_TRUE  '313'
-
-309	BREAK_LOOP        None
-310	JUMP_FORWARD      '313'
-313_0	COME_FROM         '310'
-
-313	LOAD_FAST         'self'
-316	LOAD_ATTR         '_eat_identifier'
-319	LOAD_FAST         'rawtext'
-322	LOAD_FAST         'brck_limit'
-325	LOAD_FAST         'pos'
-328	CALL_FUNCTION_3   None
-331	STORE_FAST        'ret'
-
-334	LOAD_FAST         'ret'
-337	POP_JUMP_IF_FALSE '365'
-
-340	LOAD_FAST         'pos'
-343	LOAD_FAST         'ret'
-346	BINARY_SUBTRACT   None
-347	STORE_FAST        'pos'
-
-350	LOAD_FAST         'pos'
-353	STORE_FAST        'last_identifier_pos'
-
-356	LOAD_GLOBAL       'False'
-359	STORE_FAST        'postdot_phase'
-362	JUMP_BACK         '92'
-
-365	LOAD_FAST         'pos'
-368	LOAD_FAST         'brck_limit'
-371	COMPARE_OP        '=='
-374	POP_JUMP_IF_FALSE '609'
-
-377	LOAD_FAST         'bracketing'
-380	LOAD_FAST         'brck_index'
-383	BINARY_SUBSCR     None
-384	LOAD_CONST        1
-387	BINARY_SUBSCR     None
-388	STORE_FAST        'level'
-
-391	SETUP_LOOP        '444'
-394	LOAD_FAST         'brck_index'
-397	LOAD_CONST        0
-400	COMPARE_OP        '>'
-403	POP_JUMP_IF_FALSE '443'
-406	LOAD_FAST         'bracketing'
-409	LOAD_FAST         'brck_index'
-412	LOAD_CONST        1
-415	BINARY_SUBTRACT   None
-416	BINARY_SUBSCR     None
-417	LOAD_CONST        1
-420	BINARY_SUBSCR     None
-421	LOAD_FAST         'level'
-424	COMPARE_OP        '>'
-427_0	COME_FROM         '403'
-427	POP_JUMP_IF_FALSE '443'
-
-430	LOAD_FAST         'brck_index'
-433	LOAD_CONST        1
-436	INPLACE_SUBTRACT  None
-437	STORE_FAST        'brck_index'
-440	JUMP_BACK         '394'
-443	POP_BLOCK         None
-444_0	COME_FROM         '391'
-
-444	LOAD_FAST         'bracketing'
-447	LOAD_FAST         'brck_index'
-450	BINARY_SUBSCR     None
-451	LOAD_CONST        0
-454	BINARY_SUBSCR     None
-455	LOAD_FAST         'brck_limit'
-458	COMPARE_OP        '=='
-461	POP_JUMP_IF_FALSE '468'
-
-464	BREAK_LOOP        None
-465	JUMP_FORWARD      '468'
-468_0	COME_FROM         '465'
-
-468	LOAD_FAST         'bracketing'
-471	LOAD_FAST         'brck_index'
-474	BINARY_SUBSCR     None
-475	LOAD_CONST        0
-478	BINARY_SUBSCR     None
-479	STORE_FAST        'pos'
-
-482	LOAD_FAST         'brck_index'
-485	LOAD_CONST        1
-488	INPLACE_SUBTRACT  None
-489	STORE_FAST        'brck_index'
-
-492	LOAD_FAST         'bracketing'
-495	LOAD_FAST         'brck_index'
-498	BINARY_SUBSCR     None
-499	LOAD_CONST        0
-502	BINARY_SUBSCR     None
-503	STORE_FAST        'brck_limit'
-
-506	LOAD_FAST         'pos'
-509	STORE_FAST        'last_identifier_pos'
-
-512	LOAD_FAST         'rawtext'
-515	LOAD_FAST         'pos'
-518	BINARY_SUBSCR     None
-519	LOAD_CONST        '(['
-522	COMPARE_OP        'in'
-525	POP_JUMP_IF_FALSE '531'
-
-528	JUMP_ABSOLUTE     '610'
-
-531	LOAD_FAST         'rawtext'
-534	LOAD_FAST         'pos'
-537	BINARY_SUBSCR     None
-538	LOAD_CONST        '\'"'
-541	COMPARE_OP        'in'
-544	POP_JUMP_IF_FALSE '605'
-
-547	SETUP_LOOP        '596'
-550	LOAD_FAST         'pos'
-553	LOAD_CONST        0
-556	COMPARE_OP        '>'
-559	POP_JUMP_IF_FALSE '595'
-562	LOAD_FAST         'rawtext'
-565	LOAD_FAST         'pos'
-568	LOAD_CONST        1
-571	BINARY_SUBTRACT   None
-572	BINARY_SUBSCR     None
-573	LOAD_CONST        'rRbBuU'
-576	COMPARE_OP        'in'
-579_0	COME_FROM         '559'
-579	POP_JUMP_IF_FALSE '595'
-
-582	LOAD_FAST         'pos'
-585	LOAD_CONST        1
-588	INPLACE_SUBTRACT  None
-589	STORE_FAST        'pos'
-592	JUMP_BACK         '550'
-595	POP_BLOCK         None
-596_0	COME_FROM         '547'
-
-596	LOAD_FAST         'pos'
-599	STORE_FAST        'last_identifier_pos'
-602	JUMP_FORWARD      '605'
-605_0	COME_FROM         '602'
-
-605	BREAK_LOOP        None
-606	JUMP_BACK         '92'
-
-609	BREAK_LOOP        None
-610	JUMP_BACK         '92'
-613	POP_BLOCK         None
-614_0	COME_FROM         '89'
-
-614	LOAD_FAST         'rawtext'
-617	LOAD_FAST         'last_identifier_pos'
-620	LOAD_FAST         'self'
-623	LOAD_ATTR         'indexinrawtext'
-626	SLICE+3           None
-627	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 302
+        return rawtext[last_identifier_pos:self.indexinrawtext]
 
 
 if __name__ == '__main__':

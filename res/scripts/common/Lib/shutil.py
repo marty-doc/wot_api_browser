@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/shutil.py
 import os
 import sys
@@ -65,33 +66,12 @@ try:
 except NameError:
     WindowsError = None
 
-def copyfileobj--- This code section failed: ---
-
-0	SETUP_LOOP        '45'
-
-3	LOAD_FAST         'fsrc'
-6	LOAD_ATTR         'read'
-9	LOAD_FAST         'length'
-12	CALL_FUNCTION_1   None
-15	STORE_FAST        'buf'
-
-18	LOAD_FAST         'buf'
-21	POP_JUMP_IF_TRUE  '28'
-
-24	BREAK_LOOP        None
-25	JUMP_FORWARD      '28'
-28_0	COME_FROM         '25'
-
-28	LOAD_FAST         'fdst'
-31	LOAD_ATTR         'write'
-34	LOAD_FAST         'buf'
-37	CALL_FUNCTION_1   None
-40	POP_TOP           None
-41	JUMP_BACK         '3'
-44	POP_BLOCK         None
-45_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 44
+def copyfileobj(fsrc, fdst, length=16384):
+    while 1:
+        buf = fsrc.read(length)
+        if not buf:
+            break
+        fdst.write(buf)
 
 
 def _samefile(src, dst):
@@ -172,7 +152,7 @@ def ignore_patterns(*patterns):
     return _ignore_patterns
 
 
-def copytree(src, dst, symlinks = False, ignore = None):
+def copytree(src, dst, symlinks=False, ignore=None):
     names = os.listdir(src)
     if ignore is not None:
         ignored_names = ignore(src, names)
@@ -211,7 +191,7 @@ def copytree(src, dst, symlinks = False, ignore = None):
     return
 
 
-def rmtree(path, ignore_errors = False, onerror = None):
+def rmtree(path, ignore_errors=False, onerror=None):
     if ignore_errors:
 
         def onerror(*args):
@@ -244,11 +224,10 @@ def rmtree(path, ignore_errors = False, onerror = None):
 
         if stat.S_ISDIR(mode):
             rmtree(fullname, ignore_errors, onerror)
-        else:
-            try:
-                os.remove(fullname)
-            except os.error as err:
-                onerror(os.remove, fullname, sys.exc_info())
+        try:
+            os.remove(fullname)
+        except os.error as err:
+            onerror(os.remove, fullname, sys.exc_info())
 
     try:
         os.rmdir(path)
@@ -304,9 +283,7 @@ def _get_gid(name):
         except KeyError:
             result = None
 
-        if result is not None:
-            return result[2]
-        return
+        return result[2] if result is not None else None
 
 
 def _get_uid(name):
@@ -318,12 +295,10 @@ def _get_uid(name):
         except KeyError:
             result = None
 
-        if result is not None:
-            return result[2]
-        return
+        return result[2] if result is not None else None
 
 
-def _make_tarball(base_name, base_dir, compress = 'gzip', verbose = 0, dry_run = 0, owner = None, group = None, logger = None):
+def _make_tarball(base_name, base_dir, compress='gzip', verbose=0, dry_run=0, owner=None, group=None, logger=None):
     if compress is None:
         tar_compression = ''
     elif _ZLIB_SUPPORTED and compress == 'gzip':
@@ -388,7 +363,7 @@ def _call_external_zip(base_dir, zip_filename, verbose, dry_run, logger):
         return
 
 
-def _make_zipfile(base_name, base_dir, verbose = 0, dry_run = 0, logger = None):
+def _make_zipfile(base_name, base_dir, verbose=0, dry_run=0, logger=None):
     zip_filename = base_name + '.zip'
     archive_dir = os.path.dirname(base_name)
     if archive_dir and not os.path.exists(archive_dir):
@@ -444,7 +419,7 @@ def get_archive_formats():
     return formats
 
 
-def register_archive_format(name, function, extra_args = None, description = ''):
+def register_archive_format(name, function, extra_args=None, description=''):
     if extra_args is None:
         extra_args = []
     if not isinstance(function, collections.Callable):
@@ -463,7 +438,7 @@ def unregister_archive_format(name):
     del _ARCHIVE_FORMATS[name]
 
 
-def make_archive(base_name, format, root_dir = None, base_dir = None, verbose = 0, dry_run = 0, owner = None, group = None, logger = None):
+def make_archive(base_name, format, root_dir=None, base_dir=None, verbose=0, dry_run=0, owner=None, group=None, logger=None):
     save_cwd = os.getcwd()
     if root_dir is not None:
         if logger is not None:

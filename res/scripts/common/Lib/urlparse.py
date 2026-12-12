@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/urlparse.py
 import re
 __all__ = ['urlparse',
@@ -169,7 +170,7 @@ class ParseResult(namedtuple('ParseResult', 'scheme netloc path params query fra
         return urlunparse(self)
 
 
-def urlparse(url, scheme = '', allow_fragments = True):
+def urlparse(url, scheme='', allow_fragments=True):
     tuple = urlsplit(url, scheme, allow_fragments)
     scheme, netloc, url, query, fragment = tuple
     if scheme in uses_params and ';' in url:
@@ -189,7 +190,7 @@ def _splitparams(url):
     return (url[:i], url[i + 1:])
 
 
-def _splitnetloc(url, start = 0):
+def _splitnetloc(url, start=0):
     delim = len(url)
     for c in '/?#':
         wdelim = url.find(c, start)
@@ -215,7 +216,7 @@ def _checknetloc(netloc):
             raise ValueError('netloc %r contains invalid characters under NFKC normalization' % netloc)
 
 
-def urlsplit(url, scheme = '', allow_fragments = True):
+def urlsplit(url, scheme='', allow_fragments=True):
     allow_fragments = bool(allow_fragments)
     key = (url,
      scheme,
@@ -293,293 +294,69 @@ def urlunsplit(data):
     return url
 
 
-def urljoin--- This code section failed: ---
+def urljoin(base, url, allow_fragments=True):
+    if not base:
+        return url
+    if not url:
+        return base
+    bscheme, bnetloc, bpath, bparams, bquery, bfragment = urlparse(base, '', allow_fragments)
+    scheme, netloc, path, params, query, fragment = urlparse(url, bscheme, allow_fragments)
+    if scheme != bscheme or scheme not in uses_relative:
+        return url
+    if scheme in uses_netloc:
+        if netloc:
+            return urlunparse((scheme,
+             netloc,
+             path,
+             params,
+             query,
+             fragment))
+        netloc = bnetloc
+    if path[:1] == '/':
+        return urlunparse((scheme,
+         netloc,
+         path,
+         params,
+         query,
+         fragment))
+    if not path and not params:
+        path = bpath
+        params = bparams
+        if not query:
+            query = bquery
+        return urlunparse((scheme,
+         netloc,
+         path,
+         params,
+         query,
+         fragment))
+    segments = bpath.split('/')[:-1] + path.split('/')
+    if segments[-1] == '.':
+        segments[-1] = ''
+    while '.' in segments:
+        segments.remove('.')
 
-0	LOAD_FAST         'base'
-3	POP_JUMP_IF_TRUE  '10'
+    while 1:
+        i = 1
+        n = len(segments) - 1
+        while i < n:
+            if segments[i] == '..' and segments[i - 1] not in ('', '..'):
+                del segments[i - 1:i + 1]
+                break
+            i = i + 1
+        else:
+            break
 
-6	LOAD_FAST         'url'
-9	RETURN_END_IF     None
-
-10	LOAD_FAST         'url'
-13	POP_JUMP_IF_TRUE  '20'
-
-16	LOAD_FAST         'base'
-19	RETURN_END_IF     None
-
-20	LOAD_GLOBAL       'urlparse'
-23	LOAD_FAST         'base'
-26	LOAD_CONST        ''
-29	LOAD_FAST         'allow_fragments'
-32	CALL_FUNCTION_3   None
-35	UNPACK_SEQUENCE_6 None
-38	STORE_FAST        'bscheme'
-41	STORE_FAST        'bnetloc'
-44	STORE_FAST        'bpath'
-47	STORE_FAST        'bparams'
-50	STORE_FAST        'bquery'
-53	STORE_FAST        'bfragment'
-
-56	LOAD_GLOBAL       'urlparse'
-59	LOAD_FAST         'url'
-62	LOAD_FAST         'bscheme'
-65	LOAD_FAST         'allow_fragments'
-68	CALL_FUNCTION_3   None
-71	UNPACK_SEQUENCE_6 None
-74	STORE_FAST        'scheme'
-77	STORE_FAST        'netloc'
-80	STORE_FAST        'path'
-83	STORE_FAST        'params'
-86	STORE_FAST        'query'
-89	STORE_FAST        'fragment'
-
-92	LOAD_FAST         'scheme'
-95	LOAD_FAST         'bscheme'
-98	COMPARE_OP        '!='
-101	POP_JUMP_IF_TRUE  '116'
-104	LOAD_FAST         'scheme'
-107	LOAD_GLOBAL       'uses_relative'
-110	COMPARE_OP        'not in'
-113_0	COME_FROM         '101'
-113	POP_JUMP_IF_FALSE '120'
-
-116	LOAD_FAST         'url'
-119	RETURN_END_IF     None
-
-120	LOAD_FAST         'scheme'
-123	LOAD_GLOBAL       'uses_netloc'
-126	COMPARE_OP        'in'
-129	POP_JUMP_IF_FALSE '175'
-
-132	LOAD_FAST         'netloc'
-135	POP_JUMP_IF_FALSE '166'
-
-138	LOAD_GLOBAL       'urlunparse'
-141	LOAD_FAST         'scheme'
-144	LOAD_FAST         'netloc'
-147	LOAD_FAST         'path'
-
-150	LOAD_FAST         'params'
-153	LOAD_FAST         'query'
-156	LOAD_FAST         'fragment'
-159	BUILD_TUPLE_6     None
-162	CALL_FUNCTION_1   None
-165	RETURN_END_IF     None
-
-166	LOAD_FAST         'bnetloc'
-169	STORE_FAST        'netloc'
-172	JUMP_FORWARD      '175'
-175_0	COME_FROM         '172'
-
-175	LOAD_FAST         'path'
-178	LOAD_CONST        1
-181	SLICE+2           None
-182	LOAD_CONST        '/'
-185	COMPARE_OP        '=='
-188	POP_JUMP_IF_FALSE '219'
-
-191	LOAD_GLOBAL       'urlunparse'
-194	LOAD_FAST         'scheme'
-197	LOAD_FAST         'netloc'
-200	LOAD_FAST         'path'
-
-203	LOAD_FAST         'params'
-206	LOAD_FAST         'query'
-209	LOAD_FAST         'fragment'
-212	BUILD_TUPLE_6     None
-215	CALL_FUNCTION_1   None
-218	RETURN_END_IF     None
-
-219	LOAD_FAST         'path'
-222	UNARY_NOT         None
-223	POP_JUMP_IF_FALSE '288'
-226	LOAD_FAST         'params'
-229	UNARY_NOT         None
-230_0	COME_FROM         '223'
-230	POP_JUMP_IF_FALSE '288'
-
-233	LOAD_FAST         'bpath'
-236	STORE_FAST        'path'
-
-239	LOAD_FAST         'bparams'
-242	STORE_FAST        'params'
-
-245	LOAD_FAST         'query'
-248	POP_JUMP_IF_TRUE  '260'
-
-251	LOAD_FAST         'bquery'
-254	STORE_FAST        'query'
-257	JUMP_FORWARD      '260'
-260_0	COME_FROM         '257'
-
-260	LOAD_GLOBAL       'urlunparse'
-263	LOAD_FAST         'scheme'
-266	LOAD_FAST         'netloc'
-269	LOAD_FAST         'path'
-
-272	LOAD_FAST         'params'
-275	LOAD_FAST         'query'
-278	LOAD_FAST         'fragment'
-281	BUILD_TUPLE_6     None
-284	CALL_FUNCTION_1   None
-287	RETURN_END_IF     None
-
-288	LOAD_FAST         'bpath'
-291	LOAD_ATTR         'split'
-294	LOAD_CONST        '/'
-297	CALL_FUNCTION_1   None
-300	LOAD_CONST        -1
-303	SLICE+2           None
-304	LOAD_FAST         'path'
-307	LOAD_ATTR         'split'
-310	LOAD_CONST        '/'
-313	CALL_FUNCTION_1   None
-316	BINARY_ADD        None
-317	STORE_FAST        'segments'
-
-320	LOAD_FAST         'segments'
-323	LOAD_CONST        -1
-326	BINARY_SUBSCR     None
-327	LOAD_CONST        '.'
-330	COMPARE_OP        '=='
-333	POP_JUMP_IF_FALSE '349'
-
-336	LOAD_CONST        ''
-339	LOAD_FAST         'segments'
-342	LOAD_CONST        -1
-345	STORE_SUBSCR      None
-346	JUMP_FORWARD      '349'
-349_0	COME_FROM         '346'
-
-349	SETUP_LOOP        '381'
-352	LOAD_CONST        '.'
-355	LOAD_FAST         'segments'
-358	COMPARE_OP        'in'
-361	POP_JUMP_IF_FALSE '380'
-
-364	LOAD_FAST         'segments'
-367	LOAD_ATTR         'remove'
-370	LOAD_CONST        '.'
-373	CALL_FUNCTION_1   None
-376	POP_TOP           None
-377	JUMP_BACK         '352'
-380	POP_BLOCK         None
-381_0	COME_FROM         '349'
-
-381	SETUP_LOOP        '498'
-
-384	LOAD_CONST        1
-387	STORE_FAST        'i'
-
-390	LOAD_GLOBAL       'len'
-393	LOAD_FAST         'segments'
-396	CALL_FUNCTION_1   None
-399	LOAD_CONST        1
-402	BINARY_SUBTRACT   None
-403	STORE_FAST        'n'
-
-406	SETUP_LOOP        '494'
-409	LOAD_FAST         'i'
-412	LOAD_FAST         'n'
-415	COMPARE_OP        '<'
-418	POP_JUMP_IF_FALSE '492'
-
-421	LOAD_FAST         'segments'
-424	LOAD_FAST         'i'
-427	BINARY_SUBSCR     None
-428	LOAD_CONST        '..'
-431	COMPARE_OP        '=='
-434	POP_JUMP_IF_FALSE '479'
-
-437	LOAD_FAST         'segments'
-440	LOAD_FAST         'i'
-443	LOAD_CONST        1
-446	BINARY_SUBTRACT   None
-447	BINARY_SUBSCR     None
-448	LOAD_CONST        ('', '..')
-451	COMPARE_OP        'not in'
-454_0	COME_FROM         '434'
-454	POP_JUMP_IF_FALSE '479'
-
-457	LOAD_FAST         'segments'
-460	LOAD_FAST         'i'
-463	LOAD_CONST        1
-466	BINARY_SUBTRACT   None
-467	LOAD_FAST         'i'
-470	LOAD_CONST        1
-473	BINARY_ADD        None
-474	DELETE_SLICE+3    None
-
-475	BREAK_LOOP        None
-476	JUMP_FORWARD      '479'
-479_0	COME_FROM         '476'
-
-479	LOAD_FAST         'i'
-482	LOAD_CONST        1
-485	BINARY_ADD        None
-486	STORE_FAST        'i'
-489	JUMP_BACK         '409'
-492	POP_BLOCK         None
-
-493	BREAK_LOOP        None
-494_0	COME_FROM         '406'
-494	JUMP_BACK         '384'
-497	POP_BLOCK         None
-498_0	COME_FROM         '381'
-
-498	LOAD_FAST         'segments'
-501	LOAD_CONST        ''
-504	LOAD_CONST        '..'
-507	BUILD_LIST_2      None
-510	COMPARE_OP        '=='
-513	POP_JUMP_IF_FALSE '529'
-
-516	LOAD_CONST        ''
-519	LOAD_FAST         'segments'
-522	LOAD_CONST        -1
-525	STORE_SUBSCR      None
-526	JUMP_FORWARD      '579'
-
-529	LOAD_GLOBAL       'len'
-532	LOAD_FAST         'segments'
-535	CALL_FUNCTION_1   None
-538	LOAD_CONST        2
-541	COMPARE_OP        '>='
-544	POP_JUMP_IF_FALSE '579'
-547	LOAD_FAST         'segments'
-550	LOAD_CONST        -1
-553	BINARY_SUBSCR     None
-554	LOAD_CONST        '..'
-557	COMPARE_OP        '=='
-560_0	COME_FROM         '544'
-560	POP_JUMP_IF_FALSE '579'
-
-563	LOAD_CONST        ''
-566	BUILD_LIST_1      None
-569	LOAD_FAST         'segments'
-572	LOAD_CONST        -2
-575	STORE_SLICE+1     None
-576	JUMP_FORWARD      '579'
-579_0	COME_FROM         '526'
-579_1	COME_FROM         '576'
-
-579	LOAD_GLOBAL       'urlunparse'
-582	LOAD_FAST         'scheme'
-585	LOAD_FAST         'netloc'
-588	LOAD_CONST        '/'
-591	LOAD_ATTR         'join'
-594	LOAD_FAST         'segments'
-597	CALL_FUNCTION_1   None
-
-600	LOAD_FAST         'params'
-603	LOAD_FAST         'query'
-606	LOAD_FAST         'fragment'
-609	BUILD_TUPLE_6     None
-612	CALL_FUNCTION_1   None
-615	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 497
+    if segments == ['', '..']:
+        segments[-1] = ''
+    elif len(segments) >= 2 and segments[-1] == '..':
+        segments[-2:] = ['']
+    return urlunparse((scheme,
+     netloc,
+     '/'.join(segments),
+     params,
+     query,
+     fragment))
 
 
 def urldefrag(url):
@@ -601,7 +378,7 @@ try:
 except NameError:
 
     def _is_unicode(x):
-        return 0
+        pass
 
 
 else:
@@ -642,18 +419,17 @@ def unquote(s):
     return ''.join(res)
 
 
-def parse_qs(qs, keep_blank_values = 0, strict_parsing = 0, max_num_fields = None):
+def parse_qs(qs, keep_blank_values=0, strict_parsing=0, max_num_fields=None):
     dict = {}
     for name, value in parse_qsl(qs, keep_blank_values, strict_parsing, max_num_fields):
         if name in dict:
             dict[name].append(value)
-        else:
-            dict[name] = [value]
+        dict[name] = [value]
 
     return dict
 
 
-def parse_qsl(qs, keep_blank_values = 0, strict_parsing = 0, max_num_fields = None):
+def parse_qsl(qs, keep_blank_values=0, strict_parsing=0, max_num_fields=None):
     if max_num_fields is not None:
         num_fields = 1 + qs.count('&') + qs.count(';')
         if max_num_fields < num_fields:

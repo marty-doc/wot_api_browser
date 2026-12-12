@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/re.py
 import sys
 import sre_compile
@@ -41,38 +42,38 @@ T = TEMPLATE = sre_compile.SRE_FLAG_TEMPLATE
 DEBUG = sre_compile.SRE_FLAG_DEBUG
 error = sre_compile.error
 
-def match(pattern, string, flags = 0):
+def match(pattern, string, flags=0):
     return _compile(pattern, flags).match(string)
 
 
-def search(pattern, string, flags = 0):
+def search(pattern, string, flags=0):
     return _compile(pattern, flags).search(string)
 
 
-def sub(pattern, repl, string, count = 0, flags = 0):
+def sub(pattern, repl, string, count=0, flags=0):
     return _compile(pattern, flags).sub(repl, string, count)
 
 
-def subn(pattern, repl, string, count = 0, flags = 0):
+def subn(pattern, repl, string, count=0, flags=0):
     return _compile(pattern, flags).subn(repl, string, count)
 
 
-def split(pattern, string, maxsplit = 0, flags = 0):
+def split(pattern, string, maxsplit=0, flags=0):
     return _compile(pattern, flags).split(string, maxsplit)
 
 
-def findall(pattern, string, flags = 0):
+def findall(pattern, string, flags=0):
     return _compile(pattern, flags).findall(string)
 
 
 if sys.hexversion >= 33685504:
     __all__.append('finditer')
 
-    def finditer(pattern, string, flags = 0):
+    def finditer(pattern, string, flags=0):
         return _compile(pattern, flags).finditer(string)
 
 
-def compile(pattern, flags = 0):
+def compile(pattern, flags=0):
     return _compile(pattern, flags)
 
 
@@ -81,7 +82,7 @@ def purge():
     _cache_repl.clear()
 
 
-def template(pattern, flags = 0):
+def template(pattern, flags=0):
     return _compile(pattern, flags | T)
 
 
@@ -169,7 +170,7 @@ def _subx(pattern, template):
     if not template[0] and len(template[1]) == 1:
         return template[1][0]
 
-    def filter(match, template = template):
+    def filter(match, template=template):
         return sre_parse.expand_template(template, match)
 
     return filter
@@ -185,7 +186,7 @@ copy_reg.pickle(_pattern_type, _pickle, _compile)
 
 class Scanner:
 
-    def __init__(self, lexicon, flags = 0):
+    def __init__(self, lexicon, flags=0):
         from sre_constants import BRANCH, SUBPATTERN
         self.lexicon = lexicon
         p = []
@@ -199,107 +200,24 @@ class Scanner:
         self.scanner = sre_compile.compile(p)
         return
 
-    def scan--- This code section failed: ---
+    def scan(self, string):
+        result = []
+        append = result.append
+        match = self.scanner.scanner(string).match
+        i = 0
+        while 1:
+            m = match()
+            if not m:
+                break
+            j = m.end()
+            if i == j:
+                break
+            action = self.lexicon[m.lastindex - 1][1]
+            if hasattr(action, '__call__'):
+                self.match = m
+                action = action(self, m.group())
+            if action is not None:
+                append(action)
+            i = j
 
-0	BUILD_LIST_0      None
-3	STORE_FAST        'result'
-
-6	LOAD_FAST         'result'
-9	LOAD_ATTR         'append'
-12	STORE_FAST        'append'
-
-15	LOAD_FAST         'self'
-18	LOAD_ATTR         'scanner'
-21	LOAD_ATTR         'scanner'
-24	LOAD_FAST         'string'
-27	CALL_FUNCTION_1   None
-30	LOAD_ATTR         'match'
-33	STORE_FAST        'match'
-
-36	LOAD_CONST        0
-39	STORE_FAST        'i'
-
-42	SETUP_LOOP        '199'
-
-45	LOAD_FAST         'match'
-48	CALL_FUNCTION_0   None
-51	STORE_FAST        'm'
-
-54	LOAD_FAST         'm'
-57	POP_JUMP_IF_TRUE  '64'
-
-60	BREAK_LOOP        None
-61	JUMP_FORWARD      '64'
-64_0	COME_FROM         '61'
-
-64	LOAD_FAST         'm'
-67	LOAD_ATTR         'end'
-70	CALL_FUNCTION_0   None
-73	STORE_FAST        'j'
-
-76	LOAD_FAST         'i'
-79	LOAD_FAST         'j'
-82	COMPARE_OP        '=='
-85	POP_JUMP_IF_FALSE '92'
-
-88	BREAK_LOOP        None
-89	JUMP_FORWARD      '92'
-92_0	COME_FROM         '89'
-
-92	LOAD_FAST         'self'
-95	LOAD_ATTR         'lexicon'
-98	LOAD_FAST         'm'
-101	LOAD_ATTR         'lastindex'
-104	LOAD_CONST        1
-107	BINARY_SUBTRACT   None
-108	BINARY_SUBSCR     None
-109	LOAD_CONST        1
-112	BINARY_SUBSCR     None
-113	STORE_FAST        'action'
-
-116	LOAD_GLOBAL       'hasattr'
-119	LOAD_FAST         'action'
-122	LOAD_CONST        '__call__'
-125	CALL_FUNCTION_2   None
-128	POP_JUMP_IF_FALSE '164'
-
-131	LOAD_FAST         'm'
-134	LOAD_FAST         'self'
-137	STORE_ATTR        'match'
-
-140	LOAD_FAST         'action'
-143	LOAD_FAST         'self'
-146	LOAD_FAST         'm'
-149	LOAD_ATTR         'group'
-152	CALL_FUNCTION_0   None
-155	CALL_FUNCTION_2   None
-158	STORE_FAST        'action'
-161	JUMP_FORWARD      '164'
-164_0	COME_FROM         '161'
-
-164	LOAD_FAST         'action'
-167	LOAD_CONST        None
-170	COMPARE_OP        'is not'
-173	POP_JUMP_IF_FALSE '189'
-
-176	LOAD_FAST         'append'
-179	LOAD_FAST         'action'
-182	CALL_FUNCTION_1   None
-185	POP_TOP           None
-186	JUMP_FORWARD      '189'
-189_0	COME_FROM         '186'
-
-189	LOAD_FAST         'j'
-192	STORE_FAST        'i'
-195	JUMP_BACK         '45'
-198	POP_BLOCK         None
-199_0	COME_FROM         '42'
-
-199	LOAD_FAST         'result'
-202	LOAD_FAST         'string'
-205	LOAD_FAST         'i'
-208	SLICE+1           None
-209	BUILD_TUPLE_2     None
-212	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 198
+        return (result, string[i:])

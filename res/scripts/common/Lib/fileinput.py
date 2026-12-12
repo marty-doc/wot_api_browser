@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/fileinput.py
 import sys, os
 __all__ = ['input',
@@ -12,7 +13,7 @@ __all__ = ['input',
 _state = None
 DEFAULT_BUFSIZE = 8192
 
-def input(files = None, inplace = 0, backup = '', bufsize = 0, mode = 'r', openhook = None):
+def input(files=None, inplace=0, backup='', bufsize=0, mode='r', openhook=None):
     global _state
     if _state and _state._file:
         raise RuntimeError, 'input() already active'
@@ -73,7 +74,7 @@ def isstdin():
 
 class FileInput:
 
-    def __init__(self, files = None, inplace = 0, backup = '', bufsize = 0, mode = 'r', openhook = None):
+    def __init__(self, files=None, inplace=0, backup='', bufsize=0, mode='r', openhook=None):
         if isinstance(files, basestring):
             files = (files,)
         else:
@@ -116,47 +117,15 @@ class FileInput:
     def __iter__(self):
         return self
 
-    def next--- This code section failed: ---
-
-0	SETUP_LOOP        '72'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         '_readline'
-9	CALL_FUNCTION_0   None
-12	STORE_FAST        'line'
-
-15	LOAD_FAST         'line'
-18	POP_JUMP_IF_FALSE '40'
-
-21	LOAD_FAST         'self'
-24	DUP_TOP           None
-25	LOAD_ATTR         '_filelineno'
-28	LOAD_CONST        1
-31	INPLACE_ADD       None
-32	ROT_TWO           None
-33	STORE_ATTR        '_filelineno'
-
-36	LOAD_FAST         'line'
-39	RETURN_END_IF     None
-
-40	LOAD_FAST         'self'
-43	LOAD_ATTR         '_file'
-46	POP_JUMP_IF_TRUE  '58'
-
-49	LOAD_GLOBAL       'StopIteration'
-52	RAISE_VARARGS_1   None
-55	JUMP_FORWARD      '58'
-58_0	COME_FROM         '55'
-
-58	LOAD_FAST         'self'
-61	LOAD_ATTR         'nextfile'
-64	CALL_FUNCTION_0   None
-67	POP_TOP           None
-68	JUMP_BACK         '3'
-71	POP_BLOCK         None
-72_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 71
+    def next(self):
+        while 1:
+            line = self._readline()
+            if line:
+                self._filelineno += 1
+                return line
+            if not self._file:
+                raise StopIteration
+            self.nextfile()
 
     def __getitem__(self, i):
         if i != self.lineno():
@@ -200,45 +169,15 @@ Syntax error at or near `POP_BLOCK' token at offset 71
 
         return
 
-    def readline--- This code section failed: ---
-
-0	SETUP_LOOP        '67'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         '_readline'
-9	CALL_FUNCTION_0   None
-12	STORE_FAST        'line'
-
-15	LOAD_FAST         'line'
-18	POP_JUMP_IF_FALSE '40'
-
-21	LOAD_FAST         'self'
-24	DUP_TOP           None
-25	LOAD_ATTR         '_filelineno'
-28	LOAD_CONST        1
-31	INPLACE_ADD       None
-32	ROT_TWO           None
-33	STORE_ATTR        '_filelineno'
-
-36	LOAD_FAST         'line'
-39	RETURN_END_IF     None
-
-40	LOAD_FAST         'self'
-43	LOAD_ATTR         '_file'
-46	POP_JUMP_IF_TRUE  '53'
-
-49	LOAD_FAST         'line'
-52	RETURN_END_IF     None
-
-53	LOAD_FAST         'self'
-56	LOAD_ATTR         'nextfile'
-59	CALL_FUNCTION_0   None
-62	POP_TOP           None
-63	JUMP_BACK         '3'
-66	POP_BLOCK         None
-67_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 66
+    def readline(self):
+        while 1:
+            line = self._readline()
+            if line:
+                self._filelineno += 1
+                return line
+            if not self._file:
+                return line
+            self.nextfile()
 
     def _readline(self):
         if not self._files:

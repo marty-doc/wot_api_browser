@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/idlelib/SearchEngine.py
 import re
 from Tkinter import StringVar, BooleanVar, TclError
@@ -75,7 +76,7 @@ class SearchEngine:
 
             return prog
 
-    def report_error(self, pat, msg, col = -1):
+    def report_error(self, pat, msg, col=-1):
         msg = 'Error: ' + str(msg)
         if pat:
             msg = msg + '\nPattern: ' + str(pat)
@@ -83,7 +84,7 @@ class SearchEngine:
             msg = msg + '\nOffset: ' + str(col)
         tkMessageBox.showerror('Regular expression error', msg, master=self.root)
 
-    def search_text(self, text, prog = None, ok = 0):
+    def search_text(self, text, prog=None, ok=0):
         if not prog:
             prog = self.getprog()
             if not prog:
@@ -106,15 +107,14 @@ class SearchEngine:
             res = self.search_forward(text, prog, line, col, wrap, ok)
         return res
 
-    def search_forward(self, text, prog, line, col, wrap, ok = 0):
+    def search_forward(self, text, prog, line, col, wrap, ok=0):
         wrapped = 0
         startline = line
         chars = text.get('%d.0' % line, '%d.0' % (line + 1))
         while chars:
             m = prog.search(chars[:-1], col)
-            if m:
-                if ok or m.end() > col:
-                    return (line, m)
+            if m and (ok or m.end() > col):
+                return (line, m)
             line = line + 1
             if wrapped and line > startline:
                 break
@@ -129,142 +129,29 @@ class SearchEngine:
 
         return None
 
-    def search_backward--- This code section failed: ---
+    def search_backward(self, text, prog, line, col, wrap, ok=0):
+        wrapped = 0
+        startline = line
+        chars = text.get('%d.0' % line, '%d.0' % (line + 1))
+        while 1:
+            m = search_reverse(prog, chars[:-1], col)
+            if m and (ok or m.start() < col):
+                return (line, m)
+            line = line - 1
+            if wrapped and line < startline:
+                break
+            ok = 1
+            if line <= 0:
+                if not wrap:
+                    break
+                wrapped = 1
+                wrap = 0
+                pos = text.index('end-1c')
+                line, col = map(int, pos.split('.'))
+            chars = text.get('%d.0' % line, '%d.0' % (line + 1))
+            col = len(chars) - 1
 
-0	LOAD_CONST        0
-3	STORE_FAST        'wrapped'
-
-6	LOAD_FAST         'line'
-9	STORE_FAST        'startline'
-
-12	LOAD_FAST         'text'
-15	LOAD_ATTR         'get'
-18	LOAD_CONST        '%d.0'
-21	LOAD_FAST         'line'
-24	BINARY_MODULO     None
-25	LOAD_CONST        '%d.0'
-28	LOAD_FAST         'line'
-31	LOAD_CONST        1
-34	BINARY_ADD        None
-35	BINARY_MODULO     None
-36	CALL_FUNCTION_2   None
-39	STORE_FAST        'chars'
-
-42	SETUP_LOOP        '280'
-
-45	LOAD_GLOBAL       'search_reverse'
-48	LOAD_FAST         'prog'
-51	LOAD_FAST         'chars'
-54	LOAD_CONST        -1
-57	SLICE+2           None
-58	LOAD_FAST         'col'
-61	CALL_FUNCTION_3   None
-64	STORE_FAST        'm'
-
-67	LOAD_FAST         'm'
-70	POP_JUMP_IF_FALSE '110'
-
-73	LOAD_FAST         'ok'
-76	POP_JUMP_IF_TRUE  '97'
-79	LOAD_FAST         'm'
-82	LOAD_ATTR         'start'
-85	CALL_FUNCTION_0   None
-88	LOAD_FAST         'col'
-91	COMPARE_OP        '<'
-94_0	COME_FROM         '76'
-94	POP_JUMP_IF_FALSE '110'
-
-97	LOAD_FAST         'line'
-100	LOAD_FAST         'm'
-103	BUILD_TUPLE_2     None
-106	RETURN_END_IF     None
-107	JUMP_FORWARD      '110'
-110_0	COME_FROM         '107'
-
-110	LOAD_FAST         'line'
-113	LOAD_CONST        1
-116	BINARY_SUBTRACT   None
-117	STORE_FAST        'line'
-
-120	LOAD_FAST         'wrapped'
-123	POP_JUMP_IF_FALSE '142'
-126	LOAD_FAST         'line'
-129	LOAD_FAST         'startline'
-132	COMPARE_OP        '<'
-135_0	COME_FROM         '123'
-135	POP_JUMP_IF_FALSE '142'
-
-138	BREAK_LOOP        None
-139	JUMP_FORWARD      '142'
-142_0	COME_FROM         '139'
-
-142	LOAD_CONST        1
-145	STORE_FAST        'ok'
-
-148	LOAD_FAST         'line'
-151	LOAD_CONST        0
-154	COMPARE_OP        '<='
-157	POP_JUMP_IF_FALSE '230'
-
-160	LOAD_FAST         'wrap'
-163	POP_JUMP_IF_TRUE  '170'
-
-166	BREAK_LOOP        None
-167	JUMP_FORWARD      '170'
-170_0	COME_FROM         '167'
-
-170	LOAD_CONST        1
-173	STORE_FAST        'wrapped'
-
-176	LOAD_CONST        0
-179	STORE_FAST        'wrap'
-
-182	LOAD_FAST         'text'
-185	LOAD_ATTR         'index'
-188	LOAD_CONST        'end-1c'
-191	CALL_FUNCTION_1   None
-194	STORE_FAST        'pos'
-
-197	LOAD_GLOBAL       'map'
-200	LOAD_GLOBAL       'int'
-203	LOAD_FAST         'pos'
-206	LOAD_ATTR         'split'
-209	LOAD_CONST        '.'
-212	CALL_FUNCTION_1   None
-215	CALL_FUNCTION_2   None
-218	UNPACK_SEQUENCE_2 None
-221	STORE_FAST        'line'
-224	STORE_FAST        'col'
-227	JUMP_FORWARD      '230'
-230_0	COME_FROM         '227'
-
-230	LOAD_FAST         'text'
-233	LOAD_ATTR         'get'
-236	LOAD_CONST        '%d.0'
-239	LOAD_FAST         'line'
-242	BINARY_MODULO     None
-243	LOAD_CONST        '%d.0'
-246	LOAD_FAST         'line'
-249	LOAD_CONST        1
-252	BINARY_ADD        None
-253	BINARY_MODULO     None
-254	CALL_FUNCTION_2   None
-257	STORE_FAST        'chars'
-
-260	LOAD_GLOBAL       'len'
-263	LOAD_FAST         'chars'
-266	CALL_FUNCTION_1   None
-269	LOAD_CONST        1
-272	BINARY_SUBTRACT   None
-273	STORE_FAST        'col'
-276	JUMP_BACK         '45'
-279	POP_BLOCK         None
-280_0	COME_FROM         '42'
-
-280	LOAD_CONST        None
-283	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 279
+        return None
 
 
 def search_reverse(prog, chars, col):

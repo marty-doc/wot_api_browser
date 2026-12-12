@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/platform.py
 __copyright__ = '\n    Copyright (c) 1999-2000, Marc-Andre Lemburg; mailto:mal@lemburg.com\n    Copyright (c) 2000-2010, eGenix.com Software GmbH; mailto:info@egenix.com\n\n    Permission to use, copy, modify, and distribute this software and its\n    documentation for any purpose and without fee or royalty is hereby granted,\n    provided that the above copyright notice appear in all copies and that\n    both that copyright notice and this permission notice appear in\n    supporting documentation or portions thereof, including modifications,\n    that you make.\n\n    EGENIX.COM SOFTWARE GMBH DISCLAIMS ALL WARRANTIES WITH REGARD TO\n    THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND\n    FITNESS, IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL,\n    INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING\n    FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,\n    NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION\n    WITH THE USE OR PERFORMANCE OF THIS SOFTWARE !\n\n'
 __version__ = '1.0.7'
@@ -12,186 +13,40 @@ except AttributeError:
 
 _libc_search = re.compile('(__libc_init)|(GLIBC_([0-9.]+))|(libc(_\\w+)?\\.so(?:\\.(\\d[0-9.]*))?)')
 
-def libc_ver--- This code section failed: ---
+def libc_ver(executable=sys.executable, lib='', version='', chunksize=2048):
+    if hasattr(os.path, 'realpath'):
+        executable = os.path.realpath(executable)
+    f = open(executable, 'rb')
+    binary = f.read(chunksize)
+    pos = 0
+    while 1:
+        m = _libc_search.search(binary, pos)
+        if not m:
+            binary = f.read(chunksize)
+            if not binary:
+                break
+            pos = 0
+            continue
+        libcinit, glibc, glibcversion, so, threads, soversion = m.groups()
+        if libcinit and not lib:
+            lib = 'libc'
+        elif glibc:
+            if lib != 'glibc':
+                lib = 'glibc'
+                version = glibcversion
+            elif glibcversion > version:
+                version = glibcversion
+        elif so:
+            if lib != 'glibc':
+                lib = 'libc'
+                if soversion and soversion > version:
+                    version = soversion
+                if threads and version[-len(threads):] != threads:
+                    version = version + threads
+        pos = m.end()
 
-0	LOAD_GLOBAL       'hasattr'
-3	LOAD_GLOBAL       'os'
-6	LOAD_ATTR         'path'
-9	LOAD_CONST        'realpath'
-12	CALL_FUNCTION_2   None
-15	POP_JUMP_IF_FALSE '39'
-
-18	LOAD_GLOBAL       'os'
-21	LOAD_ATTR         'path'
-24	LOAD_ATTR         'realpath'
-27	LOAD_FAST         'executable'
-30	CALL_FUNCTION_1   None
-33	STORE_FAST        'executable'
-36	JUMP_FORWARD      '39'
-39_0	COME_FROM         '36'
-
-39	LOAD_GLOBAL       'open'
-42	LOAD_FAST         'executable'
-45	LOAD_CONST        'rb'
-48	CALL_FUNCTION_2   None
-51	STORE_FAST        'f'
-
-54	LOAD_FAST         'f'
-57	LOAD_ATTR         'read'
-60	LOAD_FAST         'chunksize'
-63	CALL_FUNCTION_1   None
-66	STORE_FAST        'binary'
-
-69	LOAD_CONST        0
-72	STORE_FAST        'pos'
-
-75	SETUP_LOOP        '363'
-
-78	LOAD_GLOBAL       '_libc_search'
-81	LOAD_ATTR         'search'
-84	LOAD_FAST         'binary'
-87	LOAD_FAST         'pos'
-90	CALL_FUNCTION_2   None
-93	STORE_FAST        'm'
-
-96	LOAD_FAST         'm'
-99	POP_JUMP_IF_TRUE  '139'
-
-102	LOAD_FAST         'f'
-105	LOAD_ATTR         'read'
-108	LOAD_FAST         'chunksize'
-111	CALL_FUNCTION_1   None
-114	STORE_FAST        'binary'
-
-117	LOAD_FAST         'binary'
-120	POP_JUMP_IF_TRUE  '127'
-
-123	BREAK_LOOP        None
-124	JUMP_FORWARD      '127'
-127_0	COME_FROM         '124'
-
-127	LOAD_CONST        0
-130	STORE_FAST        'pos'
-
-133	CONTINUE          '78'
-136	JUMP_FORWARD      '139'
-139_0	COME_FROM         '136'
-
-139	LOAD_FAST         'm'
-142	LOAD_ATTR         'groups'
-145	CALL_FUNCTION_0   None
-148	UNPACK_SEQUENCE_6 None
-151	STORE_FAST        'libcinit'
-154	STORE_FAST        'glibc'
-157	STORE_FAST        'glibcversion'
-160	STORE_FAST        'so'
-163	STORE_FAST        'threads'
-166	STORE_FAST        'soversion'
-
-169	LOAD_FAST         'libcinit'
-172	POP_JUMP_IF_FALSE '191'
-175	LOAD_FAST         'lib'
-178	UNARY_NOT         None
-179_0	COME_FROM         '172'
-179	POP_JUMP_IF_FALSE '191'
-
-182	LOAD_CONST        'libc'
-185	STORE_FAST        'lib'
-188	JUMP_FORWARD      '347'
-
-191	LOAD_FAST         'glibc'
-194	POP_JUMP_IF_FALSE '248'
-
-197	LOAD_FAST         'lib'
-200	LOAD_CONST        'glibc'
-203	COMPARE_OP        '!='
-206	POP_JUMP_IF_FALSE '224'
-
-209	LOAD_CONST        'glibc'
-212	STORE_FAST        'lib'
-
-215	LOAD_FAST         'glibcversion'
-218	STORE_FAST        'version'
-221	JUMP_ABSOLUTE     '347'
-
-224	LOAD_FAST         'glibcversion'
-227	LOAD_FAST         'version'
-230	COMPARE_OP        '>'
-233	POP_JUMP_IF_FALSE '347'
-
-236	LOAD_FAST         'glibcversion'
-239	STORE_FAST        'version'
-242	JUMP_ABSOLUTE     '347'
-245	JUMP_FORWARD      '347'
-
-248	LOAD_FAST         'so'
-251	POP_JUMP_IF_FALSE '347'
-
-254	LOAD_FAST         'lib'
-257	LOAD_CONST        'glibc'
-260	COMPARE_OP        '!='
-263	POP_JUMP_IF_FALSE '347'
-
-266	LOAD_CONST        'libc'
-269	STORE_FAST        'lib'
-
-272	LOAD_FAST         'soversion'
-275	POP_JUMP_IF_FALSE '299'
-278	LOAD_FAST         'soversion'
-281	LOAD_FAST         'version'
-284	COMPARE_OP        '>'
-287_0	COME_FROM         '275'
-287	POP_JUMP_IF_FALSE '299'
-
-290	LOAD_FAST         'soversion'
-293	STORE_FAST        'version'
-296	JUMP_FORWARD      '299'
-299_0	COME_FROM         '296'
-
-299	LOAD_FAST         'threads'
-302	POP_JUMP_IF_FALSE '344'
-305	LOAD_FAST         'version'
-308	LOAD_GLOBAL       'len'
-311	LOAD_FAST         'threads'
-314	CALL_FUNCTION_1   None
-317	UNARY_NEGATIVE    None
-318	SLICE+1           None
-319	LOAD_FAST         'threads'
-322	COMPARE_OP        '!='
-325_0	COME_FROM         '302'
-325	POP_JUMP_IF_FALSE '344'
-
-328	LOAD_FAST         'version'
-331	LOAD_FAST         'threads'
-334	BINARY_ADD        None
-335	STORE_FAST        'version'
-338	JUMP_ABSOLUTE     '344'
-341	JUMP_ABSOLUTE     '347'
-344	JUMP_FORWARD      '347'
-347_0	COME_FROM         '188'
-347_1	COME_FROM         '245'
-347_2	COME_FROM         '344'
-
-347	LOAD_FAST         'm'
-350	LOAD_ATTR         'end'
-353	CALL_FUNCTION_0   None
-356	STORE_FAST        'pos'
-359	JUMP_BACK         '78'
-362	POP_BLOCK         None
-363_0	COME_FROM         '75'
-
-363	LOAD_FAST         'f'
-366	LOAD_ATTR         'close'
-369	CALL_FUNCTION_0   None
-372	POP_TOP           None
-
-373	LOAD_FAST         'lib'
-376	LOAD_FAST         'version'
-379	BUILD_TUPLE_2     None
-382	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 362
+    f.close()
+    return (lib, version)
 
 
 def _dist_try_harder(distname, version, id):
@@ -206,7 +61,7 @@ def _dist_try_harder(distname, version, id):
                 continue
             if tag == 'MIN_DIST_VERSION':
                 version = string.strip(value)
-            elif tag == 'DIST_IDENT':
+            if tag == 'DIST_IDENT':
                 values = string.split(value, '-')
                 id = values[2]
 
@@ -255,7 +110,7 @@ def _parse_release_file(firstline):
         return ('', version, id)
 
 
-def linux_distribution(distname = '', version = '', id = '', supported_dists = _supported_dists, full_distribution_name = 1):
+def linux_distribution(distname='', version='', id='', supported_dists=_supported_dists, full_distribution_name=1):
     try:
         etc = os.listdir('/etc')
     except os.error:
@@ -285,7 +140,7 @@ def linux_distribution(distname = '', version = '', id = '', supported_dists = _
     return (distname, version, id)
 
 
-def dist(distname = '', version = '', id = '', supported_dists = _supported_dists):
+def dist(distname='', version='', id='', supported_dists=_supported_dists):
     return linux_distribution(distname, version, id, supported_dists=supported_dists, full_distribution_name=0)
 
 
@@ -295,7 +150,7 @@ class _popen:
     bufsize = None
     mode = 'r'
 
-    def __init__(self, cmd, mode = 'r', bufsize = None):
+    def __init__(self, cmd, mode='r', bufsize=None):
         if mode != 'r':
             raise ValueError, 'popen()-emulation only supports read mode'
         import tempfile
@@ -309,12 +164,9 @@ class _popen:
         return self.pipe.read()
 
     def readlines(self):
-        if self.bufsize is not None:
-            return self.pipe.readlines()
-        else:
-            return
+        return self.pipe.readlines() if self.bufsize is not None else None
 
-    def close(self, remove = os.unlink, error = os.error):
+    def close(self, remove=os.unlink, error=os.error):
         if self.pipe:
             rc = self.pipe.close()
         else:
@@ -330,7 +182,7 @@ class _popen:
     __del__ = close
 
 
-def popen(cmd, mode = 'r', bufsize = None):
+def popen(cmd, mode='r', bufsize=None):
     popen = None
     if os.environ.get('OS', '') == 'Windows_NT':
         try:
@@ -358,7 +210,7 @@ def popen(cmd, mode = 'r', bufsize = None):
         return
 
 
-def _norm_version(version, build = ''):
+def _norm_version(version, build=''):
     l = string.split(version, '.')
     if build:
         l.append(build)
@@ -375,7 +227,7 @@ def _norm_version(version, build = ''):
 
 _ver_output = re.compile('(?:([\\w ]+) ([\\w.]+) .*\\[.* ([\\d.]+)\\])')
 
-def _syscmd_ver(system = '', release = '', version = '', supported_platforms = ('win32', 'win16', 'dos', 'os2')):
+def _syscmd_ver(system='', release='', version='', supported_platforms=('win32', 'win16', 'dos', 'os2')):
     if sys.platform not in supported_platforms:
         return (system, release, version)
     else:
@@ -407,7 +259,7 @@ def _syscmd_ver(system = '', release = '', version = '', supported_platforms = (
         return (system, release, version)
 
 
-def _win32_getvalue(key, name, default = ''):
+def _win32_getvalue(key, name, default=''):
     try:
         from win32api import RegQueryValueEx
     except ImportError:
@@ -420,7 +272,7 @@ def _win32_getvalue(key, name, default = ''):
         return default
 
 
-def win32_ver(release = '', version = '', csd = '', ptype = ''):
+def win32_ver(release='', version='', csd='', ptype=''):
     try:
         import win32api
         from win32api import RegQueryValueEx, RegOpenKeyEx, RegCloseKey, GetVersionEx
@@ -536,7 +388,7 @@ def win32_ver(release = '', version = '', csd = '', ptype = ''):
      ptype)
 
 
-def _mac_ver_lookup(selectors, default = None):
+def _mac_ver_lookup(selectors, default=None):
     from gestalt import gestalt
     import MacOS
     l = []
@@ -598,15 +450,13 @@ def _mac_ver_xml():
         return (release, versioninfo, machine)
 
 
-def mac_ver(release = '', versioninfo = ('', '', ''), machine = ''):
+def mac_ver(release='', versioninfo=('', '', ''), machine=''):
     info = _mac_ver_xml()
     if info is not None:
         return info
     else:
         info = _mac_ver_gestalt()
-        if info is not None:
-            return info
-        return (release, versioninfo, machine)
+        return info if info is not None else (release, versioninfo, machine)
 
 
 def _java_getprop(name, default):
@@ -622,7 +472,7 @@ def _java_getprop(name, default):
     return
 
 
-def java_ver(release = '', vendor = '', vminfo = ('', '', ''), osinfo = ('', '', '')):
+def java_ver(release='', vendor='', vminfo=('', '', ''), osinfo=('', '', '')):
     try:
         import java.lang
     except ImportError:
@@ -681,140 +531,31 @@ def system_alias(system, release, version):
     return (system, release, version)
 
 
-def _platform--- This code section failed: ---
+def _platform(*args):
+    platform = string.join(map(string.strip, filter(len, args)), '-')
+    replace = string.replace
+    platform = replace(platform, ' ', '_')
+    platform = replace(platform, '/', '-')
+    platform = replace(platform, '\\', '-')
+    platform = replace(platform, ':', '-')
+    platform = replace(platform, ';', '-')
+    platform = replace(platform, '"', '-')
+    platform = replace(platform, '(', '-')
+    platform = replace(platform, ')', '-')
+    platform = replace(platform, 'unknown', '')
+    while 1:
+        cleaned = replace(platform, '--', '-')
+        if cleaned == platform:
+            break
+        platform = cleaned
 
-0	LOAD_GLOBAL       'string'
-3	LOAD_ATTR         'join'
+    while platform[-1] == '-':
+        platform = platform[:-1]
 
-6	LOAD_GLOBAL       'map'
-9	LOAD_GLOBAL       'string'
-12	LOAD_ATTR         'strip'
-
-15	LOAD_GLOBAL       'filter'
-18	LOAD_GLOBAL       'len'
-21	LOAD_FAST         'args'
-24	CALL_FUNCTION_2   None
-27	CALL_FUNCTION_2   None
-
-30	LOAD_CONST        '-'
-33	CALL_FUNCTION_2   None
-36	STORE_FAST        'platform'
-
-39	LOAD_GLOBAL       'string'
-42	LOAD_ATTR         'replace'
-45	STORE_FAST        'replace'
-
-48	LOAD_FAST         'replace'
-51	LOAD_FAST         'platform'
-54	LOAD_CONST        ' '
-57	LOAD_CONST        '_'
-60	CALL_FUNCTION_3   None
-63	STORE_FAST        'platform'
-
-66	LOAD_FAST         'replace'
-69	LOAD_FAST         'platform'
-72	LOAD_CONST        '/'
-75	LOAD_CONST        '-'
-78	CALL_FUNCTION_3   None
-81	STORE_FAST        'platform'
-
-84	LOAD_FAST         'replace'
-87	LOAD_FAST         'platform'
-90	LOAD_CONST        '\\'
-93	LOAD_CONST        '-'
-96	CALL_FUNCTION_3   None
-99	STORE_FAST        'platform'
-
-102	LOAD_FAST         'replace'
-105	LOAD_FAST         'platform'
-108	LOAD_CONST        ':'
-111	LOAD_CONST        '-'
-114	CALL_FUNCTION_3   None
-117	STORE_FAST        'platform'
-
-120	LOAD_FAST         'replace'
-123	LOAD_FAST         'platform'
-126	LOAD_CONST        ';'
-129	LOAD_CONST        '-'
-132	CALL_FUNCTION_3   None
-135	STORE_FAST        'platform'
-
-138	LOAD_FAST         'replace'
-141	LOAD_FAST         'platform'
-144	LOAD_CONST        '"'
-147	LOAD_CONST        '-'
-150	CALL_FUNCTION_3   None
-153	STORE_FAST        'platform'
-
-156	LOAD_FAST         'replace'
-159	LOAD_FAST         'platform'
-162	LOAD_CONST        '('
-165	LOAD_CONST        '-'
-168	CALL_FUNCTION_3   None
-171	STORE_FAST        'platform'
-
-174	LOAD_FAST         'replace'
-177	LOAD_FAST         'platform'
-180	LOAD_CONST        ')'
-183	LOAD_CONST        '-'
-186	CALL_FUNCTION_3   None
-189	STORE_FAST        'platform'
-
-192	LOAD_FAST         'replace'
-195	LOAD_FAST         'platform'
-198	LOAD_CONST        'unknown'
-201	LOAD_CONST        ''
-204	CALL_FUNCTION_3   None
-207	STORE_FAST        'platform'
-
-210	SETUP_LOOP        '257'
-
-213	LOAD_FAST         'replace'
-216	LOAD_FAST         'platform'
-219	LOAD_CONST        '--'
-222	LOAD_CONST        '-'
-225	CALL_FUNCTION_3   None
-228	STORE_FAST        'cleaned'
-
-231	LOAD_FAST         'cleaned'
-234	LOAD_FAST         'platform'
-237	COMPARE_OP        '=='
-240	POP_JUMP_IF_FALSE '247'
-
-243	BREAK_LOOP        None
-244	JUMP_FORWARD      '247'
-247_0	COME_FROM         '244'
-
-247	LOAD_FAST         'cleaned'
-250	STORE_FAST        'platform'
-253	JUMP_BACK         '213'
-256	POP_BLOCK         None
-257_0	COME_FROM         '210'
-
-257	SETUP_LOOP        '290'
-260	LOAD_FAST         'platform'
-263	LOAD_CONST        -1
-266	BINARY_SUBSCR     None
-267	LOAD_CONST        '-'
-270	COMPARE_OP        '=='
-273	POP_JUMP_IF_FALSE '289'
-
-276	LOAD_FAST         'platform'
-279	LOAD_CONST        -1
-282	SLICE+2           None
-283	STORE_FAST        'platform'
-286	JUMP_BACK         '260'
-289	POP_BLOCK         None
-290_0	COME_FROM         '257'
-
-290	LOAD_FAST         'platform'
-293	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 256
+    return platform
 
 
-def _node(default = ''):
+def _node(default=''):
     try:
         import socket
     except ImportError:
@@ -828,7 +569,7 @@ def _node(default = ''):
 
 if not hasattr(os.path, 'abspath'):
 
-    def _abspath(path, isabs = os.path.isabs, join = os.path.join, getcwd = os.getcwd, normpath = os.path.normpath):
+    def _abspath(path, isabs=os.path.isabs, join=os.path.join, getcwd=os.getcwd, normpath=os.path.normpath):
         if not isabs(path):
             path = join(getcwd(), path)
         return normpath(path)
@@ -845,7 +586,7 @@ def _follow_symlinks(filepath):
     return filepath
 
 
-def _syscmd_uname(option, default = ''):
+def _syscmd_uname(option, default=''):
     if sys.platform in ('dos', 'win32', 'win16', 'os2'):
         return default
     try:
@@ -861,7 +602,7 @@ def _syscmd_uname(option, default = ''):
         return output
 
 
-def _syscmd_file(target, default = ''):
+def _syscmd_file(target, default=''):
     import subprocess
     if sys.platform in ('dos', 'win32', 'win16', 'os2'):
         return default
@@ -884,7 +625,7 @@ _default_architecture = {'win32': ('', 'WindowsPE'),
  'dos': ('', 'MSDOS')}
 _architecture_split = re.compile('[\\s,]').split
 
-def architecture(executable = sys.executable, bits = '', linkage = ''):
+def architecture(executable=sys.executable, bits='', linkage=''):
     if not bits:
         import struct
         try:
@@ -1058,7 +799,7 @@ _ironpython26_sys_version_parser = re.compile('([\\d.]+)\\s*\\(IronPython\\s*[\\
 _pypy_sys_version_parser = re.compile('([\\w.+]+)\\s*\\(#?([^,]+),\\s*([\\w ]+),\\s*([\\w :]+)\\)\\s*\\[PyPy [^\\]]+\\]?')
 _sys_version_cache = {}
 
-def _sys_version(sys_version = None):
+def _sys_version(sys_version=None):
     if sys_version is None:
         sys_version = sys.version
     result = _sys_version_cache.get(sys_version, None)
@@ -1147,7 +888,7 @@ def python_compiler():
 
 _platform_cache = {}
 
-def platform(aliased = 0, terse = 0):
+def platform(aliased=0, terse=0):
     result = _platform_cache.get((aliased, terse), None)
     if result is not None:
         return result

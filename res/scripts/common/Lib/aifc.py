@@ -1,294 +1,806 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/aifc.py
---- This code section failed: ---
+import struct
+import __builtin__
+__all__ = ['Error', 'open', 'openfp']
 
-0	LOAD_CONST        -1
-3	LOAD_CONST        None
-6	IMPORT_NAME       'struct'
-9	STORE_NAME        'struct'
+class Error(Exception):
+    pass
 
-12	LOAD_CONST        -1
-15	LOAD_CONST        None
-18	IMPORT_NAME       '__builtin__'
-21	STORE_NAME        '__builtin__'
 
-24	LOAD_CONST        'Error'
-27	LOAD_CONST        'open'
-30	LOAD_CONST        'openfp'
-33	BUILD_LIST_3      None
-36	STORE_NAME        '__all__'
+_AIFC_version = 2726318400L
 
-39	LOAD_CONST        'Error'
-42	LOAD_NAME         'Exception'
-45	BUILD_TUPLE_1     None
-48	LOAD_CONST        '<code_object Error>'
-51	MAKE_FUNCTION_0   None
-54	CALL_FUNCTION_0   None
-57	BUILD_CLASS       None
-58	STORE_NAME        'Error'
+def _read_long(file):
+    try:
+        return struct.unpack('>l', file.read(4))[0]
+    except struct.error:
+        raise EOFError
 
-61	LOAD_CONST        2726318400L
-64	STORE_NAME        '_AIFC_version'
 
-67	LOAD_CONST        '<code_object _read_long>'
-70	MAKE_FUNCTION_0   None
-73	STORE_NAME        '_read_long'
+def _read_ulong(file):
+    try:
+        return struct.unpack('>L', file.read(4))[0]
+    except struct.error:
+        raise EOFError
 
-76	LOAD_CONST        '<code_object _read_ulong>'
-79	MAKE_FUNCTION_0   None
-82	STORE_NAME        '_read_ulong'
 
-85	LOAD_CONST        '<code_object _read_short>'
-88	MAKE_FUNCTION_0   None
-91	STORE_NAME        '_read_short'
+def _read_short(file):
+    try:
+        return struct.unpack('>h', file.read(2))[0]
+    except struct.error:
+        raise EOFError
 
-94	LOAD_CONST        '<code_object _read_ushort>'
-97	MAKE_FUNCTION_0   None
-100	STORE_NAME        '_read_ushort'
 
-103	LOAD_CONST        '<code_object _read_string>'
-106	MAKE_FUNCTION_0   None
-109	STORE_NAME        '_read_string'
+def _read_ushort(file):
+    try:
+        return struct.unpack('>H', file.read(2))[0]
+    except struct.error:
+        raise EOFError
 
-112	LOAD_CONST        1.79769313486231e+308
-115	STORE_NAME        '_HUGE_VAL'
 
-118	LOAD_CONST        '<code_object _read_float>'
-121	MAKE_FUNCTION_0   None
-124	STORE_NAME        '_read_float'
+def _read_string(file):
+    length = ord(file.read(1))
+    if length == 0:
+        data = ''
+    else:
+        data = file.read(length)
+    if length & 1 == 0:
+        dummy = file.read(1)
+    return data
 
-127	LOAD_CONST        '<code_object _write_short>'
-130	MAKE_FUNCTION_0   None
-133	STORE_NAME        '_write_short'
 
-136	LOAD_CONST        '<code_object _write_ushort>'
-139	MAKE_FUNCTION_0   None
-142	STORE_NAME        '_write_ushort'
+_HUGE_VAL = 1.79769313486231e+308
 
-145	LOAD_CONST        '<code_object _write_long>'
-148	MAKE_FUNCTION_0   None
-151	STORE_NAME        '_write_long'
+def _read_float(f):
+    expon = _read_short(f)
+    sign = 1
+    if expon < 0:
+        sign = -1
+        expon = expon + 32768
+    himant = _read_ulong(f)
+    lomant = _read_ulong(f)
+    if expon == himant == lomant == 0:
+        f = 0.0
+    elif expon == 32767:
+        f = _HUGE_VAL
+    else:
+        expon = expon - 16383
+        f = (himant * 4294967296L + lomant) * pow(2.0, expon - 63)
+    return sign * f
 
-154	LOAD_CONST        '<code_object _write_ulong>'
-157	MAKE_FUNCTION_0   None
-160	STORE_NAME        '_write_ulong'
 
-163	LOAD_CONST        '<code_object _write_string>'
-166	MAKE_FUNCTION_0   None
-169	STORE_NAME        '_write_string'
+def _write_short(f, x):
+    f.write(struct.pack('>h', x))
 
-172	LOAD_CONST        '<code_object _write_float>'
-175	MAKE_FUNCTION_0   None
-178	STORE_NAME        '_write_float'
 
-181	LOAD_CONST        -1
-184	LOAD_CONST        ('Chunk',)
-187	IMPORT_NAME       'chunk'
-190	IMPORT_FROM       'Chunk'
-193	STORE_NAME        'Chunk'
-196	POP_TOP           None
+def _write_ushort(f, x):
+    f.write(struct.pack('>H', x))
 
-197	LOAD_CONST        'Aifc_read'
-200	BUILD_TUPLE_0     None
-203	LOAD_CONST        '<code_object Aifc_read>'
-206	MAKE_FUNCTION_0   None
-209	CALL_FUNCTION_0   None
-212	BUILD_CLASS       None
-213	STORE_NAME        'Aifc_read'
 
-216	LOAD_CONST        'Aifc_write'
-219	BUILD_TUPLE_0     None
-222	LOAD_CONST        '<code_object Aifc_write>'
-225	MAKE_FUNCTION_0   None
-228	CALL_FUNCTION_0   None
-231	BUILD_CLASS       None
-232	STORE_NAME        'Aifc_write'
+def _write_long(f, x):
+    f.write(struct.pack('>l', x))
 
-235	LOAD_NAME         'None'
-238	LOAD_CONST        '<code_object open>'
-241	MAKE_FUNCTION_1   None
-244	STORE_NAME        'open'
 
-247	LOAD_NAME         'open'
-250	STORE_NAME        'openfp'
+def _write_ulong(f, x):
+    f.write(struct.pack('>L', x))
 
-253	LOAD_NAME         '__name__'
-256	LOAD_CONST        '__main__'
-259	COMPARE_OP        '=='
-262	POP_JUMP_IF_FALSE '599'
 
-265	LOAD_CONST        -1
-268	LOAD_CONST        None
-271	IMPORT_NAME       'sys'
-274	STORE_NAME        'sys'
+def _write_string(f, s):
+    if len(s) > 255:
+        raise ValueError('string exceeds maximum pstring length')
+    f.write(struct.pack('B', len(s)))
+    f.write(s)
+    if len(s) & 1 == 0:
+        f.write(chr(0))
 
-277	LOAD_NAME         'sys'
-280	LOAD_ATTR         'argv'
-283	LOAD_CONST        1
-286	SLICE+1           None
-287	UNARY_NOT         None
-288	POP_JUMP_IF_FALSE '310'
 
-291	LOAD_NAME         'sys'
-294	LOAD_ATTR         'argv'
-297	LOAD_ATTR         'append'
-300	LOAD_CONST        '/usr/demos/data/audio/bach.aiff'
-303	CALL_FUNCTION_1   None
-306	POP_TOP           None
-307	JUMP_FORWARD      '310'
-310_0	COME_FROM         '307'
+def _write_float(f, x):
+    import math
+    if x < 0:
+        sign = 32768
+        x = x * -1
+    else:
+        sign = 0
+    if x == 0:
+        expon = 0
+        himant = 0
+        lomant = 0
+    else:
+        fmant, expon = math.frexp(x)
+        if expon > 16384 or fmant >= 1 or fmant != fmant:
+            expon = sign | 32767
+            himant = 0
+            lomant = 0
+        else:
+            expon = expon + 16382
+            if expon < 0:
+                fmant = math.ldexp(fmant, expon)
+                expon = 0
+            expon = expon | sign
+            fmant = math.ldexp(fmant, 32)
+            fsmant = math.floor(fmant)
+            himant = long(fsmant)
+            fmant = math.ldexp(fmant - fsmant, 32)
+            fsmant = math.floor(fmant)
+            lomant = long(fsmant)
+    _write_ushort(f, expon)
+    _write_ulong(f, himant)
+    _write_ulong(f, lomant)
 
-310	LOAD_NAME         'sys'
-313	LOAD_ATTR         'argv'
-316	LOAD_CONST        1
-319	BINARY_SUBSCR     None
-320	STORE_NAME        'fn'
 
-323	LOAD_NAME         'open'
-326	LOAD_NAME         'fn'
-329	LOAD_CONST        'r'
-332	CALL_FUNCTION_2   None
-335	STORE_NAME        'f'
+from chunk import Chunk
 
-338	SETUP_FINALLY     '585'
+class Aifc_read():
+    _file = None
 
-341	LOAD_CONST        'Reading'
-344	PRINT_ITEM        None
-345	LOAD_NAME         'fn'
-348	PRINT_ITEM_CONT   None
-349	PRINT_NEWLINE_CONT None
+    def initfp(self, file):
+        self._version = 0
+        self._decomp = None
+        self._convert = None
+        self._markers = []
+        self._soundpos = 0
+        self._file = file
+        chunk = Chunk(file)
+        if chunk.getname() != 'FORM':
+            raise Error, 'file does not start with FORM id'
+        formdata = chunk.read(4)
+        if formdata == 'AIFF':
+            self._aifc = 0
+        elif formdata == 'AIFC':
+            self._aifc = 1
+        else:
+            raise Error, 'not an AIFF or AIFF-C file'
+        self._comm_chunk_read = 0
+        self._ssnd_chunk = None
+        while 1:
+            self._ssnd_seek_needed = 1
+            try:
+                chunk = Chunk(self._file)
+            except EOFError:
+                break
 
-350	LOAD_CONST        'nchannels ='
-353	PRINT_ITEM        None
-354	LOAD_NAME         'f'
-357	LOAD_ATTR         'getnchannels'
-360	CALL_FUNCTION_0   None
-363	PRINT_ITEM_CONT   None
-364	PRINT_NEWLINE_CONT None
+            chunkname = chunk.getname()
+            if chunkname == 'COMM':
+                self._read_comm_chunk(chunk)
+                self._comm_chunk_read = 1
+            elif chunkname == 'SSND':
+                self._ssnd_chunk = chunk
+                dummy = chunk.read(8)
+                self._ssnd_seek_needed = 0
+            elif chunkname == 'FVER':
+                self._version = _read_ulong(chunk)
+            elif chunkname == 'MARK':
+                self._readmark(chunk)
+            chunk.skip()
 
-365	LOAD_CONST        'nframes   ='
-368	PRINT_ITEM        None
-369	LOAD_NAME         'f'
-372	LOAD_ATTR         'getnframes'
-375	CALL_FUNCTION_0   None
-378	PRINT_ITEM_CONT   None
-379	PRINT_NEWLINE_CONT None
+        if not self._comm_chunk_read or not self._ssnd_chunk:
+            raise Error, 'COMM chunk and/or SSND chunk missing'
+        if self._aifc and self._decomp:
+            import cl
+            params = [cl.ORIGINAL_FORMAT,
+             0,
+             cl.BITS_PER_COMPONENT,
+             self._sampwidth * 8,
+             cl.FRAME_RATE,
+             self._framerate]
+            if self._nchannels == 1:
+                params[1] = cl.MONO
+            elif self._nchannels == 2:
+                params[1] = cl.STEREO_INTERLEAVED
+            else:
+                raise Error, 'cannot compress more than 2 channels'
+            self._decomp.SetParams(params)
+        return
 
-380	LOAD_CONST        'sampwidth ='
-383	PRINT_ITEM        None
-384	LOAD_NAME         'f'
-387	LOAD_ATTR         'getsampwidth'
-390	CALL_FUNCTION_0   None
-393	PRINT_ITEM_CONT   None
-394	PRINT_NEWLINE_CONT None
+    def __init__(self, f):
+        if isinstance(f, basestring):
+            f = __builtin__.open(f, 'rb')
+            try:
+                self.initfp(f)
+            except:
+                f.close()
+                raise
 
-395	LOAD_CONST        'framerate ='
-398	PRINT_ITEM        None
-399	LOAD_NAME         'f'
-402	LOAD_ATTR         'getframerate'
-405	CALL_FUNCTION_0   None
-408	PRINT_ITEM_CONT   None
-409	PRINT_NEWLINE_CONT None
+        else:
+            self.initfp(f)
 
-410	LOAD_CONST        'comptype  ='
-413	PRINT_ITEM        None
-414	LOAD_NAME         'f'
-417	LOAD_ATTR         'getcomptype'
-420	CALL_FUNCTION_0   None
-423	PRINT_ITEM_CONT   None
-424	PRINT_NEWLINE_CONT None
+    def getfp(self):
+        return self._file
 
-425	LOAD_CONST        'compname  ='
-428	PRINT_ITEM        None
-429	LOAD_NAME         'f'
-432	LOAD_ATTR         'getcompname'
-435	CALL_FUNCTION_0   None
-438	PRINT_ITEM_CONT   None
-439	PRINT_NEWLINE_CONT None
+    def rewind(self):
+        self._ssnd_seek_needed = 1
+        self._soundpos = 0
 
-440	LOAD_NAME         'sys'
-443	LOAD_ATTR         'argv'
-446	LOAD_CONST        2
-449	SLICE+1           None
-450	POP_JUMP_IF_FALSE '581'
+    def close(self):
+        decomp = self._decomp
+        try:
+            if decomp:
+                self._decomp = None
+                decomp.CloseDecompressor()
+        finally:
+            self._file.close()
 
-453	LOAD_NAME         'sys'
-456	LOAD_ATTR         'argv'
-459	LOAD_CONST        2
-462	BINARY_SUBSCR     None
-463	STORE_NAME        'gn'
+        return
 
-466	LOAD_CONST        'Writing'
-469	PRINT_ITEM        None
-470	LOAD_NAME         'gn'
-473	PRINT_ITEM_CONT   None
-474	PRINT_NEWLINE_CONT None
+    def tell(self):
+        return self._soundpos
 
-475	LOAD_NAME         'open'
-478	LOAD_NAME         'gn'
-481	LOAD_CONST        'w'
-484	CALL_FUNCTION_2   None
-487	STORE_NAME        'g'
+    def getnchannels(self):
+        return self._nchannels
 
-490	SETUP_FINALLY     '562'
+    def getnframes(self):
+        return self._nframes
 
-493	LOAD_NAME         'g'
-496	LOAD_ATTR         'setparams'
-499	LOAD_NAME         'f'
-502	LOAD_ATTR         'getparams'
-505	CALL_FUNCTION_0   None
-508	CALL_FUNCTION_1   None
-511	POP_TOP           None
+    def getsampwidth(self):
+        return self._sampwidth
 
-512	SETUP_LOOP        '558'
+    def getframerate(self):
+        return self._framerate
 
-515	LOAD_NAME         'f'
-518	LOAD_ATTR         'readframes'
-521	LOAD_CONST        1024
-524	CALL_FUNCTION_1   None
-527	STORE_NAME        'data'
+    def getcomptype(self):
+        return self._comptype
 
-530	LOAD_NAME         'data'
-533	UNARY_NOT         None
-534	POP_JUMP_IF_FALSE '541'
+    def getcompname(self):
+        return self._compname
 
-537	BREAK_LOOP        None
-538	JUMP_FORWARD      '541'
-541_0	COME_FROM         '538'
+    def getparams(self):
+        return (self.getnchannels(),
+         self.getsampwidth(),
+         self.getframerate(),
+         self.getnframes(),
+         self.getcomptype(),
+         self.getcompname())
 
-541	LOAD_NAME         'g'
-544	LOAD_ATTR         'writeframes'
-547	LOAD_NAME         'data'
-550	CALL_FUNCTION_1   None
-553	POP_TOP           None
-554	JUMP_BACK         '515'
-557	POP_BLOCK         None
-558_0	COME_FROM         '512'
-558	POP_BLOCK         None
-559	LOAD_CONST        None
-562_0	COME_FROM         '490'
+    def getmarkers(self):
+        return None if len(self._markers) == 0 else self._markers
 
-562	LOAD_NAME         'g'
-565	LOAD_ATTR         'close'
-568	CALL_FUNCTION_0   None
-571	POP_TOP           None
-572	END_FINALLY       None
+    def getmark(self, id):
+        for marker in self._markers:
+            if id == marker[0]:
+                return marker
 
-573	LOAD_CONST        'Done.'
-576	PRINT_ITEM        None
-577	PRINT_NEWLINE_CONT None
-578	JUMP_FORWARD      '581'
-581_0	COME_FROM         '578'
-581	POP_BLOCK         None
-582	LOAD_CONST        None
-585_0	COME_FROM         '338'
+        raise Error, 'marker %r does not exist' % (id,)
 
-585	LOAD_NAME         'f'
-588	LOAD_ATTR         'close'
-591	CALL_FUNCTION_0   None
-594	POP_TOP           None
-595	END_FINALLY       None
-596	JUMP_FORWARD      '599'
-599_0	COME_FROM         '596'
+    def setpos(self, pos):
+        if pos < 0 or pos > self._nframes:
+            raise Error, 'position not in range'
+        self._soundpos = pos
+        self._ssnd_seek_needed = 1
 
-Syntax error at or near `POP_BLOCK' token at offset 557
+    def readframes(self, nframes):
+        if self._ssnd_seek_needed:
+            self._ssnd_chunk.seek(0)
+            dummy = self._ssnd_chunk.read(8)
+            pos = self._soundpos * self._framesize
+            if pos:
+                self._ssnd_chunk.seek(pos + 8)
+            self._ssnd_seek_needed = 0
+        if nframes == 0:
+            return ''
+        data = self._ssnd_chunk.read(nframes * self._framesize)
+        if self._convert and data:
+            data = self._convert(data)
+        self._soundpos = self._soundpos + len(data) // (self._nchannels * self._sampwidth)
+        return data
 
+    def _decomp_data(self, data):
+        import cl
+        dummy = self._decomp.SetParam(cl.FRAME_BUFFER_SIZE, len(data) * 2)
+        return self._decomp.Decompress(len(data) // self._nchannels, data)
+
+    def _ulaw2lin(self, data):
+        import audioop
+        return audioop.ulaw2lin(data, 2)
+
+    def _adpcm2lin(self, data):
+        import audioop
+        if not hasattr(self, '_adpcmstate'):
+            self._adpcmstate = None
+        data, self._adpcmstate = audioop.adpcm2lin(data, 2, self._adpcmstate)
+        return data
+
+    def _read_comm_chunk(self, chunk):
+        self._nchannels = _read_short(chunk)
+        self._nframes = _read_long(chunk)
+        self._sampwidth = (_read_short(chunk) + 7) // 8
+        self._framerate = int(_read_float(chunk))
+        self._framesize = self._nchannels * self._sampwidth
+        if self._aifc:
+            kludge = 0
+            if chunk.chunksize == 18:
+                kludge = 1
+                print 'Warning: bad COMM chunk size'
+                chunk.chunksize = 23
+            self._comptype = chunk.read(4)
+            if kludge:
+                length = ord(chunk.file.read(1))
+                if length & 1 == 0:
+                    length = length + 1
+                chunk.chunksize = chunk.chunksize + length
+                chunk.file.seek(-1, 1)
+            self._compname = _read_string(chunk)
+            if self._comptype != 'NONE':
+                if self._comptype == 'G722':
+                    try:
+                        import audioop
+                    except ImportError:
+                        pass
+                    else:
+                        self._convert = self._adpcm2lin
+                        self._sampwidth = 2
+                        return
+
+                try:
+                    import cl
+                except ImportError:
+                    if self._comptype in ('ULAW', 'ulaw'):
+                        try:
+                            import audioop
+                            self._convert = self._ulaw2lin
+                            self._sampwidth = 2
+                            return
+                        except ImportError:
+                            pass
+
+                    raise Error, 'cannot read compressed AIFF-C files'
+
+                if self._comptype in ('ULAW', 'ulaw'):
+                    scheme = cl.G711_ULAW
+                elif self._comptype in ('ALAW', 'alaw'):
+                    scheme = cl.G711_ALAW
+                else:
+                    raise Error, 'unsupported compression type'
+                self._decomp = cl.OpenDecompressor(scheme)
+                self._convert = self._decomp_data
+                self._sampwidth = 2
+        else:
+            self._comptype = 'NONE'
+            self._compname = 'not compressed'
+
+    def _readmark(self, chunk):
+        nmarkers = _read_short(chunk)
+        try:
+            for i in range(nmarkers):
+                id = _read_short(chunk)
+                pos = _read_long(chunk)
+                name = _read_string(chunk)
+                if pos or name:
+                    self._markers.append((id, pos, name))
+
+        except EOFError:
+            print 'Warning: MARK chunk contains only',
+            print len(self._markers),
+            if len(self._markers) == 1:
+                print 'marker',
+            else:
+                print 'markers',
+            print 'instead of', nmarkers
+
+
+class Aifc_write():
+    _file = None
+
+    def __init__(self, f):
+        if isinstance(f, basestring):
+            filename = f
+            f = __builtin__.open(f, 'wb')
+        else:
+            filename = '???'
+        self.initfp(f)
+        if filename[-5:] == '.aiff':
+            self._aifc = 0
+        else:
+            self._aifc = 1
+
+    def initfp(self, file):
+        self._file = file
+        self._version = _AIFC_version
+        self._comptype = 'NONE'
+        self._compname = 'not compressed'
+        self._comp = None
+        self._convert = None
+        self._nchannels = 0
+        self._sampwidth = 0
+        self._framerate = 0
+        self._nframes = 0
+        self._nframeswritten = 0
+        self._datawritten = 0
+        self._datalength = 0
+        self._markers = []
+        self._marklength = 0
+        self._aifc = 1
+        return
+
+    def __del__(self):
+        if self._file:
+            self.close()
+
+    def aiff(self):
+        if self._nframeswritten:
+            raise Error, 'cannot change parameters after starting to write'
+        self._aifc = 0
+
+    def aifc(self):
+        if self._nframeswritten:
+            raise Error, 'cannot change parameters after starting to write'
+        self._aifc = 1
+
+    def setnchannels(self, nchannels):
+        if self._nframeswritten:
+            raise Error, 'cannot change parameters after starting to write'
+        if nchannels < 1:
+            raise Error, 'bad # of channels'
+        self._nchannels = nchannels
+
+    def getnchannels(self):
+        if not self._nchannels:
+            raise Error, 'number of channels not set'
+        return self._nchannels
+
+    def setsampwidth(self, sampwidth):
+        if self._nframeswritten:
+            raise Error, 'cannot change parameters after starting to write'
+        if sampwidth < 1 or sampwidth > 4:
+            raise Error, 'bad sample width'
+        self._sampwidth = sampwidth
+
+    def getsampwidth(self):
+        if not self._sampwidth:
+            raise Error, 'sample width not set'
+        return self._sampwidth
+
+    def setframerate(self, framerate):
+        if self._nframeswritten:
+            raise Error, 'cannot change parameters after starting to write'
+        if framerate <= 0:
+            raise Error, 'bad frame rate'
+        self._framerate = framerate
+
+    def getframerate(self):
+        if not self._framerate:
+            raise Error, 'frame rate not set'
+        return self._framerate
+
+    def setnframes(self, nframes):
+        if self._nframeswritten:
+            raise Error, 'cannot change parameters after starting to write'
+        self._nframes = nframes
+
+    def getnframes(self):
+        return self._nframeswritten
+
+    def setcomptype(self, comptype, compname):
+        if self._nframeswritten:
+            raise Error, 'cannot change parameters after starting to write'
+        if comptype not in ('NONE', 'ULAW', 'ulaw', 'ALAW', 'alaw', 'G722'):
+            raise Error, 'unsupported compression type'
+        self._comptype = comptype
+        self._compname = compname
+
+    def getcomptype(self):
+        return self._comptype
+
+    def getcompname(self):
+        return self._compname
+
+    def setparams(self, info):
+        nchannels, sampwidth, framerate, nframes, comptype, compname = info
+        if self._nframeswritten:
+            raise Error, 'cannot change parameters after starting to write'
+        if comptype not in ('NONE', 'ULAW', 'ulaw', 'ALAW', 'alaw', 'G722'):
+            raise Error, 'unsupported compression type'
+        self.setnchannels(nchannels)
+        self.setsampwidth(sampwidth)
+        self.setframerate(framerate)
+        self.setnframes(nframes)
+        self.setcomptype(comptype, compname)
+
+    def getparams(self):
+        if not self._nchannels or not self._sampwidth or not self._framerate:
+            raise Error, 'not all parameters set'
+        return (self._nchannels,
+         self._sampwidth,
+         self._framerate,
+         self._nframes,
+         self._comptype,
+         self._compname)
+
+    def setmark(self, id, pos, name):
+        if id <= 0:
+            raise Error, 'marker ID must be > 0'
+        if pos < 0:
+            raise Error, 'marker position must be >= 0'
+        if type(name) != type(''):
+            raise Error, 'marker name must be a string'
+        for i in range(len(self._markers)):
+            if id == self._markers[i][0]:
+                self._markers[i] = (id, pos, name)
+                return
+
+        self._markers.append((id, pos, name))
+
+    def getmark(self, id):
+        for marker in self._markers:
+            if id == marker[0]:
+                return marker
+
+        raise Error, 'marker %r does not exist' % (id,)
+
+    def getmarkers(self):
+        return None if len(self._markers) == 0 else self._markers
+
+    def tell(self):
+        return self._nframeswritten
+
+    def writeframesraw(self, data):
+        self._ensure_header_written(len(data))
+        nframes = len(data) // (self._sampwidth * self._nchannels)
+        if self._convert:
+            data = self._convert(data)
+        self._file.write(data)
+        self._nframeswritten = self._nframeswritten + nframes
+        self._datawritten = self._datawritten + len(data)
+
+    def writeframes(self, data):
+        self.writeframesraw(data)
+        if self._nframeswritten != self._nframes or self._datalength != self._datawritten:
+            self._patchheader()
+
+    def close(self):
+        if self._file is None:
+            return
+        else:
+            try:
+                self._ensure_header_written(0)
+                if self._datawritten & 1:
+                    self._file.write(chr(0))
+                    self._datawritten = self._datawritten + 1
+                self._writemarkers()
+                if self._nframeswritten != self._nframes or self._datalength != self._datawritten or self._marklength:
+                    self._patchheader()
+                if self._comp:
+                    self._comp.CloseCompressor()
+                    self._comp = None
+            finally:
+                self._convert = None
+                f = self._file
+                self._file = None
+                f.close()
+
+            return
+
+    def _comp_data(self, data):
+        import cl
+        dummy = self._comp.SetParam(cl.FRAME_BUFFER_SIZE, len(data))
+        dummy = self._comp.SetParam(cl.COMPRESSED_BUFFER_SIZE, len(data))
+        return self._comp.Compress(self._nframes, data)
+
+    def _lin2ulaw(self, data):
+        import audioop
+        return audioop.lin2ulaw(data, 2)
+
+    def _lin2adpcm(self, data):
+        import audioop
+        if not hasattr(self, '_adpcmstate'):
+            self._adpcmstate = None
+        data, self._adpcmstate = audioop.lin2adpcm(data, 2, self._adpcmstate)
+        return data
+
+    def _ensure_header_written(self, datasize):
+        if not self._nframeswritten:
+            if self._comptype in ('ULAW', 'ulaw', 'ALAW', 'alaw'):
+                if not self._sampwidth:
+                    self._sampwidth = 2
+                if self._sampwidth != 2:
+                    raise Error, 'sample width must be 2 when compressing with ULAW or ALAW'
+            if self._comptype == 'G722':
+                if not self._sampwidth:
+                    self._sampwidth = 2
+                if self._sampwidth != 2:
+                    raise Error, 'sample width must be 2 when compressing with G7.22 (ADPCM)'
+            if not self._nchannels:
+                raise Error, '# channels not specified'
+            if not self._sampwidth:
+                raise Error, 'sample width not specified'
+            if not self._framerate:
+                raise Error, 'sampling rate not specified'
+            self._write_header(datasize)
+
+    def _init_compression(self):
+        if self._comptype == 'G722':
+            self._convert = self._lin2adpcm
+            return
+        try:
+            import cl
+        except ImportError:
+            if self._comptype in ('ULAW', 'ulaw'):
+                try:
+                    import audioop
+                    self._convert = self._lin2ulaw
+                    return
+                except ImportError:
+                    pass
+
+            raise Error, 'cannot write compressed AIFF-C files'
+
+        if self._comptype in ('ULAW', 'ulaw'):
+            scheme = cl.G711_ULAW
+        elif self._comptype in ('ALAW', 'alaw'):
+            scheme = cl.G711_ALAW
+        else:
+            raise Error, 'unsupported compression type'
+        self._comp = cl.OpenCompressor(scheme)
+        params = [cl.ORIGINAL_FORMAT,
+         0,
+         cl.BITS_PER_COMPONENT,
+         self._sampwidth * 8,
+         cl.FRAME_RATE,
+         self._framerate,
+         cl.FRAME_BUFFER_SIZE,
+         100,
+         cl.COMPRESSED_BUFFER_SIZE,
+         100]
+        if self._nchannels == 1:
+            params[1] = cl.MONO
+        elif self._nchannels == 2:
+            params[1] = cl.STEREO_INTERLEAVED
+        else:
+            raise Error, 'cannot compress more than 2 channels'
+        self._comp.SetParams(params)
+        dummy = self._comp.Compress(0, '')
+        self._convert = self._comp_data
+
+    def _write_header(self, initlength):
+        if self._aifc and self._comptype != 'NONE':
+            self._init_compression()
+        self._file.write('FORM')
+        if not self._nframes:
+            self._nframes = initlength // (self._nchannels * self._sampwidth)
+        self._datalength = self._nframes * self._nchannels * self._sampwidth
+        if self._datalength & 1:
+            self._datalength = self._datalength + 1
+        if self._aifc:
+            if self._comptype in ('ULAW', 'ulaw', 'ALAW', 'alaw'):
+                self._datalength = self._datalength // 2
+                if self._datalength & 1:
+                    self._datalength = self._datalength + 1
+            elif self._comptype == 'G722':
+                self._datalength = (self._datalength + 3) // 4
+                if self._datalength & 1:
+                    self._datalength = self._datalength + 1
+        try:
+            self._form_length_pos = self._file.tell()
+        except (AttributeError, IOError):
+            self._form_length_pos = None
+
+        commlength = self._write_form_length(self._datalength)
+        if self._aifc:
+            self._file.write('AIFC')
+            self._file.write('FVER')
+            _write_ulong(self._file, 4)
+            _write_ulong(self._file, self._version)
+        else:
+            self._file.write('AIFF')
+        self._file.write('COMM')
+        _write_ulong(self._file, commlength)
+        _write_short(self._file, self._nchannels)
+        if self._form_length_pos is not None:
+            self._nframes_pos = self._file.tell()
+        _write_ulong(self._file, self._nframes)
+        if self._comptype in ('ULAW', 'ulaw', 'ALAW', 'alaw', 'G722'):
+            _write_short(self._file, 8)
+        else:
+            _write_short(self._file, self._sampwidth * 8)
+        _write_float(self._file, self._framerate)
+        if self._aifc:
+            self._file.write(self._comptype)
+            _write_string(self._file, self._compname)
+        self._file.write('SSND')
+        if self._form_length_pos is not None:
+            self._ssnd_length_pos = self._file.tell()
+        _write_ulong(self._file, self._datalength + 8)
+        _write_ulong(self._file, 0)
+        _write_ulong(self._file, 0)
+        return
+
+    def _write_form_length(self, datalength):
+        if self._aifc:
+            commlength = 23 + len(self._compname)
+            if commlength & 1:
+                commlength = commlength + 1
+            verslength = 12
+        else:
+            commlength = 18
+            verslength = 0
+        _write_ulong(self._file, 4 + verslength + self._marklength + 8 + commlength + 16 + datalength)
+        return commlength
+
+    def _patchheader(self):
+        curpos = self._file.tell()
+        if self._datawritten & 1:
+            datalength = self._datawritten + 1
+            self._file.write(chr(0))
+        else:
+            datalength = self._datawritten
+        if datalength == self._datalength and self._nframes == self._nframeswritten and self._marklength == 0:
+            self._file.seek(curpos, 0)
+            return
+        self._file.seek(self._form_length_pos, 0)
+        dummy = self._write_form_length(datalength)
+        self._file.seek(self._nframes_pos, 0)
+        _write_ulong(self._file, self._nframeswritten)
+        self._file.seek(self._ssnd_length_pos, 0)
+        _write_ulong(self._file, datalength + 8)
+        self._file.seek(curpos, 0)
+        self._nframes = self._nframeswritten
+        self._datalength = datalength
+
+    def _writemarkers(self):
+        if len(self._markers) == 0:
+            return
+        self._file.write('MARK')
+        length = 2
+        for marker in self._markers:
+            id, pos, name = marker
+            length = length + len(name) + 1 + 6
+            if len(name) & 1 == 0:
+                length = length + 1
+
+        _write_ulong(self._file, length)
+        self._marklength = length + 8
+        _write_short(self._file, len(self._markers))
+        for marker in self._markers:
+            id, pos, name = marker
+            _write_short(self._file, id)
+            _write_ulong(self._file, pos)
+            _write_string(self._file, name)
+
+
+def open(f, mode=None):
+    if mode is None:
+        if hasattr(f, 'mode'):
+            mode = f.mode
+        else:
+            mode = 'rb'
+    if mode in ('r', 'rb'):
+        return Aifc_read(f)
+    elif mode in ('w', 'wb'):
+        return Aifc_write(f)
+    else:
+        raise Error, "mode must be 'r', 'rb', 'w', or 'wb'"
+        return
+
+
+openfp = open
+if __name__ == '__main__':
+    import sys
+    if not sys.argv[1:]:
+        sys.argv.append('/usr/demos/data/audio/bach.aiff')
+    fn = sys.argv[1]
+    f = open(fn, 'r')
+    try:
+        print 'Reading', fn
+        print 'nchannels =', f.getnchannels()
+        print 'nframes   =', f.getnframes()
+        print 'sampwidth =', f.getsampwidth()
+        print 'framerate =', f.getframerate()
+        print 'comptype  =', f.getcomptype()
+        print 'compname  =', f.getcompname()
+        if sys.argv[2:]:
+            gn = sys.argv[2]
+            print 'Writing', gn
+            g = open(gn, 'w')
+            try:
+                g.setparams(f.getparams())
+                while 1:
+                    data = f.readframes(1024)
+                    if not data:
+                        break
+                    g.writeframes(data)
+
+            finally:
+                g.close()
+
+            print 'Done.'
+    finally:
+        f.close()

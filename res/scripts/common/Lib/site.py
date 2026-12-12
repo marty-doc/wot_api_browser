@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/site.py
 import sys
 import os
@@ -93,7 +94,7 @@ def addpackage(sitedir, name, known_paths):
     return known_paths
 
 
-def addsitedir(sitedir, known_paths = None):
+def addsitedir(sitedir, known_paths=None):
     if known_paths is None:
         known_paths = _init_pathinfo()
         reset = 1
@@ -174,12 +175,11 @@ def getsitepackages():
         seen.add(prefix)
         if sys.platform in ('os2emx', 'riscos'):
             sitepackages.append(os.path.join(prefix, 'Lib', 'site-packages'))
-        elif os.sep == '/':
+        if os.sep == '/':
             sitepackages.append(os.path.join(prefix, 'lib', 'python' + sys.version[:3], 'site-packages'))
             sitepackages.append(os.path.join(prefix, 'lib', 'site-python'))
-        else:
-            sitepackages.append(prefix)
-            sitepackages.append(os.path.join(prefix, 'lib', 'site-packages'))
+        sitepackages.append(prefix)
+        sitepackages.append(os.path.join(prefix, 'lib', 'site-packages'))
 
     return sitepackages
 
@@ -218,7 +218,7 @@ def setquit():
         def __repr__(self):
             return 'Use %s() or %s to exit' % (self.name, eof)
 
-        def __call__(self, code = None):
+        def __call__(self, code=None):
             try:
                 sys.stdin.close()
             except:
@@ -233,7 +233,7 @@ def setquit():
 class _Printer(object):
     MAXLINES = 23
 
-    def __init__(self, name, data, files = (), dirs = ()):
+    def __init__(self, name, data, files=(), dirs=()):
         self.__name = name
         self.__data = data
         self.__files = files
@@ -273,108 +273,29 @@ class _Printer(object):
         else:
             return 'Type %s() to see the full %s text' % ((self.__name,) * 2)
 
-    def __call__--- This code section failed: ---
+    def __call__(self):
+        self.__setup()
+        prompt = 'Hit Return for more, or q (and Return) to quit: '
+        lineno = 0
+        while 1:
+            try:
+                for i in range(lineno, lineno + self.MAXLINES):
+                    print self.__lines[i]
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         '__setup'
-6	CALL_FUNCTION_0   None
-9	POP_TOP           None
+            except IndexError:
+                break
+            else:
+                lineno += self.MAXLINES
+                key = None
+                while key is None:
+                    key = raw_input(prompt)
+                    if key not in ('', 'q'):
+                        key = None
 
-10	LOAD_CONST        'Hit Return for more, or q (and Return) to quit: '
-13	STORE_FAST        'prompt'
+                if key == 'q':
+                    break
 
-16	LOAD_CONST        0
-19	STORE_FAST        'lineno'
-
-22	SETUP_LOOP        '186'
-
-25	SETUP_EXCEPT      '77'
-
-28	SETUP_LOOP        '73'
-31	LOAD_GLOBAL       'range'
-34	LOAD_FAST         'lineno'
-37	LOAD_FAST         'lineno'
-40	LOAD_FAST         'self'
-43	LOAD_ATTR         'MAXLINES'
-46	BINARY_ADD        None
-47	CALL_FUNCTION_2   None
-50	GET_ITER          None
-51	FOR_ITER          '72'
-54	STORE_FAST        'i'
-
-57	LOAD_FAST         'self'
-60	LOAD_ATTR         '__lines'
-63	LOAD_FAST         'i'
-66	BINARY_SUBSCR     None
-67	PRINT_ITEM        None
-68	PRINT_NEWLINE_CONT None
-69	JUMP_BACK         '51'
-72	POP_BLOCK         None
-73_0	COME_FROM         '28'
-73	POP_BLOCK         None
-74	JUMP_FORWARD      '95'
-77_0	COME_FROM         '25'
-
-77	DUP_TOP           None
-78	LOAD_GLOBAL       'IndexError'
-81	COMPARE_OP        'exception match'
-84	POP_JUMP_IF_FALSE '94'
-87	POP_TOP           None
-88	POP_TOP           None
-89	POP_TOP           None
-
-90	BREAK_LOOP        None
-91	JUMP_BACK         '25'
-94	END_FINALLY       None
-95_0	COME_FROM         '74'
-
-95	LOAD_FAST         'lineno'
-98	LOAD_FAST         'self'
-101	LOAD_ATTR         'MAXLINES'
-104	INPLACE_ADD       None
-105	STORE_FAST        'lineno'
-
-108	LOAD_CONST        None
-111	STORE_FAST        'key'
-
-114	SETUP_LOOP        '166'
-117	LOAD_FAST         'key'
-120	LOAD_CONST        None
-123	COMPARE_OP        'is'
-126	POP_JUMP_IF_FALSE '165'
-
-129	LOAD_GLOBAL       'raw_input'
-132	LOAD_FAST         'prompt'
-135	CALL_FUNCTION_1   None
-138	STORE_FAST        'key'
-
-141	LOAD_FAST         'key'
-144	LOAD_CONST        ('', 'q')
-147	COMPARE_OP        'not in'
-150	POP_JUMP_IF_FALSE '117'
-
-153	LOAD_CONST        None
-156	STORE_FAST        'key'
-159	JUMP_BACK         '117'
-162	JUMP_BACK         '117'
-165	POP_BLOCK         None
-166_0	COME_FROM         '114'
-
-166	LOAD_FAST         'key'
-169	LOAD_CONST        'q'
-172	COMPARE_OP        '=='
-175	POP_JUMP_IF_FALSE '25'
-
-178	BREAK_LOOP        None
-179	JUMP_BACK         '25'
-182_0	COME_FROM         '94'
-182	JUMP_BACK         '25'
-185	POP_BLOCK         None
-186_0	COME_FROM         '22'
-186	LOAD_CONST        None
-189	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 185
+        return
 
 
 def setcopyright():
@@ -390,7 +311,7 @@ def setcopyright():
 class _Helper(object):
 
     def __repr__(self):
-        return 'Type help() for interactive help, or help(object) for help about object.'
+        pass
 
     def __call__(self, *args, **kwds):
         import pydoc

@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/xmlrpclib.py
 import re, string, time, operator
 from types import *
@@ -24,13 +25,13 @@ try:
 except NameError:
     _bool_is_builtin = 0
 
-def _decode(data, encoding, is8bit = re.compile('[\x80-\xff]').search):
+def _decode(data, encoding, is8bit=re.compile('[\x80-\xff]').search):
     if unicode and encoding and is8bit(data):
         data = unicode(data, encoding)
     return data
 
 
-def escape(s, replace = string.replace):
+def escape(s, replace=string.replace):
     s = replace(s, '&', '&amp;')
     s = replace(s, '<', '&lt;')
     return replace(s, '>', '&gt;')
@@ -111,7 +112,7 @@ else:
 
     class Boolean:
 
-        def __init__(self, value = 0):
+        def __init__(self, value=0):
             self.value = operator.truth(value)
 
         def encode(self, out):
@@ -138,7 +139,7 @@ else:
     mod_dict['True'] = Boolean(1)
     mod_dict['False'] = Boolean(0)
 
-    def boolean(value, _truefalse = (False, True)):
+    def boolean(value, _truefalse=(False, True)):
         return _truefalse[operator.truth(value)]
 
 
@@ -163,7 +164,7 @@ def _strftime(value):
 
 class DateTime:
 
-    def __init__(self, value = 0):
+    def __init__(self, value=0):
         if isinstance(value, StringType):
             self.value = value
         else:
@@ -253,7 +254,7 @@ except ImportError:
 
 class Binary:
 
-    def __init__(self, data = None):
+    def __init__(self, data=None):
         self.data = data
 
     def __str__(self):
@@ -350,7 +351,7 @@ class SlowParser:
 
 class Marshaller:
 
-    def __init__(self, encoding = None, allow_none = 0):
+    def __init__(self, encoding=None, allow_none=0):
         self.memo = {}
         self.data = None
         self.encoding = encoding
@@ -436,7 +437,7 @@ class Marshaller:
 
     dispatch[FloatType] = dump_double
 
-    def dump_string(self, value, write, escape = escape):
+    def dump_string(self, value, write, escape=escape):
         write('<value><string>')
         write(escape(value))
         write('</string></value>\n')
@@ -444,7 +445,7 @@ class Marshaller:
     dispatch[StringType] = dump_string
     if unicode:
 
-        def dump_unicode(self, value, write, escape = escape):
+        def dump_unicode(self, value, write, escape=escape):
             write('<value><string>')
             write(escape(value).encode(self.encoding, 'xmlcharrefreplace'))
             write('</string></value>\n')
@@ -468,7 +469,7 @@ class Marshaller:
     dispatch[TupleType] = dump_array
     dispatch[ListType] = dump_array
 
-    def dump_struct(self, value, write, escape = escape):
+    def dump_struct(self, value, write, escape=escape):
         i = id(value)
         if i in self.memo:
             raise TypeError, 'cannot marshal recursive dictionaries'
@@ -514,7 +515,7 @@ class Marshaller:
 
 class Unmarshaller:
 
-    def __init__(self, use_datetime = 0):
+    def __init__(self, use_datetime=0):
         self._type = None
         self._stack = []
         self._marks = []
@@ -552,7 +553,7 @@ class Unmarshaller:
     def data(self, text):
         self._data.append(text)
 
-    def end(self, tag, join = string.join):
+    def end(self, tag, join=string.join):
         try:
             f = self.dispatch[tag]
         except KeyError:
@@ -723,7 +724,7 @@ class MultiCall:
         return MultiCallIterator(self.__server.system.multicall(marshalled_list))
 
 
-def getparser(use_datetime = 0):
+def getparser(use_datetime=0):
     if use_datetime and not datetime:
         raise ValueError, 'the datetime module is not available'
     if FastParser and FastUnmarshaller:
@@ -744,7 +745,7 @@ def getparser(use_datetime = 0):
     return (parser, target)
 
 
-def dumps(params, methodname = None, methodresponse = None, encoding = None, allow_none = 0):
+def dumps(params, methodname=None, methodresponse=None, encoding=None, allow_none=0):
     if isinstance(params, Fault):
         methodresponse = 1
     elif methodresponse and isinstance(params, TupleType):
@@ -779,7 +780,7 @@ def dumps(params, methodname = None, methodresponse = None, encoding = None, all
     return string.join(data, '')
 
 
-def loads(data, use_datetime = 0):
+def loads(data, use_datetime=0):
     p, u = getparser(use_datetime=use_datetime)
     p.feed(data)
     p.close()
@@ -798,7 +799,7 @@ def gzip_encode(data):
     return encoded
 
 
-def gzip_decode(data, max_decode = 20971520):
+def gzip_decode(data, max_decode=20971520):
     if not gzip:
         raise NotImplementedError
     f = StringIO.StringIO(data)
@@ -851,13 +852,13 @@ class Transport:
     accept_gzip_encoding = True
     encode_threshold = None
 
-    def __init__(self, use_datetime = 0):
+    def __init__(self, use_datetime=0):
         self._use_datetime = use_datetime
         self._connection = (None, None)
         self._extra_headers = []
         return None
 
-    def request(self, host, handler, request_body, verbose = 0):
+    def request(self, host, handler, request_body, verbose=0):
         for i in (0, 1):
             try:
                 return self.single_request(host, handler, request_body, verbose)
@@ -868,7 +869,7 @@ class Transport:
                 if i:
                     raise
 
-    def single_request(self, host, handler, request_body, verbose = 0):
+    def single_request(self, host, handler, request_body, verbose=0):
         h = self.make_connection(host)
         if verbose:
             h.set_debuglevel(1)
@@ -950,111 +951,32 @@ class Transport:
         connection.endheaders(request_body)
         return
 
-    def parse_response--- This code section failed: ---
+    def parse_response(self, response):
+        if hasattr(response, 'getheader'):
+            if response.getheader('Content-Encoding', '') == 'gzip':
+                stream = GzipDecodedResponse(response)
+            else:
+                stream = response
+        else:
+            stream = response
+        p, u = self.getparser()
+        while 1:
+            data = stream.read(1024)
+            if not data:
+                break
+            if self.verbose:
+                print 'body:', repr(data)
+            p.feed(data)
 
-0	LOAD_GLOBAL       'hasattr'
-3	LOAD_FAST         'response'
-6	LOAD_CONST        'getheader'
-9	CALL_FUNCTION_2   None
-12	POP_JUMP_IF_FALSE '63'
-
-15	LOAD_FAST         'response'
-18	LOAD_ATTR         'getheader'
-21	LOAD_CONST        'Content-Encoding'
-24	LOAD_CONST        ''
-27	CALL_FUNCTION_2   None
-30	LOAD_CONST        'gzip'
-33	COMPARE_OP        '=='
-36	POP_JUMP_IF_FALSE '54'
-
-39	LOAD_GLOBAL       'GzipDecodedResponse'
-42	LOAD_FAST         'response'
-45	CALL_FUNCTION_1   None
-48	STORE_FAST        'stream'
-51	JUMP_ABSOLUTE     '69'
-
-54	LOAD_FAST         'response'
-57	STORE_FAST        'stream'
-60	JUMP_FORWARD      '69'
-
-63	LOAD_FAST         'response'
-66	STORE_FAST        'stream'
-69_0	COME_FROM         '60'
-
-69	LOAD_FAST         'self'
-72	LOAD_ATTR         'getparser'
-75	CALL_FUNCTION_0   None
-78	UNPACK_SEQUENCE_2 None
-81	STORE_FAST        'p'
-84	STORE_FAST        'u'
-
-87	SETUP_LOOP        '159'
-
-90	LOAD_FAST         'stream'
-93	LOAD_ATTR         'read'
-96	LOAD_CONST        1024
-99	CALL_FUNCTION_1   None
-102	STORE_FAST        'data'
-
-105	LOAD_FAST         'data'
-108	POP_JUMP_IF_TRUE  '115'
-
-111	BREAK_LOOP        None
-112	JUMP_FORWARD      '115'
-115_0	COME_FROM         '112'
-
-115	LOAD_FAST         'self'
-118	LOAD_ATTR         'verbose'
-121	POP_JUMP_IF_FALSE '142'
-
-124	LOAD_CONST        'body:'
-127	PRINT_ITEM        None
-128	LOAD_GLOBAL       'repr'
-131	LOAD_FAST         'data'
-134	CALL_FUNCTION_1   None
-137	PRINT_ITEM_CONT   None
-138	PRINT_NEWLINE_CONT None
-139	JUMP_FORWARD      '142'
-142_0	COME_FROM         '139'
-
-142	LOAD_FAST         'p'
-145	LOAD_ATTR         'feed'
-148	LOAD_FAST         'data'
-151	CALL_FUNCTION_1   None
-154	POP_TOP           None
-155	JUMP_BACK         '90'
-158	POP_BLOCK         None
-159_0	COME_FROM         '87'
-
-159	LOAD_FAST         'stream'
-162	LOAD_FAST         'response'
-165	COMPARE_OP        'is not'
-168	POP_JUMP_IF_FALSE '184'
-
-171	LOAD_FAST         'stream'
-174	LOAD_ATTR         'close'
-177	CALL_FUNCTION_0   None
-180	POP_TOP           None
-181	JUMP_FORWARD      '184'
-184_0	COME_FROM         '181'
-
-184	LOAD_FAST         'p'
-187	LOAD_ATTR         'close'
-190	CALL_FUNCTION_0   None
-193	POP_TOP           None
-
-194	LOAD_FAST         'u'
-197	LOAD_ATTR         'close'
-200	CALL_FUNCTION_0   None
-203	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 158
+        if stream is not response:
+            stream.close()
+        p.close()
+        return u.close()
 
 
 class SafeTransport(Transport):
 
-    def __init__(self, use_datetime = 0, context = None):
+    def __init__(self, use_datetime=0, context=None):
         Transport.__init__(self, use_datetime=use_datetime)
         self.context = context
 
@@ -1076,7 +998,7 @@ class SafeTransport(Transport):
 
 class ServerProxy:
 
-    def __init__(self, uri, transport = None, encoding = None, verbose = 0, allow_none = 0, use_datetime = 0, context = None):
+    def __init__(self, uri, transport=None, encoding=None, verbose=0, allow_none=0, use_datetime=0, context=None):
         if unicode and isinstance(uri, unicode):
             uri = uri.encode('ISO-8859-1')
         import urllib

@@ -39,15 +39,23 @@ def _unicode(value):
             return unicode_type(repr(value))
 
 
+def collect_files(root, extension=None):
+    """Return sorted files below root, optionally filtered by extension."""
+    result = []
+    root = os.path.abspath(root)
+    for current, dirs, files in os.walk(root, followlinks=False):
+        dirs[:] = sorted([name for name in dirs
+                          if not os.path.islink(os.path.join(current, name))])
+        for name in sorted(files):
+            path = os.path.join(current, name)
+            if (extension is None or name.lower().endswith(extension.lower())) and _within(root, path):
+                result.append(path)
+    return result
+
+
 def collect_pyc_files(root):
     """Return a stable, sorted list of .pyc files below root."""
-    result = []
-    for current, dirs, files in os.walk(root):
-        dirs.sort()
-        for name in sorted(files):
-            if name.lower().endswith('.pyc'):
-                result.append(os.path.join(current, name))
-    return result
+    return collect_files(root, '.pyc')
 
 
 def _within(root, path):
@@ -105,7 +113,9 @@ def _format_error_log(operation, source_path, destination_path,
         for key in ('status', 'code', 'actual_magic', 'expected_magic',
                     'interpreter_version', 'python_version', 'decompiler',
                     'decompiler_path', 'source_size', 'output_size',
-                    'return_code', 'command', 'stdout', 'stderr'):
+                    'return_code', 'command', 'stdout', 'stderr',
+                    'decompiler_failure_artifacts',
+                    'decompiler_failure_output'):
             value = details.get(key)
             if value is not None and value != '':
                 lines.append('%s: %s' % (key.replace('_', ' ').title(), value))
@@ -155,8 +165,9 @@ def _log_worker_result(log_callback, result):
 
 
 def decompile_tree(res_root, temp_root, progress_callback=None,
-                   log_callback=None, stop_event=None, worker=None):
-    """Decompile copied bytecode and replace existing matching .py files."""
+                   log_callback=None, stop_event=None, worker=None,
+                   overwrite_existing=True):
+    """Decompile copied bytecode; optionally skip existing matching .py files."""
     worker = worker or run_worker
     res_root = os.path.abspath(res_root)
     temp_root = os.path.abspath(temp_root)
@@ -184,6 +195,13 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
             break
         relative = os.path.relpath(source, res_root)
         output = os.path.splitext(source)[0] + '.py'
+        if not overwrite_existing and os.path.isfile(output):
+            stats['skipped_existing'] += 1
+            if log_callback:
+                log_callback('SKIPPED (matching .py exists): %s' % relative)
+            if progress_callback:
+                progress_callback(index + 1, len(pyc_files), relative, stats)
+            continue
         job_dir = tempfile.mkdtemp(prefix='pyc_decompile_', dir=temp_root)
         try:
             copied_source = os.path.join(job_dir, 'input.pyc')
@@ -235,9 +253,10 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
 
     if log_callback:
         log_callback(
-            'Decompile finished: %d OK, %d replaced, %d unsupported, %d errors%s' % (
-                stats['success'], stats['replaced'], stats['unsupported'],
-                stats['errors'], ', stopped' if stats['stopped'] else ''))
+            'Decompile finished: %d OK, %d replaced, %d skipped, %d unsupported, %d errors%s' % (
+                stats['success'], stats['replaced'], stats['skipped_existing'],
+                stats['unsupported'], stats['errors'],
+                ', stopped' if stats['stopped'] else ''))
     return stats
 
 
@@ -263,37 +282,49 @@ class DecompileToolWindow(object):
         self.window.protocol('WM_DELETE_WINDOW', self._on_close)
 
     def _build_ui(self):
-        top = ttk.Frame(self.window, padding=8)
-        top.pack(fill=tk.X)
-        self.decompile_button = ttk.Button(
-            top, text='Decompile .pyc', command=self.start_decompile)
-        self.decompile_button.pack(side=tk.LEFT, padx=(0, 4))
-        self.delete_pyc_button = ttk.Button(
-            top, text='Delete .pyc', command=self.delete_pyc_in_res)
-        self.delete_pyc_button.pack(side=tk.LEFT, padx=4)
-        self.delete_py_button = ttk.Button(
-            top, text='Delete .py', command=self.delete_py_in_res)
-        self.delete_py_button.pack(side=tk.LEFT, padx=4)
+        res_actions = ttk.LabelFrame(
+            self.window, text='wot_api_browser\\res', padding=6)
+        res_actions.pack(fill=tk.X, padx=8, pady=(8, 6))
+        self.res_action_buttons = []
+        res_action_items = [
+            ('Decompile all .pyc', self.decompile_all_res),
+            ('Decompile .pyc', self.decompile_missing_res),
+            ('Delete .pyc', self.delete_pyc_in_res),
+            ('Delete .py', self.delete_py_in_res),
+            ('Keep only .pyc .py', self.keep_only_python_files)]
+        for column in range(len(res_action_items)):
+            res_actions.columnconfigure(column, weight=1)
+        for column, (label, command) in enumerate(res_action_items):
+            button = ttk.Button(res_actions, text=label, command=command)
+            button.grid(row=0, column=column, sticky='ew',
+                        padx=4, pady=3)
+            self.res_action_buttons.append(button)
 
-        external = ttk.LabelFrame(self.window, text='Selected files / folders', padding=6)
+        external = ttk.LabelFrame(
+            self.window, text='Selected files / folders', padding=6)
         external.pack(fill=tk.X, padx=8, pady=(0, 6))
+        self.selected_action_buttons = []
         actions = [
             ('Compile dir', self.compile_directory),
-            ('Compile File', self.compile_file),
+            ('Compile file', self.compile_file),
             ('Decompile dir', self.decompile_directory),
-            ('Decompile File', self.decompile_file)
-        ]
-        for label, command in actions:
-            ttk.Button(external, text=label, command=command).pack(
-                side=tk.LEFT, padx=4, pady=2)
+            ('Decompile file', self.decompile_file)]
+        for column in range(len(actions)):
+            external.columnconfigure(column, weight=1)
+        for column, (label, command) in enumerate(actions):
+            button = ttk.Button(external, text=label, command=command)
+            button.grid(row=0, column=column, sticky='ew',
+                        padx=4, pady=3)
+            self.selected_action_buttons.append(button)
 
-        controls = ttk.Frame(top)
-        controls.pack(side=tk.RIGHT)
+        self.action_buttons = self.res_action_buttons + self.selected_action_buttons
+        controls = ttk.Frame(self.window, padding=(8, 0, 8, 6))
+        controls.pack(fill=tk.X)
         self.stop_button = ttk.Button(
             controls, text='Stop', command=self.stop_decompile, state=tk.DISABLED)
-        self.stop_button.pack(side=tk.LEFT, padx=4)
+        self.stop_button.pack(side=tk.LEFT, padx=(0, 4))
         self.save_button = ttk.Button(
-            controls, text='Save Log', command=self.save_log)
+            controls, text='Save log', command=self.save_log)
         self.save_button.pack(side=tk.LEFT, padx=4)
         ttk.Label(self.window, text='Application res: ' + self.res_root).pack(
             anchor=tk.W, padx=10, pady=(0, 4))
@@ -329,7 +360,7 @@ class DecompileToolWindow(object):
     def _queue_log(self, message):
         self.queue.put(('log', message))
 
-    def start_decompile(self):
+    def start_decompile(self, overwrite_existing=True):
         if self.thread is not None and self.thread.is_alive():
             return
         if not os.path.isdir(self.res_root):
@@ -339,6 +370,7 @@ class DecompileToolWindow(object):
                 parent=self.window)
             return
         self.stop_event.clear()
+        self.current_operation = 'decompile_tree'
         self.log_lines = []
         self.log.config(state=tk.NORMAL)
         self.log.delete('1.0', tk.END)
@@ -346,14 +378,18 @@ class DecompileToolWindow(object):
         self.progress['value'] = 0
         self.status_var.set('Preparing .pyc inventory...')
         self.progress_var.set('0 / 0')
-        self.decompile_button.config(state=tk.DISABLED)
         self.stop_button.config(state=tk.NORMAL)
+        for button in self.action_buttons:
+            button.config(state=tk.DISABLED)
+        self.save_button.config(state=tk.DISABLED)
         self._append_log('Decompiling application resources: %s' % self.res_root)
-        self.thread = threading.Thread(target=self._worker)
+        self._append_log('Existing .py files: %s' % (
+            'will be replaced with TEMP backups' if overwrite_existing else 'will be preserved and skipped'))
+        self.thread = threading.Thread(target=self._worker, args=(overwrite_existing,))
         self.thread.daemon = True
         self.thread.start()
 
-    def _worker(self):
+    def _worker(self, overwrite_existing=True):
         try:
             def progress(done, total, current, stats):
                 self.queue.put(('progress', done, total, current, dict(stats)))
@@ -361,7 +397,8 @@ class DecompileToolWindow(object):
                 self.res_root, self.temp_root,
                 progress_callback=progress,
                 log_callback=self._queue_log,
-                stop_event=self.stop_event)
+                stop_event=self.stop_event,
+                overwrite_existing=overwrite_existing)
             self.queue.put(('finished', stats, ''))
         except Exception:
             self.queue.put(('finished', {}, traceback.format_exc()))
@@ -379,13 +416,15 @@ class DecompileToolWindow(object):
         self.log.config(state=tk.DISABLED)
         self.progress['value'] = 0
         self.progress_var.set('0 / 0')
+        self.current_operation = operation
         self.status_var.set(title + ': preparing...')
         self._append_log('%s: %s' % (title, target))
         self._append_log('Python runtime: %s' % sys.version.replace('\n', ' '))
         self._append_log('TEMP: %s' % self.temp_root)
-        self.decompile_button.config(state=tk.DISABLED)
-        self.delete_pyc_button.config(state=tk.DISABLED)
-        self.delete_py_button.config(state=tk.DISABLED)
+        for button in getattr(self, 'action_buttons', []):
+            button.config(state=tk.DISABLED)
+        self.stop_button.config(state=tk.NORMAL)
+        self.save_button.config(state=tk.DISABLED)
         self.thread = threading.Thread(target=self._external_worker,
                                        args=(title, target, operation))
         self.thread.daemon = True
@@ -438,12 +477,28 @@ class DecompileToolWindow(object):
                             path, '<deleted source>', sys.exc_info()[1].__class__.__name__,
                             sys.exc_info()[1], traceback.format_exc())))
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
-            elif operation == 'decompile_file' or operation == 'decompile_dir':
-                files = [target] if operation == 'decompile_file' else collect_files(target, '.pyc')
+            elif operation in ('decompile_file', 'decompile_dir',
+                               'decompile_all', 'decompile_missing'):
+                files = [target] if operation in ('decompile_file',) else collect_files(target, '.pyc')
                 stats['found'] = len(files)
                 for index, path in enumerate(files):
                     if self.stop_event.is_set():
                         break
+                    final_path = os.path.splitext(path)[0] + '.py'
+                    if operation == 'decompile_missing' and os.path.isfile(final_path):
+                        stats['skipped'] += 1
+                        self.queue.put(('log', 'SKIPPED (source already exists): %s' %
+                                        os.path.relpath(path, self.res_root)))
+                        self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
+                        continue
+                    operation_root = (self.res_root if operation in
+                                      ('decompile_all', 'decompile_missing') else
+                                      (target if os.path.isdir(target) else os.path.dirname(target)))
+                    if not _within(operation_root, path):
+                        stats['errors'] += 1
+                        self.queue.put(('log', 'REFUSED outside operation folder: %s' % path))
+                        self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
+                        continue
                     job_dir = tempfile.mkdtemp(prefix='external_pyc_', dir=self.temp_root)
                     try:
                         copied = os.path.join(job_dir, os.path.basename(path))
@@ -454,8 +509,7 @@ class DecompileToolWindow(object):
                             'temp_root': job_dir, 'client_root': path
                         })
                         if result.get('status') == 'success' and os.path.isfile(output):
-                            final_path = os.path.splitext(path)[0] + '.py'
-                            backup_base = target if os.path.isdir(target) else os.path.dirname(target)
+                            backup_base = self.res_root if operation in ('decompile_all', 'decompile_missing') else (target if os.path.isdir(target) else os.path.dirname(target))
                             backup_relative = os.path.relpath(final_path, backup_base)
                             backup_path = _backup_and_install(
                                 output, final_path,
@@ -488,8 +542,35 @@ class DecompileToolWindow(object):
                     finally:
                         shutil.rmtree(job_dir, ignore_errors=True)
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
-            self.queue.put(('log', '%s finished: %d OK, %d replaced, %d errors.' % (
-                title, stats['success'], stats.get('replaced', 0), stats['errors'])))
+            elif operation == 'keep_only_python':
+                all_files = collect_files(self.res_root)
+                candidates = [path for path in all_files
+                              if not path.lower().endswith(('.py', '.pyc'))]
+                stats['found'] = len(candidates)
+                stats['kept'] = len(all_files) - len(candidates)
+                for index, path in enumerate(candidates):
+                    if self.stop_event.is_set():
+                        break
+                    try:
+                        if not _within(self.res_root, path):
+                            raise ValueError('Refusing to delete outside application res: ' + path)
+                        os.remove(path)
+                        stats['success'] += 1
+                        self.queue.put(('log', 'DELETED: %s' % os.path.relpath(path, self.res_root)))
+                    except Exception:
+                        stats['errors'] += 1
+                        self.queue.put(('log', _format_error_log(
+                            'Keep only .pyc .py', path, '<deleted file>',
+                            sys.exc_info()[1].__class__.__name__, sys.exc_info()[1],
+                            traceback.format_exc())))
+                    self.queue.put(('progress', index + 1, len(candidates), path, dict(stats)))
+            if operation == 'keep_only_python':
+                self.queue.put(('log', '%s finished: %d .py/.pyc files kept, %d files deleted, %d errors.' % (
+                    title, stats.get('kept', 0), stats['success'], stats['errors'])))
+            else:
+                self.queue.put(('log', '%s finished: %d OK, %d skipped, %d replaced, %d errors.' % (
+                    title, stats['success'], stats.get('skipped', 0),
+                    stats.get('replaced', 0), stats['errors'])))
             self.queue.put(('finished', stats, ''))
         except Exception:
             self.queue.put(('finished', stats, traceback.format_exc()))
@@ -518,6 +599,79 @@ class DecompileToolWindow(object):
         if path:
             self._begin_external_operation('Decompile File', path, 'decompile_file')
 
+    def decompile_all_res(self):
+        if not os.path.isdir(self.res_root):
+            tkMessageBox.showerror('Missing res folder', self.res_root, parent=self.window)
+            return
+        count = len(collect_pyc_files(self.res_root))
+        if not count:
+            tkMessageBox.showinfo('Nothing to decompile', 'No .pyc files found.', parent=self.window)
+            return
+        if not tkMessageBox.askyesno(
+                'Confirm decompilation',
+                'Decompile all %d .pyc files under:\\n%s\\n\\n'
+                'Existing .py files will be replaced. Backups are kept in project TEMP.' %
+                (count, self.res_root), parent=self.window):
+            return
+        self._begin_external_operation(
+            'Decompile all .pyc', self.res_root, 'decompile_all')
+
+    def decompile_missing_res(self):
+        if not os.path.isdir(self.res_root):
+            tkMessageBox.showerror('Missing res folder', self.res_root, parent=self.window)
+            return
+        pyc_files = collect_pyc_files(self.res_root)
+        pending = [path for path in pyc_files
+                   if not os.path.isfile(os.path.splitext(path)[0] + '.py')]
+        if not pending:
+            tkMessageBox.showinfo(
+                'Nothing to decompile',
+                'No .pyc files without a matching .py file were found.',
+                parent=self.window)
+            return
+        if not tkMessageBox.askyesno(
+                'Confirm decompilation',
+                'Decompile %d .pyc files that do not have a matching .py file?\\n\\n%s' %
+                (len(pending), self.res_root), parent=self.window):
+            return
+        self._begin_external_operation(
+            'Decompile .pyc (missing .py only)', self.res_root, 'decompile_missing')
+
+    def keep_only_python_files(self):
+        if self.thread is not None and self.thread.is_alive():
+            tkMessageBox.showwarning(
+                'Operation running', 'Wait for the current operation to finish.',
+                parent=self.window)
+            return
+        if not os.path.isdir(self.res_root):
+            tkMessageBox.showerror('Missing res folder', self.res_root, parent=self.window)
+            return
+        all_files = collect_files(self.res_root)
+        candidates = [path for path in all_files
+                      if not path.lower().endswith(('.py', '.pyc'))]
+        if not candidates:
+            tkMessageBox.showinfo(
+                'Nothing to delete',
+                'Only .py and .pyc files (or no files) were found. Directories will be kept.',
+                parent=self.window)
+            return
+        if not tkMessageBox.askyesno(
+                'Confirm cleanup',
+                'Delete %d files that are not .py or .pyc from:\\n%s\\n\\n'
+                'All directories, including empty directories, will be kept.' %
+                (len(candidates), self.res_root), parent=self.window):
+            return
+        self._begin_external_operation(
+            'Keep only .pyc .py', self.res_root, 'keep_only_python')
+
+    def delete_pyc_in_res(self):
+        """Delete all .pyc files under the application res folder."""
+        self._delete_res_files('.pyc')
+
+    def delete_py_in_res(self):
+        """Delete all .py files under the application res folder."""
+        self._delete_res_files('.py')
+
     def _delete_res_files(self, extension):
         if self.thread is not None and self.thread.is_alive():
             tkMessageBox.showwarning('Operation running', 'Wait for the current operation to finish.',
@@ -541,12 +695,6 @@ class DecompileToolWindow(object):
         self._begin_external_operation(
             'Delete ' + extension, self.res_root, 'delete_' + extension[1:])
 
-    def delete_pyc_in_res(self):
-        self._delete_res_files('.pyc')
-
-    def delete_py_in_res(self):
-        self._delete_res_files('.py')
-
     def stop_decompile(self):
         if self.thread is not None and self.thread.is_alive():
             self.stop_event.set()
@@ -567,18 +715,24 @@ class DecompileToolWindow(object):
                     self.status_var.set('Processing: %s' % current)
                 elif item[0] == 'finished':
                     _kind, stats, error = item
-                    self.decompile_button.config(state=tk.NORMAL)
-                    self.delete_pyc_button.config(state=tk.NORMAL)
-                    self.delete_py_button.config(state=tk.NORMAL)
+                    for button in getattr(self, 'action_buttons', []):
+                        button.config(state=tk.NORMAL)
                     self.stop_button.config(state=tk.DISABLED)
+                    self.save_button.config(state=tk.NORMAL)
                     if error:
                         self.status_var.set('Failed')
                         self._append_log(error)
                     else:
-                        self.status_var.set(
-                            'Finished: %d OK, %d unsupported, %d errors' % (
-                                stats.get('success', 0), stats.get('unsupported', 0),
-                                stats.get('errors', 0)))
+                        if self.current_operation == 'keep_only_python':
+                            self.status_var.set(
+                                'Finished: %d .py/.pyc kept, %d deleted, %d errors' % (
+                                    stats.get('kept', 0), stats.get('success', 0),
+                                    stats.get('errors', 0)))
+                        else:
+                            self.status_var.set(
+                                'Finished: %d OK, %d skipped, %d unsupported, %d errors' % (
+                                    stats.get('success', 0), stats.get('skipped', 0),
+                                    stats.get('unsupported', 0), stats.get('errors', 0)))
                         if stats.get('found', 0) == 0:
                             self.progress['value'] = 100
                     self.thread = None

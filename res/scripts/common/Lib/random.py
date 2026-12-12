@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/random.py
 from __future__ import division
 from warnings import warn as _warn
@@ -43,12 +44,12 @@ import _random
 class Random(_random.Random):
     VERSION = 3
 
-    def __init__(self, x = None):
+    def __init__(self, x=None):
         self.seed(x)
         self.gauss_next = None
         return
 
-    def seed(self, a = None):
+    def seed(self, a=None):
         if a is None:
             try:
                 a = long(_hexlify(_urandom(2500)), 16)
@@ -93,7 +94,7 @@ class Random(_random.Random):
     def __reduce__(self):
         return (self.__class__, (), self.getstate())
 
-    def randrange(self, start, stop = None, step = 1, _int = int, _maxwidth = 1L << BPF):
+    def randrange(self, start, stop=None, step=1, _int=int, _maxwidth=1L << BPF):
         istart = _int(start)
         if istart != start:
             raise ValueError, 'non-integer arg 1 for randrange()'
@@ -111,28 +112,26 @@ class Random(_random.Random):
             if width >= _maxwidth:
                 return _int(istart + self._randbelow(width))
             return _int(istart + _int(self.random() * width))
-        if step == 1:
-            raise ValueError, 'empty range for randrange() (%d,%d, %d)' % (istart, istop, width)
-        istep = _int(step)
-        if istep != step:
-            raise ValueError, 'non-integer step for randrange()'
-        if istep > 0:
-            n = (width + istep - 1) // istep
-        elif istep < 0:
-            n = (width + istep + 1) // istep
         else:
-            raise ValueError, 'zero step for randrange()'
-        if n <= 0:
-            raise ValueError, 'empty range for randrange()'
-        if n >= _maxwidth:
-            return istart + istep * self._randbelow(n)
-        else:
-            return istart + istep * _int(self.random() * n)
+            if step == 1:
+                raise ValueError, 'empty range for randrange() (%d,%d, %d)' % (istart, istop, width)
+            istep = _int(step)
+            if istep != step:
+                raise ValueError, 'non-integer step for randrange()'
+            if istep > 0:
+                n = (width + istep - 1) // istep
+            elif istep < 0:
+                n = (width + istep + 1) // istep
+            else:
+                raise ValueError, 'zero step for randrange()'
+            if n <= 0:
+                raise ValueError, 'empty range for randrange()'
+            return istart + istep * self._randbelow(n) if n >= _maxwidth else istart + istep * _int(self.random() * n)
 
     def randint(self, a, b):
         return self.randrange(a, b + 1)
 
-    def _randbelow(self, n, _log = _log, _int = int, _maxwidth = 1L << BPF, _Method = _MethodType, _BuiltinMethod = _BuiltinMethodType):
+    def _randbelow(self, n, _log=_log, _int=int, _maxwidth=1L << BPF, _Method=_MethodType, _BuiltinMethod=_BuiltinMethodType):
         try:
             getrandbits = self.getrandbits
         except AttributeError:
@@ -153,7 +152,7 @@ class Random(_random.Random):
     def choice(self, seq):
         return seq[int(self.random() * len(seq))]
 
-    def shuffle(self, x, random = None):
+    def shuffle(self, x, random=None):
         if random is None:
             random = self.random
         _int = int
@@ -202,7 +201,7 @@ class Random(_random.Random):
     def uniform(self, a, b):
         return a + (b - a) * self.random()
 
-    def triangular(self, low = 0.0, high = 1.0, mode = None):
+    def triangular(self, low=0.0, high=1.0, mode=None):
         u = self.random()
         try:
             c = 0.5 if mode is None else (mode - low) / (high - low)
@@ -215,63 +214,17 @@ class Random(_random.Random):
             low, high = high, low
         return low + (high - low) * (u * c) ** 0.5
 
-    def normalvariate--- This code section failed: ---
+    def normalvariate(self, mu, sigma):
+        random = self.random
+        while 1:
+            u1 = random()
+            u2 = 1.0 - random()
+            z = NV_MAGICCONST * (u1 - 0.5) / u2
+            zz = z * z / 4.0
+            if zz <= -_log(u2):
+                break
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'random'
-6	STORE_FAST        'random'
-
-9	SETUP_LOOP        '93'
-
-12	LOAD_FAST         'random'
-15	CALL_FUNCTION_0   None
-18	STORE_FAST        'u1'
-
-21	LOAD_CONST        1.0
-24	LOAD_FAST         'random'
-27	CALL_FUNCTION_0   None
-30	BINARY_SUBTRACT   None
-31	STORE_FAST        'u2'
-
-34	LOAD_GLOBAL       'NV_MAGICCONST'
-37	LOAD_FAST         'u1'
-40	LOAD_CONST        0.5
-43	BINARY_SUBTRACT   None
-44	BINARY_MULTIPLY   None
-45	LOAD_FAST         'u2'
-48	BINARY_TRUE_DIVIDE None
-49	STORE_FAST        'z'
-
-52	LOAD_FAST         'z'
-55	LOAD_FAST         'z'
-58	BINARY_MULTIPLY   None
-59	LOAD_CONST        4.0
-62	BINARY_TRUE_DIVIDE None
-63	STORE_FAST        'zz'
-
-66	LOAD_FAST         'zz'
-69	LOAD_GLOBAL       '_log'
-72	LOAD_FAST         'u2'
-75	CALL_FUNCTION_1   None
-78	UNARY_NEGATIVE    None
-79	COMPARE_OP        '<='
-82	POP_JUMP_IF_FALSE '12'
-
-85	BREAK_LOOP        None
-86	JUMP_BACK         '12'
-89	JUMP_BACK         '12'
-92	POP_BLOCK         None
-93_0	COME_FROM         '9'
-
-93	LOAD_FAST         'mu'
-96	LOAD_FAST         'z'
-99	LOAD_FAST         'sigma'
-102	BINARY_MULTIPLY   None
-103	BINARY_ADD        None
-104	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 92
+        return mu + z * sigma
 
     def lognormvariate(self, mu, sigma):
         return _exp(self.normalvariate(mu, sigma))
@@ -279,393 +232,72 @@ Syntax error at or near `POP_BLOCK' token at offset 92
     def expovariate(self, lambd):
         return -_log(1.0 - self.random()) / lambd
 
-    def vonmisesvariate--- This code section failed: ---
+    def vonmisesvariate(self, mu, kappa):
+        random = self.random
+        if kappa <= 1e-06:
+            return TWOPI * random()
+        s = 0.5 / kappa
+        r = s + _sqrt(1.0 + s * s)
+        while 1:
+            u1 = random()
+            z = _cos(_pi * u1)
+            d = z / (r + z)
+            u2 = random()
+            if u2 < 1.0 - d * d or u2 <= (1.0 - d) * _exp(d):
+                break
 
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'random'
-6	STORE_FAST        'random'
+        q = 1.0 / r
+        f = (q + z) / (1.0 + q * z)
+        u3 = random()
+        if u3 > 0.5:
+            theta = (mu + _acos(f)) % TWOPI
+        else:
+            theta = (mu - _acos(f)) % TWOPI
+        return theta
 
-9	LOAD_FAST         'kappa'
-12	LOAD_CONST        1e-06
-15	COMPARE_OP        '<='
-18	POP_JUMP_IF_FALSE '32'
+    def gammavariate(self, alpha, beta):
+        if alpha <= 0.0 or beta <= 0.0:
+            raise ValueError, 'gammavariate: alpha and beta must be > 0.0'
+        random = self.random
+        if alpha > 1.0:
+            ainv = _sqrt(2.0 * alpha - 1.0)
+            bbb = alpha - LOG4
+            ccc = alpha + ainv
+            while 1:
+                u1 = random()
+                if not 1e-07 < u1 < 0.9999999:
+                    continue
+                u2 = 1.0 - random()
+                v = _log(u1 / (1.0 - u1)) / ainv
+                x = alpha * _exp(v)
+                z = u1 * u1 * u2
+                r = bbb + ccc * v - x
+                if r + SG_MAGICCONST - 4.5 * z >= 0.0 or r >= _log(z):
+                    return x * beta
 
-21	LOAD_GLOBAL       'TWOPI'
-24	LOAD_FAST         'random'
-27	CALL_FUNCTION_0   None
-30	BINARY_MULTIPLY   None
-31	RETURN_END_IF     None
+        else:
+            if alpha == 1.0:
+                u = random()
+                while u <= 1e-07:
+                    u = random()
 
-32	LOAD_CONST        0.5
-35	LOAD_FAST         'kappa'
-38	BINARY_TRUE_DIVIDE None
-39	STORE_FAST        's'
+                return -_log(u) * beta
+            while 1:
+                u = random()
+                b = (_e + alpha) / _e
+                p = b * u
+                if p <= 1.0:
+                    x = p ** (1.0 / alpha)
+                else:
+                    x = -_log((b - p) / alpha)
+                u1 = random()
+                if p > 1.0:
+                    if u1 <= x ** (alpha - 1.0):
+                        break
+                if u1 <= _exp(-x):
+                    break
 
-42	LOAD_FAST         's'
-45	LOAD_GLOBAL       '_sqrt'
-48	LOAD_CONST        1.0
-51	LOAD_FAST         's'
-54	LOAD_FAST         's'
-57	BINARY_MULTIPLY   None
-58	BINARY_ADD        None
-59	CALL_FUNCTION_1   None
-62	BINARY_ADD        None
-63	STORE_FAST        'r'
-
-66	SETUP_LOOP        '171'
-
-69	LOAD_FAST         'random'
-72	CALL_FUNCTION_0   None
-75	STORE_FAST        'u1'
-
-78	LOAD_GLOBAL       '_cos'
-81	LOAD_GLOBAL       '_pi'
-84	LOAD_FAST         'u1'
-87	BINARY_MULTIPLY   None
-88	CALL_FUNCTION_1   None
-91	STORE_FAST        'z'
-
-94	LOAD_FAST         'z'
-97	LOAD_FAST         'r'
-100	LOAD_FAST         'z'
-103	BINARY_ADD        None
-104	BINARY_TRUE_DIVIDE None
-105	STORE_FAST        'd'
-
-108	LOAD_FAST         'random'
-111	CALL_FUNCTION_0   None
-114	STORE_FAST        'u2'
-
-117	LOAD_FAST         'u2'
-120	LOAD_CONST        1.0
-123	LOAD_FAST         'd'
-126	LOAD_FAST         'd'
-129	BINARY_MULTIPLY   None
-130	BINARY_SUBTRACT   None
-131	COMPARE_OP        '<'
-134	POP_JUMP_IF_TRUE  '163'
-137	LOAD_FAST         'u2'
-140	LOAD_CONST        1.0
-143	LOAD_FAST         'd'
-146	BINARY_SUBTRACT   None
-147	LOAD_GLOBAL       '_exp'
-150	LOAD_FAST         'd'
-153	CALL_FUNCTION_1   None
-156	BINARY_MULTIPLY   None
-157	COMPARE_OP        '<='
-160_0	COME_FROM         '134'
-160	POP_JUMP_IF_FALSE '69'
-
-163	BREAK_LOOP        None
-164	JUMP_BACK         '69'
-167	JUMP_BACK         '69'
-170	POP_BLOCK         None
-171_0	COME_FROM         '66'
-
-171	LOAD_CONST        1.0
-174	LOAD_FAST         'r'
-177	BINARY_TRUE_DIVIDE None
-178	STORE_FAST        'q'
-
-181	LOAD_FAST         'q'
-184	LOAD_FAST         'z'
-187	BINARY_ADD        None
-188	LOAD_CONST        1.0
-191	LOAD_FAST         'q'
-194	LOAD_FAST         'z'
-197	BINARY_MULTIPLY   None
-198	BINARY_ADD        None
-199	BINARY_TRUE_DIVIDE None
-200	STORE_FAST        'f'
-
-203	LOAD_FAST         'random'
-206	CALL_FUNCTION_0   None
-209	STORE_FAST        'u3'
-
-212	LOAD_FAST         'u3'
-215	LOAD_CONST        0.5
-218	COMPARE_OP        '>'
-221	POP_JUMP_IF_FALSE '247'
-
-224	LOAD_FAST         'mu'
-227	LOAD_GLOBAL       '_acos'
-230	LOAD_FAST         'f'
-233	CALL_FUNCTION_1   None
-236	BINARY_ADD        None
-237	LOAD_GLOBAL       'TWOPI'
-240	BINARY_MODULO     None
-241	STORE_FAST        'theta'
-244	JUMP_FORWARD      '267'
-
-247	LOAD_FAST         'mu'
-250	LOAD_GLOBAL       '_acos'
-253	LOAD_FAST         'f'
-256	CALL_FUNCTION_1   None
-259	BINARY_SUBTRACT   None
-260	LOAD_GLOBAL       'TWOPI'
-263	BINARY_MODULO     None
-264	STORE_FAST        'theta'
-267_0	COME_FROM         '244'
-
-267	LOAD_FAST         'theta'
-270	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 170
-
-    def gammavariate--- This code section failed: ---
-
-0	LOAD_FAST         'alpha'
-3	LOAD_CONST        0.0
-6	COMPARE_OP        '<='
-9	POP_JUMP_IF_TRUE  '24'
-12	LOAD_FAST         'beta'
-15	LOAD_CONST        0.0
-18	COMPARE_OP        '<='
-21_0	COME_FROM         '9'
-21	POP_JUMP_IF_FALSE '36'
-
-24	LOAD_GLOBAL       'ValueError'
-27	LOAD_CONST        'gammavariate: alpha and beta must be > 0.0'
-30	RAISE_VARARGS_2   None
-33	JUMP_FORWARD      '36'
-36_0	COME_FROM         '33'
-
-36	LOAD_FAST         'self'
-39	LOAD_ATTR         'random'
-42	STORE_FAST        'random'
-
-45	LOAD_FAST         'alpha'
-48	LOAD_CONST        1.0
-51	COMPARE_OP        '>'
-54	POP_JUMP_IF_FALSE '285'
-
-57	LOAD_GLOBAL       '_sqrt'
-60	LOAD_CONST        2.0
-63	LOAD_FAST         'alpha'
-66	BINARY_MULTIPLY   None
-67	LOAD_CONST        1.0
-70	BINARY_SUBTRACT   None
-71	CALL_FUNCTION_1   None
-74	STORE_FAST        'ainv'
-
-77	LOAD_FAST         'alpha'
-80	LOAD_GLOBAL       'LOG4'
-83	BINARY_SUBTRACT   None
-84	STORE_FAST        'bbb'
-
-87	LOAD_FAST         'alpha'
-90	LOAD_FAST         'ainv'
-93	BINARY_ADD        None
-94	STORE_FAST        'ccc'
-
-97	SETUP_LOOP        '518'
-
-100	LOAD_FAST         'random'
-103	CALL_FUNCTION_0   None
-106	STORE_FAST        'u1'
-
-109	LOAD_CONST        1e-07
-112	LOAD_FAST         'u1'
-115	DUP_TOP           None
-116	ROT_THREE         None
-117	COMPARE_OP        '<'
-120	JUMP_IF_FALSE_OR_POP '132'
-123	LOAD_CONST        0.9999999
-126	COMPARE_OP        '<'
-129	JUMP_FORWARD      '134'
-132_0	COME_FROM         '120'
-132	ROT_TWO           None
-133	POP_TOP           None
-134_0	COME_FROM         '129'
-134	POP_JUMP_IF_TRUE  '143'
-
-137	CONTINUE          '100'
-140	JUMP_FORWARD      '143'
-143_0	COME_FROM         '140'
-
-143	LOAD_CONST        1.0
-146	LOAD_FAST         'random'
-149	CALL_FUNCTION_0   None
-152	BINARY_SUBTRACT   None
-153	STORE_FAST        'u2'
-
-156	LOAD_GLOBAL       '_log'
-159	LOAD_FAST         'u1'
-162	LOAD_CONST        1.0
-165	LOAD_FAST         'u1'
-168	BINARY_SUBTRACT   None
-169	BINARY_TRUE_DIVIDE None
-170	CALL_FUNCTION_1   None
-173	LOAD_FAST         'ainv'
-176	BINARY_TRUE_DIVIDE None
-177	STORE_FAST        'v'
-
-180	LOAD_FAST         'alpha'
-183	LOAD_GLOBAL       '_exp'
-186	LOAD_FAST         'v'
-189	CALL_FUNCTION_1   None
-192	BINARY_MULTIPLY   None
-193	STORE_FAST        'x'
-
-196	LOAD_FAST         'u1'
-199	LOAD_FAST         'u1'
-202	BINARY_MULTIPLY   None
-203	LOAD_FAST         'u2'
-206	BINARY_MULTIPLY   None
-207	STORE_FAST        'z'
-
-210	LOAD_FAST         'bbb'
-213	LOAD_FAST         'ccc'
-216	LOAD_FAST         'v'
-219	BINARY_MULTIPLY   None
-220	BINARY_ADD        None
-221	LOAD_FAST         'x'
-224	BINARY_SUBTRACT   None
-225	STORE_FAST        'r'
-
-228	LOAD_FAST         'r'
-231	LOAD_GLOBAL       'SG_MAGICCONST'
-234	BINARY_ADD        None
-235	LOAD_CONST        4.5
-238	LOAD_FAST         'z'
-241	BINARY_MULTIPLY   None
-242	BINARY_SUBTRACT   None
-243	LOAD_CONST        0.0
-246	COMPARE_OP        '>='
-249	POP_JUMP_IF_TRUE  '270'
-252	LOAD_FAST         'r'
-255	LOAD_GLOBAL       '_log'
-258	LOAD_FAST         'z'
-261	CALL_FUNCTION_1   None
-264	COMPARE_OP        '>='
-267_0	COME_FROM         '249'
-267	POP_JUMP_IF_FALSE '100'
-
-270	LOAD_FAST         'x'
-273	LOAD_FAST         'beta'
-276	BINARY_MULTIPLY   None
-277	RETURN_END_IF     None
-278	JUMP_BACK         '100'
-281	POP_BLOCK         None
-282_0	COME_FROM         '97'
-282	JUMP_FORWARD      '518'
-
-285	LOAD_FAST         'alpha'
-288	LOAD_CONST        1.0
-291	COMPARE_OP        '=='
-294	POP_JUMP_IF_FALSE '349'
-
-297	LOAD_FAST         'random'
-300	CALL_FUNCTION_0   None
-303	STORE_FAST        'u'
-
-306	SETUP_LOOP        '334'
-309	LOAD_FAST         'u'
-312	LOAD_CONST        1e-07
-315	COMPARE_OP        '<='
-318	POP_JUMP_IF_FALSE '333'
-
-321	LOAD_FAST         'random'
-324	CALL_FUNCTION_0   None
-327	STORE_FAST        'u'
-330	JUMP_BACK         '309'
-333	POP_BLOCK         None
-334_0	COME_FROM         '306'
-
-334	LOAD_GLOBAL       '_log'
-337	LOAD_FAST         'u'
-340	CALL_FUNCTION_1   None
-343	UNARY_NEGATIVE    None
-344	LOAD_FAST         'beta'
-347	BINARY_MULTIPLY   None
-348	RETURN_END_IF     None
-
-349	SETUP_LOOP        '510'
-
-352	LOAD_FAST         'random'
-355	CALL_FUNCTION_0   None
-358	STORE_FAST        'u'
-
-361	LOAD_GLOBAL       '_e'
-364	LOAD_FAST         'alpha'
-367	BINARY_ADD        None
-368	LOAD_GLOBAL       '_e'
-371	BINARY_TRUE_DIVIDE None
-372	STORE_FAST        'b'
-
-375	LOAD_FAST         'b'
-378	LOAD_FAST         'u'
-381	BINARY_MULTIPLY   None
-382	STORE_FAST        'p'
-
-385	LOAD_FAST         'p'
-388	LOAD_CONST        1.0
-391	COMPARE_OP        '<='
-394	POP_JUMP_IF_FALSE '414'
-
-397	LOAD_FAST         'p'
-400	LOAD_CONST        1.0
-403	LOAD_FAST         'alpha'
-406	BINARY_TRUE_DIVIDE None
-407	BINARY_POWER      None
-408	STORE_FAST        'x'
-411	JUMP_FORWARD      '435'
-
-414	LOAD_GLOBAL       '_log'
-417	LOAD_FAST         'b'
-420	LOAD_FAST         'p'
-423	BINARY_SUBTRACT   None
-424	LOAD_FAST         'alpha'
-427	BINARY_TRUE_DIVIDE None
-428	CALL_FUNCTION_1   None
-431	UNARY_NEGATIVE    None
-432	STORE_FAST        'x'
-435_0	COME_FROM         '411'
-
-435	LOAD_FAST         'random'
-438	CALL_FUNCTION_0   None
-441	STORE_FAST        'u1'
-
-444	LOAD_FAST         'p'
-447	LOAD_CONST        1.0
-450	COMPARE_OP        '>'
-453	POP_JUMP_IF_FALSE '483'
-
-456	LOAD_FAST         'u1'
-459	LOAD_FAST         'x'
-462	LOAD_FAST         'alpha'
-465	LOAD_CONST        1.0
-468	BINARY_SUBTRACT   None
-469	BINARY_POWER      None
-470	COMPARE_OP        '<='
-473	POP_JUMP_IF_FALSE '506'
-
-476	BREAK_LOOP        None
-477	JUMP_ABSOLUTE     '506'
-480	JUMP_BACK         '352'
-
-483	LOAD_FAST         'u1'
-486	LOAD_GLOBAL       '_exp'
-489	LOAD_FAST         'x'
-492	UNARY_NEGATIVE    None
-493	CALL_FUNCTION_1   None
-496	COMPARE_OP        '<='
-499	POP_JUMP_IF_FALSE '352'
-
-502	BREAK_LOOP        None
-503	JUMP_BACK         '352'
-506	JUMP_BACK         '352'
-509	POP_BLOCK         None
-510_0	COME_FROM         '349'
-
-510	LOAD_FAST         'x'
-513	LOAD_FAST         'beta'
-516	BINARY_MULTIPLY   None
-517	RETURN_VALUE      None
-518_0	COME_FROM         '282'
-
-Syntax error at or near `POP_BLOCK' token at offset 281
+            return x * beta
 
     def gauss(self, mu, sigma):
         random = self.random
@@ -697,7 +329,7 @@ Syntax error at or near `POP_BLOCK' token at offset 281
 class WichmannHill(Random):
     VERSION = 1
 
-    def seed(self, a = None):
+    def seed(self, a=None):
         if a is None:
             try:
                 a = long(_hexlify(_urandom(16)), 16)
@@ -741,7 +373,7 @@ class WichmannHill(Random):
         z = int(z * pow(170, n, 30323)) % 30323
         self._seed = (x, y, z)
 
-    def __whseed(self, x = 0, y = 0, z = 0):
+    def __whseed(self, x=0, y=0, z=0):
         if not type(x) == type(y) == type(z) == int:
             raise TypeError('seeds must be integers')
         if not (0 <= x < 256 and 0 <= y < 256 and 0 <= z < 256):
@@ -757,7 +389,7 @@ class WichmannHill(Random):
         self.gauss_next = None
         return
 
-    def whseed(self, a = None):
+    def whseed(self, a=None):
         if a is None:
             self.__whseed()
             return
@@ -823,7 +455,7 @@ def _test_generator(n, func, args):
      largest)
 
 
-def _test(N = 2000):
+def _test(N=2000):
     _test_generator(N, random, ())
     _test_generator(N, normalvariate, (0.0, 1.0))
     _test_generator(N, lognormvariate, (0.0, 1.0))

@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/cgi.py
 __version__ = '2.6'
 from operator import attrgetter
@@ -65,7 +66,7 @@ def nolog(*allargs):
 log = initlog
 maxlen = 0
 
-def parse(fp = None, environ = os.environ, keep_blank_values = 0, strict_parsing = 0):
+def parse(fp=None, environ=os.environ, keep_blank_values=0, strict_parsing=0):
     global maxlen
     if fp is None:
         fp = sys.stdin
@@ -102,337 +103,82 @@ def parse(fp = None, environ = os.environ, keep_blank_values = 0, strict_parsing
     return urlparse.parse_qs(qs, keep_blank_values, strict_parsing)
 
 
-def parse_qs(qs, keep_blank_values = 0, strict_parsing = 0):
+def parse_qs(qs, keep_blank_values=0, strict_parsing=0):
     warn('cgi.parse_qs is deprecated, use urlparse.parse_qs instead', PendingDeprecationWarning, 2)
     return urlparse.parse_qs(qs, keep_blank_values, strict_parsing)
 
 
-def parse_qsl(qs, keep_blank_values = 0, strict_parsing = 0, max_num_fields = None):
+def parse_qsl(qs, keep_blank_values=0, strict_parsing=0, max_num_fields=None):
     warn('cgi.parse_qsl is deprecated, use urlparse.parse_qsl instead', PendingDeprecationWarning, 2)
     return urlparse.parse_qsl(qs, keep_blank_values, strict_parsing, max_num_fields)
 
 
-def parse_multipart--- This code section failed: ---
+def parse_multipart(fp, pdict):
+    boundary = ''
+    if 'boundary' in pdict:
+        boundary = pdict['boundary']
+    if not valid_boundary(boundary):
+        raise ValueError, 'Invalid boundary in multipart form: %r' % (boundary,)
+    nextpart = '--' + boundary
+    lastpart = '--' + boundary + '--'
+    partdict = {}
+    terminator = ''
+    while terminator != lastpart:
+        bytes = -1
+        data = None
+        if terminator:
+            headers = mimetools.Message(fp)
+            clength = headers.getheader('content-length')
+            if clength:
+                try:
+                    bytes = int(clength)
+                except ValueError:
+                    pass
 
-0	LOAD_CONST        ''
-3	STORE_FAST        'boundary'
+            if bytes > 0:
+                if maxlen and bytes > maxlen:
+                    raise ValueError, 'Maximum content length exceeded'
+                data = fp.read(bytes)
+            else:
+                data = ''
+        lines = []
+        while 1:
+            line = fp.readline()
+            if not line:
+                terminator = lastpart
+                break
+            if line[:2] == '--':
+                terminator = line.strip()
+                if terminator in (nextpart, lastpart):
+                    break
+            lines.append(line)
 
-6	LOAD_CONST        'boundary'
-9	LOAD_FAST         'pdict'
-12	COMPARE_OP        'in'
-15	POP_JUMP_IF_FALSE '31'
+        if data is None:
+            continue
+        if bytes < 0:
+            if lines:
+                line = lines[-1]
+                if line[-2:] == '\r\n':
+                    line = line[:-2]
+                elif line[-1:] == '\n':
+                    line = line[:-1]
+                lines[-1] = line
+                data = ''.join(lines)
+        line = headers['content-disposition']
+        if not line:
+            continue
+        key, params = parse_header(line)
+        if key != 'form-data':
+            continue
+        if 'name' in params:
+            name = params['name']
+        else:
+            continue
+        if name in partdict:
+            partdict[name].append(data)
+        partdict[name] = [data]
 
-18	LOAD_FAST         'pdict'
-21	LOAD_CONST        'boundary'
-24	BINARY_SUBSCR     None
-25	STORE_FAST        'boundary'
-28	JUMP_FORWARD      '31'
-31_0	COME_FROM         '28'
-
-31	LOAD_GLOBAL       'valid_boundary'
-34	LOAD_FAST         'boundary'
-37	CALL_FUNCTION_1   None
-40	POP_JUMP_IF_TRUE  '62'
-
-43	LOAD_GLOBAL       'ValueError'
-46	LOAD_CONST        'Invalid boundary in multipart form: %r'
-
-49	LOAD_FAST         'boundary'
-52	BUILD_TUPLE_1     None
-55	BINARY_MODULO     None
-56	RAISE_VARARGS_2   None
-59	JUMP_FORWARD      '62'
-62_0	COME_FROM         '59'
-
-62	LOAD_CONST        '--'
-65	LOAD_FAST         'boundary'
-68	BINARY_ADD        None
-69	STORE_FAST        'nextpart'
-
-72	LOAD_CONST        '--'
-75	LOAD_FAST         'boundary'
-78	BINARY_ADD        None
-79	LOAD_CONST        '--'
-82	BINARY_ADD        None
-83	STORE_FAST        'lastpart'
-
-86	BUILD_MAP         None
-89	STORE_FAST        'partdict'
-
-92	LOAD_CONST        ''
-95	STORE_FAST        'terminator'
-
-98	SETUP_LOOP        '652'
-101	LOAD_FAST         'terminator'
-104	LOAD_FAST         'lastpart'
-107	COMPARE_OP        '!='
-110	POP_JUMP_IF_FALSE '651'
-
-113	LOAD_CONST        -1
-116	STORE_FAST        'bytes'
-
-119	LOAD_CONST        None
-122	STORE_FAST        'data'
-
-125	LOAD_FAST         'terminator'
-128	POP_JUMP_IF_FALSE '275'
-
-131	LOAD_GLOBAL       'mimetools'
-134	LOAD_ATTR         'Message'
-137	LOAD_FAST         'fp'
-140	CALL_FUNCTION_1   None
-143	STORE_FAST        'headers'
-
-146	LOAD_FAST         'headers'
-149	LOAD_ATTR         'getheader'
-152	LOAD_CONST        'content-length'
-155	CALL_FUNCTION_1   None
-158	STORE_FAST        'clength'
-
-161	LOAD_FAST         'clength'
-164	POP_JUMP_IF_FALSE '206'
-
-167	SETUP_EXCEPT      '186'
-
-170	LOAD_GLOBAL       'int'
-173	LOAD_FAST         'clength'
-176	CALL_FUNCTION_1   None
-179	STORE_FAST        'bytes'
-182	POP_BLOCK         None
-183	JUMP_ABSOLUTE     '206'
-186_0	COME_FROM         '167'
-
-186	DUP_TOP           None
-187	LOAD_GLOBAL       'ValueError'
-190	COMPARE_OP        'exception match'
-193	POP_JUMP_IF_FALSE '202'
-196	POP_TOP           None
-197	POP_TOP           None
-198	POP_TOP           None
-
-199	JUMP_ABSOLUTE     '206'
-202	END_FINALLY       None
-203_0	COME_FROM         '202'
-203	JUMP_FORWARD      '206'
-206_0	COME_FROM         '203'
-
-206	LOAD_FAST         'bytes'
-209	LOAD_CONST        0
-212	COMPARE_OP        '>'
-215	POP_JUMP_IF_FALSE '266'
-
-218	LOAD_GLOBAL       'maxlen'
-221	POP_JUMP_IF_FALSE '248'
-224	LOAD_FAST         'bytes'
-227	LOAD_GLOBAL       'maxlen'
-230	COMPARE_OP        '>'
-233_0	COME_FROM         '221'
-233	POP_JUMP_IF_FALSE '248'
-
-236	LOAD_GLOBAL       'ValueError'
-239	LOAD_CONST        'Maximum content length exceeded'
-242	RAISE_VARARGS_2   None
-245	JUMP_FORWARD      '248'
-248_0	COME_FROM         '245'
-
-248	LOAD_FAST         'fp'
-251	LOAD_ATTR         'read'
-254	LOAD_FAST         'bytes'
-257	CALL_FUNCTION_1   None
-260	STORE_FAST        'data'
-263	JUMP_ABSOLUTE     '275'
-
-266	LOAD_CONST        ''
-269	STORE_FAST        'data'
-272	JUMP_FORWARD      '275'
-275_0	COME_FROM         '272'
-
-275	BUILD_LIST_0      None
-278	STORE_FAST        'lines'
-
-281	SETUP_LOOP        '382'
-
-284	LOAD_FAST         'fp'
-287	LOAD_ATTR         'readline'
-290	CALL_FUNCTION_0   None
-293	STORE_FAST        'line'
-
-296	LOAD_FAST         'line'
-299	POP_JUMP_IF_TRUE  '312'
-
-302	LOAD_FAST         'lastpart'
-305	STORE_FAST        'terminator'
-
-308	BREAK_LOOP        None
-309	JUMP_FORWARD      '312'
-312_0	COME_FROM         '309'
-
-312	LOAD_FAST         'line'
-315	LOAD_CONST        2
-318	SLICE+2           None
-319	LOAD_CONST        '--'
-322	COMPARE_OP        '=='
-325	POP_JUMP_IF_FALSE '365'
-
-328	LOAD_FAST         'line'
-331	LOAD_ATTR         'strip'
-334	CALL_FUNCTION_0   None
-337	STORE_FAST        'terminator'
-
-340	LOAD_FAST         'terminator'
-343	LOAD_FAST         'nextpart'
-346	LOAD_FAST         'lastpart'
-349	BUILD_TUPLE_2     None
-352	COMPARE_OP        'in'
-355	POP_JUMP_IF_FALSE '365'
-
-358	BREAK_LOOP        None
-359	JUMP_ABSOLUTE     '365'
-362	JUMP_FORWARD      '365'
-365_0	COME_FROM         '362'
-
-365	LOAD_FAST         'lines'
-368	LOAD_ATTR         'append'
-371	LOAD_FAST         'line'
-374	CALL_FUNCTION_1   None
-377	POP_TOP           None
-378	JUMP_BACK         '284'
-381	POP_BLOCK         None
-382_0	COME_FROM         '281'
-
-382	LOAD_FAST         'data'
-385	LOAD_CONST        None
-388	COMPARE_OP        'is'
-391	POP_JUMP_IF_FALSE '400'
-
-394	CONTINUE          '101'
-397	JUMP_FORWARD      '400'
-400_0	COME_FROM         '397'
-
-400	LOAD_FAST         'bytes'
-403	LOAD_CONST        0
-406	COMPARE_OP        '<'
-409	POP_JUMP_IF_FALSE '517'
-
-412	LOAD_FAST         'lines'
-415	POP_JUMP_IF_FALSE '517'
-
-418	LOAD_FAST         'lines'
-421	LOAD_CONST        -1
-424	BINARY_SUBSCR     None
-425	STORE_FAST        'line'
-
-428	LOAD_FAST         'line'
-431	LOAD_CONST        -2
-434	SLICE+1           None
-435	LOAD_CONST        '\r\n'
-438	COMPARE_OP        '=='
-441	POP_JUMP_IF_FALSE '457'
-
-444	LOAD_FAST         'line'
-447	LOAD_CONST        -2
-450	SLICE+2           None
-451	STORE_FAST        'line'
-454	JUMP_FORWARD      '486'
-
-457	LOAD_FAST         'line'
-460	LOAD_CONST        -1
-463	SLICE+1           None
-464	LOAD_CONST        '\n'
-467	COMPARE_OP        '=='
-470	POP_JUMP_IF_FALSE '486'
-
-473	LOAD_FAST         'line'
-476	LOAD_CONST        -1
-479	SLICE+2           None
-480	STORE_FAST        'line'
-483	JUMP_FORWARD      '486'
-486_0	COME_FROM         '454'
-486_1	COME_FROM         '483'
-
-486	LOAD_FAST         'line'
-489	LOAD_FAST         'lines'
-492	LOAD_CONST        -1
-495	STORE_SUBSCR      None
-
-496	LOAD_CONST        ''
-499	LOAD_ATTR         'join'
-502	LOAD_FAST         'lines'
-505	CALL_FUNCTION_1   None
-508	STORE_FAST        'data'
-511	JUMP_ABSOLUTE     '517'
-514	JUMP_FORWARD      '517'
-517_0	COME_FROM         '514'
-
-517	LOAD_FAST         'headers'
-520	LOAD_CONST        'content-disposition'
-523	BINARY_SUBSCR     None
-524	STORE_FAST        'line'
-
-527	LOAD_FAST         'line'
-530	POP_JUMP_IF_TRUE  '539'
-
-533	CONTINUE          '101'
-536	JUMP_FORWARD      '539'
-539_0	COME_FROM         '536'
-
-539	LOAD_GLOBAL       'parse_header'
-542	LOAD_FAST         'line'
-545	CALL_FUNCTION_1   None
-548	UNPACK_SEQUENCE_2 None
-551	STORE_FAST        'key'
-554	STORE_FAST        'params'
-
-557	LOAD_FAST         'key'
-560	LOAD_CONST        'form-data'
-563	COMPARE_OP        '!='
-566	POP_JUMP_IF_FALSE '575'
-
-569	CONTINUE          '101'
-572	JUMP_FORWARD      '575'
-575_0	COME_FROM         '572'
-
-575	LOAD_CONST        'name'
-578	LOAD_FAST         'params'
-581	COMPARE_OP        'in'
-584	POP_JUMP_IF_FALSE '101'
-
-587	LOAD_FAST         'params'
-590	LOAD_CONST        'name'
-593	BINARY_SUBSCR     None
-594	STORE_FAST        'name'
-597	JUMP_FORWARD      '603'
-
-600	CONTINUE          '101'
-603_0	COME_FROM         '597'
-
-603	LOAD_FAST         'name'
-606	LOAD_FAST         'partdict'
-609	COMPARE_OP        'in'
-612	POP_JUMP_IF_FALSE '635'
-
-615	LOAD_FAST         'partdict'
-618	LOAD_FAST         'name'
-621	BINARY_SUBSCR     None
-622	LOAD_ATTR         'append'
-625	LOAD_FAST         'data'
-628	CALL_FUNCTION_1   None
-631	POP_TOP           None
-632	JUMP_BACK         '101'
-
-635	LOAD_FAST         'data'
-638	BUILD_LIST_1      None
-641	LOAD_FAST         'partdict'
-644	LOAD_FAST         'name'
-647	STORE_SUBSCR      None
-648	JUMP_BACK         '101'
-651	POP_BLOCK         None
-652_0	COME_FROM         '98'
-
-652	LOAD_FAST         'partdict'
-655	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 381
+    return partdict
 
 
 def _parseparam(s):
@@ -455,10 +201,10 @@ def parse_header(line):
     pdict = {}
     for p in parts:
         i = p.find('=')
-        if i >= 0:
-            name = p[:i].strip().lower()
-            value = p[i + 1:].strip()
-            if len(value) >= 2 and value[0] == value[-1] == '"':
+        name = i >= 0 and p[:i].strip().lower()
+        value = p[i + 1:].strip()
+        if len(value) >= 2:
+            if value[0] == value[-1] == '"':
                 value = value[1:-1]
                 value = value.replace('\\\\', '\\').replace('\\"', '"')
             pdict[name] = value
@@ -486,7 +232,7 @@ class MiniFieldStorage():
 
 class FieldStorage():
 
-    def __init__(self, fp = None, headers = None, outerboundary = '', environ = os.environ, keep_blank_values = 0, strict_parsing = 0, max_num_fields = None):
+    def __init__(self, fp=None, headers=None, outerboundary='', environ=os.environ, keep_blank_values=0, strict_parsing=0, max_num_fields=None):
         method = 'GET'
         self.keep_blank_values = keep_blank_values
         self.strict_parsing = strict_parsing
@@ -594,7 +340,7 @@ class FieldStorage():
             return found
             return
 
-    def getvalue(self, key, default = None):
+    def getvalue(self, key, default=None):
         if key in self:
             value = self[key]
             if type(value) is type([]):
@@ -604,7 +350,7 @@ class FieldStorage():
         else:
             return default
 
-    def getfirst(self, key, default = None):
+    def getfirst(self, key, default=None):
         if key in self:
             value = self[key]
             if type(value) is type([]):
@@ -721,318 +467,80 @@ class FieldStorage():
         self.file.write(line)
         return
 
-    def read_lines_to_eof--- This code section failed: ---
-
-0	SETUP_LOOP        '57'
-
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'fp'
-9	LOAD_ATTR         'readline'
-12	LOAD_CONST        65536
-15	CALL_FUNCTION_1   None
-18	STORE_FAST        'line'
-
-21	LOAD_FAST         'line'
-24	POP_JUMP_IF_TRUE  '40'
-
-27	LOAD_CONST        -1
-30	LOAD_FAST         'self'
-33	STORE_ATTR        'done'
-
-36	BREAK_LOOP        None
-37	JUMP_FORWARD      '40'
-40_0	COME_FROM         '37'
-
-40	LOAD_FAST         'self'
-43	LOAD_ATTR         '__write'
-46	LOAD_FAST         'line'
-49	CALL_FUNCTION_1   None
-52	POP_TOP           None
-53	JUMP_BACK         '3'
-56	POP_BLOCK         None
-57_0	COME_FROM         '0'
-
-Syntax error at or near `POP_BLOCK' token at offset 56
-
-    def read_lines_to_outerboundary--- This code section failed: ---
-
-0	LOAD_CONST        '--'
-3	LOAD_FAST         'self'
-6	LOAD_ATTR         'outerboundary'
-9	BINARY_ADD        None
-10	STORE_FAST        'next'
-
-13	LOAD_FAST         'next'
-16	LOAD_CONST        '--'
-19	BINARY_ADD        None
-20	STORE_FAST        'last'
-
-23	LOAD_CONST        ''
-26	STORE_FAST        'delim'
-
-29	LOAD_GLOBAL       'True'
-32	STORE_FAST        'last_line_lfend'
-
-35	SETUP_LOOP        '346'
-
-38	LOAD_FAST         'self'
-41	LOAD_ATTR         'fp'
-44	LOAD_ATTR         'readline'
-47	LOAD_CONST        65536
-50	CALL_FUNCTION_1   None
-53	STORE_FAST        'line'
-
-56	LOAD_FAST         'line'
-59	POP_JUMP_IF_TRUE  '75'
-
-62	LOAD_CONST        -1
-65	LOAD_FAST         'self'
-68	STORE_ATTR        'done'
-
-71	BREAK_LOOP        None
-72	JUMP_FORWARD      '75'
-75_0	COME_FROM         '72'
-
-75	LOAD_FAST         'delim'
-78	LOAD_CONST        '\r'
-81	COMPARE_OP        '=='
-84	POP_JUMP_IF_FALSE '106'
-
-87	LOAD_FAST         'delim'
-90	LOAD_FAST         'line'
-93	BINARY_ADD        None
-94	STORE_FAST        'line'
-
-97	LOAD_CONST        ''
-100	STORE_FAST        'delim'
-103	JUMP_FORWARD      '106'
-106_0	COME_FROM         '103'
-
-106	LOAD_FAST         'line'
-109	LOAD_CONST        2
-112	SLICE+2           None
-113	LOAD_CONST        '--'
-116	COMPARE_OP        '=='
-119	POP_JUMP_IF_FALSE '184'
-122	LOAD_FAST         'last_line_lfend'
-125_0	COME_FROM         '119'
-125	POP_JUMP_IF_FALSE '184'
-
-128	LOAD_FAST         'line'
-131	LOAD_ATTR         'strip'
-134	CALL_FUNCTION_0   None
-137	STORE_FAST        'strippedline'
-
-140	LOAD_FAST         'strippedline'
-143	LOAD_FAST         'next'
-146	COMPARE_OP        '=='
-149	POP_JUMP_IF_FALSE '156'
-
-152	BREAK_LOOP        None
-153	JUMP_FORWARD      '156'
-156_0	COME_FROM         '153'
-
-156	LOAD_FAST         'strippedline'
-159	LOAD_FAST         'last'
-162	COMPARE_OP        '=='
-165	POP_JUMP_IF_FALSE '184'
-
-168	LOAD_CONST        1
-171	LOAD_FAST         'self'
-174	STORE_ATTR        'done'
-
-177	BREAK_LOOP        None
-178	JUMP_ABSOLUTE     '184'
-181	JUMP_FORWARD      '184'
-184_0	COME_FROM         '181'
-
-184	LOAD_FAST         'delim'
-187	STORE_FAST        'odelim'
-
-190	LOAD_FAST         'line'
-193	LOAD_CONST        -2
-196	SLICE+1           None
-197	LOAD_CONST        '\r\n'
-200	COMPARE_OP        '=='
-203	POP_JUMP_IF_FALSE '231'
-
-206	LOAD_CONST        '\r\n'
-209	STORE_FAST        'delim'
-
-212	LOAD_FAST         'line'
-215	LOAD_CONST        -2
-218	SLICE+2           None
-219	STORE_FAST        'line'
-
-222	LOAD_GLOBAL       'True'
-225	STORE_FAST        'last_line_lfend'
-228	JUMP_FORWARD      '325'
-
-231	LOAD_FAST         'line'
-234	LOAD_CONST        -1
-237	BINARY_SUBSCR     None
-238	LOAD_CONST        '\n'
-241	COMPARE_OP        '=='
-244	POP_JUMP_IF_FALSE '272'
-
-247	LOAD_CONST        '\n'
-250	STORE_FAST        'delim'
-
-253	LOAD_FAST         'line'
-256	LOAD_CONST        -1
-259	SLICE+2           None
-260	STORE_FAST        'line'
-
-263	LOAD_GLOBAL       'True'
-266	STORE_FAST        'last_line_lfend'
-269	JUMP_FORWARD      '325'
-
-272	LOAD_FAST         'line'
-275	LOAD_CONST        -1
-278	BINARY_SUBSCR     None
-279	LOAD_CONST        '\r'
-282	COMPARE_OP        '=='
-285	POP_JUMP_IF_FALSE '313'
-
-288	LOAD_CONST        '\r'
-291	STORE_FAST        'delim'
-
-294	LOAD_FAST         'line'
-297	LOAD_CONST        -1
-300	SLICE+2           None
-301	STORE_FAST        'line'
-
-304	LOAD_GLOBAL       'False'
-307	STORE_FAST        'last_line_lfend'
-310	JUMP_FORWARD      '325'
-
-313	LOAD_CONST        ''
-316	STORE_FAST        'delim'
-
-319	LOAD_GLOBAL       'False'
-322	STORE_FAST        'last_line_lfend'
-325_0	COME_FROM         '228'
-325_1	COME_FROM         '269'
-325_2	COME_FROM         '310'
-
-325	LOAD_FAST         'self'
-328	LOAD_ATTR         '__write'
-331	LOAD_FAST         'odelim'
-334	LOAD_FAST         'line'
-337	BINARY_ADD        None
-338	CALL_FUNCTION_1   None
-341	POP_TOP           None
-342	JUMP_BACK         '38'
-345	POP_BLOCK         None
-346_0	COME_FROM         '35'
-
-Syntax error at or near `POP_BLOCK' token at offset 345
-
-    def skip_lines--- This code section failed: ---
-
-0	LOAD_FAST         'self'
-3	LOAD_ATTR         'outerboundary'
-6	UNARY_NOT         None
-7	POP_JUMP_IF_TRUE  '19'
-10	LOAD_FAST         'self'
-13	LOAD_ATTR         'done'
-16_0	COME_FROM         '7'
-16	POP_JUMP_IF_FALSE '23'
-
-19	LOAD_CONST        None
-22	RETURN_END_IF     None
-
-23	LOAD_CONST        '--'
-26	LOAD_FAST         'self'
-29	LOAD_ATTR         'outerboundary'
-32	BINARY_ADD        None
-33	STORE_FAST        'next'
-
-36	LOAD_FAST         'next'
-39	LOAD_CONST        '--'
-42	BINARY_ADD        None
-43	STORE_FAST        'last'
-
-46	LOAD_GLOBAL       'True'
-49	STORE_FAST        'last_line_lfend'
-
-52	SETUP_LOOP        '189'
-
-55	LOAD_FAST         'self'
-58	LOAD_ATTR         'fp'
-61	LOAD_ATTR         'readline'
-64	LOAD_CONST        65536
-67	CALL_FUNCTION_1   None
-70	STORE_FAST        'line'
-
-73	LOAD_FAST         'line'
-76	POP_JUMP_IF_TRUE  '92'
-
-79	LOAD_CONST        -1
-82	LOAD_FAST         'self'
-85	STORE_ATTR        'done'
-
-88	BREAK_LOOP        None
-89	JUMP_FORWARD      '92'
-92_0	COME_FROM         '89'
-
-92	LOAD_FAST         'line'
-95	LOAD_CONST        2
-98	SLICE+2           None
-99	LOAD_CONST        '--'
-102	COMPARE_OP        '=='
-105	POP_JUMP_IF_FALSE '170'
-108	LOAD_FAST         'last_line_lfend'
-111_0	COME_FROM         '105'
-111	POP_JUMP_IF_FALSE '170'
-
-114	LOAD_FAST         'line'
-117	LOAD_ATTR         'strip'
-120	CALL_FUNCTION_0   None
-123	STORE_FAST        'strippedline'
-
-126	LOAD_FAST         'strippedline'
-129	LOAD_FAST         'next'
-132	COMPARE_OP        '=='
-135	POP_JUMP_IF_FALSE '142'
-
-138	BREAK_LOOP        None
-139	JUMP_FORWARD      '142'
-142_0	COME_FROM         '139'
-
-142	LOAD_FAST         'strippedline'
-145	LOAD_FAST         'last'
-148	COMPARE_OP        '=='
-151	POP_JUMP_IF_FALSE '170'
-
-154	LOAD_CONST        1
-157	LOAD_FAST         'self'
-160	STORE_ATTR        'done'
-
-163	BREAK_LOOP        None
-164	JUMP_ABSOLUTE     '170'
-167	JUMP_FORWARD      '170'
-170_0	COME_FROM         '167'
-
-170	LOAD_FAST         'line'
-173	LOAD_ATTR         'endswith'
-176	LOAD_CONST        '\n'
-179	CALL_FUNCTION_1   None
-182	STORE_FAST        'last_line_lfend'
-185	JUMP_BACK         '55'
-188	POP_BLOCK         None
-189_0	COME_FROM         '52'
-
-Syntax error at or near `POP_BLOCK' token at offset 188
-
-    def make_file(self, binary = None):
+    def read_lines_to_eof(self):
+        while 1:
+            line = self.fp.readline(65536)
+            if not line:
+                self.done = -1
+                break
+            self.__write(line)
+
+    def read_lines_to_outerboundary(self):
+        next = '--' + self.outerboundary
+        last = next + '--'
+        delim = ''
+        last_line_lfend = True
+        while 1:
+            line = self.fp.readline(65536)
+            if not line:
+                self.done = -1
+                break
+            if delim == '\r':
+                line = delim + line
+                delim = ''
+            if line[:2] == '--' and last_line_lfend:
+                strippedline = line.strip()
+                if strippedline == next:
+                    break
+                if strippedline == last:
+                    self.done = 1
+                    break
+            odelim = delim
+            if line[-2:] == '\r\n':
+                delim = '\r\n'
+                line = line[:-2]
+                last_line_lfend = True
+            elif line[-1] == '\n':
+                delim = '\n'
+                line = line[:-1]
+                last_line_lfend = True
+            elif line[-1] == '\r':
+                delim = '\r'
+                line = line[:-1]
+                last_line_lfend = False
+            else:
+                delim = ''
+                last_line_lfend = False
+            self.__write(odelim + line)
+
+    def skip_lines(self):
+        if not self.outerboundary or self.done:
+            return
+        next = '--' + self.outerboundary
+        last = next + '--'
+        last_line_lfend = True
+        while 1:
+            line = self.fp.readline(65536)
+            if not line:
+                self.done = -1
+                break
+            if line[:2] == '--' and last_line_lfend:
+                strippedline = line.strip()
+                if strippedline == next:
+                    break
+                if strippedline == last:
+                    self.done = 1
+                    break
+            last_line_lfend = line.endswith('\n')
+
+    def make_file(self, binary=None):
         import tempfile
         return tempfile.TemporaryFile('w+b')
 
 
 class FormContentDict(UserDict.UserDict):
 
-    def __init__(self, environ = os.environ, keep_blank_values = 0, strict_parsing = 0):
+    def __init__(self, environ=os.environ, keep_blank_values=0, strict_parsing=0):
         self.dict = self.data = parse(environ=environ, keep_blank_values=keep_blank_values, strict_parsing=strict_parsing)
         self.query_string = environ['QUERY_STRING']
 
@@ -1052,8 +560,7 @@ class SvFormContentDict(FormContentDict):
         for value in self.dict.values():
             if len(value) == 1:
                 result.append(value[0])
-            else:
-                result.append(value)
+            result.append(value)
 
         return result
 
@@ -1062,8 +569,7 @@ class SvFormContentDict(FormContentDict):
         for key, value in self.dict.items():
             if len(value) == 1:
                 result.append((key, value[0]))
-            else:
-                result.append((key, value))
+            result.append((key, value))
 
         return result
 
@@ -1144,7 +650,7 @@ class FormContent(FormContentDict):
         return self.dict
 
 
-def test(environ = os.environ):
+def test(environ=os.environ):
     global maxlen
     print 'Content-type: text/html'
     print
@@ -1160,7 +666,7 @@ def test(environ = os.environ):
         def f():
             exec 'testing print_exception() -- <I>italics?</I>'
 
-        def g(f = f):
+        def g(f=f):
             f()
 
         print '<H3>What follows is a test, not an actual exception:</H3>'
@@ -1180,7 +686,7 @@ def test(environ = os.environ):
         print_exception()
 
 
-def print_exception(type = None, value = None, tb = None, limit = None):
+def print_exception(type=None, value=None, tb=None, limit=None):
     if type is None:
         type, value, tb = sys.exc_info()
     import traceback
@@ -1192,7 +698,7 @@ def print_exception(type = None, value = None, tb = None, limit = None):
     return
 
 
-def print_environ(environ = os.environ):
+def print_environ(environ=os.environ):
     keys = environ.keys()
     keys.sort()
     print
@@ -1248,7 +754,7 @@ def print_environ_usage():
     print '\n<H3>These environment variables could have been set:</H3>\n<UL>\n<LI>AUTH_TYPE\n<LI>CONTENT_LENGTH\n<LI>CONTENT_TYPE\n<LI>DATE_GMT\n<LI>DATE_LOCAL\n<LI>DOCUMENT_NAME\n<LI>DOCUMENT_ROOT\n<LI>DOCUMENT_URI\n<LI>GATEWAY_INTERFACE\n<LI>LAST_MODIFIED\n<LI>PATH\n<LI>PATH_INFO\n<LI>PATH_TRANSLATED\n<LI>QUERY_STRING\n<LI>REMOTE_ADDR\n<LI>REMOTE_HOST\n<LI>REMOTE_IDENT\n<LI>REMOTE_USER\n<LI>REQUEST_METHOD\n<LI>SCRIPT_NAME\n<LI>SERVER_NAME\n<LI>SERVER_PORT\n<LI>SERVER_PROTOCOL\n<LI>SERVER_ROOT\n<LI>SERVER_SOFTWARE\n</UL>\nIn addition, HTTP headers sent by the server may be passed in the\nenvironment as well.  Here are some common variable names:\n<UL>\n<LI>HTTP_ACCEPT\n<LI>HTTP_CONNECTION\n<LI>HTTP_HOST\n<LI>HTTP_PRAGMA\n<LI>HTTP_REFERER\n<LI>HTTP_USER_AGENT\n</UL>\n'
 
 
-def escape(s, quote = None):
+def escape(s, quote=None):
     s = s.replace('&', '&amp;')
     s = s.replace('<', '&lt;')
     s = s.replace('>', '&gt;')
@@ -1257,7 +763,7 @@ def escape(s, quote = None):
     return s
 
 
-def valid_boundary(s, _vb_pattern = '^[ -~]{0,200}[!-~]$'):
+def valid_boundary(s, _vb_pattern='^[ -~]{0,200}[!-~]$'):
     import re
     return re.match(_vb_pattern, s)
 

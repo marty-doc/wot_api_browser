@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/bsddb/dbtables.py
 _cvsid = '$Id$'
 import re
@@ -36,7 +37,7 @@ class TableAlreadyExists(TableDBError):
 class Cond:
 
     def __call__(self, s):
-        return 1
+        pass
 
 
 class ExactCond(Cond):
@@ -68,7 +69,7 @@ class PostfixCond(Cond):
 
 class LikeCond(Cond):
 
-    def __init__(self, likestr, re_flags = re.IGNORECASE):
+    def __init__(self, likestr, re_flags=re.IGNORECASE):
         chars_to_escape = '.*+()[]?'
         for char in chars_to_escape:
             likestr = likestr.replace(char, '\\' + char)
@@ -120,7 +121,7 @@ def contains_metastrings(s):
 
 class bsdTableDB:
 
-    def __init__(self, filename, dbhome, create = 0, truncate = 0, mode = 384, recover = 0, dbflags = 0):
+    def __init__(self, filename, dbhome, create=0, truncate=0, mode=384, recover=0, dbflags=0):
         self.db = None
         myflags = db.DB_THREAD
         if create:
@@ -170,34 +171,34 @@ class bsdTableDB:
                 def __init__(self, db):
                     self._db = db
 
-                def cursor(self, txn = None):
+                def cursor(self, txn=None):
                     return cursor_py3k(self._db.cursor(txn=txn))
 
-                def has_key(self, key, txn = None):
+                def has_key(self, key, txn=None):
                     return getattr(self._db, 'has_key')(bytes(key, 'iso8859-1'), txn=txn)
 
-                def put(self, key, value, flags = 0, txn = None):
+                def put(self, key, value, flags=0, txn=None):
                     key = bytes(key, 'iso8859-1')
                     if value is not None:
                         value = bytes(value, 'iso8859-1')
                     return self._db.put(key, value, flags=flags, txn=txn)
 
-                def put_bytes(self, key, value, txn = None):
+                def put_bytes(self, key, value, txn=None):
                     key = bytes(key, 'iso8859-1')
                     return self._db.put(key, value, txn=txn)
 
-                def get(self, key, txn = None, flags = 0):
+                def get(self, key, txn=None, flags=0):
                     key = bytes(key, 'iso8859-1')
                     v = self._db.get(key, txn=txn, flags=flags)
                     if v is not None:
                         v = v.decode('iso8859-1')
                     return v
 
-                def get_bytes(self, key, txn = None, flags = 0):
+                def get_bytes(self, key, txn=None, flags=0):
                     key = bytes(key, 'iso8859-1')
                     return self._db.get(key, txn=txn, flags=flags)
 
-                def delete(self, key, txn = None):
+                def delete(self, key, txn=None):
                     key = bytes(key, 'iso8859-1')
                     return self._db.delete(key, txn=txn)
 
@@ -230,91 +231,27 @@ class bsdTableDB:
             self.env = None
         return
 
-    def checkpoint(self, mins = 0):
+    def checkpoint(self, mins=0):
         self.env.txn_checkpoint(mins)
 
     def sync(self):
         self.db.sync()
 
-    def _db_print--- This code section failed: ---
+    def _db_print(self):
+        print '******** Printing raw database for debugging ********'
+        cur = self.db.cursor()
+        try:
+            key, data = cur.first()
+            while 1:
+                print repr({key: data})
+                next = cur.next()
+                if next:
+                    key, data = next
+                cur.close()
+                return
 
-0	LOAD_CONST        '******** Printing raw database for debugging ********'
-3	PRINT_ITEM        None
-4	PRINT_NEWLINE_CONT None
-
-5	LOAD_FAST         'self'
-8	LOAD_ATTR         'db'
-11	LOAD_ATTR         'cursor'
-14	CALL_FUNCTION_0   None
-17	STORE_FAST        'cur'
-
-20	SETUP_EXCEPT      '117'
-
-23	LOAD_FAST         'cur'
-26	LOAD_ATTR         'first'
-29	CALL_FUNCTION_0   None
-32	UNPACK_SEQUENCE_2 None
-35	STORE_FAST        'key'
-38	STORE_FAST        'data'
-
-41	SETUP_LOOP        '113'
-
-44	LOAD_GLOBAL       'repr'
-47	BUILD_MAP         None
-50	LOAD_FAST         'data'
-53	LOAD_FAST         'key'
-56	STORE_MAP         None
-57	CALL_FUNCTION_1   None
-60	PRINT_ITEM        None
-61	PRINT_NEWLINE_CONT None
-
-62	LOAD_FAST         'cur'
-65	LOAD_ATTR         'next'
-68	CALL_FUNCTION_0   None
-71	STORE_FAST        'next'
-
-74	LOAD_FAST         'next'
-77	POP_JUMP_IF_FALSE '95'
-
-80	LOAD_FAST         'next'
-83	UNPACK_SEQUENCE_2 None
-86	STORE_FAST        'key'
-89	STORE_FAST        'data'
-92	JUMP_BACK         '44'
-
-95	LOAD_FAST         'cur'
-98	LOAD_ATTR         'close'
-101	CALL_FUNCTION_0   None
-104	POP_TOP           None
-
-105	LOAD_CONST        None
-108	RETURN_VALUE      None
-109	JUMP_BACK         '44'
-112	POP_BLOCK         None
-113_0	COME_FROM         '41'
-113	POP_BLOCK         None
-114	JUMP_FORWARD      '147'
-117_0	COME_FROM         '20'
-
-117	DUP_TOP           None
-118	LOAD_GLOBAL       'db'
-121	LOAD_ATTR         'DBNotFoundError'
-124	COMPARE_OP        'exception match'
-127	POP_JUMP_IF_FALSE '146'
-130	POP_TOP           None
-131	POP_TOP           None
-132	POP_TOP           None
-
-133	LOAD_FAST         'cur'
-136	LOAD_ATTR         'close'
-139	CALL_FUNCTION_0   None
-142	POP_TOP           None
-143	JUMP_FORWARD      '147'
-146	END_FINALLY       None
-147_0	COME_FROM         '114'
-147_1	COME_FROM         '146'
-
-Syntax error at or near `POP_BLOCK' token at offset 112
+        except db.DBNotFoundError:
+            cur.close()
 
     def CreateTable(self, table, columns):
         txn = None
@@ -458,7 +395,7 @@ Syntax error at or near `POP_BLOCK' token at offset 112
 
         return
 
-    def Modify(self, table, conditions = {}, mappings = {}):
+    def Modify(self, table, conditions={}, mappings={}):
         try:
             matching_rowids = self.__Select(table, [], conditions)
             columns = mappings.keys()
@@ -492,7 +429,7 @@ Syntax error at or near `POP_BLOCK' token at offset 112
 
         return
 
-    def Delete(self, table, conditions = {}):
+    def Delete(self, table, conditions={}):
         try:
             matching_rowids = self.__Select(table, [], conditions)
             columns = self.__tablecolumns[table]
@@ -526,7 +463,7 @@ Syntax error at or near `POP_BLOCK' token at offset 112
 
         return
 
-    def Select(self, table, columns, conditions = {}):
+    def Select(self, table, columns, conditions={}):
         try:
             if table not in self.__tablecolumns:
                 self.__load_column_info(table)
@@ -561,9 +498,7 @@ Syntax error at or near `POP_BLOCK' token at offset 112
                 def cmp(a, b):
                     if a == b:
                         return 0
-                    if a < b:
-                        return -1
-                    return 1
+                    return -1 if a < b else 1
 
                 if isinstance(a, PrefixCond) and isinstance(b, PrefixCond):
                     return cmp(len(b.prefix), len(a.prefix))
@@ -576,9 +511,7 @@ Syntax error at or near `POP_BLOCK' token at offset 112
                 return 1
             if isinstance(a, PrefixCond):
                 return -1
-            if isinstance(b, PrefixCond):
-                return 1
-            return 0
+            return 1 if isinstance(b, PrefixCond) else 0
 
         if sys.version_info < (2, 6):
             conditionlist = conditions.items()
@@ -643,284 +576,50 @@ Syntax error at or near `POP_BLOCK' token at offset 112
 
         return matching_rowids
 
-    def Drop--- This code section failed: ---
+    def Drop(self, table):
+        txn = None
+        try:
+            txn = self.env.txn_begin()
+            self.db.delete(_columns_key(table), txn=txn)
+            cur = self.db.cursor(txn)
+            table_key = _search_all_data_key(table)
+            while 1:
+                try:
+                    key, data = cur.set_range(table_key)
+                except db.DBNotFoundError:
+                    break
 
-0	LOAD_CONST        None
-3	STORE_FAST        'txn'
+                if key[:len(table_key)] != table_key:
+                    break
+                cur.delete()
 
-6	SETUP_EXCEPT      '504'
+            table_key = _search_rowid_key(table)
+            while 1:
+                try:
+                    key, data = cur.set_range(table_key)
+                except db.DBNotFoundError:
+                    break
 
-9	LOAD_FAST         'self'
-12	LOAD_ATTR         'env'
-15	LOAD_ATTR         'txn_begin'
-18	CALL_FUNCTION_0   None
-21	STORE_FAST        'txn'
+                if key[:len(table_key)] != table_key:
+                    break
+                cur.delete()
 
-24	LOAD_FAST         'self'
-27	LOAD_ATTR         'db'
-30	LOAD_ATTR         'delete'
-33	LOAD_GLOBAL       '_columns_key'
-36	LOAD_FAST         'table'
-39	CALL_FUNCTION_1   None
-42	LOAD_CONST        'txn'
-45	LOAD_FAST         'txn'
-48	CALL_FUNCTION_257 None
-51	POP_TOP           None
+            cur.close()
+            tablelist = pickle.loads(getattr(self.db, 'get_bytes', self.db.get)(_table_names_key, txn=txn, flags=db.DB_RMW))
+            try:
+                tablelist.remove(table)
+            except ValueError:
+                pass
 
-52	LOAD_FAST         'self'
-55	LOAD_ATTR         'db'
-58	LOAD_ATTR         'cursor'
-61	LOAD_FAST         'txn'
-64	CALL_FUNCTION_1   None
-67	STORE_FAST        'cur'
+            self.db.delete(_table_names_key, txn=txn)
+            getattr(self.db, 'put_bytes', self.db.put)(_table_names_key, pickle.dumps(tablelist, 1), txn=txn)
+            txn.commit()
+            txn = None
+            if table in self.__tablecolumns:
+                del self.__tablecolumns[table]
+        except db.DBError as dberror:
+            if txn:
+                txn.abort()
+            raise TableDBError(dberror.args[1])
 
-70	LOAD_GLOBAL       '_search_all_data_key'
-73	LOAD_FAST         'table'
-76	CALL_FUNCTION_1   None
-79	STORE_FAST        'table_key'
-
-82	SETUP_LOOP        '174'
-
-85	SETUP_EXCEPT      '113'
-
-88	LOAD_FAST         'cur'
-91	LOAD_ATTR         'set_range'
-94	LOAD_FAST         'table_key'
-97	CALL_FUNCTION_1   None
-100	UNPACK_SEQUENCE_2 None
-103	STORE_FAST        'key'
-106	STORE_FAST        'data'
-109	POP_BLOCK         None
-110	JUMP_FORWARD      '134'
-113_0	COME_FROM         '85'
-
-113	DUP_TOP           None
-114	LOAD_GLOBAL       'db'
-117	LOAD_ATTR         'DBNotFoundError'
-120	COMPARE_OP        'exception match'
-123	POP_JUMP_IF_FALSE '133'
-126	POP_TOP           None
-127	POP_TOP           None
-128	POP_TOP           None
-
-129	BREAK_LOOP        None
-130	JUMP_FORWARD      '134'
-133	END_FINALLY       None
-134_0	COME_FROM         '110'
-134_1	COME_FROM         '133'
-
-134	LOAD_FAST         'key'
-137	LOAD_GLOBAL       'len'
-140	LOAD_FAST         'table_key'
-143	CALL_FUNCTION_1   None
-146	SLICE+2           None
-147	LOAD_FAST         'table_key'
-150	COMPARE_OP        '!='
-153	POP_JUMP_IF_FALSE '160'
-
-156	BREAK_LOOP        None
-157	JUMP_FORWARD      '160'
-160_0	COME_FROM         '157'
-
-160	LOAD_FAST         'cur'
-163	LOAD_ATTR         'delete'
-166	CALL_FUNCTION_0   None
-169	POP_TOP           None
-170	JUMP_BACK         '85'
-173	POP_BLOCK         None
-174_0	COME_FROM         '82'
-
-174	LOAD_GLOBAL       '_search_rowid_key'
-177	LOAD_FAST         'table'
-180	CALL_FUNCTION_1   None
-183	STORE_FAST        'table_key'
-
-186	SETUP_LOOP        '278'
-
-189	SETUP_EXCEPT      '217'
-
-192	LOAD_FAST         'cur'
-195	LOAD_ATTR         'set_range'
-198	LOAD_FAST         'table_key'
-201	CALL_FUNCTION_1   None
-204	UNPACK_SEQUENCE_2 None
-207	STORE_FAST        'key'
-210	STORE_FAST        'data'
-213	POP_BLOCK         None
-214	JUMP_FORWARD      '238'
-217_0	COME_FROM         '189'
-
-217	DUP_TOP           None
-218	LOAD_GLOBAL       'db'
-221	LOAD_ATTR         'DBNotFoundError'
-224	COMPARE_OP        'exception match'
-227	POP_JUMP_IF_FALSE '237'
-230	POP_TOP           None
-231	POP_TOP           None
-232	POP_TOP           None
-
-233	BREAK_LOOP        None
-234	JUMP_FORWARD      '238'
-237	END_FINALLY       None
-238_0	COME_FROM         '214'
-238_1	COME_FROM         '237'
-
-238	LOAD_FAST         'key'
-241	LOAD_GLOBAL       'len'
-244	LOAD_FAST         'table_key'
-247	CALL_FUNCTION_1   None
-250	SLICE+2           None
-251	LOAD_FAST         'table_key'
-254	COMPARE_OP        '!='
-257	POP_JUMP_IF_FALSE '264'
-
-260	BREAK_LOOP        None
-261	JUMP_FORWARD      '264'
-264_0	COME_FROM         '261'
-
-264	LOAD_FAST         'cur'
-267	LOAD_ATTR         'delete'
-270	CALL_FUNCTION_0   None
-273	POP_TOP           None
-274	JUMP_BACK         '189'
-277	POP_BLOCK         None
-278_0	COME_FROM         '186'
-
-278	LOAD_FAST         'cur'
-281	LOAD_ATTR         'close'
-284	CALL_FUNCTION_0   None
-287	POP_TOP           None
-
-288	LOAD_GLOBAL       'pickle'
-291	LOAD_ATTR         'loads'
-
-294	LOAD_GLOBAL       'getattr'
-297	LOAD_FAST         'self'
-300	LOAD_ATTR         'db'
-303	LOAD_CONST        'get_bytes'
-306	LOAD_FAST         'self'
-309	LOAD_ATTR         'db'
-312	LOAD_ATTR         'get'
-315	CALL_FUNCTION_3   None
-318	LOAD_GLOBAL       '_table_names_key'
-321	LOAD_CONST        'txn'
-
-324	LOAD_FAST         'txn'
-327	LOAD_CONST        'flags'
-330	LOAD_GLOBAL       'db'
-333	LOAD_ATTR         'DB_RMW'
-336	CALL_FUNCTION_513 None
-339	CALL_FUNCTION_1   None
-342	STORE_FAST        'tablelist'
-
-345	SETUP_EXCEPT      '365'
-
-348	LOAD_FAST         'tablelist'
-351	LOAD_ATTR         'remove'
-354	LOAD_FAST         'table'
-357	CALL_FUNCTION_1   None
-360	POP_TOP           None
-361	POP_BLOCK         None
-362	JUMP_FORWARD      '382'
-365_0	COME_FROM         '345'
-
-365	DUP_TOP           None
-366	LOAD_GLOBAL       'ValueError'
-369	COMPARE_OP        'exception match'
-372	POP_JUMP_IF_FALSE '381'
-375	POP_TOP           None
-376	POP_TOP           None
-377	POP_TOP           None
-
-378	JUMP_FORWARD      '382'
-381	END_FINALLY       None
-382_0	COME_FROM         '362'
-382_1	COME_FROM         '381'
-
-382	LOAD_FAST         'self'
-385	LOAD_ATTR         'db'
-388	LOAD_ATTR         'delete'
-391	LOAD_GLOBAL       '_table_names_key'
-394	LOAD_CONST        'txn'
-397	LOAD_FAST         'txn'
-400	CALL_FUNCTION_257 None
-403	POP_TOP           None
-
-404	LOAD_GLOBAL       'getattr'
-407	LOAD_FAST         'self'
-410	LOAD_ATTR         'db'
-413	LOAD_CONST        'put_bytes'
-416	LOAD_FAST         'self'
-419	LOAD_ATTR         'db'
-422	LOAD_ATTR         'put'
-425	CALL_FUNCTION_3   None
-428	LOAD_GLOBAL       '_table_names_key'
-
-431	LOAD_GLOBAL       'pickle'
-434	LOAD_ATTR         'dumps'
-437	LOAD_FAST         'tablelist'
-440	LOAD_CONST        1
-443	CALL_FUNCTION_2   None
-446	LOAD_CONST        'txn'
-449	LOAD_FAST         'txn'
-452	CALL_FUNCTION_258 None
-455	POP_TOP           None
-
-456	LOAD_FAST         'txn'
-459	LOAD_ATTR         'commit'
-462	CALL_FUNCTION_0   None
-465	POP_TOP           None
-
-466	LOAD_CONST        None
-469	STORE_FAST        'txn'
-
-472	LOAD_FAST         'table'
-475	LOAD_FAST         'self'
-478	LOAD_ATTR         '__tablecolumns'
-481	COMPARE_OP        'in'
-484	POP_JUMP_IF_FALSE '500'
-
-487	LOAD_FAST         'self'
-490	LOAD_ATTR         '__tablecolumns'
-493	LOAD_FAST         'table'
-496	DELETE_SUBSCR     None
-497	JUMP_FORWARD      '500'
-500_0	COME_FROM         '497'
-500	POP_BLOCK         None
-501	JUMP_FORWARD      '564'
-504_0	COME_FROM         '6'
-
-504	DUP_TOP           None
-505	LOAD_GLOBAL       'db'
-508	LOAD_ATTR         'DBError'
-511	COMPARE_OP        'exception match'
-514	POP_JUMP_IF_FALSE '563'
-517	POP_TOP           None
-518	STORE_FAST        'dberror'
-521	POP_TOP           None
-
-522	LOAD_FAST         'txn'
-525	POP_JUMP_IF_FALSE '541'
-
-528	LOAD_FAST         'txn'
-531	LOAD_ATTR         'abort'
-534	CALL_FUNCTION_0   None
-537	POP_TOP           None
-538	JUMP_FORWARD      '541'
-541_0	COME_FROM         '538'
-
-541	LOAD_GLOBAL       'TableDBError'
-544	LOAD_FAST         'dberror'
-547	LOAD_ATTR         'args'
-550	LOAD_CONST        1
-553	BINARY_SUBSCR     None
-554	CALL_FUNCTION_1   None
-557	RAISE_VARARGS_1   None
-560	JUMP_FORWARD      '564'
-563	END_FINALLY       None
-564_0	COME_FROM         '501'
-564_1	COME_FROM         '563'
-564	LOAD_CONST        None
-567	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 173
+        return

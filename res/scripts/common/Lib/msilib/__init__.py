@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/msilib/__init__.py
 from _msi import *
 import glob
@@ -80,7 +81,7 @@ class _Unspecified:
     pass
 
 
-def change_sequence(seq, action, seqno = _Unspecified, cond = _Unspecified):
+def change_sequence(seq, action, seqno=_Unspecified, cond=_Unspecified):
     for i in range(len(seq)):
         if seq[i][0] == action:
             if cond is _Unspecified:
@@ -102,14 +103,13 @@ def add_data(db, table, values):
             field = value[i]
             if isinstance(field, (int, long)):
                 r.SetInteger(i + 1, field)
-            elif isinstance(field, basestring):
+            if isinstance(field, basestring):
                 r.SetString(i + 1, field)
-            elif field is None:
+            if field is None:
                 pass
-            elif isinstance(field, Binary):
+            if isinstance(field, Binary):
                 r.SetStream(i + 1, field.name)
-            else:
-                raise TypeError, 'Unsupported type %s' % field.__class__.__name__
+            raise TypeError, 'Unsupported type %s' % field.__class__.__name__
 
         try:
             v.Modify(MSIMODIFY_INSERT, r)
@@ -230,7 +230,7 @@ _directories = set()
 
 class Directory:
 
-    def __init__(self, db, cab, basedir, physical, _logical, default, componentflags = None):
+    def __init__(self, db, cab, basedir, physical, _logical, default, componentflags=None):
         index = 1
         _logical = make_id(_logical)
         logical = _logical
@@ -258,7 +258,7 @@ class Directory:
         add_data(db, 'Directory', [(logical, blogical, default)])
         return
 
-    def start_component(self, component = None, feature = None, flags = None, keyfile = None, uuid = None):
+    def start_component(self, component=None, feature=None, flags=None, keyfile=None, uuid=None):
         if flags is None:
             flags = self.componentflags
         if uuid is None:
@@ -286,222 +286,47 @@ class Directory:
         add_data(self.db, 'FeatureComponents', [(feature.id, component)])
         return
 
-    def make_short--- This code section failed: ---
+    def make_short(self, file):
+        oldfile = file
+        file = file.replace('+', '_')
+        file = ''.join((c for c in file if c not in ' "/\\[]:;=,'))
+        parts = file.split('.')
+        if len(parts) > 1:
+            prefix = ''.join(parts[:-1]).upper()
+            suffix = parts[-1].upper()
+            if not prefix:
+                prefix = suffix
+                suffix = None
+        else:
+            prefix = file.upper()
+            suffix = None
+        if len(parts) < 3 and len(prefix) <= 8 and file == oldfile and (not suffix or len(suffix) <= 3):
+            if suffix:
+                file = prefix + '.' + suffix
+            else:
+                file = prefix
+        else:
+            file = None
+        if file is None or file in self.short_names:
+            prefix = prefix[:6]
+            if suffix:
+                suffix = suffix[:3]
+            pos = 1
+            while 1:
+                if suffix:
+                    file = '%s~%d.%s' % (prefix, pos, suffix)
+                else:
+                    file = '%s~%d' % (prefix, pos)
+                if file not in self.short_names:
+                    break
+                pos += 1
+                if pos in (10, 100, 1000):
+                    prefix = prefix[:-1]
 
-0	LOAD_FAST         'file'
-3	STORE_FAST        'oldfile'
+        self.short_names.add(file)
+        return file
 
-6	LOAD_FAST         'file'
-9	LOAD_ATTR         'replace'
-12	LOAD_CONST        '+'
-15	LOAD_CONST        '_'
-18	CALL_FUNCTION_2   None
-21	STORE_FAST        'file'
-
-24	LOAD_CONST        ''
-27	LOAD_ATTR         'join'
-30	LOAD_GENEXPR      '<code_object <genexpr>>'
-33	MAKE_FUNCTION_0   None
-36	LOAD_FAST         'file'
-39	GET_ITER          None
-40	CALL_FUNCTION_1   None
-43	CALL_FUNCTION_1   None
-46	STORE_FAST        'file'
-
-49	LOAD_FAST         'file'
-52	LOAD_ATTR         'split'
-55	LOAD_CONST        '.'
-58	CALL_FUNCTION_1   None
-61	STORE_FAST        'parts'
-
-64	LOAD_GLOBAL       'len'
-67	LOAD_FAST         'parts'
-70	CALL_FUNCTION_1   None
-73	LOAD_CONST        1
-76	COMPARE_OP        '>'
-79	POP_JUMP_IF_FALSE '147'
-
-82	LOAD_CONST        ''
-85	LOAD_ATTR         'join'
-88	LOAD_FAST         'parts'
-91	LOAD_CONST        -1
-94	SLICE+2           None
-95	CALL_FUNCTION_1   None
-98	LOAD_ATTR         'upper'
-101	CALL_FUNCTION_0   None
-104	STORE_FAST        'prefix'
-
-107	LOAD_FAST         'parts'
-110	LOAD_CONST        -1
-113	BINARY_SUBSCR     None
-114	LOAD_ATTR         'upper'
-117	CALL_FUNCTION_0   None
-120	STORE_FAST        'suffix'
-
-123	LOAD_FAST         'prefix'
-126	POP_JUMP_IF_TRUE  '165'
-
-129	LOAD_FAST         'suffix'
-132	STORE_FAST        'prefix'
-
-135	LOAD_CONST        None
-138	STORE_FAST        'suffix'
-141	JUMP_ABSOLUTE     '165'
-144	JUMP_FORWARD      '165'
-
-147	LOAD_FAST         'file'
-150	LOAD_ATTR         'upper'
-153	CALL_FUNCTION_0   None
-156	STORE_FAST        'prefix'
-
-159	LOAD_CONST        None
-162	STORE_FAST        'suffix'
-165_0	COME_FROM         '144'
-
-165	LOAD_GLOBAL       'len'
-168	LOAD_FAST         'parts'
-171	CALL_FUNCTION_1   None
-174	LOAD_CONST        3
-177	COMPARE_OP        '<'
-180	POP_JUMP_IF_FALSE '270'
-183	LOAD_GLOBAL       'len'
-186	LOAD_FAST         'prefix'
-189	CALL_FUNCTION_1   None
-192	LOAD_CONST        8
-195	COMPARE_OP        '<='
-198	POP_JUMP_IF_FALSE '270'
-201	LOAD_FAST         'file'
-204	LOAD_FAST         'oldfile'
-207	COMPARE_OP        '=='
-210	POP_JUMP_IF_FALSE '270'
-
-213	LOAD_FAST         'suffix'
-216	UNARY_NOT         None
-217	POP_JUMP_IF_TRUE  '238'
-220	LOAD_GLOBAL       'len'
-223	LOAD_FAST         'suffix'
-226	CALL_FUNCTION_1   None
-229	LOAD_CONST        3
-232	COMPARE_OP        '<='
-235_0	COME_FROM         '180'
-235_1	COME_FROM         '198'
-235_2	COME_FROM         '210'
-235_3	COME_FROM         '217'
-235	POP_JUMP_IF_FALSE '270'
-
-238	LOAD_FAST         'suffix'
-241	POP_JUMP_IF_FALSE '261'
-
-244	LOAD_FAST         'prefix'
-247	LOAD_CONST        '.'
-250	BINARY_ADD        None
-251	LOAD_FAST         'suffix'
-254	BINARY_ADD        None
-255	STORE_FAST        'file'
-258	JUMP_ABSOLUTE     '276'
-
-261	LOAD_FAST         'prefix'
-264	STORE_FAST        'file'
-267	JUMP_FORWARD      '276'
-
-270	LOAD_CONST        None
-273	STORE_FAST        'file'
-276_0	COME_FROM         '267'
-
-276	LOAD_FAST         'file'
-279	LOAD_CONST        None
-282	COMPARE_OP        'is'
-285	POP_JUMP_IF_TRUE  '303'
-288	LOAD_FAST         'file'
-291	LOAD_FAST         'self'
-294	LOAD_ATTR         'short_names'
-297	COMPARE_OP        'in'
-300_0	COME_FROM         '285'
-300	POP_JUMP_IF_FALSE '446'
-
-303	LOAD_FAST         'prefix'
-306	LOAD_CONST        6
-309	SLICE+2           None
-310	STORE_FAST        'prefix'
-
-313	LOAD_FAST         'suffix'
-316	POP_JUMP_IF_FALSE '332'
-
-319	LOAD_FAST         'suffix'
-322	LOAD_CONST        3
-325	SLICE+2           None
-326	STORE_FAST        'suffix'
-329	JUMP_FORWARD      '332'
-332_0	COME_FROM         '329'
-
-332	LOAD_CONST        1
-335	STORE_FAST        'pos'
-
-338	SETUP_LOOP        '446'
-
-341	LOAD_FAST         'suffix'
-344	POP_JUMP_IF_FALSE '369'
-
-347	LOAD_CONST        '%s~%d.%s'
-350	LOAD_FAST         'prefix'
-353	LOAD_FAST         'pos'
-356	LOAD_FAST         'suffix'
-359	BUILD_TUPLE_3     None
-362	BINARY_MODULO     None
-363	STORE_FAST        'file'
-366	JUMP_FORWARD      '385'
-
-369	LOAD_CONST        '%s~%d'
-372	LOAD_FAST         'prefix'
-375	LOAD_FAST         'pos'
-378	BUILD_TUPLE_2     None
-381	BINARY_MODULO     None
-382	STORE_FAST        'file'
-385_0	COME_FROM         '366'
-
-385	LOAD_FAST         'file'
-388	LOAD_FAST         'self'
-391	LOAD_ATTR         'short_names'
-394	COMPARE_OP        'not in'
-397	POP_JUMP_IF_FALSE '404'
-400	BREAK_LOOP        None
-401	JUMP_FORWARD      '404'
-404_0	COME_FROM         '401'
-
-404	LOAD_FAST         'pos'
-407	LOAD_CONST        1
-410	INPLACE_ADD       None
-411	STORE_FAST        'pos'
-
-414	LOAD_FAST         'pos'
-417	LOAD_CONST        (10, 100, 1000)
-420	COMPARE_OP        'in'
-423	POP_JUMP_IF_FALSE '341'
-
-426	LOAD_FAST         'prefix'
-429	LOAD_CONST        -1
-432	SLICE+2           None
-433	STORE_FAST        'prefix'
-436	JUMP_BACK         '341'
-439	JUMP_BACK         '341'
-442	POP_BLOCK         None
-443_0	COME_FROM         '338'
-443	JUMP_FORWARD      '446'
-446_0	COME_FROM         '443'
-
-446	LOAD_FAST         'self'
-449	LOAD_ATTR         'short_names'
-452	LOAD_ATTR         'add'
-455	LOAD_FAST         'file'
-458	CALL_FUNCTION_1   None
-461	POP_TOP           None
-
-462	LOAD_FAST         'file'
-465	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 442
-
-    def add_file(self, file, src = None, version = None, language = None):
+    def add_file(self, file, src=None, version=None, language=None):
         if not self.component:
             self.start_component(self.logical, current_feature, 0)
         if not src:
@@ -538,7 +363,7 @@ Syntax error at or near `POP_BLOCK' token at offset 442
               2)])
         return logical
 
-    def glob(self, pattern, exclude = None):
+    def glob(self, pattern, exclude=None):
         files = glob.glob1(self.absolute, pattern)
         for f in files:
             if exclude and f in exclude:
@@ -570,7 +395,7 @@ class Binary:
 
 class Feature:
 
-    def __init__(self, db, id, title, desc, display, level = 1, parent = None, directory = None, attributes = 0):
+    def __init__(self, db, id, title, desc, display, level=1, parent=None, directory=None, attributes=0):
         self.id = id
         if parent:
             parent = parent.id
@@ -594,7 +419,7 @@ class Control:
         self.dlg = dlg
         self.name = name
 
-    def event(self, event, argument, condition = '1', ordering = None):
+    def event(self, event, argument, condition='1', ordering=None):
         add_data(self.dlg.db, 'ControlEvent', [(self.dlg.name,
           self.name,
           event,
@@ -623,7 +448,7 @@ class RadioButtonGroup(Control):
         self.property = property
         self.index = 1
 
-    def add(self, name, x, y, w, h, text, value = None):
+    def add(self, name, x, y, w, h, text, value=None):
         if value is None:
             value = name
         add_data(self.dlg.db, 'RadioButton', [(self.property,

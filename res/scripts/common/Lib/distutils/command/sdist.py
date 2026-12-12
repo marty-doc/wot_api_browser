@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/distutils/command/sdist.py
 __revision__ = '$Id$'
 import os
@@ -146,10 +147,9 @@ class sdist(Command):
 
                 if not got_it:
                     self.warn('standard file not found: should have one of ' + string.join(alts, ', '))
-            elif os.path.exists(fn):
+            if os.path.exists(fn):
                 self.filelist.append(fn)
-            else:
-                self.warn("standard file '%s' not found" % fn)
+            self.warn("standard file '%s' not found" % fn)
 
         optional = ['test/test*.py', 'setup.cfg']
         for pattern in optional:
@@ -170,12 +170,11 @@ class sdist(Command):
                     item = convert_path(item)
                     if os.path.isfile(item):
                         self.filelist.append(item)
-                else:
-                    dirname, filenames = item
-                    for f in filenames:
-                        f = convert_path(f)
-                        if os.path.isfile(f):
-                            self.filelist.append(f)
+                dirname, filenames = item
+                for f in filenames:
+                    f = convert_path(f)
+                    if os.path.isfile(f):
+                        self.filelist.append(f)
 
         if self.distribution.has_ext_modules():
             build_ext = self.get_finalized_command('build_ext')
@@ -187,113 +186,23 @@ class sdist(Command):
             build_scripts = self.get_finalized_command('build_scripts')
             self.filelist.extend(build_scripts.get_source_files())
 
-    def read_template--- This code section failed: ---
+    def read_template(self):
+        log.info("reading manifest template '%s'", self.template)
+        template = TextFile(self.template, strip_comments=1, skip_blanks=1, join_lines=1, lstrip_ws=1, rstrip_ws=1, collapse_join=1)
+        try:
+            while 1:
+                line = template.readline()
+                if line is None:
+                    break
+                try:
+                    self.filelist.process_template_line(line)
+                except (DistutilsTemplateError, ValueError) as msg:
+                    self.warn('%s, line %d: %s' % (template.filename, template.current_line, msg))
 
-0	LOAD_GLOBAL       'log'
-3	LOAD_ATTR         'info'
-6	LOAD_CONST        "reading manifest template '%s'"
-9	LOAD_FAST         'self'
-12	LOAD_ATTR         'template'
-15	CALL_FUNCTION_2   None
-18	POP_TOP           None
+        finally:
+            template.close()
 
-19	LOAD_GLOBAL       'TextFile'
-22	LOAD_FAST         'self'
-25	LOAD_ATTR         'template'
-28	LOAD_CONST        'strip_comments'
-
-31	LOAD_CONST        1
-34	LOAD_CONST        'skip_blanks'
-
-37	LOAD_CONST        1
-40	LOAD_CONST        'join_lines'
-
-43	LOAD_CONST        1
-46	LOAD_CONST        'lstrip_ws'
-
-49	LOAD_CONST        1
-52	LOAD_CONST        'rstrip_ws'
-
-55	LOAD_CONST        1
-58	LOAD_CONST        'collapse_join'
-
-61	LOAD_CONST        1
-64	CALL_FUNCTION_1537 None
-67	STORE_FAST        'template'
-
-70	SETUP_FINALLY     '192'
-
-73	SETUP_LOOP        '188'
-
-76	LOAD_FAST         'template'
-79	LOAD_ATTR         'readline'
-82	CALL_FUNCTION_0   None
-85	STORE_FAST        'line'
-
-88	LOAD_FAST         'line'
-91	LOAD_CONST        None
-94	COMPARE_OP        'is'
-97	POP_JUMP_IF_FALSE '104'
-
-100	BREAK_LOOP        None
-101	JUMP_FORWARD      '104'
-104_0	COME_FROM         '101'
-
-104	SETUP_EXCEPT      '127'
-
-107	LOAD_FAST         'self'
-110	LOAD_ATTR         'filelist'
-113	LOAD_ATTR         'process_template_line'
-116	LOAD_FAST         'line'
-119	CALL_FUNCTION_1   None
-122	POP_TOP           None
-123	POP_BLOCK         None
-124	JUMP_BACK         '76'
-127_0	COME_FROM         '104'
-
-127	DUP_TOP           None
-128	LOAD_GLOBAL       'DistutilsTemplateError'
-131	LOAD_GLOBAL       'ValueError'
-134	BUILD_TUPLE_2     None
-137	COMPARE_OP        'exception match'
-140	POP_JUMP_IF_FALSE '183'
-143	POP_TOP           None
-144	STORE_FAST        'msg'
-147	POP_TOP           None
-
-148	LOAD_FAST         'self'
-151	LOAD_ATTR         'warn'
-154	LOAD_CONST        '%s, line %d: %s'
-157	LOAD_FAST         'template'
-160	LOAD_ATTR         'filename'
-
-163	LOAD_FAST         'template'
-166	LOAD_ATTR         'current_line'
-
-169	LOAD_FAST         'msg'
-172	BUILD_TUPLE_3     None
-175	BINARY_MODULO     None
-176	CALL_FUNCTION_1   None
-179	POP_TOP           None
-180	JUMP_BACK         '76'
-183	END_FINALLY       None
-184_0	COME_FROM         '183'
-184	JUMP_BACK         '76'
-187	POP_BLOCK         None
-188_0	COME_FROM         '73'
-188	POP_BLOCK         None
-189	LOAD_CONST        None
-192_0	COME_FROM         '70'
-
-192	LOAD_FAST         'template'
-195	LOAD_ATTR         'close'
-198	CALL_FUNCTION_0   None
-201	POP_TOP           None
-202	END_FINALLY       None
-203	LOAD_CONST        None
-206	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 187
+        return
 
     def prune_file_list(self):
         build = self.get_finalized_command('build')
@@ -361,9 +270,8 @@ Syntax error at or near `POP_BLOCK' token at offset 187
         for file in files:
             if not os.path.isfile(file):
                 log.warn("'%s' not a regular file -- skipping" % file)
-            else:
-                dest = os.path.join(base_dir, file)
-                self.copy_file(file, dest, link=link)
+            dest = os.path.join(base_dir, file)
+            self.copy_file(file, dest, link=link)
 
         self.distribution.metadata.write_pkg_info(base_dir)
         return

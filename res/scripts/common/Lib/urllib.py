@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/urllib.py
 import string
 import socket
@@ -53,7 +54,7 @@ else:
 
 _urlopener = None
 
-def urlopen(url, data = None, proxies = None, context = None):
+def urlopen(url, data=None, proxies=None, context=None):
     global _urlopener
     from warnings import warnpy3k
     warnpy3k('urllib.urlopen() has been removed in Python 3.0 in favor of urllib2.urlopen()', stacklevel=2)
@@ -71,7 +72,7 @@ def urlopen(url, data = None, proxies = None, context = None):
         return
 
 
-def urlretrieve(url, filename = None, reporthook = None, data = None, context = None):
+def urlretrieve(url, filename=None, reporthook=None, data=None, context=None):
     global _urlopener
     if context is not None:
         opener = FancyURLopener(context=context)
@@ -109,7 +110,7 @@ class URLopener():
     __tempfiles = None
     version = 'Python-urllib/%s' % __version__
 
-    def __init__(self, proxies = None, context = None, **x509):
+    def __init__(self, proxies=None, context=None, **x509):
         if proxies is None:
             proxies = getproxies()
         self.proxies = proxies
@@ -144,7 +145,7 @@ class URLopener():
     def addheader(self, *args):
         self.addheaders.append(args)
 
-    def open(self, fullurl, data = None):
+    def open(self, fullurl, data=None):
         fullurl = unwrap(toBytes(fullurl))
         fullurl = quote(fullurl, safe="%/:=&?~#+!$,;'@()*[]|")
         if self.tempcache and fullurl in self.tempcache:
@@ -179,359 +180,77 @@ class URLopener():
 
             return
 
-    def open_unknown(self, fullurl, data = None):
+    def open_unknown(self, fullurl, data=None):
         type, url = splittype(fullurl)
         raise IOError, ('url error', 'unknown url type', type)
 
-    def open_unknown_proxy(self, proxy, fullurl, data = None):
+    def open_unknown_proxy(self, proxy, fullurl, data=None):
         type, url = splittype(fullurl)
         raise IOError, ('url error', 'invalid proxy for %s' % type, proxy)
 
-    def retrieve--- This code section failed: ---
+    def retrieve(self, url, filename=None, reporthook=None, data=None):
+        url = unwrap(toBytes(url))
+        if self.tempcache and url in self.tempcache:
+            return self.tempcache[url]
+        else:
+            type, url1 = splittype(url)
+            if filename is None and (not type or type == 'file'):
+                try:
+                    fp = self.open_local_file(url1)
+                    hdrs = fp.info()
+                    fp.close()
+                    return (url2pathname(splithost(url1)[1]), hdrs)
+                except IOError:
+                    pass
 
-0	LOAD_GLOBAL       'unwrap'
-3	LOAD_GLOBAL       'toBytes'
-6	LOAD_FAST         'url'
-9	CALL_FUNCTION_1   None
-12	CALL_FUNCTION_1   None
-15	STORE_FAST        'url'
+            fp = self.open(url, data)
+            try:
+                headers = fp.info()
+                if filename:
+                    tfp = open(filename, 'wb')
+                else:
+                    import tempfile
+                    garbage, path = splittype(url)
+                    garbage, path = splithost(path or '')
+                    path, garbage = splitquery(path or '')
+                    path, garbage = splitattr(path or '')
+                    suffix = os.path.splitext(path)[1]
+                    fd, filename = tempfile.mkstemp(suffix)
+                    self.__tempfiles.append(filename)
+                    tfp = os.fdopen(fd, 'wb')
+                try:
+                    result = (filename, headers)
+                    if self.tempcache is not None:
+                        self.tempcache[url] = result
+                    bs = 8192
+                    size = -1
+                    read = 0
+                    blocknum = 0
+                    if 'content-length' in headers:
+                        size = int(headers['Content-Length'])
+                    if reporthook:
+                        reporthook(blocknum, bs, size)
+                    while 1:
+                        block = fp.read(bs)
+                        if block == '':
+                            break
+                        read += len(block)
+                        tfp.write(block)
+                        blocknum += 1
+                        if reporthook:
+                            reporthook(blocknum, bs, size)
 
-18	LOAD_FAST         'self'
-21	LOAD_ATTR         'tempcache'
-24	POP_JUMP_IF_FALSE '53'
-27	LOAD_FAST         'url'
-30	LOAD_FAST         'self'
-33	LOAD_ATTR         'tempcache'
-36	COMPARE_OP        'in'
-39_0	COME_FROM         '24'
-39	POP_JUMP_IF_FALSE '53'
+                finally:
+                    tfp.close()
 
-42	LOAD_FAST         'self'
-45	LOAD_ATTR         'tempcache'
-48	LOAD_FAST         'url'
-51	BINARY_SUBSCR     None
-52	RETURN_END_IF     None
+            finally:
+                fp.close()
 
-53	LOAD_GLOBAL       'splittype'
-56	LOAD_FAST         'url'
-59	CALL_FUNCTION_1   None
-62	UNPACK_SEQUENCE_2 None
-65	STORE_FAST        'type'
-68	STORE_FAST        'url1'
+            if size >= 0 and read < size:
+                raise ContentTooShortError('retrieval incomplete: got only %i out of %i bytes' % (read, size), result)
+            return result
 
-71	LOAD_FAST         'filename'
-74	LOAD_CONST        None
-77	COMPARE_OP        'is'
-80	POP_JUMP_IF_FALSE '192'
-83	LOAD_FAST         'type'
-86	UNARY_NOT         None
-87	POP_JUMP_IF_TRUE  '102'
-90	LOAD_FAST         'type'
-93	LOAD_CONST        'file'
-96	COMPARE_OP        '=='
-99_0	COME_FROM         '80'
-99_1	COME_FROM         '87'
-99	POP_JUMP_IF_FALSE '192'
-
-102	SETUP_EXCEPT      '172'
-
-105	LOAD_FAST         'self'
-108	LOAD_ATTR         'open_local_file'
-111	LOAD_FAST         'url1'
-114	CALL_FUNCTION_1   None
-117	STORE_FAST        'fp'
-
-120	LOAD_FAST         'fp'
-123	LOAD_ATTR         'info'
-126	CALL_FUNCTION_0   None
-129	STORE_FAST        'hdrs'
-
-132	LOAD_FAST         'fp'
-135	LOAD_ATTR         'close'
-138	CALL_FUNCTION_0   None
-141	POP_TOP           None
-
-142	LOAD_GLOBAL       'url2pathname'
-145	LOAD_GLOBAL       'splithost'
-148	LOAD_FAST         'url1'
-151	CALL_FUNCTION_1   None
-154	LOAD_CONST        1
-157	BINARY_SUBSCR     None
-158	CALL_FUNCTION_1   None
-161	LOAD_FAST         'hdrs'
-164	BUILD_TUPLE_2     None
-167	RETURN_VALUE      None
-168	POP_BLOCK         None
-169	JUMP_ABSOLUTE     '192'
-172_0	COME_FROM         '102'
-
-172	DUP_TOP           None
-173	LOAD_GLOBAL       'IOError'
-176	COMPARE_OP        'exception match'
-179	POP_JUMP_IF_FALSE '188'
-182	POP_TOP           None
-183	POP_TOP           None
-184	POP_TOP           None
-
-185	JUMP_ABSOLUTE     '192'
-188	END_FINALLY       None
-189_0	COME_FROM         '188'
-189	JUMP_FORWARD      '192'
-192_0	COME_FROM         '189'
-
-192	LOAD_FAST         'self'
-195	LOAD_ATTR         'open'
-198	LOAD_FAST         'url'
-201	LOAD_FAST         'data'
-204	CALL_FUNCTION_2   None
-207	STORE_FAST        'fp'
-
-210	SETUP_FINALLY     '675'
-
-213	LOAD_FAST         'fp'
-216	LOAD_ATTR         'info'
-219	CALL_FUNCTION_0   None
-222	STORE_FAST        'headers'
-
-225	LOAD_FAST         'filename'
-228	POP_JUMP_IF_FALSE '249'
-
-231	LOAD_GLOBAL       'open'
-234	LOAD_FAST         'filename'
-237	LOAD_CONST        'wb'
-240	CALL_FUNCTION_2   None
-243	STORE_FAST        'tfp'
-246	JUMP_FORWARD      '428'
-
-249	LOAD_CONST        -1
-252	LOAD_CONST        None
-255	IMPORT_NAME       'tempfile'
-258	STORE_FAST        'tempfile'
-
-261	LOAD_GLOBAL       'splittype'
-264	LOAD_FAST         'url'
-267	CALL_FUNCTION_1   None
-270	UNPACK_SEQUENCE_2 None
-273	STORE_FAST        'garbage'
-276	STORE_FAST        'path'
-
-279	LOAD_GLOBAL       'splithost'
-282	LOAD_FAST         'path'
-285	JUMP_IF_TRUE_OR_POP '291'
-288	LOAD_CONST        ''
-291_0	COME_FROM         '285'
-291	CALL_FUNCTION_1   None
-294	UNPACK_SEQUENCE_2 None
-297	STORE_FAST        'garbage'
-300	STORE_FAST        'path'
-
-303	LOAD_GLOBAL       'splitquery'
-306	LOAD_FAST         'path'
-309	JUMP_IF_TRUE_OR_POP '315'
-312	LOAD_CONST        ''
-315_0	COME_FROM         '309'
-315	CALL_FUNCTION_1   None
-318	UNPACK_SEQUENCE_2 None
-321	STORE_FAST        'path'
-324	STORE_FAST        'garbage'
-
-327	LOAD_GLOBAL       'splitattr'
-330	LOAD_FAST         'path'
-333	JUMP_IF_TRUE_OR_POP '339'
-336	LOAD_CONST        ''
-339_0	COME_FROM         '333'
-339	CALL_FUNCTION_1   None
-342	UNPACK_SEQUENCE_2 None
-345	STORE_FAST        'path'
-348	STORE_FAST        'garbage'
-
-351	LOAD_GLOBAL       'os'
-354	LOAD_ATTR         'path'
-357	LOAD_ATTR         'splitext'
-360	LOAD_FAST         'path'
-363	CALL_FUNCTION_1   None
-366	LOAD_CONST        1
-369	BINARY_SUBSCR     None
-370	STORE_FAST        'suffix'
-
-373	LOAD_FAST         'tempfile'
-376	LOAD_ATTR         'mkstemp'
-379	LOAD_FAST         'suffix'
-382	CALL_FUNCTION_1   None
-385	UNPACK_SEQUENCE_2 None
-388	STORE_FAST        'fd'
-391	STORE_FAST        'filename'
-
-394	LOAD_FAST         'self'
-397	LOAD_ATTR         '__tempfiles'
-400	LOAD_ATTR         'append'
-403	LOAD_FAST         'filename'
-406	CALL_FUNCTION_1   None
-409	POP_TOP           None
-
-410	LOAD_GLOBAL       'os'
-413	LOAD_ATTR         'fdopen'
-416	LOAD_FAST         'fd'
-419	LOAD_CONST        'wb'
-422	CALL_FUNCTION_2   None
-425	STORE_FAST        'tfp'
-428_0	COME_FROM         '246'
-
-428	SETUP_FINALLY     '660'
-
-431	LOAD_FAST         'filename'
-434	LOAD_FAST         'headers'
-437	BUILD_TUPLE_2     None
-440	STORE_FAST        'result'
-
-443	LOAD_FAST         'self'
-446	LOAD_ATTR         'tempcache'
-449	LOAD_CONST        None
-452	COMPARE_OP        'is not'
-455	POP_JUMP_IF_FALSE '474'
-
-458	LOAD_FAST         'result'
-461	LOAD_FAST         'self'
-464	LOAD_ATTR         'tempcache'
-467	LOAD_FAST         'url'
-470	STORE_SUBSCR      None
-471	JUMP_FORWARD      '474'
-474_0	COME_FROM         '471'
-
-474	LOAD_CONST        8192
-477	STORE_FAST        'bs'
-
-480	LOAD_CONST        -1
-483	STORE_FAST        'size'
-
-486	LOAD_CONST        0
-489	STORE_FAST        'read'
-
-492	LOAD_CONST        0
-495	STORE_FAST        'blocknum'
-
-498	LOAD_CONST        'content-length'
-501	LOAD_FAST         'headers'
-504	COMPARE_OP        'in'
-507	POP_JUMP_IF_FALSE '529'
-
-510	LOAD_GLOBAL       'int'
-513	LOAD_FAST         'headers'
-516	LOAD_CONST        'Content-Length'
-519	BINARY_SUBSCR     None
-520	CALL_FUNCTION_1   None
-523	STORE_FAST        'size'
-526	JUMP_FORWARD      '529'
-529_0	COME_FROM         '526'
-
-529	LOAD_FAST         'reporthook'
-532	POP_JUMP_IF_FALSE '554'
-
-535	LOAD_FAST         'reporthook'
-538	LOAD_FAST         'blocknum'
-541	LOAD_FAST         'bs'
-544	LOAD_FAST         'size'
-547	CALL_FUNCTION_3   None
-550	POP_TOP           None
-551	JUMP_FORWARD      '554'
-554_0	COME_FROM         '551'
-
-554	SETUP_LOOP        '656'
-
-557	LOAD_FAST         'fp'
-560	LOAD_ATTR         'read'
-563	LOAD_FAST         'bs'
-566	CALL_FUNCTION_1   None
-569	STORE_FAST        'block'
-
-572	LOAD_FAST         'block'
-575	LOAD_CONST        ''
-578	COMPARE_OP        '=='
-581	POP_JUMP_IF_FALSE '588'
-
-584	BREAK_LOOP        None
-585	JUMP_FORWARD      '588'
-588_0	COME_FROM         '585'
-
-588	LOAD_FAST         'read'
-591	LOAD_GLOBAL       'len'
-594	LOAD_FAST         'block'
-597	CALL_FUNCTION_1   None
-600	INPLACE_ADD       None
-601	STORE_FAST        'read'
-
-604	LOAD_FAST         'tfp'
-607	LOAD_ATTR         'write'
-610	LOAD_FAST         'block'
-613	CALL_FUNCTION_1   None
-616	POP_TOP           None
-
-617	LOAD_FAST         'blocknum'
-620	LOAD_CONST        1
-623	INPLACE_ADD       None
-624	STORE_FAST        'blocknum'
-
-627	LOAD_FAST         'reporthook'
-630	POP_JUMP_IF_FALSE '557'
-
-633	LOAD_FAST         'reporthook'
-636	LOAD_FAST         'blocknum'
-639	LOAD_FAST         'bs'
-642	LOAD_FAST         'size'
-645	CALL_FUNCTION_3   None
-648	POP_TOP           None
-649	JUMP_BACK         '557'
-652	JUMP_BACK         '557'
-655	POP_BLOCK         None
-656_0	COME_FROM         '554'
-656	POP_BLOCK         None
-657	LOAD_CONST        None
-660_0	COME_FROM         '428'
-
-660	LOAD_FAST         'tfp'
-663	LOAD_ATTR         'close'
-666	CALL_FUNCTION_0   None
-669	POP_TOP           None
-670	END_FINALLY       None
-671	POP_BLOCK         None
-672	LOAD_CONST        None
-675_0	COME_FROM         '210'
-
-675	LOAD_FAST         'fp'
-678	LOAD_ATTR         'close'
-681	CALL_FUNCTION_0   None
-684	POP_TOP           None
-685	END_FINALLY       None
-
-686	LOAD_FAST         'size'
-689	LOAD_CONST        0
-692	COMPARE_OP        '>='
-695	POP_JUMP_IF_FALSE '738'
-698	LOAD_FAST         'read'
-701	LOAD_FAST         'size'
-704	COMPARE_OP        '<'
-707_0	COME_FROM         '695'
-707	POP_JUMP_IF_FALSE '738'
-
-710	LOAD_GLOBAL       'ContentTooShortError'
-713	LOAD_CONST        'retrieval incomplete: got only %i out of %i bytes'
-
-716	LOAD_FAST         'read'
-719	LOAD_FAST         'size'
-722	BUILD_TUPLE_2     None
-725	BINARY_MODULO     None
-726	LOAD_FAST         'result'
-729	CALL_FUNCTION_2   None
-732	RAISE_VARARGS_1   None
-735	JUMP_FORWARD      '738'
-738_0	COME_FROM         '735'
-
-738	LOAD_FAST         'result'
-741	RETURN_VALUE      None
-
-Syntax error at or near `POP_BLOCK' token at offset 655
-
-    def open_http(self, url, data = None):
+    def open_http(self, url, data=None):
         import httplib
         user_passwd = None
         proxy_passwd = None
@@ -600,7 +319,7 @@ Syntax error at or near `POP_BLOCK' token at offset 655
             return self.http_error(url, fp, errcode, errmsg, headers, data)
             return
 
-    def http_error(self, url, fp, errcode, errmsg, headers, data = None):
+    def http_error(self, url, fp, errcode, errmsg, headers, data=None):
         name = 'http_error_%d' % errcode
         if hasattr(self, name):
             method = getattr(self, name)
@@ -621,7 +340,7 @@ Syntax error at or near `POP_BLOCK' token at offset 655
 
     if _have_ssl:
 
-        def open_https(self, url, data = None):
+        def open_https(self, url, data=None):
             import httplib
             user_passwd = None
             proxy_passwd = None
@@ -801,7 +520,7 @@ Syntax error at or near `POP_BLOCK' token at offset 655
 
         return
 
-    def open_data(self, url, data = None):
+    def open_data(self, url, data=None):
         if not isinstance(url, str):
             raise IOError, ('data error', 'proxy support for data protocol currently not implemented')
         import mimetools
@@ -850,7 +569,7 @@ class FancyURLopener(URLopener):
     def http_error_default(self, url, fp, errcode, errmsg, headers):
         return addinfourl(fp, headers, 'http:' + url, errcode)
 
-    def http_error_302(self, url, fp, errcode, errmsg, headers, data = None):
+    def http_error_302(self, url, fp, errcode, errmsg, headers, data=None):
         self.tries += 1
         try:
             if self.maxtries and self.tries >= self.maxtries:
@@ -878,20 +597,20 @@ class FancyURLopener(URLopener):
             raise IOError('redirect error', errcode, errmsg + " - Redirection to url '%s' is not allowed" % newurl, headers)
         return self.open(newurl)
 
-    def http_error_301(self, url, fp, errcode, errmsg, headers, data = None):
+    def http_error_301(self, url, fp, errcode, errmsg, headers, data=None):
         return self.http_error_302(url, fp, errcode, errmsg, headers, data)
 
-    def http_error_303(self, url, fp, errcode, errmsg, headers, data = None):
+    def http_error_303(self, url, fp, errcode, errmsg, headers, data=None):
         return self.http_error_302(url, fp, errcode, errmsg, headers, data)
 
-    def http_error_307(self, url, fp, errcode, errmsg, headers, data = None):
+    def http_error_307(self, url, fp, errcode, errmsg, headers, data=None):
         if data is None:
             return self.http_error_302(url, fp, errcode, errmsg, headers, data)
         else:
             return self.http_error_default(url, fp, errcode, errmsg, headers)
             return
 
-    def http_error_401(self, url, fp, errcode, errmsg, headers, data = None):
+    def http_error_401(self, url, fp, errcode, errmsg, headers, data=None):
         if 'www-authenticate' not in headers:
             URLopener.http_error_default(self, url, fp, errcode, errmsg, headers)
         stuff = headers['www-authenticate']
@@ -909,7 +628,7 @@ class FancyURLopener(URLopener):
             return getattr(self, name)(url, realm, data)
             return
 
-    def http_error_407(self, url, fp, errcode, errmsg, headers, data = None):
+    def http_error_407(self, url, fp, errcode, errmsg, headers, data=None):
         if 'proxy-authenticate' not in headers:
             URLopener.http_error_default(self, url, fp, errcode, errmsg, headers)
         stuff = headers['proxy-authenticate']
@@ -927,7 +646,7 @@ class FancyURLopener(URLopener):
             return getattr(self, name)(url, realm, data)
             return
 
-    def retry_proxy_http_basic_auth(self, url, realm, data = None):
+    def retry_proxy_http_basic_auth(self, url, realm, data=None):
         host, selector = splithost(url)
         newurl = 'http://' + host + selector
         proxy = self.proxies['http']
@@ -946,7 +665,7 @@ class FancyURLopener(URLopener):
             return self.open(newurl, data)
             return
 
-    def retry_proxy_https_basic_auth(self, url, realm, data = None):
+    def retry_proxy_https_basic_auth(self, url, realm, data=None):
         host, selector = splithost(url)
         newurl = 'https://' + host + selector
         proxy = self.proxies['https']
@@ -965,7 +684,7 @@ class FancyURLopener(URLopener):
             return self.open(newurl, data)
             return
 
-    def retry_http_basic_auth(self, url, realm, data = None):
+    def retry_http_basic_auth(self, url, realm, data=None):
         host, selector = splithost(url)
         i = host.find('@') + 1
         host = host[i:]
@@ -980,7 +699,7 @@ class FancyURLopener(URLopener):
             return self.open(newurl, data)
             return
 
-    def retry_https_basic_auth(self, url, realm, data = None):
+    def retry_https_basic_auth(self, url, realm, data=None):
         host, selector = splithost(url)
         i = host.find('@') + 1
         host = host[i:]
@@ -995,7 +714,7 @@ class FancyURLopener(URLopener):
             return self.open(newurl, data)
             return
 
-    def get_user_passwd(self, host, realm, clear_cache = 0):
+    def get_user_passwd(self, host, realm, clear_cache=0):
         key = realm + '@' + host.lower()
         if key in self.auth_cache:
             if clear_cache:
@@ -1070,7 +789,7 @@ def noheaders():
 
 class ftpwrapper():
 
-    def __init__(self, user, passwd, host, port, dirs, timeout = socket._GLOBAL_DEFAULT_TIMEOUT, persistent = True):
+    def __init__(self, user, passwd, host, port, dirs, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, persistent=True):
         self.user = user
         self.passwd = passwd
         self.host = host
@@ -1123,9 +842,11 @@ class ftpwrapper():
             if file:
                 pwd = self.ftp.pwd()
                 try:
-                    self.ftp.cwd(file)
-                except ftplib.error_perm as reason:
-                    raise IOError, ('ftp error', reason), sys.exc_info()[2]
+                    try:
+                        self.ftp.cwd(file)
+                    except ftplib.error_perm as reason:
+                        raise IOError, ('ftp error', reason), sys.exc_info()[2]
+
                 finally:
                     self.ftp.cwd(pwd)
 
@@ -1231,7 +952,7 @@ class addinfo(addbase):
 
 class addinfourl(addbase):
 
-    def __init__(self, fp, headers, url, code = None):
+    def __init__(self, fp, headers, url, code=None):
         addbase.__init__(self, fp)
         self.headers = headers
         self.url = url
@@ -1252,7 +973,7 @@ try:
 except NameError:
 
     def _is_unicode(x):
-        return 0
+        pass
 
 
 else:
@@ -1320,10 +1041,7 @@ def splituser(host):
         import re
         _userprog = re.compile('^(.*)@(.*)$')
     match = _userprog.match(host)
-    if match:
-        return match.group(1, 2)
-    else:
-        return (None, host)
+    return match.group(1, 2) if match else (None, host)
 
 
 _passwdprog = None
@@ -1334,10 +1052,7 @@ def splitpasswd(user):
         import re
         _passwdprog = re.compile('^([^:]*):(.*)$', re.S)
     match = _passwdprog.match(user)
-    if match:
-        return match.group(1, 2)
-    else:
-        return (user, None)
+    return match.group(1, 2) if match else (user, None)
 
 
 _portprog = None
@@ -1357,7 +1072,7 @@ def splitport(host):
 
 _nportprog = None
 
-def splitnport(host, defport = -1):
+def splitnport(host, defport=-1):
     global _nportprog
     if _nportprog is None:
         import re
@@ -1383,10 +1098,7 @@ def splitquery(url):
         import re
         _queryprog = re.compile('^(.*)\\?([^?]*)$')
     match = _queryprog.match(url)
-    if match:
-        return match.group(1, 2)
-    else:
-        return (url, None)
+    return match.group(1, 2) if match else (url, None)
 
 
 _tagprog = None
@@ -1397,10 +1109,7 @@ def splittag(url):
         import re
         _tagprog = re.compile('^(.*)#([^#]*)$')
     match = _tagprog.match(url)
-    if match:
-        return match.group(1, 2)
-    else:
-        return (url, None)
+    return match.group(1, 2) if match else (url, None)
 
 
 def splitattr(url):
@@ -1416,10 +1125,7 @@ def splitvalue(attr):
         import re
         _valueprog = re.compile('^([^=]*)=(.*)$')
     match = _valueprog.match(attr)
-    if match:
-        return match.group(1, 2)
-    else:
-        return (attr, None)
+    return match.group(1, 2) if match else (attr, None)
 
 
 _hexdig = '0123456789ABCDEFabcdef'
@@ -1466,35 +1172,33 @@ for i, c in zip(xrange(256), str(bytearray(xrange(256)))):
 
 _safe_quoters = {}
 
-def quote(s, safe = '/'):
+def quote(s, safe='/'):
     if not s:
         if s is None:
             raise TypeError('None object cannot be quoted')
         return s
-    cachekey = (safe, always_safe)
-    try:
-        quoter, safe = _safe_quoters[cachekey]
-    except KeyError:
-        safe_map = _safe_map.copy()
-        safe_map.update([ (c, c) for c in safe ])
-        quoter = safe_map.__getitem__
-        safe = always_safe + safe
-        _safe_quoters[cachekey] = (quoter, safe)
-
-    if not s.rstrip(safe):
-        return s
     else:
-        return ''.join(map(quoter, s))
+        cachekey = (safe, always_safe)
+        try:
+            quoter, safe = _safe_quoters[cachekey]
+        except KeyError:
+            safe_map = _safe_map.copy()
+            safe_map.update([ (c, c) for c in safe ])
+            quoter = safe_map.__getitem__
+            safe = always_safe + safe
+            _safe_quoters[cachekey] = (quoter, safe)
+
+        return s if not s.rstrip(safe) else ''.join(map(quoter, s))
 
 
-def quote_plus(s, safe = ''):
+def quote_plus(s, safe=''):
     if ' ' in s:
         s = quote(s, safe + ' ')
         return s.replace(' ', '+')
     return quote(s, safe)
 
 
-def urlencode(query, doseq = 0):
+def urlencode(query, doseq=0):
     if hasattr(query, 'items'):
         query = query.items()
     else:
@@ -1518,18 +1222,17 @@ def urlencode(query, doseq = 0):
             if isinstance(v, str):
                 v = quote_plus(v)
                 l.append(k + '=' + v)
-            elif _is_unicode(v):
+            if _is_unicode(v):
                 v = quote_plus(v.encode('ASCII', 'replace'))
                 l.append(k + '=' + v)
+            try:
+                len(v)
+            except TypeError:
+                v = quote_plus(str(v))
+                l.append(k + '=' + v)
             else:
-                try:
-                    len(v)
-                except TypeError:
-                    v = quote_plus(str(v))
-                    l.append(k + '=' + v)
-                else:
-                    for elt in v:
-                        l.append(k + '=' + quote_plus(str(elt)))
+                for elt in v:
+                    l.append(k + '=' + quote_plus(str(elt)))
 
     return '&'.join(l)
 
@@ -1554,7 +1257,7 @@ def getproxies_environment():
     return proxies
 
 
-def proxy_bypass_environment(host, proxies = None):
+def proxy_bypass_environment(host, proxies=None):
     if proxies is None:
         proxies = getproxies_environment()
     try:
@@ -1623,7 +1326,7 @@ if sys.platform == 'darwin':
                 mask = 32 - mask
                 if hostIP >> mask == base >> mask:
                     return True
-            elif fnmatch(host, value):
+            if fnmatch(host, value):
                 return True
 
         return False
@@ -1727,8 +1430,6 @@ elif os.name == 'nt':
             for val in host:
                 if re.match(test, val, re.I):
                     return 1
-
-        return 0
 
 
     def proxy_bypass(host):

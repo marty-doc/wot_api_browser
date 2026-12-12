@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/compileall.py
 import os
 import sys
@@ -6,7 +7,7 @@ import struct
 import imp
 __all__ = ['compile_dir', 'compile_file', 'compile_path']
 
-def compile_dir(dir, maxlevels = 10, ddir = None, force = 0, rx = None, quiet = 0):
+def compile_dir(dir, maxlevels=10, ddir=None, force=0, rx=None, quiet=0):
     if not quiet:
         print 'Listing', dir, '...'
     try:
@@ -26,14 +27,14 @@ def compile_dir(dir, maxlevels = 10, ddir = None, force = 0, rx = None, quiet = 
         if not os.path.isdir(fullname):
             if not compile_file(fullname, ddir, force, rx, quiet):
                 success = 0
-        elif maxlevels > 0 and name != os.curdir and name != os.pardir and os.path.isdir(fullname) and not os.path.islink(fullname):
+        if maxlevels > 0 and name != os.curdir and name != os.pardir and os.path.isdir(fullname) and not os.path.islink(fullname):
             if not compile_dir(fullname, maxlevels - 1, dfile, force, rx, quiet):
                 success = 0
 
     return success
 
 
-def compile_file(fullname, ddir = None, force = 0, rx = None, quiet = 0):
+def compile_file(fullname, ddir=None, force=0, rx=None, quiet=0):
     success = 1
     name = os.path.basename(fullname)
     if ddir is not None:
@@ -77,98 +78,35 @@ def compile_file(fullname, ddir = None, force = 0, rx = None, quiet = 0):
     return success
 
 
-def compile_path(skip_curdir = 1, maxlevels = 0, force = 0, quiet = 0):
+def compile_path(skip_curdir=1, maxlevels=0, force=0, quiet=0):
     success = 1
     for dir in sys.path:
         if (not dir or dir == os.curdir) and skip_curdir:
             print 'Skipping current directory'
-        else:
-            success = success and compile_dir(dir, maxlevels, None, force, quiet=quiet)
+        success = success and compile_dir(dir, maxlevels, None, force, quiet=quiet)
 
     return success
 
 
-def expand_args--- This code section failed: ---
+def expand_args(args, flist):
+    expanded = args[:]
+    if flist:
+        try:
+            if flist == '-':
+                fd = sys.stdin
+            else:
+                fd = open(flist)
+            while 1:
+                line = fd.readline()
+                if not line:
+                    break
+                expanded.append(line[:-1])
 
-0	LOAD_FAST         'args'
-3	SLICE+0           None
-4	STORE_FAST        'expanded'
+        except IOError:
+            print 'Error reading file list %s' % flist
+            raise
 
-7	LOAD_FAST         'flist'
-10	POP_JUMP_IF_FALSE '134'
-
-13	SETUP_EXCEPT      '102'
-
-16	LOAD_FAST         'flist'
-19	LOAD_CONST        '-'
-22	COMPARE_OP        '=='
-25	POP_JUMP_IF_FALSE '40'
-
-28	LOAD_GLOBAL       'sys'
-31	LOAD_ATTR         'stdin'
-34	STORE_FAST        'fd'
-37	JUMP_FORWARD      '52'
-
-40	LOAD_GLOBAL       'open'
-43	LOAD_FAST         'flist'
-46	CALL_FUNCTION_1   None
-49	STORE_FAST        'fd'
-52_0	COME_FROM         '37'
-
-52	SETUP_LOOP        '98'
-
-55	LOAD_FAST         'fd'
-58	LOAD_ATTR         'readline'
-61	CALL_FUNCTION_0   None
-64	STORE_FAST        'line'
-
-67	LOAD_FAST         'line'
-70	POP_JUMP_IF_TRUE  '77'
-
-73	BREAK_LOOP        None
-74	JUMP_FORWARD      '77'
-77_0	COME_FROM         '74'
-
-77	LOAD_FAST         'expanded'
-80	LOAD_ATTR         'append'
-83	LOAD_FAST         'line'
-86	LOAD_CONST        -1
-89	SLICE+2           None
-90	CALL_FUNCTION_1   None
-93	POP_TOP           None
-94	JUMP_BACK         '55'
-97	POP_BLOCK         None
-98_0	COME_FROM         '52'
-98	POP_BLOCK         None
-99	JUMP_ABSOLUTE     '134'
-102_0	COME_FROM         '13'
-
-102	DUP_TOP           None
-103	LOAD_GLOBAL       'IOError'
-106	COMPARE_OP        'exception match'
-109	POP_JUMP_IF_FALSE '130'
-112	POP_TOP           None
-113	POP_TOP           None
-114	POP_TOP           None
-
-115	LOAD_CONST        'Error reading file list %s'
-118	LOAD_FAST         'flist'
-121	BINARY_MODULO     None
-122	PRINT_ITEM        None
-123	PRINT_NEWLINE_CONT None
-
-124	RAISE_VARARGS_0   None
-127	JUMP_ABSOLUTE     '134'
-130	END_FINALLY       None
-131_0	COME_FROM         '130'
-131	JUMP_FORWARD      '134'
-134_0	COME_FROM         '131'
-
-134	LOAD_FAST         'expanded'
-137	RETURN_VALUE      None
--1	RETURN_LAST       None
-
-Syntax error at or near `POP_BLOCK' token at offset 97
+    return expanded
 
 
 def main():
@@ -233,7 +171,7 @@ def main():
                     if os.path.isdir(arg):
                         if not compile_dir(arg, maxlevels, ddir, force, rx, quiet):
                             success = 0
-                    elif not compile_file(arg, ddir, force, rx, quiet):
+                    if not compile_file(arg, ddir, force, rx, quiet):
                         success = 0
 
         else:

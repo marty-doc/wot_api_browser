@@ -1,3 +1,4 @@
+# Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/Lib/fpformat.py
 from warnings import warnpy3k
 warnpy3k('the fpformat module has been removed in Python 3.0', stacklevel=2)
@@ -130,52 +131,11 @@ def sci(x, digs):
     return s + 'e' + e
 
 
-def test--- This code section failed: ---
+def test():
+    try:
+        while 1:
+            x, digs = input('Enter (x, digs): ')
+            print x, fix(x, digs), sci(x, digs)
 
-0	SETUP_EXCEPT      '63'
-
-3	SETUP_LOOP        '59'
-
-6	LOAD_GLOBAL       'input'
-9	LOAD_CONST        'Enter (x, digs): '
-12	CALL_FUNCTION_1   None
-15	UNPACK_SEQUENCE_2 None
-18	STORE_FAST        'x'
-21	STORE_FAST        'digs'
-
-24	LOAD_FAST         'x'
-27	PRINT_ITEM        None
-28	LOAD_GLOBAL       'fix'
-31	LOAD_FAST         'x'
-34	LOAD_FAST         'digs'
-37	CALL_FUNCTION_2   None
-40	PRINT_ITEM_CONT   None
-41	LOAD_GLOBAL       'sci'
-44	LOAD_FAST         'x'
-47	LOAD_FAST         'digs'
-50	CALL_FUNCTION_2   None
-53	PRINT_ITEM_CONT   None
-54	PRINT_NEWLINE_CONT None
-55	JUMP_BACK         '6'
-58	POP_BLOCK         None
-59_0	COME_FROM         '3'
-59	POP_BLOCK         None
-60	JUMP_FORWARD      '86'
-63_0	COME_FROM         '0'
-
-63	DUP_TOP           None
-64	LOAD_GLOBAL       'EOFError'
-67	LOAD_GLOBAL       'KeyboardInterrupt'
-70	BUILD_TUPLE_2     None
-73	COMPARE_OP        'exception match'
-76	POP_JUMP_IF_FALSE '85'
-79	POP_TOP           None
-80	POP_TOP           None
-81	POP_TOP           None
-
-82	JUMP_FORWARD      '86'
-85	END_FINALLY       None
-86_0	COME_FROM         '60'
-86_1	COME_FROM         '85'
-
-Syntax error at or near `POP_BLOCK' token at offset 58
+    except (EOFError, KeyboardInterrupt):
+        pass
