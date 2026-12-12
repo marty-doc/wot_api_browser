@@ -682,6 +682,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                                         else 'BYTECODE_DECOMPILED_PARSE_ERROR')
                     record['decompilation'] = dict(decompilation)
                     record['decompilation'].pop('output_path', None)
+                    record['decompilation'].pop('input_path', None)
                     record['pyc_magic_hex'] = ''.join('%02x' % ord(x) for x in raw[:4])
                     record['bytecode_version'] = 'Python 2.7'
                     record['bytecode_size_bytes'] = len(raw)
