@@ -183,11 +183,10 @@ class ResourceMapWindow(object):
         units = int(self._wheel_remainder / 120.0)
         self._wheel_remainder -= units * 120
         if units:
-            amount = -units * 3
-            if event.state & 0x0001 and target is self.tree:
-                target.xview_scroll(amount, 'units')
-            else:
-                target.yview_scroll(amount, 'units')
+            # The wheel is always vertical: scroll the panel currently
+            # underneath the pointer. Horizontal tree scrolling stays
+            # available through its horizontal scrollbar and mouse drag.
+            target.yview_scroll(-units * 3, 'units')
         return 'break'
 
     def _wheel_up(self, event):
