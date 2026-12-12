@@ -335,6 +335,8 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
         'virtual_map_names': virtual_map_names,
         'local_building_names': local_building_names,
         'virtual_building_names': virtual_building_names,
+        'local_building': local_building_names[-1],
+        'virtual_building': virtual_building_names[-1],
         'partial_local_count': local_count, 'partial_virtual_count': virtual_count,
         'started_utc': resume_state.get('started_utc') or time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'resumed': bool(can_resume)
@@ -467,6 +469,8 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                 'virtual_map_names': virtual_map_names,
                 'local_building_names': local_building_names,
                 'virtual_building_names': virtual_building_names,
+                'local_building': local_building_names[-1],
+                'virtual_building': virtual_building_names[-1],
                 'updated_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                 'partial_local_count': local_count,
                 'partial_virtual_count': virtual_count
