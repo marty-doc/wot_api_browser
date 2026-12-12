@@ -89,12 +89,7 @@ def _atomic_resource_tree_json(path, root, local_count,
         if node['kind'] == 'file':
             stream.write('{"kind":"file","name":')
             stream.write(encoder.encode(node['name']))
-            stream.write(',"sources":[')
-            for index, source in enumerate(node.get('sources', [])):
-                if index:
-                    stream.write(',')
-                stream.write(encoder.encode(source))
-            stream.write(']}')
+            stream.write('}')
             return
         children = list(node.get('children', {}).values())
         children.sort(key=lambda item: (
@@ -406,7 +401,7 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
     """
     root = {'name': 'res', 'kind': 'directory', 'children': {}, 'sources': []}
 
-    def add_file(relative_path, source):
+    def add_file(relative_path):
         relative = _safe_relative(relative_path)
         parts = relative.split('/')
         node = root
@@ -425,12 +420,10 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
         child = node['children'].get(key)
         if child is None:
             child = {'name': filename, 'kind': 'file',
-                     'children': {}, 'sources': []}
+                     'children': {}}
             node['children'][key] = child
         elif child['kind'] != 'file':
             raise ValueError('Resource file collides with a directory: %s' % relative)
-        if source not in child['sources']:
-            child['sources'].append(source)
 
     if res_root and os.path.isdir(res_root):
         res_root = os.path.realpath(os.path.abspath(res_root))
@@ -447,7 +440,7 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
                     child = node['children'].get(key)
                     if child is None:
                         child = {'name': part, 'kind': 'directory',
-                                 'children': {}, 'sources': []}
+                                 'children': {}}
                         node['children'][key] = child
                     elif child['kind'] != 'directory':
                         raise ValueError(
@@ -471,17 +464,13 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
                     relative = record.get('path', '')
                     if not relative:
                         continue
-                    source = {'type': 'local', 'path': relative}
-                    add_file(relative, source)
+                    add_file(relative)
                     local_count += 1
                 elif record.get('source_type') == 'package':
                     relative = record.get('member_path') or record.get('virtual_path', '')
                     if not relative:
                         continue
-                    source = {'type': 'package',
-                              'package': record.get('package_path', ''),
-                              'member': relative}
-                    add_file(relative, source)
+                    add_file(relative)
                     package_count += 1
         finally:
             stream.close()
