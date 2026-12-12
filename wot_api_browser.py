@@ -1704,13 +1704,16 @@ class WoTApiBrowser(object):
                         os.path.normcase(os.path.realpath(res_root)))
                     local_name = saved_manifest.get('local_map', '')
                     virtual_name = saved_manifest.get('virtual_map', '')
+                    local_names = saved_manifest.get('local_maps', [local_name])
+                    virtual_names = saved_manifest.get('virtual_maps', [virtual_name])
                     safe_names = (
-                        local_name and os.path.basename(local_name) == local_name and
-                        virtual_name and os.path.basename(virtual_name) == virtual_name)
+                        local_names and virtual_names and
+                        all(name and os.path.basename(name) == name
+                            for name in local_names + virtual_names))
                     maps_exist = (
                         safe_names and
-                        os.path.isfile(os.path.join(CLIENT_MAP_DIR, local_name)) and
-                        os.path.isfile(os.path.join(CLIENT_MAP_DIR, virtual_name)))
+                        all(os.path.isfile(os.path.join(CLIENT_MAP_DIR, name))
+                            for name in local_names + virtual_names))
                     if saved_manifest.get('complete') and same_root and maps_exist:
                         result = saved_manifest
                         self.ui_queue.put((
@@ -2316,10 +2319,12 @@ class WoTApiBrowser(object):
                                  not os.path.isfile(os.path.join(CLIENT_MAP_DIR, 'client_map_incomplete.json')) and
                                  os.path.normcase(os.path.realpath(map_manifest.get('client_root', ''))) ==
                                  os.path.normcase(os.path.realpath(client_root)) and
-                                 os.path.basename(map_manifest.get('virtual_map', '')) == map_manifest.get('virtual_map', '') and
-                                 os.path.isfile(os.path.join(CLIENT_MAP_DIR, map_manifest.get('virtual_map', ''))) and
-                                 os.path.basename(map_manifest.get('local_map', '')) == map_manifest.get('local_map', '') and
-                                 os.path.isfile(os.path.join(CLIENT_MAP_DIR, map_manifest.get('local_map', ''))))
+                                 all(name and os.path.basename(name) == name and
+                                     os.path.isfile(os.path.join(CLIENT_MAP_DIR, name))
+                                     for name in map_manifest.get('virtual_maps', [map_manifest.get('virtual_map', '')])) and
+                                 all(name and os.path.basename(name) == name and
+                                     os.path.isfile(os.path.join(CLIENT_MAP_DIR, name))
+                                     for name in map_manifest.get('local_maps', [map_manifest.get('local_map', '')])))
                 except Exception:
                     map_ready = False
                 if mode in ('full', 'clean') or not map_ready:
