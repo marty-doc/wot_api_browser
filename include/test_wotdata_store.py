@@ -166,7 +166,7 @@ def run():
             'attributes': {}, 'evidence': 'STATIC_TEST',
             'verification_status': 'INSPECTED',
             'source': {'type': 'test', 'module': 'LargeModule'}})
-        store.limit = 1024
+        store.limit = 2048
         store._save('LargeModule', hydrated, update_index=False)
         store.limit = old_limit
         rehydrated = store._read(large_json_path, {})
