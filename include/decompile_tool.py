@@ -417,11 +417,15 @@ class DecompileToolWindow(object):
                                         'stdout', 'stderr', 'traceback'):
                                 if details.get(key) is not None:
                                     self.queue.put(('log', '  %s=%s' % (key, details.get(key))))
+                    except Exception:
+                        stats['errors'] += 1
+                        self.queue.put(('log', 'DECOMPILE EXCEPTION: %s\\n%s' % (
+                            path, traceback.format_exc())))
                     finally:
                         shutil.rmtree(job_dir, ignore_errors=True)
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
-            self.queue.put(('log', '%s finished: %d OK, %d errors, %d skipped.' % (
-                title, stats['success'], stats['errors'], stats['skipped'])))
+            self.queue.put(('log', '%s finished: %d OK, %d replaced, %d errors.' % (
+                title, stats['success'], stats.get('replaced', 0), stats['errors'])))
             self.queue.put(('finished', stats, ''))
         except Exception:
             self.queue.put(('finished', stats, traceback.format_exc()))
