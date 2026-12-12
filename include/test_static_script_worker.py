@@ -249,7 +249,7 @@ def run_tests():
                     'Oversized symbol collections must be stored as JSONL shards')
             for shard_name in shard_metadata['jsonl_shards']['symbols']:
                 shard_path = os.path.join(shard_root, shard_name)
-                _assert(os.path.getsize(shard_path) <= old_limit,
+                _assert(os.path.getsize(shard_path) <= 1024,
                         'JSONL shard exceeded the per-file limit')
                 with open(shard_path, 'rb') as stream:
                     rows = [json.loads(line.decode('utf-8')) for line in stream if line.strip()]
