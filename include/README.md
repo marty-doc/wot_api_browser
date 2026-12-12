@@ -10,6 +10,22 @@ This folder contains helper code and runtime configuration used by the WoT API B
 - config.json: storage limits, read-only client safety and worker limits.
 - research_profiles.json: reusable research priorities.
 
+## Python 2.7 interpreter
+
+The application folder can be located on any drive. The selected Python 2.7
+interpreter is stored in `wotdata/_system/config/settings.json` as
+`python27_path`, with a plain-text launcher copy at
+`wotdata/_system/config/python27_path.txt`.
+
+- `run_wot_api_browser.bat` starts the browser with the saved interpreter.
+- On first launch, if no valid interpreter has been configured, the launcher
+  opens a Windows file picker for `python.exe` and verifies that it is Python 2.7.
+- The main GUI also provides **Choose Python 2.7** and **Save Path** controls.
+- `build_wot_api_browser.bat` uses the same saved interpreter for compilation
+  and self-tests.
+- Project paths are resolved relative to the application folder; the Python
+  installation may be on a different drive.
+
 ## TCP REPL protocol
 
 The browser client follows the protocol implemented by `repl/mod_tcpserver.py` and `repl/tcpclient.py`:
