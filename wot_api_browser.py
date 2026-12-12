@@ -1214,7 +1214,7 @@ class WoTApiBrowser(object):
         maintenance_thread = threading.Thread(target=self.initialize_wotdata_store)
         maintenance_thread.daemon = True
         maintenance_thread.start()
-        self.show_text(u'WoT API Browser is ready.\n\nConnect to the running WoT client through REPL. Scan resumes unfinished research; Full Scan re-examines and merges findings; Clean Full Scan archives the current knowledge and checkpoints before building a fresh database. Only concise JSON/Markdown knowledge is stored. The client is never closed, restarted, or moved into battle.')
+        self.show_text(u'WoT API Browser is ready.\n\nConnect to the running WoT client through REPL. Full Scan re-analyzes every Python file under project res, then performs REPL research; Scan resumes saved checkpoints. Knowledge is merged and never deleted by Full Scan. Knowledge files use JSON, Markdown and JSONL with a 99 MiB per-file limit. The client is never closed, restarted, or moved into battle.')
         self.load_tree()
         self.root.after(100, self.process_queue)
         self.root.protocol('WM_DELETE_WINDOW', self.on_close)
