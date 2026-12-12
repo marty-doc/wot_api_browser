@@ -344,6 +344,13 @@ class Settings(object):
             self.repl_timeout = float(data.get('repl_timeout', REPL_TIMEOUT))
             self.client_root = _text(data.get('client_root', self.client_root))
             self.res_root = _text(data.get('res_root', self.res_root))
+            if not self.res_root and self.client_root:
+                if os.path.basename(os.path.normpath(self.client_root)).lower() == 'res':
+                    self.res_root = self.client_root
+                else:
+                    candidate = os.path.join(self.client_root, 'res')
+                    if os.path.isdir(candidate):
+                        self.res_root = candidate
             self.python27_path = _text(data.get('python27_path', self.python27_path))
         except Exception:
             pass
@@ -1628,6 +1635,8 @@ class WoTApiBrowser(object):
                     u'Select the res folder itself. It must contain a packages directory.')
                 return
             self.res_root_var.set(selected)
+            self.client_root_var.set(os.path.dirname(os.path.normpath(selected)))
+            self.settings.client_root = os.path.dirname(os.path.normpath(selected))
             self.settings.res_root = selected
             self.settings.save()
             self.status_var.set(u'WoT res folder saved. Scan res is ready.')
@@ -1646,6 +1655,8 @@ class WoTApiBrowser(object):
                 u'Select the existing res folder containing the packages directory.')
             return
         self.settings.res_root = res_root
+        self.settings.client_root = os.path.dirname(os.path.normpath(res_root))
+        self.client_root_var.set(self.settings.client_root)
         self.settings.save()
         self.client_map_active = True
         self.refresh_scan_readiness()
@@ -1671,7 +1682,7 @@ class WoTApiBrowser(object):
                 local_path, virtual_path, os.path.join(WOTDATA_DIR, 'FileTypes'))
             tree = build_resource_tree(
                 local_path, virtual_path,
-                os.path.join(CLIENT_MAP_DIR, 'resource_tree.json'))
+                os.path.join(CLIENT_MAP_DIR, 'resource_tree.json'), res_root)
             result['file_type_catalog'] = catalog
             result['logical_file_count'] = tree.get('logical_file_count', 0)
             result['resource_tree'] = 'resource_tree.json'
