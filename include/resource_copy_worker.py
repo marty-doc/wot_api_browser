@@ -9,6 +9,7 @@ Python 2.7 compatible. Original game files and PKG archives are never modified.
 import json
 import os
 import shutil
+import tempfile
 import zipfile
 import zlib
 
@@ -39,11 +40,33 @@ def _extension(path):
     return os.path.splitext(name)[1].lower() or '[no extension]'
 
 
+def _install_replacement(temp_path, target):
+    """Install a verified temporary file, restoring the old file on failure."""
+    backup_path = None
+    if os.path.exists(target):
+        descriptor, backup_path = tempfile.mkstemp(
+            prefix='.resource_copy_backup_', dir=os.path.dirname(target))
+        os.close(descriptor)
+        os.remove(backup_path)
+        os.rename(target, backup_path)
+    try:
+        os.rename(temp_path, target)
+    except Exception:
+        if backup_path and os.path.exists(backup_path):
+            os.rename(backup_path, target)
+        raise
+    if backup_path and os.path.exists(backup_path):
+        os.remove(backup_path)
+    return bool(backup_path)
+
+
 def copy_resource_type(res_root, map_dir, manifest_path, extension,
                        destination_root, progress_callback=None):
     """Copy one extension from loose res files and PKG members.
 
-    Existing destination files are skipped, never silently overwritten.
+    PKG members are written at their internal relative paths, without a
+    package-name directory. Existing project files at the same path are
+    replaced after the incoming file has been verified.
     Returns counts and a bounded list of error descriptions.
     """
     res_root = os.path.realpath(os.path.abspath(res_root))
@@ -72,8 +95,8 @@ def copy_resource_type(res_root, map_dir, manifest_path, extension,
             raise IOError('Resource map shard is missing: %s' % path)
 
     wanted = extension.lower()
-    counts = {'matched': 0, 'copied': 0, 'skipped_existing': 0,
-              'errors': 0, 'bytes': 0}
+    counts = {'matched': 0, 'copied': 0, 'replaced': 0,
+              'skipped_existing': 0, 'errors': 0, 'bytes': 0}
     errors = []
     seen = set()
 
@@ -94,22 +117,29 @@ def copy_resource_type(res_root, map_dir, manifest_path, extension,
         target = os.path.realpath(os.path.join(destination_root, *relative.split('/')))
         if not _inside(destination_root, target):
             raise ValueError('Destination path escaped project res: %s' % relative)
-        if os.path.exists(target):
-            counts['skipped_existing'] += 1
-            report(relative)
-            return
         parent = os.path.dirname(target)
         if not os.path.isdir(parent):
             os.makedirs(parent)
-        shutil.copyfile(source, target)
-        if os.path.getsize(source) != os.path.getsize(target):
-            raise IOError('Copied file size verification failed: %s' % relative)
-        counts['copied'] += 1
-        counts['bytes'] += os.path.getsize(target)
-        report(relative)
+        descriptor, temp_path = tempfile.mkstemp(
+            prefix='.resource_copy_', dir=parent)
+        os.close(descriptor)
+        try:
+            shutil.copyfile(source, temp_path)
+            if os.path.getsize(source) != os.path.getsize(temp_path):
+                raise IOError('Copied file size verification failed: %s' % relative)
+            replaced = _install_replacement(temp_path, target)
+            temp_path = None
+            counts['copied'] += 1
+            if replaced:
+                counts['replaced'] += 1
+            counts['bytes'] += os.path.getsize(target)
+            report(relative)
+        finally:
+            if temp_path and os.path.exists(temp_path):
+                os.remove(temp_path)
 
-    # Loose resources are processed first, so they take precedence over
-    # same-named members in one or more PKG archives.
+    # Loose resources are processed first. The first source occurrence for a
+    # logical path wins; later duplicate entries are not extracted again.
     for map_path in local_paths:
         with open(map_path, 'rb') as source:
             for raw in source:
@@ -152,13 +182,12 @@ def copy_resource_type(res_root, map_dir, manifest_path, extension,
                         destination_root, *member.split('/')))
                     if not _inside(destination_root, target):
                         raise ValueError('Destination path escaped project res.')
-                    if os.path.exists(target):
-                        counts['skipped_existing'] += 1
-                        report(member)
-                        continue
                     parent = os.path.dirname(target)
                     if not os.path.isdir(parent):
                         os.makedirs(parent)
+                    descriptor, temp_path = tempfile.mkstemp(
+                        prefix='.resource_copy_', dir=parent)
+                    os.close(descriptor)
                     archive = zipfile.ZipFile(package_path, 'r')
                     crc = 0
                     copied = 0
@@ -168,7 +197,7 @@ def copy_resource_type(res_root, map_dir, manifest_path, extension,
                             raise IOError('Encrypted PKG member is not supported.')
                         source_member = archive.open(info, 'r')
                         try:
-                            output = open(target, 'wb')
+                            output = open(temp_path, 'wb')
                             try:
                                 while True:
                                     chunk = source_member.read(1024 * 1024)
@@ -183,10 +212,16 @@ def copy_resource_type(res_root, map_dir, manifest_path, extension,
                         finally:
                             source_member.close()
                         if copied != int(info.file_size) or (crc & 0xffffffff) != (info.CRC & 0xffffffff):
-                            raise IOError('PKG member failed size/CRC verification; copied file retained.')
+                            raise IOError('PKG member failed size/CRC verification; temporary file retained.')
+                        replaced = _install_replacement(temp_path, target)
+                        temp_path = None
                     finally:
                         archive.close()
+                        if temp_path and os.path.exists(temp_path):
+                            os.remove(temp_path)
                     counts['copied'] += 1
+                    if replaced:
+                        counts['replaced'] += 1
                     counts['bytes'] += copied
                     report(member)
                 except Exception as exc:
