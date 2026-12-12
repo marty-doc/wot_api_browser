@@ -290,7 +290,7 @@ class WotDataStore(object):
         self._atomic(self.index_json, self._dump(index))
         lines = [u'# WoT Client Knowledge', u'',
             u'Updated: ' + _u(index['updated_utc']), u'', u'## Rules', u'',
-            u'- Read-only REPL observations; never close or restart the client.',
+            u'- Read-only static source analysis and REPL observations; never close or restart the client.',
             u'- Store concise findings, not copies of scripts, XML or binary assets.',
             u'- Knowledge uses JSON and Markdown records; large collections may use JSONL shards.',
             u'- Every individual knowledge file is limited to 99 MiB (103,809,024 bytes).',
