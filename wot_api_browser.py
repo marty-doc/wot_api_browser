@@ -1599,10 +1599,11 @@ class WoTApiBrowser(object):
     def refresh_scan_readiness(self):
         self.client_map_valid = self._client_map_matches_selected_root()
         res_valid = self._is_valid_res_root(self.res_root_var.get())
-        scan_state = (tk.NORMAL if res_valid and not self.client_map_active
-                      else tk.DISABLED)
+        scan_state = (tk.NORMAL if res_valid and not self.client_map_active and
+                      not self.scan_active else tk.DISABLED)
         view_state = (tk.NORMAL if self.client_map_valid and
-                      not self.client_map_active else tk.DISABLED)
+                      not self.client_map_active and not self.scan_active
+                      else tk.DISABLED)
         if hasattr(self, 'pkg_scan_button'):
             self.pkg_scan_button.configure(state=scan_state)
         if hasattr(self, 'view_res_map_button'):
