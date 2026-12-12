@@ -595,16 +595,12 @@ def _count_tree_files(node):
 
 def _file_extension(path):
     name = _text(path).replace('\\\\', '/').replace('\\', '/').rsplit('/', 1)[-1]
+    # Keep all dot-prefixed files together as one selectable category,
+    # including names such as .gitignore and .config.json.
+    if name.startswith('.') and len(name) > 1:
+        return 'Hidden files'
     extension = os.path.splitext(name)[1].lower()
-    if extension:
-        return extension
-    # A dotfile such as .stylelintignore or .gitignore has no basename
-    # before its leading dot, but it is still a distinct file-type bucket.
-    # Names with an additional suffix (for example .config.json) keep the
-    # normal final extension returned by splitext above.
-    if name.startswith('.') and name.count('.') == 1 and len(name) > 1:
-        return name.lower()
-    return '[no extension]'
+    return extension if extension else '[no extension]'
 
 
 def build_file_type_catalog(local_map_path, virtual_map_path, output_dir):
