@@ -89,6 +89,55 @@ def _backup_and_install(source_path, destination_path, backup_root, relative_pat
     return backup
 
 
+
+def _format_error_log(operation, source_path, destination_path,
+                      error_type, message, traceback_text, details=None):
+    """Build one consistent, multiline diagnostic block (Python 2.7)."""
+    lines = [
+        '[ERROR]',
+        'Operation: %s' % operation,
+        'Source: %s' % (source_path or '<not available>'),
+        'Destination: %s' % (destination_path or '<not available>'),
+        'Error type: %s' % (error_type or 'Unknown'),
+        'Error message: %s' % (message or 'No error message')
+    ]
+    if details:
+        for key in ('status', 'code', 'actual_magic', 'expected_magic',
+                    'interpreter_version', 'python_version', 'decompiler',
+                    'decompiler_path', 'source_size', 'output_size',
+                    'return_code', 'command', 'stdout', 'stderr'):
+            value = details.get(key)
+            if value is not None and value != '':
+                lines.append('%s: %s' % (key.replace('_', ' ').title(), value))
+    lines.append('Traceback:')
+    lines.append(traceback_text or '<traceback unavailable>')
+    lines.append('[/ERROR]')
+    return '\\n'.join(lines)
+
+
+def _format_unsupported_log(operation, source_path, destination_path,
+                             result):
+    details = result.get('details', {}) or {}
+    lines = [
+        '[UNSUPPORTED]',
+        'Operation: %s' % operation,
+        'Source: %s' % (source_path or '<not available>'),
+        'Destination: %s' % (destination_path or '<not available>'),
+        'Status: %s' % result.get('status', 'unsupported'),
+        'Code: %s' % result.get('code', ''),
+        'Reason: %s' % result.get('message', 'Unsupported input')
+    ]
+    for key in ('actual_magic', 'expected_magic', 'interpreter_version',
+                'python_version', 'decompiler', 'decompiler_path',
+                'source_size', 'return_code', 'command', 'stdout', 'stderr',
+                'traceback'):
+        value = details.get(key)
+        if value is not None and value != '':
+            lines.append('%s: %s' % (key.replace('_', ' ').title(), value))
+    lines.append('[/UNSUPPORTED]')
+    return '\\n'.join(lines)
+
+
 def _log_worker_result(log_callback, result):
     if not log_callback:
         return
@@ -102,7 +151,7 @@ def _log_worker_result(log_callback, result):
             log_callback('  %s=%s' % (key, details.get(key)))
     for key in ('stdout', 'stderr', 'traceback'):
         if details.get(key):
-            log_callback('  %s:\n%s' % (key.upper(), details.get(key)))
+            log_callback('  %s:\\n%s' % (key.upper(), details.get(key)))
 
 
 def decompile_tree(res_root, temp_root, progress_callback=None,
@@ -161,13 +210,16 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
             elif status == 'unsupported':
                 stats['unsupported'] += 1
                 if log_callback:
-                    log_callback('UNSUPPORTED: %s' % relative)
-                _log_worker_result(log_callback, result)
+                    log_callback(_format_unsupported_log('Decompile .pyc', source, output, result))
             else:
                 stats['errors'] += 1
                 if log_callback:
-                    log_callback('ERROR: %s' % relative)
-                _log_worker_result(log_callback, result)
+                    details = result.get('details', {}) or {}
+                    log_callback(_format_error_log(
+                        'Decompile .pyc', source, output,
+                        details.get('exception_type', 'DecompilerError'),
+                        result.get('message', 'Decompiler returned status: %s' % status),
+                        details.get('traceback', ''), details))
         except Exception:
             stats['errors'] += 1
             if log_callback:
@@ -410,21 +462,22 @@ class DecompileToolWindow(object):
                                 ' [REPLACED; backup=' + backup_path + ']' if backup_path else '')))
                         else:
                             stats['errors'] += 1
-                            self.queue.put(('log', 'DECOMPILE ERROR: %s' % path))
-                            details = result.get('details', {}) or {}
-                            self.queue.put(('log', '  status=%s code=%s message=%s' % (
-                                result.get('status'), result.get('code', ''),
-                                result.get('message', 'No output'))))
-                            for key in ('actual_magic', 'expected_magic', 'interpreter_version',
-                                        'python_version', 'decompiler', 'decompiler_path',
-                                        'source_size', 'return_code', 'command',
-                                        'stdout', 'stderr', 'traceback'):
-                                if details.get(key) is not None:
-                                    self.queue.put(('log', '  %s=%s' % (key, details.get(key))))
+                            if result.get('status') == 'unsupported':
+                                self.queue.put(('log', _format_unsupported_log(
+                                    title, path, os.path.splitext(path)[0] + '.py', result)))
+                            else:
+                                details = result.get('details', {}) or {}
+                                self.queue.put(('log', _format_error_log(
+                                    title, path, os.path.splitext(path)[0] + '.py',
+                                    details.get('exception_type', 'DecompilerError'),
+                                    result.get('message', 'Decompiler produced no output'),
+                                    details.get('traceback', ''), details)))
                     except Exception:
                         stats['errors'] += 1
-                        self.queue.put(('log', 'DECOMPILE EXCEPTION: %s\\n%s' % (
-                            path, traceback.format_exc())))
+                        self.queue.put(('log', _format_error_log(
+                            title, path, os.path.splitext(path)[0] + '.py',
+                            sys.exc_info()[1].__class__.__name__, sys.exc_info()[1],
+                            traceback.format_exc())))
                     finally:
                         shutil.rmtree(job_dir, ignore_errors=True)
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
