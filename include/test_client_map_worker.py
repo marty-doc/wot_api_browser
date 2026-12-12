@@ -41,6 +41,10 @@ def main():
         dotfile_stream = open(dotfile_path, 'wb')
         dotfile_stream.write(b'node_modules')
         dotfile_stream.close()
+        dotjson_path = os.path.join(loose_dir, '.config.json')
+        dotjson_stream = open(dotjson_path, 'wb')
+        dotjson_stream.write(b'{ }')
+        dotjson_stream.close()
 
         pkg_path = os.path.join(package_dir, 'scripts.pkg')
         archive = zipfile.ZipFile(pkg_path, 'w', zipfile.ZIP_STORED)
