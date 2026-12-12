@@ -132,6 +132,46 @@ def run():
         assert b'Status: decoded' in resource_md
         assert b'resources/decoded/example.json' in resource_md
 
+        # Oversized runtime module collections are partitioned into JSONL
+        # shards and transparently rehydrated before later merges.
+        old_limit = store.limit
+        store.limit = 1024
+        large_module = store._default('LargeModule')
+        large_module['symbols'] = [{
+            'id': 'LargeModule.symbol_%d' % i,
+            'qualified_name': 'LargeModule.symbol_%d' % i,
+            'name': 'symbol_%d' % i, 'kind': 'function',
+            'module': 'LargeModule', 'signature': '',
+            'doc': 'documentation-' + ('x' * 120),
+            'attributes': {}, 'evidence': 'STATIC_TEST',
+            'verification_status': 'INSPECTED',
+            'source': {'type': 'test', 'module': 'LargeModule'}}
+            for i in range(40)]
+        large_json_path = store._save('LargeModule', large_module, update_index=False)
+        large_meta = _read(large_json_path)
+        assert large_meta.get('jsonl_shards', {}).get('symbols')
+        large_folder = os.path.dirname(large_json_path)
+        for shard_name in large_meta['jsonl_shards']['symbols']:
+            shard_path = os.path.join(large_folder, shard_name)
+            assert os.path.getsize(shard_path) <= 1024
+            assert shard_name.endswith('.jsonl')
+        store.limit = old_limit
+        hydrated = store._read(large_json_path, {})
+        assert len(hydrated.get('symbols', [])) == 40
+        hydrated['symbols'].append({
+            'id': 'LargeModule.symbol_new',
+            'qualified_name': 'LargeModule.symbol_new',
+            'name': 'symbol_new', 'kind': 'function',
+            'module': 'LargeModule', 'signature': '', 'doc': 'new',
+            'attributes': {}, 'evidence': 'STATIC_TEST',
+            'verification_status': 'INSPECTED',
+            'source': {'type': 'test', 'module': 'LargeModule'}})
+        store.limit = 1024
+        store._save('LargeModule', hydrated, update_index=False)
+        store.limit = old_limit
+        rehydrated = store._read(large_json_path, {})
+        assert len(rehydrated.get('symbols', [])) == 41
+
         store.save_error_record('TEST', 'selftest', 'expected test diagnostic')
         error_path = os.path.join(root, 'ResearchErrors', 'ResearchErrors.json')
         errors = _read(error_path)
@@ -176,9 +216,9 @@ def run():
         assert os.path.isfile(os.path.join(root, 'ResMgr', 'ResMgr.md'))
         for current, dirs, files in os.walk(root):
             for filename in files:
-                assert filename.endswith('.json') or filename.endswith('.md'), filename
+                assert filename.endswith('.json') or filename.endswith('.md') or filename.endswith('.jsonl'), filename
                 assert os.path.getsize(os.path.join(current, filename)) < 99 * 1024 * 1024
-        print('PASS: JSON/Markdown store, merge, evidence, diagnostics and 99 MB policy')
+        print('PASS: JSON/Markdown/JSONL store, merge, evidence, diagnostics and 99 MiB policy')
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
