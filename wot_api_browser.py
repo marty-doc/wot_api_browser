@@ -161,6 +161,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 WOTDATA_DIR = os.path.join(BASE_DIR, 'wotdata')
 DATA_DIR = os.path.join(WOTDATA_DIR, '_system')
 TEMP_DIR = os.path.join(BASE_DIR, 'temp')
+RES_DIR = os.path.join(BASE_DIR, 'res')
 PACKAGE_INDEX_PATH = os.path.join(DATA_DIR, 'packages_index.json')
 CLIENT_MAP_DIR = os.path.join(DATA_DIR, 'client_maps')
 _INCLUDE_DIR = os.path.join(BASE_DIR, 'include')
@@ -221,7 +222,9 @@ MAX_REPL_VFS_SECTIONS_PER_DIRECTORY = 0  # legacy setting; all candidates are in
 MAX_REPL_VFS_SECTION_NODES = 0  # 0 means all nodes (depth remains bounded)
 MAX_REPL_RESPONSE_SIZE = 16 * 1024 * 1024
 def ensure_directories():
-    for path in [CONFIG_DIR, LOG_DIR, WOTDATA_DIR, TEMP_DIR]:
+    # Create application-owned working/output folders on every startup.
+    # RES_DIR is separate from the original game client's configured res_root.
+    for path in [CONFIG_DIR, LOG_DIR, WOTDATA_DIR, TEMP_DIR, RES_DIR]:
         if not os.path.isdir(path):
             os.makedirs(path)
 
