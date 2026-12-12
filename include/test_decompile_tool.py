@@ -63,20 +63,20 @@ def run_tests():
             _assert(stream.read() == b'fake-bytecode',
                     'Original .pyc must remain unchanged')
         with open(existing_py, 'rb') as stream:
-            _assert(stream.read() == b'# keep existing source\n',
-                    'Existing .py source must not be overwritten')
-        partial_output = os.path.join(nested, 'partial.py')
-        with open(partial_output, 'rb') as stream:
-            _assert(stream.read() == b'# decompiled output\\n',
-                    'Invalid partial .py output should be replaced')
+            _assert(stream.read() == b'# decompiled output\n',
+                    'Existing .py must be replaced by fresh output')
         backup = os.path.join(temp_root, 'existing_py_backups',
-                              os.path.join('scripts', 'client', 'nested', 'partial.py.invalid'))
-        _assert(os.path.isfile(backup),
-                'Invalid prior .py output should be preserved in TEMP backup')
-        _assert(stats.get('found') == 3 and stats.get('success') == 2,
+                              os.path.join('scripts', 'client', 'nested', 'already.py.bak'))
+        _assert(os.path.isfile(backup), 'Previous .py must be backed up in TEMP')
+        with open(backup, 'rb') as stream:
+            _assert(stream.read() == b'# keep existing source\n',
+                    'Backup must contain the previous .py')
+        _assert(stats.get('found') == 2 and stats.get('success') == 2,
                 'Incorrect decompilation statistics')
-        _assert(stats.get('skipped_existing') == 1,
-                'Existing .py must be counted as skipped')
+        _assert(stats.get('replaced') == 1,
+                'Replacement count must include overwritten .py files')
+        _assert(stats.get('skipped_existing') == 0,
+                'Existing .py files must not be skipped')
         _assert(len(progress) == 3, 'Progress callback should run for every candidate')
         _assert(any('Decompile finished:' in item for item in messages),
                 'Final summary is missing from log')
