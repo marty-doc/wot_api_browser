@@ -22,8 +22,10 @@ def main():
         res_root = os.path.join(root, 'res')
         package_dir = os.path.join(res_root, 'packages')
         loose_dir = os.path.join(res_root, 'loose')
+        empty_dir = os.path.join(res_root, 'empty_folder')
         os.makedirs(package_dir)
         os.makedirs(loose_dir)
+        os.makedirs(empty_dir)
         loose_path = os.path.join(loose_dir, 'loose.xml')
         stream = open(loose_path, 'wb')
         stream.write(b'<root/>')
@@ -48,12 +50,13 @@ def main():
         virtual_map_path = os.path.join(output, manifest['virtual_map'])
         catalog = build_file_type_catalog(local_map_path, virtual_map_path, catalog_dir)
         tree_path = os.path.join(output, 'resource_tree.json')
-        tree = build_resource_tree(local_map_path, virtual_map_path, tree_path)
+        tree = build_resource_tree(local_map_path, virtual_map_path, tree_path, res_root)
         assert tree['root']['name'] == 'res'
         assert tree['logical_file_count'] >= 3
         assert os.path.isfile(tree_path)
         tree_text = open(tree_path, 'rb').read()
         assert b'scripts' in tree_text and b'loose' in tree_text
+        assert b'empty_folder' in tree_text
         assert catalog['local_file_count'] == manifest['local_file_count']
         assert catalog['package_member_count'] == 2
         assert catalog['total_file_occurrences'] == catalog['local_file_count'] + 2
@@ -92,6 +95,7 @@ def main():
         archive = zipfile.ZipFile(second_pkg, 'w', zipfile.ZIP_STORED)
         try:
             archive.writestr('vehicles/test/second.pyc', b'compiled-two')
+            archive.writestr('scripts/client/another.xml', b'<another/>')
         finally:
             archive.close()
 
@@ -114,10 +118,10 @@ def main():
         resumed_manifest = scan_client(res_root, output, stop_event=stop_event, resume=True)
         assert resumed_manifest['complete'] is True
         assert resumed_manifest['package_count'] == 2
-        assert resumed_manifest['virtual_candidate_count'] == 4
+        assert resumed_manifest['virtual_candidate_count'] == 5
         assert not os.path.exists(marker_path)
 
-        print('PASS: local map, PKG virtual map, selective copies, TEMP-only cleanup and resumable map scan.')
+        print('PASS: res file map, merged PKG tree, extension catalog, selective TEMP copies and resumable scan.')
     finally:
         shutil.rmtree(base)
 
