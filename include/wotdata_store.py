@@ -374,6 +374,12 @@ class WotDataStore(object):
         index['modules'] = rows
         index['schema_version'] = 2
         index['markdown_format_version'] = 1
+        policy = index.setdefault('policy', {})
+        policy.update({
+            'formats': ['json', 'md', 'jsonl'],
+            'max_file_size_bytes': self.limit,
+            'client_access': 'project_res_read_only_plus_read_only_REPL'
+        })
         counts = index.setdefault('counts', {})
         counts.pop('confirmed_facts', None)
         counts.pop('inferred_facts', None)
