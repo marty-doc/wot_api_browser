@@ -2400,25 +2400,31 @@ class WoTApiBrowser(object):
                         self.scan_detail_var.set(u'Package warning: %s' % to_unicode(item_error))
                 elif kind == 'client_map_finished':
                     self.client_map_active = False
-                    self.pkg_scan_button.configure(state=tk.NORMAL)
                     result, error = item[1], to_unicode(item[2])
                     self.refresh_scan_readiness()
-                    if result is not None:
-                        self.status_var.set(u'Client maps completed: %d local files; %d virtual candidates.' % (
-                            result.get('local_file_count', 0), result.get('virtual_candidate_count', 0)))
-                        self.scan_stage_var.set(u'Client map scan completed')
+                    if result is not None and result.get('complete'):
+                        self.status_var.set(
+                            u'Scan res completed: %d physical files, %d package entries, %d logical files.' % (
+                                result.get('local_file_count', 0),
+                                result.get('virtual_candidate_count', 0),
+                                result.get('logical_file_count', 0)))
+                        self.scan_stage_var.set(u'Scan res completed')
                         self.scan_detail_var.set(
-                            u'Local and virtual maps saved. No PKG payload was extracted and no client file was changed.')
-                        self.show_client_maps()
-                        log_message(u'CLIENT_MAP_COMPLETE: local=%d virtual=%d packages=%d errors=%d' % (
-                            result.get('local_file_count', 0), result.get('virtual_candidate_count', 0),
-                            result.get('package_count', 0), result.get('package_errors', 0)))
+                            u'res tree and File types catalog saved. Click View res map to open the separate window.')
+                        log_message(u'RES_MAP_COMPLETE: local=%d virtual=%d logical=%d packages=%d errors=%d' % (
+                            result.get('local_file_count', 0),
+                            result.get('virtual_candidate_count', 0),
+                            result.get('logical_file_count', 0),
+                            result.get('package_count', 0),
+                            result.get('package_errors', 0)))
                     else:
-                        self.status_var.set(u'Client map scan failed.')
-                        self.scan_stage_var.set(u'Client map scan failed')
-                        self.scan_detail_var.set(error[-1500:])
-                        log_message(u'CLIENT_MAP_FAILED: %s' % error)
-                        tkMessageBox.showerror(APP_TITLE, u'Client map scan failed:\n%s' % error[-1500:])
+                        self.status_var.set(u'Scan res failed or incomplete.')
+                        self.scan_stage_var.set(u'Scan res incomplete')
+                        self.scan_detail_var.set(error[-1500:] if error else
+                            u'Scan was interrupted; View res map remains disabled.')
+                        log_message(u'RES_MAP_FAILED_OR_INCOMPLETE: %s' % error)
+                        if error:
+                            tkMessageBox.showerror(APP_TITLE, u'Scan res failed:\\n%s' % error[-1500:])
                 elif kind == 'repl_connection':
                     self.update_repl_connection_status(item[1], item[2])
                 elif kind == 'scan_finished':
