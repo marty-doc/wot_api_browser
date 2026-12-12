@@ -206,6 +206,12 @@ try:
 except Exception:
     scan_static_scripts = None
     STATIC_SCRIPT_IMPORT_ERROR = traceback.format_exc()
+try:
+    from decompile_tool import DecompileToolWindow
+    DECOMPILE_TOOL_IMPORT_ERROR = ''
+except Exception:
+    DecompileToolWindow = None
+    DECOMPILE_TOOL_IMPORT_ERROR = traceback.format_exc()
 CONFIG_DIR = os.path.join(DATA_DIR, 'config')
 LOG_DIR = os.path.join(DATA_DIR, 'logs')
 SETTINGS_PATH = os.path.join(CONFIG_DIR, 'settings.json')
@@ -1249,6 +1255,8 @@ class WoTApiBrowser(object):
         self.scan_button.pack(side=tk.LEFT, padx=3)
         self.stop_button = ttk.Button(top, text=u'Stop Scan', command=self.stop_scan, state=tk.DISABLED)
         self.stop_button.pack(side=tk.LEFT)
+        self.tool_button = ttk.Button(top, text=u'Tool', command=self.open_tools)
+        self.tool_button.pack(side=tk.RIGHT, padx=6)
         self.model_viewer_button = ttk.Button(top, text=u'Model Viewer / Extractor', command=self.open_model_viewer)
         self.model_viewer_button.pack(side=tk.RIGHT, padx=6)
         second = ttk.Frame(self.root, padding=5)
@@ -1322,6 +1330,15 @@ class WoTApiBrowser(object):
         return
 
 
+
+    def open_tools(self):
+        if DecompileToolWindow is None:
+            tkMessageBox.showerror(
+                u'Tool unavailable',
+                u'Could not load the decompiler tool:\\n' + to_unicode(DECOMPILE_TOOL_IMPORT_ERROR),
+                parent=self.root)
+            return
+        DecompileToolWindow(self.root, RES_DIR, TEMP_DIR)
 
     def open_model_viewer(self):
         """Open the on-demand model inspection and extraction workspace."""
