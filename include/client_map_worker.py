@@ -74,6 +74,73 @@ def _atomic_json(path, payload):
         raise
 
 
+def _atomic_resource_tree_json(path, root, local_count,
+                                  package_count, logical_count):
+    """Write a large logical tree incrementally to avoid JSON-sized RAM copies."""
+    parent = os.path.dirname(path)
+    if parent and not os.path.isdir(parent):
+        os.makedirs(parent)
+    temp_path = path + '.building'
+    stream = open(temp_path, 'wb')
+    encoder = json.JSONEncoder(ensure_ascii=True, sort_keys=True,
+                               separators=(',', ':'))
+
+    def write_node(node):
+        if node['kind'] == 'file':
+            stream.write('{"kind":"file","name":')
+            stream.write(encoder.encode(node['name']))
+            stream.write(',"sources":[')
+            for index, source in enumerate(node.get('sources', [])):
+                if index:
+                    stream.write(',')
+                stream.write(encoder.encode(source))
+            stream.write(']}')
+            return
+        children = list(node.get('children', {}).values())
+        children.sort(key=lambda item: (
+            0 if item['kind'] == 'directory' else 1,
+            item['name'].lower(), item['name']))
+        stream.write('{"children":[')
+        for index, child in enumerate(children):
+            if index:
+                stream.write(',')
+            write_node(child)
+        stream.write('],"kind":"directory","name":')
+        stream.write(encoder.encode(node['name']))
+        stream.write('}')
+
+    try:
+        stream.write('{"logical_file_count":%d,"local_file_occurrences":%d,' %
+                     (logical_count, local_count))
+        stream.write('"package_member_occurrences":%d,"root":' % package_count)
+        write_node(root)
+        stream.write(',"schema_version":1}')
+        stream.flush()
+    except Exception:
+        stream.close()
+        try:
+            os.remove(temp_path)
+        except Exception:
+            pass
+        raise
+    else:
+        stream.close()
+
+    backup_path = path + '.previous'
+    if os.path.exists(backup_path):
+        os.remove(backup_path)
+    if os.path.exists(path):
+        os.rename(path, backup_path)
+    try:
+        os.rename(temp_path, path)
+        if os.path.exists(backup_path):
+            os.remove(backup_path)
+    except Exception:
+        if os.path.exists(backup_path) and not os.path.exists(path):
+            os.rename(backup_path, path)
+        raise
+
+
 def _write_jsonl(stream, record):
     stream.write(json.dumps(record, ensure_ascii=True, sort_keys=True).encode('utf-8'))
     stream.write(b'\x0a')
@@ -419,26 +486,15 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
         finally:
             stream.close()
 
-    def serialize(node):
-        if node['kind'] == 'file':
-            return {'name': node['name'], 'kind': 'file',
-                    'sources': node['sources']}
-        children = list(node['children'].values())
-        children.sort(key=lambda item: (
-            0 if item['kind'] == 'directory' else 1,
-            item['name'].lower(), item['name']))
-        return {'name': node['name'], 'kind': 'directory',
-                'children': [serialize(item) for item in children]}
-
-    payload = {
+    logical_count = _count_tree_files(root)
+    _atomic_resource_tree_json(
+        output_path, root, local_count, package_count, logical_count)
+    return {
         'schema_version': 1,
-        'root': serialize(root),
         'local_file_occurrences': local_count,
         'package_member_occurrences': package_count,
-        'logical_file_count': _count_tree_files(root)
+        'logical_file_count': logical_count
     }
-    _atomic_json(output_path, payload)
-    return payload
 
 
 def _count_tree_files(node):
