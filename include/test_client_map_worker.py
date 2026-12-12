@@ -37,6 +37,10 @@ def main():
         mod_stream = open(ignored_mod, 'wb')
         mod_stream.write(b'not-scanned')
         mod_stream.close()
+        dotfile_path = os.path.join(loose_dir, '.stylelintignore')
+        dotfile_stream = open(dotfile_path, 'wb')
+        dotfile_stream.write(b'node_modules')
+        dotfile_stream.close()
 
         pkg_path = os.path.join(package_dir, 'scripts.pkg')
         archive = zipfile.ZipFile(pkg_path, 'w', zipfile.ZIP_STORED)
@@ -50,7 +54,7 @@ def main():
         manifest = scan_client(res_root, output)
         assert manifest['local_file_count'] >= 2
         assert manifest['package_count'] == 1
-        assert manifest['virtual_candidate_count'] == 3
+        assert manifest['virtual_candidate_count'] == 4
         assert manifest['complete'] is True
         catalog_dir = os.path.join(base, 'browser_wotdata', 'FileTypes')
         local_map_paths = [os.path.join(output, name)
@@ -77,6 +81,9 @@ def main():
         with open(os.path.join(catalog_dir, 'catalog.json'), 'rb') as catalog_stream:
             saved_catalog = json.loads(catalog_stream.read().decode('utf-8'))
         assert saved_catalog['extension_count'] >= 3
+        extension_names = [row['extension'] for row in saved_catalog['extensions']]
+        assert '.stylelintignore' in extension_names
+        assert '[no extension]' not in extension_names
         assert '.pkg' not in [row['extension'] for row in saved_catalog['extensions']]
         with open(os.path.join(catalog_dir, 'catalog.md'), 'rb') as catalog_stream:
             catalog_markdown = catalog_stream.read()
@@ -136,7 +143,7 @@ def main():
         resumed_manifest = scan_client(res_root, output, stop_event=stop_event, resume=True)
         assert resumed_manifest['complete'] is True
         assert resumed_manifest['package_count'] == 2
-        assert resumed_manifest['virtual_candidate_count'] == 5
+        assert resumed_manifest['virtual_candidate_count'] == 6
         assert not os.path.exists(marker_path)
         resumed_local_paths = [os.path.join(output, name)
                                for name in resumed_manifest.get('local_maps', [resumed_manifest['local_map']])]
