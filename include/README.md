@@ -64,6 +64,16 @@ The selected WoT installation is a read-only source. Resource workers may open s
 - Local files are counted once; PKG members are counted per archive entry. PKG containers themselves are counted as local `.pkg` files. No package payload is extracted to create these statistics.
 
 
+## res Resource Map
+
+- The GUI stores a dedicated `res_root` setting. Choose the actual `res` directory (for example `D:\\World_of_Tanks_EU\\res`); it must contain `packages/`. The game-root setting remains the parent directory for the existing Full Scan and selected-resource workflows.
+- `Scan res` first inventories files under the selected `res` directory, then recursively indexes `.pkg` archives only beneath `res/packages/`. The game installation is read-only.
+- `.wotmod` files are excluded from this resource-map scan. PKG payloads are not extracted to build the map; only archive directory metadata is read.
+- `resource_tree.json` merges package members into the same logical folder paths as loose files. Matching folder paths are merged case-insensitively; source package and member paths remain in file metadata.
+- Empty directories from the physical `res` tree are retained. The logical tree is shown in the separate resizable `res - Resource Map` window, with a horizontally/vertically scrollable tree on the left and a fixed-width, vertically scrollable File types list on the right.
+- `View res map` stays disabled until the selected res path matches a completed scan and both the logical tree and extension catalog are present.
+- The extension catalog counts physical files (including `.pkg` containers) and PKG member occurrences. It also feeds the existing file-extension dictionary.
+
 ## Compact client dictionaries
 
 `_dictionaries/` stores one evolving record per observed data type or file extension plus grouped unresolved observations. Repeated scans merge into existing records, update observed minimum/maximum values, and retain bounded representative examples. Observed bounds are never presented as confirmed type limits. Unknown groups use a structural family key; a similarity group is not proof of semantic identity.
