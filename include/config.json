@@ -38,9 +38,16 @@
     "scan_behavior": "resume_static_and_runtime_checkpoints",
     "static_source_root": "../res",
     "static_stage_precedes_repl": true,
-    "static_file_extensions": [".py", ".pyc"],
+    "static_file_extensions": [
+      ".py",
+      ".pyc"
+    ],
     "knowledge_file_max_bytes": 103809024,
-    "knowledge_formats": [".md", ".json", ".jsonl"],
+    "knowledge_formats": [
+      ".md",
+      ".json",
+      ".jsonl"
+    ],
     "local_file_scanning": false,
     "max_repl_modules": 0,
     "max_objects_per_module": 0,
@@ -49,7 +56,9 @@
     "max_datasection_nodes": 0,
     "max_datasection_samples_stored": 30,
     "unlimited_inventory": true,
-    "dictionary_updates": "merge_observations_and_group_similar_unknowns"
+    "dictionary_updates": "merge_observations_and_group_similar_unknowns",
+    "project_res_scanning": true,
+    "scan_scope": "project_res_tree_only_for_static_python_analysis"
   },
   "client_safety": {
     "never_close_client": true,
