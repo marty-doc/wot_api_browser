@@ -142,7 +142,7 @@ class ResourceMapWindow(object):
             row = ttk.Frame(self.type_rows)
             row.pack(fill=tk.X, padx=2, pady=1)
             button = ttk.Button(
-                row, text=u'⇧', width=3,
+                row, text=u'▤↑', width=4,
                 command=lambda ext=extension: self.copy_type(ext))
             button.pack(side=tk.LEFT, padx=(0, 5))
             ttk.Label(row, text=u'%s - %d' % (extension, count),
