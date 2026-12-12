@@ -25,9 +25,10 @@ def _read_json(path):
 
 
 class ResourceMapWindow(object):
-    def __init__(self, parent, map_dir):
+    def __init__(self, parent, map_dir, catalog_path=None):
         self.parent = parent
         self.map_dir = map_dir
+        self.catalog_path = catalog_path or os.path.join(map_dir, 'catalog.json')
         self.window = tk.Toplevel(parent)
         self.window.title(u'res - Resource Map')
         self.window.geometry('1180x760')
@@ -40,9 +41,8 @@ class ResourceMapWindow(object):
 
     def _build(self):
         tree_path = os.path.join(self.map_dir, 'resource_tree.json')
-        catalog_path = os.path.join(self.map_dir, 'catalog.json')
         tree_payload = _read_json(tree_path)
-        catalog = _read_json(catalog_path)
+        catalog = _read_json(self.catalog_path)
         root_node = tree_payload.get('root', {})
         extensions = catalog.get('extensions', [])
 
@@ -185,6 +185,6 @@ class ResourceMapWindow(object):
         return None
 
 
-def open_resource_map(parent, map_dir):
+def open_resource_map(parent, map_dir, catalog_path=None):
     """Open the resource map in a separate resizable Toplevel window."""
-    return ResourceMapWindow(parent, map_dir)
+    return ResourceMapWindow(parent, map_dir, catalog_path)
