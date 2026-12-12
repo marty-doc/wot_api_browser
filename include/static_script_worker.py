@@ -460,7 +460,7 @@ def _markdown(row):
                       u'- Status: %s' % decomp.get('status', ''),
                       u'- Code: %s' % decomp.get('code', ''),
                       u'- Message: %s' % decomp.get('message', ''),
-                      u'- Decompiled source: %s' % row.get('decompiled_source_path', ''), u''])
+                      u'- Decompiled source: analyzed from an isolated TEMP copy; source copy is not retained in the knowledge base.', u''])
     lines.extend([u'## Module', u'',
                   row.get('module_docstring', '') or u'(No module docstring recorded.)',
                   u'', u'## Classes, functions, methods and assignments', u''])
@@ -585,9 +585,8 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
     _assert_workspace_outside_client(res_root, temp_root, 'TEMP workspace')
     root = os.path.join(output_root, 'StaticScripts')
     files_root = os.path.join(root, 'files')
-    decompiled_root = os.path.join(root, 'decompiled')
     work_root = os.path.join(temp_root, 'static_pyc')
-    for directory in (files_root, decompiled_root):
+    for directory in (files_root,):
         if not os.path.isdir(directory): os.makedirs(directory)
     checkpoint = os.path.join(root, 'scan_state.json')
     try:
@@ -676,8 +675,6 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 if decoded_source is not None:
                     decompiler_temp_paths = [decompilation.get('input_path', ''),
                                               decompilation.get('output_path', '')]
-                    source_artifact = os.path.join(decompiled_root, record_id + '.py')
-                    _atomic(source_artifact, decoded_source)
                     record = _analyze(relative, decoded_source, source_type,
                                       package_path, original_sha=digest)
                     record['status'] = ('BYTECODE_DECOMPILED'
@@ -690,8 +687,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                     record['bytecode_size_bytes'] = len(raw)
                     record['analysis_method'] = 'DECOMPILED_PYC_STATIC_AST'
                     record['line_number_basis'] = 'DECOMPILED_SOURCE'
-                    record['decompiled_source_path'] = os.path.relpath(
-                        source_artifact, output_root).replace(chr(92), '/')
+                    record['decompiled_source_retained'] = False
                     decompiled_count += 1
                 else:
                     code = decompilation.get('code')
@@ -786,7 +782,6 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         'schema_version': 3, 'res_root': res_root,
         'updated_utc': state['updated_utc'], 'complete': state['complete'],
         'counts': state['counts'], 'records_directory': 'files',
-        'decompiled_sources_directory': 'decompiled',
         'note': ('Python 2.7 .pyc files are decompiled with the existing '
                  'uncompyle2 adapter and then analyzed statically. Other '
                  'bytecode versions remain explicitly unsupported.')}
