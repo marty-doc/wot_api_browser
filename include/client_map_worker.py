@@ -235,31 +235,33 @@ def _local_files(client_root):
             yield path
 
 
-def _load_partial_map_keys(local_path, virtual_path):
+def _load_partial_map_keys(local_paths, virtual_paths):
     local_seen = set()
     virtual_seen = set()
-    if os.path.isfile(local_path):
-        with open(local_path, 'rb') as stream:
-            for raw in stream:
-                try:
-                    row = json.loads(raw.decode('utf-8'))
-                    if row.get('path'):
-                        local_seen.add(_text(row.get('path')))
-                except Exception:
-                    continue
-    if os.path.isfile(virtual_path):
-        with open(virtual_path, 'rb') as stream:
-            for raw in stream:
-                try:
-                    row = json.loads(raw.decode('utf-8'))
-                    if row.get('source_type') == 'package':
-                        key = 'package|' + _text(row.get('package_path')) + '|' + _text(row.get('member_path') or row.get('virtual_path'))
-                    else:
-                        key = 'loose|' + _text(row.get('source_path') or row.get('virtual_path'))
-                    if key.strip('|'):
-                        virtual_seen.add(key)
-                except Exception:
-                    continue
+    for local_path in _map_paths(local_paths):
+        if os.path.isfile(local_path):
+            with open(local_path, 'rb') as stream:
+                for raw in stream:
+                    try:
+                        row = json.loads(raw.decode('utf-8'))
+                        if row.get('path'):
+                            local_seen.add(_text(row.get('path')))
+                    except Exception:
+                        continue
+    for virtual_path in _map_paths(virtual_paths):
+        if os.path.isfile(virtual_path):
+            with open(virtual_path, 'rb') as stream:
+                for raw in stream:
+                    try:
+                        row = json.loads(raw.decode('utf-8'))
+                        if row.get('source_type') == 'package':
+                            key = 'package|' + _text(row.get('package_path')) + '|' + _text(row.get('member_path') or row.get('virtual_path'))
+                        else:
+                            key = 'loose|' + _text(row.get('source_path') or row.get('virtual_path'))
+                        if key.strip('|'):
+                            virtual_seen.add(key)
+                    except Exception:
+                        continue
     return local_seen, virtual_seen
 
 
@@ -285,33 +287,42 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                 resume_state = json.loads(marker_stream.read().decode('utf-8'))
         except Exception:
             resume_state = {}
-    can_resume = bool(
-        resume_state.get('client_root') == client_root and
-        os.path.basename(resume_state.get('local_building', '')) == resume_state.get('local_building') and
-        os.path.basename(resume_state.get('virtual_building', '')) == resume_state.get('virtual_building') and
-        os.path.isfile(os.path.join(output_dir, resume_state.get('local_building', ''))) and
-        os.path.isfile(os.path.join(output_dir, resume_state.get('virtual_building', ''))))
-    if can_resume:
-        local_name = resume_state.get('local_map_name')
-        virtual_name = resume_state.get('virtual_map_name')
-        if not local_name or os.path.basename(local_name) != local_name:
-            can_resume = False
-        if not virtual_name or os.path.basename(virtual_name) != virtual_name:
-            can_resume = False
+    local_map_names = _map_paths(resume_state.get('local_map_names'))
+    virtual_map_names = _map_paths(resume_state.get('virtual_map_names'))
+    local_building_names = _map_paths(resume_state.get('local_building_names'))
+    virtual_building_names = _map_paths(resume_state.get('virtual_building_names'))
+    if not local_map_names and resume_state.get('local_map_name'):
+        local_map_names = [resume_state.get('local_map_name')]
+    if not virtual_map_names and resume_state.get('virtual_map_name'):
+        virtual_map_names = [resume_state.get('virtual_map_name')]
+    if not local_building_names and resume_state.get('local_building'):
+        local_building_names = [resume_state.get('local_building')]
+    if not virtual_building_names and resume_state.get('virtual_building'):
+        virtual_building_names = [resume_state.get('virtual_building')]
+    safe_resume_names = bool(
+        local_map_names and virtual_map_names and
+        local_building_names and virtual_building_names and
+        all(os.path.basename(name) == name for name in
+            local_map_names + virtual_map_names +
+            local_building_names + virtual_building_names) and
+        all(os.path.isfile(os.path.join(output_dir, name))
+            for name in local_building_names + virtual_building_names))
+    can_resume = bool(resume_state.get('client_root') == client_root and
+                      safe_resume_names)
     if not can_resume:
         generation = '%s_%s' % (time.strftime('%Y%m%d_%H%M%S', time.gmtime()), int(time.time() * 1000000))
-        local_name = 'local_resources_%s.jsonl' % generation
-        virtual_name = 'virtual_resources_%s.jsonl' % generation
-        local_building = local_name + '.building'
-        virtual_building = virtual_name + '.building'
-    else:
-        local_building = resume_state['local_building']
-        virtual_building = resume_state['virtual_building']
-    local_path = os.path.join(output_dir, local_name)
-    virtual_path = os.path.join(output_dir, virtual_name)
-    local_tmp = os.path.join(output_dir, local_building)
-    virtual_tmp = os.path.join(output_dir, virtual_building)
-    local_seen, virtual_seen = _load_partial_map_keys(local_tmp, virtual_tmp) if can_resume else (set(), set())
+        local_name = 'local_resources_%s_001.jsonl' % generation
+        virtual_name = 'virtual_resources_%s_001.jsonl' % generation
+        local_map_names = [local_name]
+        virtual_map_names = [virtual_name]
+        local_building_names = [local_name + '.building']
+        virtual_building_names = [virtual_name + '.building']
+    local_name = local_map_names[0]
+    virtual_name = virtual_map_names[0]
+    local_seen, virtual_seen = _load_partial_map_keys(
+        [os.path.join(output_dir, name) for name in local_building_names],
+        [os.path.join(output_dir, name) for name in virtual_building_names]
+    ) if can_resume else (set(), set())
     local_count = len(local_seen)
     virtual_count = len(virtual_seen)
     package_count = 0
@@ -320,7 +331,10 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
     _atomic_json(incomplete_marker, {
         'status': 'building', 'client_root': client_root,
         'local_map_name': local_name, 'virtual_map_name': virtual_name,
-        'local_building': local_building, 'virtual_building': virtual_building,
+        'local_map_names': local_map_names,
+        'virtual_map_names': virtual_map_names,
+        'local_building_names': local_building_names,
+        'virtual_building_names': virtual_building_names,
         'partial_local_count': local_count, 'partial_virtual_count': virtual_count,
         'started_utc': resume_state.get('started_utc') or time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'resumed': bool(can_resume)
@@ -329,8 +343,10 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
     package_set = set(os.path.normcase(os.path.realpath(p)) for p in package_paths)
 
     try:
-        local_stream = open(local_tmp, 'ab' if can_resume else 'wb')
-        virtual_stream = open(virtual_tmp, 'ab' if can_resume else 'wb')
+        local_writer = JsonlShardWriter(
+            output_dir, local_map_names, local_building_names, can_resume)
+        virtual_writer = JsonlShardWriter(
+            output_dir, virtual_map_names, virtual_building_names, can_resume)
         try:
             for source_path in _local_files(client_root):
                 if stop_event is not None and stop_event.is_set():
@@ -347,13 +363,13 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                         'extension': os.path.splitext(source_path)[1].lower(),
                         'source_type': 'local'
                     }
-                    _write_jsonl(local_stream, record)
+                    local_writer.write(record)
                     local_seen.add(relative)
                     local_count = len(local_seen)
                     if os.path.normcase(os.path.realpath(source_path)) not in package_set:
                         virtual_key = 'loose|' + relative
                         if virtual_key not in virtual_seen:
-                            _write_jsonl(virtual_stream, {
+                            virtual_writer.write({
                                 'virtual_path': relative, 'source_type': 'loose',
                                 'source_path': relative, 'size_bytes': int(stat.st_size),
                                 'mtime': int(stat.st_mtime)
@@ -408,23 +424,30 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                 package_count += 1
                 if progress_callback is not None:
                     progress_callback(index + 1, total, relative_package, item_error)
-            local_stream.flush()
-            virtual_stream.flush()
         finally:
-            local_stream.close()
-            virtual_stream.close()
+            local_map_names = local_writer.names
+            virtual_map_names = virtual_writer.names
+            local_building_names = local_writer.building_names
+            virtual_building_names = virtual_writer.building_names
+            local_writer.close()
+            virtual_writer.close()
 
         # A paused generation stays as .building JSONL files and can be
         # appended to by the next Scan. Only a complete generation is published.
         if not stopped:
-            os.rename(local_tmp, local_path)
-            os.rename(virtual_tmp, virtual_path)
+            local_map_names = local_writer.publish()
+            virtual_map_names = virtual_writer.publish()
         manifest = {
             'schema_version': 1,
             'created_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
             'client_root': client_root,
-            'local_map': local_name,
-            'virtual_map': virtual_name,
+            'local_map': local_map_names[0],
+            'virtual_map': virtual_map_names[0],
+            'local_maps': local_map_names,
+            'virtual_maps': virtual_map_names,
+            'jsonl_shard_limit_bytes': MAX_JSONL_SHARD_BYTES,
+            'local_map_sizes': [os.path.getsize(os.path.join(output_dir, name)) for name in local_map_names] if not stopped else [],
+            'virtual_map_sizes': [os.path.getsize(os.path.join(output_dir, name)) for name in virtual_map_names] if not stopped else [],
             'local_file_count': local_count,
             'virtual_candidate_count': virtual_count,
             'package_count': package_count,
@@ -441,7 +464,10 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
             _atomic_json(incomplete_marker, {
                 'status': 'paused', 'client_root': client_root,
                 'local_map_name': local_name, 'virtual_map_name': virtual_name,
-                'local_building': local_building, 'virtual_building': virtual_building,
+                'local_map_names': local_map_names,
+                'virtual_map_names': virtual_map_names,
+                'local_building_names': local_building_names,
+                'virtual_building_names': virtual_building_names,
                 'updated_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                 'partial_local_count': local_count,
                 'partial_virtual_count': virtual_count
