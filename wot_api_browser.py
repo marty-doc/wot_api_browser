@@ -1210,7 +1210,7 @@ class WoTApiBrowser(object):
         self.client_root_var.trace('w', self.on_client_root_changed)
         self.res_root_var.trace('w', self.on_client_root_changed)
         self.refresh_scan_readiness()
-        self.status_var.set(u'Preparing JSON/Markdown knowledge store...')
+        self.status_var.set(u'Preparing JSON/Markdown/JSONL knowledge store...')
         maintenance_thread = threading.Thread(target=self.initialize_wotdata_store)
         maintenance_thread.daemon = True
         maintenance_thread.start()
@@ -2168,7 +2168,7 @@ class WoTApiBrowser(object):
             tkMessageBox.showinfo(APP_TITLE, u'The knowledge store is still being checked or repaired. Try again when initialization finishes.')
             return
         if self.wotdata_store is None:
-            tkMessageBox.showerror(APP_TITLE, u'The wotdata JSON/Markdown store could not be initialized:\n%s' % self.wotdata_error[-1500:])
+            tkMessageBox.showerror(APP_TITLE, u'The wotdata knowledge store could not be initialized:\n%s' % self.wotdata_error[-1500:])
             return
         if not self.repl_connected:
             tkMessageBox.showwarning(APP_TITLE, u'Connect to the already-running WoT client through REPL before starting research.')
