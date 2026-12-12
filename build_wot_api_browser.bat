@@ -82,14 +82,14 @@ if errorlevel 1 (
 if errorlevel 1 (
     echo ERROR: Static script analysis and bytecode inventory self-tests failed.
     exit /b 1
+)
 
 "%PYTHON_EXE%" "include\test_decompile_tool.py"
 if errorlevel 1 (
     echo ERROR: Batch .pyc decompiler tool self-tests failed.
     exit /b 1
 )
-)
 
-echo SUCCESS: Browser and helpers compiled; storage, REPL, PKG scanner, client map, resource pipeline, resource copy, configuration, dictionary and static script and batch decompiler self-tests passed.
+echo SUCCESS: Browser and helpers compiled; storage, REPL, PKG scanner, client map, resource pipeline, resource copy, configuration, dictionary, static script and batch decompiler self-tests passed.
 echo Start the browser and connect to the already-running client before scanning.
 exit /b 0
