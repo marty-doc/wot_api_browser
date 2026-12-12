@@ -120,7 +120,7 @@ The selected WoT installation is a read-only source. Resource workers may open s
 - Runtime inventory and deep inspection cover all modules currently present in `sys.modules`; the scanner does not import every unloaded module because imports may execute code or alter client state.
 - Module-object, total-module, VFS-directory, per-directory-entry, DataSection-section and DataSection-node count caps are disabled. DataSection trees are traversed iteratively.
 - The REPL still uses one request at a time, bounded module batches and a 16 MiB response-frame safety limit.
-- Stop checkpoints runtime module work, VFS directory work, resource decoding and partial local/PKG JSONL maps. Scan resumes the incomplete queues and appends only missing map paths/members. Full Scan intentionally rebuilds the resource map.
+- Stop checkpoints static source analysis and runtime module/VFS research. Scan resumes these research queues. The separate `Scan res` action manages the optional client resource map; it is not part of the two-stage Python/API Full Scan.
 - `pyc_decompiler_worker.py` statically decompiles Python 2.7 `.pyc` copies from the relevant project TEMP workspace (for static scripts: `temp/static_pyc/`) with `uncompyle2`; it never executes bytecode.
 
 
