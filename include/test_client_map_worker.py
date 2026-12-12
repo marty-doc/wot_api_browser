@@ -125,8 +125,24 @@ def main():
         assert resumed_manifest['package_count'] == 2
         assert resumed_manifest['virtual_candidate_count'] == 5
         assert not os.path.exists(marker_path)
+        resumed_tree = build_resource_tree(
+            os.path.join(output, resumed_manifest['local_map']),
+            os.path.join(output, resumed_manifest['virtual_map']),
+            os.path.join(output, 'resource_tree_resumed.json'), res_root)
 
-        print('PASS: res file map, merged PKG tree, extension catalog, selective TEMP copies and resumable scan.')
+        def find_child(node, name):
+            for child in node.get('children', []):
+                if child.get('name', '').lower() == name.lower():
+                    return child
+            return None
+
+        scripts_node = find_child(resumed_tree['root'], 'scripts')
+        client_node = find_child(scripts_node, 'client') if scripts_node else None
+        assert client_node is not None
+        assert find_child(client_node, 'config.xml') is not None
+        assert find_child(client_node, 'another.xml') is not None
+
+        print('PASS: res map, merged PKG folders, empty directories, extension catalog, TEMP safety and resumable scan.')
     finally:
         shutil.rmtree(base)
 
