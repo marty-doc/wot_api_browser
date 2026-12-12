@@ -1,19 +1,27 @@
 # -*- coding: utf-8 -*-
 from __future__ import print_function
 
-"""Standalone Tk window for browsing the unified WoT res resource map."""
+"""Standalone Tk window for browsing and selectively copying WoT res resources."""
 
 import json
 import os
+import Queue
+import threading
 
 try:
     import Tkinter as tk
     import ttk
     import tkFont
+    import tkMessageBox
 except ImportError:
     import tkinter as tk
-    from tkinter import ttk
-    import tkinter.font as tkFont
+    from tkinter import ttk, font as tkFont, messagebox as tkMessageBox
+    import queue as Queue
+
+try:
+    from resource_copy_worker import copy_resource_type
+except Exception:
+    copy_resource_type = None
 
 
 def _read_json(path):
@@ -25,21 +33,28 @@ def _read_json(path):
 
 
 class ResourceMapWindow(object):
-    def __init__(self, parent, map_dir, catalog_path=None):
+    def __init__(self, parent, map_dir, catalog_path=None,
+                 res_root=None, destination_root=None):
         self.parent = parent
         self.map_dir = map_dir
         self.catalog_path = catalog_path or os.path.join(map_dir, 'catalog.json')
+        self.res_root = res_root or ''
+        self.destination_root = destination_root or os.path.dirname(map_dir)
         self.window = tk.Toplevel(parent)
         self.window.title(u'res — Resource Map')
         self.window.geometry('1180x760')
         self.window.minsize(700, 420)
         self.window.resizable(True, True)
         self.drag_state = None
-        self._wheel_remainder = 0
+        self._wheel_remainder = {'tree': 0, 'types': 0}
         self.tree_frame = None
         self.list_frame = None
         self.tree = None
-        self.file_types = None
+        self.type_canvas = None
+        self.type_rows = None
+        self.status_var = tk.StringVar()
+        self.copy_queue = Queue.Queue()
+        self.copy_thread = None
         self._build()
 
     def _build(self):
@@ -58,15 +73,15 @@ class ResourceMapWindow(object):
         lines = []
         for row in extensions:
             extension = row.get('extension', '[no extension]')
+            if extension == '.pkg':
+                continue
             count = int(row.get('total_count', 0) or 0)
             lines.append((extension, count))
         lines.sort(key=lambda item: (-item[1], item[0].lower()))
         font = tkFont.nametofont('TkFixedFont')
-        max_pixels = 0
-        for extension, count in lines:
-            label = u'%s - %d' % (extension, count)
-            max_pixels = max(max_pixels, font.measure(label))
-        right_width = max(190, max_pixels + 34)
+        max_pixels = max([font.measure(u'%s - %d' % item)
+                          for item in lines] or [160])
+        right_width = max(245, min(360, max_pixels + 74))
 
         outer = ttk.Frame(self.window, padding=5)
         outer.pack(fill=tk.BOTH, expand=True)
@@ -96,8 +111,9 @@ class ResourceMapWindow(object):
         xbar.grid(row=1, column=0, sticky='ew')
         tree_frame.rowconfigure(0, weight=1)
         tree_frame.columnconfigure(0, weight=1)
-        tree_width = max(900, max_tree_width(root_node) * 8 + 70)
-        self.tree.column('#0', stretch=False, width=tree_width, minwidth=300)
+        self.tree.column('#0', stretch=False,
+                         width=max(900, max_tree_width(root_node) * 8 + 70),
+                         minwidth=300)
         root_id = self._insert_node('', root_node)
         if root_id:
             self.tree.item(root_id, open=True)
@@ -107,26 +123,47 @@ class ResourceMapWindow(object):
         list_frame = ttk.Frame(right)
         self.list_frame = list_frame
         list_frame.pack(fill=tk.BOTH, expand=True)
-        self.file_types = tk.Listbox(
-            list_frame, width=max(22, int((max_pixels / 8) + 3)),
-            height=20, font='TkFixedFont', activestyle='none',
-            exportselection=False)
+        self.type_canvas = tk.Canvas(list_frame, highlightthickness=0,
+                                     borderwidth=0)
         type_scroll = ttk.Scrollbar(
-            list_frame, orient=tk.VERTICAL, command=self.file_types.yview)
-        self.file_types.configure(yscrollcommand=type_scroll.set)
-        self.file_types.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+            list_frame, orient=tk.VERTICAL, command=self.type_canvas.yview)
+        self.type_canvas.configure(yscrollcommand=type_scroll.set)
+        self.type_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         type_scroll.pack(side=tk.RIGHT, fill=tk.Y)
-        for extension, count in lines:
-            self.file_types.insert(tk.END, u'%s - %d' % (extension, count))
+        self.type_rows = ttk.Frame(self.type_canvas)
+        self.type_window = self.type_canvas.create_window(
+            (0, 0), window=self.type_rows, anchor='nw')
+        self.type_rows.bind('<Configure>', self._types_configured)
+        self.type_canvas.bind('<Configure>', self._types_canvas_configured)
 
-        # Bind wheel events at the application level: on Windows Tk may send
-        # them to the widget under the pointer, including themed child widgets.
+        for extension, count in lines:
+            row = ttk.Frame(self.type_rows)
+            row.pack(fill=tk.X, padx=2, pady=1)
+            button = ttk.Button(
+                row, text=u'⇧', width=3,
+                command=lambda ext=extension: self.copy_type(ext))
+            button.pack(side=tk.LEFT, padx=(0, 5))
+            ttk.Label(row, text=u'%s - %d' % (extension, count),
+                      font='TkFixedFont').pack(side=tk.LEFT, anchor=tk.W)
+
+        ttk.Separator(right, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=5)
+        ttk.Label(right, textvariable=self.status_var,
+                  wraplength=right_width - 12).pack(fill=tk.X, anchor=tk.W)
+
+        # One global wheel handler routes exclusively to the panel under the
+        # pointer. The narrow divider is intentionally a neutral dead zone.
         self._bind_dragging(self.tree)
-        self._bind_dragging(self.file_types)
+        self._bind_dragging(self.type_canvas)
         self.window.bind_all('<MouseWheel>', self._mouse_wheel, add='+')
-        self.window.bind_all('<Shift-MouseWheel>', self._mouse_wheel, add='+')
         self.window.bind_all('<Button-4>', self._wheel_up, add='+')
         self.window.bind_all('<Button-5>', self._wheel_down, add='+')
+        self.window.after(100, self._poll_copy_queue)
+
+    def _types_configured(self, event):
+        self.type_canvas.configure(scrollregion=self.type_canvas.bbox('all'))
+
+    def _types_canvas_configured(self, event):
+        self.type_canvas.itemconfigure(self.type_window, width=event.width)
 
     def _insert_node(self, parent_id, node):
         if not isinstance(node, dict):
@@ -134,10 +171,9 @@ class ResourceMapWindow(object):
         name = node.get('name', '')
         kind = node.get('kind', 'directory')
         if kind == 'directory':
-            label = u'%s/' % name
-            item_id = self.tree.insert(parent_id, tk.END, text=label, open=False)
-            children = node.get('children', [])
-            for child in children:
+            item_id = self.tree.insert(
+                parent_id, tk.END, text=u'%s/' % name, open=False)
+            for child in node.get('children', []):
                 self._insert_node(item_id, child)
             return item_id
         self.tree.insert(parent_id, tk.END, text=name)
@@ -150,58 +186,127 @@ class ResourceMapWindow(object):
 
     def _wheel_target(self, event):
         try:
-            widget = self.window.winfo_containing(event.x_root, event.y_root)
-        except Exception:
-            return None
-        if widget is None:
-            return None
-        try:
-            if widget.winfo_toplevel() is not self.window:
+            if self.window.winfo_containing(event.x_root, event.y_root) is None:
                 return None
-            x = event.x_root - self.tree_frame.winfo_rootx()
-            y = event.y_root - self.tree_frame.winfo_rooty()
-            if (0 <= x < self.tree_frame.winfo_width() and
-                    0 <= y < self.tree_frame.winfo_height()):
-                return self.tree
-            x = event.x_root - self.list_frame.winfo_rootx()
-            y = event.y_root - self.list_frame.winfo_rooty()
-            if (0 <= x < self.list_frame.winfo_width() and
-                    0 <= y < self.list_frame.winfo_height()):
-                return self.file_types
+            if self.window.winfo_toplevel() is not self.window:
+                return None
+            x, y = event.x_root, event.y_root
+            lx, ly = self.tree_frame.winfo_rootx(), self.tree_frame.winfo_rooty()
+            if (lx <= x < lx + self.tree_frame.winfo_width() and
+                    ly <= y < ly + self.tree_frame.winfo_height()):
+                return 'tree'
+            rx, ry = self.list_frame.winfo_rootx(), self.list_frame.winfo_rooty()
+            if (rx <= x < rx + self.list_frame.winfo_width() and
+                    ry <= y < ry + self.list_frame.winfo_height()):
+                return 'types'
         except Exception:
             return None
         return None
 
-    def _mouse_wheel(self, event):
+    def _scroll_wheel(self, event, direction=None):
         target = self._wheel_target(event)
         if target is None:
             return None
-        delta = getattr(event, 'delta', 0)
-        # Accumulate high-resolution wheel deltas instead of discarding
-        # events smaller than the traditional Windows 120-unit notch.
-        self._wheel_remainder += delta
-        units = int(self._wheel_remainder / 120.0)
-        self._wheel_remainder -= units * 120
-        if units:
-            # The wheel is always vertical: scroll the panel currently
-            # underneath the pointer. Horizontal tree scrolling stays
-            # available through its horizontal scrollbar and mouse drag.
-            target.yview_scroll(-units * 3, 'units')
+        widget = self.tree if target == 'tree' else self.type_canvas
+        if direction is None:
+            delta = getattr(event, 'delta', 0)
+            self._wheel_remainder[target] += delta
+            units = int(self._wheel_remainder[target] / 120.0)
+            self._wheel_remainder[target] -= units * 120
+            if units:
+                widget.yview_scroll(-units * 3, 'units')
+        else:
+            widget.yview_scroll(direction * 3, 'units')
         return 'break'
 
+    def _mouse_wheel(self, event):
+        return self._scroll_wheel(event)
+
     def _wheel_up(self, event):
-        target = self._wheel_target(event)
-        if target is not None:
-            target.yview_scroll(-3, 'units')
-            return 'break'
-        return None
+        return self._scroll_wheel(event, -1)
 
     def _wheel_down(self, event):
-        target = self._wheel_target(event)
-        if target is not None:
-            target.yview_scroll(3, 'units')
-            return 'break'
-        return None
+        return self._scroll_wheel(event, 1)
+
+    def copy_type(self, extension):
+        if self.copy_thread is not None and self.copy_thread.is_alive():
+            tkMessageBox.showinfo(
+                u'Resource copy', u'Wait until the current file type copy finishes.',
+                parent=self.window)
+            return
+        if copy_resource_type is None:
+            tkMessageBox.showerror(
+                u'Resource copy', u'Copy worker could not be loaded.', parent=self.window)
+            return
+        if not self.res_root or not os.path.isdir(self.res_root):
+            tkMessageBox.showerror(
+                u'Resource copy', u'Original res folder is not available.', parent=self.window)
+            return
+        if not tkMessageBox.askyesno(
+                u'Copy resource type',
+                u'Copy all %s files from the original client into the project res folder?\n\n'
+                u'Existing destination files will be skipped.' % extension,
+                parent=self.window):
+            return
+        self.status_var.set(u'Copying %s files...' % extension)
+
+        def run_copy():
+            try:
+                manifest_path = os.path.join(
+                    self.map_dir, 'client_map_manifest.json')
+                def progress(counts, current):
+                    self.copy_queue.put(('progress', extension, dict(counts), current))
+                result = copy_resource_type(
+                    self.res_root, self.map_dir, manifest_path, extension,
+                    self.destination_root, progress)
+                self.copy_queue.put(('finished', extension, result, ''))
+            except Exception as exc:
+                self.copy_queue.put(('finished', extension, None, str(exc)))
+
+        self.copy_thread = threading.Thread(target=run_copy)
+        self.copy_thread.daemon = True
+        self.copy_thread.start()
+
+    def _poll_copy_queue(self):
+        try:
+            while True:
+                item = self.copy_queue.get_nowait()
+                if item[0] == 'progress':
+                    _kind, extension, counts, current = item
+                    self.status_var.set(
+                        u'%s: copied %d / matched %d — %s' % (
+                            extension, counts.get('copied', 0),
+                            counts.get('matched', 0), current))
+                elif item[0] == 'finished':
+                    _kind, extension, result, error = item
+                    if result is None:
+                        self.status_var.set(u'Copy failed: %s' % error)
+                        tkMessageBox.showerror(
+                            u'Resource copy', error, parent=self.window)
+                    else:
+                        self.status_var.set(
+                            u'%s: copied %d, already existed %d, errors %d.' % (
+                                extension, result.get('copied', 0),
+                                result.get('skipped_existing', 0),
+                                result.get('errors', 0)))
+                        details = u'Extension: %s\nMatched: %d\nCopied: %d\nSkipped (already existed): %d\nErrors: %d\nCopied size: %.2f MB' % (
+                            extension, result.get('matched', 0),
+                            result.get('copied', 0),
+                            result.get('skipped_existing', 0),
+                            result.get('errors', 0),
+                            result.get('bytes', 0) / (1024.0 * 1024.0))
+                        if result.get('errors_detail'):
+                            details += u'\n\nFirst errors:\n' + u'\n'.join(
+                                result['errors_detail'][:10])
+                        tkMessageBox.showinfo(
+                            u'Resource copy completed', details, parent=self.window)
+        except Queue.Empty:
+            pass
+        try:
+            if self.window.winfo_exists():
+                self.window.after(100, self._poll_copy_queue)
+        except Exception:
+            pass
 
     def _drag_start(self, event):
         self.drag_state = {
@@ -234,6 +339,8 @@ class ResourceMapWindow(object):
         return None
 
 
-def open_resource_map(parent, map_dir, catalog_path=None):
-    """Open the resource map in a separate resizable Toplevel window."""
-    return ResourceMapWindow(parent, map_dir, catalog_path)
+def open_resource_map(parent, map_dir, catalog_path=None,
+                      res_root=None, destination_root=None):
+    """Open the res map with per-extension copy actions."""
+    return ResourceMapWindow(
+        parent, map_dir, catalog_path, res_root, destination_root)
