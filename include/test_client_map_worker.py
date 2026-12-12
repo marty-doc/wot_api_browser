@@ -10,7 +10,7 @@ import zipfile
 
 from client_map_worker import (
     scan_client, copy_local_resource, copy_package_resource,
-    remove_temp_copy, build_file_type_catalog
+    remove_temp_copy, build_file_type_catalog, build_resource_tree
 )
 
 
@@ -19,8 +19,9 @@ def main():
     root = os.path.join(base, 'client')
     os.makedirs(root)
     try:
-        package_dir = os.path.join(root, 'res', 'packages')
-        loose_dir = os.path.join(root, 'res', 'loose')
+        res_root = os.path.join(root, 'res')
+        package_dir = os.path.join(res_root, 'packages')
+        loose_dir = os.path.join(res_root, 'loose')
         os.makedirs(package_dir)
         os.makedirs(loose_dir)
         loose_path = os.path.join(loose_dir, 'loose.xml')
@@ -37,13 +38,22 @@ def main():
             archive.close()
 
         output = os.path.join(base, 'browser_wotdata', '_system', 'client_maps')
-        manifest = scan_client(root, output)
+        manifest = scan_client(res_root, output)
         assert manifest['local_file_count'] >= 2
         assert manifest['package_count'] == 1
         assert manifest['virtual_candidate_count'] == 3
         assert manifest['complete'] is True
         catalog_dir = os.path.join(base, 'browser_wotdata', 'FileTypes')
-        catalog = build_file_type_catalog(os.path.join(output, manifest['local_map']), os.path.join(output, manifest['virtual_map']), catalog_dir)
+        local_map_path = os.path.join(output, manifest['local_map'])
+        virtual_map_path = os.path.join(output, manifest['virtual_map'])
+        catalog = build_file_type_catalog(local_map_path, virtual_map_path, catalog_dir)
+        tree_path = os.path.join(output, 'resource_tree.json')
+        tree = build_resource_tree(local_map_path, virtual_map_path, tree_path)
+        assert tree['root']['name'] == 'res'
+        assert tree['logical_file_count'] >= 3
+        assert os.path.isfile(tree_path)
+        tree_text = open(tree_path, 'rb').read()
+        assert b'scripts' in tree_text and b'loose' in tree_text
         assert catalog['local_file_count'] == manifest['local_file_count']
         assert catalog['package_member_count'] == 2
         assert catalog['total_file_occurrences'] == catalog['local_file_count'] + 2
@@ -59,12 +69,12 @@ def main():
                         for line in map_stream if line.strip()]
             assert rows
 
-        local_copy = copy_local_resource(root, 'res/loose/loose.xml',
+        local_copy = copy_local_resource(res_root, 'loose/loose.xml',
                                          os.path.join(base, 'browser_temp'))
         assert os.path.isfile(local_copy)
         assert open(local_copy, 'rb').read() == b'<root/>'
 
-        package_copy = copy_package_resource(root, 'res/packages/scripts.pkg',
+        package_copy = copy_package_resource(res_root, 'packages/scripts.pkg',
             'scripts/client/config.xml', os.path.join(base, 'browser_temp'))
         assert open(package_copy, 'rb').read() == b'<root/>'
         assert os.path.isfile(pkg_path)
@@ -89,7 +99,7 @@ def main():
         def stop_after_first_package(done, total, current, error):
             if done == 1:
                 stop_event.set()
-        partial_manifest = scan_client(root, output,
+        partial_manifest = scan_client(res_root, output,
             progress_callback=stop_after_first_package, stop_event=stop_event)
         assert partial_manifest['complete'] is False
         previous_manifest = json.load(open(os.path.join(output, 'client_map_manifest.json'), 'rb'))
@@ -101,7 +111,7 @@ def main():
         assert os.path.isfile(os.path.join(output, marker['virtual_building']))
 
         stop_event.clear()
-        resumed_manifest = scan_client(root, output, stop_event=stop_event, resume=True)
+        resumed_manifest = scan_client(res_root, output, stop_event=stop_event, resume=True)
         assert resumed_manifest['complete'] is True
         assert resumed_manifest['package_count'] == 2
         assert resumed_manifest['virtual_candidate_count'] == 4
