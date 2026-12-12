@@ -377,12 +377,12 @@ class Settings(object):
 
 
 class StaticScriptScanner(threading.Thread):
-    """Independent local-script researcher; it never uses the game REPL."""
+    """First research stage: read-only static analysis of the project's res tree."""
 
-    def __init__(self, client_root, stop_event, ui_queue, full_scan=False):
+    def __init__(self, res_root, stop_event, ui_queue, full_scan=False):
         threading.Thread.__init__(self)
         self.daemon = True
-        self.client_root = _text(client_root)
+        self.res_root = _text(res_root)
         self.stop_event = stop_event
         self.ui_queue = ui_queue
         self.full_scan = bool(full_scan)
@@ -394,43 +394,45 @@ class StaticScriptScanner(threading.Thread):
 
     def run(self):
         started = time.time()
-        if not self.client_root or not os.path.isdir(self.client_root):
-            self.emit(u'STATIC: skipped — select a valid game client folder.')
+        if not self.res_root or not os.path.isdir(self.res_root):
+            self.error = 'Project res directory is missing: ' + self.res_root
+            self.emit(u'STATIC: failed — %s' % to_unicode(self.error))
             return
         if scan_static_scripts is None:
             self.error = STATIC_SCRIPT_IMPORT_ERROR or 'Static script worker is unavailable.'
             self.emit(u'STATIC: unavailable: %s' % to_unicode(self.error[-700:]))
             return
-        self.emit(u'STATIC: started independently; running alongside serialized REPL research.')
+        mode = 'Full Scan' if self.full_scan else 'Scan / resume'
+        self.emit(u'STATIC: %s started; source=%s' % (mode, to_unicode(self.res_root)))
         def _static_progress(done, total, current, analyzed, skipped, errors):
             if done == 1 or done % 100 == 0 or done == total:
                 self.ui_queue.put(('scan_status',
-                    u'STATIC: Python scripts',
-                    u'Analyzed: %d; unchanged/skipped: %d; errors: %d' % (
+                    u'STATIC: project res analysis',
+                    u'Analyzed: %d; unchanged/checkpointed: %d; errors: %d' % (
                         analyzed, skipped, errors),
                     done, total, current, time.time() - started, 1, errors))
         try:
             self.manifest = scan_static_scripts(
-                self.client_root, WOTDATA_DIR,
+                self.res_root, WOTDATA_DIR,
                 progress_callback=_static_progress,
                 stop_event=self.stop_event,
                 full_scan=self.full_scan,
                 temp_root=TEMP_DIR)
             counts = self.manifest.get('counts', {})
+            total = int(counts.get('candidates', 0))
             finished = (int(counts.get('analyzed_this_run', 0)) +
                         int(counts.get('unchanged_or_skipped', 0)) +
                         int(counts.get('errors', 0)))
-            total = int(counts.get('candidates', 0))
             self.ui_queue.put(('scan_status',
-                u'STATIC: Python scripts',
-                u'Finished: analyzed %d; unchanged/skipped %d; errors %d; complete %s' % (
+                u'STATIC: project res analysis',
+                u'Finished: analyzed %d; checkpointed/skipped %d; errors %d; complete %s' % (
                     int(counts.get('analyzed_this_run', 0)),
                     int(counts.get('unchanged_or_skipped', 0)),
                     int(counts.get('errors', 0)),
                     bool(self.manifest.get('complete'))),
                 min(finished, total), total, u'', time.time() - started, 1,
                 int(counts.get('errors', 0))))
-            self.emit(u'STATIC: finished. Candidates: %d; analyzed: %d; unchanged/skipped: %d; decompiled: %d; needs decompiler: %d; unsupported bytecode: %d; errors: %d; complete: %s.' % (
+            self.emit(u'STATIC: finished. Python files: %d; analyzed: %d; resumed/skipped: %d; decompiled: %d; needs decompiler: %d; unsupported bytecode: %d; errors: %d; complete: %s.' % (
                 int(counts.get('candidates', 0)),
                 int(counts.get('analyzed_this_run', 0)),
                 int(counts.get('unchanged_or_skipped', 0)),
@@ -441,7 +443,7 @@ class StaticScriptScanner(threading.Thread):
                 bool(self.manifest.get('complete'))))
         except Exception:
             self.error = traceback.format_exc()
-            self.emit(u'STATIC: analysis failed independently; REPL research will continue: %s' % to_unicode(self.error[-900:]))
+            self.emit(u'STATIC: fatal analysis error: %s' % to_unicode(self.error[-900:]))
 
 
 class LiveScanner(threading.Thread):
@@ -2173,7 +2175,7 @@ class WoTApiBrowser(object):
             return
         if mode == 'full':
             if not tkMessageBox.askyesno(APP_TITLE,
-                    u'Full Scan will re-examine the running client and merge new observations into wotdata. Existing knowledge and checkpoints will NOT be deleted. Continue?'):
+                    u'Full Scan will re-analyze every Python source/bytecode file under this project’s res folder, then perform detailed read-only REPL research. Existing knowledge is merged; records are not deleted. Continue?'):
                 return
         elif mode == 'clean':
             if not tkMessageBox.askyesno(APP_TITLE,
@@ -2199,18 +2201,14 @@ class WoTApiBrowser(object):
                         u'Move the browser project/workspaces outside the game installation '
                         u'before scanning. The client must remain read-only.' % label)
                     return
-        if mode in ('full', 'clean'):
-            client_root = self.settings.client_root
-            package_roots = [os.path.join(client_root, 'res', 'packages'),
-                             os.path.join(client_root, 'packages')]
-            if not client_root or not os.path.isdir(client_root) or not any(os.path.isdir(p) for p in package_roots):
-                tkMessageBox.showwarning(APP_TITLE,
-                    u'Full Scan requires the World of Tanks client folder. Select the game root first; the scan will read it only and copy selected resources into temp.')
-                return
-            if scan_client is None or run_resource_pipeline is None:
-                tkMessageBox.showerror(APP_TITLE,
-                    u'Local resource processing workers are unavailable. Check include\\client_map_worker.py and include\\resource_pipeline.py.')
-                return
+        if not os.path.isdir(RES_DIR):
+            tkMessageBox.showerror(APP_TITLE,
+                u'Research source folder is missing: %s\\nExpected the project folder wot_api_browser\\res.' % RES_DIR)
+            return
+        if scan_static_scripts is None:
+            tkMessageBox.showerror(APP_TITLE,
+                u'Static Python research worker is unavailable. Check include\\static_script_worker.py.')
+            return
         self.settings.save()
         self.repl_client.set_endpoint(self.settings.host, self.settings.port)
         if mode == 'clean':
@@ -2239,8 +2237,8 @@ class WoTApiBrowser(object):
                       (u'Full Scan' if mode == 'full' else u'Scan'))
         self.status_var.set(u'Starting %s...' % mode_label)
         self.progress_var.set('')
-        self.scan_stage_var.set(u'Preparing read-only REPL research')
-        self.scan_detail_var.set(u'Connected to the running client. REPL requests are serialized; the client will not be closed or restarted.')
+        self.scan_stage_var.set(u'Preparing static analysis of project res')
+        self.scan_detail_var.set(u'Stage 1: static Python analysis of project res. Stage 2: serialized read-only REPL research.')
         self.scan_file_var.set(u'')
         self.scan_metrics_var.set(u'')
         self.scan_progressbar['value'] = 0
@@ -2276,117 +2274,71 @@ class WoTApiBrowser(object):
             wotdata_store = self.wotdata_store
             checkpoints = RuntimeCheckpointStore(WOTDATA_DIR)
             error_reporter = KnowledgeErrorReporter(wotdata_store)
-            checkpoints.flush('scanning', {'scan_mode': mode, 'runtime_repl': True,
-                'storage': 'wotdata-json-markdown',
+            checkpoints.flush('scanning', {'scan_mode': mode,
+                'stage': 'static_source_analysis',
+                'runtime_repl': False,
+                'storage': 'wotdata-json-markdown-jsonl',
+                'full_scan_reexamines_all_res_python': mode in ('full', 'clean'),
                 'full_scan_preserves_existing': mode != 'clean',
                 'clean_scan_archive': getattr(self, 'clean_archive_path', '') if mode == 'clean' else ''})
-            checkpoints.write_checkpoint({'status': 'running', 'stage': 'runtime_research',
-                'scan_mode': mode, 'runtime_repl': True})
-            self.ui_queue.put(('scan_status', u'Runtime Discovery',
-                u'REPL discovery followed by selective read-only local resource extraction and decoding.',
+            checkpoints.write_checkpoint({'status': 'running',
+                'stage': 'static_source_analysis', 'scan_mode': mode,
+                'source_root': RES_DIR})
+            self.ui_queue.put(('scan_status', u'Static Python Research',
+                u'Analyzing all .py and .pyc files under the project res folder before starting REPL.',
                 0, 0, u'', 0.0, 1, 0))
-            # Two independent researchers share the same wotdata root but
-            # write to disjoint namespaces. REPL requests remain serialized on
-            # the single existing TCP client; static file analysis never uses it.
-            static_worker = StaticScriptScanner(
-                self.settings.client_root, self.stop_event, self.ui_queue,
-                force_full)
-            if self.settings.client_root and os.path.isdir(self.settings.client_root):
-                static_worker.start()
-            else:
-                static_worker = None
-                self.ui_queue.put(('log', u'STATIC: skipped — no valid client root selected.'))
 
+            static_worker = StaticScriptScanner(
+                RES_DIR, self.stop_event, self.ui_queue, force_full)
+            static_worker.start()
+            static_worker.join()
+
+            static_errors = 0
+            if static_worker.error:
+                static_errors += 1
+                error_reporter.save_error(
+                    'STATIC_SCRIPT_SCAN', RES_DIR, static_worker.error)
+                raise RuntimeError('Static res research did not finish; REPL stage was not started.')
+            if static_worker.manifest is None:
+                raise RuntimeError('Static res research produced no manifest; REPL stage was not started.')
+            static_counts = static_worker.manifest.get('counts', {})
+            if int(static_counts.get('errors', 0)):
+                static_errors += int(static_counts.get('errors', 0))
+            try:
+                wotdata_store.register_external_source(
+                    'static_python_scripts', 'Static Python Scripts',
+                    'StaticScripts/manifest.json',
+                    'complete' if static_worker.manifest.get('complete') else 'paused',
+                    record_count=int(static_counts.get('candidates', 0)),
+                    counts=static_counts,
+                    description=('Static AST/decompilation analysis of every .py/.pyc '
+                                 'under the project res tree; source code is never executed.'))
+            except Exception:
+                static_errors += 1
+                error_reporter.save_error(
+                    'KNOWLEDGE_INDEX', 'StaticScripts', traceback.format_exc())
+
+            if self.stop_event.is_set() or not static_worker.manifest.get('complete'):
+                scan_status = 'paused'
+                checkpoints.write_checkpoint({'status': 'paused',
+                    'stage': 'static_source_analysis', 'scan_mode': mode,
+                    'note': 'Static stage paused; Scan resumes from its source checkpoint. REPL stage has not started.'})
+                self.ui_queue.put(('log',
+                    u'Scan paused during static analysis. REPL was not started; completed file records and checkpoints were preserved.'))
+                return
+
+            checkpoints.write_checkpoint({'status': 'running',
+                'stage': 'runtime_research', 'scan_mode': mode,
+                'static_source_analysis': 'complete'})
+            self.ui_queue.put(('scan_status', u'Runtime REPL Research',
+                u'Static res analysis is complete. Beginning detailed read-only runtime inspection.',
+                0, 0, u'', 0.0, 1, 0))
             repl_worker = LiveScanner(error_reporter, self.repl_client,
                 self.stop_event, self.ui_queue, force_full, wotdata_store,
                 self.settings.client_root)
             repl_worker.start()
             repl_worker.join()
-            if static_worker is not None:
-                static_worker.join()
 
-            static_errors = 0
-            if static_worker is not None:
-                if static_worker.error:
-                    static_errors += 1
-                    error_reporter.save_error(
-                        'STATIC_SCRIPT_SCAN', self.settings.client_root,
-                        static_worker.error)
-                if static_worker.manifest is not None:
-                    static_counts = static_worker.manifest.get('counts', {})
-                    if int(static_counts.get('errors', 0)):
-                        static_errors += int(static_counts.get('errors', 0))
-                    try:
-                        wotdata_store.register_external_source(
-                            'static_python_scripts', 'Static Python Scripts',
-                            'StaticScripts/manifest.json',
-                            'complete' if static_worker.manifest.get('complete') else 'paused',
-                            record_count=int(static_counts.get('candidates', 0)),
-                            counts=static_counts,
-                            description=('Static AST analysis of loose client scripts and '
-                                         'Python files inside PKG, WOTMOD and ZIP archives.'))
-                    except Exception:
-                        static_errors += 1
-                        error_reporter.save_error(
-                            'KNOWLEDGE_INDEX', 'StaticScripts',
-                            traceback.format_exc())
-            resource_result = None
-            if not self.stop_event.is_set() and self.settings.client_root:
-                client_root = self.settings.client_root
-                manifest_path = os.path.join(CLIENT_MAP_DIR, 'client_map_manifest.json')
-                map_ready = False
-                try:
-                    with open(manifest_path, 'rb') as map_stream:
-                        map_manifest = json.loads(map_stream.read().decode('utf-8'))
-                    map_ready = (map_manifest.get('complete', False) and
-                                 not os.path.isfile(os.path.join(CLIENT_MAP_DIR, 'client_map_incomplete.json')) and
-                                 os.path.normcase(os.path.realpath(map_manifest.get('client_root', ''))) ==
-                                 os.path.normcase(os.path.realpath(client_root)) and
-                                 all(name and os.path.basename(name) == name and
-                                     os.path.isfile(os.path.join(CLIENT_MAP_DIR, name))
-                                     for name in map_manifest.get('virtual_maps', [map_manifest.get('virtual_map', '')])) and
-                                 all(name and os.path.basename(name) == name and
-                                     os.path.isfile(os.path.join(CLIENT_MAP_DIR, name))
-                                     for name in map_manifest.get('local_maps', [map_manifest.get('local_map', '')])))
-                except Exception:
-                    map_ready = False
-                if mode in ('full', 'clean') or not map_ready:
-                    self.ui_queue.put(('scan_status', u'Local Resource Inventory',
-                        u'Indexing loose files and PKG directory tables; the game installation remains read-only.',
-                        0, 0, u'', 0.0, 0, 0))
-                    def map_progress(done, total, current, error):
-                        self.ui_queue.put(('client_map_progress', done, total, current, error))
-                    map_manifest = scan_client(client_root, CLIENT_MAP_DIR, map_progress, self.stop_event, resume=(mode not in ('full', 'clean')))
-                    log_message(u'CLIENT_MAP_COMPLETE: local=%d virtual=%d packages=%d errors=%d' % (
-                        map_manifest.get('local_file_count', 0), map_manifest.get('virtual_candidate_count', 0),
-                        map_manifest.get('package_count', 0), map_manifest.get('package_errors', 0)))
-                if not self.stop_event.is_set():
-                    if build_file_type_catalog is None:
-                        raise RuntimeError('File extension catalog worker is unavailable: ' + CLIENT_MAP_IMPORT_ERROR)
-                    self.ui_queue.put(('scan_status', u'File Type Catalog',
-                        u'Counting extensions in loose files and PKG directory entries.',
-                        0, 0, u'', 0.0, 0, 0))
-                    local_paths = [os.path.join(CLIENT_MAP_DIR, name)
-                                   for name in map_manifest.get('local_maps', [map_manifest['local_map']])]
-                    virtual_paths = [os.path.join(CLIENT_MAP_DIR, name)
-                                     for name in map_manifest.get('virtual_maps', [map_manifest['virtual_map']])]
-                    catalog = build_file_type_catalog(
-                        local_paths, virtual_paths, os.path.join(WOTDATA_DIR, 'FileTypes'))
-                    log_message(u'FILE_TYPE_CATALOG_COMPLETE: extensions=%d local=%d package_members=%d' % (catalog.get('extension_count', 0), catalog.get('local_file_count', 0), catalog.get('package_member_count', 0)))
-                if not self.stop_event.is_set():
-                    self.ui_queue.put(('scan_status', u'Local Resource Decoding',
-                        u'Copying selected resources into temp, decoding supported formats, and verifying saved artifacts.',
-                        0, 0, u'', 0.0, 0, 0))
-                    def resource_progress(done, total, current, error):
-                        self.ui_queue.put(('scan_status', u'Local Resource Decoding',
-                            u'Processed %d of %d selected resources%s' % (done, total,
-                            ('; warning: ' + _text(error)) if error else ''),
-                            done, total, current, 0.0, 0, 1 if error else 0))
-                    resource_result = run_resource_pipeline(
-                        client_root, CLIENT_MAP_DIR, TEMP_DIR, WOTDATA_DIR,
-                        _INCLUDE_DIR, wotdata_store, self.settings.python27_path,
-                        self.stop_event, resource_progress,
-                        runtime_resources=sorted(repl_worker.vfs_files))
             if repl_worker.client_disconnected:
                 self.ui_queue.put(('repl_connection', False, u'REPL transport disconnected; game client was not closed or restarted.'))
             if self.stop_event.is_set():
@@ -2395,21 +2347,15 @@ class WoTApiBrowser(object):
                     'note': 'Completed REPL observations and wotdata JSON/Markdown records are preserved.'})
                 self.ui_queue.put(('log', u'Scan paused. Completed observations and knowledge files were preserved.'))
             else:
-                pipeline_incomplete = bool(resource_result and resource_result.get('status') != 'complete')
-                scan_status = 'complete_with_errors' if (repl_worker.errors or static_errors or pipeline_incomplete) else 'complete'
+                scan_status = 'complete_with_errors' if (repl_worker.errors or static_errors) else 'complete'
                 checkpoints.write_checkpoint({'status': scan_status, 'stage': 'finished',
+                    'static_source_analysis': 'complete',
                     'runtime_modules_inspected': repl_worker.modules_deep_scanned,
-                    'runtime_vfs_paths': len(repl_worker.vfs_files),
-                    'local_resources_processed': resource_result.get('processed', 0) if resource_result else 0,
-                    'local_resources_pending': resource_result.get('pending', 0) if resource_result else 0,
-                    'local_resources_warnings': resource_result.get('warnings', 0) if resource_result else 0})
-                self.ui_queue.put(('log', u'Full research completed. Runtime modules: %d; VFS paths: %d; static scripts analyzed: %d; resource files processed: %d; pending: %d; resource warnings: %d; errors: %d.' % (
+                    'runtime_vfs_paths': len(repl_worker.vfs_files)})
+                self.ui_queue.put(('log', u'Two-stage research completed. Static Python files analyzed: %d; runtime modules inspected: %d; VFS paths: %d; errors: %d.' % (
+                    int(static_counts.get('analyzed_this_run', 0)),
                     repl_worker.modules_deep_scanned, len(repl_worker.vfs_files),
-                    int((static_worker.manifest or {}).get('counts', {}).get('analyzed_this_run', 0)) if static_worker else 0,
-                    resource_result.get('processed', 0) if resource_result else 0,
-                    resource_result.get('pending', 0) if resource_result else 0,
-                    resource_result.get('warnings', 0) if resource_result else 0,
-                    repl_worker.errors + static_errors + (resource_result.get('errors', 0) if resource_result else 0))))
+                    repl_worker.errors + static_errors)))
         except Exception:
             error_text = traceback.format_exc()
             log_message(error_text)
