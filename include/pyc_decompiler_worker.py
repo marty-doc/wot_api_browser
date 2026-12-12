@@ -150,16 +150,27 @@ def run_worker(request):
         # Keep decompiler scratch files beside the copied source/output in the
         # project TEMP workspace, never in the game installation.
         work_dir = tempfile.mkdtemp(prefix='wot_pyc_', dir=output_dir)
-        succeeded = False
+        command = _decompiler_command(tool, work_dir, source)
+        result['details'].update({
+            'source_size': os.path.getsize(source),
+            'actual_magic': ''.join('%02x' % ord(item) for item in magic),
+            'expected_magic': ''.join('%02x' % ord(item) for item in expected_magic),
+            'interpreter_version': sys.version.replace('\n', ' '),
+            'decompiler': 'uncompyle2', 'decompiler_path': tool,
+            'command': repr(command)
+        })
         try:
-            command = _decompiler_command(tool, work_dir, source)
             process = subprocess.Popen(
                 command,
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             stdout, stderr = process.communicate()
+            result['details'].update({
+                'return_code': process.returncode,
+                'stdout': _json_safe(stdout),
+                'stderr': _json_safe(stderr)
+            })
             if process.returncode != 0:
-                raise RuntimeError('uncompyle2 failed: %s %s' % (
-                    stdout[-1000:], stderr[-1000:]))
+                raise RuntimeError('uncompyle2 exited with code %s' % process.returncode)
             candidate = os.path.join(
                 work_dir, os.path.splitext(os.path.basename(source))[0] + '.py')
             if not os.path.isfile(candidate):
@@ -184,11 +195,9 @@ def run_worker(request):
             result.update({
                 'status': 'success', 'code': 'OK',
                 'message': 'Bytecode statically decompiled; output was not executed.',
-                'output_path': destination,
-                'details': {'output_size': len(payload),
-                            'decompiler': 'uncompyle2', 'python_version': '2.7'}
+                'output_path': destination
             })
-            succeeded = True
+            result['details']['output_size'] = len(payload)
         finally:
             # Keep the caller-owned TEMP input copy on failure, but do not
             # accumulate one random scratch directory per failed decompilation.
@@ -196,6 +205,7 @@ def run_worker(request):
             result.setdefault('details', {})['scratch_directory_cleaned'] = True
     except Exception as exc:
         details = dict(result.get('details', {}))
+        details['exception_type'] = exc.__class__.__name__
         details['traceback'] = traceback.format_exc()
         result.update({'status': 'error', 'code': 'DECOMPILATION_FAILED',
                        'message': _exception_text(exc), 'details': _json_safe(details)})
