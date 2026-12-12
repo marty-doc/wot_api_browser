@@ -18,8 +18,7 @@ GUIDANCE_VERSION = 4
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
     'purpose': (
-        'Use verified Python Runtime and BigWorld Core findings as the '
-        'methodological foundation for later engine-system and resource research.'
+        'Use complete static analysis of project res as the source map, then verify and deepen findings through the running Python/BigWorld client via safe REPL research.'
     ),
     'evidence_rules': [
         'Separate static source findings, runtime REPL observations, documentation, and hypotheses.',
@@ -32,6 +31,14 @@ GUIDANCE = {
         'Use DISCOVERED for names, INSPECTED for safe metadata, and BEHAVIOR_VERIFIED only after a safe controlled test.',
         'When evidence is missing, write UNKNOWN or UNAVAILABLE and state what prevented verification.',
         'Do not infer absence from sys.modules alone; a native engine API may be exposed lazily or through C/C++ bindings.'
+    ],
+    'static_source_method': [
+        'Recursively inspect every .py and .pyc file beneath the project res root, including files outside scripts/ and mods/ named folders.',
+        'Parse source without importing or executing client modules; decompile Python 2.7 bytecode only from isolated TEMP copies.',
+        'Record source-relative path, package provenance, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow, and parse/decompilation errors.',
+        'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests.',
+        'Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.',
+        'Full Scan re-analyzes all candidates; Scan uses source hashes and checkpoints to resume unfinished work.'
     ],
     'safe_probe_allowlist': [
         'BigWorld.player() may be called only as an explicitly reviewed read-only probe to identify the returned object type and non-sensitive attribute names; never persist live values.',
@@ -258,6 +265,7 @@ def write_research_guidance(wotdata_root):
     lines.extend(['', '## Research methodology'])
     for section, heading in (
             ('evidence_rules', 'Evidence rules'),
+            ('static_source_method', 'Static source analysis method'),
             ('safe_probe_allowlist', 'Explicitly reviewed safe probes'),
             ('runtime_safety', 'Runtime safety'),
             ('discovery_method', 'Discovery method'),
