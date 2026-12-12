@@ -86,21 +86,34 @@ class ResourceCopyWorkerTests(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(
             self.destination, 'scripts', 'Ignore.xml')))
 
-    def test_existing_files_are_not_overwritten(self):
+    def test_existing_files_are_replaced(self):
         target = os.path.join(self.destination, 'scripts', 'Loose.def')
         os.makedirs(os.path.dirname(target))
         stream = open(target, 'wb')
-        stream.write(b'keep-me')
+        stream.write(b'old-project-copy')
         stream.close()
         result = copy_resource_type(
             self.res_root, self.map_dir, self.manifest_path,
             '.def', self.destination)
-        self.assertEqual(result['skipped_existing'], 1)
+        self.assertEqual(result['replaced'], 1)
+        self.assertEqual(result['skipped_existing'], 0)
         stream = open(target, 'rb')
         try:
-            self.assertEqual(stream.read(), b'keep-me')
+            self.assertEqual(stream.read(), b'loose-def')
         finally:
             stream.close()
+
+    def test_package_member_uses_internal_path_without_package_folder(self):
+        result = copy_resource_type(
+            self.res_root, self.map_dir, self.manifest_path,
+            '.def', self.destination)
+        self.assertEqual(result['errors'], 0)
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.destination, 'scripts', 'Packaged.def')))
+        self.assertFalse(os.path.exists(os.path.join(
+            self.destination, 'scripts.pkg')))
+        self.assertFalse(os.path.exists(os.path.join(
+            self.destination, 'packages')))
 
 
 if __name__ == '__main__':
