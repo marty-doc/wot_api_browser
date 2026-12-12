@@ -102,6 +102,14 @@ def run_tests():
         with open(source_path, 'wb') as stream:
             stream.write(source.encode('utf-8'))
 
+        # A Python file outside any scripts/mods folder must still be scanned
+        # because the selected source root is the complete res tree.
+        other_dir = os.path.join(client, 'res', 'misc', 'deep')
+        os.makedirs(other_dir)
+        other_source = os.path.join(other_dir, 'outside_scripts.py')
+        with open(other_source, 'wb') as stream:
+            stream.write(b'def outside_marker():\\n    return True\\n')
+
         package_path = os.path.join(client, 'mods', 'sample.wotmod')
         package_dir = os.path.dirname(package_path)
         if not os.path.isdir(package_dir):
@@ -129,12 +137,15 @@ def run_tests():
         manifest = scan_static_scripts(client, output, temp_root=os.path.join(temp, 'temp'))
         counts = manifest.get('counts', {})
         _assert(manifest.get('complete'), 'First scan should complete')
-        _assert(counts.get('candidates') == 3, 'Expected loose .py, .pyc and WOTMOD .py')
+        _assert(counts.get('candidates') == 4, 'Expected two loose .py files, one .pyc and one WOTMOD .py')
         state_path = os.path.join(output, 'StaticScripts', 'scan_state.json')
         with open(state_path, 'rb') as stream:
             state = json.loads(stream.read().decode('utf-8'))
 
         source_key = 'loose||res/scripts/client/sample.py'
+        other_key = 'loose||res/misc/deep/outside_scripts.py'
+        _assert(state['files'].get(other_key, {}).get('status') == 'SOURCE_PARSED',
+                'Python files outside scripts/mods folders must be analyzed')
         _assert(state['files'][source_key].get('analysis_version') == 5,
                 'Current AST analysis version should be checkpointed')
         source_record = _read_record(output, state['files'][source_key]['record_id'])
@@ -201,14 +212,14 @@ def run_tests():
                 'The resource decompiler must reject a mismatched interpreter magic')
 
         second = scan_static_scripts(client, output)
-        _assert(second.get('counts', {}).get('unchanged_or_skipped') == 3,
+        _assert(second.get('counts', {}).get('unchanged_or_skipped') == 4,
                 'Incremental scan should skip unchanged source and terminal unsupported bytecode records')
         _assert(second.get('counts', {}).get('analyzed_this_run') == 0,
                 'Unchanged unsupported bytecode must not be reprocessed on every Scan')
 
         # Full Scan must re-analyze unchanged source; Scan above resumes/skips it.
         refreshed = scan_static_scripts(client, output, full_scan=True)
-        _assert(refreshed.get('counts', {}).get('analyzed_this_run') == 3,
+        _assert(refreshed.get('counts', {}).get('analyzed_this_run') == 4,
                 'Full Scan must re-analyze every candidate even when hashes are unchanged')
 
         # Large collections are split into JSONL shards, with every file below
