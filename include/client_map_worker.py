@@ -607,6 +607,10 @@ def build_file_type_catalog(local_map_path, virtual_map_path, output_dir):
 
     def add(path, source):
         extension = _file_extension(path)
+        # PKG archives are containers, not resource file types shown in the
+        # File types panel. Their members are counted by their own extensions.
+        if extension == '.pkg':
+            return
         row = counts.setdefault(extension, {'extension': extension, 'local_count': 0, 'package_count': 0, 'total_count': 0})
         row[source] += 1
         row['total_count'] += 1
