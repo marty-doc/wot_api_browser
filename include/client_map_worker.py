@@ -404,6 +404,10 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
     def add_file(relative_path):
         relative = _safe_relative(relative_path)
         parts = relative.split('/')
+        # PKG containers are implementation details: their members are merged
+        # into the logical res tree, so do not show res/packages itself.
+        if parts[0].lower() == 'packages':
+            return
         node = root
         for part in parts[:-1]:
             key = part.lower()
@@ -428,7 +432,9 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
         res_root = os.path.realpath(os.path.abspath(res_root))
         for current_root, dirs, _files in os.walk(res_root):
             dirs[:] = [name for name in dirs
-                       if not os.path.islink(os.path.join(current_root, name))]
+                       if not os.path.islink(os.path.join(current_root, name))
+                       and not (current_root == res_root and
+                                name.lower() == 'packages')]
             for dirname in dirs:
                 directory_path = os.path.join(current_root, dirname)
                 relative_dir = os.path.relpath(
