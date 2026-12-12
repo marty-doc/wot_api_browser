@@ -223,7 +223,10 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
         except Exception:
             stats['errors'] += 1
             if log_callback:
-                log_callback('EXCEPTION: %s\n%s' % (relative, traceback.format_exc()))
+                log_callback(_format_error_log(
+                    'Decompile .pyc', source, output,
+                    sys.exc_info()[1].__class__.__name__, sys.exc_info()[1],
+                    traceback.format_exc()))
         finally:
             shutil.rmtree(job_dir, ignore_errors=True)
 
@@ -410,8 +413,10 @@ class DecompileToolWindow(object):
                             path, pyc_path)))
                     except Exception:
                         stats['errors'] += 1
-                        self.queue.put(('log', 'COMPILE ERROR: %s\n%s' % (
-                            path, traceback.format_exc())))
+                        self.queue.put(('log', _format_error_log(
+                            'Compile File' if operation == 'compile_file' else 'Compile dir',
+                            path, path + 'c', sys.exc_info()[1].__class__.__name__,
+                            sys.exc_info()[1], traceback.format_exc())))
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
             elif operation == 'delete_pyc' or operation == 'delete_py':
                 extension = '.pyc' if operation == 'delete_pyc' else '.py'
@@ -428,8 +433,10 @@ class DecompileToolWindow(object):
                         self.queue.put(('log', 'DELETED: %s' % os.path.relpath(path, self.res_root)))
                     except Exception:
                         stats['errors'] += 1
-                        self.queue.put(('log', 'DELETE ERROR: %s\\n%s' % (
-                            path, traceback.format_exc())))
+                        self.queue.put(('log', _format_error_log(
+                            'Delete .pyc' if extension == '.pyc' else 'Delete .py',
+                            path, '<deleted source>', sys.exc_info()[1].__class__.__name__,
+                            sys.exc_info()[1], traceback.format_exc())))
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
             elif operation == 'decompile_file' or operation == 'decompile_dir':
                 files = [target] if operation == 'decompile_file' else collect_files(target, '.pyc')
