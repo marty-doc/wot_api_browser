@@ -2,12 +2,20 @@
 setlocal
 cd /d "%~dp0"
 
-rem Prefer the interpreter selected in the GUI; the path file lives with wotdata,
-rem so the application and knowledge base may be installed on any drive.
+rem Prefer the interpreter selected in the GUI; resolve paths from this project folder.
 if "%PYTHON_EXE%"=="" if exist "wotdata\_system\config\python27_path.txt" set /p PYTHON_EXE=<"wotdata\_system\config\python27_path.txt"
 if defined PYTHON_EXE if not exist "%PYTHON_EXE%" set "PYTHON_EXE="
 if "%PYTHON_EXE%"=="" if exist "C:\Python27\python.exe" set "PYTHON_EXE=C:\Python27\python.exe"
-if "%PYTHON_EXE%"=="" set "PYTHON_EXE=python"
+if "%PYTHON_EXE%"=="" (
+    echo No saved Python 2.7 interpreter was found. Select python.exe...
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\include\select_python27.ps1"
+    if errorlevel 1 exit /b 1
+    if exist "wotdata\_system\config\python27_path.txt" set /p PYTHON_EXE=<"wotdata\_system\config\python27_path.txt"
+)
+if "%PYTHON_EXE%"=="" (
+    echo ERROR: Python 2.7 interpreter is not configured.
+    exit /b 1
+)
 
 echo Using interpreter:
 "%PYTHON_EXE%" -c "import sys; print(sys.executable); print(sys.version); sys.exit(0 if sys.version_info[:2] == (2, 7) else 2)"
