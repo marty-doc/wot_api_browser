@@ -1859,7 +1859,7 @@ class WoTApiBrowser(object):
             count, resource_count, pending_count)
         module_id = self.add_tree_item(parent_id, label, 'wotdata_module', entry)
         if os.path.isfile(json_path) or os.path.isfile(md_path):
-            self.tree.insert(module_id, tk.END, text=u'Expand to open JSON/Markdown...')
+            self.tree.insert(module_id, tk.END, text=u'Expand to open JSON/Markdown/JSONL...')
             self.tree_items[module_id]['loaded'] = False
         return module_id
 
@@ -1880,7 +1880,7 @@ class WoTApiBrowser(object):
             self.add_tree_item(parent_id, os.path.basename(md_path), 'runtime_file', md_path)
 
     def load_wotdata_tree(self, query=''):
-        root_id = self.add_tree_item('', u'WoT Client Knowledge (JSON/Markdown)', 'wotdata_root', WOTDATA_DIR)
+        root_id = self.add_tree_item('', u'WoT Client Knowledge (JSON/Markdown/JSONL)', 'wotdata_root', WOTDATA_DIR)
         index_path = os.path.join(WOTDATA_DIR, 'index.json')
         try:
             with open(index_path, 'rb') as stream:
@@ -1903,7 +1903,7 @@ class WoTApiBrowser(object):
         static_root = os.path.join(WOTDATA_DIR, 'StaticScripts')
         if os.path.isdir(static_root):
             self._add_runtime_category(root_id, u'Static Python Script Analysis', static_root,
-                u'Per-file JSON/Markdown static analysis of Python scripts from loose client files and PKG, WOTMOD and ZIP archives. Supported Python 2.7 .pyc files are decompiled with uncompyle2 and analyzed; other bytecode versions are marked unsupported.')
+                u'Recursive static analysis of every .py/.pyc beneath the project wot_api_browser\\res folder, including files outside scripts/ paths. Python 2.7 bytecode is decompiled from TEMP copies only. Large AST collections use JSONL shards; every knowledge file is limited to 99 MiB.')
 
         modules = sorted(index.get('modules', []),
                          key=lambda row: to_unicode(row.get('id')).lower())
@@ -2270,7 +2270,7 @@ class WoTApiBrowser(object):
                     if _path_is_within(client_root_guard, workspace):
                         raise RuntimeError('%s is inside the original WoT client folder; refusing to write there.' % label)
             if self.wotdata_store is None:
-                raise RuntimeError('wotdata JSON/Markdown store is unavailable: ' + self.wotdata_error)
+                raise RuntimeError('wotdata knowledge store is unavailable: ' + self.wotdata_error)
             wotdata_store = self.wotdata_store
             checkpoints = RuntimeCheckpointStore(WOTDATA_DIR)
             error_reporter = KnowledgeErrorReporter(wotdata_store)
@@ -2344,7 +2344,7 @@ class WoTApiBrowser(object):
             if self.stop_event.is_set():
                 scan_status = 'paused'
                 checkpoints.write_checkpoint({'status': 'paused', 'stage': 'interrupted',
-                    'note': 'Completed REPL observations and wotdata JSON/Markdown records are preserved.'})
+                    'note': 'Completed REPL observations and wotdata JSON/Markdown/JSONL records are preserved.'})
                 self.ui_queue.put(('log', u'Scan paused. Completed observations and knowledge files were preserved.'))
             else:
                 scan_status = 'complete_with_errors' if (repl_worker.errors or static_errors) else 'complete'
@@ -2478,7 +2478,7 @@ class WoTApiBrowser(object):
                     elif final_status == 'complete':
                         self.status_var.set(u'Scanning completed.')
                         self.scan_stage_var.set(u'Scanning completed')
-                        self.scan_detail_var.set(u'Scan finished. Refreshing the JSON/Markdown knowledge tree...')
+                        self.scan_detail_var.set(u'Scan finished. Refreshing the JSON/Markdown/JSONL knowledge tree...')
                     else:
                         self.status_var.set(u'Scan ended: %s' % to_unicode(final_status))
                         self.scan_stage_var.set(u'Scan ended')
