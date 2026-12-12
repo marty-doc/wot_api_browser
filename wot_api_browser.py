@@ -600,8 +600,8 @@ class LiveScanner(threading.Thread):
         except (socket.error, socket.timeout) as exc:
             self.client_disconnected = True
             self.emit(u'REPL transport failure; pausing research without changing the game client: %s' % to_unicode(exc))
-            # A REPL transport failure ends only this worker. The independent
-            # static-script worker continues unless the user explicitly stops.
+            # A REPL transport failure ends the runtime stage; completed static records
+            # remain checkpointed and the next Scan can resume safely.
             raise
         return self._decode_json_response(response)
 
@@ -2365,10 +2365,10 @@ class WoTApiBrowser(object):
                 pass
             try:
                 if WotDataStore is not None:
-                    WotDataStore(WOTDATA_DIR).save_error_record('SCAN_COORDINATOR', 'runtime_research', error_text)
+                    WotDataStore(WOTDATA_DIR).save_error_record('SCAN_COORDINATOR', 'two_stage_research', error_text)
             except Exception:
                 pass
-            self.ui_queue.put(('log', u'REPL research failed: %s' % to_unicode(error_text[-1600:])))
+            self.ui_queue.put(('log', u'Research scan failed: %s' % to_unicode(error_text[-1600:])))
         finally:
             try:
                 RuntimeCheckpointStore(WOTDATA_DIR).flush(scan_status, {'last_scan_status': scan_status})
