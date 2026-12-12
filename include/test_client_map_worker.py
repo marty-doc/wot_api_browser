@@ -77,8 +77,11 @@ def main():
         with open(os.path.join(catalog_dir, 'catalog.json'), 'rb') as catalog_stream:
             saved_catalog = json.loads(catalog_stream.read().decode('utf-8'))
         assert saved_catalog['extension_count'] >= 3
+        assert '.pkg' not in [row['extension'] for row in saved_catalog['extensions']]
         with open(os.path.join(catalog_dir, 'catalog.md'), 'rb') as catalog_stream:
-            assert b'PKG members' in catalog_stream.read()
+            catalog_markdown = catalog_stream.read()
+            assert b'PKG members' in catalog_markdown
+            assert b'`.pkg`' not in catalog_markdown
         for map_name in (manifest.get('local_maps', [manifest['local_map']]) +
                          manifest.get('virtual_maps', [manifest['virtual_map']])):
             map_path = os.path.join(output, map_name)
