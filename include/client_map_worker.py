@@ -382,6 +382,10 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
                         child = {'name': part, 'kind': 'directory',
                                  'children': {}, 'sources': []}
                         node['children'][key] = child
+                    elif child['kind'] != 'directory':
+                        raise ValueError(
+                            'Resource directory collides with a file: %s' %
+                            relative_dir)
                     node = child
 
     local_count = 0
