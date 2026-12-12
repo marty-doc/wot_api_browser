@@ -135,7 +135,7 @@ def run():
         # Oversized runtime module collections are partitioned into JSONL
         # shards and transparently rehydrated before later merges.
         old_limit = store.limit
-        store.limit = 1024
+        store.limit = 2048
         large_module = store._default('LargeModule')
         large_module['symbols'] = [{
             'id': 'LargeModule.symbol_%d' % i,
@@ -153,7 +153,7 @@ def run():
         large_folder = os.path.dirname(large_json_path)
         for shard_name in large_meta['jsonl_shards']['symbols']:
             shard_path = os.path.join(large_folder, shard_name)
-            assert os.path.getsize(shard_path) <= 1024
+            assert os.path.getsize(shard_path) <= 2048
             assert shard_name.endswith('.jsonl')
         store.limit = old_limit
         hydrated = store._read(large_json_path, {})
