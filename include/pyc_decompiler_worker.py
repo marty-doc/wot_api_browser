@@ -87,10 +87,13 @@ def run_worker(request):
     source = request.get('input_path')
     destination = request.get('output_path')
     result = {'status': 'error', 'input_path': source,
-              'output_path': destination, 'message': '', 'details': {}}
+              'output_path': destination, 'message': '',
+              'details': {'interpreter_version': sys.version.replace('\\n', ' '),
+                          'python_version': sys.version.split()[0]}}
     try:
         if not source or not os.path.isfile(source):
             raise IOError('Input .pyc file does not exist')
+        result['details']['source_size'] = os.path.getsize(source)
         if not source.lower().endswith('.pyc'):
             raise ValueError('Only .pyc bytecode is accepted')
         temp_root = request.get('temp_root')
@@ -130,7 +133,9 @@ def run_worker(request):
                     ''.join('%02x' % ord(item) for item in expected_magic)),
                 'details': {'actual_magic': ''.join('%02x' % ord(item) for item in magic),
                             'expected_magic': ''.join('%02x' % ord(item) for item in expected_magic),
-                            'interpreter_version': sys.version}
+                            'interpreter_version': sys.version.replace('\\n', ' '),
+                            'python_version': sys.version.split()[0],
+                            'source_size': os.path.getsize(source)}
             })
             return result
         tool = _find_uncompyle2()
