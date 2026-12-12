@@ -1,0 +1,485 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+
+"""Build local and virtual resource maps without extracting whole PKG archives.
+
+Python 2.7 compatible. Game-client paths are read-only. Individual resources
+are copied to TEMP only when a later research task explicitly requests them.
+"""
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import time
+import zipfile
+import zlib
+
+
+def _text(value):
+    try:
+        if isinstance(value, bytes):
+            return value.decode('utf-8', 'replace')
+        return value
+    except Exception:
+        return str(value)
+
+
+def _safe_relative(value):
+    value = _text(value).replace('\\', '/').replace('\\', '/')
+    value = value.strip('/')
+    if not value or value.startswith('/') or re.match(r'^[A-Za-z]:', value):
+        raise ValueError('Unsafe relative path: %s' % value)
+    parts = value.split('/')
+    if any(part in ('', '.', '..') for part in parts):
+        raise ValueError('Unsafe relative path: %s' % value)
+    return '/'.join(parts)
+
+
+def _inside(root, path):
+    root = os.path.normcase(os.path.realpath(root))
+    path = os.path.normcase(os.path.realpath(path))
+    try:
+        return os.path.commonpath([root, path]) == root
+    except AttributeError:
+        # Python 2.7 has no commonpath.
+        return path == root or path.startswith(root.rstrip(os.sep) + os.sep)
+
+
+def _atomic_json(path, payload):
+    parent = os.path.dirname(path)
+    if parent and not os.path.isdir(parent):
+        os.makedirs(parent)
+    temp_path = path + '.building'
+    stream = open(temp_path, 'wb')
+    try:
+        stream.write(json.dumps(payload, ensure_ascii=True, sort_keys=True,
+                                indent=2).encode('utf-8'))
+        stream.flush()
+    finally:
+        stream.close()
+    backup_path = path + '.previous'
+    if os.path.exists(backup_path):
+        os.remove(backup_path)
+    if os.path.exists(path):
+        os.rename(path, backup_path)
+    try:
+        os.rename(temp_path, path)
+        if os.path.exists(backup_path):
+            os.remove(backup_path)
+    except Exception:
+        if os.path.exists(backup_path) and not os.path.exists(path):
+            os.rename(backup_path, path)
+        raise
+
+
+def _write_jsonl(stream, record):
+    stream.write(json.dumps(record, ensure_ascii=True, sort_keys=True).encode('utf-8'))
+    stream.write(b'\x0a')
+
+
+def _package_files(client_root):
+    result = []
+    for current_root, dirs, filenames in os.walk(client_root):
+        dirs[:] = [name for name in dirs
+                   if not os.path.islink(os.path.join(current_root, name))]
+        for name in filenames:
+            path = os.path.join(current_root, name)
+            if name.lower().endswith('.pkg') and not os.path.islink(path):
+                result.append(path)
+    result.sort(key=lambda value: value.lower())
+    return result
+
+
+def _local_files(client_root):
+    for current_root, dirs, filenames in os.walk(client_root):
+        dirs[:] = [name for name in dirs
+                   if not os.path.islink(os.path.join(current_root, name))]
+        for name in sorted(filenames, key=lambda value: value.lower()):
+            path = os.path.join(current_root, name)
+            if os.path.islink(path):
+                continue
+            yield path
+
+
+def _load_partial_map_keys(local_path, virtual_path):
+    local_seen = set()
+    virtual_seen = set()
+    if os.path.isfile(local_path):
+        with open(local_path, 'rb') as stream:
+            for raw in stream:
+                try:
+                    row = json.loads(raw.decode('utf-8'))
+                    if row.get('path'):
+                        local_seen.add(_text(row.get('path')))
+                except Exception:
+                    continue
+    if os.path.isfile(virtual_path):
+        with open(virtual_path, 'rb') as stream:
+            for raw in stream:
+                try:
+                    row = json.loads(raw.decode('utf-8'))
+                    if row.get('source_type') == 'package':
+                        key = 'package|' + _text(row.get('package_path')) + '|' + _text(row.get('member_path') or row.get('virtual_path'))
+                    else:
+                        key = 'loose|' + _text(row.get('source_path') or row.get('virtual_path'))
+                    if key.strip('|'):
+                        virtual_seen.add(key)
+                except Exception:
+                    continue
+    return local_seen, virtual_seen
+
+
+def scan_client(client_root, output_dir, progress_callback=None, stop_event=None, resume=True):
+    """Write versioned local-resource and virtual-candidate JSONL maps.
+
+    PKG files are opened read-only for their central directories. No archive
+    payload is extracted and no file under client_root is ever written.
+    """
+    client_root = os.path.realpath(os.path.abspath(client_root))
+    if not os.path.isdir(client_root):
+        raise IOError('Selected game client folder does not exist: %s' % client_root)
+    if _inside(client_root, output_dir):
+        raise ValueError('Map output directory must not be inside the game client.')
+
+    if not os.path.isdir(output_dir):
+        os.makedirs(output_dir)
+    incomplete_marker = os.path.join(output_dir, 'client_map_incomplete.json')
+    resume_state = {}
+    if resume and os.path.isfile(incomplete_marker):
+        try:
+            with open(incomplete_marker, 'rb') as marker_stream:
+                resume_state = json.loads(marker_stream.read().decode('utf-8'))
+        except Exception:
+            resume_state = {}
+    can_resume = bool(
+        resume_state.get('client_root') == client_root and
+        os.path.basename(resume_state.get('local_building', '')) == resume_state.get('local_building') and
+        os.path.basename(resume_state.get('virtual_building', '')) == resume_state.get('virtual_building') and
+        os.path.isfile(os.path.join(output_dir, resume_state.get('local_building', ''))) and
+        os.path.isfile(os.path.join(output_dir, resume_state.get('virtual_building', ''))))
+    if can_resume:
+        local_name = resume_state.get('local_map_name')
+        virtual_name = resume_state.get('virtual_map_name')
+        if not local_name or os.path.basename(local_name) != local_name:
+            can_resume = False
+        if not virtual_name or os.path.basename(virtual_name) != virtual_name:
+            can_resume = False
+    if not can_resume:
+        generation = '%s_%s' % (time.strftime('%Y%m%d_%H%M%S', time.gmtime()), int(time.time() * 1000000))
+        local_name = 'local_resources_%s.jsonl' % generation
+        virtual_name = 'virtual_resources_%s.jsonl' % generation
+        local_building = local_name + '.building'
+        virtual_building = virtual_name + '.building'
+    else:
+        local_building = resume_state['local_building']
+        virtual_building = resume_state['virtual_building']
+    local_path = os.path.join(output_dir, local_name)
+    virtual_path = os.path.join(output_dir, virtual_name)
+    local_tmp = os.path.join(output_dir, local_building)
+    virtual_tmp = os.path.join(output_dir, virtual_building)
+    local_seen, virtual_seen = _load_partial_map_keys(local_tmp, virtual_tmp) if can_resume else (set(), set())
+    local_count = len(local_seen)
+    virtual_count = len(virtual_seen)
+    package_count = 0
+    package_errors = 0
+    stopped = False
+    _atomic_json(incomplete_marker, {
+        'status': 'building', 'client_root': client_root,
+        'local_map_name': local_name, 'virtual_map_name': virtual_name,
+        'local_building': local_building, 'virtual_building': virtual_building,
+        'partial_local_count': local_count, 'partial_virtual_count': virtual_count,
+        'started_utc': resume_state.get('started_utc') or time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        'resumed': bool(can_resume)
+    })
+    package_paths = _package_files(client_root)
+    package_set = set(os.path.normcase(os.path.realpath(p)) for p in package_paths)
+
+    try:
+        local_stream = open(local_tmp, 'ab' if can_resume else 'wb')
+        virtual_stream = open(virtual_tmp, 'ab' if can_resume else 'wb')
+        try:
+            for source_path in _local_files(client_root):
+                if stop_event is not None and stop_event.is_set():
+                    stopped = True
+                    break
+                try:
+                    stat = os.stat(source_path)
+                    relative = os.path.relpath(source_path, client_root).replace('\\\\', '/')
+                    if relative in local_seen:
+                        continue
+                    record = {
+                        'path': relative, 'size_bytes': int(stat.st_size),
+                        'mtime': int(stat.st_mtime),
+                        'extension': os.path.splitext(source_path)[1].lower(),
+                        'source_type': 'local'
+                    }
+                    _write_jsonl(local_stream, record)
+                    local_seen.add(relative)
+                    local_count = len(local_seen)
+                    if os.path.normcase(os.path.realpath(source_path)) not in package_set:
+                        virtual_key = 'loose|' + relative
+                        if virtual_key not in virtual_seen:
+                            _write_jsonl(virtual_stream, {
+                                'virtual_path': relative, 'source_type': 'loose',
+                                'source_path': relative, 'size_bytes': int(stat.st_size),
+                                'mtime': int(stat.st_mtime)
+                            })
+                            virtual_seen.add(virtual_key)
+                            virtual_count = len(virtual_seen)
+                except Exception:
+                    # One inaccessible loose file must not abort the whole map.
+                    continue
+
+            total = len(package_paths)
+            for index, package_path in enumerate(package_paths):
+                if stop_event is not None and stop_event.is_set():
+                    stopped = True
+                    break
+                relative_package = os.path.relpath(package_path, client_root).replace('\\\\', '/')
+                item_error = ''
+                try:
+                    archive = zipfile.ZipFile(package_path, 'r')
+                    try:
+                        # infolist() reads only ZIP central-directory metadata.
+                        for info in archive.infolist():
+                            if stop_event is not None and stop_event.is_set():
+                                stopped = True
+                                break
+                            if info.filename.endswith('/'):
+                                continue
+                            try:
+                                member = _safe_relative(info.filename)
+                            except ValueError:
+                                continue
+                            virtual_key = 'package|' + relative_package + '|' + member
+                            if virtual_key in virtual_seen:
+                                continue
+                            _write_jsonl(virtual_stream, {
+                                'virtual_path': member, 'source_type': 'package',
+                                'package_path': relative_package,
+                                'member_path': member,
+                                'size_bytes': int(info.file_size),
+                                'compressed_bytes': int(info.compress_size),
+                                'crc32': '%08x' % (info.CRC & 0xffffffff),
+                                'compression': int(info.compress_type),
+                                'encrypted': bool(info.flag_bits & 1)
+                            })
+                            virtual_seen.add(virtual_key)
+                            virtual_count = len(virtual_seen)
+                    finally:
+                        archive.close()
+                except Exception as exc:
+                    package_errors += 1
+                    item_error = _text(exc)[:500]
+                package_count += 1
+                if progress_callback is not None:
+                    progress_callback(index + 1, total, relative_package, item_error)
+            local_stream.flush()
+            virtual_stream.flush()
+        finally:
+            local_stream.close()
+            virtual_stream.close()
+
+        # A paused generation stays as .building JSONL files and can be
+        # appended to by the next Scan. Only a complete generation is published.
+        if not stopped:
+            os.rename(local_tmp, local_path)
+            os.rename(virtual_tmp, virtual_path)
+        manifest = {
+            'schema_version': 1,
+            'created_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+            'client_root': client_root,
+            'local_map': local_name,
+            'virtual_map': virtual_name,
+            'local_file_count': local_count,
+            'virtual_candidate_count': virtual_count,
+            'package_count': package_count,
+            'package_errors': package_errors,
+            'complete': not stopped,
+            'status': 'complete' if not stopped else 'paused',
+            'virtual_map_note': (
+                'Candidate paths from loose files and PKG entries. This is not '
+                'a claim about the game engine winning/override precedence; '
+                'the live ResMgr inventory remains the runtime VFS evidence.'
+            )
+        }
+        if stopped:
+            _atomic_json(incomplete_marker, {
+                'status': 'paused', 'client_root': client_root,
+                'local_map_name': local_name, 'virtual_map_name': virtual_name,
+                'local_building': local_building, 'virtual_building': virtual_building,
+                'updated_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                'partial_local_count': local_count,
+                'partial_virtual_count': virtual_count
+            })
+        else:
+            _atomic_json(os.path.join(output_dir, 'client_map_manifest.json'), manifest)
+            if os.path.isfile(incomplete_marker):
+                os.remove(incomplete_marker)
+        return manifest
+    except Exception:
+        # Keep .building files for diagnosis; never touch client_root.
+        raise
+
+
+def _file_extension(path):
+    name = _text(path).replace('\\\\', '/').replace('\\', '/').rsplit('/', 1)[-1]
+    extension = os.path.splitext(name)[1].lower()
+    return extension if extension else '[no extension]'
+
+
+def build_file_type_catalog(local_map_path, virtual_map_path, output_dir):
+    """Count on-disk files and PKG members by normalized extension."""
+    counts = {}
+    local_total = 0
+    package_total = 0
+
+    def add(path, source):
+        extension = _file_extension(path)
+        row = counts.setdefault(extension, {'extension': extension, 'local_count': 0, 'package_count': 0, 'total_count': 0})
+        row[source] += 1
+        row['total_count'] += 1
+
+    for map_path, source in ((local_map_path, 'local_count'), (virtual_map_path, 'package_count')):
+        if not os.path.isfile(map_path):
+            raise IOError('Required client resource map is missing: %s' % map_path)
+        stream = open(map_path, 'rb')
+        try:
+            for raw_line in stream:
+                if not raw_line.strip():
+                    continue
+                record = json.loads(raw_line.decode('utf-8'))
+                if source == 'local_count':
+                    add(record.get('path', ''), source)
+                    local_total += 1
+                elif record.get('source_type') == 'package':
+                    add(record.get('member_path') or record.get('virtual_path', ''), source)
+                    package_total += 1
+        finally:
+            stream.close()
+
+    rows = sorted(counts.values(), key=lambda item: (-item['total_count'], item['extension']))
+    try:
+        from dictionary_worker import ClientDictionaries
+        dictionaries = ClientDictionaries(os.path.dirname(output_dir))
+        for row in rows:
+            dictionaries.observe_file(row.get('extension'),
+                source='local_and_package_file_catalog',
+                occurrences=row.get('total_count', 1))
+    except Exception:
+        # The catalog remains usable if optional dictionary maintenance fails.
+        pass
+    note = ('Local count includes loose files and .pkg archive containers. Package count includes each file entry in each PKG archive; duplicate paths in different archives are counted separately. Loose files are not counted again from the virtual map.')
+    payload = {'schema_version': 1, 'generated_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'local_file_count': local_total, 'package_member_count': package_total, 'total_file_occurrences': local_total + package_total, 'extension_count': len(rows), 'extensions': rows, 'counting_note': note}
+    if not os.path.isdir(output_dir):
+        os.makedirs(output_dir)
+    _atomic_json(os.path.join(output_dir, 'catalog.json'), payload)
+    lines = ['# WoT Client File Extensions', '', '- On-disk files (loose files and PKG containers): %d' % local_total, '- Files inside PKG archives: %d' % package_total, '- Total file occurrences: %d' % (local_total + package_total), '- Distinct extensions/buckets: %d' % len(rows), '', '| Extension | Local files | PKG members | Total |', '|---|---:|---:|---:|']
+    for row in rows:
+        lines.append('| `%s` | %d | %d | %d |' % (row['extension'], row['local_count'], row['package_count'], row['total_count']))
+    lines.extend(['', note, ''])
+    markdown_path = os.path.join(output_dir, 'catalog.md')
+    building_path = markdown_path + '.building'
+    stream = open(building_path, 'wb')
+    try:
+        stream.write('\n'.join(lines).encode('utf-8'))
+        stream.flush()
+    finally:
+        stream.close()
+    backup_path = markdown_path + '.previous'
+    if os.path.exists(backup_path):
+        os.remove(backup_path)
+    if os.path.exists(markdown_path):
+        os.rename(markdown_path, backup_path)
+    try:
+        os.rename(building_path, markdown_path)
+        if os.path.exists(backup_path):
+            os.remove(backup_path)
+    except Exception:
+        if os.path.exists(backup_path) and not os.path.exists(markdown_path):
+            os.rename(backup_path, markdown_path)
+        raise
+    return payload
+
+def copy_local_resource(client_root, relative_path, temp_root):
+    """Copy one loose client file into TEMP. Caller owns post-validation cleanup."""
+    client_root = os.path.realpath(os.path.abspath(client_root))
+    relative = _safe_relative(relative_path)
+    source = os.path.realpath(os.path.join(client_root, *relative.split('/')))
+    if not _inside(client_root, source) or not os.path.isfile(source):
+        raise IOError('Local resource is missing or outside the client root.')
+    temp_root = os.path.realpath(os.path.abspath(temp_root))
+    target = os.path.realpath(os.path.join(temp_root, 'local', *relative.split('/')))
+    if not _inside(temp_root, target):
+        raise ValueError('Temporary target escaped TEMP.')
+    parent = os.path.dirname(target)
+    if not os.path.isdir(parent):
+        os.makedirs(parent)
+    if os.path.exists(target):
+        raise IOError('TEMP copy already exists; refusing to overwrite it: %s' % target)
+    shutil.copy2(source, target)
+    return target
+
+
+def copy_package_resource(client_root, package_relative_path, member_path, temp_root):
+    """Extract exactly one PKG member to TEMP and verify its size and CRC."""
+    client_root = os.path.realpath(os.path.abspath(client_root))
+    package_relative = _safe_relative(package_relative_path)
+    member = _safe_relative(member_path)
+    package_path = os.path.realpath(os.path.join(client_root, *package_relative.split('/')))
+    if not _inside(client_root, package_path) or not os.path.isfile(package_path):
+        raise IOError('Package is missing or outside the client root.')
+    temp_root = os.path.realpath(os.path.abspath(temp_root))
+    safe_package_name = re.sub(r'[^A-Za-z0-9_.-]', '_', os.path.basename(package_path))
+    package_key = hashlib.sha1(package_relative.encode('utf-8')).hexdigest()[:12]
+    target = os.path.realpath(os.path.join(temp_root, 'package', package_key + '_' + safe_package_name,
+                                           *member.split('/')))
+    if not _inside(temp_root, target):
+        raise ValueError('Temporary target escaped TEMP.')
+    parent = os.path.dirname(target)
+    if not os.path.isdir(parent):
+        os.makedirs(parent)
+    if os.path.exists(target):
+        raise IOError('TEMP copy already exists; refusing to overwrite it: %s' % target)
+
+    archive = zipfile.ZipFile(package_path, 'r')
+    crc = 0
+    copied = 0
+    try:
+        info = archive.getinfo(member)
+        if info.flag_bits & 1:
+            raise IOError('Encrypted PKG member is not supported.')
+        source = archive.open(info, 'r')
+        try:
+            output = open(target, 'wb')
+            try:
+                while True:
+                    chunk = source.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    output.write(chunk)
+                    copied += len(chunk)
+                    crc = zlib.crc32(chunk, crc)
+                output.flush()
+            finally:
+                output.close()
+        finally:
+            source.close()
+        if copied != int(info.file_size) or (crc & 0xffffffff) != (info.CRC & 0xffffffff):
+            raise IOError('Extracted member failed size/CRC verification; TEMP copy retained.')
+    finally:
+        archive.close()
+    return target
+
+
+def remove_temp_copy(temp_root, path):
+    """Delete only a file whose resolved path is strictly inside TEMP."""
+    temp_root = os.path.realpath(os.path.abspath(temp_root))
+    target = os.path.realpath(os.path.abspath(path))
+    if not _inside(temp_root, target) or target == temp_root:
+        raise ValueError('Refusing to delete a path outside TEMP.')
+    if os.path.isfile(target):
+        os.remove(target)
+    return True

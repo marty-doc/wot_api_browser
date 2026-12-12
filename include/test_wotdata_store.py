@@ -1,0 +1,187 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+import json
+import os
+import shutil
+import tempfile
+
+from wotdata_store import WotDataStore
+
+
+def _read(path):
+    with open(path, 'rb') as stream:
+        return json.loads(stream.read().decode('utf-8'))
+
+
+def run():
+    root = tempfile.mkdtemp(prefix='wotdata_test_')
+    try:
+        store = WotDataStore(root)
+        first = {
+            'module': 'TestModule',
+            'path': 'scripts/test_module.pyc',
+            'truncated': True,
+            'objects': [{
+                'qualified_name': 'TestModule.Example',
+                'name': 'Example',
+                'kind': 'class',
+                'module': 'TestModule',
+                'signature': '',
+                'doc': 'Test class',
+                'attributes': {'attribute_count': 2}
+            }],
+            'relationships': []
+        }
+        store.save_runtime_module(first)
+        # A truncated module must immediately remain eligible for incremental Scan.
+        assert store.module_needs_review('TestModule') is True
+        store._module_status_cache['TestModule'] = 'runtime_inspected'
+        assert store.module_needs_review('TestModule') is False
+        json_path = os.path.join(root, 'TestModule', 'TestModule.json')
+        md_path = os.path.join(root, 'TestModule', 'TestModule.md')
+        data = _read(json_path)
+        assert len(data['symbols']) == 1
+        module_md = open(md_path, 'rb').read()
+        assert b'\n## Runtime symbols\n' in module_md
+        assert b'\\n' not in module_md
+        index_md = open(os.path.join(root, 'index.md'), 'rb').read()
+        assert b'\n## Modules\n' in index_md
+        assert b'\\n' not in index_md
+        index_data = _read(os.path.join(root, 'index.json'))
+        test_row = [row for row in index_data['modules'] if row.get('id') == 'TestModule'][0]
+        assert test_row['path'] == 'TestModule/TestModule.json'
+        assert test_row['markdown'] == 'TestModule/TestModule.md'
+        assert any(task.get('status') == 'pending' for task in data['follow_up_tasks'])
+
+        store.register_external_source(
+            'static_python_scripts', 'Static Python Scripts',
+            'StaticScripts/manifest.json', 'complete', record_count=123,
+            counts={'analyzed_this_run': 100, 'errors': 2},
+            description='Static source inventory')
+        index_data = _read(os.path.join(root, 'index.json'))
+        static_source = [row for row in index_data.get('sources', [])
+                         if row.get('id') == 'static_python_scripts'][0]
+        assert static_source['record_count'] == 123
+        index_md = open(os.path.join(root, 'index.md'), 'rb').read()
+        assert b'## Additional research sources' in index_md
+        assert b'Static Python Scripts' in index_md
+
+        second = dict(first)
+        second['truncated'] = False
+        second['objects'] = [dict(first['objects'][0], doc='Updated test documentation')]
+        store.save_runtime_module(second)
+        data = _read(json_path)
+        assert len(data['symbols']) == 1
+        assert data['symbols'][0]['doc'] == 'Updated test documentation'
+        assert any(task.get('status') == 'completed' for task in data['follow_up_tasks'])
+
+        deferred = {
+            'module': 'DeferredModule', 'path': 'scripts/deferred.pyc',
+            'truncated': False,
+            'objects': [{'qualified_name': 'DeferredModule.Value', 'name': 'Value',
+                         'kind': 'constant', 'module': 'DeferredModule',
+                         'doc': '', 'attributes': {'value': 1}}],
+            'relationships': []
+        }
+        store.save_runtime_module(deferred, update_index=False)
+        interrupted_store = WotDataStore(root)
+        index_after_recovery = _read(os.path.join(root, 'index.json'))
+        assert any(row.get('id') == 'DeferredModule' for row in index_after_recovery['modules'])
+        store.flush_index()
+        assert not os.path.exists(os.path.join(root, '_system', 'index_dirty.json'))
+
+        # Python 2 regression: UTF-8 resource paths/extensions and findings
+        # must not trigger implicit ASCII decoding while writing Markdown.
+        store.save_resource_batch(u'vehicles/русские', [
+            {'name': u'машина.dds', 'path': u'vehicles/русские/машина.dds',
+             'kind': 'file', 'extension': u'.текст'}
+        ], [{'path': u'vehicles/русские/машина.dds',
+             'nodes': [{'path': u'/описание', 'value': u'значение — проверка'}],
+             'error': ''}])
+        resmgr_path = os.path.join(root, 'ResMgr', 'ResMgr.json')
+        resmgr = _read(resmgr_path)
+        assert any(row.get('path') == u'vehicles/русские/машина.dds' for row in resmgr['resources'])
+        resmgr_md = open(os.path.join(root, 'ResMgr', 'ResMgr.md'), 'rb').read()
+        assert u'значение'.encode('utf-8') in resmgr_md
+
+        # VFS scans defer expensive index rewrites and flush them in batches.
+        store.save_resource_batch(u'vehicles/deferred', [
+            {'name': u'пакет.dds', 'path': u'vehicles/deferred/пакет.dds',
+             'kind': 'file', 'extension': u'.dds'}
+        ], [], update_index=False)
+        assert os.path.isfile(os.path.join(root, '_system', 'index_dirty.json'))
+        store.flush_index()
+        assert not os.path.exists(os.path.join(root, '_system', 'index_dirty.json'))
+
+        store.save_resource_artifact('Resources.model', {
+            'id': 'resource-test-001', 'path': 'res/models/example.model',
+            'kind': 'decoded_resource', 'extension': '.model',
+            'status': 'decoded', 'artifact_path': 'resources/decoded/example.json',
+            'source_sha256': 'a' * 64,
+            'summary': 'PackedSection decoded and JSON verified.'
+        }, update_index=False)
+        store.flush_index()
+        resource_data = _read(os.path.join(root, 'Resources_model_' +
+            __import__('hashlib').sha1('Resources.model').hexdigest()[:8],
+            'Resources_model_' + __import__('hashlib').sha1('Resources.model').hexdigest()[:8] + '.json'))
+        assert any(row.get('id') == 'resource-test-001' for row in resource_data['resources'])
+        resource_md_path = os.path.join(root, 'Resources_model_' +
+            __import__('hashlib').sha1('Resources.model').hexdigest()[:8],
+            'Resources_model_' + __import__('hashlib').sha1('Resources.model').hexdigest()[:8] + '.md')
+        resource_md = open(resource_md_path, 'rb').read()
+        assert b'Status: decoded' in resource_md
+        assert b'resources/decoded/example.json' in resource_md
+
+        store.save_error_record('TEST', 'selftest', 'expected test diagnostic')
+        error_path = os.path.join(root, 'ResearchErrors', 'ResearchErrors.json')
+        errors = _read(error_path)
+        assert any('expected test diagnostic' in row.get('claim', '') for row in errors['findings'])
+
+        index_path = os.path.join(root, 'index.json')
+        legacy_index = _read(index_path)
+        legacy_index['schema_version'] = 1
+        legacy_index['markdown_format_version'] = 0
+        with open(index_path, 'wb') as stream:
+            stream.write(json.dumps(legacy_index, indent=2).encode('utf-8'))
+        # Simulate Markdown written by the previous escaped-newline formatter.
+        with open(md_path, 'wb') as stream:
+            stream.write(b'# Legacy\\\\n\\\\n- Module: TestModule\\\\n')
+        os.remove(os.path.join(root, 'ResMgr', 'ResMgr.md'))
+        progress_messages = []
+        maintenance_store = WotDataStore(
+            root, progress_callback=progress_messages.append)
+        assert any('WOTDATA_REBUILD_START' in item for item in progress_messages)
+        assert any('WOTDATA_REBUILD_DONE' in item for item in progress_messages)
+        assert any('WOTDATA_REBUILD_PROGRESS' in item for item in progress_messages)
+        index = _read(index_path)
+        assert index['schema_version'] == 2
+        assert index['markdown_format_version'] == 1
+        assert any(row.get('id') == 'static_python_scripts'
+                   for row in index.get('sources', []))
+        assert os.path.isfile(os.path.join(root, 'ResMgr', 'ResMgr.md'))
+        repaired_md = open(md_path, 'rb').read()
+        assert b'\\\\n' not in repaired_md
+        assert b'\\n## Runtime symbols\\n' in repaired_md
+
+        with open(index_path, 'wb') as stream:
+            stream.write('{broken-json')
+        repair_store = WotDataStore(root)
+        index = _read(index_path)
+        assert index['schema_version'] == 2
+        assert index['counts']['modules'] >= 4
+
+        index = _read(os.path.join(root, 'index.json'))
+        assert index['counts']['modules'] >= 3
+        assert os.path.isfile(md_path)
+        assert os.path.isfile(os.path.join(root, 'ResMgr', 'ResMgr.md'))
+        for current, dirs, files in os.walk(root):
+            for filename in files:
+                assert filename.endswith('.json') or filename.endswith('.md'), filename
+                assert os.path.getsize(os.path.join(current, filename)) < 99 * 1024 * 1024
+        print('PASS: JSON/Markdown store, merge, evidence, diagnostics and 99 MB policy')
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    run()

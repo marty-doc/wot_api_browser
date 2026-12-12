@@ -1,0 +1,46 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+import wot_api_browser
+
+
+def run():
+    root = ROOT
+    config_path = os.path.join(root, 'include', 'config.json')
+    with open(config_path, 'rb') as stream:
+        config = json.loads(stream.read().decode('utf-8'))
+
+    research = config['research']
+    repl = config['repl']
+    storage = config['storage']
+    workers = config['workers']
+
+    assert research['max_repl_modules'] == wot_api_browser.MAX_REPL_MODULES
+    assert research['max_objects_per_module'] == wot_api_browser.MAX_REPL_OBJECTS_PER_MODULE
+    assert research['max_vfs_directories'] == wot_api_browser.MAX_REPL_VFS_DIRECTORIES
+    assert research['max_vfs_entries_per_directory'] == wot_api_browser.MAX_REPL_VFS_ENTRIES_PER_DIRECTORY
+    assert research['max_datasection_nodes'] == wot_api_browser.MAX_REPL_VFS_SECTION_NODES
+    assert repl['transport'] == 'tcp_persistent_framed'
+    assert repl['max_response_bytes'] == wot_api_browser.REPLClient.MAX_RESPONSE_SIZE
+    assert repl['max_command_bytes'] == wot_api_browser.REPLClient.MAX_COMMAND_SIZE
+    assert repl['max_header_bytes'] == wot_api_browser.REPLClient.MAX_HEADER_SIZE
+    assert repl['max_batch_modules'] == wot_api_browser.MAX_REPL_BATCH
+    assert storage['max_file_size_mb'] == 99
+    assert storage['max_file_size_bytes'] <= 99 * 1024 * 1024
+    assert workers['max_parallel_repl_workers'] == 1
+    assert workers['repl_serialized'] is True
+    assert workers['multiprocessing_enabled'] is False
+    assert research['local_file_scanning'] is False
+
+    print('PASS: config.json limits and REPL protocol match the implementation')
+
+
+if __name__ == '__main__':
+    run()

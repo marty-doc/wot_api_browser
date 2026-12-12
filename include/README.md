@@ -1,0 +1,77 @@
+# Include modules
+
+This folder contains helper code and runtime configuration used by the WoT API Browser.
+
+## Active helper
+
+- repl_client.py: standalone Python 2.7-compatible persistent framed TCP REPL client. The main browser imports this class, preserving the existing `wot_api_browser.REPLClient` access path.
+- wotdata_store.py: active Python 2.7-compatible JSON/Markdown knowledge writer.
+- dictionary_worker.py: compact, merge-oriented dictionaries for observed types, file extensions and grouped unknowns.
+- config.json: storage limits, read-only client safety and worker limits.
+- research_profiles.json: reusable research priorities.
+
+## TCP REPL protocol
+
+The browser client follows the protocol implemented by `repl/mod_tcpserver.py` and `repl/tcpclient.py`:
+
+- One persistent TCP connection is opened per REPL session.
+- The first server frame must be `HELLO 0 <byte_length>\n`, followed by its UTF-8 payload.
+- Each request is sent as `COMMAND <command_id> <byte_length>\n`, followed by the exact UTF-8 source bytes (no extra newline is required).
+- The server returns one or more `RESULT` or `ERROR` frames and then an empty `END` frame with the same command ID.
+- Header lengths and payload sizes are validated; responses are bounded to 16 MiB and commands to 1 MiB.
+- Requests are serialized and command IDs increase within the session. A broken session is closed and reported; an uncertain command is never automatically replayed.
+- The connection test checks the server greeting and sends only a harmless `print()` statement. It does not invoke BigWorld/game methods.
+
+## Runtime behavior
+
+- Research is performed only through the REPL connection to the already-running World of Tanks client.
+- REPL commands are serialized: one request at a time. Parallel REPL calls could interfere with the embedded interpreter and are intentionally disabled.
+- The GUI and scan coordinator run in background threads so the interface remains responsive.
+- Runtime REPL discovery does not read arbitrary local folders. The separate Full Scan resource-map stage enumerates the selected WoT client installation read-only and copies only selected resources into the project TEMP workspace.
+- Runtime discoveries are merged into ../wotdata/<module>/<module>.json and .md.
+- Runtime DataSection traversal enumerates `keys()` but calls `child(index)`; the client API does not reliably accept a key name as the child argument.
+- Missing module records in an otherwise successful batch are retried individually and are not marked complete until their result is persisted.
+- VFS resource records are written as they are discovered, while the shared index is flushed every 25 directories and at the end of the VFS stage to avoid rewriting a large index for every directory.
+- Each JSON or Markdown knowledge file is limited to 99 MB.
+- At browser startup, wotdata schema and index are checked; interrupted index updates are rebuilt, missing Markdown guides are regenerated, and legacy guides containing escaped `\\n` separators are repaired without deleting existing findings. The one-time Markdown migration is tracked by `markdown_format_version` in index.json.
+- Existing findings, annotations, unknowns and pending tasks are preserved. Full Scan re-examines and merges; it never deletes the knowledge base.
+- Only compact observations are stored. The browser does not copy complete scripts, XML files, images, textures or other bulk assets into the knowledge base.
+- Old WoT_Client_Knowledge and WoT_Client_Knowledge_New data are retained as legacy material until migration and comparison are verified.
+
+## Build
+
+Run ../build_wot_api_browser.bat with the same Python interpreter used to run the browser. The script compiles the main browser and helper bytecode, tests JSON/Markdown merging and recovery, and exercises the TCP client against a local fake REPL server. This does not replace a connection test against the actual game client. Bytecode is interpreter-version-specific; do not copy a .pyc built by a different Python version into the game environment.
+
+## Safety
+
+The research browser must not close or restart the game client, enter battle, change game mode, mutate resources, or invoke discovered game methods merely to inspect them. The sole explicit read-only callable is BigWorld.player(). Unknown behavior stays unknown until a safe, reproducible observation exists.
+
+### Client file handling invariant
+
+The selected WoT installation is a read-only source. Resource workers may open source files for reading, but every decoder/decompiler input that requires transformation must be a copy under the browser's TEMP workspace. PKG/WOTMOD/ZIP members are extracted one at a time into TEMP and validated before processing. No generated output is written beneath the client root. A TEMP source copy is deleted only after its output and knowledge record are saved and verified. Failed jobs retain their TEMP copy for diagnosis. Unsupported or unavailable Python 2.7 bytecode decompilation remains pending and is retried when the interpreter/decompiler becomes available or the source changes. The static-script worker stages `.pyc` copies in one flat `temp/static_pyc/` directory with short hash-prefixed filenames, then checks and invokes the configured `uncompyle2` launcher. On Windows, an extensionless `Scripts\\uncompyle2` console script is launched through the selected Python interpreter; `.exe` launchers are run directly. The worker searches the selected interpreter's `Scripts` directory and honors `UNCOMPYLE2`, so adding the command to global PATH is not required. Failed/unsupported input copies are retained; transient decompiler scratch directories are always removed, with diagnostic text saved in the per-file record. Scan errors are persisted as per-source JSON/Markdown diagnostics and checkpointed by source hash plus analysis version to avoid repeatedly adding the same unchanged failure. Scan startup and the individual static/resource/package workers reject workspaces or generated outputs located inside the selected client root. The bytecode adapter requires both TEMP and client roots, and verifies that its copied input and output stay in TEMP outside the game installation.
+## Model inspection and extraction
+
+- `model_catalog_worker.py` builds the metadata-only model catalog from the client virtual map.
+- `model_viewer_worker.py` performs selected-resource inspection and raw export on demand.
+- `model_worker.py`, `visual_processed_worker.py`, `primitives_processed_worker.py` and `dds_worker.py` are format-specific workers. Unknown payloads are retained rather than guessed.
+- `test_model_viewer_worker.py` checks worker registration and path-safety guards.
+- Model Viewer analysis artifacts belong only under `../temp/model_viewer/analysis/`; the worker enforces that the analysis output path is inside TEMP and rejects `wotdata` or any other external path. Temporary source copies belong under `../temp/` and are removed only after successful output validation. The Viewer is separate from Full Scan / Scan; only the metadata-only Model Catalog belongs in `wotdata`.
+
+## File extension catalog
+
+- `client_map_worker.py` builds `wotdata/FileTypes/catalog.json` and `catalog.md` from the local and virtual resource maps.
+- The catalog records extension, on-disk file count, PKG member count and total occurrences. Files without an extension use the `[no extension]` bucket.
+- Local files are counted once; PKG members are counted per archive entry. PKG containers themselves are counted as local `.pkg` files. No package payload is extracted to create these statistics.
+
+
+## Compact client dictionaries
+
+`_dictionaries/` stores one evolving record per observed data type or file extension plus grouped unresolved observations. Repeated scans merge into existing records, update observed minimum/maximum values, and retain bounded representative examples. Observed bounds are never presented as confirmed type limits. Unknown groups use a structural family key; a similarity group is not proof of semantic identity.
+
+## Unlimited discovery and resumability
+
+- Runtime inventory and deep inspection cover all modules currently present in `sys.modules`; the scanner does not import every unloaded module because imports may execute code or alter client state.
+- Module-object, total-module, VFS-directory, per-directory-entry, DataSection-section and DataSection-node count caps are disabled. DataSection trees are traversed iteratively.
+- The REPL still uses one request at a time, bounded module batches and a 16 MiB response-frame safety limit.
+- Stop checkpoints runtime module work, VFS directory work, resource decoding and partial local/PKG JSONL maps. Scan resumes the incomplete queues and appends only missing map paths/members. Full Scan intentionally rebuilds the resource map.
+- `pyc_decompiler_worker.py` statically decompiles Python 2.7 `.pyc` copies from the relevant project TEMP workspace (for static scripts: `temp/static_pyc/`) with `uncompyle2`; it never executes bytecode.

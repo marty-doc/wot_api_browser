@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "application": {
+    "entry_point": "../wot_api_browser.pyc",
+    "language": "en"
+  },
+  "paths": {
+    "knowledge_root": "../wotdata",
+    "knowledge_index_json": "../wotdata/index.json",
+    "knowledge_index_markdown": "../wotdata/index.md",
+    "archive_root": "../archive",
+    "logs": "../wotdata/_system/logs",
+    "settings": "../wotdata/_system/config/settings.json"
+  },
+  "storage": {
+    "allowed_extensions": [
+      ".json",
+      ".md"
+    ],
+    "max_file_size_mb": 99,
+    "encoding": "utf-8",
+    "write_atomically": true,
+    "max_resource_records_per_module": 0,
+    "max_file_size_bytes": 103809024
+  },
+  "research": {
+    "modes": [
+      "full_scan",
+      "scan"
+    ],
+    "default_mode": "scan",
+    "preserve_existing_knowledge": true,
+    "record_unconfirmed_findings_separately": true,
+    "create_follow_up_tasks_from_observations": true,
+    "checkpoint_after_each_task": true,
+    "full_scan_behavior": "reinspect_and_merge_never_delete",
+    "local_file_scanning": false,
+    "max_repl_modules": 0,
+    "max_objects_per_module": 0,
+    "max_vfs_directories": 0,
+    "max_vfs_entries_per_directory": 0,
+    "max_datasection_nodes": 0,
+    "max_datasection_samples_stored": 30,
+    "unlimited_inventory": true,
+    "dictionary_updates": "merge_observations_and_group_similar_unknowns"
+  },
+  "client_safety": {
+    "never_close_client": true,
+    "never_restart_client": true,
+    "never_enter_battle": true,
+    "never_change_game_mode": true,
+    "read_only_by_default": true,
+    "require_explicit_approval_for_state_changing_commands": true,
+    "repl_command_timeout_seconds": 90,
+    "reconnect_without_resetting_progress": true,
+    "invoke_discovered_callables": false,
+    "allowlisted_read_only_accessors": [
+      "BigWorld.player"
+    ]
+  },
+  "workers": {
+    "max_parallel_analysis_workers": 1,
+    "max_parallel_repl_workers": 1,
+    "retry_transient_errors": 0,
+    "stop_on_client_disconnect": true,
+    "repl_serialized": true,
+    "multiprocessing_enabled": false
+  },
+  "repl": {
+    "transport": "tcp_persistent_framed",
+    "completion_marker": "RESULT_or_ERROR_frames_followed_by_END",
+    "connection_handshake": "HELLO_frame_then_print_only_command",
+    "max_response_bytes": 16777216,
+    "timeout_seconds": 90,
+    "connect_timeout_seconds": 5,
+    "max_command_bytes": 1048576,
+    "max_batch_modules": 6,
+    "max_header_bytes": 128
+  }
+}

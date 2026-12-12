@@ -1,0 +1,857 @@
+# -*- coding: utf-8 -*-
+"""Bounded JSON/Markdown knowledge store for read-only WoT REPL observations."""
+from __future__ import print_function
+import datetime, hashlib, json, os, re, threading, time
+
+MAX_FILE_BYTES = 99 * 1024 * 1024
+MAX_RESOURCE_RECORDS = 0  # 0 means unlimited resource path records
+
+def _u(value):
+    try:
+        typ = unicode
+    except NameError:
+        typ = str
+    if value is None:
+        return u''
+    if isinstance(value, typ):
+        return value
+    try:
+        return typ(value, 'utf-8', 'replace')
+    except Exception:
+        try:
+            return typ(str(value), 'utf-8', 'replace')
+        except Exception:
+            return u'<unavailable>'
+
+def _now():
+    return datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+
+def _hash(value):
+    if not isinstance(value, bytes):
+        value = _u(value).encode('utf-8', 'replace')
+    return hashlib.sha1(value).hexdigest()
+
+def _slug(value):
+    value = re.sub(u'[^A-Za-z0-9_.-]+', u'_', _u(value)).strip(u'._')
+    return value[:72] or u'unnamed'
+
+class WotDataStore(object):
+    """One JSON and one Markdown file per coherent module/topic."""
+    def __init__(self, root, max_file_bytes=MAX_FILE_BYTES, progress_callback=None):
+        self.root = os.path.abspath(root)
+        self.progress_callback = progress_callback
+        self.limit = min(int(max_file_bytes), MAX_FILE_BYTES)
+        self.lock = threading.RLock()
+        self._pending_index = set()
+        self._module_status_cache = None
+        if not os.path.isdir(self.root):
+            os.makedirs(self.root)
+        self.index_json = os.path.join(self.root, 'index.json')
+        self.index_md = os.path.join(self.root, 'index.md')
+        if not os.path.isfile(self.index_json):
+            self._atomic(self.index_json, self._dump({
+                'schema_version': 2, 'markdown_format_version': 1,
+                'database_name': 'WoT Client Knowledge',
+                'created_utc': _now(), 'updated_utc': _now(),
+                'policy': {'max_file_size_bytes': self.limit,
+                           'formats': ['json', 'md'], 'evidence_required': True,
+                           'client_access': 'read_only_REPL'},
+                'modules': [], 'counts': {'modules': 0, 'symbols': 0,
+                'resources': 0, 'findings': 0, 'unknowns': 0, 'pending_tasks': 0}}))
+        if not os.path.isfile(self.index_md):
+            self._atomic(self.index_md, (
+                '# WoT Client Knowledge\n\n'
+                'Persistent, evidence-based notes from the running client.\n\n'
+                '## Rules\n\n'
+                '- Research through the already-running client using read-only REPL calls.\n'
+                '- Never close, restart, or change the game state.\n'
+                '- Store concise findings, not copies of scripts, XML or binary assets.\n'
+                '- One JSON and one Markdown file per module/topic; maximum 99 MB each.\n'
+                '- Preserve existing findings, unknowns and pending tasks. Full Scan never erases.\n'
+            ).encode('utf-8'))
+        self.index_dirty_path = os.path.join(self.root, '_system', 'index_dirty.json')
+        needs_rebuild = os.path.isfile(self.index_dirty_path)
+        try:
+            current_index = self._read(self.index_json, {})
+            if int(current_index.get('schema_version', 0) or 0) < 2:
+                needs_rebuild = True
+            if int(current_index.get('markdown_format_version', 0) or 0) < 1:
+                needs_rebuild = True
+        except Exception:
+            needs_rebuild = True
+        if needs_rebuild:
+            self.rebuild_index()
+
+    def _dump(self, value):
+        return _u(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True)).encode('utf-8')
+
+    def _read(self, path, default):
+        backup = path + '.bak'
+        if not os.path.isfile(path) and os.path.isfile(backup):
+            os.rename(backup, path)
+        if not os.path.isfile(path):
+            return default
+        with open(path, 'rb') as stream:
+            raw = stream.read(self.limit + 1)
+        if len(raw) > self.limit:
+            if os.path.isfile(backup):
+                os.remove(path)
+                os.rename(backup, path)
+                with open(path, 'rb') as stream:
+                    raw = stream.read(self.limit + 1)
+            if len(raw) > self.limit:
+                raise ValueError('Existing knowledge file exceeds 99 MB: ' + path)
+        try:
+            return json.loads(raw.decode('utf-8'))
+        except Exception:
+            if not os.path.isfile(backup):
+                raise
+            os.remove(path)
+            os.rename(backup, path)
+            with open(path, 'rb') as stream:
+                recovered = stream.read(self.limit + 1)
+            if len(recovered) > self.limit:
+                raise ValueError('Backup knowledge file exceeds 99 MB: ' + path)
+            return json.loads(recovered.decode('utf-8'))
+
+    def _atomic(self, path, payload):
+        if len(payload) > self.limit:
+            raise ValueError('Knowledge file exceeds 99 MB: ' + path)
+        folder = os.path.dirname(path)
+        if not os.path.isdir(folder):
+            os.makedirs(folder)
+        tmp, bak = path + '.tmp', path + '.bak'
+        with open(tmp, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            try:
+                os.fsync(stream.fileno())
+            except Exception:
+                pass
+        if os.path.exists(bak):
+            if not os.path.exists(path):
+                os.rename(bak, path)
+            else:
+                os.remove(bak)
+        if os.path.exists(path):
+            os.rename(path, bak)
+        try:
+            os.rename(tmp, path)
+        except Exception:
+            if os.path.exists(bak) and not os.path.exists(path):
+                os.rename(bak, path)
+            raise
+        if os.path.exists(bak):
+            os.remove(bak)
+
+    def _paths(self, name):
+        if name in ('BigWorld', 'ResMgr'):
+            folder = name
+        else:
+            folder = _slug(name.replace('.', '_')) + '_' + _hash(name)[:8]
+        base = os.path.join(self.root, folder)
+        return base, os.path.join(base, folder + '.json'), os.path.join(base, folder + '.md')
+
+    def _default(self, name):
+        return {'schema_version': 2, 'module': name, 'title': name + ' runtime API',
+                'status': 'not_started', 'client_version': None, 'last_researched_utc': None,
+                'summary': 'Evidence-based observations from the running client.',
+                'symbols': [], 'resources': [], 'findings': [], 'examples': [],
+                'dependencies': [], 'unknowns': [], 'evidence': [], 'follow_up_tasks': []}
+
+    def _merge(self, old, new, key_field):
+        values = {}
+        for row in old or []:
+            if isinstance(row, dict):
+                key = _u(row.get(key_field) or row.get('id')).strip()
+                if key:
+                    values[key] = row
+        for row in new or []:
+            if isinstance(row, dict):
+                key = _u(row.get(key_field) or row.get('id')).strip()
+                if key:
+                    merged = dict(values.get(key, {}))
+                    merged.update(row)
+                    values[key] = merged
+        return [values[key] for key in sorted(values)]
+
+    def _markdown(self, data):
+        # Build Markdown exclusively as Unicode.  Python 2 otherwise attempts
+        # implicit ASCII conversions when byte strings and Unicode are mixed.
+        lines = [u'# ' + _u(data.get('title') or data.get('module')), u'',
+                 u'- Module: ' + _u(data.get('module')),
+                 u'- Status: ' + _u(data.get('status')),
+                 u'- Last researched (UTC): ' + _u(data.get('last_researched_utc')),
+                 u'- Symbols: %d' % len(data.get('symbols', [])),
+                 u'- Resources: %d' % len(data.get('resources', [])), u'',
+                 u'## Runtime symbols', u'']
+        for row in data.get('symbols', []):
+            lines.extend([u'### ' + _u(row.get('qualified_name') or row.get('name')), u'',
+                          u'- Kind: ' + _u(row.get('kind', 'unknown'))])
+            if row.get('signature'):
+                lines.append(u'- Signature: ' + _u(row.get('signature')))
+            if row.get('evidence'):
+                lines.append(u'- Evidence: ' + _u(row.get('evidence')))
+            if row.get('doc'):
+                lines.extend([u'', _u(row.get('doc'))[:2000]])
+            if row.get('attributes'):
+                attributes = json.dumps(row.get('attributes'), ensure_ascii=False,
+                                         indent=2, sort_keys=True)
+                lines.extend([u'', u'Attributes JSON:', _u(attributes)[:8000]])
+            lines.append(u'')
+        lines.extend([u'## Resource inventory', u''])
+        for row in data.get('resources', []):
+            path = _u(row.get('path'))
+            kind = _u(row.get('kind', 'unknown'))
+            extension = _u(row.get('extension'))
+            suffix = (u' (' + extension + u')') if extension else u''
+            lines.append(u'- %s — %s%s' % (path, kind, suffix))
+            if row.get('status'):
+                lines.append(u'  - Status: ' + _u(row.get('status')))
+            if row.get('summary'):
+                lines.append(u'  - Summary: ' + _u(row.get('summary'))[:1200])
+            if row.get('package_path'):
+                lines.append(u'  - Package: ' + _u(row.get('package_path')))
+            if row.get('artifact_path'):
+                lines.append(u'  - Artifact: ' + _u(row.get('artifact_path')))
+            if row.get('source_sha256'):
+                lines.append(u'  - SHA-256: ' + _u(row.get('source_sha256')))
+        if not data.get('resources'):
+            lines.append(u'No resource paths recorded yet.')
+        lines.extend([u'', u'## Findings', u''])
+        for row in data.get('findings', []):
+            claim = row.get('claim') if isinstance(row, dict) else row
+            lines.append(u'- ' + _u(claim))
+            if isinstance(row, dict):
+                for sample in row.get('samples', [])[:30]:
+                    lines.append(u'  - %s = %s' % (
+                        _u(sample.get('path')), _u(sample.get('value'))[:160]))
+        if not data.get('findings'):
+            lines.append(u'No separate findings recorded yet.')
+        lines.extend([u'', u'## Relationships', u''])
+        for row in data.get('dependencies', []):
+            lines.append(u'- %s — %s → %s (%s)' % (
+                _u(row.get('source_name')), _u(row.get('relation_type')),
+                _u(row.get('target_name')), _u(row.get('evidence'))))
+        if not data.get('dependencies'):
+            lines.append(u'No relationships recorded yet.')
+        lines.extend([u'', u'## Unknowns and follow-up', u''])
+        for row in data.get('unknowns', []):
+            lines.append(u'- Unknown: ' + _u(row))
+        for task in data.get('follow_up_tasks', []):
+            if isinstance(task, dict):
+                lines.append(u'- [%s] %s' % (
+                    _u(task.get('status', 'pending')), _u(task.get('title'))))
+        lines.extend([u'', u'## Evidence', u''])
+        for row in data.get('evidence', []):
+            lines.append(u'- %s | %s | %s' % (
+                _u(row.get('timestamp_utc')), _u(row.get('classification')),
+                _u(row.get('summary'))))
+        return (u'\n'.join(lines) + u'\n').encode('utf-8', 'replace')
+
+    def _save(self, name, data, update_index=True):
+        folder, jp, mp = self._paths(name)
+        data['schema_version'] = 2
+        data['module'] = name
+        jb, mb = self._dump(data), self._markdown(data)
+        if len(jb) > self.limit or len(mb) > self.limit:
+            raise ValueError('Module exceeds the 99 MB JSON/Markdown limit: ' + name)
+        if not update_index:
+            marker_dir = os.path.dirname(self.index_dirty_path)
+            if not os.path.isdir(marker_dir):
+                os.makedirs(marker_dir)
+            if not os.path.isfile(self.index_dirty_path):
+                self._atomic(self.index_dirty_path, self._dump({'dirty': True, 'updated_utc': _now()}))
+        self._atomic(jp, jb)
+        self._atomic(mp, mb)
+        if update_index:
+            self._index(name, jp, mp, data)
+        else:
+            self._pending_index.add(name)
+        return jp
+
+    def _index(self, name, jp, mp, data):
+        self._index_batch([(name, jp, mp, data)])
+
+    def _write_index(self, index, rows):
+        rows.sort(key=lambda item: _u(item.get('id')).lower())
+        index['modules'] = rows
+        index['schema_version'] = 2
+        index['markdown_format_version'] = 1
+        counts = index.setdefault('counts', {})
+        counts.pop('confirmed_facts', None)
+        counts.pop('inferred_facts', None)
+        counts['modules'] = len(rows)
+        for source, target in [('symbol_count', 'symbols'), ('resource_count', 'resources'),
+                               ('finding_count', 'findings'), ('unknown_count', 'unknowns'),
+                               ('pending_task_count', 'pending_tasks')]:
+            counts[target] = sum(int(item.get(source, 0) or 0) for item in rows)
+        index['updated_utc'] = _now()
+        self._atomic(self.index_json, self._dump(index))
+        lines = [u'# WoT Client Knowledge', u'',
+            u'Updated: ' + _u(index['updated_utc']), u'', u'## Rules', u'',
+            u'- Read-only REPL observations; never close or restart the client.',
+            u'- Store concise findings, not copies of scripts, XML or binary assets.',
+            u'- One JSON and one Markdown file per module/topic; maximum 99 MB each.',
+            u'- Preserve findings, unknowns and pending tasks; Full Scan never clears data.',
+            u'', u'## Modules', u'',
+            u'| Module | Status | Symbols | Resources | Pending tasks |',
+            u'|---|---|---:|---:|---:|']
+        for item in rows:
+            lines.append(u'| [%s](%s) | %s | %d | %d | %d |' % (
+                _u(item.get('id')), _u(item.get('markdown')), _u(item.get('status')),
+                int(item.get('symbol_count', 0)), int(item.get('resource_count', 0)),
+                int(item.get('pending_task_count', 0))))
+        sources = index.get('sources', [])
+        if sources:
+            lines.extend([u'', u'## Additional research sources', u'',
+                u'| Source | Status | Records | Location |',
+                u'|---|---|---:|---|'])
+            for source in sorted(sources, key=lambda item: _u(item.get('id')).lower()):
+                lines.append(u'| %s | %s | %d | %s |' % (
+                    _u(source.get('title') or source.get('id')),
+                    _u(source.get('status')),
+                    int(source.get('record_count', 0) or 0),
+                    _u(source.get('path'))))
+        self._atomic(self.index_md, (u'\n'.join(lines) + u'\n').encode('utf-8'))
+
+    def register_external_source(self, source_id, title, path, status,
+                                 record_count=0, counts=None, description=''):
+        """Register a separately checkpointed dataset in the common KB index."""
+        with self.lock:
+            try:
+                index = self._read(self.index_json, {})
+            except Exception:
+                index = {}
+            if not isinstance(index, dict):
+                index = {}
+            index.setdefault('schema_version', 2)
+            index.setdefault('database_name', 'WoT Client Knowledge')
+            index.setdefault('created_utc', _now())
+            sources = index.setdefault('sources', [])
+            if not isinstance(sources, list):
+                sources = []
+                index['sources'] = sources
+            row = None
+            for item in sources:
+                if isinstance(item, dict) and _u(item.get('id')) == _u(source_id):
+                    row = item
+                    break
+            if row is None:
+                row = {'id': _u(source_id)}
+                sources.append(row)
+            row.update({
+                'title': _u(title), 'path': _u(path), 'status': _u(status),
+                'record_count': int(record_count or 0),
+                'counts': dict(counts or {}),
+                'description': _u(description),
+                'updated_utc': _now()
+            })
+            self._write_index(index, list(index.get('modules', [])))
+
+    def _index_batch(self, updates):
+        if not updates:
+            return
+        try:
+            index = self._read(self.index_json, {'schema_version': 2, 'modules': [], 'counts': {}})
+        except Exception:
+            index = {'schema_version': 2, 'database_name': 'WoT Client Knowledge',
+                'created_utc': _now(), 'modules': [], 'counts': {}}
+        rows = index.setdefault('modules', [])
+        row_by_id = dict(
+            (_u(item.get('id')), item) for item in rows
+            if isinstance(item, dict) and item.get('id'))
+        for name, jp, mp, data in updates:
+            relj = os.path.relpath(jp, self.root).replace('\\', '/')
+            relm = os.path.relpath(mp, self.root).replace('\\', '/')
+            row = row_by_id.get(name)
+            if row is None:
+                row = {'id': name}
+                rows.append(row)
+                row_by_id[name] = row
+            row.update({'path': relj, 'markdown': relm, 'status': data.get('status'),
+                'symbol_count': len(data.get('symbols', [])),
+                'resource_count': len(data.get('resources', [])),
+                'finding_count': len(data.get('findings', [])),
+                'unknown_count': len(data.get('unknowns', [])),
+                'pending_task_count': sum(1 for task in data.get('follow_up_tasks', [])
+                    if isinstance(task, dict) and task.get('status', 'pending') == 'pending')})
+            if self._module_status_cache is not None:
+                self._module_status_cache[name] = _u(data.get('status')).lower()
+        self._write_index(index, rows)
+
+    def flush_index(self):
+        with self.lock:
+            if not self._pending_index:
+                if os.path.isfile(self.index_dirty_path):
+                    self.rebuild_index()
+                return
+            updates = []
+            for name in sorted(self._pending_index):
+                folder, jp, mp = self._paths(name)
+                if os.path.isfile(jp):
+                    updates.append((name, jp, mp, self._read(jp, {})))
+            self._index_batch(updates)
+            self._pending_index.clear()
+            if os.path.isfile(self.index_dirty_path):
+                os.remove(self.index_dirty_path)
+
+    def _report_progress(self, message):
+        callback = self.progress_callback
+        if callback is not None:
+            try:
+                callback(_u(message))
+            except Exception:
+                pass
+
+    def rebuild_index(self):
+        with self.lock:
+            started = time.time()
+            index_rows = []
+            try:
+                names = sorted(os.listdir(self.root))
+            except Exception:
+                names = []
+            candidate_count = sum(
+                1 for folder_name in names
+                if not folder_name.startswith('_') and
+                os.path.isdir(os.path.join(self.root, folder_name)) and
+                os.path.isfile(os.path.join(self.root, folder_name,
+                                            folder_name + '.json'))
+            )
+            processed = 0
+            repaired = 0
+            skipped = 0
+            self._report_progress(
+                'WOTDATA_REBUILD_START: %d module folders to inspect.' % candidate_count
+            )
+            for folder_name in names:
+                folder = os.path.join(self.root, folder_name)
+                if not os.path.isdir(folder) or folder_name.startswith('_'):
+                    continue
+                json_path = os.path.join(folder, folder_name + '.json')
+                md_path = os.path.join(folder, folder_name + '.md')
+                if not os.path.isfile(json_path):
+                    continue
+                try:
+                    data = self._read(json_path, {})
+                    name = _u(data.get('module') or folder_name)
+                    needs_json_update = data.get('schema_version') != 2 or not data.get('module')
+                    data['schema_version'] = 2
+                    data['module'] = name
+                    if needs_json_update:
+                        self._atomic(json_path, self._dump(data))
+                    repair_markdown = not os.path.isfile(md_path)
+                    if not repair_markdown:
+                        try:
+                            with open(md_path, 'rb') as markdown_stream:
+                                sample = markdown_stream.read(4096)
+                            literal_newline = sample.find(b'\\n')
+                            actual_newline = sample.find(b'\n')
+                            repair_markdown = (
+                                literal_newline >= 0 and
+                                (actual_newline < 0 or literal_newline < actual_newline)
+                            )
+                        except Exception:
+                            repair_markdown = True
+                    if repair_markdown:
+                        self._atomic(md_path, self._markdown(data))
+                        repaired += 1
+                    index_rows.append({
+                        'id': name,
+                        'path': os.path.relpath(json_path, self.root).replace('\\', '/'),
+                        'markdown': os.path.relpath(md_path, self.root).replace('\\', '/'),
+                        'status': data.get('status'),
+                        'symbol_count': len(data.get('symbols', [])),
+                        'resource_count': len(data.get('resources', [])),
+                        'finding_count': len(data.get('findings', [])),
+                        'unknown_count': len(data.get('unknowns', [])),
+                        'pending_task_count': sum(
+                            1 for task in data.get('follow_up_tasks', [])
+                            if isinstance(task, dict) and task.get('status', 'pending') == 'pending')
+                    })
+                    if self._module_status_cache is not None:
+                        self._module_status_cache[name] = _u(data.get('status')).lower()
+                    processed += 1
+                    if processed == 1 or processed % 100 == 0 or processed == candidate_count:
+                        self._report_progress(
+                            'WOTDATA_REBUILD_PROGRESS: %d/%d modules checked; %d Markdown files repaired.' %
+                            (processed, candidate_count, repaired)
+                        )
+                except Exception as exc:
+                    skipped += 1
+                    self._report_progress(
+                        'WOTDATA_REBUILD_MODULE_ERROR: %s: %s' %
+                        (folder_name, _u(exc)[:500])
+                    )
+                    continue
+            try:
+                rebuilt_index = self._read(self.index_json, {})
+            except Exception:
+                rebuilt_index = {}
+            if not isinstance(rebuilt_index, dict):
+                rebuilt_index = {}
+            rebuilt_index.setdefault('database_name', 'WoT Client Knowledge')
+            rebuilt_index.setdefault('created_utc', _now())
+            rebuilt_index.setdefault('counts', {})
+            # Keep existing index references for unreadable records; never
+            # make a damaged module disappear from the browser tree.
+            old_rows = rebuilt_index.get('modules', [])
+            row_by_id = dict(
+                (_u(item.get('id')), item) for item in old_rows
+                if isinstance(item, dict) and item.get('id'))
+            for row in index_rows:
+                row_by_id[row['id']] = row
+            self._write_index(rebuilt_index, list(row_by_id.values()))
+            if os.path.isfile(self.index_dirty_path):
+                os.remove(self.index_dirty_path)
+            self._pending_index.clear()
+            self._report_progress(
+                'WOTDATA_REBUILD_DONE: %d/%d modules indexed; %d Markdown files repaired; %d modules skipped; %.1f seconds.' %
+                (len(index_rows), candidate_count, repaired, skipped, time.time() - started)
+            )
+
+    def module_needs_review(self, name):
+        """Return True when a saved module is incomplete and should be retried by Scan."""
+        name = _u(name).strip()
+        with self.lock:
+            if self._module_status_cache is None:
+                try:
+                    index = self._read(self.index_json, {})
+                    self._module_status_cache = dict(
+                        (_u(item.get('id')), _u(item.get('status')).lower())
+                        for item in index.get('modules', [])
+                        if isinstance(item, dict) and item.get('id'))
+                except Exception:
+                    self._module_status_cache = {}
+            status = self._module_status_cache.get(name)
+            if status is not None:
+                return status == 'needs_review'
+            folder, jp, mp = self._paths(name)
+            if not os.path.isfile(jp):
+                return False
+            try:
+                data = self._read(jp, {})
+                status = _u(data.get('status')).lower()
+                self._module_status_cache[name] = status
+                return status == 'needs_review'
+            except Exception:
+                return True
+
+    def save_runtime_module(self, item, update_index=True):
+        name = _u(item.get('module')).strip()
+        if not name:
+            return None
+        try:
+            from dictionary_worker import ClientDictionaries
+            dictionaries = ClientDictionaries(self.root)
+        except Exception:
+            dictionaries = None
+        with self.lock:
+            folder, jp, mp = self._paths(name)
+            data = self._read(jp, self._default(name))
+            symbols = []
+            for obj in item.get('objects', []):
+                if not isinstance(obj, dict):
+                    continue
+                qname = _u(obj.get('qualified_name') or obj.get('name')).strip()
+                if qname:
+                    symbols.append({'id': qname, 'qualified_name': qname,
+                        'name': _u(obj.get('name')), 'kind': _u(obj.get('kind', 'unknown')),
+                        'module': _u(obj.get('module') or name),
+                        'signature': _u(obj.get('signature')), 'doc': _u(obj.get('doc')),
+                        'representation': _u(obj.get('repr_text')),
+                        'attributes': obj.get('attributes') or {},
+                        'evidence': _u(obj.get('evidence_type') or 'RUNTIME_INTROSPECTION'),
+                        'verification_status': _u(obj.get('verification_status') or 'INSPECTED'),
+                        'source': {'type': 'live_repl', 'module': name,
+                                   'path': _u(item.get('path'))}})
+            data['symbols'] = self._merge(data.get('symbols', []), symbols, 'qualified_name')
+            if dictionaries is not None:
+                for symbol in symbols:
+                    attrs = symbol.get('attributes') or {}
+                    value_type = attrs.get('value_type')
+                    if value_type:
+                        try:
+                            observed_value = None
+                            value_text = _u(symbol.get('representation', '')).strip()
+                            type_lower = _u(value_type).lower()
+                            if type_lower.endswith(('.int', '.long', 'int', 'long')):
+                                try:
+                                    observed_value = int(value_text, 0)
+                                except Exception:
+                                    pass
+                            elif type_lower.endswith(('.float', 'float')):
+                                try:
+                                    observed_value = float(value_text)
+                                except Exception:
+                                    pass
+                            dictionaries.observe_type(value_type,
+                                value=observed_value,
+                                source='runtime_module:' + name,
+                                path=symbol.get('qualified_name', ''))
+                        except Exception:
+                            pass
+                    elif _u(symbol.get('kind')).lower() in ('unknown', 'runtime_object'):
+                        try:
+                            dictionaries.observe_unknown('runtime_symbol',
+                                symbol.get('qualified_name') or symbol.get('name'),
+                                evidence=symbol.get('representation', ''),
+                                path=symbol.get('qualified_name', ''))
+                        except Exception:
+                            pass
+            unknowns = data.setdefault('unknowns', [])
+            tasks = data.setdefault('follow_up_tasks', [])
+            for obj in item.get('objects', []):
+                if not isinstance(obj, dict):
+                    continue
+                kind = _u(obj.get('kind', 'unknown')).lower()
+                qname = _u(obj.get('qualified_name') or obj.get('name')).strip()
+                if qname and kind in ('unknown', 'runtime_object'):
+                    if qname not in unknowns:
+                        unknowns.append(qname)
+                    task_id = 'inspect-unknown-' + _hash(qname)[:16]
+                    if not any(task.get('id') == task_id for task in tasks if isinstance(task, dict)):
+                        tasks.append({'id': task_id,
+                            'title': 'Safely inspect unknown runtime object ' + qname,
+                            'method': 'Read-only metadata and descriptor inspection; do not invoke it',
+                            'risk': 'low', 'status': 'pending'})
+                elif qname:
+                    task_id = 'inspect-unknown-' + _hash(qname)[:16]
+                    for task in tasks:
+                        if isinstance(task, dict) and task.get('id') == task_id:
+                            task['status'] = 'completed'
+                    if qname in unknowns:
+                        unknowns.remove(qname)
+            rels = []
+            for rel in item.get('relationships', []):
+                if isinstance(rel, dict):
+                    rel = dict(rel)
+                    rel['id'] = '|'.join([_u(rel.get('source_name')),
+                        _u(rel.get('relation_type')), _u(rel.get('target_name'))])
+                    rels.append(rel)
+            data['dependencies'] = self._merge(data.get('dependencies', []), rels, 'id')
+            stamp = _now()
+            digest = _hash(self._dump({'symbols': symbols, 'relationships': rels}))
+            evidence = data.setdefault('evidence', [])
+            if not any(row.get('id') == digest for row in evidence if isinstance(row, dict)):
+                evidence.append({'id': digest, 'timestamp_utc': stamp,
+                    'classification': 'runtime_introspection',
+                    'verification_status': 'INSPECTED',
+                    'summary': 'Read-only REPL inventory: %d symbols and %d relationships%s.' % (
+                        len(symbols), len(rels), ', truncated' if item.get('truncated') else ''),
+                    'source': {'type': 'live_repl', 'path': _u(item.get('path'))}})
+            if name in ('BigWorld', 'ResMgr') and not item.get('truncated') and symbols:
+                completed_ids = ('bigworld-introspection-001', 'resmgr-introspection-001')
+                for task in data.get('follow_up_tasks', []):
+                    if isinstance(task, dict) and task.get('id') in completed_ids:
+                        task['status'] = 'completed'
+            if item.get('truncated'):
+                data['status'] = 'needs_review'
+                task_id = 'review-truncated-' + digest[:16]
+                tasks = data.setdefault('follow_up_tasks', [])
+                if not any(task.get('id') == task_id for task in tasks if isinstance(task, dict)):
+                    tasks.append({'id': task_id, 'title': 'Inspect remaining members of ' + name,
+                        'method': 'Repeat read-only REPL inspection in smaller batches',
+                        'risk': 'low', 'status': 'pending'})
+            else:
+                data['status'] = 'runtime_inspected'
+                for task in tasks:
+                    if isinstance(task, dict) and task.get('title') == 'Inspect remaining members of ' + name:
+                        task['status'] = 'completed'
+            data['last_researched_utc'] = stamp
+            data['summary'] = 'Merged %d runtime symbols and %d relationships.' % (
+                len(data.get('symbols', [])), len(data.get('dependencies', [])))
+            return self._save(name, data, update_index)
+
+    def save_loaded_modules(self, modules, truncated=False):
+        item = {'module': 'runtime.modules', 'path': 'sys.modules',
+                'objects': [], 'relationships': [], 'truncated': bool(truncated)}
+        for module in modules or []:
+            name = _u(module.get('name')).strip()
+            if name:
+                item['objects'].append({'qualified_name': 'runtime.modules.' + name,
+                    'name': name, 'kind': 'loaded_module', 'module': 'runtime.modules',
+                    'doc': 'Module present in sys.modules during the REPL inventory.',
+                    'repr_text': _u(module.get('path')),
+                    'attributes': {'module_path': _u(module.get('path')),
+                                   'game_module': bool(module.get('game'))},
+                    'status': 'DISCOVERED', 'verification_status': 'DISCOVERED',
+                    'evidence_type': 'RUNTIME_MODULE_INVENTORY'})
+        return self.save_runtime_module(item)
+
+
+    def save_error_record(self, category, target, error):
+        name = 'ResearchErrors'
+        with self.lock:
+            folder, jp, mp = self._paths(name)
+            data = self._read(jp, self._default(name))
+            stamp = _now()
+            detail = _u(error)[-6000:]
+            record_id = _hash(_u(category) + '|' + _u(target) + '|' + detail)
+            finding = {'id': record_id,
+                'claim': 'Research operation %s failed for %s: %s' % (
+                    _u(category), _u(target), detail[-1200:]),
+                'classification': 'runtime_error',
+                'source': {'type': 'browser_diagnostic', 'target': _u(target)}}
+            data['findings'] = self._merge(data.get('findings', []), [finding], 'id')
+            evidence = data.setdefault('evidence', [])
+            if not any(row.get('id') == record_id for row in evidence if isinstance(row, dict)):
+                evidence.append({
+                    'id': record_id, 'timestamp_utc': stamp,
+                    'classification': 'runtime_error',
+                    'summary': '%s failed for %s' % (_u(category), _u(target)),
+                    'source': {'type': 'browser_diagnostic'}})
+            data['status'] = 'needs_review'
+            data['last_researched_utc'] = stamp
+            data['summary'] = 'Structured diagnostics from the research browser.'
+            return self._save(name, data)
+
+
+    def save_resource_artifact(self, topic, record, update_index=True):
+        """Index one decoded local resource while keeping its payload in wotdata/resources."""
+        topic = _u(topic).strip()
+        if not topic:
+            raise ValueError('Resource topic is required')
+        with self.lock:
+            data = self._read(self._paths(topic)[1], self._default(topic))
+            row = dict(record or {})
+            resource_path = _u(row.get('path')).strip()
+            if not resource_path:
+                raise ValueError('Resource path is required')
+            row['id'] = _u(row.get('id') or _hash(resource_path))
+            data['resources'] = self._merge(
+                data.get('resources', []), [row], 'id')
+            data['title'] = 'Decoded game resources: ' + topic
+            data['status'] = 'resource_inspected'
+            data['last_researched_utc'] = _now()
+            data['summary'] = 'Indexed %d decoded or inspected client resources.' % len(data['resources'])
+            evidence_id = _hash(self._dump(row))
+            evidence = data.setdefault('evidence', [])
+            if not any(item.get('id') == evidence_id for item in evidence
+                       if isinstance(item, dict)):
+                evidence.append({
+                    'id': evidence_id,
+                    'timestamp_utc': _now(),
+                    'classification': 'confirmed_resource_decode',
+                    'summary': _u(row.get('summary') or 'Resource decoded and saved.'),
+                    'source': {
+                        'type': 'local_read_only_copy',
+                        'path': resource_path,
+                        'package_path': _u(row.get('package_path'))
+                    }
+                })
+            return self._save(topic, data, update_index)
+
+    def save_resource_batch(self, directory, entries, sections=None, error='', update_index=True):
+        name = 'ResMgr'
+        with self.lock:
+            folder, jp, mp = self._paths(name)
+            data = self._read(jp, self._default(name))
+            incoming = []
+            for entry in entries or []:
+                if isinstance(entry, dict):
+                    path = _u(entry.get('path') or entry.get('name')).strip()
+                    if path:
+                        incoming.append({'id': path, 'path': path,
+                            'name': _u(entry.get('name')), 'kind': _u(entry.get('kind', 'unknown')),
+                            'extension': _u(entry.get('extension')),
+                            'source': 'ResMgr.readDirectory', 'evidence': 'DISCOVERED_RUNTIME'})
+            data['resources'] = self._merge(data.get('resources', []), incoming, 'path')
+            resource_cap_reached = bool(MAX_RESOURCE_RECORDS and len(data['resources']) > MAX_RESOURCE_RECORDS)
+            if resource_cap_reached:
+                data['resources'] = data['resources'][:MAX_RESOURCE_RECORDS]
+            stamp = _now()
+            pending_tasks = data.setdefault('follow_up_tasks', [])
+            unresolved = []
+            for section in sections or []:
+                if isinstance(section, dict) and section.get('error'):
+                    section_path = _u(section.get('path') or directory)
+                    unresolved.append(section_path)
+                    task_id = 'retry-section-' + _hash(section_path)[:16]
+                    if not any(task.get('id') == task_id for task in pending_tasks if isinstance(task, dict)):
+                        pending_tasks.append({'id': task_id,
+                            'title': 'Retry read-only DataSection inspection: ' + section_path,
+                            'method': 'Reopen the resource and inspect in bounded batches',
+                            'risk': 'low', 'status': 'pending'})
+            if resource_cap_reached:
+                cap_task_id = 'resource-cap-' + _hash('ResMgr')[:16]
+                if not any(task.get('id') == cap_task_id for task in pending_tasks if isinstance(task, dict)):
+                    pending_tasks.append({'id': cap_task_id,
+                        'title': 'Review ResMgr inventory capacity and split large resource namespaces',
+                        'method': 'Research selected VFS roots in smaller logical groups; do not increase the 99 MB file limit',
+                        'risk': 'low', 'status': 'pending'})
+                cap_note = 'Resource inventory reached the safe %d-record cap; additional paths require partitioned storage.' % MAX_RESOURCE_RECORDS
+                if cap_note not in data.setdefault('unknowns', []):
+                    data['unknowns'].append(cap_note)
+            if error:
+                task_id = 'retry-vfs-' + _hash(directory)[:16]
+                if not any(task.get('id') == task_id for task in pending_tasks if isinstance(task, dict)):
+                    pending_tasks.append({'id': task_id,
+                        'title': 'Retry ResMgr directory inventory: ' + _u(directory),
+                        'method': 'Repeat read-only ResMgr.readDirectory after checking the client connection',
+                        'risk': 'low', 'status': 'pending'})
+            unknown_list = data.setdefault('unknowns', [])
+            for unknown_path in unresolved:
+                note = 'DataSection inspection failed: ' + unknown_path
+                if note not in unknown_list:
+                    unknown_list.append(note)
+            for section in sections or []:
+                if isinstance(section, dict) and not section.get('error'):
+                    section_path = _u(section.get('path') or directory)
+                    note = 'DataSection inspection failed: ' + section_path
+                    if note in unknown_list:
+                        unknown_list.remove(note)
+                    retry_id = 'retry-section-' + _hash(section_path)[:16]
+                    for task in pending_tasks:
+                        if isinstance(task, dict) and task.get('id') == retry_id:
+                            task['status'] = 'completed'
+            if not error:
+                retry_id = 'retry-vfs-' + _hash(directory)[:16]
+                for task in pending_tasks:
+                    if isinstance(task, dict) and task.get('id') == retry_id:
+                        task['status'] = 'completed'
+            fid = 'vfs:' + _hash(directory)[:16]
+            finding = {'id': fid,
+                'claim': 'ResMgr.readDirectory inspected %s and returned %d entries; %d selected resources were opened as DataSections.' % (
+                    _u(directory), len(incoming), len(sections or [])),
+                'classification': 'confirmed_runtime',
+                'source': {'type': 'live_repl', 'expression': 'ResMgr.readDirectory(%r)' % _u(directory)}}
+            data['findings'] = self._merge(data.get('findings', []), [finding], 'id')
+            section_findings = []
+            for section in sections or []:
+                if not isinstance(section, dict) or section.get('error'):
+                    continue
+                section_path = _u(section.get('path')).strip()
+                nodes = section.get('nodes', [])
+                if not section_path or not nodes:
+                    continue
+                samples = []
+                for node in nodes[:30]:
+                    if isinstance(node, dict):
+                        samples.append({'path': _u(node.get('path')),
+                                        'value': _u(node.get('value'))[:160]})
+                section_findings.append({
+                    'id': 'section:' + _hash(section_path)[:20],
+                    'claim': 'Read-only DataSection inspection of %s returned %d scalar nodes; up to 30 concise samples are recorded.' % (
+                        section_path, len(nodes)),
+                    'classification': 'confirmed_runtime',
+                    'samples': samples,
+                    'source': {'type': 'ResMgr.openSection', 'path': section_path}
+                })
+            data['findings'] = self._merge(data.get('findings', []), section_findings, 'id')
+            digest = _hash(self._dump({'directory': directory, 'entries': incoming,
+                'sections': [{'path': row.get('path'), 'node_count': len(row.get('nodes', [])),
+                              'error': row.get('error', '')} for row in (sections or [])]}))
+            evidence = data.setdefault('evidence', [])
+            if not any(row.get('id') == digest for row in evidence if isinstance(row, dict)):
+                evidence.append({'id': digest, 'timestamp_utc': stamp,
+                    'classification': 'confirmed_runtime',
+                    'summary': 'VFS directory %s: %d entries, %d DataSection inspections%s.' % (
+                        _u(directory), len(incoming), len(sections or []),
+                        '; error: ' + _u(error)[:300] if error else ''),
+                    'source': {'type': 'ResMgr.readDirectory', 'directory': _u(directory)}})
+            data['status'] = 'partial' if (error or unresolved) else 'runtime_inspected'
+            data['last_researched_utc'] = stamp
+            data['summary'] = 'VFS inventory contains %d unique resource paths.' % len(data['resources'])
+            return self._save(name, data, update_index)

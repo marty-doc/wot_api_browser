@@ -1,0 +1,116 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+
+import json
+import os
+import shutil
+import tempfile
+import threading
+import zipfile
+
+from client_map_worker import (
+    scan_client, copy_local_resource, copy_package_resource,
+    remove_temp_copy, build_file_type_catalog
+)
+
+
+def main():
+    base = tempfile.mkdtemp(prefix='wot_client_map_test_')
+    root = os.path.join(base, 'client')
+    os.makedirs(root)
+    try:
+        package_dir = os.path.join(root, 'res', 'packages')
+        loose_dir = os.path.join(root, 'res', 'loose')
+        os.makedirs(package_dir)
+        os.makedirs(loose_dir)
+        loose_path = os.path.join(loose_dir, 'loose.xml')
+        stream = open(loose_path, 'wb')
+        stream.write(b'<root/>')
+        stream.close()
+
+        pkg_path = os.path.join(package_dir, 'scripts.pkg')
+        archive = zipfile.ZipFile(pkg_path, 'w', zipfile.ZIP_STORED)
+        try:
+            archive.writestr('scripts/client/example.pyc', b'compiled')
+            archive.writestr('scripts/client/config.xml', b'<root/>')
+        finally:
+            archive.close()
+
+        output = os.path.join(base, 'browser_wotdata', '_system', 'client_maps')
+        manifest = scan_client(root, output)
+        assert manifest['local_file_count'] >= 2
+        assert manifest['package_count'] == 1
+        assert manifest['virtual_candidate_count'] == 3
+        assert manifest['complete'] is True
+        catalog_dir = os.path.join(base, 'browser_wotdata', 'FileTypes')
+        catalog = build_file_type_catalog(os.path.join(output, manifest['local_map']), os.path.join(output, manifest['virtual_map']), catalog_dir)
+        assert catalog['local_file_count'] == manifest['local_file_count']
+        assert catalog['package_member_count'] == 2
+        assert catalog['total_file_occurrences'] == catalog['local_file_count'] + 2
+        with open(os.path.join(catalog_dir, 'catalog.json'), 'rb') as catalog_stream:
+            saved_catalog = json.loads(catalog_stream.read().decode('utf-8'))
+        assert saved_catalog['extension_count'] >= 3
+        with open(os.path.join(catalog_dir, 'catalog.md'), 'rb') as catalog_stream:
+            assert b'PKG members' in catalog_stream.read()
+        for map_name in (manifest['local_map'], manifest['virtual_map']):
+            map_path = os.path.join(output, map_name)
+            with open(map_path, 'rb') as map_stream:
+                rows = [json.loads(line.decode('utf-8'))
+                        for line in map_stream if line.strip()]
+            assert rows
+
+        local_copy = copy_local_resource(root, 'res/loose/loose.xml',
+                                         os.path.join(base, 'browser_temp'))
+        assert os.path.isfile(local_copy)
+        assert open(local_copy, 'rb').read() == b'<root/>'
+
+        package_copy = copy_package_resource(root, 'res/packages/scripts.pkg',
+            'scripts/client/config.xml', os.path.join(base, 'browser_temp'))
+        assert open(package_copy, 'rb').read() == b'<root/>'
+        assert os.path.isfile(pkg_path)
+        assert os.path.isfile(loose_path)
+
+        remove_temp_copy(os.path.join(base, 'browser_temp'), package_copy)
+        assert not os.path.exists(package_copy)
+        try:
+            remove_temp_copy(os.path.join(base, 'browser_temp'), pkg_path)
+            raise AssertionError('Deletion outside TEMP was not blocked.')
+        except ValueError:
+            pass
+
+        second_pkg = os.path.join(package_dir, 'vehicles.pkg')
+        archive = zipfile.ZipFile(second_pkg, 'w', zipfile.ZIP_STORED)
+        try:
+            archive.writestr('vehicles/test/second.pyc', b'compiled-two')
+        finally:
+            archive.close()
+
+        stop_event = threading.Event()
+        def stop_after_first_package(done, total, current, error):
+            if done == 1:
+                stop_event.set()
+        partial_manifest = scan_client(root, output,
+            progress_callback=stop_after_first_package, stop_event=stop_event)
+        assert partial_manifest['complete'] is False
+        previous_manifest = json.load(open(os.path.join(output, 'client_map_manifest.json'), 'rb'))
+        assert previous_manifest['complete'] is True
+        marker_path = os.path.join(output, 'client_map_incomplete.json')
+        assert os.path.isfile(marker_path)
+        marker = json.load(open(marker_path, 'rb'))
+        assert os.path.isfile(os.path.join(output, marker['local_building']))
+        assert os.path.isfile(os.path.join(output, marker['virtual_building']))
+
+        stop_event.clear()
+        resumed_manifest = scan_client(root, output, stop_event=stop_event, resume=True)
+        assert resumed_manifest['complete'] is True
+        assert resumed_manifest['package_count'] == 2
+        assert resumed_manifest['virtual_candidate_count'] == 4
+        assert not os.path.exists(marker_path)
+
+        print('PASS: local map, PKG virtual map, selective copies, TEMP-only cleanup and resumable map scan.')
+    finally:
+        shutil.rmtree(base)
+
+
+if __name__ == '__main__':
+    main()
