@@ -12,6 +12,8 @@ import shutil
 import tempfile
 import threading
 import traceback
+import sys
+import imp
 import Queue
 import Tkinter as tk
 import ttk
@@ -57,26 +59,55 @@ def _within(root, path):
         return path == root or path.startswith(root.rstrip(os.sep) + os.sep)
 
 
-def _existing_python_is_valid(path):
-    \"\"\"Return true only for a non-empty .py file that parses in this interpreter.\"\"\"
+def _backup_and_install(source_path, destination_path, backup_root, relative_path):
+    """Install output and preserve the previous file in application TEMP."""
+    parent = os.path.dirname(destination_path)
+    if not os.path.isdir(parent):
+        os.makedirs(parent)
+    staged = destination_path + '.decompile_tmp'
+    backup = None
     try:
-        with open(path, 'rb') as stream:
-            source = stream.read()
-        if not source.strip():
-            return False
-        compile(source, path, 'exec')
-        return True
-    except Exception:
-        return False
+        shutil.copy2(source_path, staged)
+        if os.path.exists(destination_path):
+            backup = os.path.join(backup_root, relative_path + '.bak')
+            backup_parent = os.path.dirname(backup)
+            if not os.path.isdir(backup_parent):
+                os.makedirs(backup_parent)
+            if os.path.exists(backup):
+                os.remove(backup)
+            shutil.copy2(destination_path, backup)
+            os.remove(destination_path)
+        try:
+            os.rename(staged, destination_path)
+        except Exception:
+            if backup and os.path.isfile(backup) and not os.path.exists(destination_path):
+                shutil.copy2(backup, destination_path)
+            raise
+    finally:
+        if os.path.exists(staged):
+            os.remove(staged)
+    return backup
+
+
+def _log_worker_result(log_callback, result):
+    if not log_callback:
+        return
+    details = result.get('details', {}) or {}
+    log_callback('  status=%s code=%s message=%s' % (
+        result.get('status'), result.get('code', ''), result.get('message', '')))
+    for key in ('actual_magic', 'expected_magic', 'interpreter_version',
+                'python_version', 'decompiler', 'decompiler_path',
+                'source_size', 'output_size', 'return_code', 'command'):
+        if details.get(key) is not None:
+            log_callback('  %s=%s' % (key, details.get(key)))
+    for key in ('stdout', 'stderr', 'traceback'):
+        if details.get(key):
+            log_callback('  %s:\n%s' % (key.upper(), details.get(key)))
 
 
 def decompile_tree(res_root, temp_root, progress_callback=None,
                    log_callback=None, stop_event=None, worker=None):
-    """Decompile copied bytecode and install successful outputs under res_root.
-
-    Existing .py files are preserved and reported as skipped. This avoids
-    overwriting real source files that may already accompany a .pyc.
-    """
+    """Decompile copied bytecode and replace existing matching .py files."""
     worker = worker or run_worker
     res_root = os.path.abspath(res_root)
     temp_root = os.path.abspath(temp_root)
@@ -87,9 +118,13 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
 
     pyc_files = collect_pyc_files(res_root)
     stats = {'found': len(pyc_files), 'success': 0, 'errors': 0,
-             'unsupported': 0, 'skipped_existing': 0, 'stopped': False}
+             'unsupported': 0, 'skipped_existing': 0, 'replaced': 0,
+             'stopped': False}
     if log_callback:
         log_callback('Compiled files found: %d' % len(pyc_files))
+        log_callback('Python runtime: %s' % sys.version.replace('\n', ' '))
+        log_callback('Interpreter magic: %s' % ''.join('%02x' % ord(x) for x in imp.get_magic()))
+        log_callback('TEMP: %s' % temp_root)
 
     if not os.path.isdir(temp_root):
         os.makedirs(temp_root)
@@ -100,17 +135,6 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
             break
         relative = os.path.relpath(source, res_root)
         output = os.path.splitext(source)[0] + '.py'
-        existing_invalid = os.path.isfile(output) and not _existing_python_is_valid(output)
-        if os.path.isfile(output) and not existing_invalid:
-            stats['skipped_existing'] += 1
-            if log_callback:
-                log_callback('SKIP existing valid Python source: %s' % relative)
-            if progress_callback:
-                progress_callback(index + 1, len(pyc_files), relative, stats)
-            continue
-        if existing_invalid and log_callback:
-            log_callback('RETRY: existing .py is empty or has a syntax error: %s' % relative)
-
         job_dir = tempfile.mkdtemp(prefix='pyc_decompile_', dir=temp_root)
         try:
             copied_source = os.path.join(job_dir, 'input.pyc')
@@ -124,33 +148,16 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
             })
             status = result.get('status')
             if status == 'success' and os.path.isfile(copied_output):
-                output_dir = os.path.dirname(output)
-                if not os.path.isdir(output_dir):
-                    os.makedirs(output_dir)
-                install_temp = output + '.decompile_tmp'
-                try:
-                    shutil.copy2(copied_output, install_temp)
-                    backup_path = None
-                    if os.path.exists(output):
-                        backup_root = os.path.join(temp_root, 'existing_py_backups')
-                        backup_path = os.path.join(backup_root, relative + '.invalid')
-                        backup_parent = os.path.dirname(backup_path)
-                        if not os.path.isdir(backup_parent):
-                            os.makedirs(backup_parent)
-                        shutil.copy2(output, backup_path)
-                        os.remove(output)
-                    try:
-                        os.rename(install_temp, output)
-                    except Exception:
-                        if backup_path and os.path.isfile(backup_path) and not os.path.exists(output):
-                            shutil.copy2(backup_path, output)
-                        raise
-                finally:
-                    if os.path.exists(install_temp):
-                        os.remove(install_temp)
+                backup_path = _backup_and_install(
+                    copied_output, output,
+                    os.path.join(temp_root, 'existing_py_backups'), relative)
                 stats['success'] += 1
+                if backup_path:
+                    stats['replaced'] += 1
                 if log_callback:
-                    log_callback('OK: %s -> %s' % (relative, os.path.relpath(output, res_root)))
+                    log_callback('OK: %s -> %s%s' % (
+                        relative, os.path.relpath(output, res_root),
+                        ' [REPLACED; backup=' + backup_path + ']' if backup_path else ''))
             elif status == 'unsupported':
                 stats['unsupported'] += 1
                 if log_callback:
@@ -159,12 +166,12 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
             else:
                 stats['errors'] += 1
                 if log_callback:
-                    log_callback('ERROR: %s -> %s' % (
-                        relative, result.get('message', 'Decompilation failed')))
-        except Exception as exc:
+                    log_callback('ERROR: %s' % relative)
+                _log_worker_result(log_callback, result)
+        except Exception:
             stats['errors'] += 1
             if log_callback:
-                log_callback('ERROR: %s -> %s' % (relative, exc))
+                log_callback('EXCEPTION: %s\n%s' % (relative, traceback.format_exc()))
         finally:
             shutil.rmtree(job_dir, ignore_errors=True)
 
@@ -173,11 +180,9 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
 
     if log_callback:
         log_callback(
-            'Decompile finished: %d OK, %d unsupported, %d errors, '
-            '%d existing .py skipped%s' % (
-                stats['success'], stats['unsupported'], stats['errors'],
-                stats['skipped_existing'],
-                ', stopped' if stats['stopped'] else ''))
+            'Decompile finished: %d OK, %d replaced, %d unsupported, %d errors%s' % (
+                stats['success'], stats['replaced'], stats['unsupported'],
+                stats['errors'], ', stopped' if stats['stopped'] else ''))
     return stats
 
 
@@ -321,6 +326,8 @@ class DecompileToolWindow(object):
         self.progress_var.set('0 / 0')
         self.status_var.set(title + ': preparing...')
         self._append_log('%s: %s' % (title, target))
+        self._append_log('Python runtime: %s' % sys.version.replace('\n', ' '))
+        self._append_log('TEMP: %s' % self.temp_root)
         self.decompile_button.config(state=tk.DISABLED)
         self.delete_pyc_button.config(state=tk.DISABLED)
         self.delete_py_button.config(state=tk.DISABLED)
@@ -330,7 +337,7 @@ class DecompileToolWindow(object):
         self.thread.start()
 
     def _external_worker(self, title, target, operation):
-        stats = {'success': 0, 'errors': 0, 'skipped': 0, 'found': 0}
+        stats = {'success': 0, 'errors': 0, 'skipped': 0, 'replaced': 0, 'found': 0}
         try:
             if not os.path.isdir(self.temp_root):
                 os.makedirs(self.temp_root)
@@ -347,7 +354,7 @@ class DecompileToolWindow(object):
                         self.queue.put(('log', 'COMPILED: %s' % path))
                     except Exception:
                         stats['errors'] += 1
-                        self.queue.put(('log', 'COMPILE ERROR: %s\\n%s' % (
+                        self.queue.put(('log', 'COMPILE ERROR: %s\n%s' % (
                             path, traceback.format_exc())))
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
             elif operation == 'delete_pyc' or operation == 'delete_py':
@@ -385,22 +392,29 @@ class DecompileToolWindow(object):
                         })
                         if result.get('status') == 'success' and os.path.isfile(output):
                             final_path = os.path.splitext(path)[0] + '.py'
-                            if os.path.exists(final_path):
-                                self.queue.put(('log', 'SKIP existing .py: %s' % final_path))
-                                stats['skipped'] += 1
-                            else:
-                                shutil.copy2(output, final_path)
-                                stats['success'] += 1
-                                self.queue.put(('log', 'DECOMPILED: %s -> %s' % (
-                                    path, final_path)))
+                            backup_path = _backup_and_install(
+                                output, final_path,
+                                os.path.join(self.temp_root, 'external_backups'),
+                                os.path.basename(final_path))
+                            stats['success'] += 1
+                            if backup_path:
+                                stats['replaced'] += 1
+                            self.queue.put(('log', 'DECOMPILED: %s -> %s%s' % (
+                                path, final_path,
+                                ' [REPLACED; backup=' + backup_path + ']' if backup_path else '')))
                         else:
                             stats['errors'] += 1
-                            self.queue.put(('log', 'DECOMPILE %s: %s' % (
-                                result.get('status', 'error'),
+                            self.queue.put(('log', 'DECOMPILE ERROR: %s' % path))
+                            details = result.get('details', {}) or {}
+                            self.queue.put(('log', '  status=%s code=%s message=%s' % (
+                                result.get('status'), result.get('code', ''),
                                 result.get('message', 'No output'))))
-                            details = result.get('details', {})
-                            if details.get('traceback'):
-                                self.queue.put(('log', details.get('traceback')))
+                            for key in ('actual_magic', 'expected_magic', 'interpreter_version',
+                                        'python_version', 'decompiler', 'decompiler_path',
+                                        'source_size', 'return_code', 'command',
+                                        'stdout', 'stderr', 'traceback'):
+                                if details.get(key) is not None:
+                                    self.queue.put(('log', '  %s=%s' % (key, details.get(key))))
                     finally:
                         shutil.rmtree(job_dir, ignore_errors=True)
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
