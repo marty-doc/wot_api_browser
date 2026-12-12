@@ -17,7 +17,7 @@ if errorlevel 1 (
 )
 
 echo Compiling browser and helper bytecode...
-"%PYTHON_EXE%" -c "import py_compile; files=[r'wot_api_browser.py',r'include\repl_client.py',r'include\wotdata_store.py',r'include\pkg_scanner.py',r'include\client_map_worker.py',r'include\resource_pipeline.py',r'include\model_catalog_worker.py',r'include\model_viewer_worker.py',r'include\packed_section_worker.py',r'include\model_worker.py',r'include\visual_processed_worker.py',r'include\primitives_processed_worker.py',r'include\dds_worker.py',r'include\pyc_decompiler_worker.py',r'include\static_script_worker.py',r'include\dictionary_worker.py',r'include\resource_copy_worker.py',r'include\resource_map_viewer.py',r'include\test_static_script_worker.py',r'include\test_resource_copy_worker.py']; [py_compile.compile(p,cfile=p+'c',doraise=True) for p in files]"
+"%PYTHON_EXE%" -c "import py_compile; files=[r'wot_api_browser.py',r'include\repl_client.py',r'include\wotdata_store.py',r'include\pkg_scanner.py',r'include\client_map_worker.py',r'include\resource_pipeline.py',r'include\model_catalog_worker.py',r'include\model_viewer_worker.py',r'include\packed_section_worker.py',r'include\model_worker.py',r'include\visual_processed_worker.py',r'include\primitives_processed_worker.py',r'include\dds_worker.py',r'include\pyc_decompiler_worker.py',r'include\static_script_worker.py',r'include\dictionary_worker.py',r'include\resource_copy_worker.py',r'include\resource_map_viewer.py',r'include\test_static_script_worker.py',r'include\decompile_tool.py',r'include\test_decompile_tool.py',r'include\test_resource_copy_worker.py']; [py_compile.compile(p,cfile=p+'c',doraise=True) for p in files]"
 if errorlevel 1 (
     echo ERROR: Compilation failed. Use the same Python version required by the WoT client/browser.
     exit /b 1
@@ -82,8 +82,14 @@ if errorlevel 1 (
 if errorlevel 1 (
     echo ERROR: Static script analysis and bytecode inventory self-tests failed.
     exit /b 1
+
+"%PYTHON_EXE%" "include\test_decompile_tool.py"
+if errorlevel 1 (
+    echo ERROR: Batch .pyc decompiler tool self-tests failed.
+    exit /b 1
+)
 )
 
-echo SUCCESS: Browser and helpers compiled; storage, REPL, PKG scanner, client map, resource pipeline, resource copy, configuration, dictionary and static script self-tests passed.
+echo SUCCESS: Browser and helpers compiled; storage, REPL, PKG scanner, client map, resource pipeline, resource copy, configuration, dictionary and static script and batch decompiler self-tests passed.
 echo Start the browser and connect to the already-running client before scanning.
 exit /b 0
