@@ -246,7 +246,8 @@ class ResourceMapWindow(object):
         if not tkMessageBox.askyesno(
                 u'Copy resource type',
                 u'Copy all %s files from the original client into the project res folder?\n\n'
-                u'Existing destination files will be skipped.' % extension,
+                u'Files with the same relative path will be replaced. PKG archive names '
+                u'will not be added to the output folder structure.' % extension,
                 parent=self.window):
             return
         self.status_var.set(u'Copying %s files...' % extension)
@@ -286,14 +287,14 @@ class ResourceMapWindow(object):
                             u'Resource copy', error, parent=self.window)
                     else:
                         self.status_var.set(
-                            u'%s: copied %d, already existed %d, errors %d.' % (
+                            u'%s: copied %d (replaced %d), errors %d.' % (
                                 extension, result.get('copied', 0),
-                                result.get('skipped_existing', 0),
+                                result.get('replaced', 0),
                                 result.get('errors', 0)))
-                        details = u'Extension: %s\nMatched: %d\nCopied: %d\nSkipped (already existed): %d\nErrors: %d\nCopied size: %.2f MB' % (
+                        details = u'Extension: %s\nMatched: %d\nCopied: %d\nReplaced: %d\nErrors: %d\nCopied size: %.2f MB' % (
                             extension, result.get('matched', 0),
                             result.get('copied', 0),
-                            result.get('skipped_existing', 0),
+                            result.get('replaced', 0),
                             result.get('errors', 0),
                             result.get('bytes', 0) / (1024.0 * 1024.0))
                         if result.get('errors_detail'):
