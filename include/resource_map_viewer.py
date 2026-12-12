@@ -1,0 +1,190 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+
+"""Standalone Tk window for browsing the unified WoT res resource map."""
+
+import json
+import os
+
+try:
+    import Tkinter as tk
+    import ttk
+    import tkFont
+except ImportError:
+    import tkinter as tk
+    from tkinter import ttk
+    import tkinter.font as tkFont
+
+
+def _read_json(path):
+    stream = open(path, 'rb')
+    try:
+        return json.loads(stream.read().decode('utf-8'))
+    finally:
+        stream.close()
+
+
+class ResourceMapWindow(object):
+    def __init__(self, parent, map_dir):
+        self.parent = parent
+        self.map_dir = map_dir
+        self.window = tk.Toplevel(parent)
+        self.window.title(u'res - Resource Map')
+        self.window.geometry('1180x760')
+        self.window.minsize(700, 420)
+        self.window.resizable(True, True)
+        self.drag_state = None
+        self.tree = None
+        self.file_types = None
+        self._build()
+
+    def _build(self):
+        tree_path = os.path.join(self.map_dir, 'resource_tree.json')
+        catalog_path = os.path.join(self.map_dir, 'catalog.json')
+        tree_payload = _read_json(tree_path)
+        catalog = _read_json(catalog_path)
+        root_node = tree_payload.get('root', {})
+        extensions = catalog.get('extensions', [])
+
+        lines = []
+        for row in extensions:
+            extension = row.get('extension', '[no extension]')
+            count = int(row.get('total_count', 0) or 0)
+            lines.append((extension, count))
+        lines.sort(key=lambda item: (-item[1], item[0].lower()))
+        font = tkFont.nametofont('TkFixedFont')
+        max_pixels = 0
+        for extension, count in lines:
+            label = u'%s - %d' % (extension, count)
+            max_pixels = max(max_pixels, font.measure(label))
+        right_width = max(190, max_pixels + 34)
+
+        outer = ttk.Frame(self.window, padding=5)
+        outer.pack(fill=tk.BOTH, expand=True)
+        outer.columnconfigure(0, weight=1)
+        outer.rowconfigure(0, weight=1)
+
+        left = ttk.Frame(outer)
+        left.grid(row=0, column=0, sticky='nsew')
+        right = ttk.Frame(outer, width=right_width)
+        right.grid(row=0, column=2, sticky='ns')
+        right.grid_propagate(False)
+        ttk.Separator(outer, orient=tk.VERTICAL).grid(
+            row=0, column=1, sticky='ns', padx=5)
+
+        ttk.Label(left, text=u'Resource tree').pack(anchor=tk.W, pady=(0, 4))
+        tree_frame = ttk.Frame(left)
+        tree_frame.pack(fill=tk.BOTH, expand=True)
+        self.tree = ttk.Treeview(tree_frame, show='tree', selectmode='browse')
+        ybar = ttk.Scrollbar(tree_frame, orient=tk.VERTICAL,
+                             command=self.tree.yview)
+        xbar = ttk.Scrollbar(tree_frame, orient=tk.HORIZONTAL,
+                             command=self.tree.xview)
+        self.tree.configure(yscrollcommand=ybar.set, xscrollcommand=xbar.set)
+        self.tree.grid(row=0, column=0, sticky='nsew')
+        ybar.grid(row=0, column=1, sticky='ns')
+        xbar.grid(row=1, column=0, sticky='ew')
+        tree_frame.rowconfigure(0, weight=1)
+        tree_frame.columnconfigure(0, weight=1)
+        self.tree.column('#0', stretch=False, width=900, minwidth=300)
+        root_id = self._insert_node('', root_node)
+        if root_id:
+            self.tree.item(root_id, open=True)
+            self.tree.see(root_id)
+
+        ttk.Label(right, text=u'File types').pack(anchor=tk.W, pady=(0, 4))
+        list_frame = ttk.Frame(right)
+        list_frame.pack(fill=tk.BOTH, expand=True)
+        self.file_types = tk.Listbox(
+            list_frame, width=max(22, int((max_pixels / 8) + 3)),
+            height=20, font='TkFixedFont', activestyle='none',
+            exportselection=False)
+        type_scroll = ttk.Scrollbar(
+            list_frame, orient=tk.VERTICAL, command=self.file_types.yview)
+        self.file_types.configure(yscrollcommand=type_scroll.set)
+        self.file_types.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        type_scroll.pack(side=tk.RIGHT, fill=tk.Y)
+        for extension, count in lines:
+            self.file_types.insert(tk.END, u'%s - %d' % (extension, count))
+
+        self._bind_scrolling(self.tree)
+        self._bind_scrolling(self.file_types)
+
+    def _insert_node(self, parent_id, node):
+        if not isinstance(node, dict):
+            return ''
+        name = node.get('name', '')
+        kind = node.get('kind', 'directory')
+        if kind == 'directory':
+            label = u'%s/' % name
+            item_id = self.tree.insert(parent_id, tk.END, text=label, open=False)
+            children = node.get('children', [])
+            for child in children:
+                self._insert_node(item_id, child)
+            return item_id
+        self.tree.insert(parent_id, tk.END, text=name)
+        return ''
+
+    def _bind_scrolling(self, widget):
+        widget.bind('<MouseWheel>', self._mouse_wheel)
+        widget.bind('<Shift-MouseWheel>', self._horizontal_wheel)
+        widget.bind('<Button-4>', self._wheel_up)
+        widget.bind('<Button-5>', self._wheel_down)
+        widget.bind('<ButtonPress-1>', self._drag_start)
+        widget.bind('<B1-Motion>', self._drag_motion)
+        widget.bind('<ButtonRelease-1>', self._drag_end)
+
+    def _mouse_wheel(self, event):
+        units = int(-event.delta / 120) if event.delta else 0
+        if units:
+            event.widget.yview_scroll(units, 'units')
+        return 'break'
+
+    def _horizontal_wheel(self, event):
+        units = int(-event.delta / 120) if event.delta else 0
+        if units and event.widget is self.tree:
+            event.widget.xview_scroll(units, 'units')
+        return 'break'
+
+    def _wheel_up(self, event):
+        event.widget.yview_scroll(-3, 'units')
+        return 'break'
+
+    def _wheel_down(self, event):
+        event.widget.yview_scroll(3, 'units')
+        return 'break'
+
+    def _drag_start(self, event):
+        self.drag_state = {
+            'widget': event.widget, 'x': event.x, 'y': event.y,
+            'moved': False
+        }
+
+    def _drag_motion(self, event):
+        state = self.drag_state
+        if not state or state.get('widget') is not event.widget:
+            return
+        dx = event.x - state['x']
+        dy = event.y - state['y']
+        if not state['moved'] and abs(dx) + abs(dy) < 6:
+            return
+        state['moved'] = True
+        if dx:
+            event.widget.xview_scroll(int(-dx / 12), 'units')
+        if dy:
+            event.widget.yview_scroll(int(-dy / 12), 'units')
+        state['x'] = event.x
+        state['y'] = event.y
+        return 'break'
+
+    def _drag_end(self, event):
+        state = self.drag_state
+        self.drag_state = None
+        if state and state.get('moved'):
+            return 'break'
+        return None
+
+
+def open_resource_map(parent, map_dir):
+    """Open the resource map in a separate resizable Toplevel window."""
+    return ResourceMapWindow(parent, map_dir)
