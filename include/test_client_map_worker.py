@@ -8,6 +8,8 @@ import tempfile
 import threading
 import zipfile
 
+import client_map_worker
+
 from client_map_worker import (
     scan_client, copy_local_resource, copy_package_resource,
     remove_temp_copy, build_file_type_catalog, build_resource_tree
@@ -15,6 +17,7 @@ from client_map_worker import (
 
 
 def main():
+    client_map_worker.MAX_JSONL_SHARD_BYTES = 420
     base = tempfile.mkdtemp(prefix='wot_client_map_test_')
     root = os.path.join(base, 'client')
     os.makedirs(root)
@@ -50,9 +53,13 @@ def main():
         assert manifest['virtual_candidate_count'] == 3
         assert manifest['complete'] is True
         catalog_dir = os.path.join(base, 'browser_wotdata', 'FileTypes')
-        local_map_path = os.path.join(output, manifest['local_map'])
-        virtual_map_path = os.path.join(output, manifest['virtual_map'])
-        catalog = build_file_type_catalog(local_map_path, virtual_map_path, catalog_dir)
+        local_map_paths = [os.path.join(output, name)
+                           for name in manifest.get('local_maps', [manifest['local_map']])]
+        virtual_map_paths = [os.path.join(output, name)
+                             for name in manifest.get('virtual_maps', [manifest['virtual_map']])]
+        for shard_name in manifest.get('local_maps', []) + manifest.get('virtual_maps', []):
+            assert os.path.getsize(os.path.join(output, shard_name)) <= client_map_worker.MAX_JSONL_SHARD_BYTES
+        catalog = build_file_type_catalog(local_map_paths, virtual_map_paths, catalog_dir)
         tree_path = os.path.join(output, 'resource_tree.json')
         tree = build_resource_tree(local_map_path, virtual_map_path, tree_path, res_root)
         assert tree['logical_file_count'] >= 3
@@ -71,7 +78,8 @@ def main():
         assert saved_catalog['extension_count'] >= 3
         with open(os.path.join(catalog_dir, 'catalog.md'), 'rb') as catalog_stream:
             assert b'PKG members' in catalog_stream.read()
-        for map_name in (manifest['local_map'], manifest['virtual_map']):
+        for map_name in (manifest.get('local_maps', [manifest['local_map']]) +
+                         manifest.get('virtual_maps', [manifest['virtual_map']])):
             map_path = os.path.join(output, map_name)
             with open(map_path, 'rb') as map_stream:
                 rows = [json.loads(line.decode('utf-8'))
@@ -126,9 +134,12 @@ def main():
         assert resumed_manifest['package_count'] == 2
         assert resumed_manifest['virtual_candidate_count'] == 5
         assert not os.path.exists(marker_path)
+        resumed_local_paths = [os.path.join(output, name)
+                               for name in resumed_manifest.get('local_maps', [resumed_manifest['local_map']])]
+        resumed_virtual_paths = [os.path.join(output, name)
+                                 for name in resumed_manifest.get('virtual_maps', [resumed_manifest['virtual_map']])]
         resumed_tree = build_resource_tree(
-            os.path.join(output, resumed_manifest['local_map']),
-            os.path.join(output, resumed_manifest['virtual_map']),
+            resumed_local_paths, resumed_virtual_paths,
             os.path.join(output, 'resource_tree_resumed.json'), res_root)
 
         def find_child(node, name):
