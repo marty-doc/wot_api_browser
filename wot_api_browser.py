@@ -1257,7 +1257,7 @@ class WoTApiBrowser(object):
         client_frame = ttk.LabelFrame(self.root, text=u'Game Client Resource Maps', padding=5)
         client_frame.pack(fill=tk.X, padx=5, pady=(0, 4))
         ttk.Label(client_frame, text=u'res folder:').pack(side=tk.LEFT)
-        ttk.Entry(client_frame, textvariable=self.res_root_var).pack(
+        ttk.Entry(client_frame, textvariable=self.res_root_var, state='readonly').pack(
             side=tk.LEFT, fill=tk.X, expand=True, padx=5)
         ttk.Button(client_frame, text=u'Choose res', command=self.choose_res_folder).pack(
             side=tk.LEFT, padx=2)
