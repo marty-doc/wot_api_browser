@@ -179,12 +179,20 @@ except Exception:
     scan_packages = None
     PKG_SCANNER_IMPORT_ERROR = traceback.format_exc()
 try:
-    from client_map_worker import scan_client, build_file_type_catalog
+    from client_map_worker import (
+        scan_client, build_file_type_catalog, build_resource_tree)
     CLIENT_MAP_IMPORT_ERROR = ''
 except Exception:
     scan_client = None
     build_file_type_catalog = None
+    build_resource_tree = None
     CLIENT_MAP_IMPORT_ERROR = traceback.format_exc()
+try:
+    from resource_map_viewer import open_resource_map
+    RESOURCE_MAP_VIEWER_IMPORT_ERROR = ''
+except Exception:
+    open_resource_map = None
+    RESOURCE_MAP_VIEWER_IMPORT_ERROR = traceback.format_exc()
 try:
     from resource_pipeline import run_resource_pipeline
     RESOURCE_PIPELINE_IMPORT_ERROR = ''
@@ -322,6 +330,7 @@ class Settings(object):
         self.port = DEFAULT_PORT
         self.repl_timeout = REPL_TIMEOUT
         self.client_root = u''
+        self.res_root = u''
         self.python27_path = u'C:\\Python27\\python.exe'
         self.load()
 
@@ -334,6 +343,7 @@ class Settings(object):
             self.port = int(data.get('port', self.port))
             self.repl_timeout = float(data.get('repl_timeout', REPL_TIMEOUT))
             self.client_root = _text(data.get('client_root', self.client_root))
+            self.res_root = _text(data.get('res_root', self.res_root))
             self.python27_path = _text(data.get('python27_path', self.python27_path))
         except Exception:
             pass
@@ -342,6 +352,7 @@ class Settings(object):
         data = {'host': self.host, 'port': self.port,
                 'repl_timeout': self.repl_timeout,
                 'client_root': self.client_root,
+                'res_root': self.res_root,
                 'python27_path': self.python27_path}
         _atomic_write(SETTINGS_PATH, json.dumps(
             data, indent=2, sort_keys=True).encode('utf-8'))
@@ -1160,6 +1171,7 @@ class WoTApiBrowser(object):
         self.host_var = tk.StringVar(value=self.settings.host)
         self.port_var = tk.StringVar(value=str(self.settings.port))
         self.client_root_var = tk.StringVar(value=self.settings.client_root)
+        self.res_root_var = tk.StringVar(value=self.settings.res_root)
         self.python27_var = tk.StringVar(value=self.settings.python27_path)
         self.client_map_valid = False
         self.package_scan_active = False
@@ -1176,6 +1188,7 @@ class WoTApiBrowser(object):
         self.tree_items = {}
         self.build_ui()
         self.client_root_var.trace('w', self.on_client_root_changed)
+        self.res_root_var.trace('w', self.on_client_root_changed)
         self.refresh_scan_readiness()
         self.status_var.set(u'Preparing JSON/Markdown knowledge store...')
         maintenance_thread = threading.Thread(target=self.initialize_wotdata_store)
@@ -1236,13 +1249,19 @@ class WoTApiBrowser(object):
         ttk.Button(second, text=u'Refresh Tree', command=self.load_tree).pack(side=tk.LEFT, padx=5)
         client_frame = ttk.LabelFrame(self.root, text=u'Game Client Resource Maps', padding=5)
         client_frame.pack(fill=tk.X, padx=5, pady=(0, 4))
-        ttk.Label(client_frame, text=u'Client folder:').pack(side=tk.LEFT)
-        ttk.Entry(client_frame, textvariable=self.client_root_var).pack(side=tk.LEFT, fill=tk.X, expand=True, padx=5)
-        ttk.Button(client_frame, text=u'Choose Folder', command=self.choose_client_folder).pack(side=tk.LEFT, padx=2)
-        ttk.Button(client_frame, text=u'Verify', command=self.verify_client_folder).pack(side=tk.LEFT, padx=2)
-        self.pkg_scan_button = ttk.Button(client_frame, text=u'Scan Client', command=self.start_client_map_scan)
+        ttk.Label(client_frame, text=u'res folder:').pack(side=tk.LEFT)
+        ttk.Entry(client_frame, textvariable=self.res_root_var).pack(
+            side=tk.LEFT, fill=tk.X, expand=True, padx=5)
+        ttk.Button(client_frame, text=u'Choose res', command=self.choose_res_folder).pack(
+            side=tk.LEFT, padx=2)
+        self.pkg_scan_button = ttk.Button(
+            client_frame, text=u'Scan res', command=self.start_client_map_scan,
+            state=tk.DISABLED)
         self.pkg_scan_button.pack(side=tk.LEFT, padx=2)
-        ttk.Button(client_frame, text=u'View Client Maps', command=self.show_client_maps).pack(side=tk.LEFT, padx=2)
+        self.view_res_map_button = ttk.Button(
+            client_frame, text=u'View res map', command=self.show_client_maps,
+            state=tk.DISABLED)
+        self.view_res_map_button.pack(side=tk.LEFT, padx=2)
         python_frame = ttk.LabelFrame(self.root, text=u'Python 2.7', padding=5)
         python_frame.pack(fill=tk.X, padx=5, pady=(0, 4))
         ttk.Label(python_frame, text=u'Interpreter:').pack(side=tk.LEFT)
@@ -1532,10 +1551,16 @@ class WoTApiBrowser(object):
     def on_client_root_changed(self, *args):
         self.refresh_scan_readiness()
 
+    def _is_valid_res_root(self, path):
+        path = _text(path).strip()
+        return bool(path and os.path.isdir(path) and
+                    os.path.isdir(os.path.join(path, 'packages')) and
+                    os.path.basename(os.path.normpath(path)).lower() == 'res')
+
     def _client_map_matches_selected_root(self):
-        selected = self.client_root_var.get().strip()
+        selected = self.res_root_var.get().strip()
         manifest_path = os.path.join(CLIENT_MAP_DIR, 'client_map_manifest.json')
-        if not selected or not os.path.isdir(selected) or not os.path.isfile(manifest_path):
+        if not self._is_valid_res_root(selected) or not os.path.isfile(manifest_path):
             return False
         if os.path.isfile(os.path.join(CLIENT_MAP_DIR, 'client_map_incomplete.json')):
             return False
@@ -1547,22 +1572,31 @@ class WoTApiBrowser(object):
                 return False
             if os.path.normcase(os.path.realpath(selected)) != os.path.normcase(os.path.realpath(mapped_root)):
                 return False
-            local_name = manifest.get('local_map', '')
-            virtual_name = manifest.get('virtual_map', '')
-            for name in (local_name, virtual_name):
+            for name in (manifest.get('local_map', ''),
+                         manifest.get('virtual_map', '')):
                 if not name or os.path.basename(name) != name:
                     return False
-                path = os.path.join(CLIENT_MAP_DIR, name)
-                if not os.path.isfile(path):
+                if not os.path.isfile(os.path.join(CLIENT_MAP_DIR, name)):
                     return False
-            if 'local_file_count' not in manifest or 'virtual_candidate_count' not in manifest:
-                return False
-            return True
+            for name in ('resource_tree.json', 'catalog.json'):
+                if not os.path.isfile(os.path.join(CLIENT_MAP_DIR, name)):
+                    return False
+            return ('local_file_count' in manifest and
+                    'virtual_candidate_count' in manifest)
         except Exception:
             return False
 
     def refresh_scan_readiness(self):
         self.client_map_valid = self._client_map_matches_selected_root()
+        res_valid = self._is_valid_res_root(self.res_root_var.get())
+        scan_state = (tk.NORMAL if res_valid and not self.client_map_active
+                      else tk.DISABLED)
+        view_state = (tk.NORMAL if self.client_map_valid and
+                      not self.client_map_active else tk.DISABLED)
+        if hasattr(self, 'pkg_scan_button'):
+            self.pkg_scan_button.configure(state=scan_state)
+        if hasattr(self, 'view_res_map_button'):
+            self.view_res_map_button.configure(state=view_state)
         enabled = (not self.scan_active and not self.client_map_active and
                    self.wotdata_ready and self.wotdata_store is not None)
         state = tk.NORMAL if enabled else tk.DISABLED
@@ -1571,127 +1605,99 @@ class WoTApiBrowser(object):
             self.full_scan_button.configure(state=state)
             self.clean_scan_button.configure(state=state)
         if hasattr(self, 'scan_readiness_label'):
-            if self.client_map_valid and self.wotdata_store is None:
-                self.scan_readiness_label.configure(
-                    text=u'Client maps ready; waiting for knowledge store initialization')
-            elif self.client_map_valid:
-                self.scan_readiness_label.configure(
-                    text=u'Client maps: ready for selected client')
-            elif self.client_root_var.get().strip():
-                self.scan_readiness_label.configure(
-                    text=u'Client folder selected; Full Scan builds resource maps automatically')
+            if self.client_map_valid:
+                message = u'res resource map: ready'
+            elif res_valid:
+                message = u'res folder selected; run Scan res to build the resource map'
             else:
-                self.scan_readiness_label.configure(
-                    text=u'Select the WoT client folder for Full/Clean Full Scan; Scan uses REPL')
+                message = u'Select the game res folder (containing packages) to enable Scan res'
+            self.scan_readiness_label.configure(text=message)
 
-    def choose_client_folder(self):
-        initial = self.client_root_var.get().strip()
+    def choose_res_folder(self):
+        initial = self.res_root_var.get().strip()
         if not os.path.isdir(initial):
             initial = BASE_DIR
         selected = tkFileDialog.askdirectory(
-            parent=self.root, title=u'Select World of Tanks client folder',
+            parent=self.root, title=u'Select World of Tanks res folder',
             initialdir=initial, mustexist=True)
         if selected:
-            self.client_root_var.set(selected)
-            self.settings.client_root = selected
+            if not self._is_valid_res_root(selected):
+                tkMessageBox.showwarning(
+                    APP_TITLE,
+                    u'Select the res folder itself. It must contain a packages directory.')
+                return
+            self.res_root_var.set(selected)
+            self.settings.res_root = selected
             self.settings.save()
-            self.status_var.set(u'Game client folder selected. Full Scan will build resource maps automatically; Scan Client refreshes them manually.')
-
-    def verify_client_folder(self):
-        client_root = self.client_root_var.get().strip()
-        if not client_root or not os.path.isdir(client_root):
-            tkMessageBox.showerror(APP_TITLE, u'Select an existing World of Tanks installation folder.')
-            return False
-        package_roots = [
-            os.path.join(client_root, 'res', 'packages'),
-            os.path.join(client_root, 'packages')
-        ]
-        package_root = next((path for path in package_roots if os.path.isdir(path)), None)
-        if package_root is None:
-            tkMessageBox.showwarning(APP_TITLE,
-                u'The selected folder exists, but res\\packages (or packages) was not found. Select the game root, not the res folder.')
-            return False
-        pkg_count = 0
-        try:
-            for name in os.listdir(package_root):
-                if name.lower().endswith('.pkg') and os.path.isfile(os.path.join(package_root, name)):
-                    pkg_count += 1
-        except Exception as exc:
-            tkMessageBox.showerror(APP_TITLE, u'Cannot read package folder: %s' % to_unicode(exc))
-            return False
-        self.settings.client_root = client_root
-        self.settings.save()
-        self.status_var.set(u'Client folder verified: %d .pkg file(s) found.' % pkg_count)
-        tkMessageBox.showinfo(APP_TITLE,
-            u'Client folder verified.\nPackage directory: %s\n.pkg files in this directory: %d' % (package_root, pkg_count))
-        return True
+            self.status_var.set(u'WoT res folder saved. Scan res is ready.')
 
     def start_client_map_scan(self):
         if self.client_map_active:
             return
-        if scan_client is None:
+        if scan_client is None or build_file_type_catalog is None or build_resource_tree is None:
             tkMessageBox.showerror(APP_TITLE,
-                u'The client map worker could not be loaded:\n%s' % to_unicode(CLIENT_MAP_IMPORT_ERROR[-1200:]))
+                u'The client map worker could not be loaded:\\n%s' % to_unicode(CLIENT_MAP_IMPORT_ERROR[-1200:]))
             return
-        client_root = self.client_root_var.get().strip()
-        if not client_root or not os.path.isdir(client_root):
-            tkMessageBox.showerror(APP_TITLE, u'Select an existing World of Tanks client folder.')
+        res_root = self.res_root_var.get().strip()
+        if not self._is_valid_res_root(res_root):
+            tkMessageBox.showerror(
+                APP_TITLE,
+                u'Select the existing res folder containing the packages directory.')
             return
-        self.settings.client_root = client_root
+        self.settings.res_root = res_root
         self.settings.save()
         self.client_map_active = True
         self.refresh_scan_readiness()
-        self.pkg_scan_button.configure(state=tk.DISABLED)
-        self.status_var.set(u'Building local and virtual resource maps...')
-        self.scan_stage_var.set(u'Client map scan')
+        self.status_var.set(u'Scanning res: loose files first, then PKG contents...')
+        self.scan_stage_var.set(u'Scan res')
         self.scan_detail_var.set(
-            u'Reading local file metadata and PKG directory tables only. '
-            u'No package payloads are extracted; game files remain read-only.')
+            u'Indexing all res files and folders, then reading PKG directory tables. '
+            u'Original client files are read-only; no archive payloads are extracted.')
         self.scan_progressbar['value'] = 0
-        self.client_map_thread = threading.Thread(target=self.client_map_worker, args=(client_root,))
+        self.client_map_thread = threading.Thread(
+            target=self.client_map_worker, args=(res_root,))
         self.client_map_thread.daemon = True
         self.client_map_thread.start()
 
-    def client_map_worker(self, client_root):
+    def client_map_worker(self, res_root):
         try:
             def progress(completed, total, current, error):
                 self.ui_queue.put(('client_map_progress', completed, total, current, error))
-            result = scan_client(client_root, CLIENT_MAP_DIR, progress)
-            catalog = build_file_type_catalog(os.path.join(CLIENT_MAP_DIR, result['local_map']), os.path.join(CLIENT_MAP_DIR, result['virtual_map']), os.path.join(WOTDATA_DIR, 'FileTypes'))
+            result = scan_client(res_root, CLIENT_MAP_DIR, progress)
+            local_path = os.path.join(CLIENT_MAP_DIR, result['local_map'])
+            virtual_path = os.path.join(CLIENT_MAP_DIR, result['virtual_map'])
+            catalog = build_file_type_catalog(
+                local_path, virtual_path, os.path.join(WOTDATA_DIR, 'FileTypes'))
+            tree = build_resource_tree(
+                local_path, virtual_path,
+                os.path.join(CLIENT_MAP_DIR, 'resource_tree.json'))
             result['file_type_catalog'] = catalog
+            result['logical_file_count'] = tree.get('logical_file_count', 0)
+            result['resource_tree'] = 'resource_tree.json'
             self.ui_queue.put(('client_map_finished', result, ''))
         except Exception:
             self.ui_queue.put(('client_map_finished', None, traceback.format_exc()))
 
     def show_client_maps(self):
-        manifest_path = os.path.join(CLIENT_MAP_DIR, 'client_map_manifest.json')
-        if not os.path.isfile(manifest_path):
-            tkMessageBox.showinfo(APP_TITLE, u'No client maps yet. Choose the game folder and click Scan Client.')
+        if not self._client_map_matches_selected_root():
+            tkMessageBox.showinfo(
+                APP_TITLE,
+                u'No complete res resource map is available. Select the res folder and click Scan res.')
+            self.refresh_scan_readiness()
+            return
+        if open_resource_map is None:
+            tkMessageBox.showerror(
+                APP_TITLE,
+                u'The Resource Map window could not be loaded:\\n%s' %
+                to_unicode(RESOURCE_MAP_VIEWER_IMPORT_ERROR[-1200:]))
             return
         try:
-            with open(manifest_path, 'rb') as stream:
-                payload = json.loads(stream.read().decode('utf-8'))
-            lines = [
-                u'WORLD OF TANKS CLIENT MAPS',
-                u'=' * 72,
-                u'Client: %s' % to_unicode(payload.get('client_root')),
-                u'Local files: %s' % payload.get('local_file_count', 0),
-                u'Virtual path candidates: %s' % payload.get('virtual_candidate_count', 0),
-                u'PKG archives: %s (errors: %s)' % (
-                    payload.get('package_count', 0), payload.get('package_errors', 0)),
-                u'',
-                u'LOCAL MAP: %s' % to_unicode(payload.get('local_map')),
-                u'VIRTUAL CANDIDATE MAP: %s' % to_unicode(payload.get('virtual_map')),
-                u'',
-                u'The virtual map lists all discovered providers. It does not guess',
-                u'which duplicate wins in the live engine VFS. Runtime ResMgr',
-                u'inventory remains the evidence for the active virtual filesystem.',
-                u'',
-                u'Only individual requested resources will be copied to TEMP for decoding.'
-            ]
-            self.show_text(u'\n'.join(lines))
+            open_resource_map(self.root, CLIENT_MAP_DIR)
         except Exception:
-            self.show_text(u'Could not read client map manifest:\n%s' % to_unicode(traceback.format_exc()))
+            tkMessageBox.showerror(
+                APP_TITLE,
+                u'Could not open res Resource Map:\\n%s' %
+                to_unicode(traceback.format_exc()[-1500:]))
 
     def connect_repl(self):
         if self.repl_connecting or self.closing:
