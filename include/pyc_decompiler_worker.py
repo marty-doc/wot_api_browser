@@ -77,7 +77,10 @@ def _find_uncompyle2():
 
 def _decompiler_command(tool, work_dir, source):
     """Launch Windows .exe wrappers directly and Python console scripts via Python."""
-    args = ['-o', work_dir, '--py', source]
+    # uncompyle2 0.13 does not accept --py in every packaged build.
+    # Its documented default output extension is .dis; accept both .dis and
+    # .py below so different compatible builds can be used.
+    args = ['-o', work_dir, source]
     if os.path.splitext(tool)[1].lower() == '.exe':
         return [tool] + args
     return [sys.executable, tool] + args
@@ -176,15 +179,29 @@ def run_worker(request):
             })
             if process.returncode != 0:
                 raise RuntimeError('uncompyle2 exited with code %s' % process.returncode)
-            candidate = os.path.join(
-                work_dir, os.path.splitext(os.path.basename(source))[0] + '.py')
-            if not os.path.isfile(candidate):
+            source_stem = os.path.splitext(os.path.basename(source))[0]
+            candidates = [
+                os.path.join(work_dir, source_stem + '.py'),
+                os.path.join(work_dir, source_stem + '.dis'),
+                os.path.join(work_dir, source_stem + '.pyc_dis')
+            ]
+            candidate = None
+            for path in candidates:
+                if os.path.isfile(path):
+                    candidate = path
+                    break
+            if candidate is None:
                 files = []
+                accepted_extensions = ('.py', '.dis', '.pyc_dis')
                 for root, _dirs, names in os.walk(work_dir):
-                    files.extend([os.path.join(root, name) for name in names
-                                  if name.lower().endswith('.py')])
+                    files.extend([
+                        os.path.join(root, name) for name in names
+                        if name.lower().endswith(accepted_extensions)
+                    ])
                 if len(files) != 1:
-                    raise RuntimeError('Decompiler did not produce one unambiguous .py output')
+                    raise RuntimeError(
+                        'Decompiler did not produce one unambiguous source output; found %s' %
+                        len(files))
                 candidate = files[0]
             with open(candidate, 'rb') as stream:
                 payload = stream.read()
