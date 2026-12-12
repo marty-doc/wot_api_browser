@@ -409,7 +409,7 @@ def _decompile_pyc(raw, work_root, record_id, client_root=None,
         return result, None
     request = json.dumps({'operation': 'decompile', 'input_path': input_path,
                           'output_path': output_path, 'temp_root': work_root,
-                          'res_root': res_root})
+                          'client_root': client_root})
     try:
         process = subprocess.Popen(
             [sys.executable, worker, '--stdio'],
@@ -497,9 +497,80 @@ def _markdown(row):
             else:
                 lines.append(u'- %s in %s (line %s)' % (
                     item.get('name'), item.get('scope'), item.get('line_number')))
+    if row.get('jsonl_shards'):
+        lines.extend([u'', u'## Detailed JSONL data', u'',
+                      u'Large collections are stored in separate JSONL shard files:'])
+        counts = row.get('collection_counts', {})
+        for key, paths in sorted(row.get('jsonl_shards', {}).items()):
+            lines.append(u'- %s: %s records in %s' % (
+                key, counts.get(key, 0), u', '.join(paths)))
     if row.get('errors'):
         lines.extend([u'', u'## Errors', u''] + [u'- ' + x for x in row['errors']])
     return (u'\n'.join(lines) + u'\n').encode('utf-8', 'replace')
+
+def _persist_record(base, record):
+    """Write a record and spill oversized AST collections into bounded JSONL shards."""
+    row = _json_safe(dict(record))
+    fields = ('symbols', 'relationships', 'calls', 'attribute_accesses',
+              'control_flow', 'references')
+    payload = json.dumps(row, ensure_ascii=True, sort_keys=True,
+                         indent=2).encode('utf-8')
+    markdown = _markdown(row)
+    shard_paths = []
+    if len(payload) > MAX_KB_FILE_BYTES or len(markdown) > MAX_KB_FILE_BYTES:
+        shards = {}
+        collection_counts = {}
+        for field in fields:
+            values = row.get(field)
+            if not isinstance(values, list) or not values:
+                continue
+            collection_counts[field] = len(values)
+            paths = []
+            chunk = []
+            chunk_bytes = 0
+            part = 1
+            for value in values:
+                line = json.dumps(_json_safe(value), ensure_ascii=True,
+                                  sort_keys=True, separators=(',', ':')).encode('utf-8') + b'\\n'
+                if len(line) > MAX_KB_FILE_BYTES:
+                    raise ValueError('Single JSONL record exceeds the 99 MiB limit: ' + field)
+                if chunk and chunk_bytes + len(line) > MAX_KB_FILE_BYTES:
+                    shard = base + '.' + field + '.%04d.jsonl' % part
+                    _atomic(shard, b''.join(chunk))
+                    paths.append(os.path.basename(shard))
+                    shard_paths.append(shard)
+                    part += 1
+                    chunk, chunk_bytes = [], 0
+                chunk.append(line)
+                chunk_bytes += len(line)
+            if chunk:
+                shard = base + '.' + field + '.%04d.jsonl' % part
+                _atomic(shard, b''.join(chunk))
+                paths.append(os.path.basename(shard))
+                shard_paths.append(shard)
+            shards[field] = paths
+            row[field] = []
+        row['jsonl_shards'] = shards
+        row['collection_counts'] = collection_counts
+        payload = json.dumps(row, ensure_ascii=True, sort_keys=True,
+                             indent=2).encode('utf-8')
+        markdown = _markdown(row)
+    if len(payload) > MAX_KB_FILE_BYTES:
+        raise ValueError('Static analysis metadata still exceeds the 99 MiB limit.')
+    if len(markdown) > MAX_KB_FILE_BYTES:
+        raise ValueError('Static analysis Markdown still exceeds the 99 MiB limit.')
+    _atomic(base + '.json', payload)
+    _atomic(base + '.md', markdown)
+    folder = os.path.dirname(base)
+    prefix = os.path.basename(base) + '.'
+    keep = set(os.path.basename(path) for path in shard_paths)
+    for name in os.listdir(folder):
+        if name.startswith(prefix) and name.endswith('.jsonl') and name not in keep:
+            try:
+                os.remove(os.path.join(folder, name))
+            except Exception:
+                pass
+
 
 def scan_static_scripts(res_root, output_root, progress_callback=None,
                         stop_event=None, full_scan=False, temp_root=None):
@@ -647,9 +718,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 record = _analyze(relative, raw, source_type, package_path)
                 record['line_number_basis'] = 'SOURCE_FILE'
             base = os.path.join(files_root, record_id)
-            _atomic(base + '.json', json.dumps(
-                _json_safe(record), ensure_ascii=True, sort_keys=True, indent=2).encode('utf-8'))
-            _atomic(base + '.md', _markdown(record))
+            _persist_record(base, record)
             for temp_path in decompiler_temp_paths:
                 if temp_path and os.path.isfile(temp_path):
                     os.remove(temp_path)
@@ -684,10 +753,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
             # failure repeatedly to logs or losing its diagnostic context.
             try:
                 base = os.path.join(files_root, record_id)
-                _atomic(base + '.json', json.dumps(
-                    _json_safe(error_row), ensure_ascii=True,
-                    sort_keys=True, indent=2).encode('utf-8'))
-                _atomic(base + '.md', _markdown(error_row))
+                _persist_record(base, error_row)
             except Exception:
                 pass
             state_entry = {
