@@ -57,6 +57,19 @@ def _within(root, path):
         return path == root or path.startswith(root.rstrip(os.sep) + os.sep)
 
 
+def _existing_python_is_valid(path):
+    \"\"\"Return true only for a non-empty .py file that parses in this interpreter.\"\"\"
+    try:
+        with open(path, 'rb') as stream:
+            source = stream.read()
+        if not source.strip():
+            return False
+        compile(source, path, 'exec')
+        return True
+    except Exception:
+        return False
+
+
 def decompile_tree(res_root, temp_root, progress_callback=None,
                    log_callback=None, stop_event=None, worker=None):
     """Decompile copied bytecode and install successful outputs under res_root.
@@ -87,13 +100,16 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
             break
         relative = os.path.relpath(source, res_root)
         output = os.path.splitext(source)[0] + '.py'
-        if os.path.isfile(output):
+        existing_invalid = os.path.isfile(output) and not _existing_python_is_valid(output)
+        if os.path.isfile(output) and not existing_invalid:
             stats['skipped_existing'] += 1
             if log_callback:
-                log_callback('SKIP existing source: %s' % relative)
+                log_callback('SKIP existing valid Python source: %s' % relative)
             if progress_callback:
                 progress_callback(index + 1, len(pyc_files), relative, stats)
             continue
+        if existing_invalid and log_callback:
+            log_callback('RETRY: existing .py is empty or has a syntax error: %s' % relative)
 
         job_dir = tempfile.mkdtemp(prefix='pyc_decompile_', dir=temp_root)
         try:
@@ -114,10 +130,21 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
                 install_temp = output + '.decompile_tmp'
                 try:
                     shutil.copy2(copied_output, install_temp)
+                    backup_path = None
                     if os.path.exists(output):
-                        os.remove(install_temp)
-                        raise IOError('Output appeared during decompilation; refusing to overwrite: ' + output)
-                    os.rename(install_temp, output)
+                        backup_root = os.path.join(temp_root, 'existing_py_backups')
+                        backup_path = os.path.join(backup_root, relative + '.invalid')
+                        backup_parent = os.path.dirname(backup_path)
+                        if not os.path.isdir(backup_parent):
+                            os.makedirs(backup_parent)
+                        shutil.copy2(output, backup_path)
+                        os.remove(output)
+                    try:
+                        os.rename(install_temp, output)
+                    except Exception:
+                        if backup_path and os.path.isfile(backup_path) and not os.path.exists(output):
+                            shutil.copy2(backup_path, output)
+                        raise
                 finally:
                     if os.path.exists(install_temp):
                         os.remove(install_temp)
