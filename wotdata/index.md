@@ -1,6 +1,6 @@
 # WoT Client Knowledge
 
-Persistent, evidence-based notes from the running client.
+Persistent, evidence-based knowledge from static project source analysis and the running client.
 
 ## Rules
 
