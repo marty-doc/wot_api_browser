@@ -84,6 +84,6 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo SUCCESS: Browser and helper compiled; storage, REPL, PKG scanner, client map, resource pipeline and configuration, dictionary and static script self-tests passed.
+echo SUCCESS: Browser and helpers compiled; storage, REPL, PKG scanner, client map, resource pipeline, resource copy, configuration, dictionary and static script self-tests passed.
 echo Start the browser and connect to the already-running client before scanning.
 exit /b 0
