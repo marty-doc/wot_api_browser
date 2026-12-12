@@ -419,8 +419,7 @@ def build_resource_tree(local_map_path, virtual_map_path, output_path, res_root=
         key = filename.lower()
         child = node['children'].get(key)
         if child is None:
-            child = {'name': filename, 'kind': 'file',
-                     'children': {}}
+            child = {'name': filename, 'kind': 'file'}
             node['children'][key] = child
         elif child['kind'] != 'file':
             raise ValueError('Resource file collides with a directory: %s' % relative)
