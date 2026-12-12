@@ -35,6 +35,9 @@ class ResourceMapWindow(object):
         self.window.minsize(700, 420)
         self.window.resizable(True, True)
         self.drag_state = None
+        self._wheel_remainder = 0
+        self.tree_frame = None
+        self.list_frame = None
         self.tree = None
         self.file_types = None
         self._build()
@@ -80,6 +83,7 @@ class ResourceMapWindow(object):
 
         ttk.Label(left, text=u'Resource tree').pack(anchor=tk.W, pady=(0, 4))
         tree_frame = ttk.Frame(left)
+        self.tree_frame = tree_frame
         tree_frame.pack(fill=tk.BOTH, expand=True)
         self.tree = ttk.Treeview(tree_frame, show='tree', selectmode='browse')
         ybar = ttk.Scrollbar(tree_frame, orient=tk.VERTICAL,
@@ -101,6 +105,7 @@ class ResourceMapWindow(object):
 
         ttk.Label(right, text=u'File types').pack(anchor=tk.W, pady=(0, 4))
         list_frame = ttk.Frame(right)
+        self.list_frame = list_frame
         list_frame.pack(fill=tk.BOTH, expand=True)
         self.file_types = tk.Listbox(
             list_frame, width=max(22, int((max_pixels / 8) + 3)),
@@ -114,8 +119,14 @@ class ResourceMapWindow(object):
         for extension, count in lines:
             self.file_types.insert(tk.END, u'%s - %d' % (extension, count))
 
-        self._bind_scrolling(self.tree)
-        self._bind_scrolling(self.file_types)
+        # Bind wheel events at the application level: on Windows Tk may send
+        # them to the widget under the pointer, including themed child widgets.
+        self._bind_dragging(self.tree)
+        self._bind_dragging(self.file_types)
+        self.window.bind_all('<MouseWheel>', self._mouse_wheel, add='+')
+        self.window.bind_all('<Shift-MouseWheel>', self._mouse_wheel, add='+')
+        self.window.bind_all('<Button-4>', self._wheel_up, add='+')
+        self.window.bind_all('<Button-5>', self._wheel_down, add='+')
 
     def _insert_node(self, parent_id, node):
         if not isinstance(node, dict):
@@ -132,30 +143,66 @@ class ResourceMapWindow(object):
         self.tree.insert(parent_id, tk.END, text=name)
         return ''
 
-    def _bind_scrolling(self, widget):
-        widget.bind('<MouseWheel>', self._mouse_wheel)
-        widget.bind('<Button-4>', self._wheel_up)
-        widget.bind('<Button-5>', self._wheel_down)
+    def _bind_dragging(self, widget):
         widget.bind('<ButtonPress-1>', self._drag_start)
         widget.bind('<B1-Motion>', self._drag_motion)
         widget.bind('<ButtonRelease-1>', self._drag_end)
 
+    def _wheel_target(self, event):
+        try:
+            widget = self.window.winfo_containing(event.x_root, event.y_root)
+        except Exception:
+            return None
+        if widget is None:
+            return None
+        try:
+            if widget.winfo_toplevel() is not self.window:
+                return None
+            x = event.x_root - self.tree_frame.winfo_rootx()
+            y = event.y_root - self.tree_frame.winfo_rooty()
+            if (0 <= x < self.tree_frame.winfo_width() and
+                    0 <= y < self.tree_frame.winfo_height()):
+                return self.tree
+            x = event.x_root - self.list_frame.winfo_rootx()
+            y = event.y_root - self.list_frame.winfo_rooty()
+            if (0 <= x < self.list_frame.winfo_width() and
+                    0 <= y < self.list_frame.winfo_height()):
+                return self.file_types
+        except Exception:
+            return None
+        return None
+
     def _mouse_wheel(self, event):
-        units = int(-event.delta / 120) if event.delta else 0
+        target = self._wheel_target(event)
+        if target is None:
+            return None
+        delta = getattr(event, 'delta', 0)
+        # Accumulate high-resolution wheel deltas instead of discarding
+        # events smaller than the traditional Windows 120-unit notch.
+        self._wheel_remainder += delta
+        units = int(self._wheel_remainder / 120.0)
+        self._wheel_remainder -= units * 120
         if units:
-            if event.widget is self.tree and (event.state & 0x0001):
-                event.widget.xview_scroll(units, 'units')
+            amount = -units * 3
+            if event.state & 0x0001 and target is self.tree:
+                target.xview_scroll(amount, 'units')
             else:
-                event.widget.yview_scroll(units, 'units')
+                target.yview_scroll(amount, 'units')
         return 'break'
 
     def _wheel_up(self, event):
-        event.widget.yview_scroll(-3, 'units')
-        return 'break'
+        target = self._wheel_target(event)
+        if target is not None:
+            target.yview_scroll(-3, 'units')
+            return 'break'
+        return None
 
     def _wheel_down(self, event):
-        event.widget.yview_scroll(3, 'units')
-        return 'break'
+        target = self._wheel_target(event)
+        if target is not None:
+            target.yview_scroll(3, 'units')
+            return 'break'
+        return None
 
     def _drag_start(self, event):
         self.drag_state = {
