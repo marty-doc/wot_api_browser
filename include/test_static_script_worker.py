@@ -199,6 +199,10 @@ def run_tests():
         _assert(unsafe_temp.get('status') == 'error' and
                 'outside the original client' in unsafe_temp.get('message', ''),
                 'Decompiler must reject a TEMP workspace located inside the client.')
+        # Do not leave this deliberately unsafe fixture inside the scan root:
+        # the new scanner correctly considers every .pyc at every depth.
+        if os.path.isfile(unsafe_temp_copy):
+            os.remove(unsafe_temp_copy)
         copied_pyc = os.path.join(temp, 'temp', 'isolated.pyc')
         if not os.path.isdir(os.path.dirname(copied_pyc)):
             os.makedirs(os.path.dirname(copied_pyc))
