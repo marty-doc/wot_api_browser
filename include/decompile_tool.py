@@ -1,0 +1,315 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+
+"""Standalone GUI for batch decompilation of application-owned .pyc files.
+
+All source bytecode is copied into TEMP before it is passed to the static
+uncompyle2 adapter. The original .pyc files are never modified.
+Python 2.7 compatible.
+"""
+import os
+import shutil
+import tempfile
+import threading
+import traceback
+import Queue
+import Tkinter as tk
+import ttk
+import tkFileDialog
+import tkMessageBox
+
+from pyc_decompiler_worker import run_worker
+
+
+def collect_pyc_files(root):
+    """Return a stable, sorted list of .pyc files below root."""
+    result = []
+    for current, dirs, files in os.walk(root):
+        dirs.sort()
+        for name in sorted(files):
+            if name.lower().endswith('.pyc'):
+                result.append(os.path.join(current, name))
+    return result
+
+
+def _within(root, path):
+    root = os.path.normcase(os.path.realpath(os.path.abspath(root)))
+    path = os.path.normcase(os.path.realpath(os.path.abspath(path)))
+    try:
+        return os.path.commonpath([root, path]) == root
+    except AttributeError:
+        return path == root or path.startswith(root.rstrip(os.sep) + os.sep)
+
+
+def decompile_tree(res_root, temp_root, progress_callback=None,
+                   log_callback=None, stop_event=None, worker=None):
+    """Decompile copied bytecode and install successful outputs under res_root.
+
+    Existing .py files are preserved and reported as skipped. This avoids
+    overwriting real source files that may already accompany a .pyc.
+    """
+    worker = worker or run_worker
+    res_root = os.path.abspath(res_root)
+    temp_root = os.path.abspath(temp_root)
+    if not os.path.isdir(res_root):
+        raise IOError('Application res folder does not exist: ' + res_root)
+    if _within(res_root, temp_root) or _within(temp_root, res_root):
+        raise ValueError('Decompiler TEMP and res folders must be separate.')
+
+    pyc_files = collect_pyc_files(res_root)
+    stats = {'found': len(pyc_files), 'success': 0, 'errors': 0,
+             'unsupported': 0, 'skipped_existing': 0, 'stopped': False}
+    if log_callback:
+        log_callback('Compiled files found: %d' % len(pyc_files))
+
+    if not os.path.isdir(temp_root):
+        os.makedirs(temp_root)
+
+    for index, source in enumerate(pyc_files):
+        if stop_event is not None and stop_event.is_set():
+            stats['stopped'] = True
+            break
+        relative = os.path.relpath(source, res_root)
+        output = os.path.splitext(source)[0] + '.py'
+        if os.path.isfile(output):
+            stats['skipped_existing'] += 1
+            if log_callback:
+                log_callback('SKIP existing source: %s' % relative)
+            if progress_callback:
+                progress_callback(index + 1, len(pyc_files), relative, stats)
+            continue
+
+        job_dir = tempfile.mkdtemp(prefix='pyc_decompile_', dir=temp_root)
+        try:
+            copied_source = os.path.join(job_dir, 'input.pyc')
+            copied_output = os.path.join(job_dir, 'output.py')
+            shutil.copy2(source, copied_source)
+            result = worker({
+                'input_path': copied_source,
+                'output_path': copied_output,
+                'temp_root': job_dir,
+                'client_root': res_root
+            })
+            status = result.get('status')
+            if status == 'success' and os.path.isfile(copied_output):
+                output_dir = os.path.dirname(output)
+                if not os.path.isdir(output_dir):
+                    os.makedirs(output_dir)
+                install_temp = output + '.decompile_tmp'
+                try:
+                    shutil.copy2(copied_output, install_temp)
+                    if os.path.exists(output):
+                        os.remove(install_temp)
+                        raise IOError('Output appeared during decompilation; refusing to overwrite: ' + output)
+                    os.rename(install_temp, output)
+                finally:
+                    if os.path.exists(install_temp):
+                        os.remove(install_temp)
+                stats['success'] += 1
+                if log_callback:
+                    log_callback('OK: %s -> %s' % (relative, os.path.relpath(output, res_root)))
+            elif status == 'unsupported':
+                stats['unsupported'] += 1
+                if log_callback:
+                    log_callback('UNSUPPORTED: %s -> %s' % (
+                        relative, result.get('message', 'Unsupported bytecode')))
+            else:
+                stats['errors'] += 1
+                if log_callback:
+                    log_callback('ERROR: %s -> %s' % (
+                        relative, result.get('message', 'Decompilation failed')))
+        except Exception as exc:
+            stats['errors'] += 1
+            if log_callback:
+                log_callback('ERROR: %s -> %s' % (relative, exc))
+        finally:
+            shutil.rmtree(job_dir, ignore_errors=True)
+
+        if progress_callback:
+            progress_callback(index + 1, len(pyc_files), relative, stats)
+
+    if log_callback:
+        log_callback(
+            'Decompile finished: %d OK, %d unsupported, %d errors, '
+            '%d existing .py skipped%s' % (
+                stats['success'], stats['unsupported'], stats['errors'],
+                stats['skipped_existing'],
+                ', stopped' if stats['stopped'] else ''))
+    return stats
+
+
+class DecompileToolWindow(object):
+    """Tkinter Toplevel window; all worker-to-GUI updates use a queue."""
+
+    def __init__(self, parent, res_root, temp_root):
+        self.parent = parent
+        self.res_root = res_root
+        self.temp_root = os.path.join(temp_root, 'decompile_tool')
+        self.window = tk.Toplevel(parent)
+        self.window.title('Tools - Python Bytecode Decompiler')
+        self.window.geometry('900x650')
+        self.window.minsize(700, 450)
+        self.queue = Queue.Queue()
+        self.thread = None
+        self.stop_event = threading.Event()
+        self.log_lines = []
+        self.status_var = tk.StringVar(value='Ready')
+        self.progress_var = tk.StringVar(value='0 / 0')
+        self._build_ui()
+        self.window.after(100, self._process_queue)
+        self.window.protocol('WM_DELETE_WINDOW', self._on_close)
+
+    def _build_ui(self):
+        top = ttk.Frame(self.window, padding=8)
+        top.pack(fill=tk.X)
+        self.decompile_button = ttk.Button(
+            top, text='Decompile .pyc', command=self.start_decompile)
+        self.decompile_button.pack(side=tk.LEFT, padx=(0, 6))
+        self.stop_button = ttk.Button(
+            top, text='Stop', command=self.stop_decompile, state=tk.DISABLED)
+        self.stop_button.pack(side=tk.LEFT, padx=6)
+        self.save_button = ttk.Button(
+            top, text='Save Log', command=self.save_log)
+        self.save_button.pack(side=tk.RIGHT, padx=4)
+        ttk.Label(self.window, text='Application res: ' + self.res_root).pack(
+            anchor=tk.W, padx=10, pady=(0, 4))
+        frame = ttk.Frame(self.window, padding=(8, 2, 8, 6))
+        frame.pack(fill=tk.BOTH, expand=True)
+        self.log = tk.Text(frame, wrap=tk.NONE, font=('Courier New', 9),
+                           state=tk.DISABLED)
+        yscroll = ttk.Scrollbar(frame, orient=tk.VERTICAL, command=self.log.yview)
+        xscroll = ttk.Scrollbar(frame, orient=tk.HORIZONTAL, command=self.log.xview)
+        self.log.configure(yscrollcommand=yscroll.set, xscrollcommand=xscroll.set)
+        self.log.grid(row=0, column=0, sticky='nsew')
+        yscroll.grid(row=0, column=1, sticky='ns')
+        xscroll.grid(row=1, column=0, sticky='ew')
+        frame.rowconfigure(0, weight=1)
+        frame.columnconfigure(0, weight=1)
+        bottom = ttk.Frame(self.window, padding=8)
+        bottom.pack(fill=tk.X)
+        ttk.Label(bottom, textvariable=self.status_var).pack(side=tk.LEFT, fill=tk.X, expand=True)
+        ttk.Label(bottom, textvariable=self.progress_var).pack(side=tk.RIGHT, padx=8)
+        self.progress = ttk.Progressbar(
+            self.window, orient=tk.HORIZONTAL, mode='determinate', maximum=100)
+        self.progress.pack(fill=tk.X, padx=8, pady=(0, 8))
+        self._append_log('Ready. Original .pyc files will not be changed.')
+
+    def _append_log(self, message):
+        line = str(message)
+        self.log_lines.append(line)
+        self.log.config(state=tk.NORMAL)
+        self.log.insert(tk.END, line + '\n')
+        self.log.see(tk.END)
+        self.log.config(state=tk.DISABLED)
+
+    def _queue_log(self, message):
+        self.queue.put(('log', message))
+
+    def start_decompile(self):
+        if self.thread is not None and self.thread.is_alive():
+            return
+        if not os.path.isdir(self.res_root):
+            tkMessageBox.showerror(
+                'Missing res folder',
+                'Application res folder was not found:\n' + self.res_root,
+                parent=self.window)
+            return
+        self.stop_event.clear()
+        self.log_lines = []
+        self.log.config(state=tk.NORMAL)
+        self.log.delete('1.0', tk.END)
+        self.log.config(state=tk.DISABLED)
+        self.progress['value'] = 0
+        self.status_var.set('Preparing .pyc inventory...')
+        self.progress_var.set('0 / 0')
+        self.decompile_button.config(state=tk.DISABLED)
+        self.stop_button.config(state=tk.NORMAL)
+        self._append_log('Decompiling application resources: %s' % self.res_root)
+        self.thread = threading.Thread(target=self._worker)
+        self.thread.daemon = True
+        self.thread.start()
+
+    def _worker(self):
+        try:
+            def progress(done, total, current, stats):
+                self.queue.put(('progress', done, total, current, dict(stats)))
+            stats = decompile_tree(
+                self.res_root, self.temp_root,
+                progress_callback=progress,
+                log_callback=self._queue_log,
+                stop_event=self.stop_event)
+            self.queue.put(('finished', stats, ''))
+        except Exception:
+            self.queue.put(('finished', {}, traceback.format_exc()))
+
+    def stop_decompile(self):
+        if self.thread is not None and self.thread.is_alive():
+            self.stop_event.set()
+            self.status_var.set('Stopping after current file...')
+            self._append_log('Stop requested; current file will finish first.')
+
+    def _process_queue(self):
+        try:
+            while True:
+                item = self.queue.get_nowait()
+                if item[0] == 'log':
+                    self._append_log(item[1])
+                elif item[0] == 'progress':
+                    _kind, done, total, current, stats = item
+                    percent = int((done * 100.0) / total) if total else 0
+                    self.progress['value'] = percent
+                    self.progress_var.set('%d / %d' % (done, total))
+                    self.status_var.set('Processing: %s' % current)
+                elif item[0] == 'finished':
+                    _kind, stats, error = item
+                    self.decompile_button.config(state=tk.NORMAL)
+                    self.stop_button.config(state=tk.DISABLED)
+                    if error:
+                        self.status_var.set('Failed')
+                        self._append_log(error)
+                    else:
+                        self.status_var.set(
+                            'Finished: %d OK, %d unsupported, %d errors' % (
+                                stats.get('success', 0), stats.get('unsupported', 0),
+                                stats.get('errors', 0)))
+                        if stats.get('found', 0) == 0:
+                            self.progress['value'] = 100
+                    self.thread = None
+        except Queue.Empty:
+            pass
+        finally:
+            if self.window.winfo_exists():
+                self.window.after(100, self._process_queue)
+
+    def save_log(self):
+        filename = tkFileDialog.asksaveasfilename(
+            parent=self.window, title='Save decompilation log',
+            defaultextension='.txt',
+            filetypes=[('Text files', '*.txt'), ('All files', '*.*')])
+        if not filename:
+            return
+        try:
+            with open(filename, 'wb') as stream:
+                stream.write(('\n'.join(self.log_lines) + '\n').encode('utf-8', 'replace'))
+            self._append_log('Log saved: %s' % filename)
+        except Exception as exc:
+            tkMessageBox.showerror('Save log error', str(exc), parent=self.window)
+
+    def _on_close(self):
+        if self.thread is not None and self.thread.is_alive():
+            if not tkMessageBox.askyesno(
+                    'Decompilation is running',
+                    'The current file will finish, then the window will close. Continue?',
+                    parent=self.window):
+                return
+            self.stop_event.set()
+            self.window.withdraw()
+            self._wait_for_worker()
+            return
+        self.window.destroy()
+
+    def _wait_for_worker(self):
+        if self.thread is not None and self.thread.is_alive():
+            self.window.after(150, self._wait_for_worker)
+        else:
+            self.window.destroy()
