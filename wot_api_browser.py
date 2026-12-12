@@ -1757,7 +1757,8 @@ class WoTApiBrowser(object):
         try:
             open_resource_map(
                 self.root, CLIENT_MAP_DIR,
-                os.path.join(WOTDATA_DIR, 'FileTypes', 'catalog.json'))
+                os.path.join(WOTDATA_DIR, 'FileTypes', 'catalog.json'),
+                self.res_root_var.get().strip(), BASE_DIR)
         except Exception:
             tkMessageBox.showerror(
                 APP_TITLE,
