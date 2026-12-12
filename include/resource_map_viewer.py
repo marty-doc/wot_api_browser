@@ -30,7 +30,7 @@ class ResourceMapWindow(object):
         self.map_dir = map_dir
         self.catalog_path = catalog_path or os.path.join(map_dir, 'catalog.json')
         self.window = tk.Toplevel(parent)
-        self.window.title(u'res - Resource Map')
+        self.window.title(u'res — Resource Map')
         self.window.geometry('1180x760')
         self.window.minsize(700, 420)
         self.window.resizable(True, True)
