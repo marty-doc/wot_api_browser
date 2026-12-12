@@ -1657,6 +1657,17 @@ class WoTApiBrowser(object):
                 APP_TITLE,
                 u'Select the existing res folder containing the packages directory.')
             return
+        game_root = os.path.dirname(os.path.normpath(res_root))
+        for label, workspace in (('wotdata', WOTDATA_DIR),
+                                 ('TEMP', TEMP_DIR),
+                                 ('client maps', CLIENT_MAP_DIR)):
+            if _path_is_within(game_root, workspace):
+                tkMessageBox.showerror(
+                    APP_TITLE,
+                    u'Scan blocked: %s is inside the original WoT installation. '
+                    u'Move the browser project and its workspaces outside the game folder. '
+                    u'The original client must remain read-only.' % label)
+                return
         self.settings.res_root = res_root
         self.settings.client_root = os.path.dirname(os.path.normpath(res_root))
         self.client_root_var.set(self.settings.client_root)
