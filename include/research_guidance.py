@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 3
+GUIDANCE_VERSION = 4
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -22,7 +22,11 @@ GUIDANCE = {
         'methodological foundation for later engine-system and resource research.'
     ),
     'evidence_rules': [
-        'Separate runtime observations, static source findings, documentation, and hypotheses.',
+        'Separate static source findings, runtime REPL observations, documentation, and hypotheses.',
+        'Complete recursive static analysis of the project res tree before starting runtime REPL research.',
+        'Full Scan re-analyzes all project res Python files and merges results without deleting prior knowledge.',
+        'Scan resumes static and runtime research from their persisted checkpoints.',
+        'Knowledge files may be .md, .json, or .jsonl; every individual file must remain at or below 99 MiB.',
         'Never promote a hypothesis or a name-only discovery to a verified behavior claim.',
         'Record provenance: source, module or resource path, observation method, and timestamp.',
         'Use DISCOVERED for names, INSPECTED for safe metadata, and BEHAVIOR_VERIFIED only after a safe controlled test.',
@@ -59,6 +63,8 @@ GUIDANCE = {
         'Preserve original client files; use the project temp directory for copies and retain failed temp data for diagnosis.'
     ],
     'stages': [
+        {'order': 1, 'name': 'Project res static analysis', 'goal': 'Recursively analyze every .py/.pyc file before any REPL research.'},
+        {'order': 2, 'name': 'Runtime REPL research', 'goal': 'Verify and deepen static findings through safe, serialized read-only client inspection.'},
         {'id': 'python_runtime', 'order': 1, 'name': 'Python Runtime Discovery',
          'goal': 'Establish the Python runtime surface and safe introspection capabilities.'},
         {'id': 'bigworld_core', 'order': 2, 'name': 'BigWorld Core Discovery',
