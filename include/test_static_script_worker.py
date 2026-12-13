@@ -31,7 +31,7 @@ def run_tests():
     temp = tempfile.mkdtemp(prefix='wot_static_script_test_')
     try:
         _assert(_candidate('misc/deep/module.py'), 'Python files at arbitrary res depths must be candidates')
-        _assert(not _candidate('assets/module.pyc'), 'Bytecode files must be excluded from the Python source scan')
+        _assert(_candidate('assets/module.pyc'), 'Python 2.7 bytecode files must be static research candidates')
         _assert(not _candidate('assets/module.xml'), 'Non-Python files must not be parsed as Python')
 
         # Invalid UTF-8 bytes from subprocess diagnostics must never break
@@ -82,6 +82,10 @@ def run_tests():
         source_path = os.path.join(script_dir, 'sample.py')
         source = (
             'import os\n'
+            'import BigWorld as BW\n'
+            'BW.quit()\n'
+            'from BigWorld import disconnect as disconnect_client\n'
+            'disconnect_client()\n'
             'BASE = 3\n'
             'class Parent(object):\n'
             '    pass\n'
@@ -121,6 +125,25 @@ def run_tests():
         finally:
             archive.close()
 
+        package_source = os.path.join(package_dir, 'sample.pkg')
+        package_archive = zipfile.ZipFile(package_source, 'w', zipfile.ZIP_DEFLATED)
+        try:
+            package_archive.writestr('scripts/client/inside.py',
+                                     'def package_marker():\n    return True\n')
+            package_archive.writestr('mods/custom/ignored.py',
+                                     'def must_not_be_scanned():\n    return True\n')
+        finally:
+            package_archive.close()
+
+        ignored_mod_dir = os.path.join(client, 'res', 'mods')
+        ignored_res_mods_dir = os.path.join(client, 'res', 'res_mods')
+        os.makedirs(ignored_mod_dir)
+        os.makedirs(ignored_res_mods_dir)
+        with open(os.path.join(ignored_mod_dir, 'ignored.py'), 'wb') as stream:
+            stream.write(b'def ignored_mod():\n    pass\n')
+        with open(os.path.join(ignored_res_mods_dir, 'ignored.py'), 'wb') as stream:
+            stream.write(b'def ignored_res_mod():\n    pass\n')
+
         fake_pyc = os.path.join(script_dir, 'unknown.pyc')
         with open(fake_pyc, 'wb') as stream:
             stream.write(b'NOPE' + b'\x00' * 24)
@@ -139,7 +162,7 @@ def run_tests():
         manifest = scan_static_scripts(res_root, output, temp_root=os.path.join(temp, 'temp'))
         counts = manifest.get('counts', {})
         _assert(manifest.get('complete'), 'First scan should complete')
-        _assert(counts.get('candidates') == 2, 'Only the two loose .py source files under project res must be scanned')
+        _assert(counts.get('candidates') == 4, 'Loose .py/.pyc and .pkg Python members must be scanned; mods/res_mods and .wotmod must be excluded')
         state_path = os.path.join(output, 'StaticScripts', 'scan_state.json')
         with open(state_path, 'rb') as stream:
             state = json.loads(stream.read().decode('utf-8'))
@@ -148,7 +171,7 @@ def run_tests():
         other_key = 'loose||misc/deep/outside_scripts.py'
         _assert(state['files'].get(other_key, {}).get('status') == 'SOURCE_PARSED',
                 'Python files outside scripts/mods folders must be analyzed')
-        _assert(state['files'][source_key].get('analysis_version') == 6,
+        _assert(state['files'][source_key].get('analysis_version') == static_worker.ANALYSIS_VERSION,
                 'Current AST analysis version should be checkpointed')
         source_record = _read_record(output, state['files'][source_key]['record_id'])
         _assert(source_record.get('status') == 'SOURCE_PARSED', 'Loose source should parse')
@@ -159,14 +182,22 @@ def run_tests():
         _assert(source_record.get('calls'), 'Call relationships missing')
         _assert(source_record.get('attribute_accesses'), 'Attribute access missing')
         _assert(source_record.get('control_flow'), 'Control-flow metadata missing')
+        forbidden_text = json.dumps(source_record, sort_keys=True).lower()
+        _assert('bigworld.quit' not in forbidden_text and
+                'disconnect_client' not in forbidden_text,
+                'Forbidden BigWorld APIs and their aliases must be omitted from static findings')
         flow_kinds = [item.get('kind') for item in source_record.get('control_flow', [])]
         _assert('WITH' in flow_kinds, 'Python 2.7 with-statement metadata missing')
         _assert('TRY_EXCEPT' in flow_kinds, 'Python 2.7 try/except metadata missing')
 
-        _assert(not any(key.endswith('.pyc') for key in state['files']),
-                'The static source scanner must not checkpoint .pyc files')
-        _assert(not any(key.startswith('package|') for key in state['files']),
-                'The static source scanner must not inspect archive members')
+        pyc_key = 'loose||scripts/client/unknown.pyc'
+        package_key = 'package|packages/sample.pkg|scripts/client/inside.py'
+        _assert(state['files'].get(pyc_key, {}).get('status') == 'BYTECODE_UNSUPPORTED',
+                'Unsupported Python bytecode must be recorded as an explicit diagnostic')
+        _assert(state['files'].get(package_key, {}).get('status') == 'SOURCE_PARSED',
+                'Python source inside .pkg archives must be analyzed')
+        _assert(not any('ignored.py' in key for key in state['files']),
+                'mods/res_mods and package members rooted there must be excluded')
         unsafe_pyc = run_pyc_worker({
             'input_path': fake_pyc,
             'output_path': os.path.join(temp, 'bad.py'),
@@ -187,7 +218,7 @@ def run_tests():
         _assert(unsafe_temp.get('status') == 'error' and
                 'outside the original client' in unsafe_temp.get('message', ''),
                 'Decompiler must reject a TEMP workspace located inside the client.')
-        # The scanner intentionally ignores this bytecode fixture.
+        # The scanner inventories bytecode but the on-demand worker still enforces TEMP-only decoding.
         if os.path.isfile(unsafe_temp_copy):
             os.remove(unsafe_temp_copy)
         copied_pyc = os.path.join(temp, 'temp', 'isolated.pyc')
@@ -203,15 +234,15 @@ def run_tests():
                 'The resource decompiler must reject a mismatched interpreter magic')
 
         second = scan_static_scripts(res_root, output)
-        _assert(second.get('counts', {}).get('unchanged_or_skipped') == 2,
-                'Incremental scan should skip both unchanged .py source records')
+        _assert(second.get('counts', {}).get('unchanged_or_skipped') == 4,
+                'Incremental scan should skip all unchanged source and package records')
         _assert(second.get('counts', {}).get('analyzed_this_run') == 0,
                 'Unchanged .py source must not be reprocessed on every Scan')
 
         # Full Scan must re-analyze unchanged source; Scan above resumes/skips it.
         refreshed = scan_static_scripts(res_root, output, full_scan=True)
-        _assert(refreshed.get('counts', {}).get('analyzed_this_run') == 2,
-                'Full Scan must re-analyze every .py candidate even when hashes are unchanged')
+        _assert(refreshed.get('counts', {}).get('analyzed_this_run') == 4,
+                'Full Scan must re-analyze every Python source/bytecode candidate even when hashes are unchanged')
 
         # Large collections are split into JSONL shards, with every file below
         # the configured per-file size limit.
