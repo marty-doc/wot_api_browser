@@ -134,7 +134,7 @@ The selected WoT installation is a read-only source. VFS discovery starts at the
 
 The resource pipeline processes `.def` files and `entities.xml` before lower-level binary resources. `entity_def_worker.py` preserves the exact observed entity name, parent candidates, `Implements` entries, `Properties` fields (including `Type`, `Flags`, `Persistent`, and `DatabaseLength`), and the `ClientMethods`, `CellMethods`, and `BaseMethods` groups with their argument fields. `entities.xml` is stored as a complete path/tag/attribute registry. Unknown tags and fields are retained as observed structure; the parser does not invent semantics.
 
-Structured results are stored in `wotdata/NetworkContracts/` and linked into `wotdata/04_network_contracts/` taxonomy topics. The original decoded text artifact remains under `wotdata/resources/text/`, so the structured summary never replaces the source evidence. Parse failures are recorded as unresolved contracts rather than treated as missing entities.
+Structured results are stored in the `NetworkContracts` knowledge record (with JSONL sharding when needed) and linked into `wotdata/04_network_contracts/` taxonomy topics. The original decoded text artifact remains under `wotdata/resources/text/`, so the structured summary never replaces the source evidence. Parse failures are recorded as unresolved contracts rather than treated as missing entities.
 
 ## Model inspection and extraction
 
