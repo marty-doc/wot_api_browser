@@ -21,10 +21,10 @@ from research_exclusions import (
 
 MAX_SOURCE_BYTES = 99 * 1024 * 1024
 MAX_KB_FILE_BYTES = 99 * 1024 * 1024
-ANALYSIS_VERSION = 14
+ANALYSIS_VERSION = 15
 MARKERS = ('scripts/', '/scripts/', 'res_mods/', 'mods/')
 PY27_MAGIC = '\x03\xf3\r\n'
-SUCCESS_STATUSES = ('SOURCE_PARSED', 'BYTECODE_DECOMPILED')
+SUCCESS_STATUSES = ('SOURCE_PARSED', 'BYTECODE_DECOMPILED', 'DUPLICATE_DECOMPILED_SOURCE')
 
 def _text(value):
     try:
@@ -55,6 +55,20 @@ def _json_safe(value):
 
 def _sha(data):
     return hashlib.sha1(data).hexdigest()
+
+
+def _normalized_source_sha1(data):
+    """Hash decoded source text independent of CRLF/LF representation."""
+    try:
+        text_type = unicode
+    except NameError:
+        text_type = str
+    if isinstance(data, text_type):
+        data = data.encode('utf-8')
+    elif not isinstance(data, bytes):
+        data = _text(data).encode('utf-8', 'replace')
+    data = data.replace(b'\\r\\n', b'\\n').replace(b'\\r', b'\\n')
+    return _sha(data)
 
 def _inside(root, path):
     root = os.path.normcase(os.path.realpath(os.path.abspath(root)))
@@ -733,16 +747,31 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
             value = value[4:]
         return value
 
+    def _logical_source_identity(path):
+        return os.path.splitext(_logical_script_path(path))[0]
+
     candidates.sort(key=lambda x: (
         0 if _logical_script_path(x[1]).startswith('scripts/') else 1,
         0 if x[0] == 'loose' else 1,
         x[3].lower(), x[1].lower()))
+    candidate_keys = set(
+        u'|'.join([_text(item[0]), _text(item[3]), _text(item[1])])
+        for item in candidates)
     current_state = dict((key, value) for key, value in previous.items()
-                         if _text(value.get('source_path', key.split('|')[-1])).lower().endswith(('.py', '.pyc'))
+                         if key in candidate_keys
+                         and _text(value.get('source_path', key.split('|')[-1])).lower().endswith(('.py', '.pyc'))
                          and value.get('source_type', 'loose') in ('loose', 'package'))
     analyzed = skipped = errors = decompiled_count = 0
     deduplicated = 0
     seen_logical_sources = {}
+    seen_decoded_sources = {}
+    for old_key, old_item in current_state.items():
+        normalized_hash = _text(old_item.get('normalized_source_sha1'))
+        old_record_id = _text(old_item.get('record_id'))
+        if normalized_hash and old_record_id:
+            old_path = _text(old_item.get('source_path') or old_key.split('|')[-1])
+            decoded_key = _logical_source_identity(old_path) + '|' + normalized_hash
+            seen_decoded_sources[decoded_key] = old_record_id
     needs_decompiler = unsupported_bytecode = 0
     total = len(candidates)
     for index, item in enumerate(candidates):
@@ -814,6 +843,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
             record_id = _sha(_text(key).encode('utf-8', 'replace'))
             seen_logical_sources[logical_key] = record_id
             decompiler_temp_paths = []
+            normalized_source_sha1 = None
             if relative.lower().endswith('.pyc'):
                 decompilation, decoded_source = _decompile_pyc(
                     raw, work_root, record_id, res_root, relative)
@@ -834,6 +864,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                     record['analysis_method'] = 'DECOMPILED_PYC_STATIC_AST'
                     record['line_number_basis'] = 'DECOMPILED_SOURCE'
                     record['decompiled_source_retained'] = False
+                    normalized_source_sha1 = _normalized_source_sha1(decoded_source)
                     decompiled_count += 1
                 else:
                     code = decompilation.get('code')
@@ -857,8 +888,35 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                     elif status == 'BYTECODE_UNSUPPORTED': unsupported_bytecode += 1
                     # Count this failure once, after its record is persisted.
             else:
+                normalized_source_sha1 = _normalized_source_sha1(raw)
                 record = _analyze(relative, raw, source_type, package_path)
                 record['line_number_basis'] = 'SOURCE_FILE'
+            if normalized_source_sha1:
+                decoded_key = (_logical_source_identity(relative) + '|' +
+                               normalized_source_sha1)
+                canonical_record_id = seen_decoded_sources.get(decoded_key)
+                if canonical_record_id and canonical_record_id != record_id:
+                    for temp_path in decompiler_temp_paths:
+                        if temp_path and os.path.isfile(temp_path):
+                            os.remove(temp_path)
+                    current_state[key] = {
+                        'sha1': digest, 'analysis_version': ANALYSIS_VERSION,
+                        'normalized_source_sha1': normalized_source_sha1,
+                        'status': 'DUPLICATE_DECOMPILED_SOURCE',
+                        'record_id': canonical_record_id,
+                        'source_path': _text(relative),
+                        'source_type': source_type,
+                        'package_path': _text(package_path),
+                        'duplicate_of': canonical_record_id,
+                        'duplicate_reason': 'same_logical_module_and_normalized_source'}
+                    skipped += 1
+                    deduplicated += 1
+                    if progress_callback is not None:
+                        progress_callback(index + 1, total, relative,
+                                          analyzed, skipped, errors)
+                    continue
+                seen_decoded_sources[decoded_key] = record_id
+                record['normalized_source_sha1'] = normalized_source_sha1
             base = os.path.join(files_root, record_id)
             _persist_record(base, record)
             for temp_path in decompiler_temp_paths:
@@ -868,7 +926,8 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 'sha1': digest, 'analysis_version': ANALYSIS_VERSION,
                 'status': record.get('status'), 'record_id': record_id,
                 'source_path': _text(relative), 'source_type': source_type,
-                'package_path': _text(package_path)}
+                'package_path': _text(package_path),
+                'normalized_source_sha1': normalized_source_sha1 or ''}
             analyzed += 1
             if record.get('status') in (
                     'PARSE_ERROR', 'BYTECODE_DECOMPILATION_ERROR',
