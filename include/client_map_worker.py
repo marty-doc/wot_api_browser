@@ -18,8 +18,6 @@ import zlib
 
 from research_exclusions import is_excluded_vfs_path
 
-from research_exclusions import is_excluded_vfs_path
-
 
 def _text(value):
     try:
