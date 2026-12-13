@@ -205,26 +205,28 @@ def _write_jsonl(stream, record):
 
 
 def _package_files(client_root):
-    """Find PKG archives only under the selected res/packages directory."""
-    result = []
+    """Find every .pkg archive under the client's res tree."""
+    client_root = os.path.realpath(os.path.abspath(client_root))
     res_candidate = os.path.join(client_root, 'res')
     if (os.path.basename(os.path.normpath(client_root)).lower() != 'res'
             and os.path.isdir(res_candidate)):
-        package_root = os.path.join(res_candidate, 'packages')
+        scan_root = res_candidate
     else:
-        package_root = os.path.join(client_root, 'packages')
-    if not os.path.isdir(package_root):
-        return result
-    for current_root, dirs, filenames in os.walk(package_root):
+        scan_root = client_root
+    found = []
+    for current_root, dirs, filenames in os.walk(scan_root):
         dirs[:] = [name for name in dirs
                    if not os.path.islink(os.path.join(current_root, name))]
-        for name in filenames:
+        for name in sorted(filenames, key=lambda value: value.lower()):
+            if not name.lower().endswith('.pkg'):
+                continue
             path = os.path.join(current_root, name)
-            if name.lower().endswith('.pkg') and not os.path.islink(path):
-                result.append(path)
-    result.sort(key=lambda value: value.lower())
-    return result
-
+            if os.path.islink(path):
+                continue
+            relative = os.path.relpath(path, client_root).replace(chr(92), '/')
+            found.append((path, relative))
+    found.sort(key=lambda item: item[1].lower())
+    return found
 
 def _local_files(client_root):
     """Enumerate res only when given a game root; never walk client-root mods."""
