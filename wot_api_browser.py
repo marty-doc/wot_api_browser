@@ -2202,9 +2202,6 @@ class WoTApiBrowser(object):
         if self.wotdata_store is None:
             tkMessageBox.showerror(APP_TITLE, u'The wotdata knowledge store could not be initialized:\n%s' % self.wotdata_error[-1500:])
             return
-        if not self.repl_connected:
-            tkMessageBox.showwarning(APP_TITLE, u'Connect to the already-running WoT client through REPL before starting research.')
-            return
         if mode == 'full':
             if not tkMessageBox.askyesno(APP_TITLE,
                     u'Full Scan will re-analyze every .py source file under the project-local wot_api_browser\\res folder, then perform detailed read-only REPL research. Existing knowledge is merged; records are not deleted. Continue?'):
@@ -2268,8 +2265,6 @@ class WoTApiBrowser(object):
         force_full = mode == 'full'
         scan_status = 'failed'
         try:
-            if not self.repl_connected:
-                raise RuntimeError('REPL disconnected before the research job started.')
             client_root_guard = self.settings.client_root
             if client_root_guard and os.path.isdir(client_root_guard):
                 for label, workspace in (('wotdata', WOTDATA_DIR),
@@ -2332,6 +2327,18 @@ class WoTApiBrowser(object):
                     'note': 'Static stage paused; Scan resumes from its source checkpoint. REPL stage has not started.'})
                 self.ui_queue.put(('log',
                     u'Scan paused during static analysis. REPL was not started; completed file records and checkpoints were preserved.'))
+                return
+
+            if not self.repl_connected:
+                scan_status = 'awaiting_repl'
+                checkpoints.write_checkpoint({
+                    'status': 'awaiting_repl',
+                    'stage': 'runtime_research',
+                    'scan_mode': mode,
+                    'static_source_analysis': 'complete',
+                    'note': 'Static .py analysis is complete. Connect to the running game through REPL, then press Scan to continue runtime research.'})
+                self.ui_queue.put(('log',
+                    u'Static .py analysis is complete. REPL is not connected; connect to the running client and press Scan to begin runtime research.'))
                 return
 
             checkpoints.write_checkpoint({'status': 'running',
@@ -2499,7 +2506,11 @@ class WoTApiBrowser(object):
                     self.set_scan_controls(False)
                     final_status = item[1] if len(item) > 1 else 'complete'
                     self.progress_var.set('')
-                    if final_status == 'paused':
+                    if final_status == 'awaiting_repl':
+                        self.status_var.set(u'Static .py analysis completed; REPL research is waiting.')
+                        self.scan_stage_var.set(u'Static analysis completed')
+                        self.scan_detail_var.set(u'Connect to the running WoT client through REPL, then press Scan to continue with runtime research.')
+                    elif final_status == 'paused':
                         self.status_var.set(u'Scan paused. Press Scan to continue.')
                         self.scan_stage_var.set(u'Scan paused')
                         self.scan_detail_var.set(u'Completed findings and checkpoints were saved. Scan will resume unfinished work.')
