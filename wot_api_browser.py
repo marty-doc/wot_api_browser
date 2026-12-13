@@ -1260,7 +1260,7 @@ print(json.dumps(_rows))
                         self.emit(u'WARNING: could not prepare research instructions: %s' % to_unicode(traceback.format_exc()[-700:]))
                 self.emit(u'REPL: Phase 1-2/3 — runtime baseline and native engine API discovery; retrieving already-loaded modules...')
                 self._get_runtime_environment()
-        inventory = self._get_module_inventory()
+                inventory = self._get_module_inventory()
                 if not isinstance(inventory, dict):
                     raise ValueError('Unexpected module inventory format')
                 modules = inventory.get('modules', [])
