@@ -77,6 +77,51 @@ The **Full Scan** and **Scan** buttons use a resumable three-layer workflow: sta
   resources.
 - The resource pipeline is part of Full Scan / Scan. The Model Viewer and selected-resource tools remain available for manual, focused inspection.
 
+## Hierarchical knowledge tree
+
+On store initialization, `include/knowledge_taxonomy.py` creates a top-down
+folder taxonomy beneath `wotdata/` and writes:
+
+- `wotdata/_index/tree.json` — machine-readable domain/topic tree.
+- `wotdata/_index/tree_overview.md` — human-readable navigation map.
+- `wotdata/<domain>/<topic>/topic.json` and `topic.md` — topic status and shard manifest.
+- `wotdata/<domain>/<topic>/records.NNNN.jsonl` — bounded, deduplicated observations and links to canonical detailed artifacts.
+
+Domains separate runtime environment, native engine, Python architecture,
+static resources, network contracts, live runtime states, execution flows,
+symbol-level API reference, memory diagnostics, external documentation and
+unknowns/coverage gaps. A topic folder is created even before it has findings:
+an empty topic means not yet researched, not that the client has no such feature.
+
+The taxonomy is a navigation/index layer; it does not copy large decoded assets
+or duplicate complete module records. Each JSON, Markdown or JSONL file stays
+below 99 MiB; JSONL topic shards rotate at 80 MiB. Runtime modules, resource
+artifacts and VFS directory observations register their canonical artifact
+paths in the appropriate topic. The browser's knowledge tree exposes these
+domain folders.
+
+The hierarchy is intentionally distinct from execution order. Static Python
+analysis remains an offline prerequisite before deep REPL research; the
+taxonomy itself guides coverage from process/runtime and engine architecture
+down to individual symbols and behavior.
+
+### Signature and traceback research
+
+Python function signatures are collected from Python 2.7 `func_code` metadata
+when available, with defaults and varargs distinguished. Native C/C++ signatures
+are first taken from docstrings and binding metadata. A Boost.Python
+`TypeError` may expose overload signatures when argument binding rejects a
+call. Such probes are never run across arbitrary APIs: an incomplete call is
+allowed only for a separately reviewed, explicitly read-only target whose
+binding failure is known to happen before native code executes. Otherwise the
+candidate remains an unresolved task.
+
+Traceback records retain exception type/message and stack file/line/function
+metadata. Frame locals are not dumped wholesale: only approved non-sensitive
+names/types may be retained; account, player, session, credential and live
+state values are redacted. GC and ctypes are diagnostic-only areas, not
+unbounded object dumping or arbitrary process-memory access.
+
 ## Build
 
 Run ../build_wot_api_browser.bat with the same Python interpreter used to run the browser. The script compiles the main browser and helper bytecode, tests JSON/Markdown/JSONL merging, shard recovery and size limits, and exercises the TCP client against a local fake REPL server. This does not replace a connection test against the actual game client. Bytecode is interpreter-version-specific; do not copy a .pyc built by a different Python version into the game environment.
