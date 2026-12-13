@@ -34,7 +34,7 @@ def _text(value):
 
 
 def _norm(path):
-    return _text(path).replace('\\\\', '/').replace('\\', '/').strip('/')
+    return _text(path).replace(chr(92), '/').strip('/')
 
 
 def _atomic_json(path, value):
@@ -51,20 +51,38 @@ def _atomic_json(path, value):
     os.rename(temp, path)
 
 
-def _load_map(path):
+def _load_map(map_paths):
+    if not isinstance(map_paths, (list, tuple)):
+        map_paths = [map_paths]
     rows = []
-    with open(path, 'rb') as stream:
-        for raw in stream:
-            if raw.strip():
+    seen = set()
+    for path in map_paths:
+        with open(path, 'rb') as stream:
+            for raw in stream:
+                if not raw.strip():
+                    continue
                 row = json.loads(raw.decode('utf-8'))
-                virtual_path = _norm(row.get('virtual_path') or row.get('path'))
+                source_type = _text(row.get('source_type')).lower()
+                if source_type == 'package':
+                    virtual_path = (row.get('member_path') or
+                                    row.get('virtual_path') or
+                                    row.get('path') or '')
+                else:
+                    virtual_path = (row.get('source_path') or
+                                    row.get('virtual_path') or
+                                    row.get('path') or '')
+                virtual_path = _norm(virtual_path)
                 if not virtual_path:
                     continue
                 row['virtual_path'] = virtual_path
                 row['extension'] = os.path.splitext(virtual_path)[1].lower()
+                identity = (source_type, _norm(row.get('package_path')),
+                            _norm(row.get('member_path')), virtual_path.lower())
+                if identity in seen:
+                    continue
+                seen.add(identity)
                 rows.append(row)
     return rows
-
 
 def _resource_key(path):
     directory, filename = os.path.split(path)
@@ -93,11 +111,19 @@ def build_model_catalog(client_maps_dir, wotdata_root, runtime_resources=None):
     manifest_path = os.path.join(client_maps_dir, 'client_map_manifest.json')
     with open(manifest_path, 'rb') as stream:
         manifest = json.loads(stream.read().decode('utf-8'))
-    map_name = manifest.get('virtual_map', '')
-    if not map_name or os.path.basename(map_name) != map_name:
-        raise ValueError('Unsafe virtual map name in client map manifest')
-    map_path = os.path.join(client_maps_dir, map_name)
-    rows = _load_map(map_path)
+    map_names = manifest.get('virtual_maps') or [manifest.get('virtual_map', '')]
+    map_names = [_text(name) for name in map_names if name]
+    if not map_names:
+        raise ValueError('Client map manifest has no virtual map shards')
+    map_paths = []
+    for map_name in map_names:
+        if os.path.basename(map_name) != map_name:
+            raise ValueError('Unsafe virtual map name in client map manifest')
+        map_path = os.path.join(client_maps_dir, map_name)
+        if not os.path.isfile(map_path):
+            raise IOError('Virtual map shard is missing: ' + map_path)
+        map_paths.append(map_path)
+    rows = _load_map(map_paths)
     for runtime_path in runtime_resources or []:
         normalized = _norm(runtime_path)
         if normalized:
