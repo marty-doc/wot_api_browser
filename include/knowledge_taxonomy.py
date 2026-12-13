@@ -373,9 +373,13 @@ class KnowledgeTaxonomy(object):
           'normalized_source_sha1':_u(item.get('normalized_source_sha1')),
           'duplicate_reason':_u(item.get('duplicate_reason'))}
    if alias not in row['aliases']: row['aliases'].append(alias)
-   if row.get('status')=='DUPLICATE_CONTENT' and item.get('status')!='DUPLICATE_CONTENT':
+   if item.get('status') not in ('DUPLICATE_CONTENT',
+                                    'DUPLICATE_DECOMPILED_SOURCE'):
+    row['source_path']=source_path
+    row['source_type']=_u(item.get('source_type'))
+    row['package_path']=_u(item.get('package_path'))
     row['status']=_u(item.get('status'))
-   if not row.get('sha1'): row['sha1']=_u(item.get('sha1'))
+    row['sha1']=_u(item.get('sha1'))
   by_topic={}
   for (domain,topic,_record_id),row in grouped.items():
    row['aliases'].sort(key=lambda item:(item.get('source_path','').lower(),
