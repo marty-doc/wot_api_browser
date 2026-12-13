@@ -46,6 +46,9 @@ GUIDANCE = {
     ],
     'safe_probe_allowlist': [
         'BigWorld.player() may be called only as an explicitly reviewed read-only probe to identify the returned object type and non-sensitive attribute names; never persist live values.',
+        'Signature-only zero-argument TypeError probes are limited to ResMgr.isFile, ResMgr.isDir, ResMgr.openSection, ResMgr.resolveToAbsolutePath, BigWorld.isKeyDown, BigWorld.wg_getHardPointMatrix, BigWorld.wg_collideSegment and BigWorld.getGraphicsSetting.',
+        'Run those probes only after runtime/VFS, static scripts and resource research. Inspect already-loaded native callables only; skip Python functions, methods and constructors; supply no dummy argument values.',
+        'A zero-argument call is permitted only for the explicit read-only allowlist and only when the docstring does not already expose a signature. Save raw TypeError and traceback metadata without frame locals.',
         'Do not call any other discovered engine function unless a separate probe has been reviewed, justified, bounded, and recorded.',
         'The following BigWorld functions are permanently excluded from research and execution: quit, restartGame, disconnect, resetEntityManager, clearAllSpaces.'
     ],
