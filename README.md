@@ -16,7 +16,7 @@ A read-only research browser for exploring the World of Tanks client, its BigWor
 2. Start `run_wot_api_browser.bat` and select the Python 2.7 interpreter used by the client.
 3. Configure the game client root and the original `res` directory separately.
 4. Run **Scan res** to build the local resource/package map.
-5. Use **Export .py to project res** to copy Python source into the separate project-local `res/` tree.
+5. Use **Export Python to project res** to copy `.py` and `.pyc` files, including Python members of PKG archives, into the separate project-local `res/` tree.
 6. Connect to the already-running game client through the existing REPL TCP server.
 7. Run **Full Scan** for a full refresh, or **Scan** to resume unfinished work. If the current resource map is complete, both modes also run the resumable resource pipeline; Full Scan reprocesses all supported resources.
 
