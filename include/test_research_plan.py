@@ -17,7 +17,7 @@ def run():
         ids = [row.get('id') for row in data.get('phases', [])]
         expected = ['runtime_baseline', 'native_engine', 'vfs_inventory',
                     'python_source', 'network_contracts', 'resource_details',
-                    'cross_references', 'live_states', 'api_signatures',
+                    'cross_references', 'api_signatures', 'live_states',
                     'diagnostics_docs']
         assert ids == expected
         assert [row.get('order') for row in data['phases']] == list(range(1, 11))
