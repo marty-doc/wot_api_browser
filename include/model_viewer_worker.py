@@ -130,7 +130,7 @@ def analyze_model_resources(model, resources, client_root, temp_root, analysis_r
                              project_res_root=None):
     """Decode selected resources into the isolated Model Viewer TEMP workspace."""
     if not client_root or not os.path.isdir(client_root):
-        raise ValueError('Set and verify the WoT client folder before local analysis.')
+        raise ValueError('Select and verify the original Game res source folder before local analysis.')
     analysis_root = _analysis_workspace(temp_root, analysis_root)
     if not os.path.isdir(analysis_root):
         os.makedirs(analysis_root)
@@ -249,7 +249,7 @@ def export_model_resources(model, resources, client_root, temp_root, destination
                             project_res_root=None):
     """Export selected catalog resources while preserving source provenance."""
     if not client_root or not os.path.isdir(client_root):
-        raise ValueError('Set and verify the WoT client folder before exporting local resources.')
+        raise ValueError('Select and verify the original Game res source folder before exporting local resources.')
     destination = os.path.realpath(os.path.abspath(destination))
     if not os.path.isdir(destination):
         os.makedirs(destination)
