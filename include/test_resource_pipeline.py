@@ -9,6 +9,7 @@ import sys
 import tempfile
 import zipfile
 
+import client_map_worker
 from client_map_worker import scan_client
 from resource_pipeline import run_resource_pipeline, SUPPORTED_BINARY
 from packed_section_worker import encode_xml_bytes
@@ -66,17 +67,27 @@ def main():
         archive = zipfile.ZipFile(package_path, 'w', zipfile.ZIP_STORED)
         try:
             archive.writestr('gui/sample.gui', b'<gui><window/></gui>')
+            archive.writestr('mods/custom/ignored.gui', b'<mod/>')
+            archive.writestr('res_mods/custom/ignored.gui', b'<mod/>')
         finally:
             archive.close()
 
-        scan_client(client, maps)
+        old_shard_bytes = client_map_worker.MAX_JSONL_SHARD_BYTES
+        client_map_worker.MAX_JSONL_SHARD_BYTES = 420
+        try:
+            scan_client(client, maps)
+        finally:
+            client_map_worker.MAX_JSONL_SHARD_BYTES = old_shard_bytes
         with open(os.path.join(maps, 'client_map_manifest.json'), 'rb') as manifest_stream:
             map_manifest = json.loads(manifest_stream.read().decode('utf-8'))
         virtual_names = map_manifest.get('virtual_maps') or [map_manifest.get('virtual_map')]
+        assert len(virtual_names) > 1, virtual_names
         for virtual_name in virtual_names:
             with open(os.path.join(maps, virtual_name), 'rb') as map_stream:
                 map_rows = [json.loads(line.decode('utf-8')) for line in map_stream if line.strip()]
             assert not any((row.get('source_path') or '').startswith(('mods/', 'res_mods/'))
+                           for row in map_rows)
+            assert not any((row.get('member_path') or '').startswith(('mods/', 'res_mods/'))
                            for row in map_rows)
         assert '.model' in SUPPORTED_BINARY
         assert '.visual_processed' in SUPPORTED_BINARY
