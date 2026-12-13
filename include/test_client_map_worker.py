@@ -60,7 +60,10 @@ def main():
             archive.close()
 
         output = os.path.join(base, 'browser_wotdata', '_system', 'client_maps')
+        original_shard_limit = client_map_worker.MAX_JSONL_SHARD_BYTES
+        client_map_worker.MAX_JSONL_SHARD_BYTES = 2048
         manifest = scan_client(res_root, output)
+        client_map_worker.MAX_JSONL_SHARD_BYTES = original_shard_limit
         assert manifest['local_file_count'] >= 2
         assert manifest['package_count'] == 1
         assert manifest['virtual_candidate_count'] == 34
