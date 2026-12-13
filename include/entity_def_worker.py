@@ -77,6 +77,28 @@ def _find_sections(root):
     return found
 
 
+def _structure_index(root):
+    """Flatten the full XML tree iteratively, preserving repeated sibling names."""
+    rows = []
+    stack = [(root, '', 0)]
+    while stack:
+        node, parent_path, sibling_index = stack.pop()
+        name = _tag(node)
+        segment = name + '[' + str(sibling_index) + ']'
+        path = parent_path + '/' + segment if parent_path else segment
+        children = list(node)
+        rows.append({
+            'path': path,
+            'tag': name,
+            'value': _node_value(node),
+            'attributes': dict(getattr(node, 'attrib', {}) or {}),
+            'child_count': len(children)
+        })
+        for index in range(len(children) - 1, -1, -1):
+            stack.append((children[index], path, index))
+    return rows
+
+
 def _safe_entity_name(source_path, root):
     name = os.path.splitext(os.path.basename(_text(source_path).replace(chr(92), '/')))[0]
     if name:
@@ -99,6 +121,7 @@ def analyze_entity_definition(xml_text, source_path=''):
         'method_groups': {},
         'section_names': [],
         'top_level_sections': [],
+        'structure_index': [],
         'section_counts': {},
         'type_counts': {},
         'flag_counts': {},
@@ -117,6 +140,7 @@ def analyze_entity_definition(xml_text, source_path=''):
     result['parse_status'] = 'parsed'
     result['root_tag'] = _tag(root)
     result['root_attributes'] = dict(getattr(root, 'attrib', {}) or {})
+    result['structure_index'] = _structure_index(root)
     result['entity_name'] = _safe_entity_name(source_path, root)
     result['top_level_sections'] = [_tag(node) for node in list(root)]
     for key, value in result['root_attributes'].items():
@@ -215,11 +239,12 @@ def analyze_entities_registry(xml_text, source_path=''):
     result['parse_status'] = 'parsed'
     result['root_tag'] = _tag(root)
     result['root_attributes'] = dict(getattr(root, 'attrib', {}) or {})
-    stack = [(root, '')]
+    stack = [(root, '', 0)]
     while stack:
-        node, parent_path = stack.pop()
+        node, parent_path, sibling_index = stack.pop()
         name = _tag(node)
-        path = parent_path + '/' + name if parent_path else name
+        segment = name + '[' + str(sibling_index) + ']'
+        path = parent_path + '/' + segment if parent_path else segment
         result['tag_counts'][name] = result['tag_counts'].get(name, 0) + 1
         attrs = dict(getattr(node, 'attrib', {}) or {})
         value = _node_value(node)
@@ -227,8 +252,8 @@ def analyze_entities_registry(xml_text, source_path=''):
             'path': path, 'tag': name, 'value': value,
             'attributes': attrs, 'child_count': len(list(node))})
         children = list(node)
-        for child in reversed(children):
-            stack.append((child, path))
+        for index in range(len(children) - 1, -1, -1):
+            stack.append((children[index], path, index))
     result['counts'] = {'entries': len(result['entries']),
                         'tags': len(result['tag_counts'])}
     return result
