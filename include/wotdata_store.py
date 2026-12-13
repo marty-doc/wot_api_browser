@@ -659,6 +659,8 @@ class WotDataStore(object):
                 if not isinstance(obj, dict):
                     continue
                 qname = _u(obj.get('qualified_name') or obj.get('name')).strip()
+                if is_forbidden_bigworld_target(qname):
+                    continue
                 if qname:
                     symbols.append({'id': qname, 'qualified_name': qname,
                         'name': _u(obj.get('name')), 'kind': _u(obj.get('kind', 'unknown')),
@@ -670,6 +672,9 @@ class WotDataStore(object):
                         'verification_status': _u(obj.get('verification_status') or 'INSPECTED'),
                         'source': {'type': 'live_repl', 'module': name,
                                    'path': _u(item.get('path'))}})
+            data['symbols'] = [row for row in data.get('symbols', [])
+                               if not is_forbidden_bigworld_target(
+                                   row.get('qualified_name') or row.get('name'))]
             data['symbols'] = self._merge(data.get('symbols', []), symbols, 'qualified_name')
             if dictionaries is not None:
                 for symbol in symbols:
@@ -711,6 +716,8 @@ class WotDataStore(object):
                     continue
                 kind = _u(obj.get('kind', 'unknown')).lower()
                 qname = _u(obj.get('qualified_name') or obj.get('name')).strip()
+                if is_forbidden_bigworld_target(qname):
+                    continue
                 if qname and kind in ('unknown', 'runtime_object'):
                     if qname not in unknowns:
                         unknowns.append(qname)
@@ -730,6 +737,9 @@ class WotDataStore(object):
             rels = []
             for rel in item.get('relationships', []):
                 if isinstance(rel, dict):
+                    if (is_forbidden_bigworld_target(rel.get('source_name')) or
+                            is_forbidden_bigworld_target(rel.get('target_name'))):
+                        continue
                     rel = dict(rel)
                     rel['id'] = '|'.join([_u(rel.get('source_name')),
                         _u(rel.get('relation_type')), _u(rel.get('target_name'))])
@@ -856,11 +866,13 @@ class WotDataStore(object):
             for entry in entries or []:
                 if isinstance(entry, dict):
                     path = _u(entry.get('path') or entry.get('name')).strip()
-                    if path:
+                    if path and not is_excluded_vfs_path(path):
                         incoming.append({'id': path, 'path': path,
                             'name': _u(entry.get('name')), 'kind': _u(entry.get('kind', 'unknown')),
                             'extension': _u(entry.get('extension')),
                             'source': 'ResMgr.readDirectory', 'evidence': 'DISCOVERED_RUNTIME'})
+            data['resources'] = [row for row in data.get('resources', [])
+                                 if not is_excluded_vfs_path(row.get('path') or row.get('id'))]
             data['resources'] = self._merge(data.get('resources', []), incoming, 'path')
             resource_cap_reached = bool(MAX_RESOURCE_RECORDS and len(data['resources']) > MAX_RESOURCE_RECORDS)
             if resource_cap_reached:
@@ -868,7 +880,10 @@ class WotDataStore(object):
             stamp = _now()
             pending_tasks = data.setdefault('follow_up_tasks', [])
             unresolved = []
-            for section in sections or []:
+            sections = [section for section in (sections or [])
+                        if isinstance(section, dict) and
+                        not is_excluded_vfs_path(section.get('path'))]
+            for section in sections:
                 if isinstance(section, dict) and section.get('error'):
                     section_path = _u(section.get('path') or directory)
                     unresolved.append(section_path)
