@@ -18,9 +18,8 @@ import re
 import shutil
 import traceback
 
-from client_map_worker import (
-    copy_local_resource, copy_package_resource, remove_temp_copy
-)
+from client_map_worker import remove_temp_copy
+from resource_copy_worker import copy_resource_candidate
 
 CORE_WORKERS = {
     '.model': ('model_worker', 'model'),
@@ -67,16 +66,39 @@ def _inside(root, path):
     return path == root or path.startswith(root.rstrip(os.sep) + os.sep)
 
 
-def _source_temp(resource, client_root, temp_root):
+def _source_temp(resource, client_root, temp_root, project_res_root=None):
     source_type = _text(resource.get('source_type', ''))
     virtual_path = _safe_relative(resource.get('path') or resource.get('virtual_path'))
-    if source_type == 'loose':
-        return copy_local_resource(client_root, virtual_path, temp_root)
-    if source_type == 'package':
-        package_path = _safe_relative(resource.get('package_path', ''))
-        member_path = _safe_relative(resource.get('member_path') or virtual_path)
-        return copy_package_resource(client_root, package_path, member_path, temp_root)
-    raise ValueError('Resource source is not locally extractable: %s' % source_type)
+    if source_type not in ('loose', 'local', 'package'):
+        raise ValueError('Resource source is not locally extractable: %s' % source_type)
+    if project_res_root is None:
+        project_res_root = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'res')
+    result = copy_resource_candidate(
+        client_root, {
+            'source_type': source_type,
+            'virtual_path': virtual_path,
+            'package_path': resource.get('package_path', ''),
+            'member_path': resource.get('member_path') or virtual_path
+        }, project_res_root)
+    if result.get('status') not in ('copied', 'replaced', 'skipped_existing'):
+        raise IOError('Could not create verified project-local resource copy: %s' %
+                      _text(result.get('status')))
+    relative_parts = virtual_path.split('/')
+    project_copy = os.path.realpath(os.path.join(
+        project_res_root, *relative_parts))
+    if not _inside(project_res_root, project_copy) or not os.path.isfile(project_copy):
+        raise IOError('Verified project-local resource copy is missing: ' + virtual_path)
+    if not os.path.isdir(temp_root):
+        os.makedirs(temp_root)
+    extension = os.path.splitext(virtual_path)[1].lower()
+    temp_name = hashlib.sha1(
+        _resource_identity(resource).encode('utf-8', 'replace')).hexdigest()[:16]
+    temp_path = os.path.join(temp_root, temp_name + extension)
+    shutil.copyfile(project_copy, temp_path)
+    if os.path.getsize(temp_path) != os.path.getsize(project_copy):
+        raise IOError('TEMP staging copy failed size verification: ' + virtual_path)
+    return temp_path
 
 
 def _resource_identity(resource):
@@ -103,7 +125,8 @@ def _analysis_workspace(temp_root, analysis_root):
     return analysis_root
 
 
-def analyze_model_resources(model, resources, client_root, temp_root, analysis_root):
+def analyze_model_resources(model, resources, client_root, temp_root, analysis_root,
+                             project_res_root=None):
     """Decode selected resources into the isolated Model Viewer TEMP workspace."""
     if not client_root or not os.path.isdir(client_root):
         raise ValueError('Set and verify the WoT client folder before local analysis.')
@@ -144,7 +167,7 @@ def analyze_model_resources(model, resources, client_root, temp_root, analysis_r
         output_path = os.path.join(
             output_dir, '%03d_%s.json' % (index, _safe_name(virtual_path)))
         try:
-            temp_path = _source_temp(resource, client_root, temp_root)
+            temp_path = _source_temp(resource, client_root, temp_root, project_res_root)
             worker, worker_label = _load_worker(extension)
             response = worker.run_worker({
                 'operation': 'decode',
@@ -221,7 +244,8 @@ def analyze_model_resources(model, resources, client_root, temp_root, analysis_r
             'report_path': report_path, 'results': results, 'lines': lines}
 
 
-def export_model_resources(model, resources, client_root, temp_root, destination):
+def export_model_resources(model, resources, client_root, temp_root, destination,
+                            project_res_root=None):
     """Export selected catalog resources while preserving source provenance."""
     if not client_root or not os.path.isdir(client_root):
         raise ValueError('Set and verify the WoT client folder before exporting local resources.')
