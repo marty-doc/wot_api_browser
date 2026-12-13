@@ -1037,6 +1037,8 @@ class LiveScanner(threading.Thread):
                     start = batch_index * MAX_REPL_BATCH
                     batch = game_modules[start:start + MAX_REPL_BATCH]
                     script = self._build_module_scan_script(batch)
+                    individual_errors = {}
+                    individual_attempted = set()
                     try:
                         results = self._remote_exec(script)
                         if not isinstance(results, list):
@@ -1047,14 +1049,14 @@ class LiveScanner(threading.Thread):
                         for module_name in batch:
                             if self.stop_event.is_set():
                                 break
+                            individual_attempted.add(module_name)
                             try:
                                 single = self._remote_exec(self._build_module_scan_script([module_name]))
                                 if not isinstance(single, list):
                                     raise ValueError('Unexpected single-module response')
                                 results.extend(single)
                             except Exception:
-                                self.errors += 1
-                                self.error_reporter.save_error('REPL_MODULE', module_name, traceback.format_exc())
+                                individual_errors[module_name] = traceback.format_exc()
 
                     # Ignore malformed or unexpected rows; only requested modules
                     # may be checkpointed from this response.
@@ -1062,19 +1064,22 @@ class LiveScanner(threading.Thread):
                         row for row in results
                         if isinstance(row, dict) and row.get('module') in batch
                     ]
-                    # A successful transport can still return a partial module list.
-                    # Never checkpoint modules that were silently omitted by a batch.
                     received_modules = set(
                         _text(row.get('module', '')) for row in results
                         if row.get('module'))
                     missing_modules = [
                         name for name in batch if name not in received_modules
                     ]
-                    if missing_modules and not self.stop_event.is_set():
-                        self.emit(u'REPL: incomplete batch response; retrying missing modules individually: %s' % to_unicode(missing_modules))
-                        for module_name in missing_modules:
+                    retry_modules = [
+                        name for name in missing_modules
+                        if name not in individual_attempted
+                    ]
+                    if retry_modules and not self.stop_event.is_set():
+                        self.emit(u'REPL: incomplete batch response; retrying %d missing modules individually.' % len(retry_modules))
+                        for module_name in retry_modules:
                             if self.stop_event.is_set():
                                 break
+                            individual_attempted.add(module_name)
                             try:
                                 single = self._remote_exec(
                                     self._build_module_scan_script([module_name]))
@@ -1086,21 +1091,26 @@ class LiveScanner(threading.Thread):
                                     row.get('module') == module_name
                                 ])
                             except Exception:
-                                self.errors += 1
-                                self.error_reporter.save_error(
-                                    'REPL_MODULE', module_name, traceback.format_exc())
+                                individual_errors[module_name] = traceback.format_exc()
 
+                    received_modules = set(
+                        _text(row.get('module', '')) for row in results
+                        if isinstance(row, dict) and row.get('module'))
                     still_missing = [
-                        name for name in missing_modules
-                        if name not in set(
-                            _text(row.get('module', '')) for row in results
-                            if isinstance(row, dict) and row.get('module'))
+                        name for name in batch if name not in received_modules
                     ]
                     for module_name in still_missing:
                         self.errors += 1
-                        self.error_reporter.save_error(
-                            'REPL_MODULE_INCOMPLETE', module_name,
-                            'The REPL returned no complete module record after an individual retry.')
+                        detail = individual_errors.get(module_name)
+                        if detail:
+                            category = 'REPL_MODULE_TRANSPORT'
+                            message = detail
+                        else:
+                            category = 'REPL_MODULE_INCOMPLETE'
+                            message = ('The REPL returned no module record after one '
+                                       'individual retry; module may have unloaded or '
+                                       'become unavailable during inspection.')
+                        self.error_reporter.save_error(category, module_name, message)
 
                     for item in results:
                         if self.stop_event.is_set():
