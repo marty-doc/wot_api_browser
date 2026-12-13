@@ -221,6 +221,7 @@ REPL_TIMEOUT = 300.0
 REPL_PAUSE_SECONDS = 0.0
 MAX_REPL_MODULES = 0  # 0 means unlimited
 MAX_REPL_BATCH = 12
+MAX_REPL_VFS_REQUEST_BATCH = 8
 MAX_REPL_OBJECTS_PER_MODULE = 0  # 0 means unlimited
 MAX_REPL_VFS_DIRECTORIES = 0  # 0 means unlimited per run
 MAX_REPL_VFS_ENTRIES_PER_DIRECTORY = 0  # 0 means all entries
@@ -839,6 +840,7 @@ class LiveScanner(threading.Thread):
         failures = 0
         failed_paths = []
         pending_index = 0
+        request_buffer = []
 
         # Index inspected files by their immediate parent once. This avoids
         # rescanning the complete section set for every VFS directory.
@@ -848,7 +850,8 @@ class LiveScanner(threading.Thread):
             inspected_by_parent.setdefault(parent, set()).add(inspected_path)
 
         def _save_vfs_state(status):
-            pending_checkpoint = list(pending[pending_index:])
+            pending_checkpoint = [item[0] for item in request_buffer]
+            pending_checkpoint.extend(pending[pending_index:])
             for failed_path in failed_paths:
                 if failed_path not in pending_checkpoint:
                     pending_checkpoint.append(failed_path)
@@ -872,17 +875,39 @@ class LiveScanner(threading.Thread):
             _write_vfs_checkpoint()
             _save_vfs_state(status)
 
-        self.emit(u'REPL: starting complete ResMgr VFS inventory; one directory per request.')
-        while pending_index < len(pending) and not self.stop_event.is_set():
+        self.emit(u'REPL: starting complete ResMgr VFS inventory; pipelined directory batches.')
+        while (pending_index < len(pending) or request_buffer) and not self.stop_event.is_set():
             if MAX_REPL_VFS_DIRECTORIES and processed_this_run >= MAX_REPL_VFS_DIRECTORIES:
                 self.emit(u'REPL: per-run VFS directory limit reached (%d); remaining paths were saved for the next Scan.' % MAX_REPL_VFS_DIRECTORIES)
                 break
-            directory = pending[pending_index]
-            pending_index += 1
+            if not request_buffer:
+                batch_limit = MAX_REPL_VFS_REQUEST_BATCH
+                if MAX_REPL_VFS_DIRECTORIES:
+                    batch_limit = min(
+                        batch_limit,
+                        max(0, MAX_REPL_VFS_DIRECTORIES - processed_this_run))
+                request_directories = pending[pending_index:pending_index + batch_limit]
+                if not request_directories:
+                    break
+                commands = []
+                for request_directory in request_directories:
+                    request_directory = _text(request_directory).strip('/')
+                    inspected = list(inspected_by_parent.get(request_directory, ()))
+                    script = self._build_vfs_directory_script(request_directory, inspected)
+                    commands.append('exec(%r)' % script)
+                try:
+                    responses = self.client.request_many(commands)
+                except (socket.error, socket.timeout) as exc:
+                    self.client_disconnected = True
+                    self.emit(u'REPL transport failure during VFS batch; preserving progress: %s' % to_unicode(exc))
+                    raise
+                request_buffer.extend(zip(request_directories, responses))
+                pending_index += len(request_directories)
+
+            directory, response = request_buffer.pop(0)
             try:
                 directory = _text(directory).strip('/')
-                directory_inspected = list(inspected_by_parent.get(directory, ()))
-                result = self._remote_exec(self._build_vfs_directory_script(directory, directory_inspected))
+                result = self._decode_json_response(response)
                 if not isinstance(result, dict):
                     raise ValueError('Unexpected ResMgr directory response')
                 entries = result.get('entries', [])
@@ -949,7 +974,7 @@ class LiveScanner(threading.Thread):
                 _flush_vfs_checkpoints('running')
 
             if completed % 100 == 0:
-                remaining = max(0, len(pending) - pending_index)
+                remaining = len(request_buffer) + max(0, len(pending) - pending_index)
                 self.emit_status(u'REPL: ResMgr VFS inventory', u'This run: %d; cumulative processed: %d; queued: %d; errors: %d' % (processed_this_run, completed, remaining, failures), processed_this_run, MAX_REPL_VFS_DIRECTORIES, current_file=directory, elapsed=0.0, workers=1, slow_count=failures)
             if REPL_PAUSE_SECONDS > 0:
                 time.sleep(REPL_PAUSE_SECONDS)
@@ -963,7 +988,7 @@ class LiveScanner(threading.Thread):
         final_status = 'stopped' if self.stop_event.is_set() else ('partial' if failed_paths else ('pending' if pending_index < len(pending) else 'complete'))
         _write_vfs_checkpoint()
         _save_vfs_state(final_status)
-        pending_count = max(0, len(pending) - pending_index) + len(failed_paths)
+        pending_count = len(request_buffer) + max(0, len(pending) - pending_index) + len(failed_paths)
         self.emit(u'REPL: VFS inventory ended. Directories: %d; pending or failed: %d; errors: %d.' % (completed, pending_count, failures))
 
     def run(self):
