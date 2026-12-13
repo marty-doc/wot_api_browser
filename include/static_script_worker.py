@@ -21,7 +21,7 @@ from research_exclusions import (
 
 MAX_SOURCE_BYTES = 99 * 1024 * 1024
 MAX_KB_FILE_BYTES = 99 * 1024 * 1024
-ANALYSIS_VERSION = 10
+ANALYSIS_VERSION = 11
 MARKERS = ('scripts/', '/scripts/', 'res_mods/', 'mods/')
 PY27_MAGIC = '\x03\xf3\r\n'
 SUCCESS_STATUSES = ('SOURCE_PARSED', 'BYTECODE_DECOMPILED')
