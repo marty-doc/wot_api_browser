@@ -132,3 +132,15 @@ The selected WoT installation is a read-only source. Resource workers may open s
 The client resource inventory is stored as compact JSONL shards. Each shard is rotated before it would exceed 80 MiB (MAX_JSONL_SHARD_BYTES). The client_map_manifest.json file lists every local_maps and virtual_maps part, byte sizes, record counts, and the shard limit. The legacy singular local_map and virtual_map fields point to the first shard for compatibility.
 
 Readers for the logical resource tree and file-type catalog process every listed shard sequentially. Paused scans retain .building shards and the checkpoint lists all parts so a later scan can resume. JSONL rows use compact separators and omit duplicate path/extension fields where the path itself is sufficient. Package members remain separate occurrences when they exist in different PKG archives.
+
+
+## Complete runtime VFS discovery
+
+The runtime VFS scan is independent of the loose project-local Python source scan.
+
+- The scanner first requests the VFS root with `ResMgr.readDirectory('')`. It then walks every discovered directory breadth-first, rather than assuming that the known `scripts`, `gui`, `vehicles`, and other historical roots are the complete namespace.
+- The known root names remain as fallback seeds for client versions where an empty-path root listing is unsupported or incomplete. A failed root probe is retained as a diagnostic; it is not silently reported as a complete root inventory.
+- A scan-version checkpoint invalidates the old fixed-root queue once, so an existing completed VFS checkpoint is rebuilt after this upgrade. Subsequent **Scan** runs resume from the new queue; **Full Scan** rebuilds it.
+- Resource inventory records every path returned by `ResMgr.readDirectory`. Detailed `DataSection` inspection remains a separate, format-aware pass and is not attempted for every arbitrary file.
+- VFS paths ending in `.py`, `.pyc`, `.pyd`, `.dll`, `.so`, or `.dylib` are marked as `module_candidate` with `DISCOVERED_PATH_ONLY` evidence. This is deliberately not the same as a loaded Python module or a proven importable module.
+- Loaded modules continue to be recorded separately from the live `sys.modules` inventory. Static source analysis continues to read only loose `.py` files in the project-local `res` copy. These evidence sources must not be merged into one claim.
