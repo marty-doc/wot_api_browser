@@ -2697,11 +2697,13 @@ class WoTApiBrowser(object):
                 'complete_with_errors' if repl_worker.errors else 'complete')
             try:
                 runtime_environment = getattr(repl_worker, 'runtime_environment', {}) or {}
+                runtime_version_lines = _text(
+                    runtime_environment.get('python_version')).splitlines()
                 phase_details = {'loaded_modules': repl_worker.modules_seen,
                     'deep_inspected_modules': repl_worker.modules_deep_scanned,
                     'vfs_paths': len(repl_worker.vfs_files),
                     'runtime_environment_saved': bool(runtime_environment),
-                    'python_version': _text(runtime_environment.get('python_version')).splitlines()[0][:100],
+                    'python_version': runtime_version_lines[0][:100] if runtime_version_lines else '',
                     'platform': _text(runtime_environment.get('platform')),
                     'errors': repl_worker.errors}
                 if update_research_phase is not None:
