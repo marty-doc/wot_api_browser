@@ -43,8 +43,8 @@ SUPPORTED_TEXT = set([
     '.xml', '.visual', '.gui', '.def', '.mfm', '.fx', '.hlsl', '.vsh', '.psh',
     '.shader', '.json', '.txt', '.ini', '.py'
 ])
-MAX_RESOURCE_BYTES = 128 * 1024 * 1024
-MAX_TEXT_BYTES = 4 * 1024 * 1024
+MAX_RESOURCE_BYTES = 256 * 1024 * 1024
+MAX_TEXT_BYTES = 16 * 1024 * 1024
 MAX_ITEMS_PER_RUN = None
 RESOURCE_PIPELINE_VERSION = 2
 FLUSH_EVERY = 20
