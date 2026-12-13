@@ -6,6 +6,7 @@ from __future__ import print_function
 Python 2.7 compatible. Original game files and PKG archives are never modified.
 """
 
+import filecmp
 import json
 import os
 import shutil
@@ -58,6 +59,152 @@ def _install_replacement(temp_path, target):
     if backup_path and os.path.exists(backup_path):
         os.remove(backup_path)
     return bool(backup_path)
+
+
+class _CopyStopped(Exception):
+    pass
+
+
+def copy_resource_candidate(res_root, row, destination_root,
+                            max_bytes=None, stop_event=None):
+    """Copy one mapped resource into project res and verify it before use."""
+    res_root = os.path.realpath(os.path.abspath(res_root))
+    destination_root = os.path.realpath(os.path.abspath(destination_root))
+    if not os.path.isdir(res_root):
+        raise IOError('Original res folder does not exist: %s' % res_root)
+    if _inside(res_root, destination_root) or _inside(destination_root, res_root):
+        raise ValueError('Destination res folder must be separate from the original game res folder.')
+    source_type = (row.get('source_type') or '').lower()
+    relative = _safe_relative(row.get('virtual_path') or
+                              row.get('member_path') or
+                              row.get('source_path') or '')
+    if source_type == 'package':
+        member = _safe_relative(row.get('member_path') or relative)
+        package_relative = _safe_relative(row.get('package_path') or '')
+        package_path = os.path.realpath(os.path.join(
+            res_root, *package_relative.split('/')))
+        if not _inside(res_root, package_path) or not os.path.isfile(package_path):
+            raise IOError('PKG archive is missing or outside res: ' + package_relative)
+        archive = zipfile.ZipFile(package_path, 'r')
+        try:
+            info = archive.getinfo(member)
+            if info.flag_bits & 1:
+                return {'status': 'skipped_encrypted', 'path': relative,
+                        'size': int(info.file_size), 'bytes': 0}
+            size = int(info.file_size)
+            expected_crc = int(info.CRC) & 0xffffffff
+        except Exception:
+            archive.close()
+            raise
+    else:
+        source_path = os.path.realpath(os.path.join(
+            res_root, *relative.split('/')))
+        if not _inside(res_root, source_path) or not os.path.isfile(source_path):
+            raise IOError('Loose resource is missing or outside res: ' + relative)
+        size = os.path.getsize(source_path)
+        expected_crc = None
+        archive = None
+        info = None
+
+    if max_bytes is not None and size > int(max_bytes):
+        if archive is not None:
+            archive.close()
+        return {'status': 'skipped_size_limit', 'path': relative,
+                'size': size, 'bytes': 0}
+    if stop_event is not None and stop_event.is_set():
+        if archive is not None:
+            archive.close()
+        return {'status': 'stopped', 'path': relative, 'size': size, 'bytes': 0}
+
+    target = os.path.realpath(os.path.join(
+        destination_root, *relative.split('/')))
+    if not _inside(destination_root, target):
+        if archive is not None:
+            archive.close()
+        raise ValueError('Destination path escaped project res: ' + relative)
+    parent = os.path.dirname(target)
+    if not os.path.isdir(parent):
+        os.makedirs(parent)
+
+    if os.path.isfile(target) and os.path.getsize(target) == size:
+        if archive is None:
+            try:
+                if filecmp.cmp(source_path, target, shallow=False):
+                    return {'status': 'skipped_existing', 'path': relative,
+                            'size': size, 'bytes': 0}
+            except Exception:
+                pass
+        else:
+            target_crc = 0
+            with open(target, 'rb') as target_stream:
+                while True:
+                    if stop_event is not None and stop_event.is_set():
+                        archive.close()
+                        return {'status': 'stopped', 'path': relative,
+                                'size': size, 'bytes': 0}
+                    chunk = target_stream.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    target_crc = zlib.crc32(chunk, target_crc)
+            if (target_crc & 0xffffffff) == expected_crc:
+                archive.close()
+                return {'status': 'skipped_existing', 'path': relative,
+                        'size': size, 'bytes': 0}
+
+    descriptor, temp_path = tempfile.mkstemp(
+        prefix='.resource_copy_', dir=parent)
+    os.close(descriptor)
+    copied = 0
+    crc = 0
+    try:
+        output = open(temp_path, 'wb')
+        try:
+            if archive is None:
+                source = open(source_path, 'rb')
+                try:
+                    while True:
+                        if stop_event is not None and stop_event.is_set():
+                            raise _CopyStopped()
+                        chunk = source.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        output.write(chunk)
+                        copied += len(chunk)
+                finally:
+                    source.close()
+            else:
+                source = archive.open(info, 'r')
+                try:
+                    while True:
+                        if stop_event is not None and stop_event.is_set():
+                            raise _CopyStopped()
+                        chunk = source.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        output.write(chunk)
+                        copied += len(chunk)
+                        crc = zlib.crc32(chunk, crc)
+                finally:
+                    source.close()
+            output.flush()
+        finally:
+            output.close()
+        if copied != size:
+            raise IOError('Copied resource size verification failed: ' + relative)
+        if archive is not None and (crc & 0xffffffff) != expected_crc:
+            raise IOError('PKG member failed size/CRC verification: ' + relative)
+        replaced = _install_replacement(temp_path, target)
+        temp_path = None
+        return {'status': 'replaced' if replaced else 'copied',
+                'path': relative, 'size': size, 'bytes': copied}
+    except _CopyStopped:
+        return {'status': 'stopped', 'path': relative,
+                'size': size, 'bytes': copied}
+    finally:
+        if archive is not None:
+            archive.close()
+        if temp_path and os.path.exists(temp_path):
+            os.remove(temp_path)
 
 
 def copy_resource_type(res_root, map_dir, manifest_path, extension,
