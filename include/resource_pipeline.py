@@ -3,9 +3,10 @@ from __future__ import print_function
 
 """Selective, resumable read-only WoT resource extraction and decoding.
 
-The game installation is never modified. Loose files and individual PKG
-members are copied into TEMP, decoded there, and removed only after both the
-decoded artifact and its indexed wotdata record have been saved successfully.
+The game installation is a read-only source. Each selected loose file or PKG
+member is first copied and verified under project-local res/, then staged in
+TEMP for decoding. TEMP copies are removed only after the decoded artifact and
+its indexed wotdata record have been saved successfully.
 Python 2.7 compatible.
 """
 
