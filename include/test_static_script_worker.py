@@ -123,12 +123,12 @@ def run_tests():
             stream.write(source.encode('utf-8'))
         bigworld_path = os.path.join(script_dir, 'BigWorld.py')
         bigworld_source = (
-            'def quit():\\n    return must_not_be_studied()\\n'
-            'def restartGame():\\n    return must_not_be_studied()\\n'
-            'def disconnect():\\n    return must_not_be_studied()\\n'
-            'def resetEntityManager():\\n    return must_not_be_studied()\\n'
-            'def clearAllSpaces():\\n    return must_not_be_studied()\\n'
-            'def player():\\n    return True\\n')
+            'def quit():\n    return must_not_be_studied()\n'
+            'def restartGame():\n    return must_not_be_studied()\n'
+            'def disconnect():\n    return must_not_be_studied()\n'
+            'def resetEntityManager():\n    return must_not_be_studied()\n'
+            'def clearAllSpaces():\n    return must_not_be_studied()\n'
+            'def player():\n    return True\n')
         with open(bigworld_path, 'wb') as stream:
             stream.write(bigworld_source.encode('utf-8'))
 
