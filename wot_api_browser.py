@@ -755,12 +755,14 @@ class LiveScanner(threading.Thread):
         state_path = os.path.join(state_dir, 'scan_state.json')
         completed_paths = []
         pending = list(roots)
+        root_discovery_error = ''
         self._load_runtime_checkpoints()
         try:
             with open(state_path, 'rb') as state_stream:
                 saved_state = json.loads(state_stream.read().decode('utf-8'))
             if int(saved_state.get('version', 0) or 0) < 2:
                 force_full = True
+            root_discovery_error = _text(saved_state.get('root_discovery_error', ''))
             completed_paths = [
                 path for path in saved_state.get('completed', [])
                 if not _is_excluded_vfs_path(path)]
@@ -770,6 +772,7 @@ class LiveScanner(threading.Thread):
             if force_full:
                 completed_paths = []
                 pending = list(roots)
+                root_discovery_error = ''
                 self.vfs_inspected_sections = set()
                 self._write_runtime_checkpoints()
                 self.emit(u'REPL: Full Scan is rebuilding the VFS inventory.')
@@ -828,6 +831,7 @@ class LiveScanner(threading.Thread):
             payload = {'version': 2, 'status': status,
              'completed': completed_paths,
              'pending': pending_checkpoint,
+             'root_discovery_error': root_discovery_error,
              'updated_at': now_string()}
             _atomic_write(state_path, _json_bytes(payload))
 
@@ -930,7 +934,20 @@ class LiveScanner(threading.Thread):
                         inspected_by_parent.setdefault(parent, set()).add(section_path)
 
                 section_errors = any(section.get('error') for section in sections if isinstance(section, dict))
-                if error or section_errors or store_error:
+                if error and not directory:
+                    # Some client builds do not expose readDirectory('') even
+                    # though their known namespaces are readable. Preserve the
+                    # warning, then continue with the fallback roots.
+                    root_discovery_error = _text(error)[:1000]
+                    self.errors += 1
+                    try:
+                        self.error_reporter.save_error(
+                            'VFS_ROOT_DISCOVERY', 'ResMgr.readDirectory("")',
+                            root_discovery_error)
+                    except Exception:
+                        pass
+                    self.emit(u'REPL: VFS root listing unavailable; continuing with known roots: %s' % to_unicode(root_discovery_error[:300]))
+                elif error or section_errors or store_error:
                     failures += 1
                     failed_paths.append(directory)
                 else:
@@ -970,7 +987,10 @@ class LiveScanner(threading.Thread):
         _write_vfs_checkpoint()
         _save_vfs_state(final_status)
         pending_count = len(request_buffer) + max(0, len(pending) - pending_index) + len(failed_paths)
-        self.emit(u'REPL: VFS inventory ended. Directories: %d; pending or failed: %d; errors: %d.' % (completed, pending_count, failures))
+        self.emit(u'REPL: VFS inventory ended. Directories: %d; pending or failed: %d; errors: %d.%s' % (
+            completed, pending_count, failures,
+            u' Root listing unavailable; known-root fallback was used.'
+            if root_discovery_error else u''))
 
     def run(self):
         started = time.time()
