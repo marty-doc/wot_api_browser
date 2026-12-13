@@ -618,7 +618,7 @@ def _persist_record(base, record):
 
 def scan_static_scripts(res_root, output_root, progress_callback=None,
                         stop_event=None, full_scan=False, temp_root=None):
-    """Analyze only .py files beneath project-local res/; never execute them."""
+    """Analyze .py/.pyc files and .pkg Python members beneath project-local res/."""
     res_root = os.path.realpath(os.path.abspath(res_root))
     if not os.path.isdir(res_root):
         raise IOError('Selected project res folder does not exist: ' + res_root)
@@ -846,7 +846,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         'note': ('Loose .py and .pyc files beneath project-local res/ are analyzed; '
                  'Python source and Python 2.7 bytecode members inside .pkg ZIP '
                  'archives are also indexed. .wotmod, mods/, res_mods/ and all '
-                 'non-Python resources are excluded from static AST research.')}
+                 'non-Python resources are excluded from static AST research; package members rooted at mods/ or res_mods/ are excluded.')}
     _atomic(os.path.join(root, 'manifest.json'), json.dumps(
         _json_safe(manifest), ensure_ascii=True, sort_keys=True, indent=2).encode('utf-8'))
     return manifest
