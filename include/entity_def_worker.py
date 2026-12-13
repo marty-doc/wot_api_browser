@@ -4,6 +4,8 @@ from __future__ import print_function
 import os
 import xml.etree.ElementTree as ET
 
+ENTITY_DEF_PARSER_VERSION = 2
+
 try:
     _UNICODE = unicode
 except NameError:
@@ -110,6 +112,7 @@ def analyze_entity_definition(xml_text, source_path=''):
     """Extract exact .def declarations; unknown fields remain visible in source text."""
     result = {
         'contract_type': 'entity_definition',
+        'parser_version': ENTITY_DEF_PARSER_VERSION,
         'source_path': _text(source_path),
         'entity_name': '',
         'parse_status': 'unparsed',
@@ -221,6 +224,7 @@ def analyze_entities_registry(xml_text, source_path=''):
     """Inventory entities.xml nodes and mappings without assuming unknown semantics."""
     result = {
         'contract_type': 'entity_registry',
+        'parser_version': ENTITY_DEF_PARSER_VERSION,
         'source_path': _text(source_path),
         'parse_status': 'unparsed',
         'root_tag': '',
