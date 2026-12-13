@@ -1624,6 +1624,7 @@ class WoTApiBrowser(object):
             export_state = tk.NORMAL if self.client_map_valid and not self.resource_export_active and not self.client_map_active and not self.scan_active else tk.DISABLED
             self.export_scripts_button.configure(state=export_state)
         enabled = (not self.scan_active and not self.client_map_active and
+                   not self.resource_export_active and
                    self.wotdata_ready and self.wotdata_store is not None)
         state = tk.NORMAL if enabled else tk.DISABLED
         if hasattr(self, 'scan_button'):
@@ -1659,7 +1660,7 @@ class WoTApiBrowser(object):
             self.status_var.set(u'Game res source saved. Run Scan res, then export .py scripts into the project res folder.')
 
     def start_client_map_scan(self):
-        if self.client_map_active:
+        if self.client_map_active or self.resource_export_active:
             return
         if scan_client is None or build_file_type_catalog is None or build_resource_tree is None:
             tkMessageBox.showerror(APP_TITLE,
@@ -2531,7 +2532,8 @@ class WoTApiBrowser(object):
             self.root.after(100, self.process_queue)
 
     def on_close(self):
-        if self.scan_active or self.package_scan_active or self.client_map_active:
+        if (self.scan_active or self.package_scan_active or
+                self.client_map_active or self.resource_export_active):
             if not tkMessageBox.askyesno(APP_TITLE, u'Scanning or package indexing is still running.\nWait for the current background operation to finish and close the application?'):
                 return
             if self.scan_active:
@@ -2547,7 +2549,8 @@ class WoTApiBrowser(object):
     def check_shutdown(self):
         scan_running = ((self.scan_thread and self.scan_thread.is_alive()) or
                         (self.package_scan_thread and self.package_scan_thread.is_alive()) or
-                        (self.client_map_thread and self.client_map_thread.is_alive()))
+                        (self.client_map_thread and self.client_map_thread.is_alive()) or
+                        (self.resource_export_thread and self.resource_export_thread.is_alive()))
         if scan_running:
             self.root.after(200, self.check_shutdown)
             return
