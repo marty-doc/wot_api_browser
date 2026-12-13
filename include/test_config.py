@@ -60,6 +60,10 @@ def run():
     assert 'sys.modules.get("ResMgr")' in vfs_script
     assert '_forbidden_objects' in module_script
     assert 'clearAllSpaces' in module_script
+    for forbidden_call in ('BigWorld.quit(', 'BigWorld.restartGame(',
+                           'BigWorld.disconnect(', 'BigWorld.resetEntityManager(',
+                           'BigWorld.clearAllSpaces('):
+        assert forbidden_call not in module_script
 
     print('PASS: config.json limits and REPL protocol match the implementation')
 
