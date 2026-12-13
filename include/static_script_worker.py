@@ -643,18 +643,13 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
     candidates = []
     package_errors = []
     for current, dirs, names in os.walk(res_root):
-        relative_dir = os.path.relpath(current, res_root).replace(chr(92), '/')
         dirs[:] = [name for name in dirs
-                   if not os.path.islink(os.path.join(current, name))
-                   and not (relative_dir == '.' and
-                            name.lower() in ('mods', 'res_mods'))]
+                   if not os.path.islink(os.path.join(current, name))]
         for filename in names:
             path = os.path.join(current, filename)
             if os.path.islink(path):
                 continue
             relative = os.path.relpath(path, res_root).replace(chr(92), '/')
-            if is_excluded_vfs_path(relative):
-                continue
             if _candidate(relative):
                 candidates.append(('loose', relative, path, ''))
             elif filename.lower().endswith('.pkg'):
