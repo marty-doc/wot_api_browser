@@ -2261,7 +2261,7 @@ class WoTApiBrowser(object):
             return
         if mode == 'full':
             if not tkMessageBox.askyesno(APP_TITLE,
-                    u'Full Scan will re-analyze every .py/.pyc source and Python member of .pkg archives under the project-local wot_api_browser\\res folder, then perform detailed read-only REPL research. Existing knowledge is merged; records are not deleted. Continue?'):
+                    u'Full Scan will re-analyze every .py/.pyc source and Python member of .pkg archives under the project-local wot_api_browser\\res folder, then perform detailed read-only REPL research and process every supported resource from a current Scan res map. Existing knowledge is merged; records are not deleted. Continue?'):
                 return
         try:
             self.settings.host = self.host_var.get().strip()
