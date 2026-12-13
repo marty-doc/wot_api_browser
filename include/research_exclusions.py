@@ -27,7 +27,7 @@ def is_excluded_vfs_path(path):
         value = ''
     value = value.replace('\\', '/').strip('/')
     parts = [part.lower() for part in value.split('/') if part and part != '.']
-    return bool(parts and parts[0] in EXCLUDED_CLIENT_ROOTS)
+    return bool(parts and (parts[0] in EXCLUDED_CLIENT_ROOTS or '..' in parts))
 
 
 def is_forbidden_bigworld_target(target):
