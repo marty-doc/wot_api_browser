@@ -1614,7 +1614,7 @@ class WoTApiBrowser(object):
         scan_state = (tk.NORMAL if res_valid and not self.client_map_active and
                       not self.resource_export_active and not self.scan_active else tk.DISABLED)
         view_state = (tk.NORMAL if self.client_map_valid and
-                      not self.client_map_active and not self.scan_active
+                      not self.client_map_active and not self.resource_export_active and not self.scan_active
                       else tk.DISABLED)
         if hasattr(self, 'pkg_scan_button'):
             self.pkg_scan_button.configure(state=scan_state)
@@ -2543,7 +2543,7 @@ class WoTApiBrowser(object):
     def on_close(self):
         if (self.scan_active or self.package_scan_active or
                 self.client_map_active or self.resource_export_active):
-            if not tkMessageBox.askyesno(APP_TITLE, u'Scanning or package indexing is still running.\nWait for the current background operation to finish and close the application?'):
+            if not tkMessageBox.askyesno(APP_TITLE, u'Scanning, package indexing or resource export is still running.\nWait for the current background operation to finish and close the application?'):
                 return
             if self.scan_active:
                 self.stop_event.set()
