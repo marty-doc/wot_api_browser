@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Compile all project Python sources
-        run: python -m compileall -q wot_api_browser.py include
+        run: python -m compileall -q wot_api_browser.py reset_knowledge_base.py include
       - name: Run worker and storage tests
         working-directory: include
         run: |
