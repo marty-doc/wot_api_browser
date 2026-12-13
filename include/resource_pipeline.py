@@ -42,8 +42,22 @@ SUPPORTED_TEXT = set([
     '.xml', '.visual', '.gui', '.def', '.mfm', '.fx', '.hlsl', '.vsh', '.psh',
     '.shader', '.json', '.txt', '.ini'
 ])
-MAX_RESOURCE_BYTES = 256 * 1024 * 1024
-MAX_TEXT_BYTES = 16 * 1024 * 1024
+def _configured_limit(key, default):
+    try:
+        config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   'config.json')
+        with open(config_path, 'rb') as stream:
+            config = json.loads(stream.read().decode('utf-8'))
+        value = int(config.get('research', {}).get(key, default))
+        return value if value > 0 else default
+    except Exception:
+        return default
+
+
+MAX_RESOURCE_BYTES = _configured_limit(
+    'max_resource_bytes', 256 * 1024 * 1024)
+MAX_TEXT_BYTES = _configured_limit(
+    'max_text_resource_bytes', 16 * 1024 * 1024)
 MAX_ITEMS_PER_RUN = None
 RESOURCE_PIPELINE_VERSION = 3
 FLUSH_EVERY = 20
