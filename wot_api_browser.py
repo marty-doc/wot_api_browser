@@ -1612,7 +1612,7 @@ class WoTApiBrowser(object):
         self.client_map_valid = self._client_map_matches_selected_root()
         res_valid = self._is_valid_res_root(self.res_root_var.get())
         scan_state = (tk.NORMAL if res_valid and not self.client_map_active and
-                      not self.scan_active else tk.DISABLED)
+                      not self.resource_export_active and not self.scan_active else tk.DISABLED)
         view_state = (tk.NORMAL if self.client_map_valid and
                       not self.client_map_active and not self.scan_active
                       else tk.DISABLED)
@@ -2230,6 +2230,15 @@ class WoTApiBrowser(object):
         if not os.path.isdir(RES_DIR):
             tkMessageBox.showerror(APP_TITLE,
                 u'Research source folder is missing: %s\\nExpected the project folder wot_api_browser\\res.' % RES_DIR)
+            return
+        python_sources = 0
+        for current, _dirs, names in os.walk(RES_DIR):
+            python_sources += sum(1 for name in names if name.lower().endswith('.py'))
+        if not python_sources:
+            tkMessageBox.showwarning(
+                APP_TITLE,
+                u'No .py scripts were found in the project-local wot_api_browser\\res folder. '
+                u'Select the original Game res folder, run Scan res, then click Export .py to project res.')
             return
         if scan_static_scripts is None:
             tkMessageBox.showerror(APP_TITLE,
