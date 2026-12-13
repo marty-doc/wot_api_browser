@@ -55,7 +55,7 @@ GUIDANCE = {
         'Do not enumerate or persist live account, player, authentication, session, or other personal values.',
         'Use a narrowly reviewed allowlist for harmless probes; record every invoked probe and its result.',
         'Keep REPL requests sequential over the existing persistent TCP session.',
-        'Never generate or send a REPL expression that invokes BigWorld.quit, BigWorld.restartGame, BigWorld.disconnect, BigWorld.resetEntityManager, or BigWorld.clearAllSpaces.'
+        'Never generate or send a REPL expression that invokes BigWorld.quit, BigWorld.restartGame, BigWorld.disconnect, BigWorld.resetEntityManager, or BigWorld.clearAllSpaces.',
         'Stop or checkpoint on timeout, disconnect, malformed response, or resource limit; do not restart or alter the game client.'
     ],
     'discovery_method': [
@@ -70,7 +70,7 @@ GUIDANCE = {
         'Before decoding a resource, identify the engine subsystem and API evidence that appears to own or consume its type.',
         'Use runtime API findings to guide safe inspection choices, but do not assume an API name proves a file format.',
         'Map resource extensions, virtual paths, package membership, neighboring files, references, and likely consumers.',
-        'Completely exclude the client-root VFS directories mods/ and res_mods/ and all descendants from directory discovery, package indexing, local maps, resource classification, decoding, and knowledge output.'
+        'Completely exclude the client-root VFS directories mods/ and res_mods/ and all descendants from directory discovery, package indexing, local maps, resource classification, decoding, and knowledge output.',
         'Treat related files as a resource family; preserve their paths and package provenance.',
         'Prefer format identification and structural inspection before attempting decoding.',
         'Use a decoder only when its format assumptions are supported by evidence or clearly marked experimental.',
