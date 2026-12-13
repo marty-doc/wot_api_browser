@@ -22,13 +22,17 @@ A read-only research browser for exploring the World of Tanks client, its BigWor
 
 Before using updated source files, run `build_wot_api_browser.bat` with the same Python 2.7 interpreter. The build compiles the browser and runs the repository's self-tests.
 
-## Research layers
+## Ordered research layers
 
-1. **Static Python research** — loose `.py` and `.pyc` files plus Python members inside `.pkg` archives in project-local `res/`. Source is never imported or executed; supported bytecode is decompiled from TEMP copies.
-2. **Runtime API research** — already-loaded `sys.modules`, module/class dictionaries, signatures, docstrings, inheritance and references. Unloaded modules are not imported automatically.
-3. **VFS research** — dynamically discovers the virtual root when supported, recursively enumerates reachable namespaces, and also checks known roots as fallback.
-4. **Resource research** — when a current **Scan res** map exists, Full Scan automatically processes all supported loose resources and PKG members across every map shard. Supported families include text/DataSection resources, compiled XML, DDS, models, visual-processed and primitives-processed data. Python source and bytecode remain in the filtered static-analysis layer.
-5. **Knowledge validation** — stores JSON/Markdown/JSONL artifacts, checkpoints, provenance, errors, unresolved questions and coverage status.
+1. **Runtime baseline** — Python 2.7 version/platform, executable/build context, `sys.path`, built-ins and already-loaded `sys.modules`.
+2. **Native engine** — BigWorld, ResMgr, Math, GUI/Scaleform/Gameface, Physics, input/audio and Wargaming/Lesta extensions. Inspect metadata before considering any callable.
+3. **VFS topology** — discover roots, directories, files, package membership, path provenance and resource families.
+4. **Python implementation** — analyze the exported project-local `res/scripts/` tree first, then the rest of project-local `res/` and Python members in `.pkg`. Source is never imported or executed; supported bytecode is decompiled from TEMP copies. Identical loose/PKG copies of the same logical path are analyzed once.
+5. **Network contracts and resources** — inspect `.def`/`entities.xml`, DataSection/XML, vehicle data, maps, models, `visual_processed`, `primitives_processed`, DDS, GUI, audio and other supported formats.
+6. **Cross-layer references** — connect source imports/calls, runtime relationships, entity contracts and resource consumers without duplicating canonical artifacts.
+7. **Signatures and diagnostics** — Python code metadata, native docstrings, reviewed read-only TypeError probes, redacted tracebacks, documentation and coverage gaps.
+
+State-specific login/hangar/battle/replay observations remain separate follow-up work. The browser never enters battle or changes the game state for research.
 
 ## Mandatory exclusions and safety
 
@@ -62,7 +66,7 @@ Traceback values and live player/account/session data are redacted.
 
 The knowledge base lives under `wotdata/`. Module records are stored as individual JSON and Markdown artifacts; large collections can use JSONL shards. Runtime and static findings retain separate evidence provenance. Unknowns and failures are recorded rather than silently treated as absence.
 
-See [include/README.md](include/README.md) for detailed architecture, scan semantics, storage layout, resource maps, worker responsibilities, and build instructions.
+For a clean new baseline, stop the browser and run `python reset_knowledge_base.py`, then type `RESET`. It removes generated knowledge and scan checkpoints while preserving `_system/config`, logs and the existing `client_maps`; it does not touch project `res/` or the installed client. Full Scan itself never deletes knowledge. See [include/README.md](include/README.md) for details.
 
 ## Scope note
 
