@@ -95,6 +95,8 @@ def run_tests():
             'import os\n'
             'import BigWorld as BW\n'
             'BW.quit()\n'
+            'quit_alias = BW.quit\n'
+            'quit_alias()\n'
             'from BigWorld import disconnect as disconnect_client\n'
             'disconnect_client()\n'
             'class Unrelated(object):\n'
@@ -196,6 +198,7 @@ def run_tests():
         _assert(source_record.get('control_flow'), 'Control-flow metadata missing')
         forbidden_text = json.dumps(source_record, sort_keys=True).lower()
         _assert('bigworld.quit' not in forbidden_text and
+                'quit_alias' not in forbidden_text and
                 'disconnect_client' not in forbidden_text,
                 'Forbidden BigWorld APIs and their aliases must be omitted from static findings')
         flow_kinds = [item.get('kind') for item in source_record.get('control_flow', [])]
