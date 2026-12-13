@@ -50,10 +50,16 @@ def _direct_fields(node):
             for sub in list(child):
                 nested.append({'name': _tag(sub), 'value': _node_value(sub),
                                'attributes': dict(getattr(sub, 'attrib', {}) or {})})
-            result[name] = {'value': value, 'children': nested,
-                            'attributes': dict(getattr(child, 'attrib', {}) or {})}
+            field_value = {'value': value, 'children': nested,
+                           'attributes': dict(getattr(child, 'attrib', {}) or {})}
         else:
-            result[name] = value
+            field_value = value
+        if name in result:
+            if not isinstance(result[name], list):
+                result[name] = [result[name]]
+            result[name].append(field_value)
+        else:
+            result[name] = field_value
     return result
 
 
@@ -207,10 +213,9 @@ def analyze_entities_registry(xml_text, source_path=''):
         result['tag_counts'][name] = result['tag_counts'].get(name, 0) + 1
         attrs = dict(getattr(node, 'attrib', {}) or {})
         value = _node_value(node)
-        if attrs or value:
-            result['entries'].append({
-                'path': path, 'tag': name, 'value': value,
-                'attributes': attrs})
+        result['entries'].append({
+            'path': path, 'tag': name, 'value': value,
+            'attributes': attrs, 'child_count': len(list(node))})
         children = list(node)
         for child in reversed(children):
             stack.append((child, path))
