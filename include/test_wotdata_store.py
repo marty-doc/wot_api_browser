@@ -218,6 +218,58 @@ def run():
             for filename in files:
                 assert filename.endswith('.json') or filename.endswith('.md') or filename.endswith('.jsonl'), filename
                 assert os.path.getsize(os.path.join(current, filename)) < 99 * 1024 * 1024
+        # Runtime module inventory is a snapshot: modules absent from the
+        # current sys.modules list (including old custom mods) must disappear.
+        store.save_loaded_modules([
+            {'name': 'old_custom_mod', 'path': 'C:/WoT/res_mods/old_custom_mod.py',
+             'game': True},
+            {'name': 'BigWorld', 'path': 'C:/WoT/res/scripts/BigWorld.py',
+             'game': True}
+        ])
+        store.save_loaded_modules([
+            {'name': 'BigWorld', 'path': 'C:/WoT/res/scripts/BigWorld.py',
+             'game': True}
+        ])
+        runtime_modules_path = store._paths('runtime.modules')[1]
+        runtime_modules = _read(runtime_modules_path)
+        assert not any(row.get('name') == 'old_custom_mod'
+                       for row in runtime_modules.get('symbols', []))
+
+        # Forbidden BigWorld lifecycle/reset APIs are never persisted.
+        store.save_runtime_module({
+            'module': 'BigWorld', 'path': 'REPL', 'truncated': False,
+            'objects': [
+                {'qualified_name': 'BigWorld.quit', 'name': 'quit',
+                 'kind': 'function', 'module': 'BigWorld'},
+                {'qualified_name': 'BigWorld.player', 'name': 'player',
+                 'kind': 'function', 'module': 'BigWorld'}
+            ],
+            'relationships': [
+                {'source_name': 'BigWorld', 'target_name': 'BigWorld.quit',
+                 'relation_type': 'REFERENCES'}
+            ]
+        })
+        bigworld_path = store._paths('BigWorld')[1]
+        bigworld_data = _read(bigworld_path)
+        assert not any(row.get('qualified_name') == 'BigWorld.quit'
+                       for row in bigworld_data.get('symbols', []))
+        assert any(row.get('qualified_name') == 'BigWorld.player'
+                   for row in bigworld_data.get('symbols', []))
+
+        # Only client-root mods/res_mods are excluded; nested stock paths remain.
+        store.save_resource_batch('scripts', [
+            {'name': 'custom.py', 'path': 'mods/custom.py',
+             'kind': 'file', 'extension': '.py'},
+            {'name': 'stock_mod.py',
+             'path': 'scripts/client/gui/mods/stock_mod.py',
+             'kind': 'file', 'extension': '.py'}
+        ], [])
+        resmgr = _read(resmgr_path)
+        assert not any(row.get('path') == 'mods/custom.py'
+                       for row in resmgr.get('resources', []))
+        assert any(row.get('path') == 'scripts/client/gui/mods/stock_mod.py'
+                   for row in resmgr.get('resources', []))
+
         print('PASS: JSON/Markdown/JSONL store, merge, evidence, diagnostics and 99 MiB policy')
     finally:
         shutil.rmtree(root, ignore_errors=True)
