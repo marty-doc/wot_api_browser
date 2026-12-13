@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 5
+GUIDANCE_VERSION = 6
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -32,7 +32,8 @@ GUIDANCE = {
         'When evidence is missing, write UNKNOWN or UNAVAILABLE and state what prevented verification.',
         'Do not infer absence from sys.modules alone; a native engine API may be exposed lazily or through C/C++ bindings.',
         'A sys.modules key whose value is None is an import placeholder, not a loaded module; count it diagnostically but exclude it from deep inspection.',
-        'If a module disappears between inventory and inspection, record a bounded diagnostic and do not classify its API as absent.'
+        'If a module disappears between inventory and inspection, record a bounded diagnostic and do not classify its API as absent.',
+        'Never research, document, introspect, recommend, or invoke BigWorld.quit, BigWorld.restartGame, BigWorld.disconnect, BigWorld.resetEntityManager, or BigWorld.clearAllSpaces; filter these names from static and runtime API results.'
     ],
     'static_source_method': [
         'Recursively inspect loose .py source files only beneath project-local wot_api_browser/res, including files outside scripts/ and mods/ named folders.',
@@ -40,11 +41,13 @@ GUIDANCE = {
         'Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors.',
         'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Only loose .py files in project-local res/ are in scope; do not scan .pyc, archives or other resource types in this stage.',
         'Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.',
-        'Full Scan re-analyzes all project-local .py candidates; Scan uses source hashes and checkpoints to resume unfinished work.'
+        'Full Scan re-analyzes all project-local .py candidates; Scan uses source hashes and checkpoints to resume unfinished work.',
+        'Do not create static symbols, call records, attribute records, or runtime API records for the forbidden BigWorld lifecycle/reset functions.'
     ],
     'safe_probe_allowlist': [
         'BigWorld.player() may be called only as an explicitly reviewed read-only probe to identify the returned object type and non-sensitive attribute names; never persist live values.',
-        'Do not call any other discovered engine function unless a separate probe has been reviewed, justified, bounded, and recorded.'
+        'Do not call any other discovered engine function unless a separate probe has been reviewed, justified, bounded, and recorded.',
+        'The following BigWorld functions are permanently excluded from research and execution: quit, restartGame, disconnect, resetEntityManager, clearAllSpaces.'
     ],
     'runtime_safety': [
         'Default to read-only introspection.',
@@ -52,6 +55,7 @@ GUIDANCE = {
         'Do not enumerate or persist live account, player, authentication, session, or other personal values.',
         'Use a narrowly reviewed allowlist for harmless probes; record every invoked probe and its result.',
         'Keep REPL requests sequential over the existing persistent TCP session.',
+        'Never generate or send a REPL expression that invokes BigWorld.quit, BigWorld.restartGame, BigWorld.disconnect, BigWorld.resetEntityManager, or BigWorld.clearAllSpaces.'
         'Stop or checkpoint on timeout, disconnect, malformed response, or resource limit; do not restart or alter the game client.'
     ],
     'discovery_method': [
@@ -66,6 +70,7 @@ GUIDANCE = {
         'Before decoding a resource, identify the engine subsystem and API evidence that appears to own or consume its type.',
         'Use runtime API findings to guide safe inspection choices, but do not assume an API name proves a file format.',
         'Map resource extensions, virtual paths, package membership, neighboring files, references, and likely consumers.',
+        'Completely exclude the client-root VFS directories mods/ and res_mods/ and all descendants from directory discovery, package indexing, local maps, resource classification, decoding, and knowledge output.'
         'Treat related files as a resource family; preserve their paths and package provenance.',
         'Prefer format identification and structural inspection before attempting decoding.',
         'Use a decoder only when its format assumptions are supported by evidence or clearly marked experimental.',
