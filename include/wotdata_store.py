@@ -967,5 +967,11 @@ class WotDataStore(object):
                     'source': {'type': 'ResMgr.readDirectory', 'directory': _u(directory)}})
             data['status'] = 'partial' if (error or unresolved) else 'runtime_inspected'
             data['last_researched_utc'] = stamp
-            data['summary'] = 'VFS inventory contains %d unique resource paths.' % len(data['resources'])
+            module_candidate_count = sum(
+                1 for resource in data.get('resources', [])
+                if isinstance(resource, dict) and resource.get('module_candidate'))
+            data['summary'] = (
+                'VFS inventory contains %d unique resource paths, including '
+                '%d script/native module candidates.' % (
+                    len(data['resources']), module_candidate_count))
             return self._save(name, data, update_index)
