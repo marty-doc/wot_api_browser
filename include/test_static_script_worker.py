@@ -40,6 +40,8 @@ def run_tests():
                 'The client-root res_mods namespace must be excluded case-insensitively')
         _assert(is_excluded_vfs_path('.\\\\mods\\\\custom\\\\file.py'),
                 'Windows and dot-prefixed client-root mod paths must be excluded')
+        _assert(is_excluded_vfs_path('../mods/custom/file.py'),
+                'Parent-traversal paths must be rejected before indexing')
         _assert(not is_excluded_vfs_path('scripts/client/gui/mods/file.py'),
                 'A nested stock scripts/client/gui/mods path must remain in scope')
 
