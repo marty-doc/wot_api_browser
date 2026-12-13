@@ -21,7 +21,7 @@ class SignatureProbeTests(unittest.TestCase):
     def test_boost_python_overload_error(self):
         result = parse_typeerror_signature(
             'BigWorld.example', 'TypeError',
-            'Python argument types in\\n    example(str)\\ndid not match C++ signature:\\n    example(int value)')
+            'Python argument types in\n    example(str)\ndid not match C++ signature:\n    example(int value)')
         self.assertEqual(result['classification'], 'BOOST_PYTHON_OVERLOAD_MISMATCH')
         self.assertTrue(result['signature_candidates'])
 
@@ -40,17 +40,17 @@ class SignatureProbeTests(unittest.TestCase):
         result = parse_typeerror_signature(
             'ResMgr.isFile', 'TypeError',
             'isFile() takes exactly 1 argument (0 given)',
-            'Traceback (most recent call last):\\n  File "probe.py", line 12, in run\\nTypeError: isFile() takes exactly 1 argument (0 given)')
+            'Traceback (most recent call last):\n  File "probe.py", line 12, in run\nTypeError: isFile() takes exactly 1 argument (0 given)')
         self.assertEqual(result['classification'], 'EXACT_ARGUMENT_COUNT')
         self.assertEqual(result['parser_version'], 3)
         self.assertEqual(result['required_argument_count'], 1)
         self.assertEqual(result['traceback_frames'][0]['function'], 'run')
 
     def test_boost_python_overload_candidates(self):
-        message = ('Python argument types in\\n'
-                   '    ResMgr.isFile()\\n'
-                   'did not match C++ signature:\\n'
-                   '    isFile(char const*)\\n'
+        message = ('Python argument types in\n'
+                   '    ResMgr.isFile()\n'
+                   'did not match C++ signature:\n'
+                   '    isFile(char const*)\n'
                    '    isFile(wchar_t const*)')
         result = parse_typeerror_signature(
             'ResMgr.isFile', 'TypeError', message)
