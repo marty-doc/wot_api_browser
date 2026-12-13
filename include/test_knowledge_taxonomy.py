@@ -69,6 +69,9 @@ class KnowledgeTaxonomyTests(unittest.TestCase):
         self.assertTrue(store.register_static_manifest({
             'complete': True, 'counts': {'candidates': 2, 'deduplicated_sources': 1}
         }))
+        self.assertFalse(store.register_static_manifest({
+            'complete': True, 'counts': {'candidates': 2, 'deduplicated_sources': 1}
+        }))
         topic = os.path.join(self.root, '03_python_scripts', '04_gui')
         with open(os.path.join(topic, 'records.0001.jsonl'), 'rb') as stream:
             rows = [json.loads(line.decode('utf-8')) for line in stream]
