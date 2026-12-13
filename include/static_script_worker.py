@@ -631,6 +631,17 @@ def _persist_record(base, record):
                 pass
 
 
+def _excluded_static_key(key):
+    value = _text(key)
+    if value.startswith('loose||'):
+        relative = value.split('||', 1)[1]
+    elif value.startswith('package|'):
+        relative = value.rsplit('|', 1)[-1]
+    else:
+        relative = value
+    return is_excluded_vfs_path(relative)
+
+
 def scan_static_scripts(res_root, output_root, progress_callback=None,
                         stop_event=None, full_scan=False, temp_root=None):
     """Analyze .py/.pyc files and .pkg Python members beneath project-local res/."""
@@ -652,16 +663,37 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         with open(checkpoint, 'rb') as stream: state = json.loads(stream.read().decode('utf-8'))
     except Exception: state = {'schema_version': 1, 'files': {}}
     previous = state.get('files', {})
+    retained_previous = {}
+    for old_key, old_value in previous.items():
+        if _excluded_static_key(old_key):
+            old_record_id = old_value.get('record_id') if isinstance(old_value, dict) else ''
+            if not old_record_id:
+                old_record_id = _sha(_text(old_key).encode('utf-8', 'replace'))
+            for old_extension in ('.json', '.md'):
+                old_record_path = os.path.join(files_root, old_record_id + old_extension)
+                try:
+                    if os.path.isfile(old_record_path):
+                        os.remove(old_record_path)
+                except Exception:
+                    pass
+        else:
+            retained_previous[old_key] = old_value
+    previous = retained_previous
     candidates = []
     package_errors = []
     for current, dirs, names in os.walk(res_root):
+        relative_dir = os.path.relpath(current, res_root).replace(chr(92), '/')
         dirs[:] = [name for name in dirs
-                   if not os.path.islink(os.path.join(current, name))]
+                   if not os.path.islink(os.path.join(current, name))
+                   and not (relative_dir == '.' and
+                            name.lower() in ('mods', 'res_mods'))]
         for filename in names:
             path = os.path.join(current, filename)
             if os.path.islink(path):
                 continue
             relative = os.path.relpath(path, res_root).replace(chr(92), '/')
+            if is_excluded_vfs_path(relative):
+                continue
             if _candidate(relative):
                 candidates.append(('loose', relative, path, ''))
             elif filename.lower().endswith('.pkg'):
