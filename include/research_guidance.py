@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 6
+GUIDANCE_VERSION = 7
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -22,8 +22,8 @@ GUIDANCE = {
     ),
     'evidence_rules': [
         'Separate static source findings, runtime REPL observations, documentation, and hypotheses.',
-        'Complete recursive static analysis of .py files in project-local wot_api_browser/res before starting runtime REPL research.',
-        'Full Scan re-analyzes all project-local res .py files and merges results without deleting prior knowledge.',
+        'Complete recursive static analysis of loose .py/.pyc files and Python members of .pkg archives in project-local wot_api_browser/res before starting runtime REPL research.',
+        'Full Scan re-analyzes all project-local res Python source/bytecode candidates and .pkg archive members, merging results without deleting prior knowledge.',
         'Scan resumes static and runtime research from their persisted checkpoints.',
         'Knowledge files may be .md, .json, or .jsonl; every individual file must remain at or below 99 MiB.',
         'Never promote a hypothesis or a name-only discovery to a verified behavior claim.',
@@ -36,12 +36,12 @@ GUIDANCE = {
         'Never research, document, introspect, recommend, or invoke BigWorld.quit, BigWorld.restartGame, BigWorld.disconnect, BigWorld.resetEntityManager, or BigWorld.clearAllSpaces; filter these names from static and runtime API results.'
     ],
     'static_source_method': [
-        'Recursively inspect loose .py source files only beneath project-local wot_api_browser/res, including files outside scripts/ and mods/ named folders.',
-        'Parse source without importing or executing client modules. Exclude .pyc, archives and every non-.py resource from this static stage.',
+        'Recursively inspect loose .py/.pyc files and Python members of .pkg archives only beneath project-local wot_api_browser/res, including files outside scripts/ named folders.',
+        'Parse source without importing or executing client modules. Decompile supported Python 2.7 .pyc files in TEMP only; inspect .py/.pyc members of .pkg archives read-only.',
         'Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors.',
-        'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Only loose .py files in project-local res/ are in scope; do not scan .pyc, archives or other resource types in this stage.',
+        'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Scan only loose .py/.pyc and Python members of .pkg archives; do not execute them.',
         'Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.',
-        'Full Scan re-analyzes all project-local .py candidates; Scan uses source hashes and checkpoints to resume unfinished work.',
+        'Full Scan re-analyzes all project-local Python candidates and .pkg members; Scan uses source hashes and checkpoints to resume unfinished work.',
         'Do not create static symbols, call records, attribute records, or runtime API records for the forbidden BigWorld lifecycle/reset functions.'
     ],
     'safe_probe_allowlist': [
@@ -59,18 +59,18 @@ GUIDANCE = {
         'Stop or checkpoint on timeout, disconnect, malformed response, or resource limit; do not restart or alter the game client.'
     ],
     'discovery_method': [
-        'Inventory Python builtins, runtime modules, types, exceptions, and loaded module namespaces.',
+        'Inventory only already-loaded Python builtins, runtime modules, types, exceptions, and module namespaces; do not import unloaded modules during discovery.',
         'Inspect module dictionaries and class dictionaries without evaluating arbitrary attributes.',
         'Record callable metadata, documentation strings, signatures when safely available, class bases, and declared members.',
         'Inventory known BigWorld and engine subsystem modules separately from general Python runtime modules.',
-        'Track expected core module availability as loaded, importable only after explicit safe review, unavailable, or unknown.',
+        'Track expected core module availability as loaded, not loaded at scan, unavailable, or unknown; do not import modules to test availability.',
         'Expand discovery from observed module references, inheritance, imports, callbacks, and subsystem relationships.'
     ],
     'resource_research_method': [
         'Before decoding a resource, identify the engine subsystem and API evidence that appears to own or consume its type.',
         'Use runtime API findings to guide safe inspection choices, but do not assume an API name proves a file format.',
-        'Map resource extensions, virtual paths, package membership, neighboring files, references, and likely consumers.',
-        'Completely exclude the client-root VFS directories mods/ and res_mods/ and all descendants from directory discovery, package indexing, local maps, resource classification, decoding, and knowledge output.',
+        'Discover the VFS root dynamically, recursively enumerate every reachable namespace, and retain known roots as fallback coverage; map extensions, virtual paths, package membership, neighboring files, references, and likely consumers.',
+        'Completely exclude the client-root VFS directories mods/ and res_mods/ and all descendants from directory discovery, package indexing, local maps, runtime module inventory, resource classification, decoding, and knowledge output.',
         'Treat related files as a resource family; preserve their paths and package provenance.',
         'Prefer format identification and structural inspection before attempting decoding.',
         'Use a decoder only when its format assumptions are supported by evidence or clearly marked experimental.',
