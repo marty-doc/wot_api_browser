@@ -35,7 +35,7 @@ Before using updated source files, run `build_wot_api_browser.bat` with the same
 - The client-root `mods/` and `res_mods/` trees, including all descendants, are excluded from VFS discovery, local resource maps, PKG member indexing, static Python analysis, runtime module inventory and persisted resource records. Stock nested paths such as `scripts/client/gui/mods/` remain in scope.
 - Never research, document, recommend, introspect or invoke `BigWorld.quit()`, `BigWorld.restartGame()`, `BigWorld.disconnect()`, `BigWorld.resetEntityManager()` or `BigWorld.clearAllSpaces()`. Static analysis filters their definitions, imports, aliases and call sites; runtime discovery filters direct entries and aliases by object identity.
 - Do not import unloaded game modules, call arbitrary discovered functions, evaluate descriptors, or mutate client resources.
-- The only currently approved runtime callable is the explicitly reviewed, read-only `BigWorld.player()` accessor, used only to identify object type and non-sensitive attribute names.
+- The only currently approved **BigWorld** callable is the explicitly reviewed, read-only `BigWorld.player()` accessor, used only to identify object type and non-sensitive attribute names. Read-only `ResMgr` inventory methods are used separately for VFS discovery.
 - All client files are read-only. Decoder/decompiler inputs requiring transformation must be copied to TEMP first.
 - Runtime REPL commands are serialized over one persistent TCP connection. Do not run parallel commands inside the game client.
 
