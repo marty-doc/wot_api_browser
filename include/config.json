@@ -57,7 +57,21 @@
     "unlimited_inventory": true,
     "dictionary_updates": "merge_observations_and_group_similar_unknowns",
     "project_res_scanning": true,
-    "scan_scope": "project_res_tree_only_for_static_python_analysis"
+    "scan_scope": "project_res_tree_only_for_static_python_analysis",
+    "vfs_discovery": {
+      "strategy": "dynamic_resmgr_root_with_known_root_fallbacks",
+      "root_path": "",
+      "fallback_roots": [
+        "scripts", "gui", "maps", "vehicles", "content", "particles",
+        "objects", "spaces", "text", "audio", "fonts", "system",
+        "shaders", "environment", "flora", "res_mods", "mods", "res",
+        "packages"
+      ],
+      "module_candidate_extensions": [
+        ".py", ".pyc", ".pyd", ".dll", ".so", ".dylib"
+      ],
+      "module_candidate_means_loaded": false
+    }
   },
   "client_safety": {
     "never_close_client": true,
