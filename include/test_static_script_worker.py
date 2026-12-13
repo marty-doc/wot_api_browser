@@ -266,7 +266,7 @@ def run_tests():
         _assert('TRY_EXCEPT' in flow_kinds, 'Python 2.7 try/except metadata missing')
 
         pyc_key = 'loose||scripts/client/unknown.pyc'
-        package_key = 'package|packages/sample.pkg|scripts/client/inside.py'
+        package_key = 'package|packages/sample.pkg|res/scripts/client/inside.py'
         loose_duplicate_key = 'loose||scripts/client/inside.py'
         _assert(state['files'].get(package_key, {}).get('status') == 'DUPLICATE_CONTENT',
                 'An identical PKG copy must be retained as an alias, not parsed twice')
