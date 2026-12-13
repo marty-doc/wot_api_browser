@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Bounded JSON/Markdown/JSONL knowledge store for static and read-only REPL research."""
 from __future__ import print_function
-import datetime, hashlib, json, os, re, threading, time
+import datetime, hashlib, json, os, re, shutil, threading, time
 
 from research_exclusions import is_excluded_vfs_path, is_forbidden_bigworld_target
 
@@ -420,6 +420,29 @@ class WotDataStore(object):
                     int(source.get('record_count', 0) or 0),
                     _u(source.get('path'))))
         self._atomic(self.index_md, (u'\n'.join(lines) + u'\n').encode('utf-8'))
+
+    def purge_resource_extensions(self, extensions):
+        """Remove generic resource artifacts for formats handled elsewhere."""
+        names = set('Resources.' + _u(ext).lower().lstrip('.')
+                    for ext in (extensions or []))
+        with self.lock:
+            for name in names:
+                folder = os.path.join(self.root, *name.split('.'))
+                if os.path.isdir(folder):
+                    shutil.rmtree(folder)
+            try:
+                index = self._read(self.index_json, {})
+            except Exception:
+                index = {}
+            if not isinstance(index, dict):
+                index = {}
+            rows = [item for item in index.get('modules', [])
+                    if isinstance(item, dict) and
+                    not any(_u(item.get('id')).lower() == name.lower() or
+                            _u(item.get('id')).lower().startswith(name.lower() + '.')
+                            for name in names)]
+            self._write_index(index, rows)
+            return True
 
     def register_external_source(self, source_id, title, path, status,
                                  record_count=0, counts=None, description=''):
