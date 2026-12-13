@@ -74,6 +74,13 @@ def _path_is_within(root, path):
         return path == root or path.startswith(root.rstrip(os.sep) + os.sep)
 
 
+def _is_excluded_vfs_path(path):
+    """Return True for any VFS path inside a client mods/res_mods tree."""
+    normalized = _text(path).replace('\\', '/').replace('\\', '/')
+    parts = [part.lower() for part in normalized.strip('/').split('/') if part]
+    return any(part in ('mods', 'res_mods') for part in parts)
+
+
 def _json_bytes(value):
     return _text(json.dumps(value, ensure_ascii=False, sort_keys=True)).encode('utf-8', 'replace')
 
@@ -510,7 +517,9 @@ class LiveScanner(threading.Thread):
 
     def _load_runtime_checkpoints(self):
         vfs_data = self._read_checkpoint('vfs_resources.json', {'inspected': []})
-        self.vfs_inspected_sections = set((_text(item).strip('/') for item in vfs_data.get('inspected', []) if item))
+        self.vfs_inspected_sections = set(
+            _text(item).strip('/') for item in vfs_data.get('inspected', [])
+            if item and not _is_excluded_vfs_path(item))
         module_data = self._read_checkpoint('runtime_modules.json', {'inspected': {}})
         self.runtime_inspected_modules = dict(module_data.get('inspected', {}))
 
@@ -727,6 +736,8 @@ class LiveScanner(threading.Thread):
 
     def _run_vfs_research(self, force_full = False):
         """Breadth-first VFS research with batched durable checkpoints."""
+        # User-installed client modifications are deliberately outside the
+        # research scope. Never seed mods/res_mods into the VFS work queue.
         roots = ['scripts',
          'gui',
          'maps',
@@ -742,8 +753,6 @@ class LiveScanner(threading.Thread):
          'shaders',
          'environment',
          'flora',
-         'res_mods',
-         'mods',
          'res/packages']
         state_dir = os.path.join(self.checkpoint_root, 'vfs')
         if not os.path.isdir(state_dir):
@@ -755,8 +764,12 @@ class LiveScanner(threading.Thread):
         try:
             with open(state_path, 'rb') as state_stream:
                 saved_state = json.loads(state_stream.read().decode('utf-8'))
-            completed_paths = saved_state.get('completed', [])
-            saved_pending = saved_state.get('pending', [])
+            completed_paths = [
+                path for path in saved_state.get('completed', [])
+                if path and not _is_excluded_vfs_path(path)]
+            saved_pending = [
+                path for path in saved_state.get('pending', [])
+                if path and not _is_excluded_vfs_path(path)]
             if force_full:
                 completed_paths = []
                 pending = list(roots)
@@ -774,7 +787,15 @@ class LiveScanner(threading.Thread):
             pass
 
         completed_set = set(completed_paths)
-        pending = [path for path in pending if path not in completed_set]
+        # Sanitize both fresh and restored queues. This also removes entries
+        # left by older versions that explicitly scanned mods/res_mods.
+        pending = [
+            path for path in pending
+            if path not in completed_set and not _is_excluded_vfs_path(path)]
+        completed_paths = [
+            path for path in completed_paths
+            if not _is_excluded_vfs_path(path)]
+        completed_set = set(completed_paths)
         queued = set(completed_paths)
         queued.update(pending)
         completed = len(completed_paths)
@@ -858,10 +879,21 @@ class LiveScanner(threading.Thread):
                 for item in entries:
                     if item.get('kind') == 'directory':
                         child = _text(item.get('path', '')).strip('/')
-                        if child and child not in queued:
+                        if (child and not _is_excluded_vfs_path(child)
+                                and child not in queued):
                             queued.add(child)
                             pending.append(child)
 
+                # Defense in depth: discard excluded paths even if a REPL
+                # response or an old checkpoint unexpectedly contains them.
+                entries = [
+                    item for item in entries
+                    if not _is_excluded_vfs_path(item.get('path', ''))
+                ]
+                sections = [
+                    section for section in sections
+                    if not _is_excluded_vfs_path(section.get('path', ''))
+                ]
                 successful_section_paths = []
                 for section in sections:
                     if not section.get('error') and section.get('path'):
