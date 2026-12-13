@@ -223,9 +223,8 @@ def _package_files(client_root):
             path = os.path.join(current_root, name)
             if os.path.islink(path):
                 continue
-            relative = os.path.relpath(path, client_root).replace(chr(92), '/')
-            found.append((path, relative))
-    found.sort(key=lambda item: item[1].lower())
+            found.append(path)
+    found.sort(key=lambda item: item.lower())
     return found
 
 def _local_files(client_root):
