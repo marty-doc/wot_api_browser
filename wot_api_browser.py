@@ -2310,7 +2310,7 @@ class WoTApiBrowser(object):
             return
         if mode == 'full':
             if not tkMessageBox.askyesno(APP_TITLE,
-                    u'Full Scan will re-analyze every .py/.pyc source and Python member of .pkg archives under the project-local wot_api_browser\\res folder, then perform detailed read-only REPL research and process every supported resource from a current Scan res map. Existing knowledge is merged; records are not deleted. Continue?'):
+                    u'Full Scan runs strictly top-down: (1) live Python runtime and native engine APIs, (2) VFS inventory, (3) project-local res\\scripts and remaining Python source, (4) .def/data/resource inspection. Existing knowledge is merged, not erased. For a clean baseline, first clear the old knowledge data while preserving the client res export and the Scan res map. Continue?'):
                 return
         try:
             self.settings.host = self.host_var.get().strip()
@@ -2336,6 +2336,19 @@ class WoTApiBrowser(object):
             tkMessageBox.showerror(APP_TITLE,
                 u'Research source folder is missing: %s\\nExpected the project folder wot_api_browser\\res.' % RES_DIR)
             return
+        scripts_root = os.path.join(RES_DIR, 'scripts')
+        if not os.path.isdir(scripts_root):
+            tkMessageBox.showerror(APP_TITLE,
+                u'Project-local scripts folder is missing: %s\\nExport/decompile the client Python scripts into wot_api_browser\\res\\scripts before scanning.' % scripts_root)
+            return
+        scripts_count = 0
+        for current, _dirs, names in os.walk(scripts_root):
+            scripts_count += sum(1 for name in names
+                                 if name.lower().endswith(('.py', '.pyc')))
+        if not scripts_count:
+            tkMessageBox.showerror(APP_TITLE,
+                u'No decompiled .py/.pyc scripts were found under wot_api_browser\\res\\scripts. The top-down knowledge scan is blocked to avoid creating an incomplete baseline.')
+            return
         python_sources = 0
         for current, _dirs, names in os.walk(RES_DIR):
             python_sources += sum(1 for name in names
@@ -2358,8 +2371,8 @@ class WoTApiBrowser(object):
         mode_label = u'Full Scan' if mode == 'full' else u'Scan'
         self.status_var.set(u'Starting %s...' % mode_label)
         self.progress_var.set('')
-        self.scan_stage_var.set(u'Preparing static analysis of project-local Python source and bytecode')
-        self.scan_detail_var.set(u'Stage 1: analyze .py/.pyc files and Python members of .pkg archives in wot_api_browser\\res. Stage 2: serialized read-only REPL research.')
+        self.scan_stage_var.set(u'Preparing top-down runtime and VFS discovery')
+        self.scan_detail_var.set(u'Ordered phases: runtime baseline → native engine → VFS → res/scripts Python source → .def contracts and resources. REPL requests remain serialized.')
         self.scan_file_var.set(u'')
         self.scan_metrics_var.set(u'')
         self.scan_progressbar['value'] = 0
@@ -2463,6 +2476,12 @@ class WoTApiBrowser(object):
             checkpoints.write_checkpoint({'status': 'running',
                 'stage': 'python_source', 'scan_mode': mode,
                 'source_root': RES_DIR})
+            try:
+                if update_research_phase is not None:
+                    update_research_phase(WOTDATA_DIR, 'python_source', 'running',
+                        {'source_root': 'res/scripts', 'scan_root': 'res'})
+            except Exception:
+                pass
             self.ui_queue.put(('scan_status', u'Python Source Research',
                 u'Phase 4: analyze project-local res/scripts first, then remaining Python source and package members.',
                 0, 0, u'', 0.0, 1, 0))
@@ -2479,11 +2498,14 @@ class WoTApiBrowser(object):
                     'STATIC_SCRIPT_SCAN', RES_DIR, static_worker.error)
                 raise RuntimeError('Static Python source analysis did not finish; later research phases were not started.')
             if static_worker.manifest is None:
-                raise RuntimeError('Static res research produced no manifest; REPL stage was not started.')
+                raise RuntimeError('Static res research produced no manifest; resource stages were not started.')
             static_counts = static_worker.manifest.get('counts', {})
             if int(static_counts.get('errors', 0)):
                 static_errors += int(static_counts.get('errors', 0))
             try:
+                if getattr(wotdata_store, 'taxonomy', None) is not None:
+                    wotdata_store.taxonomy.register_static_manifest(
+                        static_worker.manifest, 'StaticScripts/manifest.json')
                 wotdata_store.register_external_source(
                     'static_python_scripts', 'Static Python Scripts',
                     'StaticScripts/manifest.json',
@@ -2612,6 +2634,25 @@ class WoTApiBrowser(object):
             if not self.stop_event.is_set():
                 resource_result = run_local_resource_research(
                     list(repl_worker.vfs_files))
+                try:
+                    if update_research_phase is not None:
+                        if resource_result is None:
+                            phase_status = 'skipped'
+                            phase_details = {'reason': 'No complete Scan res map was available'}
+                        else:
+                            phase_status = 'complete_with_errors' if (
+                                resource_result.get('errors') or
+                                resource_result.get('pending') or
+                                resource_result.get('warnings')) else 'complete'
+                            phase_details = resource_result
+                        update_research_phase(WOTDATA_DIR, 'network_contracts',
+                                              phase_status, phase_details)
+                        update_research_phase(WOTDATA_DIR, 'resource_details',
+                                              phase_status, phase_details)
+                        update_research_phase(WOTDATA_DIR, 'cross_references',
+                            'partial', {'note': 'Static imports/calls, runtime relationships and resource provenance are collected in their canonical artifacts; a complete semantic cross-layer graph remains a follow-up phase.'})
+                except Exception:
+                    self.ui_queue.put(('log', u'WARNING: resource phase status could not be updated: %s' % to_unicode(traceback.format_exc()[-500:])))
             if self.stop_event.is_set():
                 scan_status = 'paused'
                 checkpoints.write_checkpoint({'status': 'paused', 'stage': 'interrupted',
@@ -2703,7 +2744,7 @@ class WoTApiBrowser(object):
                     self.wotdata_error = to_unicode(item[2])
                     self.wotdata_ready = True
                     if self.wotdata_store is not None:
-                        self.status_var.set(u'Knowledge store ready. Scan analyzes project-local Python source and bytecode first, then continues through REPL.')
+                        self.status_var.set(u'Knowledge store ready. Full Scan starts with live runtime/native API and VFS discovery, then analyzes project-local scripts and resources.')
                     else:
                         self.status_var.set(u'Knowledge store maintenance failed: %s' % self.wotdata_error[-300:])
                     self.refresh_scan_readiness()
