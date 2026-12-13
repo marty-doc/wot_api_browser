@@ -522,8 +522,8 @@ class LiveScanner(threading.Thread):
             self.vfs_inspected_sections = set(
                 _text(item).strip('/') for item in vfs_data.get('inspected', [])
                 if item and not _is_excluded_vfs_path(item))
-        module_data = self._read_checkpoint('runtime_modules.json', {'version': 2, 'inspected': {}})
-        if int(module_data.get('version', 0) or 0) < 2:
+        module_data = self._read_checkpoint('runtime_modules.json', {'version': 3, 'inspected': {}})
+        if int(module_data.get('version', 0) or 0) < 3:
             self.runtime_inspected_modules = {}
         else:
             self.runtime_inspected_modules = dict(module_data.get('inspected', {}))
@@ -532,7 +532,7 @@ class LiveScanner(threading.Thread):
         self._write_checkpoint('vfs_resources.json', {'version': 2,
          'inspected': sorted(self.vfs_inspected_sections),
          'updated_at': now_string()})
-        self._write_checkpoint('runtime_modules.json', {'version': 2,
+        self._write_checkpoint('runtime_modules.json', {'version': 3,
          'inspected': self.runtime_inspected_modules,
          'updated_at': now_string()})
 
