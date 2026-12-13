@@ -677,7 +677,13 @@ class WotDataStore(object):
             data['symbols'] = [row for row in data.get('symbols', [])
                                if not is_forbidden_bigworld_target(
                                    row.get('qualified_name') or row.get('name'))]
-            data['symbols'] = self._merge(data.get('symbols', []), symbols, 'qualified_name')
+            if name == 'runtime.modules':
+                # This record is a point-in-time sys.modules inventory, not a
+                # cumulative API catalogue. Replace it so unloaded/filtered
+                # modules (including old mods/res_mods entries) disappear.
+                data['symbols'] = symbols
+            else:
+                data['symbols'] = self._merge(data.get('symbols', []), symbols, 'qualified_name')
             if dictionaries is not None:
                 for symbol in symbols:
                     attrs = symbol.get('attributes') or {}
@@ -750,7 +756,10 @@ class WotDataStore(object):
                 row for row in data.get('dependencies', [])
                 if not (is_forbidden_bigworld_target(row.get('source_name')) or
                         is_forbidden_bigworld_target(row.get('target_name')))]
-            data['dependencies'] = self._merge(data.get('dependencies', []), rels, 'id')
+            if name == 'runtime.modules':
+                data['dependencies'] = rels
+            else:
+                data['dependencies'] = self._merge(data.get('dependencies', []), rels, 'id')
             data['unknowns'] = [
                 value for value in data.get('unknowns', [])
                 if not is_forbidden_bigworld_target(value)]
