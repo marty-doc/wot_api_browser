@@ -2446,6 +2446,10 @@ class WoTApiBrowser(object):
                     self.ui_queue.put(('log',
                         u'Resource research skipped: the res map is incomplete or belongs to another installation. Run Scan res again.'))
                     return None
+                map_package_errors = len(map_manifest.get('package_errors', []) or [])
+                if map_package_errors:
+                    self.ui_queue.put(('log',
+                        u'Resource map contains %d unreadable PKG archive(s); their members are not included in decoding.' % map_package_errors))
                 resource_started = time.time()
 
                 def resource_progress(completed, total, current, detail):
@@ -2471,6 +2475,10 @@ class WoTApiBrowser(object):
                         max_items=None,
                         runtime_resources=runtime_resources,
                         full_scan=force_full)
+                    result['map_package_errors'] = map_package_errors
+                    result['warnings'] = int(result.get('warnings', 0)) + map_package_errors
+                    if map_package_errors and result.get('status') == 'complete':
+                        result['status'] = 'complete_with_warnings'
                     wotdata_store.register_external_source(
                         'resource_pipeline', 'Decoded and inspected resources',
                         '_system/checkpoints/resource_scan.json',
