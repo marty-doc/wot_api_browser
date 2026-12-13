@@ -5,7 +5,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 
-ENTITY_DEF_PARSER_VERSION = 2
+ENTITY_DEF_PARSER_VERSION = 3
 
 try:
     _UNICODE = unicode
