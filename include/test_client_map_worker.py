@@ -45,7 +45,7 @@ def main():
         dotjson_stream = open(dotjson_path, 'wb')
         dotjson_stream.write(b'{ }')
         dotjson_stream.close()
-        for extra_index in range(4):
+        for extra_index in range(30):
             extra_path = os.path.join(loose_dir, 'extra_%d.bin' % extra_index)
             extra_stream = open(extra_path, 'wb')
             extra_stream.write(b'opaque-resource-%d' % extra_index)
@@ -63,7 +63,7 @@ def main():
         manifest = scan_client(res_root, output)
         assert manifest['local_file_count'] >= 2
         assert manifest['package_count'] == 1
-        assert manifest['virtual_candidate_count'] == 8
+        assert manifest['virtual_candidate_count'] == 34
         assert manifest['complete'] is True
         catalog_dir = os.path.join(base, 'browser_wotdata', 'FileTypes')
         local_map_paths = [os.path.join(output, name)
