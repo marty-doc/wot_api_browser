@@ -588,6 +588,101 @@ class LiveScanner(threading.Thread):
 
         raise ValueError('REPL did not return valid JSON: %s' % text[:500])
 
+    def _get_runtime_environment(self):
+        """Read process/runtime metadata without collecting environment values."""
+        script = '''
+import os, sys, json
+try:
+    import platform
+except Exception:
+    platform = None
+
+def _safe_text(value):
+    try:
+        return unicode(value)
+    except Exception:
+        try:
+            return str(value)
+        except Exception:
+            return '<unavailable>'
+
+def _safe_list(values):
+    result = []
+    for value in values:
+        result.append(_safe_text(value))
+    return result
+
+_environment = {
+    'python_version': _safe_text(sys.version),
+    'python_version_info': list(getattr(sys, 'version_info', ())),
+    'platform': _safe_text(sys.platform),
+    'os_name': _safe_text(os.name),
+    'executable': _safe_text(getattr(sys, 'executable', '')),
+    'prefix': _safe_text(getattr(sys, 'prefix', '')),
+    'exec_prefix': _safe_text(getattr(sys, 'exec_prefix', '')),
+    'current_working_directory': _safe_text(os.getcwd()),
+    'sys_path': _safe_list(getattr(sys, 'path', [])),
+    'builtin_module_names': sorted(_safe_list(getattr(sys, 'builtin_module_names', ()))),
+    'loaded_module_count': len(getattr(sys, 'modules', {})),
+    'environment_variable_names': sorted(_safe_list(os.environ.keys())),
+    'byteorder': _safe_text(getattr(sys, 'byteorder', '')),
+    'default_encoding': _safe_text(sys.getdefaultencoding()),
+    'filesystem_encoding': _safe_text(getattr(sys, 'getfilesystemencoding', lambda: '')()),
+    'recursion_limit': sys.getrecursionlimit()
+}
+try:
+    _environment['maxint'] = int(sys.maxint)
+except Exception:
+    pass
+try:
+    _environment['check_interval'] = int(sys.getcheckinterval())
+except Exception:
+    pass
+if platform is not None:
+    for _key, _fn in (('system', platform.system),
+                      ('release', platform.release),
+                      ('machine', platform.machine),
+                      ('architecture', platform.architecture),
+                      ('python_implementation', platform.python_implementation)):
+        try:
+            _value = _fn()
+            if _key == 'architecture':
+                _value = list(_value)
+            _environment[_key] = _safe_text(_value)
+        except Exception:
+            pass
+# Read version-like scalar constants only; never call BigWorld functions.
+_bw = sys.modules.get('BigWorld')
+if _bw is not None:
+    _bw_dict = vars(_bw)
+    _build = {}
+    for _key in ('VERSION', 'version', 'CLIENT_VERSION',
+                 'clientVersion', 'buildVersion', 'gameVersion'):
+        _value = _bw_dict.get(_key)
+        if isinstance(_value, (str, unicode, int, float, bool)):
+            _build[_key] = _safe_text(_value)
+    _environment['bigworld_version_constants'] = _build
+print(json.dumps(_environment))
+'''
+        try:
+            result = self._remote_exec(script)
+            if isinstance(result, dict):
+                self.runtime_environment = result
+                if self.wotdata_store is not None:
+                    self.wotdata_store.save_runtime_environment(result)
+                self.emit(u'REPL: runtime baseline captured; Python=%s; platform=%s; loaded modules=%s.' % (
+                    _text(result.get('python_version')).splitlines()[0][:80],
+                    _text(result.get('platform')),
+                    _text(result.get('loaded_module_count'))))
+                return result
+            self.error_reporter.save_error(
+                'RUNTIME_ENVIRONMENT_RESPONSE', 'python_runtime',
+                'Unexpected runtime metadata response: %r' % (result,))
+        except Exception:
+            self.error_reporter.save_error(
+                'RUNTIME_ENVIRONMENT', 'python_runtime', traceback.format_exc())
+        return {}
+
     def _get_module_inventory(self):
         """Inventory already-loaded modules without importing new client code."""
         script = '\nimport sys, json\n_client_root = %s\n_prefixes = %s\n_limit = %d\n_rows = []\n_seen = set()\n_none_count = 0\n_truncated = False\n_root = _client_root.replace(chr(92), "/").rstrip("/").lower()\n_root_parent = _root.rsplit("/", 1)[0] if _root.rsplit("/", 1)[-1] == "res" else ""\nfor _name, _module in list(sys.modules.items()):\n    try:\n        _name = unicode(_name).encode("utf-8", "replace") if isinstance(_name, unicode) else str(_name)\n    except Exception:\n        continue\n    _name_parts = _name.replace(chr(92), ".").replace("/", ".").lower().split(".")\n    if _name_parts and _name_parts[0] in ("mods", "res_mods"):\n        continue\n    if not _name or _name in _seen:\n        continue\n    _seen.add(_name)\n    if _module is None:\n        _none_count += 1\n        continue\n    try:\n        _path = getattr(_module, "__file__", "") or ""\n    except Exception:\n        _path = ""\n    try:\n        _path_text = _path.encode("utf-8", "replace") if isinstance(_path, unicode) else str(_path)\n    except Exception:\n        _path_text = ""\n    _normalized = _path_text.replace(chr(92), "/").lower()\n    _relative = _normalized\n    if _root and (_normalized == _root or _normalized.startswith(_root + "/")):\n        _relative = _normalized[len(_root):].lstrip("/")\n    elif _root_parent and _normalized.startswith(_root_parent + "/"):\n        _relative = _normalized[len(_root_parent):].lstrip("/")\n    else:\n        _relative = _normalized.lstrip("/")\n    _parts = [part for part in _relative.split("/") if part and part != "."]\n    if _parts and _parts[0] in ("mods", "res_mods"):\n        continue\n    _lower_name = _name.lower()\n    _game = ("/scripts/" in ("/" + _normalized + "/") or\n             any(_lower_name == p or _lower_name.startswith(p + ".") or\n                 _lower_name.startswith(p + "_") for p in _prefixes) or\n             _lower_name in ("bigworld", "resmgr", "math", "keys", "gui"))\n    if _limit and len(_rows) >= _limit:\n        _truncated = True\n        break\n    _rows.append({"name": _name, "path": _path_text[:1000], "game": bool(_game)})\n_rows.sort(key=lambda x: x["name"].lower())\nprint(json.dumps({"modules": _rows, "truncated": _truncated,\n                  "none_module_entries": _none_count}, ensure_ascii=True))\n' % (repr(self.client_root), repr(list(self.GAME_MODULE_PREFIXES)), int(MAX_REPL_MODULES))
@@ -1159,7 +1254,8 @@ print(json.dumps(_rows))
                     except Exception:
                         self.emit(u'WARNING: could not prepare research instructions: %s' % to_unicode(traceback.format_exc()[-700:]))
                 self.emit(u'REPL: Phase 1-2/3 — runtime baseline and native engine API discovery; retrieving already-loaded modules...')
-                inventory = self._get_module_inventory()
+                self._get_runtime_environment()
+        inventory = self._get_module_inventory()
                 if not isinstance(inventory, dict):
                     raise ValueError('Unexpected module inventory format')
                 modules = inventory.get('modules', [])
@@ -2598,6 +2694,7 @@ class WoTApiBrowser(object):
                 phase_details = {'loaded_modules': repl_worker.modules_seen,
                     'deep_inspected_modules': repl_worker.modules_deep_scanned,
                     'vfs_paths': len(repl_worker.vfs_files),
+                    'runtime_environment_saved': bool(getattr(repl_worker, 'runtime_environment', {})),
                     'errors': repl_worker.errors}
                 if update_research_phase is not None:
                     update_research_phase(WOTDATA_DIR, 'runtime_baseline', runtime_phase_status, phase_details)
