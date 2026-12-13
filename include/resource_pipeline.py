@@ -242,6 +242,7 @@ def _load_candidates(map_paths):
         _text(row.get('virtual_path')).lower(),
         _text(row.get('package_path')).lower()))
     unique_by_path = {}
+    unique = []
     for row in candidates:
         logical_path = _text(row.get('virtual_path')).replace(chr(92), '/').lower()
         existing = unique_by_path.get(logical_path)
@@ -249,6 +250,7 @@ def _load_candidates(map_paths):
             row['source_aliases'] = []
             row['source_variant_conflict'] = False
             unique_by_path[logical_path] = row
+            unique.append(row)
             continue
         alias = {
             'source_type': _text(row.get('source_type')),
@@ -265,7 +267,7 @@ def _load_candidates(map_paths):
         if (primary_size and alias_size and primary_size != alias_size) or (
                 primary_crc and alias['crc32'] and primary_crc != alias['crc32']):
             existing['source_variant_conflict'] = True
-    return list(unique_by_path.values())
+    return unique
 
 def _worker_decode(worker_path, source_path, output_path, python_exe,
                    temp_root=None, client_root=None):
