@@ -1157,7 +1157,8 @@ class LiveScanner(threading.Thread):
                      self.errors), completed, len(game_modules), current_file=batch[-1] if batch else u'', elapsed=time.time() - started, workers=1, slow_count=self.errors)
                     if batch_index % 5 == 0:
                         self.emit(u'REPL: processed %d / %d modules.' % (completed, len(game_modules)))
-                    time.sleep(REPL_PAUSE_SECONDS)
+                    if REPL_PAUSE_SECONDS > 0:
+                        time.sleep(REPL_PAUSE_SECONDS)
 
                 if not self.stop_event.is_set():
                     if write_research_guidance is not None:
