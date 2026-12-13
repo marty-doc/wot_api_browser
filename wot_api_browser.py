@@ -1105,6 +1105,8 @@ class LiveScanner(threading.Thread):
                         name for name in batch if name not in received_modules
                     ]
                     for module_name in still_missing:
+                        if self.stop_event.is_set():
+                            break
                         self.errors += 1
                         detail = individual_errors.get(module_name)
                         if detail:
