@@ -4,6 +4,7 @@ from __future__ import print_function
 import datetime, hashlib, json, os, re, shutil, threading, time
 
 from research_exclusions import is_excluded_vfs_path, is_forbidden_bigworld_target
+from knowledge_taxonomy import KnowledgeTaxonomy
 
 MAX_FILE_BYTES = 99 * 1024 * 1024
 MAX_RESOURCE_RECORDS = 0  # 0 means unlimited resource path records
@@ -84,6 +85,12 @@ class WotDataStore(object):
             needs_rebuild = True
         if needs_rebuild:
             self.rebuild_index()
+        try:
+            self.taxonomy = KnowledgeTaxonomy(self.root, self.limit)
+            self.taxonomy_error = ''
+        except Exception as exc:
+            self.taxonomy = None
+            self.taxonomy_error = _u(exc)
 
     def _dump(self, value):
         return _u(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True)).encode('utf-8')
@@ -822,7 +829,14 @@ class WotDataStore(object):
             data['last_researched_utc'] = stamp
             data['summary'] = 'Merged %d runtime symbols and %d relationships.' % (
                 len(data.get('symbols', [])), len(data.get('dependencies', [])))
-            return self._save(name, data, update_index)
+            saved_path = self._save(name, data, update_index)
+            if self.taxonomy is not None:
+                try:
+                    artifact = os.path.relpath(jp, self.root).replace('\\\\', '/')
+                    self.taxonomy.register_module(name, item, artifact)
+                except Exception:
+                    pass
+            return saved_path
 
     def save_loaded_modules(self, modules, truncated=False):
         item = {'module': 'runtime.modules', 'path': 'sys.modules',
@@ -901,7 +915,17 @@ class WotDataStore(object):
                         'package_path': _u(row.get('package_path'))
                     }
                 })
-            return self._save(topic, data, update_index)
+            saved_path = self._save(topic, data, update_index)
+            if self.taxonomy is not None:
+                try:
+                    artifact = os.path.relpath(self._paths(topic)[1], self.root).replace('\\\\', '/')
+                    self.taxonomy.register_resource(
+                        resource_path, row.get('extension') or os.path.splitext(resource_path)[1],
+                        artifact, row.get('status') or 'inspected',
+                        row.get('summary') or '')
+                except Exception:
+                    pass
+            return saved_path
 
     def save_resource_batch(self, directory, entries, sections=None, error='', update_index=True):
         if is_excluded_vfs_path(directory):
@@ -1021,4 +1045,13 @@ class WotDataStore(object):
             data['status'] = 'partial' if (error or unresolved) else 'runtime_inspected'
             data['last_researched_utc'] = stamp
             data['summary'] = 'VFS inventory contains %d unique resource paths.' % len(data['resources'])
-            return self._save(name, data, update_index)
+            saved_path = self._save(name, data, update_index)
+            if self.taxonomy is not None:
+                try:
+                    artifact = os.path.relpath(jp, self.root).replace('\\\\', '/')
+                    self.taxonomy.register_vfs_batch(
+                        directory, len(incoming), len(sections or []), artifact,
+                        'partial' if (error or unresolved) else 'inspected', error)
+                except Exception:
+                    pass
+            return saved_path
