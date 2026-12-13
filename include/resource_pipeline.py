@@ -678,10 +678,14 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                 if (extension == '.def' and
                         analyze_entity_definition is not None):
                     contract_analysis = analyze_entity_definition(value, source_rel)
+                    contract_analysis['source_aliases'] = row.get('source_aliases', [])
+                    contract_analysis['source_variant_conflict'] = bool(row.get('source_variant_conflict'))
                 elif (extension == '.xml' and
                       os.path.basename(source_rel).lower() == 'entities.xml' and
                       analyze_entities_registry is not None):
                     contract_analysis = analyze_entities_registry(value, source_rel)
+                    contract_analysis['source_aliases'] = row.get('source_aliases', [])
+                    contract_analysis['source_variant_conflict'] = bool(row.get('source_variant_conflict'))
                 if contract_analysis is not None:
                     if contract_analysis.get('parse_status') != 'parsed':
                         warnings += 1
@@ -692,7 +696,9 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                         'entity_name': contract_analysis.get('entity_name', ''),
                         'counts': contract_counts,
                         'section_names': contract_analysis.get('section_names', []),
-                        'warnings': contract_analysis.get('warnings', [])}
+                        'warnings': contract_analysis.get('warnings', []),
+                        'source_alias_count': len(contract_analysis.get('source_aliases', [])),
+                        'source_variant_conflict': bool(contract_analysis.get('source_variant_conflict'))}
                     save_contract = getattr(store, 'save_network_contract', None)
                     if callable(save_contract):
                         try:
@@ -711,6 +717,9 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                     summary += ' Structured %s: %s.' % (
                         contract_analysis.get('contract_type'),
                         contract_analysis.get('parse_status'))
+            if row.get('source_variant_conflict'):
+                status = 'needs_review'
+                summary += ' Multiple sources share this logical path with conflicting size/CRC metadata; the preferred source was decoded once.'
             record = {
                 'id': resource_id, 'path': source_rel, 'kind': 'decoded_resource',
                 'extension': extension, 'status': status,
@@ -719,6 +728,8 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                 'member_path': _text(row.get('member_path')),
                 'source_size_bytes': size, 'source_sha256': digest,
                 'project_res_copy': source_rel,
+                'source_aliases': row.get('source_aliases', []),
+                'source_variant_conflict': bool(row.get('source_variant_conflict')),
                 'artifact_path': (os.path.relpath(output_path, wotdata_root).replace('\\', '/')
                                   if output_path else ''),
                 'summary': summary, 'decoder': decoder_name if extension in SUPPORTED_BINARY else 'text-inspector',
