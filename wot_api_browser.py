@@ -999,6 +999,10 @@ print(json.dumps(_environment))
                                 and child not in queued):
                             queued.add(child)
                             pending.append(child)
+                    elif item.get('kind') == 'file':
+                        resource_path = _text(item.get('path', '')).strip('/')
+                        if resource_path and not _is_excluded_vfs_path(resource_path):
+                            self.vfs_files.add(resource_path)
 
                 # Defense in depth: discard excluded paths even if a REPL
                 # response or an old checkpoint unexpectedly contains them.
