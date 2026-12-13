@@ -301,7 +301,7 @@ def write_research_guidance(wotdata_root):
         '## Discovery stages'
     ]
     for stage in GUIDANCE['stages']:
-        lines.append('%d. **%s** — %s' % (
+        lines.append(u'%d. **%s** — %s' % (
             stage['order'], stage['name'], stage['goal']))
     context = data.get('runtime_api_context', {})
     lines.extend(['', '## Runtime API context for later research', ''])
@@ -310,13 +310,13 @@ def write_research_guidance(wotdata_root):
     lines.append('These are saved runtime observations, not proof of behavior.')
     for module in context.get('modules', []):
         lines.append('')
-        lines.append('### %s — %s' % (
+        lines.append(u'### %s — %s' % (
             module.get('module', 'UNKNOWN'), module.get('status', 'UNKNOWN')))
         lines.append('Symbols: %d; relationships: %d; unknowns: %d.' % (
             module.get('symbol_count', 0), module.get('dependency_count', 0),
             module.get('unknown_count', 0)))
         for symbol in module.get('symbols', []):
-            lines.append('- %s (%s; %s)' % (
+            lines.append(u'- %s (%s; %s)' % (
                 symbol.get('name', 'UNKNOWN'), symbol.get('kind', 'unknown'),
                 symbol.get('verification_status', 'UNKNOWN')))
     lines.extend(['', '## Top-down knowledge hierarchy', ''])
@@ -339,8 +339,20 @@ def write_research_guidance(wotdata_root):
             lines.append('- ' + item)
     lines.extend(['', '## Status vocabulary', ''])
     for key in sorted(GUIDANCE['status_vocabulary']):
-        lines.append('- **%s** — %s' % (
+        lines.append(u'- **%s** — %s' % (
             key, GUIDANCE['status_vocabulary'][key]))
     lines.append('')
-    _atomic_write(md_path, ('\n'.join(lines)).encode('utf-8'))
+    try:
+        unicode_type = unicode
+    except NameError:
+        unicode_type = str
+    normalized_lines = []
+    for line in lines:
+        if isinstance(line, unicode_type):
+            normalized_lines.append(line)
+        elif isinstance(line, bytes):
+            normalized_lines.append(line.decode('utf-8', 'replace'))
+        else:
+            normalized_lines.append(unicode_type(line))
+    _atomic_write(md_path, (u'\n'.join(normalized_lines)).encode('utf-8'))
     return json_path
