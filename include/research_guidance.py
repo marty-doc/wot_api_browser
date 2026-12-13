@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 12
+GUIDANCE_VERSION = 13
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -97,10 +97,10 @@ GUIDANCE = {
          'goal': 'Inspect DataSection/XML, models, geometry, textures, GUI, audio, maps, effects and unknown formats.'},
         {'id': 'cross_references', 'order': 7, 'name': 'Cross-Layer Architecture',
          'goal': 'Connect script implementations, native APIs, entity contracts, resource consumers and event/call flows.'},
-        {'id': 'live_states', 'order': 8, 'name': 'State-Specific Live Objects',
-         'goal': 'Inspect only the state voluntarily presented by the user; never force login, hangar or battle transitions.'},
-        {'id': 'api_signatures', 'order': 9, 'name': 'API Signatures and Binding Errors',
+        {'id': 'api_signatures', 'order': 8, 'name': 'API Signatures and Binding Errors',
          'goal': 'Use Python code metadata and native docstrings first; run only reviewed read-only TypeError probes.'},
+        {'id': 'live_states', 'order': 9, 'name': 'State-Specific Live Objects',
+         'goal': 'Inspect only the state voluntarily presented by the user; never force login, hangar or battle transitions.'},
         {'id': 'diagnostics_docs', 'order': 10, 'name': 'Tracebacks, Documentation and Coverage',
          'goal': 'Attach redacted diagnostics and versioned documentation; track unsupported and unresolved areas.'}
     ],
