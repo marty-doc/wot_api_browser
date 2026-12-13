@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 11
+GUIDANCE_VERSION = 12
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -38,7 +38,7 @@ GUIDANCE = {
     'static_source_method': [
         'Recursively inspect the exported project-local wot_api_browser/res/scripts tree first, then all remaining loose .py/.pyc files and Python members of .pkg archives beneath project-local wot_api_browser/res.',
         'Parse source without importing or executing client modules. Decompile supported Python 2.7 .pyc files in TEMP only; inspect .py/.pyc members of .pkg archives read-only.',
-        'Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors. Prefer the loose exported script when the same logical path and bytes also occur in a .pkg; retain the package occurrence as a source alias to the canonical record.',
+        'Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors. Normalize an optional leading res/ prefix in .pkg member paths. Prefer the loose exported script when the same normalized logical path and bytes also occur in a .pkg; retain the package occurrence as a source alias to the canonical record.',
         'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Scan only loose .py/.pyc and Python members of .pkg archives; do not execute them.',
         'Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.',
         'Full Scan re-analyzes all project-local Python candidates and .pkg members; Scan uses source hashes and checkpoints to resume unfinished work.',
