@@ -47,4 +47,4 @@ See [include/README.md](include/README.md) for detailed architecture, scan seman
 
 ## Scope note
 
-A completed scan describes what was reachable and observable in that particular client build and runtime state. Unsupported extensions, encrypted members, oversized files, unavailable decompilers and inaccessible runtime namespaces remain explicitly unresolved rather than being treated as studied. It is not proof that unloaded native APIs, inaccessible VFS roots, encrypted resources, or unsupported binary formats do not exist. Use the coverage records and unresolved tasks to identify remaining gaps.
+A completed scan describes what was reachable and observable in that particular client build and runtime state. Unsupported extensions remain visible in the file-type inventory but are not claimed decoded; encrypted members, oversized files, unavailable decompilers and inaccessible runtime namespaces remain unresolved rather than being treated as studied. It is not proof that unloaded native APIs, inaccessible VFS roots, encrypted resources, or unsupported binary formats do not exist. Use the coverage records and unresolved tasks to identify remaining gaps.
