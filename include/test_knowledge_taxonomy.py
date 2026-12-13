@@ -21,12 +21,21 @@ class KnowledgeTaxonomyTests(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(self.root, '_index', 'tree.json')))
         self.assertEqual(classify_module('BigWorld'),
                          ('01_cpp_core', '01_bigworld'))
+        self.assertEqual(classify_module('Physics'),
+                         ('01_cpp_core', '05_physics_world'))
         self.assertEqual(classify_module('gui.shared.g_itemsCache')[0],
                          '02_python_scripts')
         self.assertEqual(classify_resource('scripts/entity_defs/Vehicle.def')[0],
                          '04_network_contracts')
         self.assertTrue(os.path.isfile(os.path.join(
             self.root, '01_cpp_core', '01_bigworld', 'topic.json')))
+        self.assertTrue(store.register_static_manifest({
+            'complete': True,
+            'counts': {'candidates': 20, 'analyzed_this_run': 18,
+                       'unchanged_or_skipped': 2, 'deduplicated_sources': 1,
+                       'errors': 0}}))
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.root, '02_python_scripts', '02_packages_modules', 'topic.json')))
 
     def test_dedup_and_revision(self):
         store = KnowledgeTaxonomy(self.root)
