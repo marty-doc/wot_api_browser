@@ -899,6 +899,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                     for temp_path in decompiler_temp_paths:
                         if temp_path and os.path.isfile(temp_path):
                             os.remove(temp_path)
+                    seen_logical_sources[logical_key] = canonical_record_id
                     current_state[key] = {
                         'sha1': digest, 'analysis_version': ANALYSIS_VERSION,
                         'normalized_source_sha1': normalized_source_sha1,
