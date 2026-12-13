@@ -36,9 +36,9 @@ GUIDANCE = {
         'Never research, document, introspect, recommend, or invoke BigWorld.quit, BigWorld.restartGame, BigWorld.disconnect, BigWorld.resetEntityManager, or BigWorld.clearAllSpaces; filter these names from static and runtime API results.'
     ],
     'static_source_method': [
-        'Recursively inspect loose .py/.pyc files and Python members of .pkg archives only beneath project-local wot_api_browser/res, including files outside scripts/ named folders.',
+        'Recursively inspect the exported project-local wot_api_browser/res/scripts tree first, then all remaining loose .py/.pyc files and Python members of .pkg archives beneath project-local wot_api_browser/res.',
         'Parse source without importing or executing client modules. Decompile supported Python 2.7 .pyc files in TEMP only; inspect .py/.pyc members of .pkg archives read-only.',
-        'Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors.',
+        'Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors. Prefer the loose exported script when the same logical path and bytes also occur in a .pkg; retain the package occurrence as a source alias to the canonical record.',
         'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Scan only loose .py/.pyc and Python members of .pkg archives; do not execute them.',
         'Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.',
         'Full Scan re-analyzes all project-local Python candidates and .pkg members; Scan uses source hashes and checkpoints to resume unfinished work.',
@@ -75,6 +75,9 @@ GUIDANCE = {
         'Discover the VFS root dynamically, recursively enumerate every reachable namespace, and retain known roots as fallback coverage; map extensions, virtual paths, package membership, neighboring files, references, and likely consumers.',
         'Completely exclude the client-root VFS directories mods/ and res_mods/ and all descendants from VFS directory discovery, VFS package indexing, runtime module inventory, resource classification, decoding, and knowledge output. Do not exclude legitimate nested folders such as scripts/client/gui/mods.',
         'Treat related files as a resource family; preserve their paths and package provenance.',
+        'Parse .def files into structured entity contracts: preserve entity name, parent candidates, Implements interfaces, Properties fields (Type, Flags, Persistent, DatabaseLength), and ClientMethods/CellMethods/BaseMethods argument metadata. Do not infer unknown field semantics.',
+        'Parse entities.xml into a complete path/tag/attribute registry and link it to the .def entities; preserve unknown tags and values as observed structure.',
+        'Run .def and entities.xml contract extraction before model/texture/GUI/audio binary detail processing; store structured contracts under NetworkContracts and link the original text artifact.'
         'Prefer format identification and structural inspection before attempting decoding.',
         'Use a decoder only when its format assumptions are supported by evidence or clearly marked experimental.',
         'Preserve original client files; use the project temp directory for copies and retain failed temp data for diagnosis.'
