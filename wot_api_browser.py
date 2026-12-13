@@ -1000,6 +1000,138 @@ class LiveScanner(threading.Thread):
             u' Root listing unavailable; known-root fallback was used.'
             if root_discovery_error else u''))
 
+    def run_safe_signature_probes(self):
+        """Probe only explicitly reviewed, read-only native getters with zero arguments."""
+        from signature_probe_worker import parse_typeerror_signature
+        targets = [
+            ('ResMgr', 'isFile'),
+            ('ResMgr', 'isDir'),
+            ('ResMgr', 'openSection'),
+            ('ResMgr', 'resolveToAbsolutePath'),
+            ('BigWorld', 'isKeyDown'),
+            ('BigWorld', 'wg_getHardPointMatrix'),
+            ('BigWorld', 'wg_collideSegment'),
+            ('BigWorld', 'getGraphicsSetting')
+        ]
+        script = '''
+import sys, types, traceback, json
+_targets = %r
+_rows = []
+for _module_name, _member_name in _targets:
+    _row = {'module': _module_name, 'member': _member_name,
+            'target': _module_name + '.' + _member_name}
+    _module = sys.modules.get(_module_name)
+    if _module is None:
+        _row['status'] = 'MODULE_NOT_LOADED'
+        _rows.append(_row)
+        continue
+    try:
+        _target = vars(_module).get(_member_name)
+    except Exception:
+        _target = None
+    if _target is None:
+        _row['status'] = 'NOT_EXPORTED'
+        _rows.append(_row)
+        continue
+    try:
+        _row['callable_type'] = type(_target).__name__
+        _row['doc'] = str(getattr(_target, '__doc__', '') or '')[:4000]
+    except Exception:
+        _row['doc'] = ''
+    if (not callable(_target) or isinstance(_target, (types.FunctionType,
+            types.MethodType, type))):
+        _row['status'] = 'SKIPPED_NOT_NATIVE_CALLABLE'
+        _rows.append(_row)
+        continue
+    _doc = _row.get('doc', '')
+    if '(' in _doc and ')' in _doc:
+        _row['status'] = 'DOC_SIGNATURE_AVAILABLE'
+        _rows.append(_row)
+        continue
+    try:
+        # This is an intentionally incomplete zero-argument call, and only
+        # for the reviewed read-only target allowlist above. No dummy values,
+        # constructors, setters, callbacks or arbitrary discovered functions.
+        _target()
+        _row['status'] = 'ZERO_ARGUMENT_CALL_SUCCEEDED'
+    except Exception as _exc:
+        _row['status'] = 'EXCEPTION'
+        _row['error_type'] = type(_exc).__name__
+        try:
+            _row['error_message'] = str(_exc)[:12000]
+        except Exception:
+            _row['error_message'] = '<unavailable>'
+        # Capture traceback metadata only; never serialize frame locals.
+        _row['traceback'] = traceback.format_exc()[:12000]
+    _rows.append(_row)
+print(json.dumps(_rows))
+''' % (targets,)
+        self.emit(u'REPL: probing a small allowlist of read-only native getters for binding-level TypeError signatures.')
+        try:
+            rows = self._remote_exec(script)
+        except Exception:
+            self.error_reporter.save_error(
+                'SIGNATURE_PROBE_TRANSPORT', 'native_read_only_allowlist',
+                traceback.format_exc())
+            return {'attempted': 0, 'parsed': 0, 'errors': 1}
+        if not isinstance(rows, list):
+            self.error_reporter.save_error(
+                'SIGNATURE_PROBE_RESPONSE', 'native_read_only_allowlist',
+                'Unexpected signature probe response: %r' % (rows,))
+            return {'attempted': 0, 'parsed': 0, 'errors': 1}
+        attempted = parsed_count = errors = 0
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            status = _text(row.get('status'))
+            target = _text(row.get('target'))
+            if status == 'EXCEPTION':
+                attempted += 1
+                parsed = parse_typeerror_signature(
+                    target, row.get('error_type', ''),
+                    row.get('error_message', ''),
+                    row.get('traceback', ''))
+                parsed.update({
+                    'probe_status': status,
+                    'callable_type': _text(row.get('callable_type')),
+                    'doc': _text(row.get('doc'))[:4000],
+                    'probe_policy': 'EXPLICIT_READ_ONLY_NATIVE_ALLOWLIST_ZERO_ARGUMENT',
+                    'verification_status': 'SIGNATURE_CANDIDATE'
+                        if parsed.get('classification') not in (
+                            'UNCLASSIFIED_TYPEERROR', 'NOT_TYPEERROR')
+                        else 'UNKNOWN',
+                    'argument_values_used': [],
+                    'traceback_locals_saved': False})
+                if parsed.get('signature_candidates') or parsed.get('required_argument_count') is not None or parsed.get('argument_type_hint'):
+                    parsed_count += 1
+                else:
+                    errors += 1
+            else:
+                parsed = {
+                    'target': target, 'probe_status': status,
+                    'classification': status,
+                    'callable_type': _text(row.get('callable_type')),
+                    'doc': _text(row.get('doc'))[:4000],
+                    'probe_policy': 'EXPLICIT_READ_ONLY_NATIVE_ALLOWLIST_ZERO_ARGUMENT',
+                    'verification_status': 'INSPECTED',
+                    'note': 'No signature inferred from this outcome.'}
+                if status not in ('MODULE_NOT_LOADED', 'NOT_EXPORTED',
+                                  'SKIPPED_NOT_NATIVE_CALLABLE',
+                                  'DOC_SIGNATURE_AVAILABLE',
+                                  'ZERO_ARGUMENT_CALL_SUCCEEDED'):
+                    errors += 1
+            try:
+                if self.wotdata_store is not None:
+                    self.wotdata_store.save_signature_probe(parsed)
+            except Exception:
+                errors += 1
+                self.error_reporter.save_error(
+                    'SIGNATURE_PROBE_SAVE', target, traceback.format_exc())
+        self.emit(u'REPL: native signature probes finished; attempted=%d; parsed candidates=%d; unresolved/errors=%d.' % (
+            attempted, parsed_count, errors))
+        return {'attempted': attempted, 'parsed': parsed_count,
+                'errors': errors, 'targets': len(rows)}
+
     def run(self):
         started = time.time()
         if self.stop_event.is_set():
@@ -2634,6 +2766,14 @@ class WoTApiBrowser(object):
             if not self.stop_event.is_set():
                 resource_result = run_local_resource_research(
                     list(repl_worker.vfs_files))
+                signature_result = repl_worker.run_safe_signature_probes()
+                try:
+                    if update_research_phase is not None:
+                        signature_status = 'complete_with_errors' if signature_result.get('errors') else 'complete'
+                        update_research_phase(WOTDATA_DIR, 'api_signatures',
+                                              signature_status, signature_result)
+                except Exception:
+                    pass
                 try:
                     if update_research_phase is not None:
                         if resource_result is None:
