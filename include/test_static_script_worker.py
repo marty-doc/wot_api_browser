@@ -9,6 +9,7 @@ import threading
 import zipfile
 
 import static_script_worker as static_worker
+from research_exclusions import is_excluded_vfs_path
 from static_script_worker import (scan_static_scripts, _json_safe, _markdown,
                                   _candidate, _persist_record)
 from pyc_decompiler_worker import (run_worker as run_pyc_worker,
@@ -33,6 +34,14 @@ def run_tests():
         _assert(_candidate('misc/deep/module.py'), 'Python files at arbitrary res depths must be candidates')
         _assert(_candidate('assets/module.pyc'), 'Python 2.7 bytecode files must be static research candidates')
         _assert(not _candidate('assets/module.xml'), 'Non-Python files must not be parsed as Python')
+        _assert(is_excluded_vfs_path('mods/custom/file.py'),
+                'The client-root mods namespace must be excluded')
+        _assert(is_excluded_vfs_path('RES_MODS/1.0/file.pyc'),
+                'The client-root res_mods namespace must be excluded case-insensitively')
+        _assert(is_excluded_vfs_path('.\\\\mods\\\\custom\\\\file.py'),
+                'Windows and dot-prefixed client-root mod paths must be excluded')
+        _assert(not is_excluded_vfs_path('scripts/client/gui/mods/file.py'),
+                'A nested stock scripts/client/gui/mods path must remain in scope')
 
         # Invalid UTF-8 bytes from subprocess diagnostics must never break
         # Python 2.7 JSON or Markdown serialization.
