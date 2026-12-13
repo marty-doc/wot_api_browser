@@ -17,7 +17,15 @@ jobs:
         run: python -m py_compile wot_api_browser.py
       - name: Compile clean-reset utility
         run: python -m py_compile reset_knowledge_base.py
-      - name: Compile all include workers
+      - name: Compile research and knowledge modules
+        run: python -m py_compile include/research_exclusions.py include/research_plan.py include/knowledge_reset_worker.py include/knowledge_taxonomy.py include/research_guidance.py include/signature_probe_worker.py include/wotdata_store.py
+      - name: Compile resource and source workers
+        run: python -m py_compile include/static_script_worker.py include/resource_pipeline.py include/client_map_worker.py include/pkg_scanner.py include/resource_copy_worker.py include/dictionary_worker.py
+      - name: Compile engine and format workers
+        run: python -m py_compile include/dds_worker.py include/model_catalog_worker.py include/model_viewer_worker.py include/model_worker.py include/packed_section_worker.py include/primitives_processed_worker.py include/pyc_decompiler_worker.py include/visual_processed_worker.py
+      - name: Compile browser support workers
+        run: python -m py_compile include/repl_client.py include/decompile_tool.py include/resource_map_viewer.py include/__init__.py
+      - name: Compile tests
         run: python -m compileall -q include
       - name: Run worker and storage tests
         working-directory: include
