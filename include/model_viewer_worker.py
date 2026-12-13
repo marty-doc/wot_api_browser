@@ -5,8 +5,9 @@ from __future__ import print_function
 
 This module is an independent Model Viewer / Extractor tool, not part of the
 knowledge-base research pipeline. It never writes into the WoT installation or
-wotdata. Source resources are copied to TEMP for decoding, then removed only
-after the decoded artifact is saved and validated. Failed TEMP copies are
+wotdata. Original Game res resources are first copied and verified under
+project-local res; decoder staging copies are then placed in TEMP and removed
+only after the decoded artifact is saved and validated. Failed TEMP copies are
 intentionally retained for diagnosis. Analysis artifacts stay in a dedicated
 workspace below temp/model_viewer/ and are not automatically deleted.
 """
