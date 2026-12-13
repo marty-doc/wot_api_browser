@@ -985,7 +985,7 @@ class LiveScanner(threading.Thread):
             except Exception:
                 self.emit(u'WARNING: final wotdata index flush failed: %s' % to_unicode(traceback.format_exc()[-700:]))
 
-        final_status = 'stopped' if self.stop_event.is_set() else ('partial' if failed_paths else ('pending' if pending_index < len(pending) else 'complete'))
+        final_status = 'stopped' if self.stop_event.is_set() else ('partial' if failed_paths else ('pending' if request_buffer or pending_index < len(pending) else 'complete'))
         _write_vfs_checkpoint()
         _save_vfs_state(final_status)
         pending_count = len(request_buffer) + max(0, len(pending) - pending_index) + len(failed_paths)
