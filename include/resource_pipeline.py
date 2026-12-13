@@ -174,7 +174,8 @@ def _load_candidates(map_paths):
                                     row.get('virtual_path') or
                                     row.get('member_path') or '')
                 virtual_path = _text(virtual_path).replace(chr(92), '/').strip('/')
-                if not virtual_path or is_excluded_vfs_path(virtual_path):
+                if not virtual_path or (source_type == 'package' and
+                                        is_excluded_vfs_path(virtual_path)):
                     continue
                 extension = os.path.splitext(virtual_path)[1].lower()
                 if extension not in SUPPORTED_BINARY and extension not in SUPPORTED_TEXT:
