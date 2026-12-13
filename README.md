@@ -17,8 +17,9 @@ A read-only research browser for exploring the World of Tanks client, its BigWor
 3. Configure the game client root and the original `res` directory separately.
 4. Run **Scan res** to build the local resource/package map.
 5. Use **Export Python to project res** to copy `.py` and `.pyc` files, including Python members of PKG archives, into the separate project-local `res/` tree.
-6. Connect to the already-running game client through the existing REPL TCP server.
-7. Run **Full Scan** for a complete top-down pass, or **Scan** to resume the current phase. The order is runtime → native engine → VFS → project-local `res/scripts` → remaining Python → entity/network contracts and resource details → reviewed signature probes. The scan waits for REPL before starting lower-level work.
+6. Full Scan copies each supported non-Python resource from the original read-only source into project-local `res/`, verifies it, and analyzes that copy. TEMP is only decoder staging.
+7. Connect to the already-running game client through the existing REPL TCP server.
+8. Run **Full Scan** for a complete top-down pass, or **Scan** to resume the current phase. The order is runtime → native engine → VFS → project-local `res/scripts` → remaining Python → entity/network contracts and resource details → reviewed signature probes. The scan waits for REPL before starting lower-level work.
 
 Before using updated source files, run `build_wot_api_browser.bat` with the same Python 2.7 interpreter. The build compiles the browser and runs the repository's self-tests.
 
@@ -40,7 +41,7 @@ State-specific login/hangar/battle/replay observations remain separate follow-up
 - Never research, document, recommend, introspect or invoke `BigWorld.quit()`, `BigWorld.restartGame()`, `BigWorld.disconnect()`, `BigWorld.resetEntityManager()` or `BigWorld.clearAllSpaces()`. Static analysis filters their definitions, imports, aliases and call sites; runtime discovery filters direct entries and aliases by object identity.
 - Do not import unloaded game modules, call arbitrary discovered functions, evaluate descriptors, or mutate client resources.
 - The explicitly reviewed probes are `BigWorld.player()` for safe object-type discovery and a small native signature allowlist (`ResMgr.isFile`, `ResMgr.isDir`, `ResMgr.openSection`, `ResMgr.resolveToAbsolutePath`, `BigWorld.isKeyDown`, `BigWorld.wg_getHardPointMatrix`, `BigWorld.wg_collideSegment`, `BigWorld.getGraphicsSetting`). Signature probes use zero arguments only, skip Python functions/methods/constructors, and run after source/resource research. No arbitrary discovered callable is invoked.
-- All client files are read-only. Decoder/decompiler inputs requiring transformation must be copied to TEMP first.
+- The original game `res` tree is a read-only index/copy source. Static and resource analysis read project-local `wot_api_browser/res` only; decoder inputs are staged in TEMP from those verified project copies.
 - Runtime REPL commands are serialized over one persistent TCP connection. Do not run parallel commands inside the game client.
 
 ## Hierarchical knowledge tree
