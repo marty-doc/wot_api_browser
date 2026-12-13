@@ -16,7 +16,7 @@ A read-only research browser for exploring the World of Tanks client, its BigWor
 2. Start `run_wot_api_browser.bat` and select the Python 2.7 interpreter used by the client.
 3. Configure the game client root and the original `res` directory separately.
 4. Run **Scan res** to build the local resource/package map.
-5. Use **Export Python to project res** to copy `.py` and `.pyc` files, including Python members of PKG archives, into the separate project-local `res/` tree.
+5. Use **Export Python to project res** to copy `.py` and `.pyc` files, including Python members of PKG archives, into the separate project-local `res/` tree. Full Scan decompiles supported Python 2.7 bytecode and retains the resulting `.py` sources beside their bytecode under `res/scripts/`.
 6. Full Scan copies each supported non-Python resource from the original read-only source into project-local `res/`, verifies it, and analyzes that copy. TEMP is only decoder staging.
 7. Connect to the already-running game client through the existing REPL TCP server.
 8. Run **Full Scan** for a complete top-down pass, or **Scan** to resume the current phase. The order is runtime → native engine → VFS → project-local `res/scripts` → remaining Python → entity/network contracts and resource details → reviewed signature probes. The scan waits for REPL before starting lower-level work.
