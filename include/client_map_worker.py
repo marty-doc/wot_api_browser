@@ -29,15 +29,13 @@ def _text(value):
 
 
 def _safe_relative(value):
-    value = _text(value).replace('\\', '/').replace('\\', '/')
-    value = value.strip('/')
+    value = _text(value).replace(chr(92), '/').strip('/')
     if not value or value.startswith('/') or re.match(r'^[A-Za-z]:', value):
         raise ValueError('Unsafe relative path: %s' % value)
     parts = value.split('/')
     if any(part in ('', '.', '..') for part in parts):
         raise ValueError('Unsafe relative path: %s' % value)
     return '/'.join(parts)
-
 
 def _inside(root, path):
     root = os.path.normcase(os.path.realpath(root))
@@ -217,10 +215,7 @@ def _package_files(client_root):
         return result
     for current_root, dirs, filenames in os.walk(package_root):
         dirs[:] = [name for name in dirs
-                   if not os.path.islink(os.path.join(current_root, name))
-                   and not (os.path.normcase(os.path.abspath(current_root)) ==
-                            os.path.normcase(os.path.abspath(package_root)) and
-                            name.lower() in ('mods', 'res_mods'))]
+                   if not os.path.islink(os.path.join(current_root, name))]
         for name in filenames:
             path = os.path.join(current_root, name)
             if name.lower().endswith('.pkg') and not os.path.islink(path):
@@ -230,21 +225,15 @@ def _package_files(client_root):
 
 
 def _local_files(client_root):
+    """Enumerate the selected res tree; client-root mods are outside this root."""
     for current_root, dirs, filenames in os.walk(client_root):
-        relative_root = os.path.relpath(current_root, client_root).replace('\\\\', '/')
         dirs[:] = [name for name in dirs
-                   if not os.path.islink(os.path.join(current_root, name))
-                   and not (relative_root == '.' and
-                            name.lower() in ('mods', 'res_mods'))]
+                   if not os.path.islink(os.path.join(current_root, name))]
         for name in sorted(filenames, key=lambda value: value.lower()):
             path = os.path.join(current_root, name)
-            relative_path = os.path.relpath(path, client_root).replace('\\\\', '/')
-            if is_excluded_vfs_path(relative_path):
-                continue
             if os.path.islink(path) or name.lower().endswith('.wotmod'):
                 continue
             yield path
-
 
 def _load_partial_map_keys(local_paths, virtual_paths):
     local_seen = set()
