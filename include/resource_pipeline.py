@@ -59,7 +59,7 @@ MAX_RESOURCE_BYTES = _configured_limit(
 MAX_TEXT_BYTES = _configured_limit(
     'max_text_resource_bytes', 16 * 1024 * 1024)
 MAX_ITEMS_PER_RUN = None
-RESOURCE_PIPELINE_VERSION = 3
+RESOURCE_PIPELINE_VERSION = 4
 FLUSH_EVERY = 20
 
 
@@ -202,6 +202,37 @@ def _load_candidates(map_paths):
                     continue
                 seen.add(row['id'])
                 candidates.append(row)
+
+    def research_priority(row):
+        path = _text(row.get('virtual_path')).replace(chr(92), '/').lower()
+        extension = _text(row.get('extension')).lower()
+        if extension == '.def' or path.endswith('/entities.xml') or '/entity_defs/' in ('/' + path.strip('/') + '/'):
+            return 0
+        if '/vehicles/' in ('/' + path.strip('/') + '/') or '/items/' in ('/' + path.strip('/') + '/'):
+            return 1
+        if '/maps/' in ('/' + path.strip('/') + '/') or '/spaces/' in ('/' + path.strip('/') + '/'):
+            return 2
+        if extension in ('.xml', '.xml_processed', '.visual', '.gui',
+                         '.json', '.ini', '.txt', '.mfm'):
+            return 3
+        if extension in ('.model', '.visual_processed', '.primitives_processed'):
+            return 4
+        if extension in ('.dds', '.fx', '.hlsl', '.vsh', '.psh', '.shader'):
+            return 5
+        if '/gui/' in ('/' + path.strip('/') + '/'):
+            return 6
+        if '/sound/' in ('/' + path.strip('/') + '/') or '/audio/' in ('/' + path.strip('/') + '/'):
+            return 7
+        if '/particles/' in ('/' + path.strip('/') + '/') or '/effects/' in ('/' + path.strip('/') + '/'):
+            return 8
+        return 9
+
+    # Read high-level contracts and structured text before large binary assets.
+    candidates.sort(key=lambda row: (
+        research_priority(row),
+        _text(row.get('virtual_path')).lower(),
+        _text(row.get('source_type')).lower(),
+        _text(row.get('package_path')).lower()))
     return candidates
 
 def _worker_decode(worker_path, source_path, output_path, python_exe,
