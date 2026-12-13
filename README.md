@@ -39,6 +39,25 @@ Before using updated source files, run `build_wot_api_browser.bat` with the same
 - All client files are read-only. Decoder/decompiler inputs requiring transformation must be copied to TEMP first.
 - Runtime REPL commands are serialized over one persistent TCP connection. Do not run parallel commands inside the game client.
 
+## Hierarchical knowledge tree
+
+The knowledge store builds a navigable top-down taxonomy under `wotdata/`:
+runtime environment → native engine → Python architecture → static resources
+→ network contracts → state-specific live runtime → execution flows → API
+symbols → diagnostics/documentation → unknowns and coverage. Every domain and
+topic has its own folder, bounded JSONL observation shards, and Markdown/JSON
+metadata. The tree is also visible in the GUI. Detailed module/resource
+artifacts remain canonical and are linked rather than copied.
+
+The taxonomy is a coverage plan, not a claim that every subsystem is reachable
+in every client state. Empty topics remain explicit research gaps. Individual
+knowledge files are capped at 99 MiB; topic JSONL shards rotate below that cap.
+
+Native signature discovery prefers docstrings and static metadata. Error-based
+signature probing is restricted to explicitly reviewed read-only targets;
+arbitrary discovered functions are never called just to provoke TypeError.
+Traceback values and live player/account/session data are redacted.
+
 ## Knowledge and architecture
 
 The knowledge base lives under `wotdata/`. Module records are stored as individual JSON and Markdown artifacts; large collections can use JSONL shards. Runtime and static findings retain separate evidence provenance. Unknowns and failures are recorded rather than silently treated as absence.
