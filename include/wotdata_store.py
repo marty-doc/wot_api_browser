@@ -857,10 +857,20 @@ class WotDataStore(object):
                 if isinstance(entry, dict):
                     path = _u(entry.get('path') or entry.get('name')).strip()
                     if path:
-                        incoming.append({'id': path, 'path': path,
+                        extension = _u(entry.get('extension')).lower()
+                        row = {'id': path, 'path': path,
                             'name': _u(entry.get('name')), 'kind': _u(entry.get('kind', 'unknown')),
-                            'extension': _u(entry.get('extension')),
-                            'source': 'ResMgr.readDirectory', 'evidence': 'DISCOVERED_RUNTIME'})
+                            'extension': extension,
+                            'source': 'ResMgr.readDirectory', 'evidence': 'DISCOVERED_RUNTIME'}
+                        # A VFS path is only a candidate, not proof of importability.
+                        if extension in ('.py', '.pyc', '.pyd', '.dll', '.so', '.dylib'):
+                            row['module_candidate'] = True
+                            row['module_candidate_status'] = 'DISCOVERED_PATH_ONLY'
+                            row['module_candidate_type'] = (
+                                'python_source' if extension == '.py' else
+                                'python_bytecode' if extension == '.pyc' else
+                                'native_or_extension_binary')
+                        incoming.append(row)
             data['resources'] = self._merge(data.get('resources', []), incoming, 'path')
             resource_cap_reached = bool(MAX_RESOURCE_RECORDS and len(data['resources']) > MAX_RESOURCE_RECORDS)
             if resource_cap_reached:
