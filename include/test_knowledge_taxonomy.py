@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+import json
+import os
+import shutil
+import tempfile
+import unittest
+
+from knowledge_taxonomy import KnowledgeTaxonomy, classify_module, classify_resource
+
+
+class KnowledgeTaxonomyTests(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix='wot_taxonomy_test_')
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_tree_and_classification(self):
+        store = KnowledgeTaxonomy(self.root)
+        self.assertTrue(os.path.isfile(os.path.join(self.root, '_index', 'tree.json')))
+        self.assertEqual(classify_module('BigWorld'),
+                         ('01_cpp_core', '01_bigworld'))
+        self.assertEqual(classify_module('gui.shared.g_itemsCache')[0],
+                         '02_python_scripts')
+        self.assertEqual(classify_resource('scripts/entity_defs/Vehicle.def')[0],
+                         '04_network_contracts')
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.root, '01_cpp_core', '01_bigworld', 'topic.json')))
+
+    def test_dedup_and_revision(self):
+        store = KnowledgeTaxonomy(self.root)
+        row = {'id': 'module:test', 'kind': 'module', 'name': 'BigWorld',
+               'artifact': 'BigWorld/BigWorld.json'}
+        self.assertTrue(store.register('01_cpp_core', '01_bigworld', row))
+        self.assertFalse(store.register('01_cpp_core', '01_bigworld', row))
+        changed = dict(row)
+        changed['status'] = 'inspected'
+        self.assertTrue(store.register('01_cpp_core', '01_bigworld', changed))
+        meta_path = os.path.join(self.root, '01_cpp_core', '01_bigworld', 'topic.json')
+        with open(meta_path, 'rb') as stream:
+            meta = json.loads(stream.read().decode('utf-8'))
+        self.assertEqual(meta['record_count'], 2)
+
+    def test_jsonl_shard_rotation(self):
+        store = KnowledgeTaxonomy(self.root, max_file_bytes=4096)
+        for index in range(40):
+            store.register('10_unknowns_coverage', '06_hypotheses', {
+                'id': 'row-%d' % index, 'detail': 'x' * 350, 'target': str(index)})
+        folder = os.path.join(self.root, '10_unknowns_coverage', '06_hypotheses')
+        with open(os.path.join(folder, 'topic.json'), 'rb') as stream:
+            meta = json.loads(stream.read().decode('utf-8'))
+        self.assertGreater(len(meta['jsonl_shards']), 1)
+        for name in meta['jsonl_shards']:
+            self.assertLessEqual(os.path.getsize(os.path.join(folder, name)), 4096)
+
+
+if __name__ == '__main__':
+    unittest.main()
