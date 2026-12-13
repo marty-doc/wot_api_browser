@@ -317,7 +317,8 @@ def write_research_guidance(wotdata_root):
             ('safe_probe_allowlist', 'Explicitly reviewed safe probes'),
             ('runtime_safety', 'Runtime safety'),
             ('discovery_method', 'Discovery method'),
-            ('resource_research_method', 'Resource research method'),\n            ('signature_research_method', 'Signature research method'),\n            ('traceback_research_method', 'Traceback research method'),\n            ('coverage_rules', 'Coverage rules')):
+            ('resource_research_method', 'Resource research method'),
+            ('signature_research_method', 'Signature research method'),\n            ('traceback_research_method', 'Traceback research method'),\n            ('coverage_rules', 'Coverage rules')):
         lines.extend(['', '## ' + heading, ''])
         for item in GUIDANCE[section]:
             lines.append('- ' + item)
