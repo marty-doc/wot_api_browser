@@ -52,6 +52,9 @@ def main():
             stream.write(b'NOPE' + b'\x00' * 24)
         with open(os.path.join(loose, 'sample.visual_processed'), 'wb') as stream:
             stream.write(packed)
+        for extra_index in range(4):
+            with open(os.path.join(loose, 'extra_%d.bin' % extra_index), 'wb') as stream:
+                stream.write(b'opaque-resource-%d' % extra_index)
         mods_root = os.path.join(client, 'mods')
         res_mods_root = os.path.join(client, 'res_mods')
         os.makedirs(mods_root)
