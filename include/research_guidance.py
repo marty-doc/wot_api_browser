@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 16
+GUIDANCE_VERSION = 17
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
