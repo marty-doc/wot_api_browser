@@ -60,6 +60,9 @@ The **Full Scan** and **Scan** buttons use a strict two-stage workflow. **Clean 
 - **Scan** resumes from the last static and runtime checkpoints. Completed,
   unchanged source files are skipped; interrupted or not-yet-analyzed files
   continue from the saved state. A changed source hash is analyzed again.
+- Static `.py` analysis can run before the REPL is connected. If the source stage
+  completes while disconnected, its checkpoint is saved and the UI waits for a
+  connection; connect to the running client and press **Scan** to begin REPL research.
 - If static analysis is paused or fails fatally, the REPL stage is not started.
   A later **Scan** resumes static analysis first.
 - Static per-file records are stored under `wotdata/StaticScripts/files/`.
