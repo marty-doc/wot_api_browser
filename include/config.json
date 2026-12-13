@@ -67,7 +67,7 @@
     "never_change_game_mode": true,
     "read_only_by_default": true,
     "require_explicit_approval_for_state_changing_commands": true,
-    "repl_command_timeout_seconds": 90,
+    "repl_command_timeout_seconds": 300,
     "reconnect_without_resetting_progress": true,
     "invoke_discovered_callables": false,
     "allowlisted_read_only_accessors": [
@@ -86,11 +86,11 @@
     "transport": "tcp_persistent_framed",
     "completion_marker": "RESULT_or_ERROR_frames_followed_by_END",
     "connection_handshake": "HELLO_frame_then_print_only_command",
-    "max_response_bytes": 16777216,
-    "timeout_seconds": 90,
+    "max_response_bytes": 268435456,
+    "timeout_seconds": 300,
     "connect_timeout_seconds": 5,
     "max_command_bytes": 1048576,
-    "max_batch_modules": 6,
+    "max_batch_modules": 12,
     "max_header_bytes": 128
   }
 }
