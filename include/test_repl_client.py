@@ -106,6 +106,7 @@ def run():
         "print('PIPELINED_B')"
     ])
     assert len(pipelined) == 2
+    assert all('SECOND_REQUEST' in value for value in pipelined)
     assert client.sock is first_socket, 'Client should reuse one persistent connection'
 
     # Regression checks for generated in-client Python scripts.  Compile them
