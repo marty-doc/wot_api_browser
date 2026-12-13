@@ -1797,8 +1797,9 @@ class WoTApiBrowser(object):
         def analyze_selected():
             def task(model, resources):
                 from model_viewer_worker import analyze_model_resources
-                result = analyze_model_resources(model, resources, self.settings.client_root,
-                    TEMP_DIR, os.path.join(TEMP_DIR, 'model_viewer', 'analysis'))
+                result = analyze_model_resources(model, resources, self.settings.res_root,
+                    TEMP_DIR, os.path.join(TEMP_DIR, 'model_viewer', 'analysis'),
+                    project_res_root=RES_DIR)
                 return {'message': result.get('message', 'Analysis finished'),
                         'lines': result.get('lines', [])}
             run_background(task, u'Analysis completed')
@@ -1809,8 +1810,8 @@ class WoTApiBrowser(object):
                 return
             def task(model, resources):
                 from model_viewer_worker import export_model_resources
-                result = export_model_resources(model, resources, self.settings.client_root,
-                    TEMP_DIR, destination)
+                result = export_model_resources(model, resources, self.settings.res_root,
+                    TEMP_DIR, destination, project_res_root=RES_DIR)
                 return {'message': result.get('message', 'Export finished'),
                         'lines': result.get('lines', [])}
             run_background(task, u'Export completed')
