@@ -17,8 +17,6 @@ import time
 import zipfile
 import zlib
 
-from research_exclusions import is_excluded_vfs_path
-
 
 def _text(value):
     try:
@@ -243,8 +241,6 @@ def _local_files(client_root):
             if os.path.islink(path) or name.lower().endswith('.wotmod'):
                 continue
             relative = os.path.relpath(path, client_root).replace(chr(92), '/')
-            if is_game_root and is_excluded_vfs_path(relative):
-                continue
             yield path
 
 def _load_partial_map_keys(local_paths, virtual_paths):
@@ -418,8 +414,6 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                             try:
                                 member = _safe_relative(info.filename)
                             except ValueError:
-                                continue
-                            if is_excluded_vfs_path(member):
                                 continue
                             virtual_key = 'package|' + relative_package + '|' + member
                             if virtual_key in virtual_seen:
