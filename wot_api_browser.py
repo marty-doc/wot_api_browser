@@ -763,6 +763,8 @@ class LiveScanner(threading.Thread):
             if int(saved_state.get('version', 0) or 0) < 2:
                 force_full = True
             root_discovery_error = _text(saved_state.get('root_discovery_error', ''))
+            if root_discovery_error and not force_full:
+                self.errors += 1
             completed_paths = [
                 path for path in saved_state.get('completed', [])
                 if not _is_excluded_vfs_path(path)]
