@@ -82,7 +82,7 @@ GUIDANCE = {
         'Copy each selected supported resource from the original Game res into project-local wot_api_browser/res and verify it before inspection. All resource decoding and local analysis must read the project copy only; the original installation is a read-only copy source. Deduplicate identical logical paths, preserve alternate source provenance, and flag size/CRC conflicts for review rather than silently decoding duplicates.',
         'Prefer format identification and structural inspection before attempting decoding.',
         'Use a decoder only when its format assumptions are supported by evidence or clearly marked experimental.',
-        'Keep original client files read-only. Use project-local res as the durable resource copy and TEMP only as decoder staging; retain failed TEMP data for diagnosis.
+        'Keep original client files read-only. Use project-local res as the durable resource copy and TEMP only as decoder staging; retain failed TEMP data for diagnosis.',
     ],
     'stages': [
         {'id': 'runtime_baseline', 'order': 1, 'name': 'Runtime and Client Baseline',
