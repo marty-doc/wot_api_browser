@@ -18,7 +18,7 @@ import zipfile
 
 MAX_SOURCE_BYTES = 99 * 1024 * 1024
 MAX_KB_FILE_BYTES = 99 * 1024 * 1024
-ANALYSIS_VERSION = 5
+ANALYSIS_VERSION = 6
 MARKERS = ('scripts/', '/scripts/', 'res_mods/', 'mods/')
 PY27_MAGIC = '\x03\xf3\r\n'
 SUCCESS_STATUSES = ('SOURCE_PARSED', 'BYTECODE_DECOMPILED')
@@ -91,9 +91,9 @@ def _atomic(path, payload):
         raise
 
 def _candidate(path):
-    """Accept Python source/bytecode at every depth beneath the selected res root."""
+    """Accept only Python source files at every depth beneath project-local res/."""
     normalized = _text(path).replace(chr(92), '/').lower()
-    return normalized.endswith(('.py', '.pyc'))
+    return normalized.endswith('.py')
 
 def _expr(node):
     if node is None: return ''
@@ -574,7 +574,7 @@ def _persist_record(base, record):
 
 def scan_static_scripts(res_root, output_root, progress_callback=None,
                         stop_event=None, full_scan=False, temp_root=None):
-    """Analyze every .py/.pyc beneath the project res directory; never execute it."""
+    """Analyze only .py files beneath project-local res/; never execute them."""
     res_root = os.path.realpath(os.path.abspath(res_root))
     if not os.path.isdir(res_root):
         raise IOError('Selected project res folder does not exist: ' + res_root)
@@ -593,28 +593,17 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         with open(checkpoint, 'rb') as stream: state = json.loads(stream.read().decode('utf-8'))
     except Exception: state = {'schema_version': 1, 'files': {}}
     previous = state.get('files', {})
-    candidates, packages = [], []
+    candidates = []
     for current, dirs, names in os.walk(res_root):
-        dirs[:] = [x for x in dirs if not os.path.islink(os.path.join(current, x))]
+        dirs[:] = [name for name in dirs
+                   if not os.path.islink(os.path.join(current, name))]
         for filename in names:
             path = os.path.join(current, filename)
-            if os.path.islink(path): continue
+            if os.path.islink(path):
+                continue
             relative = os.path.relpath(path, res_root).replace(chr(92), '/')
-            if _candidate(relative): candidates.append(('loose', relative, path, ''))
-            if filename.lower().endswith(('.pkg', '.wotmod', '.zip')):
-                packages.append(path)
-    for package in sorted(packages, key=lambda x: x.lower()):
-        package_rel = os.path.relpath(package, res_root).replace(chr(92), '/')
-        try:
-            archive = zipfile.ZipFile(package, 'r')
-            try:
-                for info in archive.infolist():
-                    member = info.filename.replace(chr(92), '/')
-                    if not info.filename.endswith('/') and _candidate(member):
-                        candidates.append(('package', member, package, package_rel))
-            finally: archive.close()
-        except Exception:
-            continue
+            if _candidate(relative):
+                candidates.append(('loose', relative, path, ''))
     candidates.sort(key=lambda x: (x[0], x[3].lower(), x[1].lower()))
     current_state = dict(previous)
     analyzed = skipped = errors = decompiled_count = 0
@@ -783,9 +772,9 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         'schema_version': 3, 'res_root': res_root,
         'updated_utc': state['updated_utc'], 'complete': state['complete'],
         'counts': state['counts'], 'records_directory': 'files',
-        'note': ('Python 2.7 .pyc files are decompiled with the existing '
-                 'uncompyle2 adapter and then analyzed statically. Other '
-                 'bytecode versions remain explicitly unsupported.')}
+        'note': ('Only loose .py source files beneath project-local res/ are '
+                 'analyzed. .pyc files, archives and all other resource types '
+                 'are intentionally excluded from this research stage.')}
     _atomic(os.path.join(root, 'manifest.json'), json.dumps(
         _json_safe(manifest), ensure_ascii=True, sort_keys=True, indent=2).encode('utf-8'))
     return manifest
