@@ -1002,6 +1002,9 @@ class LiveScanner(threading.Thread):
 
     def run_safe_signature_probes(self):
         """Probe only explicitly reviewed, read-only native getters with zero arguments."""
+        if self.client_disconnected:
+            return {'attempted': 0, 'parsed': 0, 'errors': 0,
+                    'skipped': 'REPL disconnected'}
         from signature_probe_worker import parse_typeerror_signature
         targets = [
             ('ResMgr', 'isFile'),
