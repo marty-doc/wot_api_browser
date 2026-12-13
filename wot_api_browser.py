@@ -516,7 +516,7 @@ class LiveScanner(threading.Thread):
 
     def _load_runtime_checkpoints(self):
         vfs_data = self._read_checkpoint('vfs_resources.json', {'inspected': []})
-        if int(vfs_data.get('version', 0) or 0) < 2:
+        if int(vfs_data.get('version', 0) or 0) < 3:
             self.vfs_inspected_sections = set()
         else:
             self.vfs_inspected_sections = set(
@@ -529,7 +529,7 @@ class LiveScanner(threading.Thread):
             self.runtime_inspected_modules = dict(module_data.get('inspected', {}))
 
     def _write_runtime_checkpoints(self):
-        self._write_checkpoint('vfs_resources.json', {'version': 2,
+        self._write_checkpoint('vfs_resources.json', {'version': 3,
          'inspected': sorted(self.vfs_inspected_sections),
          'updated_at': now_string()})
         self._write_checkpoint('runtime_modules.json', {'version': 3,
@@ -760,7 +760,7 @@ class LiveScanner(threading.Thread):
         try:
             with open(state_path, 'rb') as state_stream:
                 saved_state = json.loads(state_stream.read().decode('utf-8'))
-            if int(saved_state.get('version', 0) or 0) < 2:
+            if int(saved_state.get('version', 0) or 0) < 3:
                 force_full = True
             root_discovery_error = _text(saved_state.get('root_discovery_error', ''))
             if root_discovery_error and not force_full:
@@ -830,7 +830,7 @@ class LiveScanner(threading.Thread):
             for failed_path in failed_paths:
                 if failed_path not in pending_checkpoint:
                     pending_checkpoint.append(failed_path)
-            payload = {'version': 2, 'status': status,
+            payload = {'version': 3, 'status': status,
              'completed': completed_paths,
              'pending': pending_checkpoint,
              'root_discovery_error': root_discovery_error,
