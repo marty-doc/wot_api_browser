@@ -91,8 +91,9 @@ it has findings: empty means not researched, not absent from the client.
 Every canonical Python source discovered under project-local res/scripts and
 the remaining res tree is indexed in its package/topic JSONL shard. Its detailed
 AST/bytecode JSON and Markdown stay in StaticScripts/files and are referenced by
-relative artifact paths; duplicate loose/PKG copies share one canonical record
-and are retained only as source aliases. The source code itself is not copied
+relative artifact paths; identical loose/PKG copies and `.py`/`.pyc` pairs that decompile to the same
+normalized source share one canonical record and are retained only as source
+aliases with their own hashes and package provenance. The source code itself is not copied
 into the topic index. Runtime modules, resource artifacts, VFS directories and
 unresolved items use the same topic-index approach.
 
