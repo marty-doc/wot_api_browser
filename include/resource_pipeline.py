@@ -384,6 +384,8 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
             os.path.normcase(os.path.realpath(manifest.get('client_root', ''))) !=
             os.path.normcase(os.path.realpath(client_root))):
         raise RuntimeError('A current client resource map is required for this installation.')
+    if int(manifest.get('schema_version', 0) or 0) < 2:
+        raise RuntimeError('Client resource map is outdated; run Scan res again to apply current exclusions and project-copy support.')
     virtual_names = manifest.get('virtual_maps') or [manifest.get('virtual_map', '')]
     virtual_names = [_text(name) for name in virtual_names if name]
     if not virtual_names:
