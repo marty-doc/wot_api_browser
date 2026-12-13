@@ -207,10 +207,12 @@ def _write_jsonl(stream, record):
 def _package_files(client_root):
     """Find PKG archives only under the selected res/packages directory."""
     result = []
-    package_root = os.path.join(client_root, 'packages')
-    if not os.path.isdir(package_root):
-        # Preserve the existing Full Scan caller, which supplies the game root.
-        package_root = os.path.join(client_root, 'res', 'packages')
+    res_candidate = os.path.join(client_root, 'res')
+    if (os.path.basename(os.path.normpath(client_root)).lower() != 'res'
+            and os.path.isdir(res_candidate)):
+        package_root = os.path.join(res_candidate, 'packages')
+    else:
+        package_root = os.path.join(client_root, 'packages')
     if not os.path.isdir(package_root):
         return result
     for current_root, dirs, filenames in os.walk(package_root):
