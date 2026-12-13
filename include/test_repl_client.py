@@ -85,7 +85,7 @@ def run():
     assert wot_api_browser.REPLClient is StandaloneREPLClient
 
     # One accepted socket must carry the handshake check and every command.
-    server = FakeReplServer(3)
+    server = FakeReplServer(5)
     server.start()
     client = wot_api_browser.REPLClient('127.0.0.1', server.port, timeout=3)
 
@@ -101,6 +101,11 @@ def run():
 
     second = client.request("print('SECOND_REQUEST')")
     assert 'SECOND_REQUEST' in second
+    pipelined = client.request_many([
+        "print('PIPELINED_A')",
+        "print('PIPELINED_B')"
+    ])
+    assert len(pipelined) == 2
     assert client.sock is first_socket, 'Client should reuse one persistent connection'
 
     # Regression checks for generated in-client Python scripts.  Compile them
