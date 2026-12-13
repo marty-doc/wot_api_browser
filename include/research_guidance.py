@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 6
+GUIDANCE_VERSION = 7
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -262,7 +262,7 @@ def write_research_guidance(wotdata_root):
     lines.append('These are saved runtime observations, not proof of behavior.')
     for module in context.get('modules', []):
         lines.append('')
-        lines.append('### %s — %s' % (
+        lines.append(u'### %s — %s' % (
             module.get('module', 'UNKNOWN'), module.get('status', 'UNKNOWN')))
         lines.append('Symbols: %d; relationships: %d; unknowns: %d.' % (
             module.get('symbol_count', 0), module.get('dependency_count', 0),
@@ -284,8 +284,20 @@ def write_research_guidance(wotdata_root):
             lines.append('- ' + item)
     lines.extend(['', '## Status vocabulary', ''])
     for key in sorted(GUIDANCE['status_vocabulary']):
-        lines.append('- **%s** — %s' % (
+        lines.append(u'- **%s** — %s' % (
             key, GUIDANCE['status_vocabulary'][key]))
     lines.append('')
-    _atomic_write(md_path, ('\n'.join(lines)).encode('utf-8'))
+    try:
+        unicode_type = unicode
+    except NameError:
+        unicode_type = str
+    normalized_lines = []
+    for line in lines:
+        if isinstance(line, unicode_type):
+            normalized_lines.append(line)
+        elif isinstance(line, bytes):
+            normalized_lines.append(line.decode('utf-8', 'replace'))
+        else:
+            normalized_lines.append(unicode_type(line))
+    _atomic_write(md_path, (u'\n'.join(normalized_lines)).encode('utf-8'))
     return json_path
