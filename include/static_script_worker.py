@@ -144,6 +144,10 @@ class Visitor(ast.NodeVisitor):
         while value.endswith('()'):
             value = value[:-2]
         parts = value.split('.')
+        forbidden_names = ('quit', 'restartgame', 'disconnect',
+                           'resetentitymanager', 'clearallspaces')
+        if self.module.lower() == 'bigworld' and value in forbidden_names:
+            return True
         if len(parts) > 1 and parts[0] in self.bigworld_aliases:
             return parts[-1] in ('quit', 'restartgame', 'disconnect',
                                  'resetentitymanager', 'clearallspaces')
@@ -192,6 +196,8 @@ class Visitor(ast.NodeVisitor):
         self.scope.pop()
 
     def visit_FunctionDef(self, node):
+        if self._forbidden_target(node.name):
+            return
         args = getattr(node, 'args', None)
         positional = []
         defaults = []
