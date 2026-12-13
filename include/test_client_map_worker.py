@@ -17,7 +17,7 @@ from client_map_worker import (
 
 
 def main():
-    client_map_worker.MAX_JSONL_SHARD_BYTES = 300
+    client_map_worker.MAX_JSONL_SHARD_BYTES = 420
     base = tempfile.mkdtemp(prefix='wot_client_map_test_')
     root = os.path.join(base, 'client')
     os.makedirs(root)
@@ -45,6 +45,11 @@ def main():
         dotjson_stream = open(dotjson_path, 'wb')
         dotjson_stream.write(b'{ }')
         dotjson_stream.close()
+        for extra_index in range(4):
+            extra_path = os.path.join(loose_dir, 'extra_%d.bin' % extra_index)
+            extra_stream = open(extra_path, 'wb')
+            extra_stream.write(b'opaque-resource-%d' % extra_index)
+            extra_stream.close()
 
         pkg_path = os.path.join(package_dir, 'scripts.pkg')
         archive = zipfile.ZipFile(pkg_path, 'w', zipfile.ZIP_STORED)
@@ -58,7 +63,7 @@ def main():
         manifest = scan_client(res_root, output)
         assert manifest['local_file_count'] >= 2
         assert manifest['package_count'] == 1
-        assert manifest['virtual_candidate_count'] == 4
+        assert manifest['virtual_candidate_count'] == 8
         assert manifest['complete'] is True
         catalog_dir = os.path.join(base, 'browser_wotdata', 'FileTypes')
         local_map_paths = [os.path.join(output, name)
