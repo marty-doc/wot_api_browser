@@ -51,6 +51,14 @@ def main():
             stream.write(b'NOPE' + b'\x00' * 24)
         with open(os.path.join(loose, 'sample.visual_processed'), 'wb') as stream:
             stream.write(packed)
+        mods_root = os.path.join(client, 'mods')
+        res_mods_root = os.path.join(client, 'res_mods')
+        os.makedirs(mods_root)
+        os.makedirs(res_mods_root)
+        with open(os.path.join(mods_root, 'ignored.xml'), 'wb') as stream:
+            stream.write(b'<mod/>')
+        with open(os.path.join(res_mods_root, 'ignored.xml'), 'wb') as stream:
+            stream.write(b'<mod/>')
         dds_values = [124, 0, 1, 1, 0, 0, 0] + [0] * 11 + [32, 0, 0, 0, 0, 0, 0, 0] + [0] * 5
         with open(os.path.join(loose, 'sample.dds'), 'wb') as stream:
             stream.write(b'DDS ' + struct.pack('<31I', *dds_values) + struct.pack('B', 0))
@@ -62,6 +70,14 @@ def main():
             archive.close()
 
         scan_client(client, maps)
+        with open(os.path.join(maps, 'client_map_manifest.json'), 'rb') as manifest_stream:
+            map_manifest = json.loads(manifest_stream.read().decode('utf-8'))
+        virtual_names = map_manifest.get('virtual_maps') or [map_manifest.get('virtual_map')]
+        for virtual_name in virtual_names:
+            with open(os.path.join(maps, virtual_name), 'rb') as map_stream:
+                map_rows = [json.loads(line.decode('utf-8')) for line in map_stream if line.strip()]
+            assert not any((row.get('source_path') or '').startswith(('mods/', 'res_mods/'))
+                           for row in map_rows)
         assert '.model' in SUPPORTED_BINARY
         assert '.visual_processed' in SUPPORTED_BINARY
         assert '.primitives_processed' in SUPPORTED_BINARY
