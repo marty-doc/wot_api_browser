@@ -19,7 +19,7 @@ from research_exclusions import is_forbidden_bigworld_target
 
 MAX_SOURCE_BYTES = 99 * 1024 * 1024
 MAX_KB_FILE_BYTES = 99 * 1024 * 1024
-ANALYSIS_VERSION = 7
+ANALYSIS_VERSION = 8
 MARKERS = ('scripts/', '/scripts/', 'res_mods/', 'mods/')
 PY27_MAGIC = '\x03\xf3\r\n'
 SUCCESS_STATUSES = ('SOURCE_PARSED', 'BYTECODE_DECOMPILED')
@@ -98,8 +98,15 @@ def _candidate(path):
 
 def _expr(node):
     if node is None: return ''
-    try: value = ast.dump(node)
-    except Exception: value = type(node).__name__
+    try:
+        for child in ast.walk(node):
+            if isinstance(child, ast.Name) and is_forbidden_bigworld_target(child.id):
+                return '<excluded BigWorld API expression>'
+            if isinstance(child, ast.Attribute) and is_forbidden_bigworld_target(_name(child)):
+                return '<excluded BigWorld API expression>'
+        value = ast.dump(node)
+    except Exception:
+        value = type(node).__name__
     return value[:1600]
 
 def _name(node):
@@ -147,7 +154,7 @@ class Visitor(ast.NodeVisitor):
         self.control_flow.append(row)
 
     def visit_ClassDef(self, node):
-        base_names = [_name(x) or _expr(x) for x in node.bases]
+        base_names = [_name(x) or _expr(x) for x in node.bases\n                      if not is_forbidden_bigworld_target(_name(x))]
         self.add(node.name, 'class', node, {
             'bases': base_names,
             'base_expressions': [_expr(x) for x in node.bases],
