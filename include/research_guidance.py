@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 5
+GUIDANCE_VERSION = 6
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -62,6 +62,14 @@ GUIDANCE = {
         'Track expected core module availability as loaded, importable only after explicit safe review, unavailable, or unknown.',
         'Expand discovery from observed module references, inheritance, imports, callbacks, and subsystem relationships.'
     ],
+    'vfs_discovery_method': [
+        'Discover VFS top-level namespaces from ResMgr.readDirectory(\'\') when supported; also seed known roots as compatibility fallbacks.',
+        'Walk every discovered directory breadth-first and checkpoint each completed directory; do not limit discovery to scripts or Python package names.',
+        'Treat ResMgr VFS paths as the runtime-visible resource namespace, distinct from loose files and PKG central-directory candidates on disk.',
+        'Record .py, .pyc, .pyd, .dll, .so and .dylib paths as module candidates only; a path does not prove importability, loading, or execution.',
+        'Keep resource inventory separate from detailed DataSection inspection. Inspect only supported resource families and preserve errors for unsupported formats.',
+        'Preserve original path, extension, directory/file classification, scan source, and evidence status for every discovered resource.'
+    ],
     'resource_research_method': [
         'Before decoding a resource, identify the engine subsystem and API evidence that appears to own or consume its type.',
         'Use runtime API findings to guide safe inspection choices, but do not assume an API name proves a file format.',
@@ -82,7 +90,7 @@ GUIDANCE = {
         {'id': 'runtime_expansion', 'order': 5, 'name': 'Runtime API Expansion',
          'goal': 'Find additional loaded modules, object relationships, and gaps.'},
         {'id': 'resmgr_inventory', 'order': 6, 'name': 'ResMgr Directory Discovery',
-         'goal': 'Map virtual directories, archives, files, and package relationships.'},
+         'goal': 'Discover the VFS root dynamically, walk all visible namespaces, and map resources independently of local Python source files.'},
         {'id': 'resource_classification', 'order': 7, 'name': 'Resource Classification',
          'goal': 'Classify resource families and link them to verified engine evidence.'},
         {'id': 'resource_research', 'order': 8, 'name': 'Resource Research',
