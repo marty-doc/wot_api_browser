@@ -17,7 +17,7 @@ from client_map_worker import (
 
 
 def main():
-    client_map_worker.MAX_JSONL_SHARD_BYTES = 300
+    client_map_worker.MAX_JSONL_SHARD_BYTES = 250
     base = tempfile.mkdtemp(prefix='wot_client_map_test_')
     root = os.path.join(base, 'client')
     os.makedirs(root)
