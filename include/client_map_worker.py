@@ -109,7 +109,7 @@ def _atomic_resource_tree_json(path, root, local_count,
                      (logical_count, local_count))
         stream.write('"package_member_occurrences":%d,"root":' % package_count)
         write_node(root)
-        stream.write(',"schema_version":1}')
+        stream.write(',"schema_version":2}')
         stream.flush()
     except Exception:
         stream.close()
@@ -457,7 +457,7 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
             local_map_names = local_writer.publish()
             virtual_map_names = virtual_writer.publish()
         manifest = {
-            'schema_version': 1,
+            'schema_version': 2,
             'created_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
             'client_root': client_root,
             'local_map': local_map_names[0],
