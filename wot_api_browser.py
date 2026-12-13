@@ -838,7 +838,7 @@ class LiveScanner(threading.Thread):
             _atomic_write(state_path, _json_bytes(payload))
 
         def _write_vfs_checkpoint():
-            self._write_checkpoint('vfs_resources.json', {'version': 2,
+            self._write_checkpoint('vfs_resources.json', {'version': 3,
              'inspected': sorted(self.vfs_inspected_sections),
              'updated_at': now_string()})
 
