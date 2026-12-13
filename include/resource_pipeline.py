@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import time
+import zlib
 import traceback
 import xml.etree.ElementTree as ET
 
@@ -482,8 +483,6 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
         extension = row.get('extension') or os.path.splitext(row.get('virtual_path', ''))[1].lower()
         source_rel = row.get('virtual_path', '')
         source_type = row.get('source_type')
-        if row.get('source_variant_conflict'):
-            warnings += 1
         copy_path = os.path.join(work_root, resource_id + extension)
         output_path = ''
         retry_pending = False
@@ -585,13 +584,22 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
             if size > MAX_RESOURCE_BYTES:
                 raise ValueError('Resource exceeds the %d-byte processing limit' % MAX_RESOURCE_BYTES)
             source_sha = hashlib.sha256()
+            source_crc = 0
             with open(copy_path, 'rb') as stream:
                 while True:
                     chunk = stream.read(1024 * 1024)
                     if not chunk:
                         break
                     source_sha.update(chunk)
+                    source_crc = zlib.crc32(chunk, source_crc)
             digest = source_sha.hexdigest()
+            source_crc32 = '%08x' % (source_crc & 0xffffffff)
+            for alias in row.get('source_aliases', []):
+                alias_crc = _text(alias.get('crc32')).lower()
+                if alias_crc and alias_crc != source_crc32:
+                    row['source_variant_conflict'] = True
+            if row.get('source_variant_conflict'):
+                warnings += 1
             if extension in SUPPORTED_BINARY:
                 worker_name = SUPPORTED_BINARY[extension]
                 worker_path = os.path.join(include_dir, worker_name)
@@ -727,6 +735,7 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                 'package_path': _text(row.get('package_path')),
                 'member_path': _text(row.get('member_path')),
                 'source_size_bytes': size, 'source_sha256': digest,
+                'source_crc32': source_crc32,
                 'project_res_copy': source_rel,
                 'source_aliases': row.get('source_aliases', []),
                 'source_variant_conflict': bool(row.get('source_variant_conflict')),
