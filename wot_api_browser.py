@@ -2330,16 +2330,6 @@ class WoTApiBrowser(object):
             '_children': {}, '_records': [], '_count': 0})
         leaf_node['_records'].append(record)
         leaf_node['_count'] += 1
-        else:
-            parts = [part for part in raw.split(u'/') if part]
-            while parts and parts[0].lower() in ('res', 'scripts'):
-                parts.pop(0)
-            if len(parts) > 1 and parts[0].lower() == 'client':
-                parts.pop(0)
-        if not parts:
-            parts = [to_unicode(record.get('id') or u'Unknown')]
-        return category, parts
-
     def _taxonomy_group_add(self, root, record):
         category, parts = self._taxonomy_record_parts(record)
         node = root.setdefault(category, {
