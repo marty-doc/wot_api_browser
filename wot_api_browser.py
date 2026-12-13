@@ -1897,6 +1897,8 @@ class WoTApiBrowser(object):
             mapped_root = manifest.get('client_root', '')
             if not manifest.get('complete', False):
                 return False
+            if int(manifest.get('schema_version', 0) or 0) < 2:
+                return False
             if os.path.normcase(os.path.realpath(selected)) != os.path.normcase(os.path.realpath(mapped_root)):
                 return False
             map_names = (
@@ -2038,7 +2040,8 @@ class WoTApiBrowser(object):
                         safe_names and
                         all(os.path.isfile(os.path.join(CLIENT_MAP_DIR, name))
                             for name in local_names + virtual_names))
-                    if saved_manifest.get('complete') and same_root and maps_exist:
+                    if (int(saved_manifest.get('schema_version', 0) or 0) >= 2 and
+                            saved_manifest.get('complete') and same_root and maps_exist):
                         result = saved_manifest
                         self.ui_queue.put((
                             'client_map_progress', 1, 1,
@@ -2815,10 +2818,11 @@ class WoTApiBrowser(object):
                     self.ui_queue.put(('log',
                         u'Resource research skipped: no readable client resource map. Run Scan res first.'))
                     return None
-                if (not map_manifest.get('complete') or
+                if (int(map_manifest.get('schema_version', 0) or 0) < 2 or
+                        not map_manifest.get('complete') or
                         os.path.normcase(os.path.realpath(
                             map_manifest.get('client_root', ''))) !=
-                        os.path.normcase(os.path.realpath(res_root))):
+                        os.path.normcase(os.path.realpath(res_root)):
                     self.ui_queue.put(('log',
                         u'Resource research skipped: the res map is incomplete or belongs to another installation. Run Scan res again.'))
                     return None
