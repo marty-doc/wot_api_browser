@@ -1,0 +1,558 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "b54a761e3d71629a66f4095137e85cab8207123d", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 4, 
+      "scope": "hangar_gui_config"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "presets.update", 
+      "line_number": 15, 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "attribute": "presets", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "c.presets", 
+      "line_number": 15, 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "presetsForQueueTypes.update", 
+      "line_number": 16, 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "attribute": "modes", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "c.modes", 
+      "line_number": 16, 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "attribute": "readConfig", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "reader.readConfig", 
+      "line_number": 26, 
+      "scope": "getHangarGuiConfig"
+    }
+  ], 
+  "bytecode_size_bytes": 1360, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "hangar_gui_config", 
+      "target_name": "namedtuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "hangar_gui_config", 
+      "target_name": "namedtuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "hangar_gui_config", 
+      "target_name": "namedtuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_updateConfig", 
+      "target_name": "presets.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_updateConfig", 
+      "target_name": "presetsForQueueTypes.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_updateConfig", 
+      "target_name": "HangarGuiSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getHangarGuiConfig", 
+      "target_name": "HangarGuiSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getHangarGuiConfig", 
+      "target_name": "reader.readConfig"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getHangarGuiConfig", 
+      "target_name": "_updateConfig"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "hangar_gui_config", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "iterator": "List(elts=[Name(id='fullConfig', ctx=Load()), Name(id='config', ctx=Load())], ctx=Load())", 
+      "kind": "FOR", 
+      "line": 14, 
+      "scope": "_updateConfig", 
+      "target": "Name(id='c', ctx=Store())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "_updateConfig", 
+      "value_expression": "Call(func=Name(id='HangarGuiSettings', ctx=Load()), args=[Name(id='presets', ctx=Load()), Name(id='presetsForQueueTypes', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 22, 
+      "names": [
+        "_HANGAR_GUI_CONFIG"
+      ], 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "getHangarGuiConfig", 
+      "test": "Compare(left=Name(id='_HANGAR_GUI_CONFIG', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "iterator": "Name(id='readers', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 25, 
+      "scope": "getHangarGuiConfig", 
+      "target": "Name(id='reader', ctx=Store())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "getHangarGuiConfig", 
+      "value_expression": "Name(id='_HANGAR_GUI_CONFIG', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_bdmpst', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\156ae6660b3f_hangar_gui_config.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1162, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1360, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:36:55 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:36:55 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "hangar_gui_config", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "typing", 
+      "scope": "hangar_gui_config"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "None", 
+      "scope": "hangar_gui_config"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "namedtuple", 
+      "scope": "hangar_gui_config"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "namedtuple", 
+      "scope": "hangar_gui_config"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "namedtuple", 
+      "scope": "hangar_gui_config"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "fullConfig", 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "config", 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "presets", 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "c", 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "presetsForQueueTypes", 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "c", 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "HangarGuiSettings", 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "presets", 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "presetsForQueueTypes", 
+      "scope": "_updateConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "_HANGAR_GUI_CONFIG", 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "None", 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "HangarGuiSettings", 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "readers", 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "reader", 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "fullConfig", 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "_updateConfig", 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "fullConfig", 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "config", 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "fullConfig", 
+      "scope": "getHangarGuiConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "_HANGAR_GUI_CONFIG", 
+      "scope": "getHangarGuiConfig"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hangar_gui_config", 
+      "target_name": "collections"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hangar_gui_config", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IPresetReader"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hangar_gui_config", 
+      "target_name": "gui.hangar_presets.obsolete.hangar_presets_reader"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "66a22a82d7ab9f8ce0402de4c4a6cc4a2547a9d7", 
+  "size_bytes": 1162, 
+  "source_path": "scripts/client/gui/hangar_presets/obsolete/hangar_gui_config.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_HANGAR_GUI_CONFIG|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "_HANGAR_GUI_CONFIG", 
+      "qualified_name": "_HANGAR_GUI_CONFIG", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarGuiSettings|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "HangarGuiSettings", 
+      "qualified_name": "HangarGuiSettings", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='HangarGuiSettings'), Tuple(elts=[Str(s='presets'), Str(s='modes')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarGuiPreset|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "HangarGuiPreset", 
+      "qualified_name": "HangarGuiPreset", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='HangarGuiPreset'), Tuple(elts=[Str(s='visibleComponents'), Str(s='hiddenComponents')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PresetSettings|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "PresetSettings", 
+      "qualified_name": "PresetSettings", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='PresetSettings'), Tuple(elts=[Str(s='type'), Str(s='layout'), Str(s='isChangeable')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "fullConfig", 
+        "config"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_updateConfig|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "_updateConfig", 
+      "qualified_name": "_updateConfig", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_updateConfig.presets|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "presets", 
+      "qualified_name": "_updateConfig.presets", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_updateConfig.presetsForQueueTypes|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "presetsForQueueTypes", 
+      "qualified_name": "_updateConfig.presetsForQueueTypes", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "readers"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getHangarGuiConfig|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "getHangarGuiConfig", 
+      "qualified_name": "getHangarGuiConfig", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getHangarGuiConfig.fullConfig|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "fullConfig", 
+      "qualified_name": "getHangarGuiConfig.fullConfig", 
+      "value_expression": "Call(func=Name(id='HangarGuiSettings', ctx=Load()), args=[Dict(keys=[], values=[]), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getHangarGuiConfig.config|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "config", 
+      "qualified_name": "getHangarGuiConfig.config", 
+      "value_expression": "Call(func=Attribute(value=Name(id='reader', ctx=Load()), attr='readConfig', ctx=Load()), args=[Name(id='fullConfig', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getHangarGuiConfig.fullConfig|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "fullConfig", 
+      "qualified_name": "getHangarGuiConfig.fullConfig", 
+      "value_expression": "Call(func=Name(id='_updateConfig', ctx=Load()), args=[Name(id='fullConfig', ctx=Load()), Name(id='config', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getHangarGuiConfig._HANGAR_GUI_CONFIG|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "_HANGAR_GUI_CONFIG", 
+      "qualified_name": "getHangarGuiConfig._HANGAR_GUI_CONFIG", 
+      "value_expression": "Name(id='fullConfig', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

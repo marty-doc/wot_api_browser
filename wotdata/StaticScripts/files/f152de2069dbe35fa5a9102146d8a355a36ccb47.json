@@ -1,0 +1,201 @@
+{
+  "analyzed_source_sha1": "d89aa0c22c1778a33ce9f510b154f7e09f22981e", 
+  "attribute_accesses": [
+    {
+      "attribute": "NOT_DEFINED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ActiveAmmoMode.NOT_DEFINED", 
+      "line_number": 10, 
+      "scope": "DefaultAmmoMode.getActiveMode"
+    }, 
+    {
+      "attribute": "NOT_DEFINED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ShellMode.NOT_DEFINED", 
+      "line_number": 16, 
+      "scope": "DefaultAmmoMode.getShellMode"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "DefaultAmmoMode.getActiveMode", 
+      "value_expression": "Attribute(value=Name(id='ActiveAmmoMode', ctx=Load()), attr='NOT_DEFINED', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "DefaultAmmoMode.getModifiedShells", 
+      "value_expression": "Tuple(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "DefaultAmmoMode.getShellMode", 
+      "value_expression": "Attribute(value=Name(id='ShellMode', ctx=Load()), attr='NOT_DEFINED', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "shells", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ActiveAmmoMode", 
+      "scope": "DefaultAmmoMode.getActiveMode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ShellMode", 
+      "scope": "DefaultAmmoMode.getShellMode"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shells", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shells", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ActiveAmmoMode"
+        }, 
+        {
+          "alias": "", 
+          "name": "ShellMode"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shells", 
+      "target_name": "gui.battle_control.components_states.ammo.constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IAmmoMode"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shells", 
+      "target_name": "gui.battle_control.components_states.ammo.interfaces"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "shells.DefaultAmmoMode", 
+      "target_name": "IAmmoMode"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d89aa0c22c1778a33ce9f510b154f7e09f22981e", 
+  "size_bytes": 558, 
+  "source_path": "scripts/client/gui/battle_control/components_states/ammo/shells.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IAmmoMode', ctx=Load())"
+      ], 
+      "bases": [
+        "IAmmoMode"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DefaultAmmoMode|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "DefaultAmmoMode", 
+      "qualified_name": "DefaultAmmoMode", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DefaultAmmoMode.getActiveMode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "getActiveMode", 
+      "qualified_name": "DefaultAmmoMode.getActiveMode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DefaultAmmoMode.getModifiedShells|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getModifiedShells", 
+      "qualified_name": "DefaultAmmoMode.getModifiedShells", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "shellIntCD"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DefaultAmmoMode.getShellMode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getShellMode", 
+      "qualified_name": "DefaultAmmoMode.getShellMode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

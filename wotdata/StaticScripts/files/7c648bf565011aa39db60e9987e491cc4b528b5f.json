@@ -1,0 +1,911 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "4a186929b56591f4cbbc210e4bedeab750892565", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 8, 
+      "scope": "dependency"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MOCK_IMPORT_ERRORS.append", 
+      "line_number": 58, 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "attribute": "modules", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.modules", 
+      "line_number": 75, 
+      "scope": "dependencyMocker"
+    }
+  ], 
+  "bytecode_size_bytes": 3378, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MockObject.__call__", 
+      "target_name": "MockObject"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MockObject.__getitem__", 
+      "target_name": "MockObject"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MockObject.__getattr__", 
+      "target_name": "MockObject"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 56, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "tryImportGen", 
+      "target_name": "import_module"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 58, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "tryImportGen", 
+      "target_name": "MOCK_IMPORT_ERRORS.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 58, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "tryImportGen", 
+      "target_name": "str"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 64, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "dependencyImporter", 
+      "target_name": "list"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 64, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "dependencyImporter", 
+      "target_name": "tryImportGen"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 65, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "dependencyImporter", 
+      "target_name": "import_module"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 71, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "dependencyMocker", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 74, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "dependencyMocker", 
+      "target_name": "MockObject"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "dependency", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "dependency", 
+      "test": "Name(id='IS_VS_EDITOR', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "MockObjectMeta.__getitem__", 
+      "value_expression": "Name(id='MockObject', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "MockObjectMeta.__getattr__", 
+      "value_expression": "Name(id='MockObject', ctx=Load())"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 21, 
+      "scope": "MockObjectMeta.__iter__", 
+      "test": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 22, 
+      "scope": "MockObjectMeta.__iter__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "MockObjectMeta.__iter__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "MockObject.__call__", 
+      "value_expression": "Call(func=Name(id='MockObject', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 36, 
+      "scope": "MockObject.__getitem__", 
+      "value_expression": "Call(func=Name(id='MockObject', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "MockObject.__getattr__", 
+      "value_expression": "Call(func=Name(id='MockObject', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 42, 
+      "scope": "MockObject.__iter__", 
+      "test": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 43, 
+      "scope": "MockObject.__iter__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 45, 
+      "scope": "MockObject.__iter__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 48, 
+      "scope": "MockObject.__str__", 
+      "value_expression": "Str(s='')"
+    }, 
+    {
+      "iterator": "Name(id='modules', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 54, 
+      "scope": "tryImportGen", 
+      "target": "Name(id='module', ctx=Store())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 55, 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 56, 
+      "scope": "tryImportGen", 
+      "value_expression": "Call(func=Name(id='import_module', ctx=Load()), args=[Name(id='module', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_type": "Name(id='Exception', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 57, 
+      "scope": "tryImportGen", 
+      "target": "er"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 59, 
+      "scope": "tryImportGen", 
+      "value_expression": "Name(id='MockObject', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 63, 
+      "scope": "dependencyImporter", 
+      "test": "Name(id='IS_VS_EDITOR', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 64, 
+      "scope": "dependencyImporter", 
+      "value_expression": "Call(func=Name(id='list', ctx=Load()), args=[Call(func=Name(id='tryImportGen', ctx=Load()), args=[Name(id='modules', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 65, 
+      "scope": "dependencyImporter", 
+      "value_expression": "ListComp(elt=Call(func=Name(id='import_module', ctx=Load()), args=[Name(id='module', ctx=Load())], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Name(id='module', ctx=Store()), iter=Name(id='modules', ctx=Load()), ifs=[])])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 69, 
+      "scope": "dependencyMocker", 
+      "test": "Name(id='IS_VS_EDITOR', ctx=Load())"
+    }, 
+    {
+      "iterator": "Name(id='modules', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 70, 
+      "scope": "dependencyMocker", 
+      "target": "Name(id='module', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 71, 
+      "scope": "dependencyMocker", 
+      "test": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='module', ctx=Load()), Name(id='tuple', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_qzi3za', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\7c648bf56501_dependency.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1983, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 3378, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:36:27 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:36:27 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "dependency", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "typing", 
+      "scope": "dependency"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "IS_VS_EDITOR", 
+      "scope": "dependency"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "MockObject", 
+      "scope": "MockObjectMeta.__getitem__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "MockObject", 
+      "scope": "MockObjectMeta.__getattr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "False", 
+      "scope": "MockObjectMeta.__iter__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "MockObject", 
+      "scope": "MockObject.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "MockObject", 
+      "scope": "MockObject.__getitem__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "MockObject", 
+      "scope": "MockObject.__getattr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "False", 
+      "scope": "MockObject.__iter__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "modules", 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "import_module", 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "module", 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "Exception", 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "MOCK_IMPORT_ERRORS", 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "module", 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "str", 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "er", 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "MockObject", 
+      "scope": "tryImportGen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 63, 
+      "name": "IS_VS_EDITOR", 
+      "scope": "dependencyImporter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "list", 
+      "scope": "dependencyImporter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "tryImportGen", 
+      "scope": "dependencyImporter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "modules", 
+      "scope": "dependencyImporter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "import_module", 
+      "scope": "dependencyImporter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "module", 
+      "scope": "dependencyImporter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "modules", 
+      "scope": "dependencyImporter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 69, 
+      "name": "IS_VS_EDITOR", 
+      "scope": "dependencyMocker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "modules", 
+      "scope": "dependencyMocker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 71, 
+      "name": "isinstance", 
+      "scope": "dependencyMocker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 71, 
+      "name": "module", 
+      "scope": "dependencyMocker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 71, 
+      "name": "tuple", 
+      "scope": "dependencyMocker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 72, 
+      "name": "module", 
+      "scope": "dependencyMocker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 74, 
+      "name": "module", 
+      "scope": "dependencyMocker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 74, 
+      "name": "MockObject", 
+      "scope": "dependencyMocker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 75, 
+      "name": "sys", 
+      "scope": "dependencyMocker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 75, 
+      "name": "path", 
+      "scope": "dependencyMocker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 75, 
+      "name": "mock", 
+      "scope": "dependencyMocker"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dependency", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dependency", 
+      "target_name": "sys"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dependency", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "import_module"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dependency", 
+      "target_name": "importlib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IS_VS_EDITOR"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dependency", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "with_metaclass"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dependency", 
+      "target_name": "py2to3.patched_future"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ModuleType"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dependency", 
+      "target_name": "types"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "dependency.MockObjectMeta", 
+      "target_name": "type"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 27, 
+      "relation_type": "INHERITS", 
+      "source_name": "dependency.MockObject", 
+      "target_name": "with_metaclass()"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "28a4ec3ced085176d6c443c808e39fb8703fcc72", 
+  "size_bytes": 1983, 
+  "source_path": "scripts/common/visual_script/dependency.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='type', ctx=Load())"
+      ], 
+      "bases": [
+        "type"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObjectMeta|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "MockObjectMeta", 
+      "qualified_name": "MockObjectMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "item"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObjectMeta.__getitem__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__getitem__", 
+      "qualified_name": "MockObjectMeta.__getitem__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "item"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObjectMeta.__getattr__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "__getattr__", 
+      "qualified_name": "MockObjectMeta.__getattr__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObjectMeta.__iter__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "__iter__", 
+      "qualified_name": "MockObjectMeta.__iter__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Call(func=Name(id='with_metaclass', ctx=Load()), args=[Name(id='MockObjectMeta', ctx=Load()), Name(id='object', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "bases": [
+        "with_metaclass()"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObject|class", 
+      "kind": "class", 
+      "line": 27, 
+      "name": "MockObject", 
+      "qualified_name": "MockObject", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObject.__init__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 29, 
+      "name": "__init__", 
+      "qualified_name": "MockObject.__init__", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObject.__call__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 32, 
+      "name": "__call__", 
+      "qualified_name": "MockObject.__call__", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "item"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObject.__getitem__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "__getitem__", 
+      "qualified_name": "MockObject.__getitem__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "item"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObject.__getattr__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 38, 
+      "name": "__getattr__", 
+      "qualified_name": "MockObject.__getattr__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObject.__iter__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 41, 
+      "name": "__iter__", 
+      "qualified_name": "MockObject.__iter__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MockObject.__str__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 47, 
+      "name": "__str__", 
+      "qualified_name": "MockObject.__str__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MOCK_IMPORT_ERRORS|assignment", 
+      "kind": "assignment", 
+      "line": 51, 
+      "name": "MOCK_IMPORT_ERRORS", 
+      "qualified_name": "MOCK_IMPORT_ERRORS", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "modules"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "tryImportGen|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 53, 
+      "name": "tryImportGen", 
+      "qualified_name": "tryImportGen", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "dependencyImporter|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 62, 
+      "name": "dependencyImporter", 
+      "qualified_name": "dependencyImporter", 
+      "return_annotation": "", 
+      "vararg": "modules", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "dependencyMocker|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 68, 
+      "name": "dependencyMocker", 
+      "qualified_name": "dependencyMocker", 
+      "return_annotation": "", 
+      "vararg": "modules", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 78, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='dependencyImporter'), Str(s='dependencyMocker')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

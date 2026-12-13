@@ -1,0 +1,416 @@
+{
+  "analyzed_source_sha1": "904460f7892b6fab0f37972fa8dc7bb51f053572", 
+  "attribute_accesses": [
+    {
+      "attribute": "ACCOUNT_COMPLETION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOOLTIPS_CONSTANTS.ACCOUNT_COMPLETION", 
+      "line_number": 12, 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "attribute": "ToolTipContext", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "contexts.ToolTipContext", 
+      "line_number": 12, 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 18, 
+      "scope": "AccountCompletionTooltipData.__init__"
+    }, 
+    {
+      "attribute": "ACCOUNT_COMPLETION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOOLTIPS_CONSTANTS.ACCOUNT_COMPLETION", 
+      "line_number": 18, 
+      "scope": "AccountCompletionTooltipData.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getTooltipBuilders", 
+      "target_name": "TooltipWindowBuilder"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getTooltipBuilders", 
+      "target_name": "AccountCompletionTooltipData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getTooltipBuilders", 
+      "target_name": "contexts.ToolTipContext"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AccountCompletionTooltipData.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AccountCompletionTooltipData.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "useDecorator", 
+        "ownerViewID"
+      ], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AccountCompletionTooltipData.getDisplayableData", 
+      "target_name": "DecoratedTooltipWindow"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AccountCompletionTooltipData.getDisplayableData", 
+      "target_name": "HangarTooltipView"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "getTooltipBuilders", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='TooltipWindowBuilder', ctx=Load()), args=[Attribute(value=Name(id='TOOLTIPS_CONSTANTS', ctx=Load()), attr='ACCOUNT_COMPLETION', ctx=Load()), Name(id='None', ctx=Load()), Call(func=Name(id='AccountCompletionTooltipData', ctx=Load()), args=[Call(func=Attribute(value=Name(id='contexts', ctx=Load()), attr='ToolTipContext', ctx=Load()), args=[Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "AccountCompletionTooltipData.getDisplayableData", 
+      "value_expression": "Call(func=Name(id='DecoratedTooltipWindow', ctx=Load()), args=[Call(func=Name(id='HangarTooltipView', ctx=Load()), args=[Name(id='email', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[keyword(arg='useDecorator', value=Name(id='False', ctx=Load())), keyword(arg='ownerViewID', value=Name(id='ownerViewID', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "account_completion_builders", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "TooltipWindowBuilder", 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "TOOLTIPS_CONSTANTS", 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "AccountCompletionTooltipData", 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "contexts", 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "super", 
+      "scope": "AccountCompletionTooltipData.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "AccountCompletionTooltipData", 
+      "scope": "AccountCompletionTooltipData.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "AccountCompletionTooltipData.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "context", 
+      "scope": "AccountCompletionTooltipData.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "TOOLTIPS_CONSTANTS", 
+      "scope": "AccountCompletionTooltipData.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "DecoratedTooltipWindow", 
+      "scope": "AccountCompletionTooltipData.getDisplayableData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "HangarTooltipView", 
+      "scope": "AccountCompletionTooltipData.getDisplayableData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "email", 
+      "scope": "AccountCompletionTooltipData.getDisplayableData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "False", 
+      "scope": "AccountCompletionTooltipData.getDisplayableData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "ownerViewID", 
+      "scope": "AccountCompletionTooltipData.getDisplayableData"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "account_completion_builders", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TOOLTIPS_CONSTANTS"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "account_completion_builders", 
+      "target_name": "gui.Scaleform.genConsts.TOOLTIPS_CONSTANTS"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DecoratedTooltipWindow"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "account_completion_builders", 
+      "target_name": "gui.impl.backport.backport_tooltip"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HangarTooltipView"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "account_completion_builders", 
+      "target_name": "gui.impl.lobby.account_completion.tooltips.hangar_tooltip_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ToolTipBaseData"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "account_completion_builders", 
+      "target_name": "gui.shared.tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "contexts"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "account_completion_builders", 
+      "target_name": "gui.shared.tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TooltipWindowBuilder"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "account_completion_builders", 
+      "target_name": "gui.shared.tooltips.builders"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "account_completion_builders.AccountCompletionTooltipData", 
+      "target_name": "ToolTipBaseData"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "904460f7892b6fab0f37972fa8dc7bb51f053572", 
+  "size_bytes": 1141, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/tooltips/account_completion_builders.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='getTooltipBuilders')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getTooltipBuilders|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "getTooltipBuilders", 
+      "qualified_name": "getTooltipBuilders", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ToolTipBaseData', ctx=Load())"
+      ], 
+      "bases": [
+        "ToolTipBaseData"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccountCompletionTooltipData|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "AccountCompletionTooltipData", 
+      "qualified_name": "AccountCompletionTooltipData", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "context"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccountCompletionTooltipData.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "__init__", 
+      "qualified_name": "AccountCompletionTooltipData.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "email", 
+        "ownerViewID"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccountCompletionTooltipData.getDisplayableData|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 20, 
+      "name": "getDisplayableData", 
+      "qualified_name": "AccountCompletionTooltipData.getDisplayableData", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

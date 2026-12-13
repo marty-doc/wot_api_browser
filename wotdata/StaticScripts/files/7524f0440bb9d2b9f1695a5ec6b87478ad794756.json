@@ -1,0 +1,886 @@
+{
+  "analyzed_source_sha1": "c17d9f14cc5db9d6f1c7e55b5054da2dba96d2ef", 
+  "attribute_accesses": [
+    {
+      "attribute": "split", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "mod.split", 
+      "line_number": 41, 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "join", 
+      "line_number": 42, 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "join", 
+      "line_number": 44, 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "mapping1.items", 
+      "line_number": 50, 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "attribute": "split", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "py3k.split", 
+      "line_number": 51, 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "join", 
+      "line_number": 70, 
+      "scope": "FixImports2"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "all_modules_subpattern", 
+      "target_name": "mod.split"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "all_modules_subpattern", 
+      "target_name": "join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 44, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "all_modules_subpattern", 
+      "target_name": "join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 49, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "build_import_pattern", 
+      "target_name": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 50, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "build_import_pattern", 
+      "target_name": "mapping1.items"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 51, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "build_import_pattern", 
+      "target_name": "py3k.split"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 70, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixImports2", 
+      "target_name": "join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 70, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixImports2", 
+      "target_name": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 73, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "FixImports2.transform", 
+      "target_name": "touch_import_top"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 43, 
+      "operator": "Add", 
+      "scope": "all_modules_subpattern", 
+      "target": "ret", 
+      "value_expression": "Str(s=u' | ')"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 44, 
+      "operator": "Add", 
+      "scope": "all_modules_subpattern", 
+      "target": "ret", 
+      "value_expression": "BinOp(left=Call(func=Attribute(value=Str(s=u' | '), attr='join', ctx=Load()), args=[ListComp(elt=BinOp(left=Name(id='simple_name', ctx=Load()), op=Mod(), right=Subscript(value=Name(id='mod', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load())), generators=[comprehension(target=Name(id='mod', ctx=Store()), iter=Name(id='names_dot_attrs', ctx=Load()), ifs=[Compare(left=Subscript(value=Name(id='mod', ctx=Load()), slice=Index(value=Num(n=1)), ctx=Load()), ops=[Eq()], comparators=[Str(s=u'__init__')])])])], keywords=[], starargs=None, kwargs=None), op=Add(), right=Str(s=u' )'))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 45, 
+      "scope": "all_modules_subpattern", 
+      "value_expression": "Name(id='ret', ctx=Load())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 49, 
+      "scope": "build_import_pattern", 
+      "value_expression": "BinOp(left=Name(id='from_import', ctx=Load()), op=Mod(), right=Call(func=Name(id='all_modules_subpattern', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='mapping1', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 50, 
+      "scope": "build_import_pattern", 
+      "target": "Tuple(elts=[Name(id='py3k', ctx=Store()), Name(id='py2k', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 55, 
+      "scope": "build_import_pattern", 
+      "value_expression": "BinOp(left=Name(id='name_import', ctx=Load()), op=Mod(), right=Name(id='d_name', ctx=Load()))"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 56, 
+      "scope": "build_import_pattern", 
+      "value_expression": "BinOp(left=Name(id='power_twoname', ctx=Load()), op=Mod(), right=Tuple(elts=[Name(id='s_name', ctx=Load()), Name(id='s_attr', ctx=Load())], ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 57, 
+      "scope": "build_import_pattern", 
+      "test": "Compare(left=Name(id='attr', ctx=Load()), ops=[Eq()], comparators=[Str(s=u'__init__')])"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 58, 
+      "scope": "build_import_pattern", 
+      "value_expression": "BinOp(left=Name(id='name_import', ctx=Load()), op=Mod(), right=Name(id='s_name', ctx=Load()))"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 59, 
+      "scope": "build_import_pattern", 
+      "value_expression": "BinOp(left=Name(id='power_onename', ctx=Load()), op=Mod(), right=Name(id='s_name', ctx=Load()))"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 60, 
+      "scope": "build_import_pattern", 
+      "value_expression": "BinOp(left=Name(id='name_import_rename', ctx=Load()), op=Mod(), right=Name(id='d_name', ctx=Load()))"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 61, 
+      "scope": "build_import_pattern", 
+      "value_expression": "BinOp(left=Name(id='from_import_rename', ctx=Load()), op=Mod(), right=Tuple(elts=[Name(id='s_name', ctx=Load()), Name(id='s_attr', ctx=Load()), Name(id='s_attr', ctx=Load()), Name(id='s_attr', ctx=Load()), Name(id='s_attr', ctx=Load())], ctx=Load()))"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_imports2", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "TK_BASE_NAMES", 
+      "scope": "fix_imports2"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "TK_BASE_NAMES", 
+      "scope": "fix_imports2"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "TK_BASE_NAMES", 
+      "scope": "fix_imports2"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "mod", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "MAPPING", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "dotted_name", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "simple_name", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "mod", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "simple_attr", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "mod", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "names_dot_attrs", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "simple_name", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "mod", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "names_dot_attrs", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "mod", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "ret", 
+      "scope": "all_modules_subpattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "from_import", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "all_modules_subpattern", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "mapping1", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "py3k", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "simple_name", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "name", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "simple_attr", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "attr", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "dotted_name", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "s_name", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "s_attr", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "name_import", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "d_name", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "power_twoname", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "s_name", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "s_attr", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "attr", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "name_import", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "s_name", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "power_onename", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "s_name", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 60, 
+      "name": "name_import_rename", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 60, 
+      "name": "d_name", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 61, 
+      "name": "from_import_rename", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 61, 
+      "name": "s_name", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "s_attr", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 63, 
+      "name": "s_attr", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "s_attr", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "s_attr", 
+      "scope": "build_import_pattern"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "build_import_pattern", 
+      "scope": "FixImports2"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "MAPPING", 
+      "scope": "FixImports2"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "PY2MODULES", 
+      "scope": "FixImports2"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 73, 
+      "name": "touch_import_top", 
+      "scope": "FixImports2.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 73, 
+      "name": "node", 
+      "scope": "FixImports2.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_imports2", 
+      "target_name": "lib2to3"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Name"
+        }, 
+        {
+          "alias": "", 
+          "name": "String"
+        }, 
+        {
+          "alias": "", 
+          "name": "FromImport"
+        }, 
+        {
+          "alias": "", 
+          "name": "Newline"
+        }, 
+        {
+          "alias": "", 
+          "name": "Comma"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_imports2", 
+      "target_name": "lib2to3.fixer_util"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "touch_import_top"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_imports2", 
+      "target_name": "libfuturize.fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 68, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_imports2.FixImports2", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c17d9f14cc5db9d6f1c7e55b5054da2dba96d2ef", 
+  "size_bytes": 6140, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/libpasteurize/fixes/fix_imports2.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TK_BASE_NAMES|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "TK_BASE_NAMES", 
+      "qualified_name": "TK_BASE_NAMES", 
+      "value_expression": "Tuple(elts=[Str(s=u'ACTIVE'), Str(s=u'ALL'), Str(s=u'ANCHOR'), Str(s=u'ARC'), Str(s=u'BASELINE'), Str(s=u'BEVEL'), Str(s=u'BOTH'), Str(s=u'BOTTOM'), Str(s=u'BROWSE'), Str(s=u'BUTT'), Str(s=u'CASCADE'), Str(s=u'CENTER'), Str(s=u'CHAR'), Str(s=u'CHECKBUTTON'), Str(s=u'CHORD'), Str(s=u'COMMAND'), Str(s=u'CURRENT'), Str(s=u'DISABLED'), Str(s=u'DOTBOX'), Str(s=u'E'), Str(s=u'END'), Str(s=u'EW'), Str(s=u'EXCEPTION'), Str(s=u'EXTENDED'), Str(s=u'FALSE'), Str(s=u'FIRST'), Str(s=u'FLAT'), Str(s=u'GROOVE'), Str(s=u'HIDDEN'), Str(s=u'HORIZONTAL'), Str(s=u'INSERT'), Str(s=u'INSIDE'), Str(s=u'LAST'), Str(s=u'LEFT'), Str(s=u'MITER'), Str(s=u'MOVETO'), Str(s=u'MULTIPLE'), Str(s=u'N'), Str(s=u'NE'), Str(s=u'NO'), Str(s=u'NONE'), Str(s=u'NORMAL'), Str(s=u'NS'), Str(s=u'NSEW'), Str(s=u'NUMERIC'), Str(s=u'NW'), Str(s=u'OFF'), Str(s=u'ON'), Str(s=u'OUTSIDE'), Str(s=u'PAGES'), Str(s=u'PIESLICE'), Str(s=u'PROJECTING'), Str(s=u'RADIOBUTTON'), Str(s=u'RAISED'), Str(s=u'READABLE'), Str(s=u'RIDGE'), Str(s=u'RIGHT'), Str(s=u'ROUND'), Str(s=u'S'), Str(s=u'SCROLL'), Str(s=u'SE'), Str(s=u'SEL'), Str(s=u'SEL_FIRST'), Str(s=u'SEL_LAST'), Str(s=u'SEPARATOR'), Str(s=u'SINGLE'), Str(s=u'SOLID'), Str(s=u'SUNKEN'), Str(s=u'SW'), Str(s=u'StringTypes'), Str(s=u'TOP'), Str(s=u'TRUE'), Str(s=u'TclVersion'), Str(s=u'TkVersion'), Str(s=u'UNDERLINE'), Str(s=u'UNITS'), Str(s=u'VERTICAL'), Str(s=u'W'), Str(s=u'WORD'), Str(s=u'WRITABLE'), Str(s=u'X'), Str(s=u'Y'), Str(s=u'YES'), Str(s=u'wantobjects')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PY2MODULES|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "PY2MODULES", 
+      "qualified_name": "PY2MODULES", 
+      "value_expression": "Dict(keys=[Str(s=u'urllib2'), Str(s=u'urllib'), Str(s=u'urlparse'), Str(s=u'dbm'), Str(s=u'anydbm'), Str(s=u'whichdb'), Str(s=u'BaseHTTPServer'), Str(s=u'CGIHTTPServer'), Str(s=u'SimpleHTTPServer'), Str(s=u'FileDialog'), Str(s=u'tkFileDialog'), Str(s=u'SimpleDialog'), Str(s=u'tkSimpleDialog'), Str(s=u'SimpleXMLRPCServer'), Str(s=u'DocXMLRPCServer')], values=[Tuple(elts=[Str(s=u'AbstractBasicAuthHandler'), Str(s=u'AbstractDigestAuthHandler'), Str(s=u'AbstractHTTPHandler'), Str(s=u'BaseHandler'), Str(s=u'CacheFTPHandler'), Str(s=u'FTPHandler'), Str(s=u'FileHandler'), Str(s=u'HTTPBasicAuthHandler'), Str(s=u'HTTPCookieProcessor'), Str(s=u'HTTPDefaultErrorHandler'), Str(s=u'HTTPDigestAuthHandler'), Str(s=u'HTTPError'), Str(s=u'HTTPErrorProcessor'), Str(s=u'HTTPHandler'), Str(s=u'HTTPPasswordMgr'), Str(s=u'HTTPPasswordMgrWithDefaultRealm'), Str(s=u'HTTPRedirectHandler'), Str(s=u'HTTPSHandler'), Str(s=u'OpenerDirector'), Str(s=u'ProxyBasicAuthHandler'), Str(s=u'ProxyDigestAuthHandler'), Str(s=u'ProxyHandler'), Str(s=u'Request'), Str(s=u'StringIO'), Str(s=u'URLError'), Str(s=u'UnknownHandler'), Str(s=u'addinfourl'), Str(s=u'build_opener'), Str(s=u'install_opener'), Str(s=u'parse_http_list'), Str(s=u'parse_keqv_list'), Str(s=u'randombytes'), Str(s=u'request_host'), Str(s=u'urlopen')], ctx=Load()), Tuple(elts=[Str(s=u'ContentTooShortError'), Str(s=u'FancyURLopener'), Str(s=u'URLopener'), Str(s=u'basejoin'), Str(s=u'ftperrors'), Str(s=u'getproxies'), Str(s=u'getproxies_environment'), Str(s=u'localhost'), Str(s=u'pathname2url'), Str(s=u'quote'), Str(s=u'quote_plus'), Str(s=u'splitattr'", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MAPPING|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "MAPPING", 
+      "qualified_name": "MAPPING", 
+      "value_expression": "Dict(keys=[Str(s=u'urllib.request'), Str(s=u'urllib.error'), Str(s=u'urllib.parse'), Str(s=u'dbm.__init__'), Str(s=u'http.server'), Str(s=u'tkinter.filedialog'), Str(s=u'tkinter.simpledialog'), Str(s=u'xmlrpc.server')], values=[Tuple(elts=[Str(s=u'urllib2'), Str(s=u'urllib')], ctx=Load()), Tuple(elts=[Str(s=u'urllib2'), Str(s=u'urllib')], ctx=Load()), Tuple(elts=[Str(s=u'urllib2'), Str(s=u'urllib'), Str(s=u'urlparse')], ctx=Load()), Tuple(elts=[Str(s=u'anydbm'), Str(s=u'whichdb')], ctx=Load()), Tuple(elts=[Str(s=u'CGIHTTPServer'), Str(s=u'SimpleHTTPServer'), Str(s=u'BaseHTTPServer')], ctx=Load()), Tuple(elts=[Str(s=u'tkFileDialog'), Str(s=u'FileDialog')], ctx=Load()), Tuple(elts=[Str(s=u'tkSimpleDialog'), Str(s=u'SimpleDialog')], ctx=Load()), Tuple(elts=[Str(s=u'DocXMLRPCServer'), Str(s=u'SimpleXMLRPCServer')], ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "simple_name|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "simple_name", 
+      "qualified_name": "simple_name", 
+      "value_expression": "Str(s=u\"name='%s'\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "simple_attr|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "simple_attr", 
+      "qualified_name": "simple_attr", 
+      "value_expression": "Str(s=u\"attr='%s'\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "simple_using|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "simple_using", 
+      "qualified_name": "simple_using", 
+      "value_expression": "Str(s=u\"using='%s'\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "dotted_name|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "dotted_name", 
+      "qualified_name": "dotted_name", 
+      "value_expression": "Str(s=u\"dotted_name=dotted_name< %s '.' %s >\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "power_twoname|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "power_twoname", 
+      "qualified_name": "power_twoname", 
+      "value_expression": "Str(s=u\"pow=power< %s trailer< '.' %s > trailer< '.' using=any > any* >\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "power_onename|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "power_onename", 
+      "qualified_name": "power_onename", 
+      "value_expression": "Str(s=u\"pow=power< %s trailer< '.' using=any > any* >\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "from_import|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "from_import", 
+      "qualified_name": "from_import", 
+      "value_expression": "Str(s=u\"from_import=import_from< 'from' %s 'import' (import_as_name< using=any 'as' renamed=any> | in_list=import_as_names< using=any* > | using='*' | using=NAME) >\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "name_import|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "name_import", 
+      "qualified_name": "name_import", 
+      "value_expression": "Str(s=u\"name_import=import_name< 'import' (%s | in_list=dotted_as_names< imp_list=any* >) >\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "name_import_rename|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "name_import_rename", 
+      "qualified_name": "name_import_rename", 
+      "value_expression": "Str(s=u\"name_import_rename=dotted_as_name< %s 'as' renamed=any >\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "from_import_rename|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "from_import_rename", 
+      "qualified_name": "from_import_rename", 
+      "value_expression": "Str(s=u\"from_import_rename=import_from< 'from' %s 'import' (%s | import_as_name< %s 'as' renamed=any > | in_list=import_as_names< any* (%s | import_as_name< %s 'as' renamed=any >) any* >) >\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "all_modules_subpattern|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "all_modules_subpattern", 
+      "qualified_name": "all_modules_subpattern", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "all_modules_subpattern.names_dot_attrs|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "names_dot_attrs", 
+      "qualified_name": "all_modules_subpattern.names_dot_attrs", 
+      "value_expression": "ListComp(elt=Call(func=Attribute(value=Name(id='mod', ctx=Load()), attr='split', ctx=Load()), args=[Str(s=u'.')], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Name(id='mod', ctx=Store()), iter=Name(id='MAPPING', ctx=Load()), ifs=[])])", 
+      "value_node_type": "ListComp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "all_modules_subpattern.ret|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "ret", 
+      "qualified_name": "all_modules_subpattern.ret", 
+      "value_expression": "BinOp(left=Str(s=u'( '), op=Add(), right=Call(func=Attribute(value=Str(s=u' | '), attr='join', ctx=Load()), args=[ListComp(elt=BinOp(left=Name(id='dotted_name', ctx=Load()), op=Mod(), right=Tuple(elts=[BinOp(left=Name(id='simple_name', ctx=Load()), op=Mod(), right=Subscript(value=Name(id='mod', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load())), BinOp(left=Name(id='simple_attr', ctx=Load()), op=Mod(), right=Subscript(value=Name(id='mod', ctx=Load()), slice=Index(value=Num(n=1)), ctx=Load()))], ctx=Load())), generators=[comprehension(target=Name(id='mod', ctx=Store()), iter=Name(id='names_dot_attrs', ctx=Load()), ifs=[])])], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mapping1", 
+        "mapping2"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "build_import_pattern|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 48, 
+      "name": "build_import_pattern", 
+      "qualified_name": "build_import_pattern", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "build_import_pattern.s_name|assignment", 
+      "kind": "assignment", 
+      "line": 52, 
+      "name": "s_name", 
+      "qualified_name": "build_import_pattern.s_name", 
+      "value_expression": "BinOp(left=Name(id='simple_name', ctx=Load()), op=Mod(), right=Name(id='name', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "build_import_pattern.s_attr|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "s_attr", 
+      "qualified_name": "build_import_pattern.s_attr", 
+      "value_expression": "BinOp(left=Name(id='simple_attr', ctx=Load()), op=Mod(), right=Name(id='attr', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "build_import_pattern.d_name|assignment", 
+      "kind": "assignment", 
+      "line": 54, 
+      "name": "d_name", 
+      "qualified_name": "build_import_pattern.d_name", 
+      "value_expression": "BinOp(left=Name(id='dotted_name', ctx=Load()), op=Mod(), right=Tuple(elts=[Name(id='s_name', ctx=Load()), Name(id='s_attr', ctx=Load())], ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixImports2|class", 
+      "kind": "class", 
+      "line": 68, 
+      "name": "FixImports2", 
+      "qualified_name": "FixImports2", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixImports2.run_order|assignment", 
+      "kind": "assignment", 
+      "line": 69, 
+      "name": "run_order", 
+      "qualified_name": "FixImports2.run_order", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixImports2.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 70, 
+      "name": "PATTERN", 
+      "qualified_name": "FixImports2.PATTERN", 
+      "value_expression": "Call(func=Attribute(value=Str(s=u' | \\n'), attr='join', ctx=Load()), args=[Call(func=Name(id='build_import_pattern', ctx=Load()), args=[Name(id='MAPPING', ctx=Load()), Name(id='PY2MODULES', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixImports2.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 72, 
+      "name": "transform", 
+      "qualified_name": "FixImports2.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

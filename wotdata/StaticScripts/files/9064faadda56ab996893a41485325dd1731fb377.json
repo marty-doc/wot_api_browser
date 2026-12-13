@@ -1,0 +1,287 @@
+{
+  "analyzed_source_sha1": "53311a7ff6becf082310073e7a5ceb513aa8d0da", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 10, 
+      "scope": "SettingsWebApiMixin"
+    }, 
+    {
+      "attribute": "getClientVersion", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "helpers.getClientVersion", 
+      "line_number": 15, 
+      "scope": "SettingsWebApiMixin.getSettings"
+    }, 
+    {
+      "attribute": "isRuleCompleted", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__limitedUIController.isRuleCompleted", 
+      "line_number": 16, 
+      "scope": "SettingsWebApiMixin.getSettings"
+    }, 
+    {
+      "attribute": "__limitedUIController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__limitedUIController", 
+      "line_number": 16, 
+      "scope": "SettingsWebApiMixin.getSettings"
+    }, 
+    {
+      "attribute": "store", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "LUI_RULES.store", 
+      "line_number": 16, 
+      "scope": "SettingsWebApiMixin.getSettings"
+    }, 
+    {
+      "attribute": "_MODE_HIDE_COUNTERS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._MODE_HIDE_COUNTERS", 
+      "line_number": 16, 
+      "scope": "SettingsWebApiMixin.getSettings"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SettingsWebApiMixin", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SettingsWebApiMixin.getSettings", 
+      "target_name": "helpers.getClientVersion"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SettingsWebApiMixin.getSettings", 
+      "target_name": "self.__limitedUIController.isRuleCompleted"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "SettingsWebApiMixin.getSettings", 
+      "value_expression": "Dict(keys=[Str(s='client_version'), Str(s='ui_spam_mode')], values=[Call(func=Attribute(value=Name(id='helpers', ctx=Load()), attr='getClientVersion', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), IfExp(test=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__limitedUIController', ctx=Load()), attr='isRuleCompleted', ctx=Load()), args=[Attribute(value=Name(id='LUI_RULES', ctx=Load()), attr='store', ctx=Load())], keywords=[], starargs=None, kwargs=None), body=Str(s=''), orelse=Attribute(value=Name(id='self', ctx=Load()), attr='_MODE_HIDE_COUNTERS', ctx=Load()))])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "settings", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dependency", 
+      "scope": "SettingsWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ILimitedUIController", 
+      "scope": "SettingsWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "helpers", 
+      "scope": "SettingsWebApiMixin.getSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "SettingsWebApiMixin.getSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "LUI_RULES", 
+      "scope": "SettingsWebApiMixin.getSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "SettingsWebApiMixin.getSettings"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LUI_RULES"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings", 
+      "target_name": "gui.limited_ui.lui_rules_storage"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ILimitedUIController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }, 
+        {
+          "alias": "", 
+          "name": "w2c"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "settings.SettingsWebApiMixin", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "53311a7ff6becf082310073e7a5ceb513aa8d0da", 
+  "size_bytes": 733, 
+  "source_path": "scripts/client/web/web_client_api/request/settings.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SettingsWebApiMixin|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "SettingsWebApiMixin", 
+      "qualified_name": "SettingsWebApiMixin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SettingsWebApiMixin.__limitedUIController|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__limitedUIController", 
+      "qualified_name": "SettingsWebApiMixin.__limitedUIController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='ILimitedUIController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SettingsWebApiMixin._MODE_HIDE_COUNTERS|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_MODE_HIDE_COUNTERS", 
+      "qualified_name": "SettingsWebApiMixin._MODE_HIDE_COUNTERS", 
+      "value_expression": "Str(s='hide_counters')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "_"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='W2CSchema', ctx=Load()), Str(s='settings')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SettingsWebApiMixin.getSettings|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "getSettings", 
+      "qualified_name": "SettingsWebApiMixin.getSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

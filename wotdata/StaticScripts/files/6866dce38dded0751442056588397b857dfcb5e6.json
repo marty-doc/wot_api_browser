@@ -1,0 +1,776 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "0308bd5b05a43a1950347a9d73028eacfe18e289", 
+  "attribute_accesses": [
+    {
+      "attribute": "endswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "tokenID.endswith", 
+      "line_number": 10, 
+      "scope": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "attribute": "getTokens", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "bonus.getTokens", 
+      "line_number": 10, 
+      "scope": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "attribute": "getBonuses", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "event.getBonuses", 
+      "line_number": 16, 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "attribute": "getBonuses", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.getBonuses", 
+      "line_number": 17, 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "bonuses.clear", 
+      "line_number": 18, 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "attribute": "getBonuses", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.getBonuses", 
+      "line_number": 26, 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "bonuses.clear", 
+      "line_number": 27, 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "attribute": "getBonuses", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "event.getBonuses", 
+      "line_number": 28, 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }
+  ], 
+  "bytecode_size_bytes": 2165, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_isRandomRewardPlaceholder", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_isRandomRewardPlaceholder", 
+      "target_name": "any"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_isRandomRewardPlaceholder", 
+      "target_name": "tokenID.endswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_isRandomRewardPlaceholder", 
+      "target_name": "bonus.getTokens"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithActualTokensConvertion", 
+      "target_name": "getBonusDataFromOneOfBonuses"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "event", 
+        "bonusData", 
+        "questTokensConvertion", 
+        "questTokensCount"
+      ], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithActualTokensConvertion", 
+      "target_name": "convertTokensInBonusData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "bonusData"
+      ], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithActualTokensConvertion", 
+      "target_name": "event.getBonuses"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithActualTokensConvertion", 
+      "target_name": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithActualTokensConvertion", 
+      "target_name": "model.getBonuses"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithActualTokensConvertion", 
+      "target_name": "bonuses.clear"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "questBonuses", 
+        "tooltipData"
+      ], 
+      "line_number": 19, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithActualTokensConvertion", 
+      "target_name": "packQuestBonusModelAndTooltipData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 7, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithTokensConvertionIfCompleted", 
+      "target_name": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithTokensConvertionIfCompleted", 
+      "target_name": "model.getBonuses"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithTokensConvertionIfCompleted", 
+      "target_name": "bonuses.clear"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "questBonuses", 
+        "tooltipData"
+      ], 
+      "line_number": 28, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithTokensConvertionIfCompleted", 
+      "target_name": "packQuestBonusModelAndTooltipData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithTokensConvertionIfCompleted", 
+      "target_name": "event.getBonuses"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "packBonusesWithTokensConvertionIfCompleted", 
+      "target_name": "_isRandomRewardPlaceholder"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "_isRandomRewardPlaceholder", 
+      "test": "UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='bonus', ctx=Load()), Name(id='TokensBonus', ctx=Load())], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "_isRandomRewardPlaceholder", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "_isRandomRewardPlaceholder", 
+      "value_expression": "Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=Call(func=Attribute(value=Name(id='tokenID', ctx=Load()), attr='endswith', ctx=Load()), args=[Name(id='_RANDOM_REWARD_PLACEHOLDER_SUFFIX', ctx=Load())], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Name(id='tokenID', ctx=Store()), iter=Call(func=Attribute(value=Name(id='bonus', ctx=Load()), attr='getTokens', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ifs=[])])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "packBonusesWithTokensConvertionIfCompleted", 
+      "test": "Name(id='complete', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_geamij', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\6866dce38dde_rewards_helper.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1847, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2165, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:01:32 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:01:32 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "rewards_helper", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "isinstance", 
+      "scope": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "bonus", 
+      "scope": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "TokensBonus", 
+      "scope": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "False", 
+      "scope": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "any", 
+      "scope": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "tokenID", 
+      "scope": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "_RANDOM_REWARD_PLACEHOLDER_SUFFIX", 
+      "scope": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "bonus", 
+      "scope": "_isRandomRewardPlaceholder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "getBonusDataFromOneOfBonuses", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "event", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "pCur", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "convertTokensInBonusData", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "event", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "bonusData", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "questTokensConvertion", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "questTokensCount", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "bonus", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "event", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "bonusData", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "_isRandomRewardPlaceholder", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "bonus", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "model", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "bonuses", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "packQuestBonusModelAndTooltipData", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "bonusPacker", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "bonuses", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "event", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "questBonuses", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "tooltipData", 
+      "scope": "packBonusesWithActualTokensConvertion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "complete", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "packBonusesWithActualTokensConvertion", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "pCur", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "model", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "event", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "questTokensConvertion", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "questTokensCount", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "tooltipData", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "bonusPacker", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "model", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "bonuses", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "packQuestBonusModelAndTooltipData", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "bonusPacker", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "bonuses", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "event", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "bonus", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "event", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "_isRandomRewardPlaceholder", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "bonus", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "tooltipData", 
+      "scope": "packBonusesWithTokensConvertionIfCompleted"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getBonusDataFromOneOfBonuses"
+        }, 
+        {
+          "alias": "", 
+          "name": "convertTokensInBonusData"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "rewards_helper", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.server_events.token_converter_helper"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TokensBonus"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "rewards_helper", 
+      "target_name": "gui.server_events.bonuses"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "packQuestBonusModelAndTooltipData"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "rewards_helper", 
+      "target_name": "gui.shared.missions.packers.events"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3bcd8a8f7fecda8be5e2223e9b8f5486fb67d1ad", 
+  "size_bytes": 1847, 
+  "source_path": "scripts/client/gui/impl/lobby/battle_results/missions_progress/rewards_helper.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_RANDOM_REWARD_PLACEHOLDER_SUFFIX|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "_RANDOM_REWARD_PLACEHOLDER_SUFFIX", 
+      "qualified_name": "_RANDOM_REWARD_PLACEHOLDER_SUFFIX", 
+      "value_expression": "Str(s=':random')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "bonus"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_isRandomRewardPlaceholder|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "_isRandomRewardPlaceholder", 
+      "qualified_name": "_isRandomRewardPlaceholder", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "pCur", 
+        "model", 
+        "event", 
+        "questTokensConvertion", 
+        "questTokensCount", 
+        "tooltipData", 
+        "bonusPacker"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packBonusesWithActualTokensConvertion|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "packBonusesWithActualTokensConvertion", 
+      "qualified_name": "packBonusesWithActualTokensConvertion", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packBonusesWithActualTokensConvertion.bonusData|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "bonusData", 
+      "qualified_name": "packBonusesWithActualTokensConvertion.bonusData", 
+      "value_expression": "Call(func=Name(id='getBonusDataFromOneOfBonuses', ctx=Load()), args=[Name(id='event', ctx=Load()), Name(id='pCur', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packBonusesWithActualTokensConvertion.bonusData|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "bonusData", 
+      "qualified_name": "packBonusesWithActualTokensConvertion.bonusData", 
+      "value_expression": "Call(func=Name(id='convertTokensInBonusData', ctx=Load()), args=[], keywords=[keyword(arg='event', value=Name(id='event', ctx=Load())), keyword(arg='bonusData', value=Name(id='bonusData', ctx=Load())), keyword(arg='questTokensConvertion', value=Name(id='questTokensConvertion', ctx=Load())), keyword(arg='questTokensCount', value=Name(id='questTokensCount', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packBonusesWithActualTokensConvertion.questBonuses|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "questBonuses", 
+      "qualified_name": "packBonusesWithActualTokensConvertion.questBonuses", 
+      "value_expression": "ListComp(elt=Name(id='bonus', ctx=Load()), generators=[comprehension(target=Name(id='bonus', ctx=Store()), iter=Call(func=Attribute(value=Name(id='event', ctx=Load()), attr='getBonuses', ctx=Load()), args=[], keywords=[keyword(arg='bonusData', value=Name(id='bonusData', ctx=Load()))], starargs=None, kwargs=None), ifs=[UnaryOp(op=Not(), operand=Call(func=Name(id='_isRandomRewardPlaceholder', ctx=Load()), args=[Name(id='bonus', ctx=Load())], keywords=[], starargs=None, kwargs=None))])])", 
+      "value_node_type": "ListComp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packBonusesWithActualTokensConvertion.bonuses|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "bonuses", 
+      "qualified_name": "packBonusesWithActualTokensConvertion.bonuses", 
+      "value_expression": "Call(func=Attribute(value=Name(id='model', ctx=Load()), attr='getBonuses', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "pCur", 
+        "model", 
+        "event", 
+        "questTokensConvertion", 
+        "questTokensCount", 
+        "tooltipData", 
+        "bonusPacker", 
+        "complete"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packBonusesWithTokensConvertionIfCompleted|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "packBonusesWithTokensConvertionIfCompleted", 
+      "qualified_name": "packBonusesWithTokensConvertionIfCompleted", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packBonusesWithTokensConvertionIfCompleted.bonuses|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "bonuses", 
+      "qualified_name": "packBonusesWithTokensConvertionIfCompleted.bonuses", 
+      "value_expression": "Call(func=Attribute(value=Name(id='model', ctx=Load()), attr='getBonuses', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

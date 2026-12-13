@@ -1,0 +1,115 @@
+{
+  "analyzed_source_sha1": "362e14a32e07847663672582a7d2dbd8bb6e21cb", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "FrontlinePresetsReader.isDefault", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "frontline_presets_reader", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "False", 
+      "scope": "FrontlinePresetsReader.isDefault"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "frontline_presets_reader", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DefaultPresetReader"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "frontline_presets_reader", 
+      "target_name": "gui.hangar_presets.obsolete.hangar_presets_reader"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "frontline_presets_reader.FrontlinePresetsReader", 
+      "target_name": "DefaultPresetReader"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "362e14a32e07847663672582a7d2dbd8bb6e21cb", 
+  "size_bytes": 422, 
+  "source_path": "scripts/client/frontline/gui/hangar_presets/frontline_presets_reader.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='DefaultPresetReader', ctx=Load())"
+      ], 
+      "bases": [
+        "DefaultPresetReader"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlinePresetsReader|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FrontlinePresetsReader", 
+      "qualified_name": "FrontlinePresetsReader", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlinePresetsReader._CONFIG_PATH|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "_CONFIG_PATH", 
+      "qualified_name": "FrontlinePresetsReader._CONFIG_PATH", 
+      "value_expression": "Str(s='frontline/gui/configs/frontline_hangar_gui_presets.xml')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlinePresetsReader.isDefault|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "isDefault", 
+      "qualified_name": "FrontlinePresetsReader.isDefault", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

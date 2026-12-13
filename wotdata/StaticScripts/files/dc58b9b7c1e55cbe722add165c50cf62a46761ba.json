@@ -1,0 +1,136 @@
+{
+  "analyzed_source_sha1": "ceb84a432e6c79e485c2f7dedd60c67efa7197c7", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 8, 
+      "scope": "IStoryModeFadingController.show"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 11, 
+      "scope": "IStoryModeFadingController.hide"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "story_mode_fading_controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "NotImplementedError", 
+      "scope": "IStoryModeFadingController.show"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "NotImplementedError", 
+      "scope": "IStoryModeFadingController.hide"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "story_mode_fading_controller", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IGameController"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "story_mode_fading_controller", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "story_mode_fading_controller.IStoryModeFadingController", 
+      "target_name": "IGameController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ceb84a432e6c79e485c2f7dedd60c67efa7197c7", 
+  "size_bytes": 384, 
+  "source_path": "scripts/client/story_mode/skeletons/story_mode_fading_controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IGameController', ctx=Load())"
+      ], 
+      "bases": [
+        "IGameController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IStoryModeFadingController|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "IStoryModeFadingController", 
+      "qualified_name": "IStoryModeFadingController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "layerID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IStoryModeFadingController.show|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "show", 
+      "qualified_name": "IStoryModeFadingController.show", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "layerID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IStoryModeFadingController.hide|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "hide", 
+      "qualified_name": "IStoryModeFadingController.hide", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

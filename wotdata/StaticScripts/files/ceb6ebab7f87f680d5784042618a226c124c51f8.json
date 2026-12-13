@@ -1,0 +1,511 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "bf0be02e5f2b64c940a2a459f7df030618d3b42a", 
+  "attribute_accesses": [
+    {
+      "attribute": "_getStatus", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getStatus", 
+      "line_number": 16, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "attribute": "debug", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._logger.debug", 
+      "line_number": 17, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "attribute": "_logger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._logger", 
+      "line_number": 17, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "attribute": "isUndefined", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "status.isUndefined", 
+      "line_number": 18, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "attribute": "_request", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._request", 
+      "line_number": 19, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "attribute": "getUrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.settings.getUrl", 
+      "line_number": 19, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "attribute": "settings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.settings", 
+      "line_number": 19, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "attribute": "_updateStatus", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._updateStatus", 
+      "line_number": 21, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }
+  ], 
+  "bytecode_size_bytes": 1624, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPGeneralRequestController.getAccountCountry", 
+      "target_name": "self._getStatus"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPGeneralRequestController.getAccountCountry", 
+      "target_name": "self._logger.debug"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "waitingID"
+      ], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPGeneralRequestController.getAccountCountry", 
+      "target_name": "self._request"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPGeneralRequestController.getAccountCountry", 
+      "target_name": "AccountCountryParams"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPGeneralRequestController.getAccountCountry", 
+      "target_name": "self.settings.getUrl"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPGeneralRequestController.getAccountCountry", 
+      "target_name": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPGeneralRequestController.getAccountCountry", 
+      "target_name": "self._updateStatus"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPGeneralRequestController.getAccountCountry", 
+      "target_name": "AsyncReturn"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry", 
+      "test": "Attribute(value=Name(id='status', ctx=Load()), attr='isUndefined', ctx=Load())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 19, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_request', ctx=Load()), args=[Call(func=Name(id='AccountCountryParams', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='settings', ctx=Load()), attr='getUrl', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], keywords=[keyword(arg='waitingID', value=Name(id='waitingID', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='AsyncReturn', ctx=Load()), args=[Name(id='status', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 22, 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_j6gdsq', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\ceb6ebab7f87_controller.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1223, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1624, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:19:47 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:19:47 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "controller", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ACCOUNT_COUNTRY_CONTEXT", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "status", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "waitingID", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "status", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "AccountCountryParams", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "waitingID", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "createAccountCountryStatusFromResponse", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "response", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "status", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "AsyncReturn", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "status", 
+      "scope": "WGNPGeneralRequestController.getAccountCountry"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AsyncReturn"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "BWUtil"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "wg_async"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StatusesMixin"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "gui.platform.base.statuses.controller_mixin"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WGNPRequestController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "gui.platform.wgnp.base.controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AccountCountryParams"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "gui.platform.wgnp.general.request"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GeneralAccountCountryStatus"
+        }, 
+        {
+          "alias": "", 
+          "name": "createAccountCountryStatusFromResponse"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "gui.platform.wgnp.general.statuses"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IWGNPGeneralRequestController"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "skeletons.gui.platform.wgnp_controllers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "controller.WGNPGeneralRequestController", 
+      "target_name": "StatusesMixin"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "controller.WGNPGeneralRequestController", 
+      "target_name": "WGNPRequestController"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "controller.WGNPGeneralRequestController", 
+      "target_name": "IWGNPGeneralRequestController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1402ac5d0c388b21a4a0b0b3816847632e5034df", 
+  "size_bytes": 1223, 
+  "source_path": "scripts/client/gui/platform/wgnp/general/controller.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ACCOUNT_COUNTRY_CONTEXT|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "ACCOUNT_COUNTRY_CONTEXT", 
+      "qualified_name": "ACCOUNT_COUNTRY_CONTEXT", 
+      "value_expression": "Str(s='<country>')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='StatusesMixin', ctx=Load())", 
+        "Name(id='WGNPRequestController', ctx=Load())", 
+        "Name(id='IWGNPGeneralRequestController', ctx=Load())"
+      ], 
+      "bases": [
+        "StatusesMixin", 
+        "WGNPRequestController", 
+        "IWGNPGeneralRequestController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPGeneralRequestController|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "WGNPGeneralRequestController", 
+      "qualified_name": "WGNPGeneralRequestController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "waitingID"
+      ], 
+      "decorators": [
+        "Attribute(value=Name(id='wg_async', ctx=Load()), attr='wg_async', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPGeneralRequestController.getAccountCountry|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "getAccountCountry", 
+      "qualified_name": "WGNPGeneralRequestController.getAccountCountry", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPGeneralRequestController.getAccountCountry.status|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "status", 
+      "qualified_name": "WGNPGeneralRequestController.getAccountCountry.status", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getStatus', ctx=Load()), args=[Name(id='ACCOUNT_COUNTRY_CONTEXT', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPGeneralRequestController.getAccountCountry.response|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "response", 
+      "qualified_name": "WGNPGeneralRequestController.getAccountCountry.response", 
+      "value_expression": "Yield(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_request', ctx=Load()), args=[Call(func=Name(id='AccountCountryParams', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='settings', ctx=Load()), attr='getUrl', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], keywords=[keyword(arg='waitingID', value=Name(id='waitingID', ctx=Load()))], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPGeneralRequestController.getAccountCountry.status|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "status", 
+      "qualified_name": "WGNPGeneralRequestController.getAccountCountry.status", 
+      "value_expression": "Call(func=Name(id='createAccountCountryStatusFromResponse', ctx=Load()), args=[Name(id='response', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

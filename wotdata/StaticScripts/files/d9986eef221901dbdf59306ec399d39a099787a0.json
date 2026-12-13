@@ -1,0 +1,264 @@
+{
+  "analyzed_source_sha1": "1e0c3988c2626b869032352085f8575b64206fdc", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 5, 
+      "scope": "custom_event_banner"
+    }, 
+    {
+      "attribute": "fillModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().fillModel", 
+      "line_number": 15, 
+      "scope": "CustomEventBanner.fillModel"
+    }, 
+    {
+      "attribute": "setPluginPath", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.setPluginPath", 
+      "line_number": 16, 
+      "scope": "CustomEventBanner.fillModel"
+    }, 
+    {
+      "attribute": "getPluginPath", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getPluginPath", 
+      "line_number": 16, 
+      "scope": "CustomEventBanner.fillModel"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CustomEventBanner.fillModel", 
+      "target_name": "super().fillModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CustomEventBanner.fillModel", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CustomEventBanner.fillModel", 
+      "target_name": "model.setPluginPath"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CustomEventBanner.fillModel", 
+      "target_name": "self.getPluginPath"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "custom_event_banner", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 12, 
+      "scope": "CustomEventBanner.getPluginPath"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "custom_event_banner", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "typing", 
+      "scope": "custom_event_banner"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "NotImplementedError", 
+      "scope": "CustomEventBanner.getPluginPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "super", 
+      "scope": "CustomEventBanner.fillModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "CustomEventBanner", 
+      "scope": "CustomEventBanner.fillModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "CustomEventBanner.fillModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "model", 
+      "scope": "CustomEventBanner.fillModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "model", 
+      "scope": "CustomEventBanner.fillModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "CustomEventBanner.fillModel"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "custom_event_banner", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "custom_event_banner", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseEventBanner"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "custom_event_banner", 
+      "target_name": "gui.impl.lobby.user_missions.hangar_widget.event_banners.base_event_banner"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EventBannerModel"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "custom_event_banner", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.user_missions.widget.event_banner_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "custom_event_banner.CustomEventBanner", 
+      "target_name": "BaseEventBanner"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1e0c3988c2626b869032352085f8575b64206fdc", 
+  "size_bytes": 684, 
+  "source_path": "scripts/client/gui/impl/lobby/user_missions/hangar_widget/event_banners/custom_event_banner.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseEventBanner', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseEventBanner"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CustomEventBanner|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "CustomEventBanner", 
+      "qualified_name": "CustomEventBanner", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CustomEventBanner.getPluginPath|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getPluginPath", 
+      "qualified_name": "CustomEventBanner.getPluginPath", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CustomEventBanner.fillModel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "fillModel", 
+      "qualified_name": "CustomEventBanner.fillModel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

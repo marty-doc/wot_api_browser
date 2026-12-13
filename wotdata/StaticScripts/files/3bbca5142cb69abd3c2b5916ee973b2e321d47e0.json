@@ -1,0 +1,995 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "2a857568562744d5fca1ae0989feba112fad86a6", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "HttpServer.__init__", 
+      "line_number": 16, 
+      "scope": "DataServer.__init__"
+    }, 
+    {
+      "attribute": "dataReceived", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.dataReceived", 
+      "line_number": 17, 
+      "scope": "DataServer.__init__"
+    }, 
+    {
+      "attribute": "dataReceived", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.dataReceived", 
+      "line_number": 20, 
+      "scope": "DataServer.keepData"
+    }, 
+    {
+      "attribute": "_currentStatus", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._currentStatus", 
+      "line_number": 23, 
+      "scope": "DataServer._logStatus"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "DataServer.__init__", 
+      "line_number": 29, 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "attribute": "_tokenSecret", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._tokenSecret", 
+      "line_number": 30, 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "attribute": "hexdigest", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "hashlib.sha1().hexdigest", 
+      "line_number": 30, 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "attribute": "sha1", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "hashlib.sha1", 
+      "line_number": 30, 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "attribute": "urandom", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.urandom", 
+      "line_number": 30, 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "attribute": "new", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AES.new", 
+      "line_number": 33, 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "attribute": "_tokenSecret", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._tokenSecret", 
+      "line_number": 33, 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "attribute": "MODE_CTR", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AES.MODE_CTR", 
+      "line_number": 33, 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "attribute": "new", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Counter.new", 
+      "line_number": 33, 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "attribute": "decrypt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cipher.decrypt", 
+      "line_number": 34, 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "attribute": "urlsafe_b64decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "base64compat.urlsafe_b64decode", 
+      "line_number": 34, 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "attribute": "keepData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "DataServer.keepData", 
+      "line_number": 35, 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "attribute": "_tokenSecret", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._tokenSecret", 
+      "line_number": 39, 
+      "scope": "EncryptingDataServer.tokenSecret"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "DataServer.__init__", 
+      "line_number": 45, 
+      "scope": "ThreadedDataServer.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EncryptingDataServer.__init__", 
+      "line_number": 51, 
+      "scope": "EncryptingThreadedDataServer.__init__"
+    }
+  ], 
+  "bytecode_size_bytes": 3274, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "DataServer.__init__", 
+      "target_name": "HttpServer.__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DataServer.__init__", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "DataServer.keepData", 
+      "target_name": "self.dataReceived"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "DataServer._logStatus", 
+      "target_name": "LOG_DEBUG"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EncryptingDataServer.__init__", 
+      "target_name": "DataServer.__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EncryptingDataServer.__init__", 
+      "target_name": "hashlib.sha1().hexdigest"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EncryptingDataServer.__init__", 
+      "target_name": "hashlib.sha1"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EncryptingDataServer.__init__", 
+      "target_name": "os.urandom"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "counter"
+      ], 
+      "line_number": 33, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EncryptingDataServer.keepData", 
+      "target_name": "AES.new"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EncryptingDataServer.keepData", 
+      "target_name": "Counter.new"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EncryptingDataServer.keepData", 
+      "target_name": "cipher.decrypt"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EncryptingDataServer.keepData", 
+      "target_name": "base64compat.urlsafe_b64decode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "EncryptingDataServer.keepData", 
+      "target_name": "DataServer.keepData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 45, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ThreadedDataServer.__init__", 
+      "target_name": "DataServer.__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 51, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EncryptingThreadedDataServer.__init__", 
+      "target_name": "EncryptingDataServer.__init__"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "DataServer.__init__", 
+      "target": "self.dataReceived", 
+      "value_expression": "Call(func=Name(id='Event', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 30, 
+      "scope": "EncryptingDataServer.__init__", 
+      "target": "self._tokenSecret", 
+      "value_expression": "Subscript(value=Call(func=Attribute(value=Call(func=Attribute(value=Name(id='hashlib', ctx=Load()), attr='sha1', ctx=Load()), args=[Call(func=Attribute(value=Name(id='os', ctx=Load()), attr='urandom', ctx=Load()), args=[Num(n=128)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None), attr='hexdigest', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), slice=Slice(lower=None, upper=Num(n=16), step=None), ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "EncryptingDataServer.tokenSecret", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_tokenSecret', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_lah88n', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\3bbca5142cb6_DataServer.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1579, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 3274, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:16:55 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:16:56 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "DataServer", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "HttpServer", 
+      "scope": "DataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "DataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "name", 
+      "scope": "DataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "RequestHandler", 
+      "scope": "DataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "DataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "Event", 
+      "scope": "DataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "DataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "token", 
+      "scope": "DataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "spaID", 
+      "scope": "DataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "socialNetwork", 
+      "scope": "DataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "LOG_DEBUG", 
+      "scope": "DataServer._logStatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "DataServer._logStatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "DataServer", 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "name", 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "hashlib", 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "os", 
+      "scope": "EncryptingDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "AES", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "self", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "AES", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "Counter", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "cipher", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "base64compat", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "token", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "DataServer", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "self", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "token", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "spaID", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "socialNetwork", 
+      "scope": "EncryptingDataServer.keepData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "self", 
+      "scope": "EncryptingDataServer.tokenSecret"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "DataServer", 
+      "scope": "ThreadedDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "self", 
+      "scope": "ThreadedDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "name", 
+      "scope": "ThreadedDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "EncryptingDataServer", 
+      "scope": "EncryptingThreadedDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "self", 
+      "scope": "EncryptingThreadedDataServer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "name", 
+      "scope": "EncryptingThreadedDataServer.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DataServer", 
+      "target_name": "os"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DataServer", 
+      "target_name": "hashlib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ThreadingMixIn"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DataServer", 
+      "target_name": "SocketServer"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Event"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DataServer", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AES"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DataServer", 
+      "target_name": "Crypto.Cipher"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Counter"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DataServer", 
+      "target_name": "Crypto.Util"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_DEBUG"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DataServer", 
+      "target_name": "debug_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "base64compat"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DataServer", 
+      "target_name": "py2to3.compat"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RequestHandler"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DataServer", 
+      "target_name": "RequestHandler"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HttpServer"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DataServer", 
+      "target_name": "standalone.login"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "DataServer.DataServer", 
+      "target_name": "HttpServer"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 26, 
+      "relation_type": "INHERITS", 
+      "source_name": "DataServer.EncryptingDataServer", 
+      "target_name": "DataServer"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 42, 
+      "relation_type": "INHERITS", 
+      "source_name": "DataServer.ThreadedDataServer", 
+      "target_name": "ThreadingMixIn"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 42, 
+      "relation_type": "INHERITS", 
+      "source_name": "DataServer.ThreadedDataServer", 
+      "target_name": "DataServer"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 48, 
+      "relation_type": "INHERITS", 
+      "source_name": "DataServer.EncryptingThreadedDataServer", 
+      "target_name": "ThreadingMixIn"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 48, 
+      "relation_type": "INHERITS", 
+      "source_name": "DataServer.EncryptingThreadedDataServer", 
+      "target_name": "EncryptingDataServer"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f18e63af5579d0ec960d49ea94f902e2ff04f0c7", 
+  "size_bytes": 1579, 
+  "source_path": "scripts/client/gui/login/social_networks/DataServer.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='HttpServer', ctx=Load())"
+      ], 
+      "bases": [
+        "HttpServer"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DataServer|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "DataServer", 
+      "qualified_name": "DataServer", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DataServer.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "__init__", 
+      "qualified_name": "DataServer.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "token", 
+        "spaID", 
+        "socialNetwork"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DataServer.keepData|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "keepData", 
+      "qualified_name": "DataServer.keepData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DataServer._logStatus|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "_logStatus", 
+      "qualified_name": "DataServer._logStatus", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='DataServer', ctx=Load())"
+      ], 
+      "bases": [
+        "DataServer"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EncryptingDataServer|class", 
+      "kind": "class", 
+      "line": 26, 
+      "name": "EncryptingDataServer", 
+      "qualified_name": "EncryptingDataServer", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EncryptingDataServer.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "__init__", 
+      "qualified_name": "EncryptingDataServer.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "token", 
+        "spaID", 
+        "socialNetwork"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EncryptingDataServer.keepData|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "keepData", 
+      "qualified_name": "EncryptingDataServer.keepData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EncryptingDataServer.keepData.cipher|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "cipher", 
+      "qualified_name": "EncryptingDataServer.keepData.cipher", 
+      "value_expression": "Call(func=Attribute(value=Name(id='AES', ctx=Load()), attr='new', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='_tokenSecret', ctx=Load()), Attribute(value=Name(id='AES', ctx=Load()), attr='MODE_CTR', ctx=Load())], keywords=[keyword(arg='counter', value=Call(func=Attribute(value=Name(id='Counter', ctx=Load()), attr='new', ctx=Load()), args=[Num(n=128)], keywords=[], starargs=None, kwargs=None))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EncryptingDataServer.keepData.token|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "token", 
+      "qualified_name": "EncryptingDataServer.keepData.token", 
+      "value_expression": "Call(func=Attribute(value=Name(id='cipher', ctx=Load()), attr='decrypt', ctx=Load()), args=[Call(func=Attribute(value=Name(id='base64compat', ctx=Load()), attr='urlsafe_b64decode', ctx=Load()), args=[Name(id='token', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EncryptingDataServer.tokenSecret|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 37, 
+      "name": "tokenSecret", 
+      "qualified_name": "EncryptingDataServer.tokenSecret", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ThreadingMixIn', ctx=Load())", 
+        "Name(id='DataServer', ctx=Load())"
+      ], 
+      "bases": [
+        "ThreadingMixIn", 
+        "DataServer"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ThreadedDataServer|class", 
+      "kind": "class", 
+      "line": 42, 
+      "name": "ThreadedDataServer", 
+      "qualified_name": "ThreadedDataServer", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ThreadedDataServer.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 44, 
+      "name": "__init__", 
+      "qualified_name": "ThreadedDataServer.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ThreadingMixIn', ctx=Load())", 
+        "Name(id='EncryptingDataServer', ctx=Load())"
+      ], 
+      "bases": [
+        "ThreadingMixIn", 
+        "EncryptingDataServer"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EncryptingThreadedDataServer|class", 
+      "kind": "class", 
+      "line": 48, 
+      "name": "EncryptingThreadedDataServer", 
+      "qualified_name": "EncryptingThreadedDataServer", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EncryptingThreadedDataServer.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 50, 
+      "name": "__init__", 
+      "qualified_name": "EncryptingThreadedDataServer.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

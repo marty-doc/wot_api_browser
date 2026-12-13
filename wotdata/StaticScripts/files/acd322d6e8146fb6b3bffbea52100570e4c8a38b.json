@@ -1,0 +1,377 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "f83f95d2ccf476aec98d70b54e3dbc0b996d3897", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 5, 
+      "scope": "constants"
+    }, 
+    {
+      "attribute": "_value2member_map_", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._value2member_map_", 
+      "line_number": 22, 
+      "scope": "ResourceType.getMember"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.error", 
+      "line_number": 25, 
+      "scope": "ResourceType.getMember"
+    }
+  ], 
+  "bytecode_size_bytes": 1396, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "constants", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ResourceType.getMember", 
+      "target_name": "cls"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ResourceType.getMember", 
+      "target_name": "_logger.error"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 22, 
+      "scope": "ResourceType.getMember", 
+      "test": "Compare(left=Name(id='value', ctx=Load()), ops=[In()], comparators=[Attribute(value=Name(id='cls', ctx=Load()), attr='_value2member_map_', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "ResourceType.getMember", 
+      "value_expression": "Call(func=Name(id='cls', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "ResourceType.getMember", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_lzsrym', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\acd322d6e814_constants.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 830, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1396, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:50:37 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:50:37 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "constants", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "logging", 
+      "scope": "constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "__name__", 
+      "scope": "constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "value", 
+      "scope": "ResourceType.getMember"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "cls", 
+      "scope": "ResourceType.getMember"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "cls", 
+      "scope": "ResourceType.getMember"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "value", 
+      "scope": "ResourceType.getMember"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "_logger", 
+      "scope": "ResourceType.getMember"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "value", 
+      "scope": "ResourceType.getMember"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "None", 
+      "scope": "ResourceType.getMember"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enum"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "constants.PurchaseMode", 
+      "target_name": "Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "constants.ResourceType", 
+      "target_name": "Enum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "20d26db6f5ff3523ee75661be6e12a7ed6ff705e", 
+  "size_bytes": 830, 
+  "source_path": "scripts/client/resource_well/gui/feature/constants.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UNAVAILABLE_REWARD_ERROR|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "UNAVAILABLE_REWARD_ERROR", 
+      "qualified_name": "UNAVAILABLE_REWARD_ERROR", 
+      "value_expression": "Str(s='UNAVAILABLE_REWARD_ERROR')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CHANNEL_NAME_PREFIX|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "CHANNEL_NAME_PREFIX", 
+      "qualified_name": "CHANNEL_NAME_PREFIX", 
+      "value_expression": "Str(s='suv_')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DEFAULT_SEASON_NUMBER|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "DEFAULT_SEASON_NUMBER", 
+      "qualified_name": "DEFAULT_SEASON_NUMBER", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PurchaseMode|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "PurchaseMode", 
+      "qualified_name": "PurchaseMode", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PurchaseMode.ONE_SERIAL_PRODUCT|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "ONE_SERIAL_PRODUCT", 
+      "qualified_name": "PurchaseMode.ONE_SERIAL_PRODUCT", 
+      "value_expression": "Str(s='ONE_SERIAL_PRODUCT')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PurchaseMode.SEQUENTIAL_PRODUCT|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "SEQUENTIAL_PRODUCT", 
+      "qualified_name": "PurchaseMode.SEQUENTIAL_PRODUCT", 
+      "value_expression": "Str(s='SEQUENTIAL_PRODUCT')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PurchaseMode.TWO_PARALLEL_PRODUCTS|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "TWO_PARALLEL_PRODUCTS", 
+      "qualified_name": "PurchaseMode.TWO_PARALLEL_PRODUCTS", 
+      "value_expression": "Str(s='TWO_PARALLEL_PRODUCTS')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceType|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "ResourceType", 
+      "qualified_name": "ResourceType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceType.BLUEPRINTS|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "BLUEPRINTS", 
+      "qualified_name": "ResourceType.BLUEPRINTS", 
+      "value_expression": "Str(s='blueprints')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceType.CURRENCY|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "CURRENCY", 
+      "qualified_name": "ResourceType.CURRENCY", 
+      "value_expression": "Str(s='currency')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "value"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceType.getMember|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "getMember", 
+      "qualified_name": "ResourceType.getMember", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

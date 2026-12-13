@@ -1,0 +1,327 @@
+{
+  "analyzed_source_sha1": "6c98c6c2214f36809b9e7aa3fff4d61efd699cda", 
+  "attribute_accesses": [
+    {
+      "attribute": "getCacheValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getCacheValue", 
+      "line_number": 17, 
+      "scope": "BadgesRequester.selected"
+    }, 
+    {
+      "attribute": "getCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().badges.getCache", 
+      "line_number": 20, 
+      "scope": "BadgesRequester._requestCache"
+    }, 
+    {
+      "attribute": "badges", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().badges", 
+      "line_number": 20, 
+      "scope": "BadgesRequester._requestCache"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 20, 
+      "scope": "BadgesRequester._requestCache"
+    }, 
+    {
+      "attribute": "_response", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._response", 
+      "line_number": 20, 
+      "scope": "BadgesRequester._requestCache"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BadgesRequester.available", 
+      "target_name": "getAvailableBadges"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BadgesRequester.selected", 
+      "target_name": "self.getCacheValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BadgesRequester._requestCache", 
+      "target_name": "BigWorld.player().badges.getCache"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BadgesRequester._requestCache", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "BadgesRequester._requestCache", 
+      "target_name": "self._response"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "BadgesRequester.available", 
+      "value_expression": "Call(func=Name(id='getAvailableBadges', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "BadgesRequester.selected", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getCacheValue', ctx=Load()), args=[Str(s='badges'), Tuple(elts=[], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "badges_requester", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "getAvailableBadges", 
+      "scope": "BadgesRequester.available"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "BadgesRequester.selected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "BigWorld", 
+      "scope": "BadgesRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "BadgesRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "resID", 
+      "scope": "BadgesRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "value", 
+      "scope": "BadgesRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "callback", 
+      "scope": "BadgesRequester._requestCache"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges_requester", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges_requester", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges_requester", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getAvailableBadges"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges_requester", 
+      "target_name": "gui.doc_loaders.badges_loader"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AbstractSyncDataRequester"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges_requester", 
+      "target_name": "gui.shared.utils.requesters.abstract"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBadgesRequester"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges_requester", 
+      "target_name": "skeletons.gui.shared.utils.requesters"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "badges_requester.BadgesRequester", 
+      "target_name": "AbstractSyncDataRequester"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "badges_requester.BadgesRequester", 
+      "target_name": "IBadgesRequester"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6c98c6c2214f36809b9e7aa3fff4d61efd699cda", 
+  "size_bytes": 757, 
+  "source_path": "scripts/client/gui/shared/utils/requesters/badges_requester.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AbstractSyncDataRequester', ctx=Load())", 
+        "Name(id='IBadgesRequester', ctx=Load())"
+      ], 
+      "bases": [
+        "AbstractSyncDataRequester", 
+        "IBadgesRequester"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BadgesRequester|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "BadgesRequester", 
+      "qualified_name": "BadgesRequester", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BadgesRequester.available|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "available", 
+      "qualified_name": "BadgesRequester.available", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BadgesRequester.selected|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "selected", 
+      "qualified_name": "BadgesRequester.selected", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BadgesRequester._requestCache|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "_requestCache", 
+      "qualified_name": "BadgesRequester._requestCache", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

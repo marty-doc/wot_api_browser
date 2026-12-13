@@ -1,0 +1,479 @@
+{
+  "analyzed_source_sha1": "b527162b8cdf1e8cf5d47dd503b9820031e9063e", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 10, 
+      "scope": "DeviceRewardOptionModel.__init__"
+    }, 
+    {
+      "attribute": "_getViewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getViewModel", 
+      "line_number": 14, 
+      "scope": "DeviceRewardOptionModel.kpiDescriptions"
+    }, 
+    {
+      "attribute": "_getString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getString", 
+      "line_number": 21, 
+      "scope": "DeviceRewardOptionModel.getEffect"
+    }, 
+    {
+      "attribute": "_setString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setString", 
+      "line_number": 24, 
+      "scope": "DeviceRewardOptionModel.setEffect"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 27, 
+      "scope": "DeviceRewardOptionModel._initialize"
+    }, 
+    {
+      "attribute": "_addViewModelProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addViewModelProperty", 
+      "line_number": 28, 
+      "scope": "DeviceRewardOptionModel._initialize"
+    }, 
+    {
+      "attribute": "_addStringProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addStringProperty", 
+      "line_number": 29, 
+      "scope": "DeviceRewardOptionModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DeviceRewardOptionModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DeviceRewardOptionModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "DeviceRewardOptionModel.kpiDescriptions", 
+      "target_name": "self._getViewModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "DeviceRewardOptionModel.getEffect", 
+      "target_name": "self._getString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DeviceRewardOptionModel.setEffect", 
+      "target_name": "self._setString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DeviceRewardOptionModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DeviceRewardOptionModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DeviceRewardOptionModel._initialize", 
+      "target_name": "self._addViewModelProperty"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DeviceRewardOptionModel._initialize", 
+      "target_name": "UserListModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DeviceRewardOptionModel._initialize", 
+      "target_name": "self._addStringProperty"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "DeviceRewardOptionModel.kpiDescriptions", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getViewModel', ctx=Load()), args=[Num(n=6)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "DeviceRewardOptionModel.getKpiDescriptionsType", 
+      "value_expression": "Name(id='KpiDescriptionModel', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "DeviceRewardOptionModel.getEffect", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getString', ctx=Load()), args=[Num(n=7)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "device_reward_option_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "DeviceRewardOptionModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "DeviceRewardOptionModel", 
+      "scope": "DeviceRewardOptionModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "DeviceRewardOptionModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "properties", 
+      "scope": "DeviceRewardOptionModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "commands", 
+      "scope": "DeviceRewardOptionModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "DeviceRewardOptionModel.kpiDescriptions"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "KpiDescriptionModel", 
+      "scope": "DeviceRewardOptionModel.getKpiDescriptionsType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "DeviceRewardOptionModel.getEffect"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "DeviceRewardOptionModel.setEffect"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "value", 
+      "scope": "DeviceRewardOptionModel.setEffect"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "super", 
+      "scope": "DeviceRewardOptionModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "DeviceRewardOptionModel", 
+      "scope": "DeviceRewardOptionModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "DeviceRewardOptionModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "DeviceRewardOptionModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "UserListModel", 
+      "scope": "DeviceRewardOptionModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "DeviceRewardOptionModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UserListModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "device_reward_option_model", 
+      "target_name": "gui.impl.wrappers.user_list_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "KpiDescriptionModel"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "device_reward_option_model", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.battle_pass.kpi_description_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RewardOptionModel"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "device_reward_option_model", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.battle_pass.reward_option_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "device_reward_option_model.DeviceRewardOptionModel", 
+      "target_name": "RewardOptionModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b527162b8cdf1e8cf5d47dd503b9820031e9063e", 
+  "size_bytes": 1128, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/views/lobby/battle_pass/device_reward_option_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='RewardOptionModel', ctx=Load())"
+      ], 
+      "bases": [
+        "RewardOptionModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeviceRewardOptionModel|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "DeviceRewardOptionModel", 
+      "qualified_name": "DeviceRewardOptionModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeviceRewardOptionModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "DeviceRewardOptionModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=8)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeviceRewardOptionModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "DeviceRewardOptionModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeviceRewardOptionModel.kpiDescriptions|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "kpiDescriptions", 
+      "qualified_name": "DeviceRewardOptionModel.kpiDescriptions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeviceRewardOptionModel.getKpiDescriptionsType|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getKpiDescriptionsType", 
+      "qualified_name": "DeviceRewardOptionModel.getKpiDescriptionsType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeviceRewardOptionModel.getEffect|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "getEffect", 
+      "qualified_name": "DeviceRewardOptionModel.getEffect", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeviceRewardOptionModel.setEffect|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "setEffect", 
+      "qualified_name": "DeviceRewardOptionModel.setEffect", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeviceRewardOptionModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "_initialize", 
+      "qualified_name": "DeviceRewardOptionModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

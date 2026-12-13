@@ -1,0 +1,221 @@
+{
+  "analyzed_source_sha1": "17206549cbcc45f6818486b6b26079093e0acff8", 
+  "attribute_accesses": [
+    {
+      "attribute": "COMP7", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_GUI_TYPE.COMP7", 
+      "line_number": 13, 
+      "scope": "Comp7TipsCriteria._getArenaGuiType"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "tips", 
+      "target_name": "readTips"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "Comp7TipsCriteria._getArenaGuiType", 
+      "value_expression": "Attribute(value=Name(id='ARENA_GUI_TYPE', ctx=Load()), attr='COMP7', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "Comp7TipsCriteria._getRegularTips", 
+      "value_expression": "Name(id='_comp7Tips', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "tips", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "readTips", 
+      "scope": "tips"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "_COMP7_TIPS_PATTERN", 
+      "scope": "tips"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ARENA_GUI_TYPE", 
+      "scope": "Comp7TipsCriteria._getArenaGuiType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "_comp7Tips", 
+      "scope": "Comp7TipsCriteria._getRegularTips"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tips", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tips", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ARENA_GUI_TYPE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tips", 
+      "target_name": "comp7_common.comp7_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "readTips"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tips", 
+      "target_name": "helpers.tips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Comp7BaseTipsCriteria"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tips", 
+      "target_name": "comp7_core.helpers.tips"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "tips.Comp7TipsCriteria", 
+      "target_name": "Comp7BaseTipsCriteria"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "17206549cbcc45f6818486b6b26079093e0acff8", 
+  "size_bytes": 565, 
+  "source_path": "scripts/client/comp7/helpers/tips.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_COMP7_TIPS_PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_COMP7_TIPS_PATTERN", 
+      "qualified_name": "_COMP7_TIPS_PATTERN", 
+      "value_expression": "Str(s='^(comp7(Core|Ranked)\\\\d+$)')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_comp7Tips|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_comp7Tips", 
+      "qualified_name": "_comp7Tips", 
+      "value_expression": "Call(func=Name(id='readTips', ctx=Load()), args=[Name(id='_COMP7_TIPS_PATTERN', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Comp7BaseTipsCriteria', ctx=Load())"
+      ], 
+      "bases": [
+        "Comp7BaseTipsCriteria"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7TipsCriteria|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "Comp7TipsCriteria", 
+      "qualified_name": "Comp7TipsCriteria", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7TipsCriteria._getArenaGuiType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_getArenaGuiType", 
+      "qualified_name": "Comp7TipsCriteria._getArenaGuiType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7TipsCriteria._getRegularTips|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "_getRegularTips", 
+      "qualified_name": "Comp7TipsCriteria._getRegularTips", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

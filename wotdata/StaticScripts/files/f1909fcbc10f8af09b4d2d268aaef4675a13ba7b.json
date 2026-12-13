@@ -1,0 +1,516 @@
+{
+  "analyzed_source_sha1": "e18fe6e29eedc5a9e5c5057cb8aaa8f206556f82", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 10, 
+      "scope": "_PreQueueRequestCtx.__init__"
+    }, 
+    {
+      "attribute": "PREQUEUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CTRL_ENTITY_TYPE.PREQUEUE", 
+      "line_number": 10, 
+      "scope": "_PreQueueRequestCtx.__init__"
+    }, 
+    {
+      "attribute": "QUEUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "REQUEST_TYPE.QUEUE", 
+      "line_number": 16, 
+      "scope": "QueueCtx.getRequestType"
+    }, 
+    {
+      "attribute": "DEQUEUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "REQUEST_TYPE.DEQUEUE", 
+      "line_number": 22, 
+      "scope": "DequeueCtx.getRequestType"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 28, 
+      "scope": "JoinPreQueueModeCtx.__init__"
+    }, 
+    {
+      "attribute": "LEAVE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "REQUEST_TYPE.LEAVE", 
+      "line_number": 39, 
+      "scope": "LeavePreQueueCtx.getRequestType"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "ctrlType"
+      ], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_PreQueueRequestCtx.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_PreQueueRequestCtx.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "entityType", 
+        "flags", 
+        "waitingID"
+      ], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "JoinPreQueueModeCtx.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "JoinPreQueueModeCtx.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "QueueCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='REQUEST_TYPE', ctx=Load()), attr='QUEUE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "DequeueCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='REQUEST_TYPE', ctx=Load()), attr='DEQUEUE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "JoinPreQueueModeCtx.getID", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "LeavePreQueueCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='REQUEST_TYPE', ctx=Load()), attr='LEAVE', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ctx", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "_PreQueueRequestCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "_PreQueueRequestCtx", 
+      "scope": "_PreQueueRequestCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "_PreQueueRequestCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "CTRL_ENTITY_TYPE", 
+      "scope": "_PreQueueRequestCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "kwargs", 
+      "scope": "_PreQueueRequestCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "REQUEST_TYPE", 
+      "scope": "QueueCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "REQUEST_TYPE", 
+      "scope": "DequeueCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "super", 
+      "scope": "JoinPreQueueModeCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "JoinPreQueueModeCtx", 
+      "scope": "JoinPreQueueModeCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "JoinPreQueueModeCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "queueType", 
+      "scope": "JoinPreQueueModeCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "flags", 
+      "scope": "JoinPreQueueModeCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "waitingID", 
+      "scope": "JoinPreQueueModeCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "REQUEST_TYPE", 
+      "scope": "LeavePreQueueCtx.getRequestType"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PrbCtrlRequestCtx"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "gui.prb_control.entities.base.ctx"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CTRL_ENTITY_TYPE"
+        }, 
+        {
+          "alias": "", 
+          "name": "REQUEST_TYPE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "gui.prb_control.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FUNCTIONAL_FLAG"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "gui.prb_control.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ReprInjector"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "gui.shared.utils.decorators"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "ctx._PreQueueRequestCtx", 
+      "target_name": "PrbCtrlRequestCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "ctx.QueueCtx", 
+      "target_name": "_PreQueueRequestCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 19, 
+      "relation_type": "INHERITS", 
+      "source_name": "ctx.DequeueCtx", 
+      "target_name": "_PreQueueRequestCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 25, 
+      "relation_type": "INHERITS", 
+      "source_name": "ctx.JoinPreQueueModeCtx", 
+      "target_name": "_PreQueueRequestCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 34, 
+      "relation_type": "INHERITS", 
+      "source_name": "ctx.LeavePreQueueCtx", 
+      "target_name": "_PreQueueRequestCtx"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e18fe6e29eedc5a9e5c5057cb8aaa8f206556f82", 
+  "size_bytes": 1200, 
+  "source_path": "scripts/client/gui/prb_control/entities/base/pre_queue/ctx.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PrbCtrlRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "PrbCtrlRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_PreQueueRequestCtx|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "_PreQueueRequestCtx", 
+      "qualified_name": "_PreQueueRequestCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_PreQueueRequestCtx.__init__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "_PreQueueRequestCtx.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_PreQueueRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_PreQueueRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "QueueCtx|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "QueueCtx", 
+      "qualified_name": "QueueCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "QueueCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getRequestType", 
+      "qualified_name": "QueueCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_PreQueueRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_PreQueueRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DequeueCtx|class", 
+      "kind": "class", 
+      "line": 19, 
+      "name": "DequeueCtx", 
+      "qualified_name": "DequeueCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DequeueCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "getRequestType", 
+      "qualified_name": "DequeueCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_PreQueueRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_PreQueueRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "JoinPreQueueModeCtx|class", 
+      "kind": "class", 
+      "line": 25, 
+      "name": "JoinPreQueueModeCtx", 
+      "qualified_name": "JoinPreQueueModeCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "queueType", 
+        "flags", 
+        "waitingID"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Attribute(value=Name(id='FUNCTIONAL_FLAG', ctx=Load()), attr='UNDEFINED', ctx=Load())", 
+        "Str(s='')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "JoinPreQueueModeCtx.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "__init__", 
+      "qualified_name": "JoinPreQueueModeCtx.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "JoinPreQueueModeCtx.getID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "getID", 
+      "qualified_name": "JoinPreQueueModeCtx.getID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_PreQueueRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_PreQueueRequestCtx"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='ReprInjector', ctx=Load()), attr='withParent', ctx=Load()), args=[Tuple(elts=[Str(s='getWaitingID'), Str(s='waitingID')], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LeavePreQueueCtx|class", 
+      "kind": "class", 
+      "line": 34, 
+      "name": "LeavePreQueueCtx", 
+      "qualified_name": "LeavePreQueueCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LeavePreQueueCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 38, 
+      "name": "getRequestType", 
+      "qualified_name": "LeavePreQueueCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

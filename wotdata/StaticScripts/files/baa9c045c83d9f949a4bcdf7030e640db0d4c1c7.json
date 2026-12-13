@@ -1,0 +1,284 @@
+{
+  "analyzed_source_sha1": "1578917821996a93cae9aac41f30ad822ce4f0f3", 
+  "attribute_accesses": [
+    {
+      "attribute": "VEHICLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CONTEXT_MENU_HANDLER_TYPE.VEHICLE", 
+      "line_number": 11, 
+      "scope": "getContextMenuHandlers"
+    }, 
+    {
+      "attribute": "LOBBY_HANGAR", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.LOBBY_HANGAR", 
+      "line_number": 15, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "SUB_VIEW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WindowLayer.SUB_VIEW", 
+      "line_number": 15, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "LOBBY_HANGAR", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.LOBBY_HANGAR", 
+      "line_number": 15, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "LOBBY_SUB_SCOPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ScopeTemplates.LOBBY_SUB_SCOPE", 
+      "line_number": 15, 
+      "scope": "getViewSettings"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 6, 
+      "relation_type": "CALLS", 
+      "source_name": "getViewSettings", 
+      "target_name": "ViewSettings"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "getContextMenuHandlers", 
+      "value_expression": "Tuple(elts=[Tuple(elts=[Attribute(value=Name(id='CONTEXT_MENU_HANDLER_TYPE', ctx=Load()), attr='VEHICLE', ctx=Load()), Name(id='EPVehicleContextMenuHandler', ctx=Load())], ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "getViewSettings", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='ViewSettings', ctx=Load()), args=[Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='LOBBY_HANGAR', ctx=Load()), Name(id='EventHangar', ctx=Load()), Str(s='hangar.swf'), Attribute(value=Name(id='WindowLayer', ctx=Load()), attr='SUB_VIEW', ctx=Load()), Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='LOBBY_HANGAR', ctx=Load()), Attribute(value=Name(id='ScopeTemplates', ctx=Load()), attr='LOBBY_SUB_SCOPE', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "getBusinessHandlers", 
+      "value_expression": "Tuple(elts=[], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "CONTEXT_MENU_HANDLER_TYPE", 
+      "scope": "getContextMenuHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "EPVehicleContextMenuHandler", 
+      "scope": "getContextMenuHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ViewSettings", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "VIEW_ALIAS", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "EventHangar", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "WindowLayer", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "VIEW_ALIAS", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ScopeTemplates", 
+      "scope": "getViewSettings"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WindowLayer"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VIEW_ALIAS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.daapi.settings.views"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ScopeTemplates"
+        }, 
+        {
+          "alias": "", 
+          "name": "ViewSettings"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.framework"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EventHangar"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "event_platform.gui.impl.event_hangar"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EPVehicleContextMenuHandler"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "event_platform.gui.impl.lobby_cm"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CONTEXT_MENU_HANDLER_TYPE"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.genConsts.CONTEXT_MENU_HANDLER_TYPE"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1578917821996a93cae9aac41f30ad822ce4f0f3", 
+  "size_bytes": 871, 
+  "source_path": "scripts/client/event_platform/gui/view/lobby/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getContextMenuHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getContextMenuHandlers", 
+      "qualified_name": "getContextMenuHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getViewSettings|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "getViewSettings", 
+      "qualified_name": "getViewSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBusinessHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getBusinessHandlers", 
+      "qualified_name": "getBusinessHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

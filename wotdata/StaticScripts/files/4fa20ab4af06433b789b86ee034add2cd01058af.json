@@ -1,0 +1,440 @@
+{
+  "analyzed_source_sha1": "d51b3c987cd3cc7e088297be4a38a9a1635daca8", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 16, 
+      "scope": "YearModel.__init__"
+    }, 
+    {
+      "attribute": "_getNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getNumber", 
+      "line_number": 19, 
+      "scope": "YearModel.getState"
+    }, 
+    {
+      "attribute": "_setNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setNumber", 
+      "line_number": 22, 
+      "scope": "YearModel.setState"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "value.value", 
+      "line_number": 22, 
+      "scope": "YearModel.setState"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 25, 
+      "scope": "YearModel._initialize"
+    }, 
+    {
+      "attribute": "_addNumberProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addNumberProperty", 
+      "line_number": 26, 
+      "scope": "YearModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "YearModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "YearModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "YearModel.getState", 
+      "target_name": "YearState"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "YearModel.getState", 
+      "target_name": "self._getNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "YearModel.setState", 
+      "target_name": "self._setNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "YearModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "YearModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "YearModel._initialize", 
+      "target_name": "self._addNumberProperty"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "YearModel.getState", 
+      "value_expression": "Call(func=Name(id='YearState', ctx=Load()), args=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getNumber', ctx=Load()), args=[Num(n=0)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "year_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "super", 
+      "scope": "YearModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "YearModel", 
+      "scope": "YearModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "YearModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "properties", 
+      "scope": "YearModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "commands", 
+      "scope": "YearModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "YearState", 
+      "scope": "YearModel.getState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "YearModel.getState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "YearModel.setState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "value", 
+      "scope": "YearModel.setState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "super", 
+      "scope": "YearModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "YearModel", 
+      "scope": "YearModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "YearModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "YearModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IntEnum"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "year_model", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "year_model", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "year_model.YearState", 
+      "target_name": "IntEnum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "year_model.YearModel", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d51b3c987cd3cc7e088297be4a38a9a1635daca8", 
+  "size_bytes": 725, 
+  "source_path": "scripts/client/comp7/gui/impl/gen/view_models/views/lobby/year_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IntEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "IntEnum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearState|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "YearState", 
+      "qualified_name": "YearState", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearState.NOTSTARTED|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "NOTSTARTED", 
+      "qualified_name": "YearState.NOTSTARTED", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearState.ACTIVE|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "ACTIVE", 
+      "qualified_name": "YearState.ACTIVE", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearState.OFFSEASON|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "OFFSEASON", 
+      "qualified_name": "YearState.OFFSEASON", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearState.FINISHED|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "FINISHED", 
+      "qualified_name": "YearState.FINISHED", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearModel|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "YearModel", 
+      "qualified_name": "YearModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "__slots__", 
+      "qualified_name": "YearModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=1)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "__init__", 
+      "qualified_name": "YearModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearModel.getState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getState", 
+      "qualified_name": "YearModel.getState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearModel.setState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "setState", 
+      "qualified_name": "YearModel.setState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "YearModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "_initialize", 
+      "qualified_name": "YearModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

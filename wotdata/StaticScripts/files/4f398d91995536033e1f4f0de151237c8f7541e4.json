@@ -1,0 +1,308 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "02bf6b4319845baa9ce9df2d10f50489ddf3c6d8", 
+  "attribute_accesses": [
+    {
+      "attribute": "entity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.entity", 
+      "line_number": 15, 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "attribute": "id", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.id", 
+      "line_number": 16, 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "attribute": "playerVehicleID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().playerVehicleID", 
+      "line_number": 16, 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 16, 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "attribute": "onUpdate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "randomReservesEvents.onUpdate", 
+      "line_number": 17, 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "attribute": "totalTime", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.upgradeReadinessTime.totalTime", 
+      "line_number": 17, 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "attribute": "upgradeReadinessTime", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.upgradeReadinessTime", 
+      "line_number": 17, 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "attribute": "reason", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.upgradeReadinessTime.reason", 
+      "line_number": 17, 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "attribute": "upgradeReadinessTime", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.upgradeReadinessTime", 
+      "line_number": 17, 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }
+  ], 
+  "bytecode_size_bytes": 1252, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FLBattleUpgradeReserves.set_upgradeReadinessTime", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FLBattleUpgradeReserves.set_upgradeReadinessTime", 
+      "target_name": "randomReservesEvents.onUpdate"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime", 
+      "test": "Compare(left=Attribute(value=Name(id='vehicle', ctx=Load()), attr='id', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='player', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='playerVehicleID', ctx=Load())])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_kgk0zd', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\4f398d919955_FLBattleUpgradeReserves.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 602, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1252, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:10:29 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:10:29 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "FLBattleUpgradeReserves", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "vehicle", 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "BigWorld", 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "randomReservesEvents", 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "FLBattleUpgradeReserves.set_upgradeReadinessTime"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FLBattleUpgradeReserves", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FLBattleUpgradeReserves", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "randomReservesEvents"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FLBattleUpgradeReserves", 
+      "target_name": "ReservesEvents"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "FLBattleUpgradeReserves.FLBattleUpgradeReserves", 
+      "target_name": "BigWorld.DynamicScriptComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "00515a0a00d508f60ee2386fbf0283b1a7fc9433", 
+  "size_bytes": 602, 
+  "source_path": "scripts/client/FLBattleUpgradeReserves.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='BigWorld', ctx=Load()), attr='DynamicScriptComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BigWorld.DynamicScriptComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLBattleUpgradeReserves|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "FLBattleUpgradeReserves", 
+      "qualified_name": "FLBattleUpgradeReserves", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLBattleUpgradeReserves.onEnterWorld|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "onEnterWorld", 
+      "qualified_name": "FLBattleUpgradeReserves.onEnterWorld", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLBattleUpgradeReserves.onLeaveWorld|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "onLeaveWorld", 
+      "qualified_name": "FLBattleUpgradeReserves.onLeaveWorld", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "_"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLBattleUpgradeReserves.set_upgradeReadinessTime|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "set_upgradeReadinessTime", 
+      "qualified_name": "FLBattleUpgradeReserves.set_upgradeReadinessTime", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLBattleUpgradeReserves.set_upgradeReadinessTime.vehicle|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "vehicle", 
+      "qualified_name": "FLBattleUpgradeReserves.set_upgradeReadinessTime.vehicle", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='entity', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

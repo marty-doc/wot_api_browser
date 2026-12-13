@@ -1,0 +1,290 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "49561248c28166d5cca2c04c3b59ef431b9ffeb0", 
+  "attribute_accesses": [
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 22, 
+      "scope": "disabled_function.disabled"
+    }, 
+    {
+      "attribute": "PY3", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "utils.PY3", 
+      "line_number": 27, 
+      "scope": "disabled"
+    }
+  ], 
+  "bytecode_size_bytes": 1145, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "disabled_function.disabled", 
+      "target_name": "NameError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "disabled_function.disabled", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "disabled", 
+      "target_name": "locals"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "disabled", 
+      "target_name": "disabled_function"
+    }
+  ], 
+  "control_flow": [
+    {
+      "exception_expression": "Call(func=Name(id='NameError', ctx=Load()), args=[Call(func=Attribute(value=Str(s='obsolete Python 2 builtin {0} is disabled'), attr='format', ctx=Load()), args=[Name(id='name', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 22, 
+      "scope": "disabled_function.disabled"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "disabled_function", 
+      "value_expression": "Name(id='disabled', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "disabled", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='utils', ctx=Load()), attr='PY3', ctx=Load()))"
+    }, 
+    {
+      "iterator": "Name(id='OBSOLETE_BUILTINS', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 28, 
+      "scope": "disabled", 
+      "target": "Name(id='fname', ctx=Store())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_g7vyp3', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\f2a450466ca7_disabled.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 720, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1145, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:34:36 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:34:36 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "disabled", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "NameError", 
+      "scope": "disabled_function.disabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "name", 
+      "scope": "disabled_function.disabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "disabled", 
+      "scope": "disabled_function"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "utils", 
+      "scope": "disabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "OBSOLETE_BUILTINS", 
+      "scope": "disabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "locals", 
+      "scope": "disabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "fname", 
+      "scope": "disabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "disabled_function", 
+      "scope": "disabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "fname", 
+      "scope": "disabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "OBSOLETE_BUILTINS", 
+      "scope": "disabled"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "division"
+        }, 
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }, 
+        {
+          "alias": "", 
+          "name": "print_function"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "disabled", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "utils"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "disabled", 
+      "target_name": "future"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "05f0b1e617cf559bae6d362ba5096183901d8fb0", 
+  "size_bytes": 720, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/future/builtins/disabled.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OBSOLETE_BUILTINS|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "OBSOLETE_BUILTINS", 
+      "qualified_name": "OBSOLETE_BUILTINS", 
+      "value_expression": "List(elts=[Str(s='apply'), Str(s='chr'), Str(s='cmp'), Str(s='coerce'), Str(s='execfile'), Str(s='file'), Str(s='input'), Str(s='long'), Str(s='raw_input'), Str(s='reduce'), Str(s='reload'), Str(s='unicode'), Str(s='xrange'), Str(s='StandardError')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "disabled_function|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "disabled_function", 
+      "qualified_name": "disabled_function", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "disabled_function.disabled|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 21, 
+      "name": "disabled", 
+      "qualified_name": "disabled_function.disabled", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Name(id='OBSOLETE_BUILTINS', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

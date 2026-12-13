@@ -1,0 +1,86 @@
+{
+  "analyzed_source_sha1": "aa7d1cf984e3461bda0fbcef0ee7d9fa31c9eb10", 
+  "attribute_accesses": [
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.environ.get", 
+      "line_number": 4, 
+      "scope": "debug"
+    }, 
+    {
+      "attribute": "environ", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.environ", 
+      "line_number": 4, 
+      "scope": "debug"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 4, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "debug", 
+      "target_name": "os.environ.get"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "debug", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "os", 
+      "scope": "debug"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "debug", 
+      "target_name": "os"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "aa7d1cf984e3461bda0fbcef0ee7d9fa31c9eb10", 
+  "size_bytes": 136, 
+  "source_path": "scripts/common/Lib/distutils/debug.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__revision__|assignment", 
+      "kind": "assignment", 
+      "line": 3, 
+      "name": "__revision__", 
+      "qualified_name": "__revision__", 
+      "value_expression": "Str(s='$Id$')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DEBUG|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "DEBUG", 
+      "qualified_name": "DEBUG", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='os', ctx=Load()), attr='environ', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='DISTUTILS_DEBUG')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "analyzed_source_sha1": "e84b7764463c258f4e57a506d3feb4fc124f058d", 
+  "attribute_accesses": [
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "tokenID.startswith", 
+      "line_number": 7, 
+      "scope": "boosterTokenChecker"
+    }, 
+    {
+      "attribute": "TOKEN_PREFIX", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BoostersSettings.TOKEN_PREFIX", 
+      "line_number": 7, 
+      "scope": "boosterTokenChecker"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 13, 
+      "scope": "BoosterTokenBonus.__init__"
+    }, 
+    {
+      "attribute": "BONUS_NAME", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BoostersSettings.BONUS_NAME", 
+      "line_number": 13, 
+      "scope": "BoosterTokenBonus.__init__"
+    }, 
+    {
+      "attribute": "TOKEN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ProgressPointsSettings.TOKEN", 
+      "line_number": 20, 
+      "scope": "progressPointTokenChecker"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 26, 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "attribute": "BONUS_NAME", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ProgressPointsSettings.BONUS_NAME", 
+      "line_number": 26, 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "value.get", 
+      "line_number": 26, 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "attribute": "TOKEN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ProgressPointsSettings.TOKEN", 
+      "line_number": 26, 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "boosterTokenChecker", 
+      "target_name": "tokenID.startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "BoosterTokenBonus.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BoosterTokenBonus.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "ProgressPointTokenBonus.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ProgressPointTokenBonus.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ProgressPointTokenBonus.__init__", 
+      "target_name": "value.get"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "boosterTokenChecker", 
+      "value_expression": "Call(func=Attribute(value=Name(id='tokenID', ctx=Load()), attr='startswith', ctx=Load()), args=[Attribute(value=Name(id='BoostersSettings', ctx=Load()), attr='TOKEN_PREFIX', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "BoosterTokenBonus.isShowInGUI", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "progressPointTokenChecker", 
+      "value_expression": "Compare(left=Name(id='tokenID', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='ProgressPointsSettings', ctx=Load()), attr='TOKEN', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "ProgressPointTokenBonus.isShowInGUI", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "bonuses", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "tokenID", 
+      "scope": "boosterTokenChecker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "BoostersSettings", 
+      "scope": "boosterTokenChecker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "BoosterTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "TokensBonus", 
+      "scope": "BoosterTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "BoosterTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "BoostersSettings", 
+      "scope": "BoosterTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "value", 
+      "scope": "BoosterTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "isCompensation", 
+      "scope": "BoosterTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ctx", 
+      "scope": "BoosterTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "True", 
+      "scope": "BoosterTokenBonus.isShowInGUI"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "tokenID", 
+      "scope": "progressPointTokenChecker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "ProgressPointsSettings", 
+      "scope": "progressPointTokenChecker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "super", 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "TokensBonus", 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "ProgressPointsSettings", 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "value", 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "ProgressPointsSettings", 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "isCompensation", 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "ctx", 
+      "scope": "ProgressPointTokenBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "True", 
+      "scope": "ProgressPointTokenBonus.isShowInGUI"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonuses", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TokensBonus"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonuses", 
+      "target_name": "gui.server_events.bonuses"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BoostersSettings"
+        }, 
+        {
+          "alias": "", 
+          "name": "ProgressPointsSettings"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonuses", 
+      "target_name": "last_stand_common.last_stand_constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "bonuses.BoosterTokenBonus", 
+      "target_name": "TokensBonus"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 23, 
+      "relation_type": "INHERITS", 
+      "source_name": "bonuses.ProgressPointTokenBonus", 
+      "target_name": "TokensBonus"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e84b7764463c258f4e57a506d3feb4fc124f058d", 
+  "size_bytes": 1057, 
+  "source_path": "scripts/client/last_stand/gui/server_events/bonuses.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "tokenID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "boosterTokenChecker|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "boosterTokenChecker", 
+      "qualified_name": "boosterTokenChecker", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='TokensBonus', ctx=Load())"
+      ], 
+      "bases": [
+        "TokensBonus"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BoosterTokenBonus|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "BoosterTokenBonus", 
+      "qualified_name": "BoosterTokenBonus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "value", 
+        "isCompensation", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BoosterTokenBonus.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "__init__", 
+      "qualified_name": "BoosterTokenBonus.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BoosterTokenBonus.isShowInGUI|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "isShowInGUI", 
+      "qualified_name": "BoosterTokenBonus.isShowInGUI", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "tokenID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "progressPointTokenChecker|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "progressPointTokenChecker", 
+      "qualified_name": "progressPointTokenChecker", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='TokensBonus', ctx=Load())"
+      ], 
+      "bases": [
+        "TokensBonus"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressPointTokenBonus|class", 
+      "kind": "class", 
+      "line": 23, 
+      "name": "ProgressPointTokenBonus", 
+      "qualified_name": "ProgressPointTokenBonus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "value", 
+        "isCompensation", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressPointTokenBonus.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "__init__", 
+      "qualified_name": "ProgressPointTokenBonus.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressPointTokenBonus.isShowInGUI|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "isShowInGUI", 
+      "qualified_name": "ProgressPointTokenBonus.isShowInGUI", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

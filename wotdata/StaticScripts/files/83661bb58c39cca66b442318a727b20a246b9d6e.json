@@ -1,0 +1,409 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "736384746373657c60da51073526ffcea6b31caf", 
+  "attribute_accesses": [
+    {
+      "attribute": "doSocialLogin", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._loginMode.doSocialLogin", 
+      "line_number": 11, 
+      "scope": "SocialLoginView.onRegister"
+    }, 
+    {
+      "attribute": "_loginMode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._loginMode", 
+      "line_number": 11, 
+      "scope": "SocialLoginView.onRegister"
+    }, 
+    {
+      "attribute": "WGNI", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOCIAL_NETWORKS.WGNI", 
+      "line_number": 11, 
+      "scope": "SocialLoginView.onRegister"
+    }, 
+    {
+      "attribute": "doSocialLogin", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._loginMode.doSocialLogin", 
+      "line_number": 14, 
+      "scope": "SocialLoginView.onLoginBySocial"
+    }, 
+    {
+      "attribute": "_loginMode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._loginMode", 
+      "line_number": 14, 
+      "scope": "SocialLoginView.onLoginBySocial"
+    }, 
+    {
+      "attribute": "wg_openWebBrowser", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.wg_openWebBrowser", 
+      "line_number": 18, 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }, 
+    {
+      "attribute": "onTextLinkClick", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().onTextLinkClick", 
+      "line_number": 20, 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }
+  ], 
+  "bytecode_size_bytes": 1567, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "SocialLoginView.onRegister", 
+      "target_name": "self._loginMode.doSocialLogin"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "SocialLoginView.onLoginBySocial", 
+      "target_name": "self._loginMode.doSocialLogin"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SocialLoginView.onTextLinkClick", 
+      "target_name": "BigWorld.wg_openWebBrowser"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SocialLoginView.onTextLinkClick", 
+      "target_name": "super().onTextLinkClick"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "SocialLoginView.onTextLinkClick", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "SocialLoginView.onTextLinkClick", 
+      "test": "Compare(left=Name(id='socialNetworkName', ctx=Load()), ops=[In()], comparators=[Name(id='SOCIAL_NETWORK_TO_DOMAIN_MAPPING', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "SocialLoginView.onTextLinkClick", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_rtmecm', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\83661bb58c39_SocialLoginView.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 956, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1567, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:45:03 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:45:03 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "SocialLoginView", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "SocialLoginView.onRegister"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "SOCIAL_NETWORKS", 
+      "scope": "SocialLoginView.onRegister"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "host", 
+      "scope": "SocialLoginView.onRegister"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "True", 
+      "scope": "SocialLoginView.onRegister"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "SocialLoginView.onLoginBySocial"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "socialNetworkName", 
+      "scope": "SocialLoginView.onLoginBySocial"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "serverName", 
+      "scope": "SocialLoginView.onLoginBySocial"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "False", 
+      "scope": "SocialLoginView.onLoginBySocial"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "socialNetworkName", 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "SOCIAL_NETWORK_TO_DOMAIN_MAPPING", 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "BigWorld", 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "SOCIAL_NETWORK_TO_DOMAIN_MAPPING", 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "socialNetworkName", 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "super", 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "SocialLoginView", 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "socialNetworkName", 
+      "scope": "SocialLoginView.onTextLinkClick"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SocialLoginView", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SocialLoginView", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SOCIAL_NETWORKS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SocialLoginView", 
+      "target_name": "gui.login.social_networks"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LoginView"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SocialLoginView", 
+      "target_name": "gui.Scaleform.daapi.view.login.LoginView"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SOCIAL_NETWORK_TO_DOMAIN_MAPPING"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SocialLoginView", 
+      "target_name": "gui.Scaleform.daapi.view.login.login_modes.social_mode"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "SocialLoginView.SocialLoginView", 
+      "target_name": "LoginView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c48f92a44715bef7f1db2f9bf082d49c345403d5", 
+  "size_bytes": 956, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/login/SocialLoginView.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='LoginView', ctx=Load())"
+      ], 
+      "bases": [
+        "LoginView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SocialLoginView|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "SocialLoginView", 
+      "qualified_name": "SocialLoginView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "host"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SocialLoginView.onRegister|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "onRegister", 
+      "qualified_name": "SocialLoginView.onRegister", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "socialNetworkName", 
+        "serverName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SocialLoginView.onLoginBySocial|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "onLoginBySocial", 
+      "qualified_name": "SocialLoginView.onLoginBySocial", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "socialNetworkName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SocialLoginView.onTextLinkClick|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "onTextLinkClick", 
+      "qualified_name": "SocialLoginView.onTextLinkClick", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

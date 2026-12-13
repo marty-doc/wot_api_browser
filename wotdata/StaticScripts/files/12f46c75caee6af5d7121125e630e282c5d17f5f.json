@@ -1,0 +1,113 @@
+{
+  "analyzed_source_sha1": "0c0fb124db70faacd21d3c3501e37fb1c35ad539", 
+  "attribute_accesses": [
+    {
+      "attribute": "__defaults__", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AnimatorInstanceProperties.__new__.__defaults__", 
+      "line_number": 5, 
+      "scope": "animator_instance_properties"
+    }, 
+    {
+      "attribute": "__new__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AnimatorInstanceProperties.__new__", 
+      "line_number": 5, 
+      "scope": "animator_instance_properties"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 4, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "animator_instance_properties", 
+      "target_name": "namedtuple"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 5, 
+      "scope": "animator_instance_properties", 
+      "target": "AnimatorInstanceProperties.__new__.__defaults__", 
+      "value_expression": "Tuple(elts=[Num(n=0.0), Num(n=1.0), Num(n=-1), Name(id='True', ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "animator_instance_properties", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "namedtuple", 
+      "scope": "animator_instance_properties"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "AnimatorInstanceProperties", 
+      "scope": "animator_instance_properties"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "True", 
+      "scope": "animator_instance_properties"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "animator_instance_properties", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "animator_instance_properties", 
+      "target_name": "collections"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0c0fb124db70faacd21d3c3501e37fb1c35ad539", 
+  "size_bytes": 342, 
+  "source_path": "scripts/client/helpers/animator_instance_properties.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AnimatorInstanceProperties|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "AnimatorInstanceProperties", 
+      "qualified_name": "AnimatorInstanceProperties", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='AnimatorInstanceProperties'), Tuple(elts=[Str(s='delay'), Str(s='speed'), Str(s='loopCount'), Str(s='loop')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

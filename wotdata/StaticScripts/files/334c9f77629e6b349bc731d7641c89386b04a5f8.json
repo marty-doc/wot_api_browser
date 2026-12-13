@@ -1,0 +1,207 @@
+{
+  "analyzed_source_sha1": "f098d6625df9e60a81087af1554de75eb0eadd79", 
+  "attribute_accesses": [
+    {
+      "attribute": "transform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().transform", 
+      "line_number": 10, 
+      "scope": "FixPrintWithImport.transform"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixPrintWithImport.transform", 
+      "target_name": "future_import"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixPrintWithImport.transform", 
+      "target_name": "super().transform"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixPrintWithImport.transform", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "FixPrintWithImport.transform", 
+      "value_expression": "Name(id='n_stmt', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_print_with_import", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "future_import", 
+      "scope": "FixPrintWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "node", 
+      "scope": "FixPrintWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "FixPrintWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "FixPrintWithImport", 
+      "scope": "FixPrintWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "FixPrintWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "node", 
+      "scope": "FixPrintWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "results", 
+      "scope": "FixPrintWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "n_stmt", 
+      "scope": "FixPrintWithImport.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FixPrint"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_print_with_import", 
+      "target_name": "libfuturize.fixes.fix_print"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "future_import"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_print_with_import", 
+      "target_name": "libfuturize.fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_print_with_import.FixPrintWithImport", 
+      "target_name": "FixPrint"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f098d6625df9e60a81087af1554de75eb0eadd79", 
+  "size_bytes": 453, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/libfuturize/fixes/fix_print_with_import.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='FixPrint', ctx=Load())"
+      ], 
+      "bases": [
+        "FixPrint"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixPrintWithImport|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FixPrintWithImport", 
+      "qualified_name": "FixPrintWithImport", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixPrintWithImport.run_order|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "run_order", 
+      "qualified_name": "FixPrintWithImport.run_order", 
+      "value_expression": "Num(n=7)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixPrintWithImport.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "transform", 
+      "qualified_name": "FixPrintWithImport.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixPrintWithImport.transform.n_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "n_stmt", 
+      "qualified_name": "FixPrintWithImport.transform.n_stmt", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='FixPrintWithImport', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='transform', ctx=Load()), args=[Name(id='node', ctx=Load()), Name(id='results', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

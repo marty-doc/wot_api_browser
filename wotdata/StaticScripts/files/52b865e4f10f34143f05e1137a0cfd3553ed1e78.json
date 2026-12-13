@@ -1,0 +1,454 @@
+{
+  "analyzed_source_sha1": "9a780c4f53069052a8006d3a477ac25ae5ff9354", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 8, 
+      "scope": "CoordinateModel.__init__"
+    }, 
+    {
+      "attribute": "_getNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getNumber", 
+      "line_number": 11, 
+      "scope": "CoordinateModel.getX"
+    }, 
+    {
+      "attribute": "_setNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setNumber", 
+      "line_number": 14, 
+      "scope": "CoordinateModel.setX"
+    }, 
+    {
+      "attribute": "_getNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getNumber", 
+      "line_number": 17, 
+      "scope": "CoordinateModel.getY"
+    }, 
+    {
+      "attribute": "_setNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setNumber", 
+      "line_number": 20, 
+      "scope": "CoordinateModel.setY"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 23, 
+      "scope": "CoordinateModel._initialize"
+    }, 
+    {
+      "attribute": "_addNumberProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addNumberProperty", 
+      "line_number": 24, 
+      "scope": "CoordinateModel._initialize"
+    }, 
+    {
+      "attribute": "_addNumberProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addNumberProperty", 
+      "line_number": 25, 
+      "scope": "CoordinateModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CoordinateModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CoordinateModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CoordinateModel.getX", 
+      "target_name": "self._getNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CoordinateModel.setX", 
+      "target_name": "self._setNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CoordinateModel.getY", 
+      "target_name": "self._getNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CoordinateModel.setY", 
+      "target_name": "self._setNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CoordinateModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CoordinateModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CoordinateModel._initialize", 
+      "target_name": "self._addNumberProperty"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CoordinateModel._initialize", 
+      "target_name": "self._addNumberProperty"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "CoordinateModel.getX", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getNumber', ctx=Load()), args=[Num(n=0)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "CoordinateModel.getY", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getNumber', ctx=Load()), args=[Num(n=1)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "coordinate_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "CoordinateModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "CoordinateModel", 
+      "scope": "CoordinateModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "CoordinateModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "properties", 
+      "scope": "CoordinateModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "commands", 
+      "scope": "CoordinateModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "CoordinateModel.getX"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "CoordinateModel.setX"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "value", 
+      "scope": "CoordinateModel.setX"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "CoordinateModel.getY"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "CoordinateModel.setY"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "value", 
+      "scope": "CoordinateModel.setY"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "super", 
+      "scope": "CoordinateModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "CoordinateModel", 
+      "scope": "CoordinateModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "CoordinateModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "CoordinateModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "CoordinateModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "coordinate_model", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "coordinate_model.CoordinateModel", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9a780c4f53069052a8006d3a477ac25ae5ff9354", 
+  "size_bytes": 769, 
+  "source_path": "scripts/client/open_bundle/gui/impl/gen/view_models/views/lobby/coordinate_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CoordinateModel|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "CoordinateModel", 
+      "qualified_name": "CoordinateModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CoordinateModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__slots__", 
+      "qualified_name": "CoordinateModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=2)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CoordinateModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "CoordinateModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CoordinateModel.getX|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getX", 
+      "qualified_name": "CoordinateModel.getX", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CoordinateModel.setX|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "setX", 
+      "qualified_name": "CoordinateModel.setX", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CoordinateModel.getY|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getY", 
+      "qualified_name": "CoordinateModel.getY", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CoordinateModel.setY|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "setY", 
+      "qualified_name": "CoordinateModel.setY", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CoordinateModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "_initialize", 
+      "qualified_name": "CoordinateModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

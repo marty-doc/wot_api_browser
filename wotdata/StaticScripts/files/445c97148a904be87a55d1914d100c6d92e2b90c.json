@@ -1,0 +1,302 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "b53a8815c6fd43caadf2308abd2409c833f80403", 
+  "attribute_accesses": [
+    {
+      "attribute": "WW_setState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WWISE.WW_setState", 
+      "line_number": 16, 
+      "scope": "setSoundState"
+    }, 
+    {
+      "attribute": "WW_eventGlobal", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WWISE.WW_eventGlobal", 
+      "line_number": 21, 
+      "scope": "playSound"
+    }
+  ], 
+  "bytecode_size_bytes": 1375, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "eventName"
+      ], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "setSoundState", 
+      "target_name": "playSound"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "setSoundState", 
+      "target_name": "WWISE.WW_setState"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "playSound", 
+      "target_name": "WWISE.WW_eventGlobal"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "playSound", 
+      "test": "Name(id='eventName', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_saguy4', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\445c97148a90_progressive_award_sounds.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 869, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1375, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:10:57 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:10:57 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "progressive_award_sounds", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "playSound", 
+      "scope": "setSoundState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "eventName", 
+      "scope": "setSoundState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "WWISE", 
+      "scope": "setSoundState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "groupName", 
+      "scope": "setSoundState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "stateName", 
+      "scope": "setSoundState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "eventName", 
+      "scope": "playSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "WWISE", 
+      "scope": "playSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "eventName", 
+      "scope": "playSound"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "progressive_award_sounds", 
+      "target_name": "WWISE"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CONST_CONTAINER"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "progressive_award_sounds", 
+      "target_name": "shared_utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "progressive_award_sounds.ProgressiveRewardSoundEvents", 
+      "target_name": "CONST_CONTAINER"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7e35b8ded4c6e7ff8b1f77c7f10f6ce9b6f04520", 
+  "size_bytes": 869, 
+  "source_path": "scripts/client/gui/impl/lobby/progressive_reward/progressive_award_sounds.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressiveRewardSoundEvents|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "ProgressiveRewardSoundEvents", 
+      "qualified_name": "ProgressiveRewardSoundEvents", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_VIEW_GROUP|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "PROGRESSIVE_REWARD_VIEW_GROUP", 
+      "qualified_name": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_VIEW_GROUP", 
+      "value_expression": "Str(s='STATE_overlay_hangar_general')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_VIEW_ENTER|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "PROGRESSIVE_REWARD_VIEW_ENTER", 
+      "qualified_name": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_VIEW_ENTER", 
+      "value_expression": "Str(s='STATE_overlay_hangar_general_on')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_VIEW_EXIT|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "PROGRESSIVE_REWARD_VIEW_EXIT", 
+      "qualified_name": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_VIEW_EXIT", 
+      "value_expression": "Str(s='STATE_overlay_hangar_general_off')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_AWARD_GROUP|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "PROGRESSIVE_REWARD_AWARD_GROUP", 
+      "qualified_name": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_AWARD_GROUP", 
+      "value_expression": "Str(s='STATE_overlay_hangar_general')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_AWARD_ENTER|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "PROGRESSIVE_REWARD_AWARD_ENTER", 
+      "qualified_name": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_AWARD_ENTER", 
+      "value_expression": "Str(s='STATE_overlay_hangar_general_on')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_AWARD_EXIT|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "PROGRESSIVE_REWARD_AWARD_EXIT", 
+      "qualified_name": "ProgressiveRewardSoundEvents.PROGRESSIVE_REWARD_AWARD_EXIT", 
+      "value_expression": "Str(s='STATE_overlay_hangar_general_off')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupName", 
+        "stateName", 
+        "eventName"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setSoundState|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "setSoundState", 
+      "qualified_name": "setSoundState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "eventName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "playSound|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "playSound", 
+      "qualified_name": "playSound", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

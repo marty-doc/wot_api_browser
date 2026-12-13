@@ -1,0 +1,324 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "21138c99a6140d3839d0acdb75eb554b7c59da2a", 
+  "attribute_accesses": [
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "kwargs.get", 
+      "line_number": 9, 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "attribute": "transaction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getViewModel().transaction", 
+      "line_number": 11, 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "attribute": "getViewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getViewModel", 
+      "line_number": 11, 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }
+  ], 
+  "bytecode_size_bytes": 824, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "replaceNoneKwargsModel.wrapper", 
+      "target_name": "kwargs.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "replaceNoneKwargsModel.wrapper", 
+      "target_name": "self.getViewModel().transaction"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "replaceNoneKwargsModel.wrapper", 
+      "target_name": "self.getViewModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "replaceNoneKwargsModel.wrapper", 
+      "target_name": "func"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "replaceNoneKwargsModel.wrapper", 
+      "target_name": "func"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "replaceNoneKwargsModel.wrapper", 
+      "test": "Compare(left=Name(id='actual', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "context_expressions": [
+        "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getViewModel', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='transaction', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "kind": "WITH", 
+      "line": 11, 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "replaceNoneKwargsModel.wrapper", 
+      "value_expression": "Call(func=Name(id='func', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "replaceNoneKwargsModel.wrapper", 
+      "value_expression": "Call(func=Name(id='func', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "replaceNoneKwargsModel.wrapper", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "replaceNoneKwargsModel", 
+      "value_expression": "Name(id='wrapper', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_6hmfzz', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\5321ad73aa1f_function_helpers.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 563, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 824, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:15:48 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:15:48 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "function_helpers", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "kwargs", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "actual", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "kwargs", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "model", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "func", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "args", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "kwargs", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "func", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "args", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "kwargs", 
+      "scope": "replaceNoneKwargsModel.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "wrapper", 
+      "scope": "replaceNoneKwargsModel"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "function_helpers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "wraps"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "function_helpers", 
+      "target_name": "functools"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e215292851d03f5a5ed80bdd0b23f7a5d76fcc82", 
+  "size_bytes": 563, 
+  "source_path": "scripts/client/gui/impl/wrappers/function_helpers.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "func"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "replaceNoneKwargsModel|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "replaceNoneKwargsModel", 
+      "qualified_name": "replaceNoneKwargsModel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='wraps', ctx=Load()), args=[Name(id='func', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "replaceNoneKwargsModel.wrapper|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 7, 
+      "name": "wrapper", 
+      "qualified_name": "replaceNoneKwargsModel.wrapper", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "replaceNoneKwargsModel.wrapper.actual|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "actual", 
+      "qualified_name": "replaceNoneKwargsModel.wrapper.actual", 
+      "value_expression": "Call(func=Attribute(value=Name(id='kwargs', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='model')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

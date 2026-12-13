@@ -1,0 +1,403 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "18281939675b19e5a17464d47aafff759234fc21", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 11, 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "attribute": "MAPS_TRAINING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "QUEUE_TYPE.MAPS_TRAINING", 
+      "line_number": 11, 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "attribute": "__mapGeometryID", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__mapGeometryID", 
+      "line_number": 12, 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "attribute": "__vehCompDescr", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__vehCompDescr", 
+      "line_number": 13, 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "attribute": "__team", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__team", 
+      "line_number": 14, 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "attribute": "__mapGeometryID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__mapGeometryID", 
+      "line_number": 17, 
+      "scope": "MapsTrainingQueueCtx.getSelectedMap"
+    }, 
+    {
+      "attribute": "__vehCompDescr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__vehCompDescr", 
+      "line_number": 20, 
+      "scope": "MapsTrainingQueueCtx.getSelectedVehicle"
+    }, 
+    {
+      "attribute": "__team", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__team", 
+      "line_number": 23, 
+      "scope": "MapsTrainingQueueCtx.getSelectedTeam"
+    }
+  ], 
+  "bytecode_size_bytes": 1745, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "entityType", 
+        "waitingID"
+      ], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapsTrainingQueueCtx.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MapsTrainingQueueCtx.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "MapsTrainingQueueCtx.__init__", 
+      "target": "self.__mapGeometryID", 
+      "value_expression": "Name(id='mapGeometryID', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "MapsTrainingQueueCtx.__init__", 
+      "target": "self.__vehCompDescr", 
+      "value_expression": "Name(id='vehCompDescr', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 14, 
+      "scope": "MapsTrainingQueueCtx.__init__", 
+      "target": "self.__team", 
+      "value_expression": "Name(id='team', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "MapsTrainingQueueCtx.getSelectedMap", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__mapGeometryID', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "MapsTrainingQueueCtx.getSelectedVehicle", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__vehCompDescr', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "MapsTrainingQueueCtx.getSelectedTeam", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__team', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc__nd4wv', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\f9e2a6924820_ctx.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 865, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1745, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:22:30 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:22:30 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "ctx", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "MapsTrainingQueueCtx", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "QUEUE_TYPE", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "waitingID", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "mapGeometryID", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "vehCompDescr", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "team", 
+      "scope": "MapsTrainingQueueCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "MapsTrainingQueueCtx.getSelectedMap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "MapsTrainingQueueCtx.getSelectedVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "MapsTrainingQueueCtx.getSelectedTeam"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "QUEUE_TYPE"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "QueueCtx"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "gui.prb_control.entities.base.pre_queue.ctx"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ReprInjector"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "gui.shared.utils.decorators"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "ctx.MapsTrainingQueueCtx", 
+      "target_name": "QueueCtx"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "626776a63c4adb8490626ddb4f5b79c86ea8f814", 
+  "size_bytes": 865, 
+  "source_path": "scripts/client/gui/prb_control/entities/maps_training/pre_queue/ctx.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='QueueCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "QueueCtx"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='ReprInjector', ctx=Load()), attr='withParent', ctx=Load()), args=[Tuple(elts=[Str(s='getVehicleInventoryIDs'), Str(s='vInvIDs')], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingQueueCtx|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "MapsTrainingQueueCtx", 
+      "qualified_name": "MapsTrainingQueueCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "mapGeometryID", 
+        "vehCompDescr", 
+        "team", 
+        "waitingID"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingQueueCtx.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "MapsTrainingQueueCtx.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingQueueCtx.getSelectedMap|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getSelectedMap", 
+      "qualified_name": "MapsTrainingQueueCtx.getSelectedMap", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingQueueCtx.getSelectedVehicle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "getSelectedVehicle", 
+      "qualified_name": "MapsTrainingQueueCtx.getSelectedVehicle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingQueueCtx.getSelectedTeam|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "getSelectedTeam", 
+      "qualified_name": "MapsTrainingQueueCtx.getSelectedTeam", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

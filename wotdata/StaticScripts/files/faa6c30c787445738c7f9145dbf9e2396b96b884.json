@@ -1,0 +1,363 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "66dd8213d1f5c016bb843740d061c0c5777d6ef9", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 7, 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "attribute": "__mro__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.__mro__", 
+      "line_number": 8, 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "attribute": "pop", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "mro.pop", 
+      "line_number": 9, 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "base.__dict__.get", 
+      "line_number": 11, 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "attribute": "__dict__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "base.__dict__", 
+      "line_number": 11, 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "attribute": "__func__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "init.__func__", 
+      "line_number": 13, 
+      "scope": "Metaclass.__init__"
+    }
+  ], 
+  "bytecode_size_bytes": 755, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "Metaclass.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Metaclass.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Metaclass.__init__", 
+      "target_name": "list"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Metaclass.__init__", 
+      "target_name": "mro.pop"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Metaclass.__init__", 
+      "target_name": "reversed"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Metaclass.__init__", 
+      "target_name": "base.__dict__.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "Metaclass.__init__", 
+      "target_name": "init.__func__"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Call(func=Name(id='reversed', ctx=Load()), args=[Name(id='mro', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 10, 
+      "scope": "Metaclass.__init__", 
+      "target": "Name(id='base', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "Metaclass.__init__", 
+      "test": "Name(id='init', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "Metaclass.__init__", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_xmff1w', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\faa6c30c7874_metaclass.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 433, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 755, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:32:20 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:32:20 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "metaclass", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "super", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "Metaclass", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "cls", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "name", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "bases", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "attrs", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "list", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "cls", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "mro", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "reversed", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "mro", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "base", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "None", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "init", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "init", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "cls", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "name", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "bases", 
+      "scope": "Metaclass.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "attrs", 
+      "scope": "Metaclass.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "metaclass.Metaclass", 
+      "target_name": "type"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "843e07f684af428a95c78b0d27853061e54d4b43", 
+  "size_bytes": 433, 
+  "source_path": "scripts/common/metaclass.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='type', ctx=Load())"
+      ], 
+      "bases": [
+        "type"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Metaclass|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "Metaclass", 
+      "qualified_name": "Metaclass", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "name", 
+        "bases", 
+        "attrs"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Metaclass.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "__init__", 
+      "qualified_name": "Metaclass.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Metaclass.__init__.mro|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "mro", 
+      "qualified_name": "Metaclass.__init__.mro", 
+      "value_expression": "Call(func=Name(id='list', ctx=Load()), args=[Attribute(value=Name(id='cls', ctx=Load()), attr='__mro__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Metaclass.__init__.init|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "init", 
+      "qualified_name": "Metaclass.__init__.init", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='base', ctx=Load()), attr='__dict__', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='__init_subclass__'), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

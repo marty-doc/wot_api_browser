@@ -1,0 +1,217 @@
+{
+  "analyzed_source_sha1": "487bfc210b28fb019404cf22651e86a13a4e9487", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 8, 
+      "scope": "CheckBoxModel.__init__"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 11, 
+      "scope": "CheckBoxModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CheckBoxModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CheckBoxModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CheckBoxModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CheckBoxModel._initialize", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "check_box_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "CheckBoxModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "CheckBoxModel", 
+      "scope": "CheckBoxModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "CheckBoxModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "properties", 
+      "scope": "CheckBoxModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "commands", 
+      "scope": "CheckBoxModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "CheckBoxModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "CheckBoxModel", 
+      "scope": "CheckBoxModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "CheckBoxModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ButtonCommonModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "check_box_model", 
+      "target_name": "gui.impl.gen.view_models.ui_kit.button_common_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "check_box_model.CheckBoxModel", 
+      "target_name": "ButtonCommonModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "487bfc210b28fb019404cf22651e86a13a4e9487", 
+  "size_bytes": 457, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/ui_kit/check_box_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ButtonCommonModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ButtonCommonModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CheckBoxModel|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "CheckBoxModel", 
+      "qualified_name": "CheckBoxModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CheckBoxModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__slots__", 
+      "qualified_name": "CheckBoxModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=6)", 
+        "Num(n=2)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CheckBoxModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "CheckBoxModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CheckBoxModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_initialize", 
+      "qualified_name": "CheckBoxModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

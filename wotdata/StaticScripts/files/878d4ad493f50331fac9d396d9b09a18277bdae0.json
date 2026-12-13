@@ -1,0 +1,113 @@
+{
+  "analyzed_source_sha1": "0378cc888793c27e9ddbf11afd972aee6f578af8", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "constants_types", 
+      "target_name": "namedtuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "constants_types", 
+      "target_name": "namedtuple"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "constants_types", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "namedtuple", 
+      "scope": "constants_types"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "namedtuple", 
+      "scope": "constants_types"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants_types", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants_types", 
+      "target_name": "collections"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0378cc888793c27e9ddbf11afd972aee6f578af8", 
+  "size_bytes": 462, 
+  "source_path": "scripts/common/trade_in_common/constants_types.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CONFIG_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "CONFIG_NAME", 
+      "qualified_name": "CONFIG_NAME", 
+      "value_expression": "Str(s='trade_in_config')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ConversionRule|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "ConversionRule", 
+      "qualified_name": "ConversionRule", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='ConversionRule'), List(elts=[Str(s='freeExchange'), Str(s='sellPriceFactor'), Str(s='accessToken'), Str(s='checkVehicleAscendingLevels'), Str(s='visibleToEveryone'), Str(s='allowToBuyNotInShopVehicles')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TradeInInfo|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "TradeInInfo", 
+      "qualified_name": "TradeInInfo", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='TradeInInfo'), List(elts=[Str(s='sellGroupId'), Str(s='buyGroupId'), Str(s='conversionRule')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

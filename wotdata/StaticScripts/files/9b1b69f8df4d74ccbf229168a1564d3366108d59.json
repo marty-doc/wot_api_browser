@@ -1,0 +1,81 @@
+{
+  "analyzed_source_sha1": "ad7231433897be38dc37c69a37f7952c705b5910", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 3, 
+      "scope": "socketserver"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 5, 
+      "scope": "socketserver", 
+      "target": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "socketserver", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "ImportError", 
+      "scope": "socketserver"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "socketserver", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "socketserver", 
+      "target_name": "SocketServer"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "socketserver", 
+      "target_name": "socketserver"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ad7231433897be38dc37c69a37f7952c705b5910", 
+  "size_bytes": 196, 
+  "source_path": "scripts/common/py2to3/moves/socketserver.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": []
+}

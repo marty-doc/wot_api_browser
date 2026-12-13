@@ -1,0 +1,416 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "673c2c40448139a2fa418b450dcdc63dcfc5fa3f", 
+  "attribute_accesses": [
+    {
+      "attribute": "getCurrentSubView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getCurrentSubView", 
+      "line_number": 12, 
+      "scope": "HangarMainTankSetupView.currentInteractor"
+    }, 
+    {
+      "attribute": "getInteractor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "selectedView.getInteractor", 
+      "line_number": 14, 
+      "scope": "HangarMainTankSetupView.currentInteractor"
+    }, 
+    {
+      "attribute": "_viewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._viewModel", 
+      "line_number": 21, 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "attribute": "_doSwitch", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._doSwitch", 
+      "line_number": 22, 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }
+  ], 
+  "bytecode_size_bytes": 1329, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "HangarMainTankSetupView.currentInteractor", 
+      "target_name": "self.getCurrentSubView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "HangarMainTankSetupView.currentInteractor", 
+      "target_name": "selectedView.getInteractor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "HangarMainTankSetupView._doSwitch", 
+      "target_name": "showIntro"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "HangarMainTankSetupView._doSwitch", 
+      "target_name": "super()._doSwitch"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "HangarMainTankSetupView._doSwitch", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "HangarMainTankSetupView._doSwitch", 
+      "target_name": "AsyncReturn"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "HangarMainTankSetupView.currentInteractor", 
+      "test": "Name(id='selectedView', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "HangarMainTankSetupView.currentInteractor", 
+      "value_expression": "Call(func=Attribute(value=Name(id='selectedView', ctx=Load()), attr='getInteractor', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "HangarMainTankSetupView.currentInteractor", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 20, 
+      "scope": "HangarMainTankSetupView._doSwitch", 
+      "value_expression": "Call(func=Name(id='showIntro', ctx=Load()), args=[Name(id='setupName', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "HangarMainTankSetupView._doSwitch", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='_viewModel', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 22, 
+      "scope": "HangarMainTankSetupView._doSwitch", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='HangarMainTankSetupView', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_doSwitch', ctx=Load()), args=[Name(id='setupName', ctx=Load()), Name(id='slotID', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='AsyncReturn', ctx=Load()), args=[Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 23, 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "HangarMainTankSetupView._doSwitch", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_gdk5fo', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\2a51b4254ba3_hangar.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 867, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1329, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:12:12 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:12:12 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "hangar", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "HangarMainTankSetupView.currentInteractor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "selectedView", 
+      "scope": "HangarMainTankSetupView.currentInteractor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "selectedView", 
+      "scope": "HangarMainTankSetupView.currentInteractor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "None", 
+      "scope": "HangarMainTankSetupView.currentInteractor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "showIntro", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "setupName", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "None", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "super", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "HangarMainTankSetupView", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "setupName", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "slotID", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "AsyncReturn", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "None", 
+      "scope": "HangarMainTankSetupView._doSwitch"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AsyncReturn"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hangar", 
+      "target_name": "BWUtil"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "wg_async"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hangar", 
+      "target_name": "wg_async"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "showIntro"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hangar", 
+      "target_name": "gui.impl.lobby.tank_setup.intro_ammunition_setup_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MainTankSetupView"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hangar", 
+      "target_name": "gui.impl.lobby.tank_setup.main_tank_setup.base"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "hangar.HangarMainTankSetupView", 
+      "target_name": "MainTankSetupView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2da2d6acd9871f8b9c9552e2d4640a3105cc42f8", 
+  "size_bytes": 867, 
+  "source_path": "scripts/client/gui/impl/lobby/tank_setup/main_tank_setup/hangar.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='MainTankSetupView', ctx=Load())"
+      ], 
+      "bases": [
+        "MainTankSetupView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarMainTankSetupView|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "HangarMainTankSetupView", 
+      "qualified_name": "HangarMainTankSetupView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarMainTankSetupView.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__slots__", 
+      "qualified_name": "HangarMainTankSetupView.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarMainTankSetupView.currentInteractor|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "currentInteractor", 
+      "qualified_name": "HangarMainTankSetupView.currentInteractor", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarMainTankSetupView.currentInteractor.selectedView|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "selectedView", 
+      "qualified_name": "HangarMainTankSetupView.currentInteractor.selectedView", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getCurrentSubView', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "setupName", 
+        "slotID"
+      ], 
+      "decorators": [
+        "Name(id='wg_async', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarMainTankSetupView._doSwitch|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "_doSwitch", 
+      "qualified_name": "HangarMainTankSetupView._doSwitch", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

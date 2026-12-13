@@ -1,0 +1,673 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "b3c85726d7bd6b74e8ecbf0c0465f4dac5cf39a9", 
+  "attribute_accesses": [
+    {
+      "attribute": "replace", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "s.replace", 
+      "line_number": 16, 
+      "scope": "trunc"
+    }
+  ], 
+  "bytecode_size_bytes": 1594, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "safe_repr", 
+      "target_name": "repr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "safe_repr", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "trunc", 
+      "target_name": "str"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "trunc", 
+      "target_name": "s.replace"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "trunc", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "trunc", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "pp", 
+      "target_name": "float"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "pp_timestamp", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "pp_timestamp", 
+      "target_name": "int"
+    }
+  ], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 5, 
+      "scope": "safe_repr"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "safe_repr", 
+      "test": "BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Name(id='clip', ctx=Load())), Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='s', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[LtE()], comparators=[Name(id='clip', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "safe_repr", 
+      "value_expression": "Name(id='s', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "safe_repr", 
+      "value_expression": "BinOp(left=BinOp(left=Subscript(value=Name(id='s', ctx=Load()), slice=Slice(lower=None, upper=BinOp(left=Name(id='clip', ctx=Load()), op=Sub(), right=Num(n=4)), step=None), ctx=Load()), op=Add(), right=Str(s='..')), op=Add(), right=Subscript(value=Name(id='s', ctx=Load()), slice=Slice(lower=Num(n=-2), upper=None, step=None), ctx=Load()))"
+    }, 
+    {
+      "exception_type": "", 
+      "kind": "EXCEPT", 
+      "line": 10, 
+      "scope": "safe_repr", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "safe_repr", 
+      "value_expression": "Str(s='N/A')"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "trunc", 
+      "test": "Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='s', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Gt()], comparators=[Name(id='max', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "trunc", 
+      "test": "Name(id='left', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "trunc", 
+      "value_expression": "BinOp(left=Str(s='...'), op=Add(), right=Subscript(value=Name(id='s', ctx=Load()), slice=Slice(lower=BinOp(left=BinOp(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='s', ctx=Load())], keywords=[], starargs=None, kwargs=None), op=Sub(), right=Name(id='max', ctx=Load())), op=Add(), right=Num(n=3)), upper=None, step=None), ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "trunc", 
+      "value_expression": "BinOp(left=Subscript(value=Name(id='s', ctx=Load()), slice=Slice(lower=None, upper=BinOp(left=Name(id='max', ctx=Load()), op=Sub(), right=Num(n=3)), step=None), ctx=Load()), op=Add(), right=Str(s='...'))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "trunc", 
+      "value_expression": "Name(id='s', ctx=Load())"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 29, 
+      "scope": "pp", 
+      "test": "Compare(left=Name(id='i', ctx=Load()), ops=[Gt()], comparators=[Name(id='base', ctx=Load())])"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 32, 
+      "operator": "Add", 
+      "scope": "pp", 
+      "target": "degree", 
+      "value_expression": "Num(n=1)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 40, 
+      "scope": "pp", 
+      "value_expression": "BinOp(left=Name(id='pattern', ctx=Load()), op=Mod(), right=Tuple(elts=[Name(id='i', ctx=Load()), Subscript(value=Name(id='scales', ctx=Load()), slice=Index(value=Name(id='degree', ctx=Load())), ctx=Load())], ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 44, 
+      "scope": "pp_timestamp", 
+      "test": "Compare(left=Name(id='t', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 45, 
+      "scope": "pp_timestamp", 
+      "value_expression": "Str(s='')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 48, 
+      "scope": "pp_timestamp", 
+      "value_expression": "BinOp(left=Str(s='%02d:%02d:%05.2f'), op=Mod(), right=Tuple(elts=[Name(id='h', ctx=Load()), Name(id='m', ctx=Load()), Name(id='s', ctx=Load())], ctx=Load()))"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_3tmxor', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\882555204393_stringutils.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1039, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1594, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:35:54 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:35:55 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "stringutils", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "repr", 
+      "scope": "safe_repr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "obj", 
+      "scope": "safe_repr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "clip", 
+      "scope": "safe_repr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "len", 
+      "scope": "safe_repr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "s", 
+      "scope": "safe_repr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "clip", 
+      "scope": "safe_repr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "s", 
+      "scope": "safe_repr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "s", 
+      "scope": "safe_repr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "clip", 
+      "scope": "safe_repr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "s", 
+      "scope": "safe_repr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "str", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "obj", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "s", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "len", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "s", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "max", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "left", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "s", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "len", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "s", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "max", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "s", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "max", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "s", 
+      "scope": "trunc"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "i", 
+      "scope": "pp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "base", 
+      "scope": "pp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "i", 
+      "scope": "pp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "float", 
+      "scope": "pp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "base", 
+      "scope": "pp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "pattern", 
+      "scope": "pp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "i", 
+      "scope": "pp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "scales", 
+      "scope": "pp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "degree", 
+      "scope": "pp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "t", 
+      "scope": "pp_timestamp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "None", 
+      "scope": "pp_timestamp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "int", 
+      "scope": "pp_timestamp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "t", 
+      "scope": "pp_timestamp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "int", 
+      "scope": "pp_timestamp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "t", 
+      "scope": "pp_timestamp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "t", 
+      "scope": "pp_timestamp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "h", 
+      "scope": "pp_timestamp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "m", 
+      "scope": "pp_timestamp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "s", 
+      "scope": "pp_timestamp"
+    }
+  ], 
+  "relationships": [], 
+  "schema_version": 2, 
+  "sha1": "8ec40e3f5a953aade6d04294e8293107620feddf", 
+  "size_bytes": 1039, 
+  "source_path": "scripts/common/site-packages/Pympler-0.9/pympler/util/stringutils.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "obj", 
+        "clip"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "safe_repr|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 4, 
+      "name": "safe_repr", 
+      "qualified_name": "safe_repr", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "safe_repr.s|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "s", 
+      "qualified_name": "safe_repr.s", 
+      "value_expression": "Call(func=Name(id='repr', ctx=Load()), args=[Name(id='obj', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "obj", 
+        "max", 
+        "left"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "trunc|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "trunc", 
+      "qualified_name": "trunc", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "trunc.s|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "s", 
+      "qualified_name": "trunc.s", 
+      "value_expression": "Call(func=Name(id='str', ctx=Load()), args=[Name(id='obj', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "trunc.s|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "s", 
+      "qualified_name": "trunc.s", 
+      "value_expression": "Call(func=Attribute(value=Name(id='s', ctx=Load()), attr='replace', ctx=Load()), args=[Str(s='\\n'), Str(s='|')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "i", 
+        "base"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=1024)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pp|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "pp", 
+      "qualified_name": "pp", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pp.degree|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "degree", 
+      "qualified_name": "pp.degree", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pp.pattern|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "pattern", 
+      "qualified_name": "pp.pattern", 
+      "value_expression": "Str(s='%4d     %s')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pp.pattern|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "pattern", 
+      "qualified_name": "pp.pattern", 
+      "value_expression": "Str(s='%7.2f %s')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pp.i|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "i", 
+      "qualified_name": "pp.i", 
+      "value_expression": "BinOp(left=Name(id='i', ctx=Load()), op=Div(), right=Call(func=Name(id='float', ctx=Load()), args=[Name(id='base', ctx=Load())], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pp.scales|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "scales", 
+      "qualified_name": "pp.scales", 
+      "value_expression": "List(elts=[Str(s='B'), Str(s='KB'), Str(s='MB'), Str(s='GB'), Str(s='TB'), Str(s='EB')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "t"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pp_timestamp|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 43, 
+      "name": "pp_timestamp", 
+      "qualified_name": "pp_timestamp", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

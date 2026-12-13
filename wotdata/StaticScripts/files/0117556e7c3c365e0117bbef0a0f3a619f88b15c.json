@@ -1,0 +1,607 @@
+{
+  "analyzed_source_sha1": "c81838251df1db5348dc64e7373bba9a773bb577", 
+  "attribute_accesses": [
+    {
+      "attribute": "urlparse", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "parse.urlparse", 
+      "line_number": 16, 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "attribute": "parse_qs", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "parse.parse_qs", 
+      "line_number": 17, 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "attribute": "QUERY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "URL_PARTS_IDS.QUERY", 
+      "line_number": 17, 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "query.update", 
+      "line_number": 18, 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "attribute": "QUERY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "URL_PARTS_IDS.QUERY", 
+      "line_number": 19, 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "attribute": "urlencode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "parse.urlencode", 
+      "line_number": 19, 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "attribute": "urlunparse", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "parse.urlunparse", 
+      "line_number": 20, 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "attribute": "urlparse", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "parse.urlparse", 
+      "line_number": 24, 
+      "scope": "separateQuery"
+    }, 
+    {
+      "attribute": "QUERY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "URL_PARTS_IDS.QUERY", 
+      "line_number": 25, 
+      "scope": "separateQuery"
+    }, 
+    {
+      "attribute": "QUERY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "URL_PARTS_IDS.QUERY", 
+      "line_number": 26, 
+      "scope": "separateQuery"
+    }, 
+    {
+      "attribute": "urlunparse", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "parse.urlunparse", 
+      "line_number": 27, 
+      "scope": "separateQuery"
+    }, 
+    {
+      "attribute": "urlunparse", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "parse.urlunparse", 
+      "line_number": 27, 
+      "scope": "separateQuery"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "addParamsToUrlQuery", 
+      "target_name": "list"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "addParamsToUrlQuery", 
+      "target_name": "parse.urlparse"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "keep_blank_values"
+      ], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "addParamsToUrlQuery", 
+      "target_name": "parse.parse_qs"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "addParamsToUrlQuery", 
+      "target_name": "query.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "addParamsToUrlQuery", 
+      "target_name": "parse.urlencode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "addParamsToUrlQuery", 
+      "target_name": "parse.urlunparse"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "separateQuery", 
+      "target_name": "list"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "separateQuery", 
+      "target_name": "parse.urlparse"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "separateQuery", 
+      "target_name": "parse.urlunparse"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "separateQuery", 
+      "target_name": "parse.urlunparse"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "addParamsToUrlQuery", 
+      "value_expression": "Call(func=Attribute(value=Name(id='parse', ctx=Load()), attr='urlunparse', ctx=Load()), args=[Name(id='urlParts', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "separateQuery", 
+      "value_expression": "Tuple(elts=[Call(func=Attribute(value=Name(id='parse', ctx=Load()), attr='urlunparse', ctx=Load()), args=[Name(id='mainUrlParts', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='parse', ctx=Load()), attr='urlunparse', ctx=Load()), args=[Name(id='queryParts', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "url_formatters", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "list", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "parse", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "url", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "parse", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "urlParts", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "URL_PARTS_IDS", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "keepBlankValues", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "query", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "params", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "urlParts", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "URL_PARTS_IDS", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "parse", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "query", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "True", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "parse", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "urlParts", 
+      "scope": "addParamsToUrlQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "list", 
+      "scope": "separateQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "parse", 
+      "scope": "separateQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "url", 
+      "scope": "separateQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "urlParts", 
+      "scope": "separateQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "URL_PARTS_IDS", 
+      "scope": "separateQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "urlParts", 
+      "scope": "separateQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "URL_PARTS_IDS", 
+      "scope": "separateQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "parse", 
+      "scope": "separateQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "mainUrlParts", 
+      "scope": "separateQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "parse", 
+      "scope": "separateQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "queryParts", 
+      "scope": "separateQuery"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "url_formatters", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "url_formatters", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "parse"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "url_formatters", 
+      "target_name": "future.moves.urllib"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "url_formatters.URL_PARTS_IDS", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c81838251df1db5348dc64e7373bba9a773bb577", 
+  "size_bytes": 891, 
+  "source_path": "scripts/client/helpers/http/url_formatters.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "URL_PARTS_IDS|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "URL_PARTS_IDS", 
+      "qualified_name": "URL_PARTS_IDS", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "URL_PARTS_IDS.SCHEME|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "SCHEME", 
+      "qualified_name": "URL_PARTS_IDS.SCHEME", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "URL_PARTS_IDS.NETLOC|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "NETLOC", 
+      "qualified_name": "URL_PARTS_IDS.NETLOC", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "URL_PARTS_IDS.PATH|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "PATH", 
+      "qualified_name": "URL_PARTS_IDS.PATH", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "URL_PARTS_IDS.PARAMS|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "PARAMS", 
+      "qualified_name": "URL_PARTS_IDS.PARAMS", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "URL_PARTS_IDS.QUERY|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "QUERY", 
+      "qualified_name": "URL_PARTS_IDS.QUERY", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "URL_PARTS_IDS.FRAGMENT|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "FRAGMENT", 
+      "qualified_name": "URL_PARTS_IDS.FRAGMENT", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "url", 
+        "params", 
+        "keepBlankValues"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "addParamsToUrlQuery|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "addParamsToUrlQuery", 
+      "qualified_name": "addParamsToUrlQuery", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "addParamsToUrlQuery.urlParts|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "urlParts", 
+      "qualified_name": "addParamsToUrlQuery.urlParts", 
+      "value_expression": "Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='parse', ctx=Load()), attr='urlparse', ctx=Load()), args=[Name(id='url', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "addParamsToUrlQuery.query|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "query", 
+      "qualified_name": "addParamsToUrlQuery.query", 
+      "value_expression": "Call(func=Attribute(value=Name(id='parse', ctx=Load()), attr='parse_qs', ctx=Load()), args=[Subscript(value=Name(id='urlParts', ctx=Load()), slice=Index(value=Attribute(value=Name(id='URL_PARTS_IDS', ctx=Load()), attr='QUERY', ctx=Load())), ctx=Load())], keywords=[keyword(arg='keep_blank_values', value=Name(id='keepBlankValues', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "url"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "separateQuery|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "separateQuery", 
+      "qualified_name": "separateQuery", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "separateQuery.urlParts|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "urlParts", 
+      "qualified_name": "separateQuery.urlParts", 
+      "value_expression": "Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='parse', ctx=Load()), attr='urlparse', ctx=Load()), args=[Name(id='url', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "separateQuery.mainUrlParts|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "mainUrlParts", 
+      "qualified_name": "separateQuery.mainUrlParts", 
+      "value_expression": "BinOp(left=Subscript(value=Name(id='urlParts', ctx=Load()), slice=Slice(lower=None, upper=Attribute(value=Name(id='URL_PARTS_IDS', ctx=Load()), attr='QUERY', ctx=Load()), step=None), ctx=Load()), op=Add(), right=List(elts=[Str(s=''), Str(s='')], ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "separateQuery.queryParts|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "queryParts", 
+      "qualified_name": "separateQuery.queryParts", 
+      "value_expression": "BinOp(left=BinOp(left=List(elts=[Str(s='')], ctx=Load()), op=Mult(), right=Num(n=4)), op=Add(), right=Subscript(value=Name(id='urlParts', ctx=Load()), slice=Slice(lower=Attribute(value=Name(id='URL_PARTS_IDS', ctx=Load()), attr='QUERY', ctx=Load()), upper=None, step=None), ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

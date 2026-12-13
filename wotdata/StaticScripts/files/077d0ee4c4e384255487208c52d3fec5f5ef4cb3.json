@@ -1,0 +1,337 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "c422ce8e26f598e725881edb741a86dbac843ebd", 
+  "attribute_accesses": [
+    {
+      "attribute": "RANKED_LEAGUE_POSITION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.RANKED_LEAGUE_POSITION", 
+      "line_number": 8, 
+      "scope": "RankRequestHandlers.get"
+    }, 
+    {
+      "attribute": "RANKED_YEAR_POSITION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.RANKED_YEAR_POSITION", 
+      "line_number": 9, 
+      "scope": "RankRequestHandlers.get"
+    }, 
+    {
+      "attribute": "__getRankedPosition", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__getRankedPosition", 
+      "line_number": 8, 
+      "scope": "RankRequestHandlers.get"
+    }, 
+    {
+      "attribute": "__getRankedYearPosition", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__getRankedYearPosition", 
+      "line_number": 9, 
+      "scope": "RankRequestHandlers.get"
+    }, 
+    {
+      "attribute": "doRequestEx", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester.doRequestEx", 
+      "line_number": 13, 
+      "scope": "RankRequestHandlers.__getRankedPosition"
+    }, 
+    {
+      "attribute": "_requester", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester", 
+      "line_number": 13, 
+      "scope": "RankRequestHandlers.__getRankedPosition"
+    }, 
+    {
+      "attribute": "doRequestEx", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester.doRequestEx", 
+      "line_number": 16, 
+      "scope": "RankRequestHandlers.__getRankedYearPosition"
+    }, 
+    {
+      "attribute": "_requester", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester", 
+      "line_number": 16, 
+      "scope": "RankRequestHandlers.__getRankedYearPosition"
+    }
+  ], 
+  "bytecode_size_bytes": 1331, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "RankRequestHandlers.__getRankedPosition", 
+      "target_name": "self._requester.doRequestEx"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "RankRequestHandlers.__getRankedYearPosition", 
+      "target_name": "self._requester.doRequestEx"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "RankRequestHandlers.get", 
+      "value_expression": "Name(id='handlers', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "RankRequestHandlers.__getRankedPosition", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_requester', ctx=Load()), attr='doRequestEx', ctx=Load()), args=[Name(id='ctx', ctx=Load()), Name(id='callback', ctx=Load()), Tuple(elts=[Str(s='rblb'), Str(s='user_ranked_position')], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "RankRequestHandlers.__getRankedYearPosition", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_requester', ctx=Load()), attr='doRequestEx', ctx=Load()), args=[Name(id='ctx', ctx=Load()), Name(id='callback', ctx=Load()), Tuple(elts=[Str(s='rblb'), Str(s='user_ranked_year_position')], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_1mpkgm', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\077d0ee4c4e3_handlers.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 730, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1331, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:22:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:22:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "handlers", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "WebRequestDataType", 
+      "scope": "RankRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "WebRequestDataType", 
+      "scope": "RankRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "RankRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "RankRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "handlers", 
+      "scope": "RankRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "RankRequestHandlers.__getRankedPosition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ctx", 
+      "scope": "RankRequestHandlers.__getRankedPosition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "callback", 
+      "scope": "RankRequestHandlers.__getRankedPosition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "RankRequestHandlers.__getRankedYearPosition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ctx", 
+      "scope": "RankRequestHandlers.__getRankedYearPosition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "callback", 
+      "scope": "RankRequestHandlers.__getRankedYearPosition"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RequestHandlers"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "handlers", 
+      "target_name": "gui.wgcg.base.handlers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebRequestDataType"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "handlers", 
+      "target_name": "gui.wgcg.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "handlers.RankRequestHandlers", 
+      "target_name": "RequestHandlers"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4397d27282b501622cda26b9e75206576b13f8a1", 
+  "size_bytes": 730, 
+  "source_path": "scripts/client/gui/wgcg/rank/handlers.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='RequestHandlers', ctx=Load())"
+      ], 
+      "bases": [
+        "RequestHandlers"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankRequestHandlers|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "RankRequestHandlers", 
+      "qualified_name": "RankRequestHandlers", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankRequestHandlers.get|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "get", 
+      "qualified_name": "RankRequestHandlers.get", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankRequestHandlers.get.handlers|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "handlers", 
+      "qualified_name": "RankRequestHandlers.get.handlers", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='RANKED_LEAGUE_POSITION', ctx=Load()), Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='RANKED_YEAR_POSITION', ctx=Load())], values=[Attribute(value=Name(id='self', ctx=Load()), attr='__getRankedPosition', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='__getRankedYearPosition', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankRequestHandlers.__getRankedPosition|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "__getRankedPosition", 
+      "qualified_name": "RankRequestHandlers.__getRankedPosition", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankRequestHandlers.__getRankedYearPosition|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "__getRankedYearPosition", 
+      "qualified_name": "RankRequestHandlers.__getRankedYearPosition", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

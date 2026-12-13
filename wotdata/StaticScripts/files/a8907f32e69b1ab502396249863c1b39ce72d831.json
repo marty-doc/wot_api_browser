@@ -1,0 +1,211 @@
+{
+  "analyzed_source_sha1": "83c7e94a0f5de8fb19aeaabf0a4ce14acc8f7bde", 
+  "attribute_accesses": [
+    {
+      "attribute": "replace", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "name.replace", 
+      "line_number": 12, 
+      "scope": "FixBuffer.transform"
+    }, 
+    {
+      "attribute": "prefix", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "name.prefix", 
+      "line_number": 12, 
+      "scope": "FixBuffer.transform"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixBuffer.transform", 
+      "target_name": "name.replace"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "prefix"
+      ], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixBuffer.transform", 
+      "target_name": "Name"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_buffer", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "True", 
+      "scope": "FixBuffer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "True", 
+      "scope": "FixBuffer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "results", 
+      "scope": "FixBuffer.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "name", 
+      "scope": "FixBuffer.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "Name", 
+      "scope": "FixBuffer.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "name", 
+      "scope": "FixBuffer.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_buffer", 
+      "target_name": ".."
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Name"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_buffer", 
+      "target_name": "..fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_buffer.FixBuffer", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "83c7e94a0f5de8fb19aeaabf0a4ce14acc8f7bde", 
+  "size_bytes": 453, 
+  "source_path": "scripts/common/Lib/lib2to3/fixes/fix_buffer.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixBuffer|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FixBuffer", 
+      "qualified_name": "FixBuffer", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixBuffer.BM_compatible|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "BM_compatible", 
+      "qualified_name": "FixBuffer.BM_compatible", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixBuffer.explicit|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "explicit", 
+      "qualified_name": "FixBuffer.explicit", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixBuffer.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "PATTERN", 
+      "qualified_name": "FixBuffer.PATTERN", 
+      "value_expression": "Str(s=\"\\n              power< name='buffer' trailer< '(' [any] ')' > any* >\\n              \")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixBuffer.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "transform", 
+      "qualified_name": "FixBuffer.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixBuffer.transform.name|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "name", 
+      "qualified_name": "FixBuffer.transform.name", 
+      "value_expression": "Subscript(value=Name(id='results', ctx=Load()), slice=Index(value=Str(s='name')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

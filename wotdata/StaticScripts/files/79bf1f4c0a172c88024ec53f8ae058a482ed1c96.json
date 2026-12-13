@@ -1,0 +1,376 @@
+{
+  "analyzed_source_sha1": "e465e4be0b592087550295a7cbe0cec901db2678", 
+  "attribute_accesses": [
+    {
+      "attribute": "index", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITE_TYPES.BARTER.index", 
+      "line_number": 9, 
+      "scope": "invites"
+    }, 
+    {
+      "attribute": "BARTER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITE_TYPES.BARTER", 
+      "line_number": 9, 
+      "scope": "invites"
+    }, 
+    {
+      "attribute": "index", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITE_TYPES.TEAM.index", 
+      "line_number": 12, 
+      "scope": "invites"
+    }, 
+    {
+      "attribute": "TEAM", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITE_TYPES.TEAM", 
+      "line_number": 12, 
+      "scope": "invites"
+    }, 
+    {
+      "attribute": "index", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITE_TYPES.CLAN.index", 
+      "line_number": 15, 
+      "scope": "invites"
+    }, 
+    {
+      "attribute": "CLAN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITE_TYPES.CLAN", 
+      "line_number": 15, 
+      "scope": "invites"
+    }, 
+    {
+      "attribute": "index", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITE_TYPES.TRAINING_ROOM.index", 
+      "line_number": 18, 
+      "scope": "invites"
+    }, 
+    {
+      "attribute": "TRAINING_ROOM", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITE_TYPES.TRAINING_ROOM", 
+      "line_number": 18, 
+      "scope": "invites"
+    }, 
+    {
+      "attribute": "index", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITE_TYPES.PREBATTLE.index", 
+      "line_number": 21, 
+      "scope": "invites"
+    }, 
+    {
+      "attribute": "PREBATTLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITE_TYPES.PREBATTLE", 
+      "line_number": 21, 
+      "scope": "invites"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_g_invitesConfig.get", 
+      "line_number": 29, 
+      "scope": "getInviteConfig"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 4, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "invites", 
+      "target_name": "Enumeration"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "invites", 
+      "target_name": "INVITE_TYPES.BARTER.index"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "invites", 
+      "target_name": "INVITE_TYPES.TEAM.index"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "invites", 
+      "target_name": "INVITE_TYPES.CLAN.index"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "invites", 
+      "target_name": "INVITE_TYPES.TRAINING_ROOM.index"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "invites", 
+      "target_name": "INVITE_TYPES.PREBATTLE.index"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getInviteConfig", 
+      "target_name": "_g_invitesConfig.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "invites", 
+      "target_name": "Enumeration"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "getInviteConfig", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_g_invitesConfig', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='inviteTypeIdx', ctx=Load()), Name(id='_g_defaultInviteConfig', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "invites", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "Enumeration", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "INVITE_TYPES", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "INVITE_TYPES", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "INVITE_TYPES", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "INVITE_TYPES", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "INVITE_TYPES", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "True", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "True", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "True", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "True", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "True", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "True", 
+      "scope": "invites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "_g_invitesConfig", 
+      "scope": "getInviteConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "inviteTypeIdx", 
+      "scope": "getInviteConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "_g_defaultInviteConfig", 
+      "scope": "getInviteConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "Enumeration", 
+      "scope": "invites"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "invites", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enumeration"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "invites", 
+      "target_name": "enumerations"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e465e4be0b592087550295a7cbe0cec901db2678", 
+  "size_bytes": 1334, 
+  "source_path": "scripts/common/invites.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "INVITE_TYPES|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "INVITE_TYPES", 
+      "qualified_name": "INVITE_TYPES", 
+      "value_expression": "Call(func=Name(id='Enumeration', ctx=Load()), args=[Str(s='InviteTypes'), List(elts=[Str(s='BARTER'), Str(s='TEAM'), Str(s='CLAN'), Str(s='TRAINING_ROOM'), Str(s='PREBATTLE')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_g_invitesConfig|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_g_invitesConfig", 
+      "qualified_name": "_g_invitesConfig", 
+      "value_expression": "Dict(keys=[Call(func=Attribute(value=Attribute(value=Name(id='INVITE_TYPES', ctx=Load()), attr='BARTER', ctx=Load()), attr='index', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Attribute(value=Name(id='INVITE_TYPES', ctx=Load()), attr='TEAM', ctx=Load()), attr='index', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Attribute(value=Name(id='INVITE_TYPES', ctx=Load()), attr='CLAN', ctx=Load()), attr='index', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Attribute(value=Name(id='INVITE_TYPES', ctx=Load()), attr='TRAINING_ROOM', ctx=Load()), attr='index', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Attribute(value=Name(id='INVITE_TYPES', ctx=Load()), attr='PREBATTLE', ctx=Load()), attr='index', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], values=[Dict(keys=[Str(s='TTL'), Str(s='keepInArchive'), Str(s='checkIgnore')], values=[Num(n=900), Num(n=3600), Name(id='True', ctx=Load())]), Dict(keys=[Str(s='TTL'), Str(s='keepInArchive'), Str(s='checkIgnore')], values=[Num(n=-1), Num(n=-1), Name(id='True', ctx=Load())]), Dict(keys=[Str(s='TTL'), Str(s='keepInArchive'), Str(s='checkIgnore')], values=[Num(n=-1), Num(n=-1), Name(id='True', ctx=Load())]), Dict(keys=[Str(s='TTL'), Str(s='keepInArchive'), Str(s='checkIgnore')], values=[Num(n=900), Num(n=3600), Name(id='True', ctx=Load())]), Dict(keys=[Str(s='TTL'), Str(s='keepInArchive'), Str(s='checkIgnore')], values=[Num(n=900), Num(n=3600), Name(i", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_g_defaultInviteConfig|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "_g_defaultInviteConfig", 
+      "qualified_name": "_g_defaultInviteConfig", 
+      "value_expression": "Dict(keys=[Str(s='TTL'), Str(s='keepInArchive'), Str(s='checkIgnore')], values=[Num(n=-1), Num(n=-1), Name(id='True', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "inviteTypeIdx"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getInviteConfig|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "getInviteConfig", 
+      "qualified_name": "getInviteConfig", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "INVITE_STATUS|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "INVITE_STATUS", 
+      "qualified_name": "INVITE_STATUS", 
+      "value_expression": "Call(func=Name(id='Enumeration', ctx=Load()), args=[Str(s='Invite statuses'), List(elts=[Str(s='accepted'), Str(s='rejected'), Str(s='invalid'), Str(s='invalidTTL')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

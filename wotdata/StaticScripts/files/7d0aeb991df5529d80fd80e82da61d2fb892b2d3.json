@@ -1,0 +1,139 @@
+{
+  "analyzed_source_sha1": "a50d5a43037fe40560cf46b9f9eba90b3a698b4c", 
+  "attribute_accesses": [
+    {
+      "attribute": "isEnabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "hoCtrl.isEnabled", 
+      "line_number": 8, 
+      "scope": "isHolidayOpsActive"
+    }, 
+    {
+      "attribute": "isSuspended", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "hoCtrl.isSuspended", 
+      "line_number": 8, 
+      "scope": "isHolidayOpsActive"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "isHolidayOpsActive", 
+      "target_name": "hoCtrl.isEnabled"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "isHolidayOpsActive", 
+      "target_name": "hoCtrl.isSuspended"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "isHolidayOpsActive", 
+      "value_expression": "BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='hoCtrl', ctx=Load()), attr='isEnabled', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='hoCtrl', ctx=Load()), attr='isSuspended', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "helpers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "hoCtrl", 
+      "scope": "isHolidayOpsActive"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "hoCtrl", 
+      "scope": "isHolidayOpsActive"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "helpers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "helpers", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IHolidayOpsController"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "helpers", 
+      "target_name": "holiday_ops.skeletons.game_control"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a50d5a43037fe40560cf46b9f9eba90b3a698b4c", 
+  "size_bytes": 410, 
+  "source_path": "scripts/client/advent_calendar_ho/gui/impl/lobby/feature/helpers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "hoCtrl"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='hoCtrl', value=Name(id='IHolidayOpsController', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isHolidayOpsActive|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "isHolidayOpsActive", 
+      "qualified_name": "isHolidayOpsActive", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

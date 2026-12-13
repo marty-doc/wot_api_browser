@@ -1,0 +1,190 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "18271c8c0e75ef7ea421810b6a0ce320aa1ffca6", 
+  "attribute_accesses": [
+    {
+      "attribute": "Enumeration", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "enumerations.Enumeration", 
+      "line_number": 4, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "CallabbleEnumItem", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "enumerations.CallabbleEnumItem", 
+      "line_number": 30, 
+      "scope": "__init__"
+    }
+  ], 
+  "bytecode_size_bytes": 5857, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "instance"
+      ], 
+      "line_number": 4, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "__init__", 
+      "target_name": "enumerations.Enumeration"
+    }
+  ], 
+  "control_flow": [], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_aseesq', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\3fc3c551a446___init__.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 2176, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 5857, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:41:31 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:41:31 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "enumerations", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "enumerations", 
+      "scope": "__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "enumerations"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 32, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.FILL_COLORS", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e5493078c27e4648df646dcaeee0b304fde5f0ce", 
+  "size_bytes": 2176, 
+  "source_path": "scripts/client/messenger/gui/Scaleform/__init__.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BTMS_COMMANDS|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "BTMS_COMMANDS", 
+      "qualified_name": "BTMS_COMMANDS", 
+      "value_expression": "Call(func=Attribute(value=Name(id='enumerations', ctx=Load()), attr='Enumeration', ctx=Load()), args=[Str(s='Battle messenger commands'), List(elts=[Tuple(elts=[Str(s='ChannelsInit'), Lambda(args=arguments(args=[], vararg=None, kwarg=None, defaults=[]), body=Str(s='Messenger.Battle.ChannelsInit'))], ctx=Load()), Tuple(elts=[Str(s='CheckCooldownPeriod'), Lambda(args=arguments(args=[], vararg=None, kwarg=None, defaults=[]), body=Str(s='Messenger.Battle.CheckCooldownPeriod'))], ctx=Load()), Tuple(elts=[Str(s='SendMessage'), Lambda(args=arguments(args=[], vararg=None, kwarg=None, defaults=[]), body=Str(s='Messenger.Battle.SendMessage'))], ctx=Load()), Tuple(elts=[Str(s='ReceiveMessage'), Lambda(args=arguments(args=[], vararg=None, kwarg=None, defaults=[]), body=Str(s='Messenger.Battle.RecieveMessage'))], ctx=Load()), Tuple(elts=[Str(s='ClearMessages'), Lambda(args=arguments(args=[], vararg=None, kwarg=None, defaults=[]), body=Str(s='Messenger.Battle.ClearMessages'))], ctx=Load()), Tuple(elts=[Str(s='PopulateUI'), Lambda(args=arguments(args=[], vararg=None, kwarg=None, defaults=[]), body=Str(s='Messenger.Battle.PopulateUI'))], ctx=Load()), Tuple(elts=[Str(s='RefreshUI'), Lambda(args=arguments(args=[], vararg=None, kwarg=None, defaults=[]), body=Str(s='Messenger.Battle.RefreshUI'))], ctx=Load()), Tuple(elts=[Str(s='ChangeFocus'), Lambda(args=arguments(args=[], vararg=None, kwarg=None, defaults=[]), body=Str(s='Messenger.Battle.ChangeFocus'))], ctx=Load()), Tuple(elts=[Str(s='JoinToChannel'), Lambda(args=arguments(args=[], vararg=None, kwarg=None, defaults=[]), body=Str(s='Messeng", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FILL_COLORS|class", 
+      "kind": "class", 
+      "line": 32, 
+      "name": "FILL_COLORS", 
+      "qualified_name": "FILL_COLORS", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FILL_COLORS.BLACK|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "BLACK", 
+      "qualified_name": "FILL_COLORS.BLACK", 
+      "value_expression": "Str(s='black')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FILL_COLORS.BROWN|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "BROWN", 
+      "qualified_name": "FILL_COLORS.BROWN", 
+      "value_expression": "Str(s='brown')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FILL_COLORS.GREEN|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "GREEN", 
+      "qualified_name": "FILL_COLORS.GREEN", 
+      "value_expression": "Str(s='green')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FILL_COLORS.RED|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "RED", 
+      "qualified_name": "FILL_COLORS.RED", 
+      "value_expression": "Str(s='red')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

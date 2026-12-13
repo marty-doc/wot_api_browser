@@ -1,0 +1,216 @@
+{
+  "analyzed_source_sha1": "e9a61b914967540747cb74dc67d2c9e468f4d0d7", 
+  "attribute_accesses": [
+    {
+      "attribute": "version_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_xmlplus.version_info", 
+      "line_number": 13, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "extend", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_xmlplus.__path__.extend", 
+      "line_number": 19, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "__path__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_xmlplus.__path__", 
+      "line_number": 19, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "modules", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.modules", 
+      "line_number": 20, 
+      "scope": "__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "__init__", 
+      "target_name": "_xmlplus.__path__.extend"
+    }
+  ], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 7, 
+      "scope": "__init__"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 9, 
+      "scope": "__init__", 
+      "target": ""
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 12, 
+      "scope": "__init__"
+    }, 
+    {
+      "exception_type": "Name(id='AttributeError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 14, 
+      "scope": "__init__", 
+      "target": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "__init__", 
+      "test": "Compare(left=Name(id='v', ctx=Load()), ops=[GtE()], comparators=[Name(id='_MINIMUM_XMLPLUS_VERSION', ctx=Load())])"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 22, 
+      "scope": "__init__", 
+      "targets": [
+        "Name(id='v', ctx=Del())"
+      ]
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "ImportError", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "_xmlplus", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "AttributeError", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "v", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "_MINIMUM_XMLPLUS_VERSION", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "_xmlplus", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "__path__", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "sys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "__name__", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "_xmlplus", 
+      "scope": "__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "_xmlplus"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 18, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "sys"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e9a61b914967540747cb74dc67d2c9e468f4d0d7", 
+  "size_bytes": 504, 
+  "source_path": "scripts/common/Lib/xml/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='dom'), Str(s='parsers'), Str(s='sax'), Str(s='etree')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_MINIMUM_XMLPLUS_VERSION|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "_MINIMUM_XMLPLUS_VERSION", 
+      "qualified_name": "_MINIMUM_XMLPLUS_VERSION", 
+      "value_expression": "Tuple(elts=[Num(n=0), Num(n=8), Num(n=4)], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "v|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "v", 
+      "qualified_name": "v", 
+      "value_expression": "Attribute(value=Name(id='_xmlplus', ctx=Load()), attr='version_info', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

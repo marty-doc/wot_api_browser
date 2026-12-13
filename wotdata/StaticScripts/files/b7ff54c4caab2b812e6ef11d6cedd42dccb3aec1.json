@@ -1,0 +1,100 @@
+{
+  "analyzed_source_sha1": "0527a602b4108ef348547a0a8a2589ad943c4fc9", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "InfoView", 
+      "target_name": "getInfoPageSoundSpace"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "info_view", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "getInfoPageSoundSpace", 
+      "scope": "InfoView"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebView"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "info_view", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.shared.web_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getInfoPageSoundSpace"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "info_view", 
+      "target_name": "gui.impl.lobby.clan_supply.sound_helper"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "info_view.InfoView", 
+      "target_name": "WebView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0527a602b4108ef348547a0a8a2589ad943c4fc9", 
+  "size_bytes": 298, 
+  "source_path": "scripts/client/gui/impl/lobby/clan_supply/info_view.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='WebView', ctx=Load())"
+      ], 
+      "bases": [
+        "WebView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "InfoView|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "InfoView", 
+      "qualified_name": "InfoView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "InfoView._COMMON_SOUND_SPACE|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "_COMMON_SOUND_SPACE", 
+      "qualified_name": "InfoView._COMMON_SOUND_SPACE", 
+      "value_expression": "Call(func=Name(id='getInfoPageSoundSpace', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

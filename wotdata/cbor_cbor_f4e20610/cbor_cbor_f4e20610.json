@@ -1,0 +1,1576 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "cbor.cbor.Tag|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/cbor.cbor", 
+      "source_name": "cbor.cbor.Tag", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "cbor.cbor|IMPORTS|datetime", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/cbor.cbor", 
+      "source_name": "cbor.cbor", 
+      "target_name": "datetime"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "cbor.cbor|IMPORTS|re", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/cbor.cbor", 
+      "source_name": "cbor.cbor", 
+      "target_name": "re"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "cbor.cbor|IMPORTS|struct", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/cbor.cbor", 
+      "source_name": "cbor.cbor", 
+      "target_name": "struct"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "cbor.cbor|IMPORTS|sys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/cbor.cbor", 
+      "source_name": "cbor.cbor", 
+      "target_name": "sys"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "d4525cad5590905d8041c7201ca087fcb39d0096", 
+      "source": {
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 71 symbols and 5 relationships.", 
+      "timestamp_utc": "2026-12-12T22:38:22Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:38:22Z", 
+  "module": "cbor.cbor", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 71 runtime symbols and 5 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 80, 
+        "attribute_names": [
+          "CBOR_7", 
+          "CBOR_ARRAY", 
+          "CBOR_BREAK", 
+          "CBOR_BYTES", 
+          "CBOR_FALSE", 
+          "CBOR_FLOAT16", 
+          "CBOR_FLOAT32", 
+          "CBOR_FLOAT64", 
+          "CBOR_INFO_BITS", 
+          "CBOR_MAP", 
+          "CBOR_NEGINT", 
+          "CBOR_NULL", 
+          "CBOR_TAG", 
+          "CBOR_TAG_BASE16", 
+          "CBOR_TAG_BASE64", 
+          "CBOR_TAG_BASE64URL", 
+          "CBOR_TAG_BIGFLOAT", 
+          "CBOR_TAG_BIGNUM", 
+          "CBOR_TAG_CBOR", 
+          "CBOR_TAG_CBOR_FILEHEADER", 
+          "CBOR_TAG_DATE_ARRAY", 
+          "CBOR_TAG_DATE_STRING", 
+          "CBOR_TAG_DECIMAL", 
+          "CBOR_TAG_MIME", 
+          "CBOR_TAG_NEGBIGNUM", 
+          "CBOR_TAG_REGEX", 
+          "CBOR_TAG_URI", 
+          "CBOR_TEXT", 
+          "CBOR_TRUE", 
+          "CBOR_TYPE_MASK", 
+          "CBOR_UINT", 
+          "CBOR_UINT16_FOLLOWS", 
+          "CBOR_UINT32_FOLLOWS", 
+          "CBOR_UINT64_FOLLOWS", 
+          "CBOR_UINT8_FOLLOWS", 
+          "CBOR_UNDEFINED", 
+          "CBOR_VAR_FOLLOWS", 
+          "StringIO", 
+          "Tag", 
+          "_CBOR_TAG_BIGNUM_BYTES", 
+          "_CBOR_TAG_NEGBIGNUM_BYTES", 
+          "_IS_PY3", 
+          "_MAX_DEPTH", 
+          "_bytes_to_biguint", 
+          "_dumps_bignum_to_bytearray", 
+          "_encode_type_num", 
+          "_is_intish", 
+          "_is_stringish", 
+          "_is_unicode", 
+          "_loads", 
+          "_loads_array", 
+          "_loads_map", 
+          "_loads_tb", 
+          "_loads_var_array", 
+          "_loads_var_map", 
+          "_read_byte", 
+          "_tag_aux", 
+          "datetime", 
+          "dump", 
+          "dumps", 
+          "dumps_array", 
+          "dumps_bool", 
+          "dumps_dict", 
+          "dumps_float", 
+          "dumps_int", 
+          "dumps_string", 
+          "dumps_tag", 
+          "load", 
+          "loads", 
+          "loads_bytes", 
+          "re", 
+          "struct", 
+          "sys", 
+          "tagify"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor", 
+      "kind": "module", 
+      "module": "cbor.cbor", 
+      "name": "cbor.cbor", 
+      "qualified_name": "cbor.cbor", 
+      "representation": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_7", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_7", 
+      "qualified_name": "cbor.cbor.CBOR_7", 
+      "representation": "224", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_ARRAY", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_ARRAY", 
+      "qualified_name": "cbor.cbor.CBOR_ARRAY", 
+      "representation": "128", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_BREAK", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_BREAK", 
+      "qualified_name": "cbor.cbor.CBOR_BREAK", 
+      "representation": "255", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_BYTES", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_BYTES", 
+      "qualified_name": "cbor.cbor.CBOR_BYTES", 
+      "representation": "64", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_FALSE", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_FALSE", 
+      "qualified_name": "cbor.cbor.CBOR_FALSE", 
+      "representation": "244", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_FLOAT16", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_FLOAT16", 
+      "qualified_name": "cbor.cbor.CBOR_FLOAT16", 
+      "representation": "249", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_FLOAT32", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_FLOAT32", 
+      "qualified_name": "cbor.cbor.CBOR_FLOAT32", 
+      "representation": "250", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_FLOAT64", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_FLOAT64", 
+      "qualified_name": "cbor.cbor.CBOR_FLOAT64", 
+      "representation": "251", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_INFO_BITS", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_INFO_BITS", 
+      "qualified_name": "cbor.cbor.CBOR_INFO_BITS", 
+      "representation": "31", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_MAP", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_MAP", 
+      "qualified_name": "cbor.cbor.CBOR_MAP", 
+      "representation": "160", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_NEGINT", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_NEGINT", 
+      "qualified_name": "cbor.cbor.CBOR_NEGINT", 
+      "representation": "32", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_NULL", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_NULL", 
+      "qualified_name": "cbor.cbor.CBOR_NULL", 
+      "representation": "246", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG", 
+      "qualified_name": "cbor.cbor.CBOR_TAG", 
+      "representation": "192", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_BASE16", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_BASE16", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_BASE16", 
+      "representation": "23", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_BASE64", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_BASE64", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_BASE64", 
+      "representation": "34", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_BASE64URL", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_BASE64URL", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_BASE64URL", 
+      "representation": "33", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_BIGFLOAT", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_BIGFLOAT", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_BIGFLOAT", 
+      "representation": "5", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_BIGNUM", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_BIGNUM", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_BIGNUM", 
+      "representation": "2", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_CBOR", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_CBOR", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_CBOR", 
+      "representation": "24", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_CBOR_FILEHEADER", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_CBOR_FILEHEADER", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_CBOR_FILEHEADER", 
+      "representation": "55799", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_DATE_ARRAY", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_DATE_ARRAY", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_DATE_ARRAY", 
+      "representation": "1", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_DATE_STRING", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_DATE_STRING", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_DATE_STRING", 
+      "representation": "0", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_DECIMAL", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_DECIMAL", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_DECIMAL", 
+      "representation": "4", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_MIME", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_MIME", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_MIME", 
+      "representation": "36", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_NEGBIGNUM", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_NEGBIGNUM", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_NEGBIGNUM", 
+      "representation": "3", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_REGEX", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_REGEX", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_REGEX", 
+      "representation": "35", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TAG_URI", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TAG_URI", 
+      "qualified_name": "cbor.cbor.CBOR_TAG_URI", 
+      "representation": "32", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TEXT", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TEXT", 
+      "qualified_name": "cbor.cbor.CBOR_TEXT", 
+      "representation": "96", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TRUE", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TRUE", 
+      "qualified_name": "cbor.cbor.CBOR_TRUE", 
+      "representation": "245", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_TYPE_MASK", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_TYPE_MASK", 
+      "qualified_name": "cbor.cbor.CBOR_TYPE_MASK", 
+      "representation": "224", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_UINT", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_UINT", 
+      "qualified_name": "cbor.cbor.CBOR_UINT", 
+      "representation": "0", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_UINT16_FOLLOWS", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_UINT16_FOLLOWS", 
+      "qualified_name": "cbor.cbor.CBOR_UINT16_FOLLOWS", 
+      "representation": "25", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_UINT32_FOLLOWS", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_UINT32_FOLLOWS", 
+      "qualified_name": "cbor.cbor.CBOR_UINT32_FOLLOWS", 
+      "representation": "26", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_UINT64_FOLLOWS", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_UINT64_FOLLOWS", 
+      "qualified_name": "cbor.cbor.CBOR_UINT64_FOLLOWS", 
+      "representation": "27", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_UINT8_FOLLOWS", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_UINT8_FOLLOWS", 
+      "qualified_name": "cbor.cbor.CBOR_UINT8_FOLLOWS", 
+      "representation": "24", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_UNDEFINED", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_UNDEFINED", 
+      "qualified_name": "cbor.cbor.CBOR_UNDEFINED", 
+      "representation": "247", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.CBOR_VAR_FOLLOWS", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "CBOR_VAR_FOLLOWS", 
+      "qualified_name": "cbor.cbor.CBOR_VAR_FOLLOWS", 
+      "representation": "31", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "StringIO([s]) -- Return a StringIO-like stream for reading or writing", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.StringIO", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "StringIO", 
+      "qualified_name": "cbor.cbor.StringIO", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 7, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.Tag", 
+      "kind": "class", 
+      "module": "cbor.cbor", 
+      "name": "Tag", 
+      "qualified_name": "cbor.cbor.Tag", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._CBOR_TAG_BIGNUM_BYTES", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "_CBOR_TAG_BIGNUM_BYTES", 
+      "qualified_name": "cbor.cbor._CBOR_TAG_BIGNUM_BYTES", 
+      "representation": "�", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._CBOR_TAG_NEGBIGNUM_BYTES", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "_CBOR_TAG_NEGBIGNUM_BYTES", 
+      "qualified_name": "cbor.cbor._CBOR_TAG_NEGBIGNUM_BYTES", 
+      "representation": "�", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._IS_PY3", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "_IS_PY3", 
+      "qualified_name": "cbor.cbor._IS_PY3", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._MAX_DEPTH", 
+      "kind": "constant", 
+      "module": "cbor.cbor", 
+      "name": "_MAX_DEPTH", 
+      "qualified_name": "cbor.cbor._MAX_DEPTH", 
+      "representation": "100", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._bytes_to_biguint", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_bytes_to_biguint", 
+      "qualified_name": "cbor.cbor._bytes_to_biguint", 
+      "representation": "", 
+      "signature": "(bs)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._dumps_bignum_to_bytearray", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_dumps_bignum_to_bytearray", 
+      "qualified_name": "cbor.cbor._dumps_bignum_to_bytearray", 
+      "representation": "", 
+      "signature": "(val)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._encode_type_num", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_encode_type_num", 
+      "qualified_name": "cbor.cbor._encode_type_num", 
+      "representation": "", 
+      "signature": "(cbor_type, val)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._is_intish", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_is_intish", 
+      "qualified_name": "cbor.cbor._is_intish", 
+      "representation": "", 
+      "signature": "(x)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._is_stringish", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_is_stringish", 
+      "qualified_name": "cbor.cbor._is_stringish", 
+      "representation": "", 
+      "signature": "(x)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._is_unicode", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_is_unicode", 
+      "qualified_name": "cbor.cbor._is_unicode", 
+      "representation": "", 
+      "signature": "(val)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._loads", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_loads", 
+      "qualified_name": "cbor.cbor._loads", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._loads_array", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_loads_array", 
+      "qualified_name": "cbor.cbor._loads_array", 
+      "representation": "", 
+      "signature": "(fp, limit, depth, returntags, aux, bytes_read)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._loads_map", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_loads_map", 
+      "qualified_name": "cbor.cbor._loads_map", 
+      "representation": "", 
+      "signature": "(fp, limit, depth, returntags, aux, bytes_read)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._loads_tb", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_loads_tb", 
+      "qualified_name": "cbor.cbor._loads_tb", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._loads_var_array", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_loads_var_array", 
+      "qualified_name": "cbor.cbor._loads_var_array", 
+      "representation": "", 
+      "signature": "(fp, limit, depth, returntags, bytes_read)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._loads_var_map", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_loads_var_map", 
+      "qualified_name": "cbor.cbor._loads_var_map", 
+      "representation": "", 
+      "signature": "(fp, limit, depth, returntags, bytes_read)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._read_byte", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_read_byte", 
+      "qualified_name": "cbor.cbor._read_byte", 
+      "representation": "", 
+      "signature": "(fp)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor._tag_aux", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "_tag_aux", 
+      "qualified_name": "cbor.cbor._tag_aux", 
+      "representation": "", 
+      "signature": "(fp, tb)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.dump", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "dump", 
+      "qualified_name": "cbor.cbor.dump", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.dumps", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "dumps", 
+      "qualified_name": "cbor.cbor.dumps", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.dumps_array", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "dumps_array", 
+      "qualified_name": "cbor.cbor.dumps_array", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.dumps_bool", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "dumps_bool", 
+      "qualified_name": "cbor.cbor.dumps_bool", 
+      "representation": "", 
+      "signature": "(b)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.dumps_dict", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "dumps_dict", 
+      "qualified_name": "cbor.cbor.dumps_dict", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.dumps_float", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "dumps_float", 
+      "qualified_name": "cbor.cbor.dumps_float", 
+      "representation": "", 
+      "signature": "(val)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.dumps_int", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "dumps_int", 
+      "qualified_name": "cbor.cbor.dumps_int", 
+      "representation": "", 
+      "signature": "(val)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.dumps_string", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "dumps_string", 
+      "qualified_name": "cbor.cbor.dumps_string", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.dumps_tag", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "dumps_tag", 
+      "qualified_name": "cbor.cbor.dumps_tag", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.load", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "load", 
+      "qualified_name": "cbor.cbor.load", 
+      "representation": "", 
+      "signature": "(fp)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.loads", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "loads", 
+      "qualified_name": "cbor.cbor.loads", 
+      "representation": "", 
+      "signature": "(data)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.loads_bytes", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "loads_bytes", 
+      "qualified_name": "cbor.cbor.loads_bytes", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cbor.cbor.tagify", 
+      "kind": "function", 
+      "module": "cbor.cbor", 
+      "name": "tagify", 
+      "qualified_name": "cbor.cbor.tagify", 
+      "representation": "", 
+      "signature": "(ob, aux)", 
+      "source": {
+        "module": "cbor.cbor", 
+        "path": "scripts/common/site-packages/cbor-1.0.0/cbor/cbor.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "cbor.cbor runtime API", 
+  "unknowns": []
+}

@@ -1,0 +1,186 @@
+{
+  "analyzed_source_sha1": "19a7ac97f7d0259a876afb3dd39653059d2f515d", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MIMENonMultipart.__init__", 
+      "line_number": 9, 
+      "scope": "MIMEText.__init__"
+    }, 
+    {
+      "attribute": "set_payload", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.set_payload", 
+      "line_number": 10, 
+      "scope": "MIMEText.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "MIMEText.__init__", 
+      "target_name": "MIMENonMultipart.__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MIMEText.__init__", 
+      "target_name": "self.set_payload"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "text", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "MIMENonMultipart", 
+      "scope": "MIMEText.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "MIMEText.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "_subtype", 
+      "scope": "MIMEText.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "_charset", 
+      "scope": "MIMEText.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "MIMEText.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "_text", 
+      "scope": "MIMEText.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "_charset", 
+      "scope": "MIMEText.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "encode_7or8bit"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "text", 
+      "target_name": "email.encoders"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MIMENonMultipart"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "text", 
+      "target_name": "email.mime.nonmultipart"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "text.MIMEText", 
+      "target_name": "MIMENonMultipart"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "19a7ac97f7d0259a876afb3dd39653059d2f515d", 
+  "size_bytes": 421, 
+  "source_path": "scripts/common/Lib/email/mime/text.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='MIMEText')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='MIMENonMultipart', ctx=Load())"
+      ], 
+      "bases": [
+        "MIMENonMultipart"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MIMEText|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "MIMEText", 
+      "qualified_name": "MIMEText", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "_text", 
+        "_subtype", 
+        "_charset"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='plain')", 
+        "Str(s='us-ascii')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MIMEText.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "MIMEText.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

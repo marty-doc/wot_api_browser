@@ -1,0 +1,208 @@
+{
+  "analyzed_source_sha1": "709dc51acc448b084ba2c832560162a29ddaa8fc", 
+  "attribute_accesses": [
+    {
+      "attribute": "hasSiegeMode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehDescr.hasSiegeMode", 
+      "line_number": 10, 
+      "scope": "VehicleMechanicFactory._getMechanicsChecks"
+    }, 
+    {
+      "attribute": "hasAutoSiegeMode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehDescr.hasAutoSiegeMode", 
+      "line_number": 10, 
+      "scope": "VehicleMechanicFactory._getMechanicsChecks"
+    }, 
+    {
+      "attribute": "SIEGE_MODE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.SIEGE_MODE", 
+      "line_number": 10, 
+      "scope": "VehicleMechanicFactory._getMechanicsChecks"
+    }, 
+    {
+      "attribute": "mechanicsParams", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehDescr.type.mechanicsParams", 
+      "line_number": 14, 
+      "scope": "VehicleMechanicFactory._getMechanicsParams"
+    }, 
+    {
+      "attribute": "type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehDescr.type", 
+      "line_number": 14, 
+      "scope": "VehicleMechanicFactory._getMechanicsParams"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "VehicleMechanicFactory._getMechanicsChecks", 
+      "value_expression": "List(elts=[Tuple(elts=[BoolOp(op=And(), values=[Attribute(value=Name(id='vehDescr', ctx=Load()), attr='hasSiegeMode', ctx=Load()), UnaryOp(op=Not(), operand=Attribute(value=Name(id='vehDescr', ctx=Load()), attr='hasAutoSiegeMode', ctx=Load()))]), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='SIEGE_MODE', ctx=Load())], ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "VehicleMechanicFactory._getMechanicsParams", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='vehDescr', ctx=Load()), attr='type', ctx=Load()), attr='mechanicsParams', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "vehicle_mechanis", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "vehDescr", 
+      "scope": "VehicleMechanicFactory._getMechanicsChecks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "vehDescr", 
+      "scope": "VehicleMechanicFactory._getMechanicsChecks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "VehicleMechanicFactory._getMechanicsChecks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "vehDescr", 
+      "scope": "VehicleMechanicFactory._getMechanicsParams"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_mechanis", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseMechanicFactory"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_mechanis", 
+      "target_name": "gui.shared.gui_items.vehicle_mechanics.factories.base_factory"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicKeys"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_mechanis", 
+      "target_name": "items.vehicle_mechanics_types"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "vehicle_mechanis.VehicleMechanicFactory", 
+      "target_name": "BaseMechanicFactory"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "709dc51acc448b084ba2c832560162a29ddaa8fc", 
+  "size_bytes": 647, 
+  "source_path": "scripts/client/gui/shared/gui_items/vehicle_mechanics/factories/vehicle_mechanis.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseMechanicFactory', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseMechanicFactory"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMechanicFactory|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "VehicleMechanicFactory", 
+      "qualified_name": "VehicleMechanicFactory", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "_", 
+        "vehDescr"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMechanicFactory._getMechanicsChecks|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "_getMechanicsChecks", 
+      "qualified_name": "VehicleMechanicFactory._getMechanicsChecks", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "_", 
+        "vehDescr"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMechanicFactory._getMechanicsParams|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_getMechanicsParams", 
+      "qualified_name": "VehicleMechanicFactory._getMechanicsParams", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,779 @@
+{
+  "analyzed_source_sha1": "92a24ff2c5e9f91d0d5e4022dee4972ce4fbc353", 
+  "attribute_accesses": [
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 33, 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "attribute": "getQuestsDossierBonuses", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "eventsCache.getQuestsDossierBonuses", 
+      "line_number": 34, 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "attribute": "checkIsInDossier", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "achievementClass.checkIsInDossier", 
+      "line_number": 38, 
+      "scope": "alreadyAchieved"
+    }, 
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 42, 
+      "scope": "requiresFortification"
+    }, 
+    {
+      "attribute": "getServerSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "lobbyContext.getServerSettings", 
+      "line_number": 43, 
+      "scope": "requiresFortification"
+    }, 
+    {
+      "attribute": "isStrongholdsEnabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "lobbyContext.getServerSettings().isStrongholdsEnabled", 
+      "line_number": 43, 
+      "scope": "requiresFortification"
+    }, 
+    {
+      "attribute": "getServerSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "lobbyContext.getServerSettings", 
+      "line_number": 43, 
+      "scope": "requiresFortification"
+    }, 
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 47, 
+      "scope": "requiresReferralProgram"
+    }, 
+    {
+      "attribute": "getServerSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "lobbyContext.getServerSettings", 
+      "line_number": 48, 
+      "scope": "requiresReferralProgram"
+    }, 
+    {
+      "attribute": "isReferralProgramEnabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "lobbyContext.getServerSettings().isReferralProgramEnabled", 
+      "line_number": 48, 
+      "scope": "requiresReferralProgram"
+    }, 
+    {
+      "attribute": "getServerSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "lobbyContext.getServerSettings", 
+      "line_number": 48, 
+      "scope": "requiresReferralProgram"
+    }, 
+    {
+      "attribute": "isInRoaming", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dossier.isInRoaming", 
+      "line_number": 52, 
+      "scope": "accountIsRoaming"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "questHasThisAchievementAsBonus", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "questHasThisAchievementAsBonus", 
+      "target_name": "any"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "questHasThisAchievementAsBonus", 
+      "target_name": "itervalues"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "questHasThisAchievementAsBonus", 
+      "target_name": "eventsCache.getQuestsDossierBonuses"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "alreadyAchieved", 
+      "target_name": "achievementClass.checkIsInDossier"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "requiresFortification", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "requiresFortification", 
+      "target_name": "lobbyContext.getServerSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "requiresFortification", 
+      "target_name": "lobbyContext.getServerSettings().isStrongholdsEnabled"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "requiresFortification", 
+      "target_name": "lobbyContext.getServerSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "requiresReferralProgram", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "requiresReferralProgram", 
+      "target_name": "lobbyContext.getServerSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "requiresReferralProgram", 
+      "target_name": "lobbyContext.getServerSettings().isReferralProgramEnabled"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "requiresReferralProgram", 
+      "target_name": "lobbyContext.getServerSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "accountIsRoaming", 
+      "target_name": "dossier.isInRoaming"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "validators", 
+      "test": "Name(id='IS_WEB', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "questHasThisAchievementAsBonus", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "alreadyAchieved", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "requiresFortification", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "requiresReferralProgram", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "accountIsRoaming", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "questHasThisAchievementAsBonus", 
+      "value_expression": "Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Tuple(elts=[Name(id='block', ctx=Load()), Name(id='name', ctx=Load())], ctx=Load()), ops=[In()], comparators=[Name(id='records', ctx=Load())]), generators=[comprehension(target=Name(id='records', ctx=Store()), iter=Call(func=Name(id='itervalues', ctx=Load()), args=[Call(func=Attribute(value=Name(id='eventsCache', ctx=Load()), attr='getQuestsDossierBonuses', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None), ifs=[])])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 38, 
+      "scope": "alreadyAchieved", 
+      "value_expression": "Call(func=Attribute(value=Name(id='achievementClass', ctx=Load()), attr='checkIsInDossier', ctx=Load()), args=[Name(id='block', ctx=Load()), Name(id='name', ctx=Load()), Name(id='dossier', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 43, 
+      "scope": "requiresFortification", 
+      "value_expression": "BoolOp(op=And(), values=[Compare(left=Call(func=Attribute(value=Name(id='lobbyContext', ctx=Load()), attr='getServerSettings', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Call(func=Attribute(value=Call(func=Attribute(value=Name(id='lobbyContext', ctx=Load()), attr='getServerSettings', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='isStrongholdsEnabled', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 48, 
+      "scope": "requiresReferralProgram", 
+      "value_expression": "BoolOp(op=And(), values=[Compare(left=Call(func=Attribute(value=Name(id='lobbyContext', ctx=Load()), attr='getServerSettings', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Call(func=Attribute(value=Call(func=Attribute(value=Name(id='lobbyContext', ctx=Load()), attr='getServerSettings', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='isReferralProgramEnabled', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 52, 
+      "scope": "accountIsRoaming", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dossier', ctx=Load()), attr='isInRoaming', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "validators", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "IS_WEB", 
+      "scope": "validators"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "False", 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "False", 
+      "scope": "alreadyAchieved"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "False", 
+      "scope": "requiresFortification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "False", 
+      "scope": "requiresReferralProgram"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "False", 
+      "scope": "accountIsRoaming"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "dependency", 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "IEventsCache", 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "any", 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "block", 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "name", 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "records", 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "itervalues", 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "eventsCache", 
+      "scope": "questHasThisAchievementAsBonus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "achievementClass", 
+      "scope": "alreadyAchieved"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "block", 
+      "scope": "alreadyAchieved"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "name", 
+      "scope": "alreadyAchieved"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "dossier", 
+      "scope": "alreadyAchieved"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "dependency", 
+      "scope": "requiresFortification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "ILobbyContext", 
+      "scope": "requiresFortification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "lobbyContext", 
+      "scope": "requiresFortification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "None", 
+      "scope": "requiresFortification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "lobbyContext", 
+      "scope": "requiresFortification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "dependency", 
+      "scope": "requiresReferralProgram"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "ILobbyContext", 
+      "scope": "requiresReferralProgram"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "lobbyContext", 
+      "scope": "requiresReferralProgram"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "None", 
+      "scope": "requiresReferralProgram"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "lobbyContext", 
+      "scope": "requiresReferralProgram"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "dossier", 
+      "scope": "accountIsRoaming"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "validators", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "itervalues"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "validators", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IS_WEB"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "validators", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 28, 
+      "relation_type": "IMPORTS", 
+      "source_name": "validators", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ILobbyContext"
+        }
+      ], 
+      "line_number": 29, 
+      "relation_type": "IMPORTS", 
+      "source_name": "validators", 
+      "target_name": "skeletons.gui.lobby_context"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IEventsCache"
+        }
+      ], 
+      "line_number": 30, 
+      "relation_type": "IMPORTS", 
+      "source_name": "validators", 
+      "target_name": "skeletons.gui.server_events"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "92a24ff2c5e9f91d0d5e4022dee4972ce4fbc353", 
+  "size_bytes": 1617, 
+  "source_path": "scripts/client/gui/shared/gui_items/dossier/achievements/validators.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "name", 
+        "block"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "questHasThisAchievementAsBonus|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "questHasThisAchievementAsBonus", 
+      "qualified_name": "questHasThisAchievementAsBonus", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "achievementClass", 
+        "name", 
+        "block", 
+        "dossier"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "alreadyAchieved|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "alreadyAchieved", 
+      "qualified_name": "alreadyAchieved", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "requiresFortification|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "requiresFortification", 
+      "qualified_name": "requiresFortification", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "requiresReferralProgram|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "requiresReferralProgram", 
+      "qualified_name": "requiresReferralProgram", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "dossier"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "accountIsRoaming|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "accountIsRoaming", 
+      "qualified_name": "accountIsRoaming", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "name", 
+        "block"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "questHasThisAchievementAsBonus|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "questHasThisAchievementAsBonus", 
+      "qualified_name": "questHasThisAchievementAsBonus", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "questHasThisAchievementAsBonus.eventsCache|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "eventsCache", 
+      "qualified_name": "questHasThisAchievementAsBonus.eventsCache", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IEventsCache', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "achievementClass", 
+        "name", 
+        "block", 
+        "dossier"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "alreadyAchieved|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 37, 
+      "name": "alreadyAchieved", 
+      "qualified_name": "alreadyAchieved", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "requiresFortification|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 41, 
+      "name": "requiresFortification", 
+      "qualified_name": "requiresFortification", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "requiresFortification.lobbyContext|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "lobbyContext", 
+      "qualified_name": "requiresFortification.lobbyContext", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='ILobbyContext', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "requiresReferralProgram|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 46, 
+      "name": "requiresReferralProgram", 
+      "qualified_name": "requiresReferralProgram", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "requiresReferralProgram.lobbyContext|assignment", 
+      "kind": "assignment", 
+      "line": 47, 
+      "name": "lobbyContext", 
+      "qualified_name": "requiresReferralProgram.lobbyContext", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='ILobbyContext', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "dossier"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "accountIsRoaming|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 51, 
+      "name": "accountIsRoaming", 
+      "qualified_name": "accountIsRoaming", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

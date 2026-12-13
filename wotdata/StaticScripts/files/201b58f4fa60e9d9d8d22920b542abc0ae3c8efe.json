@@ -1,0 +1,235 @@
+{
+  "analyzed_source_sha1": "1464d9121870bcfb9ae67e557371c7841d914bbe", 
+  "attribute_accesses": [
+    {
+      "attribute": "notification_view", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.advent_calendar.mono.lobby.notification_view", 
+      "line_number": 12, 
+      "scope": "registerAdventNotifications"
+    }, 
+    {
+      "attribute": "lobby", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.advent_calendar.mono.lobby", 
+      "line_number": 12, 
+      "scope": "registerAdventNotifications"
+    }, 
+    {
+      "attribute": "mono", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.advent_calendar.mono", 
+      "line_number": 12, 
+      "scope": "registerAdventNotifications"
+    }, 
+    {
+      "attribute": "advent_calendar", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.advent_calendar", 
+      "line_number": 12, 
+      "scope": "registerAdventNotifications"
+    }, 
+    {
+      "attribute": "views", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views", 
+      "line_number": 12, 
+      "scope": "registerAdventNotifications"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerAdventNotifications", 
+      "target_name": "registerDoorsAvailableListener"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerAdventNotifications", 
+      "target_name": "registerGamefaceNotifications"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "registerAdventNotifications", 
+      "target_name": "R.views.advent_calendar.mono.lobby.notification_view"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "registerDoorsAvailableListener", 
+      "scope": "registerAdventNotifications"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "DoorsAvailableListener", 
+      "scope": "registerAdventNotifications"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "registerGamefaceNotifications", 
+      "scope": "registerAdventNotifications"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "DOORS_AVAILABLE_NOTIFICATION_NAME", 
+      "scope": "registerAdventNotifications"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "R", 
+      "scope": "registerAdventNotifications"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "AvailableDoorsView", 
+      "scope": "registerAdventNotifications"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DOORS_AVAILABLE_NOTIFICATION_NAME"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "advent_calendar_ho.gui.feature.constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AvailableDoorsView"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "advent_calendar_ho.gui.impl.lobby.feature.notifications.available_doors_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "registerDoorsAvailableListener"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "advent_calendar.gui.shared.advent_system_factory"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DoorsAvailableListener"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "advent_calendar_ho.notification.listeners"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "registerGamefaceNotifications"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.shared.system_factory"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1464d9121870bcfb9ae67e557371c7841d914bbe", 
+  "size_bytes": 852, 
+  "source_path": "scripts/client/advent_calendar_ho/notification/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerAdventNotifications|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "registerAdventNotifications", 
+      "qualified_name": "registerAdventNotifications", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

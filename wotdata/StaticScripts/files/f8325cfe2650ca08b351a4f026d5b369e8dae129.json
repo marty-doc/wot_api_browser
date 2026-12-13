@@ -1,0 +1,262 @@
+{
+  "analyzed_source_sha1": "4f4df59e9abbe4f783dcb220f8e40b9569ecf2df", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 8, 
+      "scope": "ParentControlInfoPopoverModel.__init__"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 11, 
+      "scope": "ParentControlInfoPopoverModel._initialize"
+    }, 
+    {
+      "attribute": "onLinkClicked", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onLinkClicked", 
+      "line_number": 12, 
+      "scope": "ParentControlInfoPopoverModel._initialize"
+    }, 
+    {
+      "attribute": "_addCommand", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addCommand", 
+      "line_number": 12, 
+      "scope": "ParentControlInfoPopoverModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ParentControlInfoPopoverModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ParentControlInfoPopoverModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ParentControlInfoPopoverModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ParentControlInfoPopoverModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ParentControlInfoPopoverModel._initialize", 
+      "target_name": "self._addCommand"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "ParentControlInfoPopoverModel._initialize", 
+      "target": "self.onLinkClicked", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_addCommand', ctx=Load()), args=[Str(s='onLinkClicked')], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "parent_control_info_popover_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "ParentControlInfoPopoverModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "ParentControlInfoPopoverModel", 
+      "scope": "ParentControlInfoPopoverModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "ParentControlInfoPopoverModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "properties", 
+      "scope": "ParentControlInfoPopoverModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "commands", 
+      "scope": "ParentControlInfoPopoverModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "ParentControlInfoPopoverModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "ParentControlInfoPopoverModel", 
+      "scope": "ParentControlInfoPopoverModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "ParentControlInfoPopoverModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "ParentControlInfoPopoverModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "ParentControlInfoPopoverModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "parent_control_info_popover_model", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "parent_control_info_popover_model.ParentControlInfoPopoverModel", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4f4df59e9abbe4f783dcb220f8e40b9569ecf2df", 
+  "size_bytes": 574, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/views/lobby/premacc/dashboard/parent_control_info_popover_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ParentControlInfoPopoverModel|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ParentControlInfoPopoverModel", 
+      "qualified_name": "ParentControlInfoPopoverModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ParentControlInfoPopoverModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__slots__", 
+      "qualified_name": "ParentControlInfoPopoverModel.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='onLinkClicked')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)", 
+        "Num(n=1)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ParentControlInfoPopoverModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "ParentControlInfoPopoverModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ParentControlInfoPopoverModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_initialize", 
+      "qualified_name": "ParentControlInfoPopoverModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

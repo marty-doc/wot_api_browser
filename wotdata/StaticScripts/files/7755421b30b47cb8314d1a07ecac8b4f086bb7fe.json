@@ -1,0 +1,212 @@
+{
+  "analyzed_source_sha1": "0e1415a10b63fc6f028c630a729669d01ee20b29", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "BattleRoyaleWinnerCongratsMeta.playWinSound"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS"
+    }, 
+    {
+      "attribute": "as_setStpCoins", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setStpCoins", 
+      "line_number": 11, 
+      "scope": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleWinnerCongratsMeta.playWinSound", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS", 
+      "target_name": "self.flashObject.as_setStpCoins"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setStpCoins', ctx=Load()), args=[Name(id='initial', ctx=Load()), Name(id='factor', ctx=Load()), Name(id='bonus', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "BattleRoyaleWinnerCongratsMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "BattleRoyaleWinnerCongratsMeta.playWinSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "initial", 
+      "scope": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "factor", 
+      "scope": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "bonus", 
+      "scope": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseDAAPIComponent"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BattleRoyaleWinnerCongratsMeta", 
+      "target_name": "gui.Scaleform.framework.entities.BaseDAAPIComponent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "BattleRoyaleWinnerCongratsMeta.BattleRoyaleWinnerCongratsMeta", 
+      "target_name": "BaseDAAPIComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0e1415a10b63fc6f028c630a729669d01ee20b29", 
+  "size_bytes": 503, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/BattleRoyaleWinnerCongratsMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseDAAPIComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseDAAPIComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleWinnerCongratsMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "BattleRoyaleWinnerCongratsMeta", 
+      "qualified_name": "BattleRoyaleWinnerCongratsMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleWinnerCongratsMeta.playWinSound|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "playWinSound", 
+      "qualified_name": "BattleRoyaleWinnerCongratsMeta.playWinSound", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "initial", 
+        "factor", 
+        "bonus"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=1)", 
+        "Num(n=1)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_setStpCoinsS", 
+      "qualified_name": "BattleRoyaleWinnerCongratsMeta.as_setStpCoinsS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

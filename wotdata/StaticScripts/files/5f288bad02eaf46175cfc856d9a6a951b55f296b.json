@@ -1,0 +1,397 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "fa68ed1232e6f8584a1b53382214214787a14e7f", 
+  "attribute_accesses": [
+    {
+      "attribute": "COMP7", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_GUI_TYPE.COMP7", 
+      "line_number": 9, 
+      "scope": "Comp7Storage"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 10, 
+      "scope": "Comp7Storage"
+    }, 
+    {
+      "attribute": "isEnabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__comp7Controller.isEnabled", 
+      "line_number": 13, 
+      "scope": "Comp7Storage.isModeSelected"
+    }, 
+    {
+      "attribute": "__comp7Controller", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__comp7Controller", 
+      "line_number": 13, 
+      "scope": "Comp7Storage.isModeSelected"
+    }, 
+    {
+      "attribute": "isFrozen", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__comp7Controller.isFrozen", 
+      "line_number": 13, 
+      "scope": "Comp7Storage.isModeSelected"
+    }, 
+    {
+      "attribute": "__comp7Controller", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__comp7Controller", 
+      "line_number": 13, 
+      "scope": "Comp7Storage.isModeSelected"
+    }, 
+    {
+      "attribute": "isModeSelected", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().isModeSelected", 
+      "line_number": 13, 
+      "scope": "Comp7Storage.isModeSelected"
+    }, 
+    {
+      "attribute": "guiType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "arenaVisitor.gui.guiType", 
+      "line_number": 16, 
+      "scope": "Comp7Storage._determineSelection"
+    }, 
+    {
+      "attribute": "gui", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "arenaVisitor.gui", 
+      "line_number": 16, 
+      "scope": "Comp7Storage._determineSelection"
+    }, 
+    {
+      "attribute": "_GUI_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._GUI_TYPE", 
+      "line_number": 16, 
+      "scope": "Comp7Storage._determineSelection"
+    }
+  ], 
+  "bytecode_size_bytes": 1377, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7Storage", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7Storage.isModeSelected", 
+      "target_name": "self.__comp7Controller.isEnabled"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7Storage.isModeSelected", 
+      "target_name": "self.__comp7Controller.isFrozen"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7Storage.isModeSelected", 
+      "target_name": "super().isModeSelected"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7Storage.isModeSelected", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "Comp7Storage.isModeSelected", 
+      "value_expression": "BoolOp(op=And(), values=[Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__comp7Controller', ctx=Load()), attr='isEnabled', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__comp7Controller', ctx=Load()), attr='isFrozen', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)), Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='Comp7Storage', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='isModeSelected', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "Comp7Storage._determineSelection", 
+      "value_expression": "Compare(left=Attribute(value=Attribute(value=Name(id='arenaVisitor', ctx=Load()), attr='gui', ctx=Load()), attr='guiType', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='self', ctx=Load()), attr='_GUI_TYPE', ctx=Load())])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_bjib4k', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\5f288bad02ea_comp7_storage.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 769, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1377, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:03:30 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:03:30 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "comp7_storage", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "ARENA_GUI_TYPE", 
+      "scope": "Comp7Storage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dependency", 
+      "scope": "Comp7Storage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "IComp7Controller", 
+      "scope": "Comp7Storage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "Comp7Storage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "Comp7Storage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "Comp7Storage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "Comp7Storage", 
+      "scope": "Comp7Storage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "Comp7Storage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "arenaVisitor", 
+      "scope": "Comp7Storage._determineSelection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "Comp7Storage._determineSelection"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_storage", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SessionStorage"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_storage", 
+      "target_name": "gui.prb_control.storages.local_storage"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_storage", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IComp7Controller"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_storage", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ARENA_GUI_TYPE"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_storage", 
+      "target_name": "comp7_common.comp7_constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "comp7_storage.Comp7Storage", 
+      "target_name": "SessionStorage"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "26da4ec6645b9a73af354163820bb0aa017c0ffa", 
+  "size_bytes": 769, 
+  "source_path": "scripts/client/comp7/gui/prb_control/storages/comp7_storage.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SessionStorage', ctx=Load())"
+      ], 
+      "bases": [
+        "SessionStorage"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7Storage|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "Comp7Storage", 
+      "qualified_name": "Comp7Storage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7Storage._GUI_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_GUI_TYPE", 
+      "qualified_name": "Comp7Storage._GUI_TYPE", 
+      "value_expression": "Attribute(value=Name(id='ARENA_GUI_TYPE', ctx=Load()), attr='COMP7', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7Storage.__comp7Controller|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__comp7Controller", 
+      "qualified_name": "Comp7Storage.__comp7Controller", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IComp7Controller', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7Storage.isModeSelected|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "isModeSelected", 
+      "qualified_name": "Comp7Storage.isModeSelected", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "arenaVisitor"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7Storage._determineSelection|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "_determineSelection", 
+      "qualified_name": "Comp7Storage._determineSelection", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

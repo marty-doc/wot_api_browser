@@ -1,0 +1,830 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "47aeeda4d40237a3a1a270c3ebce853670a9a892", 
+  "attribute_accesses": [
+    {
+      "attribute": "args", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.args", 
+      "line_number": 10, 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "attribute": "reason", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.reason", 
+      "line_number": 11, 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "attribute": "filename", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.filename", 
+      "line_number": 13, 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "attribute": "reason", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.reason", 
+      "line_number": 17, 
+      "scope": "URLError.__str__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "urllib_response.addinfourl.__init__", 
+      "line_number": 21, 
+      "scope": "HTTPError"
+    }, 
+    {
+      "attribute": "addinfourl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "urllib_response.addinfourl", 
+      "line_number": 21, 
+      "scope": "HTTPError"
+    }, 
+    {
+      "attribute": "code", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.code", 
+      "line_number": 24, 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "attribute": "msg", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.msg", 
+      "line_number": 25, 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "attribute": "hdrs", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.hdrs", 
+      "line_number": 26, 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "attribute": "fp", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.fp", 
+      "line_number": 27, 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "attribute": "filename", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.filename", 
+      "line_number": 28, 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "attribute": "__super_init", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__super_init", 
+      "line_number": 30, 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "attribute": "code", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.code", 
+      "line_number": 34, 
+      "scope": "HTTPError.__str__"
+    }, 
+    {
+      "attribute": "msg", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.msg", 
+      "line_number": 34, 
+      "scope": "HTTPError.__str__"
+    }, 
+    {
+      "attribute": "msg", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.msg", 
+      "line_number": 38, 
+      "scope": "HTTPError.reason"
+    }, 
+    {
+      "attribute": "hdrs", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.hdrs", 
+      "line_number": 41, 
+      "scope": "HTTPError.info"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "URLError.__init__", 
+      "line_number": 47, 
+      "scope": "ContentTooShortError.__init__"
+    }, 
+    {
+      "attribute": "content", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.content", 
+      "line_number": 48, 
+      "scope": "ContentTooShortError.__init__"
+    }
+  ], 
+  "bytecode_size_bytes": 2893, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "HTTPError.__init__", 
+      "target_name": "self.__super_init"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ContentTooShortError.__init__", 
+      "target_name": "URLError.__init__"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "URLError.__init__", 
+      "target": "self.args", 
+      "value_expression": "Tuple(elts=[Name(id='reason', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "URLError.__init__", 
+      "target": "self.reason", 
+      "value_expression": "Name(id='reason', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "URLError.__init__", 
+      "test": "Compare(left=Name(id='filename', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "URLError.__init__", 
+      "target": "self.filename", 
+      "value_expression": "Name(id='filename', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "URLError.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "URLError.__str__", 
+      "value_expression": "BinOp(left=Str(s=u'<urlopen error %s>'), op=Mod(), right=Attribute(value=Name(id='self', ctx=Load()), attr='reason', ctx=Load()))"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 24, 
+      "scope": "HTTPError.__init__", 
+      "target": "self.code", 
+      "value_expression": "Name(id='code', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 25, 
+      "scope": "HTTPError.__init__", 
+      "target": "self.msg", 
+      "value_expression": "Name(id='msg', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 26, 
+      "scope": "HTTPError.__init__", 
+      "target": "self.hdrs", 
+      "value_expression": "Name(id='hdrs', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 27, 
+      "scope": "HTTPError.__init__", 
+      "target": "self.fp", 
+      "value_expression": "Name(id='fp', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 28, 
+      "scope": "HTTPError.__init__", 
+      "target": "self.filename", 
+      "value_expression": "Name(id='url', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 29, 
+      "scope": "HTTPError.__init__", 
+      "test": "Compare(left=Name(id='fp', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "HTTPError.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "HTTPError.__str__", 
+      "value_expression": "BinOp(left=Str(s=u'HTTP Error %s: %s'), op=Mod(), right=Tuple(elts=[Attribute(value=Name(id='self', ctx=Load()), attr='code', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='msg', ctx=Load())], ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 38, 
+      "scope": "HTTPError.reason", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='msg', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 41, 
+      "scope": "HTTPError.info", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='hdrs', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 48, 
+      "scope": "ContentTooShortError.__init__", 
+      "target": "self.content", 
+      "value_expression": "Name(id='content', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_09kql_', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\edc7dccb7640_error.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1392, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2893, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:34:28 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:34:28 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "error", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "reason", 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "reason", 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "filename", 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "filename", 
+      "scope": "URLError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "URLError.__str__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "urllib_response", 
+      "scope": "HTTPError"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "code", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "msg", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "hdrs", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "fp", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "url", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "fp", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "None", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "fp", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "hdrs", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "url", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "code", 
+      "scope": "HTTPError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "self", 
+      "scope": "HTTPError.__str__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "self", 
+      "scope": "HTTPError.__str__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "self", 
+      "scope": "HTTPError.reason"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "self", 
+      "scope": "HTTPError.info"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "URLError", 
+      "scope": "ContentTooShortError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "self", 
+      "scope": "ContentTooShortError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "message", 
+      "scope": "ContentTooShortError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "self", 
+      "scope": "ContentTooShortError.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "content", 
+      "scope": "ContentTooShortError.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }, 
+        {
+          "alias": "", 
+          "name": "division"
+        }, 
+        {
+          "alias": "", 
+          "name": "unicode_literals"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "error", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "standard_library"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "error", 
+      "target_name": "future"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "urllib_response", 
+          "name": "response"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "error", 
+      "target_name": "future.backports.urllib"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "error.URLError", 
+      "target_name": "IOError"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 20, 
+      "relation_type": "INHERITS", 
+      "source_name": "error.HTTPError", 
+      "target_name": "URLError"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 20, 
+      "relation_type": "INHERITS", 
+      "source_name": "error.HTTPError", 
+      "target_name": "urllib_response.addinfourl"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 44, 
+      "relation_type": "INHERITS", 
+      "source_name": "error.ContentTooShortError", 
+      "target_name": "URLError"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "286d1fe82cb422d3e1d65a9e0f49b39fd83d27d9", 
+  "size_bytes": 1392, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/future/backports/urllib/error.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s=u'URLError'), Str(s=u'HTTPError'), Str(s=u'ContentTooShortError')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IOError', ctx=Load())"
+      ], 
+      "bases": [
+        "IOError"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "URLError|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "URLError", 
+      "qualified_name": "URLError", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "reason", 
+        "filename"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "URLError.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "URLError.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "URLError.__str__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "__str__", 
+      "qualified_name": "URLError.__str__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='URLError', ctx=Load())", 
+        "Attribute(value=Name(id='urllib_response', ctx=Load()), attr='addinfourl', ctx=Load())"
+      ], 
+      "bases": [
+        "URLError", 
+        "urllib_response.addinfourl"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HTTPError|class", 
+      "kind": "class", 
+      "line": 20, 
+      "name": "HTTPError", 
+      "qualified_name": "HTTPError", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HTTPError.__super_init|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "__super_init", 
+      "qualified_name": "HTTPError.__super_init", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='urllib_response', ctx=Load()), attr='addinfourl', ctx=Load()), attr='__init__', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "url", 
+        "code", 
+        "msg", 
+        "hdrs", 
+        "fp"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HTTPError.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "__init__", 
+      "qualified_name": "HTTPError.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HTTPError.__str__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "__str__", 
+      "qualified_name": "HTTPError.__str__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HTTPError.reason|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "reason", 
+      "qualified_name": "HTTPError.reason", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HTTPError.info|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "info", 
+      "qualified_name": "HTTPError.info", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='URLError', ctx=Load())"
+      ], 
+      "bases": [
+        "URLError"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentTooShortError|class", 
+      "kind": "class", 
+      "line": 44, 
+      "name": "ContentTooShortError", 
+      "qualified_name": "ContentTooShortError", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "message", 
+        "content"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentTooShortError.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 46, 
+      "name": "__init__", 
+      "qualified_name": "ContentTooShortError.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

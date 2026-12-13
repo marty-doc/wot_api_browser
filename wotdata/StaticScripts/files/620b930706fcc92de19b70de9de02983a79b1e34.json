@@ -1,0 +1,311 @@
+{
+  "analyzed_source_sha1": "c2f2fd741ec6efa92fdb7e9a400189d70f9634df", 
+  "attribute_accesses": [
+    {
+      "attribute": "TOOLTIP_BLUEPRINT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BlueprintScreenTooltips.TOOLTIP_BLUEPRINT", 
+      "line_number": 24, 
+      "scope": "getBlueprintTooltipData"
+    }, 
+    {
+      "attribute": "BLUEPRINT_FRAGMENT_INFO", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOOLTIPS_CONSTANTS.BLUEPRINT_FRAGMENT_INFO", 
+      "line_number": 25, 
+      "scope": "getBlueprintTooltipData"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "isSpecial", 
+        "specialAlias", 
+        "specialArgs"
+      ], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getBlueprintTooltipData", 
+      "target_name": "createTooltipData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getBlueprintTooltipData", 
+      "target_name": "int"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "getStateMachineRegistrators", 
+      "value_expression": "Tuple(elts=[Name(id='registerStates', ctx=Load()), Name(id='registerTransitions', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "getViewSettings", 
+      "value_expression": "Tuple(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "getBusinessHandlers", 
+      "value_expression": "Tuple(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "getContextMenuHandlers", 
+      "value_expression": "Tuple(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "getBlueprintTooltipData", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Name(id='ttId', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='BlueprintScreenTooltips', ctx=Load()), attr='TOOLTIP_BLUEPRINT', ctx=Load())]), Compare(left=Name(id='itemCD', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "getBlueprintTooltipData", 
+      "value_expression": "Call(func=Name(id='createTooltipData', ctx=Load()), args=[], keywords=[keyword(arg='isSpecial', value=Name(id='True', ctx=Load())), keyword(arg='specialAlias', value=Attribute(value=Name(id='TOOLTIPS_CONSTANTS', ctx=Load()), attr='BLUEPRINT_FRAGMENT_INFO', ctx=Load())), keyword(arg='specialArgs', value=List(elts=[Call(func=Name(id='int', ctx=Load()), args=[Name(id='itemCD', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "getBlueprintTooltipData", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "registerStates", 
+      "scope": "getStateMachineRegistrators"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "registerTransitions", 
+      "scope": "getStateMachineRegistrators"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "ttId", 
+      "scope": "getBlueprintTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "BlueprintScreenTooltips", 
+      "scope": "getBlueprintTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "itemCD", 
+      "scope": "getBlueprintTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "None", 
+      "scope": "getBlueprintTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "createTooltipData", 
+      "scope": "getBlueprintTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "True", 
+      "scope": "getBlueprintTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "TOOLTIPS_CONSTANTS", 
+      "scope": "getBlueprintTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "int", 
+      "scope": "getBlueprintTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "itemCD", 
+      "scope": "getBlueprintTooltipData"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TOOLTIPS_CONSTANTS"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.genConsts.TOOLTIPS_CONSTANTS"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "createTooltipData"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.impl.backport"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BlueprintScreenTooltips"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.blueprints.blueprint_screen_tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "registerStates"
+        }, 
+        {
+          "alias": "", 
+          "name": "registerTransitions"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.impl.lobby.blueprints.states"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c2f2fd741ec6efa92fdb7e9a400189d70f9634df", 
+  "size_bytes": 914, 
+  "source_path": "scripts/client/gui/impl/lobby/blueprints/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getStateMachineRegistrators|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "getStateMachineRegistrators", 
+      "qualified_name": "getStateMachineRegistrators", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getViewSettings|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "getViewSettings", 
+      "qualified_name": "getViewSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBusinessHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getBusinessHandlers", 
+      "qualified_name": "getBusinessHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getContextMenuHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "getContextMenuHandlers", 
+      "qualified_name": "getContextMenuHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "ttId", 
+        "itemCD"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBlueprintTooltipData|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "getBlueprintTooltipData", 
+      "qualified_name": "getBlueprintTooltipData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

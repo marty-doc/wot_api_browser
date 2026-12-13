@@ -1,0 +1,414 @@
+{
+  "analyzed_source_sha1": "5d256377270f62dceb26040905342248babdd966", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 7, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "init", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "wgnpSteamAccController.init", 
+      "line_number": 13, 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "attribute": "addInstance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "manager.addInstance", 
+      "line_number": 14, 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "attribute": "init", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "wgnpDemoAccController.init", 
+      "line_number": 16, 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "attribute": "addInstance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "manager.addInstance", 
+      "line_number": 17, 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "attribute": "init", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "wgnpGeneralController.init", 
+      "line_number": 19, 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "attribute": "addInstance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "manager.addInstance", 
+      "line_number": 20, 
+      "scope": "getWGNPRequestControllers"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getWGNPRequestControllers", 
+      "target_name": "WGNPSteamAccRequestController"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getWGNPRequestControllers", 
+      "target_name": "wgnpSteamAccController.init"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "finalizer"
+      ], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getWGNPRequestControllers", 
+      "target_name": "manager.addInstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getWGNPRequestControllers", 
+      "target_name": "WGNPDemoAccRequestController"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getWGNPRequestControllers", 
+      "target_name": "wgnpDemoAccController.init"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "finalizer"
+      ], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getWGNPRequestControllers", 
+      "target_name": "manager.addInstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getWGNPRequestControllers", 
+      "target_name": "WGNPGeneralRequestController"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getWGNPRequestControllers", 
+      "target_name": "wgnpGeneralController.init"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "finalizer"
+      ], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getWGNPRequestControllers", 
+      "target_name": "manager.addInstance"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "__init__", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "typing", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "WGNPSteamAccRequestController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "wgnpSteamAccController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "manager", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "IWGNPSteamAccRequestController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "wgnpSteamAccController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "WGNPDemoAccRequestController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "wgnpDemoAccController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "manager", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "IWGNPDemoAccRequestController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "wgnpDemoAccController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "WGNPGeneralRequestController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "wgnpGeneralController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "manager", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "IWGNPGeneralRequestController", 
+      "scope": "getWGNPRequestControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "wgnpGeneralController", 
+      "scope": "getWGNPRequestControllers"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WGNPSteamAccRequestController"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.platform.wgnp.steam_account.controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WGNPDemoAccRequestController"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.platform.wgnp.demo_account.controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WGNPGeneralRequestController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.platform.wgnp.general.controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IWGNPSteamAccRequestController"
+        }, 
+        {
+          "alias": "", 
+          "name": "IWGNPDemoAccRequestController"
+        }, 
+        {
+          "alias": "", 
+          "name": "IWGNPGeneralRequestController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "skeletons.gui.platform.wgnp_controllers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DependencyManager"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "helpers.dependency"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5d256377270f62dceb26040905342248babdd966", 
+  "size_bytes": 1219, 
+  "source_path": "scripts/client/gui/platform/wgnp/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='getWGNPRequestControllers')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "manager"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getWGNPRequestControllers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "getWGNPRequestControllers", 
+      "qualified_name": "getWGNPRequestControllers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getWGNPRequestControllers.wgnpSteamAccController|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "wgnpSteamAccController", 
+      "qualified_name": "getWGNPRequestControllers.wgnpSteamAccController", 
+      "value_expression": "Call(func=Name(id='WGNPSteamAccRequestController', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getWGNPRequestControllers.wgnpDemoAccController|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "wgnpDemoAccController", 
+      "qualified_name": "getWGNPRequestControllers.wgnpDemoAccController", 
+      "value_expression": "Call(func=Name(id='WGNPDemoAccRequestController', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getWGNPRequestControllers.wgnpGeneralController|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "wgnpGeneralController", 
+      "qualified_name": "getWGNPRequestControllers.wgnpGeneralController", 
+      "value_expression": "Call(func=Name(id='WGNPGeneralRequestController', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

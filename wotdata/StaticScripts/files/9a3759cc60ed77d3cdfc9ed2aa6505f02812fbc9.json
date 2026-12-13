@@ -1,0 +1,342 @@
+{
+  "analyzed_source_sha1": "13c3d3cc908691c249c6d9b7b76930fcbb37afeb", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 8, 
+      "scope": "EnabledEffectModel.__init__"
+    }, 
+    {
+      "attribute": "_getBool", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getBool", 
+      "line_number": 11, 
+      "scope": "EnabledEffectModel.getEnabled"
+    }, 
+    {
+      "attribute": "_setBool", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setBool", 
+      "line_number": 14, 
+      "scope": "EnabledEffectModel.setEnabled"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 17, 
+      "scope": "EnabledEffectModel._initialize"
+    }, 
+    {
+      "attribute": "_addBoolProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addBoolProperty", 
+      "line_number": 18, 
+      "scope": "EnabledEffectModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EnabledEffectModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EnabledEffectModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EnabledEffectModel.getEnabled", 
+      "target_name": "self._getBool"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EnabledEffectModel.setEnabled", 
+      "target_name": "self._setBool"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EnabledEffectModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EnabledEffectModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EnabledEffectModel._initialize", 
+      "target_name": "self._addBoolProperty"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "EnabledEffectModel.getEnabled", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getBool', ctx=Load()), args=[Num(n=4)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "enabled_effect_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "EnabledEffectModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "EnabledEffectModel", 
+      "scope": "EnabledEffectModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "EnabledEffectModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "properties", 
+      "scope": "EnabledEffectModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "commands", 
+      "scope": "EnabledEffectModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "EnabledEffectModel.getEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "EnabledEffectModel.setEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "value", 
+      "scope": "EnabledEffectModel.setEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "super", 
+      "scope": "EnabledEffectModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "EnabledEffectModel", 
+      "scope": "EnabledEffectModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "EnabledEffectModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "EnabledEffectModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "False", 
+      "scope": "EnabledEffectModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EffectModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "enabled_effect_model", 
+      "target_name": "gui.impl.gen.view_models.common.tutorial.effect_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "enabled_effect_model.EnabledEffectModel", 
+      "target_name": "EffectModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "13c3d3cc908691c249c6d9b7b76930fcbb37afeb", 
+  "size_bytes": 656, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/common/tutorial/enabled_effect_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='EffectModel', ctx=Load())"
+      ], 
+      "bases": [
+        "EffectModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledEffectModel|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "EnabledEffectModel", 
+      "qualified_name": "EnabledEffectModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledEffectModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__slots__", 
+      "qualified_name": "EnabledEffectModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=5)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledEffectModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "EnabledEffectModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledEffectModel.getEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getEnabled", 
+      "qualified_name": "EnabledEffectModel.getEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledEffectModel.setEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "setEnabled", 
+      "qualified_name": "EnabledEffectModel.setEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledEffectModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "_initialize", 
+      "qualified_name": "EnabledEffectModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

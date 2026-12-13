@@ -1,0 +1,883 @@
+{
+  "analyzed_source_sha1": "e11c2c9fc07106b1d65cc7c3c09e0a8b029b6d46", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 10, 
+      "scope": "registrar"
+    }, 
+    {
+      "attribute": "getmembers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "inspect.getmembers", 
+      "line_number": 13, 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "attribute": "isclass", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "inspect.isclass", 
+      "line_number": 13, 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "attribute": "getmodule", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "inspect.getmodule", 
+      "line_number": 13, 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "attribute": "isDevOnly", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "value.isDevOnly", 
+      "line_number": 13, 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "attribute": "_domainActions", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._domainActions", 
+      "line_number": 19, 
+      "scope": "StateActionsRegistrar.__init__"
+    }, 
+    {
+      "attribute": "_domainActions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._domainActions", 
+      "line_number": 23, 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.error", 
+      "line_number": 24, 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "attribute": "__name__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "action.__name__", 
+      "line_number": 24, 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "attribute": "add", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._domainActions.add", 
+      "line_number": 26, 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "attribute": "_domainActions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._domainActions", 
+      "line_number": 26, 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "attribute": "_domainActions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._domainActions", 
+      "line_number": 29, 
+      "scope": "StateActionsRegistrar.getActions"
+    }, 
+    {
+      "attribute": "_transitions", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._transitions", 
+      "line_number": 35, 
+      "scope": "TransitionsRegistrar.__init__"
+    }, 
+    {
+      "attribute": "_transitions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._transitions", 
+      "line_number": 39, 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.error", 
+      "line_number": 40, 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "attribute": "__name__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "transition.__name__", 
+      "line_number": 40, 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "attribute": "add", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._transitions.add", 
+      "line_number": 42, 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "attribute": "_transitions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._transitions", 
+      "line_number": 42, 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "attribute": "_transitions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._transitions", 
+      "line_number": 45, 
+      "scope": "TransitionsRegistrar.getTransitions"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registrar", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "findClassesInModule", 
+      "target_name": "list"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "findClassesInModule", 
+      "target_name": "inspect.getmembers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "findClassesInModule", 
+      "target_name": "issubclass"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "findClassesInModule", 
+      "target_name": "inspect.getmodule"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "findClassesInModule", 
+      "target_name": "value.isDevOnly"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StateActionsRegistrar.__init__", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StateActionsRegistrar.regActionsFromModule", 
+      "target_name": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StateActionsRegistrar.regActionsFromModule", 
+      "target_name": "_logger.error"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StateActionsRegistrar.regActionsFromModule", 
+      "target_name": "self._domainActions.add"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TransitionsRegistrar.__init__", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TransitionsRegistrar.regTransitionsFromModule", 
+      "target_name": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TransitionsRegistrar.regTransitionsFromModule", 
+      "target_name": "_logger.error"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TransitionsRegistrar.regTransitionsFromModule", 
+      "target_name": "self._transitions.add"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "findClassesInModule", 
+      "value_expression": "Call(func=Name(id='list', ctx=Load()), args=[GeneratorExp(elt=Name(id='value', ctx=Load()), generators=[comprehension(target=Tuple(elts=[Name(id='key', ctx=Store()), Name(id='value', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='inspect', ctx=Load()), attr='getmembers', ctx=Load()), args=[Name(id='module', ctx=Load()), Attribute(value=Name(id='inspect', ctx=Load()), attr='isclass', ctx=Load())], keywords=[], starargs=None, kwargs=None), ifs=[BoolOp(op=And(), values=[Call(func=Name(id='issubclass', ctx=Load()), args=[Name(id='value', ctx=Load()), Name(id='baseCls', ctx=Load())], keywords=[], starargs=None, kwargs=None), Compare(left=Name(id='value', ctx=Load()), ops=[IsNot()], comparators=[Name(id='baseCls', ctx=Load())]), Compare(left=Call(func=Attribute(value=Name(id='inspect', ctx=Load()), attr='getmodule', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Is()], comparators=[Name(id='module', ctx=Load())]), BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='value', ctx=Load()), attr='isDevOnly', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)), Name(id='IS_DEVELOPMENT', ctx=Load())])])])])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 19, 
+      "scope": "StateActionsRegistrar.__init__", 
+      "target": "self._domainActions", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='findClassesInModule', ctx=Load()), args=[Name(id='module', ctx=Load()), Name(id='ActionBase', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 22, 
+      "scope": "StateActionsRegistrar.regActionsFromModule", 
+      "target": "Name(id='action', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "StateActionsRegistrar.regActionsFromModule", 
+      "test": "Compare(left=Name(id='action', ctx=Load()), ops=[In()], comparators=[Attribute(value=Name(id='self', ctx=Load()), attr='_domainActions', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "StateActionsRegistrar.getActions", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_domainActions', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 35, 
+      "scope": "TransitionsRegistrar.__init__", 
+      "target": "self._transitions", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='findClassesInModule', ctx=Load()), args=[Name(id='module', ctx=Load()), Name(id='TransitionBase', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 38, 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule", 
+      "target": "Name(id='transition', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 39, 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule", 
+      "test": "Compare(left=Name(id='transition', ctx=Load()), ops=[In()], comparators=[Attribute(value=Name(id='self', ctx=Load()), attr='_transitions', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 45, 
+      "scope": "TransitionsRegistrar.getTransitions", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_transitions', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "registrar", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "logging", 
+      "scope": "registrar"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "__name__", 
+      "scope": "registrar"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "list", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "value", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "inspect", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "module", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "inspect", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "issubclass", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "value", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "baseCls", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "value", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "baseCls", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "inspect", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "value", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "module", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "value", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "IS_DEVELOPMENT", 
+      "scope": "findClassesInModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "StateActionsRegistrar.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "set", 
+      "scope": "StateActionsRegistrar.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "findClassesInModule", 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "module", 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "ActionBase", 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "action", 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "_logger", 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "action", 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "action", 
+      "scope": "StateActionsRegistrar.regActionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "StateActionsRegistrar.getActions"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "self", 
+      "scope": "TransitionsRegistrar.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "set", 
+      "scope": "TransitionsRegistrar.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "findClassesInModule", 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "module", 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "TransitionBase", 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "transition", 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "self", 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "_logger", 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "transition", 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "self", 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "transition", 
+      "scope": "TransitionsRegistrar.regTransitionsFromModule"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "self", 
+      "scope": "TransitionsRegistrar.getTransitions"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "registrar", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "registrar", 
+      "target_name": "inspect"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "registrar", 
+      "target_name": "logging"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "registrar", 
+      "target_name": "types"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ActionBase"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "registrar", 
+      "target_name": ".actions_base"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TransitionBase"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "registrar", 
+      "target_name": ".transitions_base"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IS_DEVELOPMENT"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "registrar", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "registrar.StateActionsRegistrar", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 32, 
+      "relation_type": "INHERITS", 
+      "source_name": "registrar.TransitionsRegistrar", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e11c2c9fc07106b1d65cc7c3c09e0a8b029b6d46", 
+  "size_bytes": 1627, 
+  "source_path": "scripts/common/cgf_state_machine/registrar.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='StateActionsRegistrar'), Str(s='TransitionsRegistrar')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "module", 
+        "baseCls"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "findClassesInModule|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "findClassesInModule", 
+      "qualified_name": "findClassesInModule", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateActionsRegistrar|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "StateActionsRegistrar", 
+      "qualified_name": "StateActionsRegistrar", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateActionsRegistrar.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "__init__", 
+      "qualified_name": "StateActionsRegistrar.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "module"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateActionsRegistrar.regActionsFromModule|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "regActionsFromModule", 
+      "qualified_name": "StateActionsRegistrar.regActionsFromModule", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateActionsRegistrar.getActions|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "getActions", 
+      "qualified_name": "StateActionsRegistrar.getActions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TransitionsRegistrar|class", 
+      "kind": "class", 
+      "line": 32, 
+      "name": "TransitionsRegistrar", 
+      "qualified_name": "TransitionsRegistrar", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TransitionsRegistrar.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "__init__", 
+      "qualified_name": "TransitionsRegistrar.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "module"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TransitionsRegistrar.regTransitionsFromModule|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 37, 
+      "name": "regTransitionsFromModule", 
+      "qualified_name": "TransitionsRegistrar.regTransitionsFromModule", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TransitionsRegistrar.getTransitions|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 44, 
+      "name": "getTransitions", 
+      "qualified_name": "TransitionsRegistrar.getTransitions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

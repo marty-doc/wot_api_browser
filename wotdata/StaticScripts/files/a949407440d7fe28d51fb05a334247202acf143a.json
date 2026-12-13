@@ -1,0 +1,388 @@
+{
+  "analyzed_source_sha1": "9c51f9fa1cf0853371a9749db30e12b455585c4a", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 5, 
+      "scope": "difficulty_level_controller"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "difficulty_level_controller", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 17, 
+      "scope": "IDifficultyLevelController.selectLevel"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 20, 
+      "scope": "IDifficultyLevelController.getSelectedLevel"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 23, 
+      "scope": "IDifficultyLevelController.getCurrentQueueType"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 26, 
+      "scope": "IDifficultyLevelController.getLevelsInfo"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 29, 
+      "scope": "IDifficultyLevelController.getLevelInfo"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 33, 
+      "scope": "IDifficultyLevelController.getLastSelectedLevel"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "difficulty_level_controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "typing", 
+      "scope": "difficulty_level_controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "IDifficultyLevelController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "None", 
+      "scope": "IDifficultyLevelController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "None", 
+      "scope": "IDifficultyLevelController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "NotImplementedError", 
+      "scope": "IDifficultyLevelController.selectLevel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "NotImplementedError", 
+      "scope": "IDifficultyLevelController.getSelectedLevel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "NotImplementedError", 
+      "scope": "IDifficultyLevelController.getCurrentQueueType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "NotImplementedError", 
+      "scope": "IDifficultyLevelController.getLevelsInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "NotImplementedError", 
+      "scope": "IDifficultyLevelController.getLevelInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "NotImplementedError", 
+      "scope": "IDifficultyLevelController.getLastSelectedLevel"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "difficulty_level_controller", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IGameController"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "difficulty_level_controller", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "difficulty_level_controller", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Event"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "difficulty_level_controller", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "QUEUE_TYPE"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "difficulty_level_controller", 
+      "target_name": "last_stand_common.last_stand_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DifficultyLevel"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "difficulty_level_controller", 
+      "target_name": "last_stand.gui.ls_gui_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_Level"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "difficulty_level_controller", 
+      "target_name": "last_stand.gui.game_control.difficulty_level_controller"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "difficulty_level_controller.IDifficultyLevelController", 
+      "target_name": "IGameController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9c51f9fa1cf0853371a9749db30e12b455585c4a", 
+  "size_bytes": 1086, 
+  "source_path": "scripts/client/last_stand/skeletons/difficulty_level_controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IGameController', ctx=Load())"
+      ], 
+      "bases": [
+        "IGameController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IDifficultyLevelController|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "IDifficultyLevelController", 
+      "qualified_name": "IDifficultyLevelController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IDifficultyLevelController.onChangeDifficultyLevelStatus|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "onChangeDifficultyLevelStatus", 
+      "qualified_name": "IDifficultyLevelController.onChangeDifficultyLevelStatus", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IDifficultyLevelController.onChangeDifficultyLevel|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "onChangeDifficultyLevel", 
+      "qualified_name": "IDifficultyLevelController.onChangeDifficultyLevel", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IDifficultyLevelController.onLevelsInfoReady|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "onLevelsInfoReady", 
+      "qualified_name": "IDifficultyLevelController.onLevelsInfoReady", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "level"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IDifficultyLevelController.selectLevel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "selectLevel", 
+      "qualified_name": "IDifficultyLevelController.selectLevel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IDifficultyLevelController.getSelectedLevel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "getSelectedLevel", 
+      "qualified_name": "IDifficultyLevelController.getSelectedLevel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IDifficultyLevelController.getCurrentQueueType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "getCurrentQueueType", 
+      "qualified_name": "IDifficultyLevelController.getCurrentQueueType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IDifficultyLevelController.getLevelsInfo|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "getLevelsInfo", 
+      "qualified_name": "IDifficultyLevelController.getLevelsInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "levelNum"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IDifficultyLevelController.getLevelInfo|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "getLevelInfo", 
+      "qualified_name": "IDifficultyLevelController.getLevelInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IDifficultyLevelController.getLastSelectedLevel|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "getLastSelectedLevel", 
+      "qualified_name": "IDifficultyLevelController.getLastSelectedLevel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

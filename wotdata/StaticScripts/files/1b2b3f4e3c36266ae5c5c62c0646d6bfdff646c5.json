@@ -1,0 +1,97 @@
+{
+  "analyzed_source_sha1": "e9c2707d175b1b24819522d72aba756f5a812d5e", 
+  "attribute_accesses": [
+    {
+      "attribute": "getRootNode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GuiApplication.getInstance().resourceManager.getRootNode", 
+      "line_number": 3, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "resourceManager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GuiApplication.getInstance().resourceManager", 
+      "line_number": 3, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "getInstance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GuiApplication.getInstance", 
+      "line_number": 3, 
+      "scope": "__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 3, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "__init__", 
+      "target_name": "GuiApplication.getInstance().resourceManager.getRootNode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 3, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "__init__", 
+      "target_name": "GuiApplication.getInstance"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "GuiApplication", 
+      "scope": "__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GuiApplication"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "frameworks.wulf"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e9c2707d175b1b24819522d72aba756f5a812d5e", 
+  "size_bytes": 179, 
+  "source_path": "scripts/client/gui/impl/gen/resources/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "R|assignment", 
+      "kind": "assignment", 
+      "line": 3, 
+      "name": "R", 
+      "qualified_name": "R", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Call(func=Attribute(value=Name(id='GuiApplication', ctx=Load()), attr='getInstance', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='resourceManager', ctx=Load()), attr='getRootNode', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

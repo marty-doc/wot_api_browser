@@ -1,0 +1,362 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "6941182bd52e689716e3a14e78b36897fae4a906", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 8, 
+      "scope": "BannedVehicleModel.__init__"
+    }, 
+    {
+      "attribute": "_getNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getNumber", 
+      "line_number": 11, 
+      "scope": "BannedVehicleModel.getCount"
+    }, 
+    {
+      "attribute": "_setNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setNumber", 
+      "line_number": 14, 
+      "scope": "BannedVehicleModel.setCount"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 17, 
+      "scope": "BannedVehicleModel._initialize"
+    }, 
+    {
+      "attribute": "_addNumberProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addNumberProperty", 
+      "line_number": 18, 
+      "scope": "BannedVehicleModel._initialize"
+    }
+  ], 
+  "bytecode_size_bytes": 1602, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BannedVehicleModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BannedVehicleModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BannedVehicleModel.getCount", 
+      "target_name": "self._getNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BannedVehicleModel.setCount", 
+      "target_name": "self._setNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BannedVehicleModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BannedVehicleModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BannedVehicleModel._initialize", 
+      "target_name": "self._addNumberProperty"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "BannedVehicleModel.getCount", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getNumber', ctx=Load()), args=[Num(n=12)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_2pfj8l', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\9bfed6d7a52c_banned_vehicle_model.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 686, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1602, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 20:58:25 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 20:58:26 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "banned_vehicle_model", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "BannedVehicleModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "BannedVehicleModel", 
+      "scope": "BannedVehicleModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "BannedVehicleModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "properties", 
+      "scope": "BannedVehicleModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "commands", 
+      "scope": "BannedVehicleModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "BannedVehicleModel.getCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "BannedVehicleModel.setCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "value", 
+      "scope": "BannedVehicleModel.setCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "super", 
+      "scope": "BannedVehicleModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "BannedVehicleModel", 
+      "scope": "BannedVehicleModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "BannedVehicleModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "BannedVehicleModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Comp7VehicleModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "banned_vehicle_model", 
+      "target_name": "comp7.gui.impl.gen.view_models.views.battle.comp7_vehicle_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "banned_vehicle_model.BannedVehicleModel", 
+      "target_name": "Comp7VehicleModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "679f83e4866f06290a262b120b8cbf9d70c98c2c", 
+  "size_bytes": 686, 
+  "source_path": "scripts/client/comp7/gui/impl/gen/view_models/views/battle/banned_vehicle_model.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Comp7VehicleModel', ctx=Load())"
+      ], 
+      "bases": [
+        "Comp7VehicleModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BannedVehicleModel|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "BannedVehicleModel", 
+      "qualified_name": "BannedVehicleModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BannedVehicleModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__slots__", 
+      "qualified_name": "BannedVehicleModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=13)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BannedVehicleModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "BannedVehicleModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BannedVehicleModel.getCount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getCount", 
+      "qualified_name": "BannedVehicleModel.getCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BannedVehicleModel.setCount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "setCount", 
+      "qualified_name": "BannedVehicleModel.setCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BannedVehicleModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "_initialize", 
+      "qualified_name": "BannedVehicleModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

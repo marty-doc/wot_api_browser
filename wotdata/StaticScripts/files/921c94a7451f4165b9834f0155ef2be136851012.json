@@ -1,0 +1,242 @@
+{
+  "analyzed_source_sha1": "98ccc1656feba74be4d8a2ad8bbb4c873970776f", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 3, 
+      "scope": "premacc_helpers"
+    }, 
+    {
+      "attribute": "MIN_MULTIPLIER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleResultsBonusConstants.MIN_MULTIPLIER", 
+      "line_number": 12, 
+      "scope": "validateAdditionalBonusMultiplier"
+    }, 
+    {
+      "attribute": "MAX_MULTIPLIER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleResultsBonusConstants.MAX_MULTIPLIER", 
+      "line_number": 12, 
+      "scope": "validateAdditionalBonusMultiplier"
+    }, 
+    {
+      "attribute": "MIN_MULTIPLIER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleResultsBonusConstants.MIN_MULTIPLIER", 
+      "line_number": 13, 
+      "scope": "validateAdditionalBonusMultiplier"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 3, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "premacc_helpers", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateAdditionalBonusMultiplier", 
+      "target_name": "int"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "validateAdditionalBonusMultiplier", 
+      "test": "BoolOp(op=Or(), values=[Compare(left=Name(id='multiplier', ctx=Load()), ops=[Lt()], comparators=[Attribute(value=Name(id='BattleResultsBonusConstants', ctx=Load()), attr='MIN_MULTIPLIER', ctx=Load())]), Compare(left=Name(id='multiplier', ctx=Load()), ops=[Gt()], comparators=[Attribute(value=Name(id='BattleResultsBonusConstants', ctx=Load()), attr='MAX_MULTIPLIER', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "validateAdditionalBonusMultiplier", 
+      "value_expression": "Attribute(value=Name(id='BattleResultsBonusConstants', ctx=Load()), attr='MIN_MULTIPLIER', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "validateAdditionalBonusMultiplier", 
+      "value_expression": "Call(func=Name(id='int', ctx=Load()), args=[Name(id='multiplier', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "premacc_helpers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "logging", 
+      "scope": "premacc_helpers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "__name__", 
+      "scope": "premacc_helpers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "multiplier", 
+      "scope": "validateAdditionalBonusMultiplier"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "BattleResultsBonusConstants", 
+      "scope": "validateAdditionalBonusMultiplier"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "multiplier", 
+      "scope": "validateAdditionalBonusMultiplier"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "BattleResultsBonusConstants", 
+      "scope": "validateAdditionalBonusMultiplier"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "BattleResultsBonusConstants", 
+      "scope": "validateAdditionalBonusMultiplier"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "int", 
+      "scope": "validateAdditionalBonusMultiplier"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "multiplier", 
+      "scope": "validateAdditionalBonusMultiplier"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "premacc_helpers", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "premacc_helpers.BattleResultsBonusConstants", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "98ccc1656feba74be4d8a2ad8bbb4c873970776f", 
+  "size_bytes": 537, 
+  "source_path": "scripts/client/gui/impl/lobby/premacc/premacc_helpers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 3, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleResultsBonusConstants|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "BattleResultsBonusConstants", 
+      "qualified_name": "BattleResultsBonusConstants", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleResultsBonusConstants.MAX_MULTIPLIER|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "MAX_MULTIPLIER", 
+      "qualified_name": "BattleResultsBonusConstants.MAX_MULTIPLIER", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleResultsBonusConstants.MIN_MULTIPLIER|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "MIN_MULTIPLIER", 
+      "qualified_name": "BattleResultsBonusConstants.MIN_MULTIPLIER", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleResultsBonusConstants.LOST_BATTLE_BACKGROUND_MULTIPLIER|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "LOST_BATTLE_BACKGROUND_MULTIPLIER", 
+      "qualified_name": "BattleResultsBonusConstants.LOST_BATTLE_BACKGROUND_MULTIPLIER", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "multiplier"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateAdditionalBonusMultiplier|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "validateAdditionalBonusMultiplier", 
+      "qualified_name": "validateAdditionalBonusMultiplier", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

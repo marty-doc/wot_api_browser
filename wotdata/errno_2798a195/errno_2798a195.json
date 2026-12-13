@@ -1,0 +1,2846 @@
+{
+  "client_version": null, 
+  "dependencies": [], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "8cc9e136c2712df472cccf56f7570081bd4c548c", 
+      "source": {
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 134 symbols and 0 relationships.", 
+      "timestamp_utc": "2026-12-12T22:40:24Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:40:24Z", 
+  "module": "errno", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 134 runtime symbols and 0 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 137, 
+        "attribute_names": [
+          "E2BIG", 
+          "EACCES", 
+          "EADDRINUSE", 
+          "EADDRNOTAVAIL", 
+          "EAFNOSUPPORT", 
+          "EAGAIN", 
+          "EALREADY", 
+          "EBADF", 
+          "EBADMSG", 
+          "EBUSY", 
+          "ECHILD", 
+          "ECONNABORTED", 
+          "ECONNREFUSED", 
+          "ECONNRESET", 
+          "EDEADLK", 
+          "EDEADLOCK", 
+          "EDESTADDRREQ", 
+          "EDOM", 
+          "EDQUOT", 
+          "EEXIST", 
+          "EFAULT", 
+          "EFBIG", 
+          "EHOSTDOWN", 
+          "EHOSTUNREACH", 
+          "EIDRM", 
+          "EILSEQ", 
+          "EINPROGRESS", 
+          "EINTR", 
+          "EINVAL", 
+          "EIO", 
+          "EISCONN", 
+          "EISDIR", 
+          "ELOOP", 
+          "EMFILE", 
+          "EMLINK", 
+          "EMSGSIZE", 
+          "ENAMETOOLONG", 
+          "ENETDOWN", 
+          "ENETRESET", 
+          "ENETUNREACH", 
+          "ENFILE", 
+          "ENOBUFS", 
+          "ENODATA", 
+          "ENODEV", 
+          "ENOENT", 
+          "ENOEXEC", 
+          "ENOLCK", 
+          "ENOLINK", 
+          "ENOMEM", 
+          "ENOMSG", 
+          "ENOPROTOOPT", 
+          "ENOSPC", 
+          "ENOSR", 
+          "ENOSTR", 
+          "ENOSYS", 
+          "ENOTCONN", 
+          "ENOTDIR", 
+          "ENOTEMPTY", 
+          "ENOTSOCK", 
+          "ENOTSUP", 
+          "ENOTTY", 
+          "ENXIO", 
+          "EOPNOTSUPP", 
+          "EOVERFLOW", 
+          "EPERM", 
+          "EPFNOSUPPORT", 
+          "EPIPE", 
+          "EPROTO", 
+          "EPROTONOSUPPORT", 
+          "EPROTOTYPE", 
+          "ERANGE", 
+          "EREMOTE", 
+          "EROFS", 
+          "ESHUTDOWN", 
+          "ESOCKTNOSUPPORT", 
+          "ESPIPE", 
+          "ESRCH", 
+          "ESTALE", 
+          "ETIME", 
+          "ETIMEDOUT", 
+          "ETOOMANYREFS", 
+          "ETXTBSY", 
+          "EUSERS", 
+          "EWOULDBLOCK", 
+          "EXDEV", 
+          "WSABASEERR", 
+          "WSAEACCES", 
+          "WSAEADDRINUSE", 
+          "WSAEADDRNOTAVAIL", 
+          "WSAEAFNOSUPPORT", 
+          "WSAEALREADY", 
+          "WSAEBADF", 
+          "WSAECONNABORTED", 
+          "WSAECONNREFUSED", 
+          "WSAECONNRESET", 
+          "WSAEDESTADDRREQ", 
+          "WSAEDISCON", 
+          "WSAEDQUOT", 
+          "WSAEFAULT", 
+          "WSAEHOSTDOWN", 
+          "WSAEHOSTUNREACH", 
+          "WSAEINPROGRESS", 
+          "WSAEINTR", 
+          "WSAEINVAL", 
+          "WSAEISCONN", 
+          "WSAELOOP", 
+          "WSAEMFILE", 
+          "WSAEMSGSIZE", 
+          "WSAENAMETOOLONG", 
+          "WSAENETDOWN", 
+          "WSAENETRESET", 
+          "WSAENETUNREACH", 
+          "WSAENOBUFS", 
+          "WSAENOPROTOOPT", 
+          "WSAENOTCONN", 
+          "WSAENOTEMPTY", 
+          "WSAENOTSOCK", 
+          "WSAEOPNOTSUPP", 
+          "WSAEPFNOSUPPORT", 
+          "WSAEPROCLIM", 
+          "WSAEPROTONOSUPPORT", 
+          "WSAEPROTOTYPE", 
+          "WSAEREMOTE", 
+          "WSAESHUTDOWN", 
+          "WSAESOCKTNOSUPPORT", 
+          "WSAESTALE", 
+          "WSAETIMEDOUT", 
+          "WSAETOOMANYREFS", 
+          "WSAEUSERS", 
+          "WSAEWOULDBLOCK", 
+          "WSANOTINITIALISED", 
+          "WSASYSNOTREADY", 
+          "WSAVERNOTSUPPORTED", 
+          "errorcode"
+        ]
+      }, 
+      "doc": "This module makes available standard errno system symbols.\n\nThe value of each symbol is the corresponding integer value,\ne.g., on most systems, errno.ENOENT equals the integer 2.\n\nThe dictionary errno.errorcode maps numeric codes to symbol names,\ne.g., errno.errorcode[2] could be the string 'ENOENT'.\n\nSymbols that are not relevant to the underlying system are not defined.\n\nTo map error codes to error messages, use the function os.strerror(),\ne.g. os.strerror(2) could return 'No such file or directory'.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno", 
+      "kind": "module", 
+      "module": "errno", 
+      "name": "errno", 
+      "qualified_name": "errno", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.E2BIG", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "E2BIG", 
+      "qualified_name": "errno.E2BIG", 
+      "representation": "7", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EACCES", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EACCES", 
+      "qualified_name": "errno.EACCES", 
+      "representation": "13", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EADDRINUSE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EADDRINUSE", 
+      "qualified_name": "errno.EADDRINUSE", 
+      "representation": "100", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EADDRNOTAVAIL", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EADDRNOTAVAIL", 
+      "qualified_name": "errno.EADDRNOTAVAIL", 
+      "representation": "101", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EAFNOSUPPORT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EAFNOSUPPORT", 
+      "qualified_name": "errno.EAFNOSUPPORT", 
+      "representation": "102", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EAGAIN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EAGAIN", 
+      "qualified_name": "errno.EAGAIN", 
+      "representation": "11", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EALREADY", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EALREADY", 
+      "qualified_name": "errno.EALREADY", 
+      "representation": "103", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EBADF", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EBADF", 
+      "qualified_name": "errno.EBADF", 
+      "representation": "9", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EBADMSG", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EBADMSG", 
+      "qualified_name": "errno.EBADMSG", 
+      "representation": "104", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EBUSY", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EBUSY", 
+      "qualified_name": "errno.EBUSY", 
+      "representation": "16", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ECHILD", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ECHILD", 
+      "qualified_name": "errno.ECHILD", 
+      "representation": "10", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ECONNABORTED", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ECONNABORTED", 
+      "qualified_name": "errno.ECONNABORTED", 
+      "representation": "106", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ECONNREFUSED", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ECONNREFUSED", 
+      "qualified_name": "errno.ECONNREFUSED", 
+      "representation": "107", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ECONNRESET", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ECONNRESET", 
+      "qualified_name": "errno.ECONNRESET", 
+      "representation": "108", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EDEADLK", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EDEADLK", 
+      "qualified_name": "errno.EDEADLK", 
+      "representation": "36", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EDEADLOCK", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EDEADLOCK", 
+      "qualified_name": "errno.EDEADLOCK", 
+      "representation": "36", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EDESTADDRREQ", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EDESTADDRREQ", 
+      "qualified_name": "errno.EDESTADDRREQ", 
+      "representation": "109", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EDOM", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EDOM", 
+      "qualified_name": "errno.EDOM", 
+      "representation": "33", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EDQUOT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EDQUOT", 
+      "qualified_name": "errno.EDQUOT", 
+      "representation": "10069", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EEXIST", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EEXIST", 
+      "qualified_name": "errno.EEXIST", 
+      "representation": "17", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EFAULT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EFAULT", 
+      "qualified_name": "errno.EFAULT", 
+      "representation": "14", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EFBIG", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EFBIG", 
+      "qualified_name": "errno.EFBIG", 
+      "representation": "27", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EHOSTDOWN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EHOSTDOWN", 
+      "qualified_name": "errno.EHOSTDOWN", 
+      "representation": "10064", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EHOSTUNREACH", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EHOSTUNREACH", 
+      "qualified_name": "errno.EHOSTUNREACH", 
+      "representation": "110", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EIDRM", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EIDRM", 
+      "qualified_name": "errno.EIDRM", 
+      "representation": "111", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EILSEQ", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EILSEQ", 
+      "qualified_name": "errno.EILSEQ", 
+      "representation": "42", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EINPROGRESS", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EINPROGRESS", 
+      "qualified_name": "errno.EINPROGRESS", 
+      "representation": "112", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EINTR", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EINTR", 
+      "qualified_name": "errno.EINTR", 
+      "representation": "4", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EINVAL", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EINVAL", 
+      "qualified_name": "errno.EINVAL", 
+      "representation": "22", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EIO", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EIO", 
+      "qualified_name": "errno.EIO", 
+      "representation": "5", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EISCONN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EISCONN", 
+      "qualified_name": "errno.EISCONN", 
+      "representation": "113", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EISDIR", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EISDIR", 
+      "qualified_name": "errno.EISDIR", 
+      "representation": "21", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ELOOP", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ELOOP", 
+      "qualified_name": "errno.ELOOP", 
+      "representation": "114", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EMFILE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EMFILE", 
+      "qualified_name": "errno.EMFILE", 
+      "representation": "24", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EMLINK", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EMLINK", 
+      "qualified_name": "errno.EMLINK", 
+      "representation": "31", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EMSGSIZE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EMSGSIZE", 
+      "qualified_name": "errno.EMSGSIZE", 
+      "representation": "115", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENAMETOOLONG", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENAMETOOLONG", 
+      "qualified_name": "errno.ENAMETOOLONG", 
+      "representation": "38", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENETDOWN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENETDOWN", 
+      "qualified_name": "errno.ENETDOWN", 
+      "representation": "116", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENETRESET", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENETRESET", 
+      "qualified_name": "errno.ENETRESET", 
+      "representation": "117", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENETUNREACH", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENETUNREACH", 
+      "qualified_name": "errno.ENETUNREACH", 
+      "representation": "118", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENFILE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENFILE", 
+      "qualified_name": "errno.ENFILE", 
+      "representation": "23", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOBUFS", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOBUFS", 
+      "qualified_name": "errno.ENOBUFS", 
+      "representation": "119", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENODATA", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENODATA", 
+      "qualified_name": "errno.ENODATA", 
+      "representation": "120", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENODEV", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENODEV", 
+      "qualified_name": "errno.ENODEV", 
+      "representation": "19", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOENT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOENT", 
+      "qualified_name": "errno.ENOENT", 
+      "representation": "2", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOEXEC", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOEXEC", 
+      "qualified_name": "errno.ENOEXEC", 
+      "representation": "8", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOLCK", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOLCK", 
+      "qualified_name": "errno.ENOLCK", 
+      "representation": "39", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOLINK", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOLINK", 
+      "qualified_name": "errno.ENOLINK", 
+      "representation": "121", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOMEM", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOMEM", 
+      "qualified_name": "errno.ENOMEM", 
+      "representation": "12", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOMSG", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOMSG", 
+      "qualified_name": "errno.ENOMSG", 
+      "representation": "122", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOPROTOOPT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOPROTOOPT", 
+      "qualified_name": "errno.ENOPROTOOPT", 
+      "representation": "123", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOSPC", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOSPC", 
+      "qualified_name": "errno.ENOSPC", 
+      "representation": "28", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOSR", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOSR", 
+      "qualified_name": "errno.ENOSR", 
+      "representation": "124", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOSTR", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOSTR", 
+      "qualified_name": "errno.ENOSTR", 
+      "representation": "125", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOSYS", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOSYS", 
+      "qualified_name": "errno.ENOSYS", 
+      "representation": "40", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOTCONN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOTCONN", 
+      "qualified_name": "errno.ENOTCONN", 
+      "representation": "126", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOTDIR", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOTDIR", 
+      "qualified_name": "errno.ENOTDIR", 
+      "representation": "20", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOTEMPTY", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOTEMPTY", 
+      "qualified_name": "errno.ENOTEMPTY", 
+      "representation": "41", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOTSOCK", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOTSOCK", 
+      "qualified_name": "errno.ENOTSOCK", 
+      "representation": "128", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOTSUP", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOTSUP", 
+      "qualified_name": "errno.ENOTSUP", 
+      "representation": "129", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENOTTY", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENOTTY", 
+      "qualified_name": "errno.ENOTTY", 
+      "representation": "25", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ENXIO", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ENXIO", 
+      "qualified_name": "errno.ENXIO", 
+      "representation": "6", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EOPNOTSUPP", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EOPNOTSUPP", 
+      "qualified_name": "errno.EOPNOTSUPP", 
+      "representation": "130", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EOVERFLOW", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EOVERFLOW", 
+      "qualified_name": "errno.EOVERFLOW", 
+      "representation": "132", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EPERM", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EPERM", 
+      "qualified_name": "errno.EPERM", 
+      "representation": "1", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EPFNOSUPPORT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EPFNOSUPPORT", 
+      "qualified_name": "errno.EPFNOSUPPORT", 
+      "representation": "10046", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EPIPE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EPIPE", 
+      "qualified_name": "errno.EPIPE", 
+      "representation": "32", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EPROTO", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EPROTO", 
+      "qualified_name": "errno.EPROTO", 
+      "representation": "134", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EPROTONOSUPPORT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EPROTONOSUPPORT", 
+      "qualified_name": "errno.EPROTONOSUPPORT", 
+      "representation": "135", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EPROTOTYPE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EPROTOTYPE", 
+      "qualified_name": "errno.EPROTOTYPE", 
+      "representation": "136", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ERANGE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ERANGE", 
+      "qualified_name": "errno.ERANGE", 
+      "representation": "34", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EREMOTE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EREMOTE", 
+      "qualified_name": "errno.EREMOTE", 
+      "representation": "10071", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EROFS", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EROFS", 
+      "qualified_name": "errno.EROFS", 
+      "representation": "30", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ESHUTDOWN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ESHUTDOWN", 
+      "qualified_name": "errno.ESHUTDOWN", 
+      "representation": "10058", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ESOCKTNOSUPPORT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ESOCKTNOSUPPORT", 
+      "qualified_name": "errno.ESOCKTNOSUPPORT", 
+      "representation": "10044", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ESPIPE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ESPIPE", 
+      "qualified_name": "errno.ESPIPE", 
+      "representation": "29", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ESRCH", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ESRCH", 
+      "qualified_name": "errno.ESRCH", 
+      "representation": "3", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ESTALE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ESTALE", 
+      "qualified_name": "errno.ESTALE", 
+      "representation": "10070", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ETIME", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ETIME", 
+      "qualified_name": "errno.ETIME", 
+      "representation": "137", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ETIMEDOUT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ETIMEDOUT", 
+      "qualified_name": "errno.ETIMEDOUT", 
+      "representation": "138", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ETOOMANYREFS", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ETOOMANYREFS", 
+      "qualified_name": "errno.ETOOMANYREFS", 
+      "representation": "10059", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.ETXTBSY", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "ETXTBSY", 
+      "qualified_name": "errno.ETXTBSY", 
+      "representation": "139", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EUSERS", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EUSERS", 
+      "qualified_name": "errno.EUSERS", 
+      "representation": "10068", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EWOULDBLOCK", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EWOULDBLOCK", 
+      "qualified_name": "errno.EWOULDBLOCK", 
+      "representation": "140", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.EXDEV", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "EXDEV", 
+      "qualified_name": "errno.EXDEV", 
+      "representation": "18", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSABASEERR", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSABASEERR", 
+      "qualified_name": "errno.WSABASEERR", 
+      "representation": "10000", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEACCES", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEACCES", 
+      "qualified_name": "errno.WSAEACCES", 
+      "representation": "10013", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEADDRINUSE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEADDRINUSE", 
+      "qualified_name": "errno.WSAEADDRINUSE", 
+      "representation": "10048", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEADDRNOTAVAIL", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEADDRNOTAVAIL", 
+      "qualified_name": "errno.WSAEADDRNOTAVAIL", 
+      "representation": "10049", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEAFNOSUPPORT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEAFNOSUPPORT", 
+      "qualified_name": "errno.WSAEAFNOSUPPORT", 
+      "representation": "10047", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEALREADY", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEALREADY", 
+      "qualified_name": "errno.WSAEALREADY", 
+      "representation": "10037", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEBADF", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEBADF", 
+      "qualified_name": "errno.WSAEBADF", 
+      "representation": "10009", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAECONNABORTED", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAECONNABORTED", 
+      "qualified_name": "errno.WSAECONNABORTED", 
+      "representation": "10053", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAECONNREFUSED", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAECONNREFUSED", 
+      "qualified_name": "errno.WSAECONNREFUSED", 
+      "representation": "10061", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAECONNRESET", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAECONNRESET", 
+      "qualified_name": "errno.WSAECONNRESET", 
+      "representation": "10054", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEDESTADDRREQ", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEDESTADDRREQ", 
+      "qualified_name": "errno.WSAEDESTADDRREQ", 
+      "representation": "10039", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEDISCON", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEDISCON", 
+      "qualified_name": "errno.WSAEDISCON", 
+      "representation": "10101", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEDQUOT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEDQUOT", 
+      "qualified_name": "errno.WSAEDQUOT", 
+      "representation": "10069", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEFAULT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEFAULT", 
+      "qualified_name": "errno.WSAEFAULT", 
+      "representation": "10014", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEHOSTDOWN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEHOSTDOWN", 
+      "qualified_name": "errno.WSAEHOSTDOWN", 
+      "representation": "10064", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEHOSTUNREACH", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEHOSTUNREACH", 
+      "qualified_name": "errno.WSAEHOSTUNREACH", 
+      "representation": "10065", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEINPROGRESS", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEINPROGRESS", 
+      "qualified_name": "errno.WSAEINPROGRESS", 
+      "representation": "10036", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEINTR", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEINTR", 
+      "qualified_name": "errno.WSAEINTR", 
+      "representation": "10004", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEINVAL", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEINVAL", 
+      "qualified_name": "errno.WSAEINVAL", 
+      "representation": "10022", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEISCONN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEISCONN", 
+      "qualified_name": "errno.WSAEISCONN", 
+      "representation": "10056", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAELOOP", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAELOOP", 
+      "qualified_name": "errno.WSAELOOP", 
+      "representation": "10062", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEMFILE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEMFILE", 
+      "qualified_name": "errno.WSAEMFILE", 
+      "representation": "10024", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEMSGSIZE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEMSGSIZE", 
+      "qualified_name": "errno.WSAEMSGSIZE", 
+      "representation": "10040", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAENAMETOOLONG", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAENAMETOOLONG", 
+      "qualified_name": "errno.WSAENAMETOOLONG", 
+      "representation": "10063", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAENETDOWN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAENETDOWN", 
+      "qualified_name": "errno.WSAENETDOWN", 
+      "representation": "10050", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAENETRESET", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAENETRESET", 
+      "qualified_name": "errno.WSAENETRESET", 
+      "representation": "10052", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAENETUNREACH", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAENETUNREACH", 
+      "qualified_name": "errno.WSAENETUNREACH", 
+      "representation": "10051", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAENOBUFS", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAENOBUFS", 
+      "qualified_name": "errno.WSAENOBUFS", 
+      "representation": "10055", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAENOPROTOOPT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAENOPROTOOPT", 
+      "qualified_name": "errno.WSAENOPROTOOPT", 
+      "representation": "10042", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAENOTCONN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAENOTCONN", 
+      "qualified_name": "errno.WSAENOTCONN", 
+      "representation": "10057", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAENOTEMPTY", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAENOTEMPTY", 
+      "qualified_name": "errno.WSAENOTEMPTY", 
+      "representation": "10066", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAENOTSOCK", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAENOTSOCK", 
+      "qualified_name": "errno.WSAENOTSOCK", 
+      "representation": "10038", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEOPNOTSUPP", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEOPNOTSUPP", 
+      "qualified_name": "errno.WSAEOPNOTSUPP", 
+      "representation": "10045", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEPFNOSUPPORT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEPFNOSUPPORT", 
+      "qualified_name": "errno.WSAEPFNOSUPPORT", 
+      "representation": "10046", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEPROCLIM", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEPROCLIM", 
+      "qualified_name": "errno.WSAEPROCLIM", 
+      "representation": "10067", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEPROTONOSUPPORT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEPROTONOSUPPORT", 
+      "qualified_name": "errno.WSAEPROTONOSUPPORT", 
+      "representation": "10043", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEPROTOTYPE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEPROTOTYPE", 
+      "qualified_name": "errno.WSAEPROTOTYPE", 
+      "representation": "10041", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEREMOTE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEREMOTE", 
+      "qualified_name": "errno.WSAEREMOTE", 
+      "representation": "10071", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAESHUTDOWN", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAESHUTDOWN", 
+      "qualified_name": "errno.WSAESHUTDOWN", 
+      "representation": "10058", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAESOCKTNOSUPPORT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAESOCKTNOSUPPORT", 
+      "qualified_name": "errno.WSAESOCKTNOSUPPORT", 
+      "representation": "10044", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAESTALE", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAESTALE", 
+      "qualified_name": "errno.WSAESTALE", 
+      "representation": "10070", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAETIMEDOUT", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAETIMEDOUT", 
+      "qualified_name": "errno.WSAETIMEDOUT", 
+      "representation": "10060", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAETOOMANYREFS", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAETOOMANYREFS", 
+      "qualified_name": "errno.WSAETOOMANYREFS", 
+      "representation": "10059", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEUSERS", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEUSERS", 
+      "qualified_name": "errno.WSAEUSERS", 
+      "representation": "10068", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAEWOULDBLOCK", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAEWOULDBLOCK", 
+      "qualified_name": "errno.WSAEWOULDBLOCK", 
+      "representation": "10035", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSANOTINITIALISED", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSANOTINITIALISED", 
+      "qualified_name": "errno.WSANOTINITIALISED", 
+      "representation": "10093", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSASYSNOTREADY", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSASYSNOTREADY", 
+      "qualified_name": "errno.WSASYSNOTREADY", 
+      "representation": "10091", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "errno.WSAVERNOTSUPPORTED", 
+      "kind": "constant", 
+      "module": "errno", 
+      "name": "WSAVERNOTSUPPORTED", 
+      "qualified_name": "errno.WSAVERNOTSUPPORTED", 
+      "representation": "10092", 
+      "signature": "", 
+      "source": {
+        "module": "errno", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "errno runtime API", 
+  "unknowns": []
+}

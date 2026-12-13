@@ -1,0 +1,2202 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "0cca7c34fe3849764a98de438cb94f3a496d890c", 
+  "attribute_accesses": [
+    {
+      "attribute": "__name__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__class__.__name__", 
+      "line_number": 19, 
+      "scope": "VARIANT_BOOL.__repr__"
+    }, 
+    {
+      "attribute": "__class__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__class__", 
+      "line_number": 19, 
+      "scope": "VARIANT_BOOL.__repr__"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.value", 
+      "line_number": 19, 
+      "scope": "VARIANT_BOOL.__repr__"
+    }
+  ], 
+  "bytecode_size_bytes": 5929, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "wintypes", 
+      "target_name": "sizeof"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "wintypes", 
+      "target_name": "sizeof"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "wintypes", 
+      "target_name": "sizeof"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "wintypes", 
+      "target_name": "sizeof"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "VARIANT_BOOL.__repr__", 
+      "value_expression": "BinOp(left=Str(s='%s(%r)'), op=Mod(), right=Tuple(elts=[Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__class__', ctx=Load()), attr='__name__', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='value', ctx=Load())], ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "wintypes", 
+      "test": "Compare(left=Call(func=Name(id='sizeof', ctx=Load()), args=[Name(id='c_long', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Call(func=Name(id='sizeof', ctx=Load()), args=[Name(id='c_void_p', ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 35, 
+      "scope": "wintypes", 
+      "test": "Compare(left=Call(func=Name(id='sizeof', ctx=Load()), args=[Name(id='c_longlong', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Call(func=Name(id='sizeof', ctx=Load()), args=[Name(id='c_void_p', ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 112, 
+      "scope": "RGB", 
+      "value_expression": "BinOp(left=BinOp(left=Name(id='red', ctx=Load()), op=Add(), right=BinOp(left=Name(id='green', ctx=Load()), op=LShift(), right=Num(n=8))), op=Add(), right=BinOp(left=Name(id='blue', ctx=Load()), op=LShift(), right=Num(n=16)))"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_mmshnr', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\ed5c70a6ebac_wintypes.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 4589, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 5929, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:24:46 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:24:46 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "wintypes", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "c_byte", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "c_ushort", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "c_ulong", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "c_wchar", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "c_uint", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "c_int", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "c_double", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "c_float", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "BYTE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "c_long", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "VARIANT_BOOL.__repr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "VARIANT_BOOL.__repr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "c_ulong", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "c_long", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "c_ushort", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "c_short", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "c_longlong", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "c_ulonglong", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "c_wchar_p", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "c_wchar_p", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "c_char_p", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "c_void_p", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "sizeof", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "c_long", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "sizeof", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "c_void_p", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "c_ulong", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "c_long", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "sizeof", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "c_longlong", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "sizeof", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "c_void_p", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "c_ulonglong", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "c_longlong", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "WORD", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "WORD", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "DWORD", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "DWORD", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "DWORD", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "DWORD", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "c_void_p", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 60, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 61, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 63, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 66, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 68, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 69, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 71, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 72, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 73, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 74, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 75, 
+      "name": "HANDLE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 78, 
+      "name": "c_long", 
+      "scope": "RECT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 79, 
+      "name": "c_long", 
+      "scope": "RECT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 80, 
+      "name": "c_long", 
+      "scope": "RECT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 81, 
+      "name": "c_long", 
+      "scope": "RECT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 84, 
+      "name": "RECT", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 87, 
+      "name": "c_short", 
+      "scope": "_SMALL_RECT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 88, 
+      "name": "c_short", 
+      "scope": "_SMALL_RECT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 89, 
+      "name": "c_short", 
+      "scope": "_SMALL_RECT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 90, 
+      "name": "c_short", 
+      "scope": "_SMALL_RECT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 93, 
+      "name": "_SMALL_RECT", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 96, 
+      "name": "c_short", 
+      "scope": "_COORD"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 96, 
+      "name": "c_short", 
+      "scope": "_COORD"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 100, 
+      "name": "c_long", 
+      "scope": "POINT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 100, 
+      "name": "c_long", 
+      "scope": "POINT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 103, 
+      "name": "POINT", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 106, 
+      "name": "c_long", 
+      "scope": "SIZE"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 106, 
+      "name": "c_long", 
+      "scope": "SIZE"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 109, 
+      "name": "SIZE", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 112, 
+      "name": "red", 
+      "scope": "RGB"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 112, 
+      "name": "green", 
+      "scope": "RGB"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 112, 
+      "name": "blue", 
+      "scope": "RGB"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 116, 
+      "name": "DWORD", 
+      "scope": "FILETIME"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 116, 
+      "name": "DWORD", 
+      "scope": "FILETIME"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 119, 
+      "name": "FILETIME", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 122, 
+      "name": "HWND", 
+      "scope": "MSG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 123, 
+      "name": "c_uint", 
+      "scope": "MSG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 124, 
+      "name": "WPARAM", 
+      "scope": "MSG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 125, 
+      "name": "LPARAM", 
+      "scope": "MSG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 126, 
+      "name": "DWORD", 
+      "scope": "MSG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 127, 
+      "name": "POINT", 
+      "scope": "MSG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 130, 
+      "name": "MSG", 
+      "scope": "wintypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 134, 
+      "name": "DWORD", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 135, 
+      "name": "FILETIME", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 136, 
+      "name": "FILETIME", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 137, 
+      "name": "FILETIME", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 138, 
+      "name": "DWORD", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 139, 
+      "name": "DWORD", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 140, 
+      "name": "DWORD", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 141, 
+      "name": "DWORD", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 142, 
+      "name": "c_char", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 142, 
+      "name": "MAX_PATH", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 143, 
+      "name": "c_char", 
+      "scope": "WIN32_FIND_DATAA"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 147, 
+      "name": "DWORD", 
+      "scope": "WIN32_FIND_DATAW"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 148, 
+      "name": "FILETIME", 
+      "scope": "WIN32_FIND_DATAW"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 149, 
+      "name": "FILETIME", 
+      "scope": "WIN32_FIND_DATAW"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 150, 
+      "name": "FILETIME", 
+      "scope": "WIN32_FIND_DATAW"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 151, 
+      "name": "DWORD", 
+      "scope": "WIN32_FIND_DATAW"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 152, 
+      "name": "DWORD", 
+      "scope": "WIN32_FIND_DATAW"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 153, 
+      "name": "DWORD", 
+      "scope": "WIN32_FIND_DATAW"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 154, 
+      "name": "DWORD", 
+      "scope": "WIN32_FIND_DATAW"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 155, 
+      "name": "c_wchar", 
+      "scope": "WIN32_FIND_DATAW"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 155, 
+      "name": "MAX_PATH", 
+      "scope": "WIN32_FIND_DATAW"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 156, 
+      "name": "c_wchar", 
+      "scope": "WIN32_FIND_DATAW"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "wintypes", 
+      "target_name": "ctypes"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_SimpleCData"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "wintypes", 
+      "target_name": "ctypes"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "wintypes.VARIANT_BOOL", 
+      "target_name": "_SimpleCData"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 77, 
+      "relation_type": "INHERITS", 
+      "source_name": "wintypes.RECT", 
+      "target_name": "Structure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 86, 
+      "relation_type": "INHERITS", 
+      "source_name": "wintypes._SMALL_RECT", 
+      "target_name": "Structure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 95, 
+      "relation_type": "INHERITS", 
+      "source_name": "wintypes._COORD", 
+      "target_name": "Structure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 99, 
+      "relation_type": "INHERITS", 
+      "source_name": "wintypes.POINT", 
+      "target_name": "Structure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 105, 
+      "relation_type": "INHERITS", 
+      "source_name": "wintypes.SIZE", 
+      "target_name": "Structure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 115, 
+      "relation_type": "INHERITS", 
+      "source_name": "wintypes.FILETIME", 
+      "target_name": "Structure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 121, 
+      "relation_type": "INHERITS", 
+      "source_name": "wintypes.MSG", 
+      "target_name": "Structure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 133, 
+      "relation_type": "INHERITS", 
+      "source_name": "wintypes.WIN32_FIND_DATAA", 
+      "target_name": "Structure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 146, 
+      "relation_type": "INHERITS", 
+      "source_name": "wintypes.WIN32_FIND_DATAW", 
+      "target_name": "Structure"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3c8215c9d697711d0d4eba414f52375d5824e2ec", 
+  "size_bytes": 4589, 
+  "source_path": "scripts/common/Lib/ctypes/wintypes.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BYTE|assignment", 
+      "kind": "assignment", 
+      "line": 3, 
+      "name": "BYTE", 
+      "qualified_name": "BYTE", 
+      "value_expression": "Name(id='c_byte', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WORD|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "WORD", 
+      "qualified_name": "WORD", 
+      "value_expression": "Name(id='c_ushort', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DWORD|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "DWORD", 
+      "qualified_name": "DWORD", 
+      "value_expression": "Name(id='c_ulong', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WCHAR|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "WCHAR", 
+      "qualified_name": "WCHAR", 
+      "value_expression": "Name(id='c_wchar', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UINT|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "UINT", 
+      "qualified_name": "UINT", 
+      "value_expression": "Name(id='c_uint', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "INT|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "INT", 
+      "qualified_name": "INT", 
+      "value_expression": "Name(id='c_int', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DOUBLE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "DOUBLE", 
+      "qualified_name": "DOUBLE", 
+      "value_expression": "Name(id='c_double', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLOAT|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "FLOAT", 
+      "qualified_name": "FLOAT", 
+      "value_expression": "Name(id='c_float', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BOOLEAN|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "BOOLEAN", 
+      "qualified_name": "BOOLEAN", 
+      "value_expression": "Name(id='BYTE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BOOL|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "BOOL", 
+      "qualified_name": "BOOL", 
+      "value_expression": "Name(id='c_long', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_SimpleCData', ctx=Load())"
+      ], 
+      "bases": [
+        "_SimpleCData"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VARIANT_BOOL|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "VARIANT_BOOL", 
+      "qualified_name": "VARIANT_BOOL", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VARIANT_BOOL._type_|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "_type_", 
+      "qualified_name": "VARIANT_BOOL._type_", 
+      "value_expression": "Str(s='v')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VARIANT_BOOL.__repr__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "__repr__", 
+      "qualified_name": "VARIANT_BOOL.__repr__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ULONG|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "ULONG", 
+      "qualified_name": "ULONG", 
+      "value_expression": "Name(id='c_ulong', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LONG|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "LONG", 
+      "qualified_name": "LONG", 
+      "value_expression": "Name(id='c_long', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USHORT|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "USHORT", 
+      "qualified_name": "USHORT", 
+      "value_expression": "Name(id='c_ushort', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SHORT|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "SHORT", 
+      "qualified_name": "SHORT", 
+      "value_expression": "Name(id='c_short', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_LARGE_INTEGER|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "_LARGE_INTEGER", 
+      "qualified_name": "_LARGE_INTEGER", 
+      "value_expression": "Name(id='c_longlong', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LARGE_INTEGER|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "LARGE_INTEGER", 
+      "qualified_name": "LARGE_INTEGER", 
+      "value_expression": "Name(id='c_longlong', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_ULARGE_INTEGER|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "_ULARGE_INTEGER", 
+      "qualified_name": "_ULARGE_INTEGER", 
+      "value_expression": "Name(id='c_ulonglong', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ULARGE_INTEGER|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "ULARGE_INTEGER", 
+      "qualified_name": "ULARGE_INTEGER", 
+      "value_expression": "Name(id='c_ulonglong', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LPCOLESTR|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "LPCOLESTR", 
+      "qualified_name": "LPCOLESTR", 
+      "value_expression": "Name(id='c_wchar_p', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LPOLESTR|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "LPOLESTR", 
+      "qualified_name": "LPOLESTR", 
+      "value_expression": "Name(id='c_wchar_p', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OLESTR|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "OLESTR", 
+      "qualified_name": "OLESTR", 
+      "value_expression": "Name(id='c_wchar_p', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LPCWSTR|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "LPCWSTR", 
+      "qualified_name": "LPCWSTR", 
+      "value_expression": "Name(id='c_wchar_p', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LPWSTR|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "LPWSTR", 
+      "qualified_name": "LPWSTR", 
+      "value_expression": "Name(id='c_wchar_p', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LPCSTR|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "LPCSTR", 
+      "qualified_name": "LPCSTR", 
+      "value_expression": "Name(id='c_char_p', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LPSTR|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "LPSTR", 
+      "qualified_name": "LPSTR", 
+      "value_expression": "Name(id='c_char_p', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LPCVOID|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "LPCVOID", 
+      "qualified_name": "LPCVOID", 
+      "value_expression": "Name(id='c_void_p', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LPVOID|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "LPVOID", 
+      "qualified_name": "LPVOID", 
+      "value_expression": "Name(id='c_void_p', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WPARAM|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "WPARAM", 
+      "qualified_name": "WPARAM", 
+      "value_expression": "Name(id='c_ulong', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LPARAM|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "LPARAM", 
+      "qualified_name": "LPARAM", 
+      "value_expression": "Name(id='c_long', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WPARAM|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "WPARAM", 
+      "qualified_name": "WPARAM", 
+      "value_expression": "Name(id='c_ulonglong', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LPARAM|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "LPARAM", 
+      "qualified_name": "LPARAM", 
+      "value_expression": "Name(id='c_longlong', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ATOM|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "ATOM", 
+      "qualified_name": "ATOM", 
+      "value_expression": "Name(id='WORD', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LANGID|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "LANGID", 
+      "qualified_name": "LANGID", 
+      "value_expression": "Name(id='WORD', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLORREF|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "COLORREF", 
+      "qualified_name": "COLORREF", 
+      "value_expression": "Name(id='DWORD', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LGRPID|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "LGRPID", 
+      "qualified_name": "LGRPID", 
+      "value_expression": "Name(id='DWORD', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LCTYPE|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "LCTYPE", 
+      "qualified_name": "LCTYPE", 
+      "value_expression": "Name(id='DWORD', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LCID|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "LCID", 
+      "qualified_name": "LCID", 
+      "value_expression": "Name(id='DWORD', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HANDLE|assignment", 
+      "kind": "assignment", 
+      "line": 44, 
+      "name": "HANDLE", 
+      "qualified_name": "HANDLE", 
+      "value_expression": "Name(id='c_void_p', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HACCEL|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "HACCEL", 
+      "qualified_name": "HACCEL", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HBITMAP|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "HBITMAP", 
+      "qualified_name": "HBITMAP", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HBRUSH|assignment", 
+      "kind": "assignment", 
+      "line": 47, 
+      "name": "HBRUSH", 
+      "qualified_name": "HBRUSH", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HCOLORSPACE|assignment", 
+      "kind": "assignment", 
+      "line": 48, 
+      "name": "HCOLORSPACE", 
+      "qualified_name": "HCOLORSPACE", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HDC|assignment", 
+      "kind": "assignment", 
+      "line": 49, 
+      "name": "HDC", 
+      "qualified_name": "HDC", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HDESK|assignment", 
+      "kind": "assignment", 
+      "line": 50, 
+      "name": "HDESK", 
+      "qualified_name": "HDESK", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HDWP|assignment", 
+      "kind": "assignment", 
+      "line": 51, 
+      "name": "HDWP", 
+      "qualified_name": "HDWP", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HENHMETAFILE|assignment", 
+      "kind": "assignment", 
+      "line": 52, 
+      "name": "HENHMETAFILE", 
+      "qualified_name": "HENHMETAFILE", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HFONT|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "HFONT", 
+      "qualified_name": "HFONT", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HGDIOBJ|assignment", 
+      "kind": "assignment", 
+      "line": 54, 
+      "name": "HGDIOBJ", 
+      "qualified_name": "HGDIOBJ", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HGLOBAL|assignment", 
+      "kind": "assignment", 
+      "line": 55, 
+      "name": "HGLOBAL", 
+      "qualified_name": "HGLOBAL", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HHOOK|assignment", 
+      "kind": "assignment", 
+      "line": 56, 
+      "name": "HHOOK", 
+      "qualified_name": "HHOOK", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HICON|assignment", 
+      "kind": "assignment", 
+      "line": 57, 
+      "name": "HICON", 
+      "qualified_name": "HICON", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HINSTANCE|assignment", 
+      "kind": "assignment", 
+      "line": 58, 
+      "name": "HINSTANCE", 
+      "qualified_name": "HINSTANCE", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HKEY|assignment", 
+      "kind": "assignment", 
+      "line": 59, 
+      "name": "HKEY", 
+      "qualified_name": "HKEY", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HKL|assignment", 
+      "kind": "assignment", 
+      "line": 60, 
+      "name": "HKL", 
+      "qualified_name": "HKL", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HLOCAL|assignment", 
+      "kind": "assignment", 
+      "line": 61, 
+      "name": "HLOCAL", 
+      "qualified_name": "HLOCAL", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HMENU|assignment", 
+      "kind": "assignment", 
+      "line": 62, 
+      "name": "HMENU", 
+      "qualified_name": "HMENU", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HMETAFILE|assignment", 
+      "kind": "assignment", 
+      "line": 63, 
+      "name": "HMETAFILE", 
+      "qualified_name": "HMETAFILE", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HMODULE|assignment", 
+      "kind": "assignment", 
+      "line": 64, 
+      "name": "HMODULE", 
+      "qualified_name": "HMODULE", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HMONITOR|assignment", 
+      "kind": "assignment", 
+      "line": 65, 
+      "name": "HMONITOR", 
+      "qualified_name": "HMONITOR", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HPALETTE|assignment", 
+      "kind": "assignment", 
+      "line": 66, 
+      "name": "HPALETTE", 
+      "qualified_name": "HPALETTE", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HPEN|assignment", 
+      "kind": "assignment", 
+      "line": 67, 
+      "name": "HPEN", 
+      "qualified_name": "HPEN", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HRGN|assignment", 
+      "kind": "assignment", 
+      "line": 68, 
+      "name": "HRGN", 
+      "qualified_name": "HRGN", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HRSRC|assignment", 
+      "kind": "assignment", 
+      "line": 69, 
+      "name": "HRSRC", 
+      "qualified_name": "HRSRC", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HSTR|assignment", 
+      "kind": "assignment", 
+      "line": 70, 
+      "name": "HSTR", 
+      "qualified_name": "HSTR", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HTASK|assignment", 
+      "kind": "assignment", 
+      "line": 71, 
+      "name": "HTASK", 
+      "qualified_name": "HTASK", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HWINSTA|assignment", 
+      "kind": "assignment", 
+      "line": 72, 
+      "name": "HWINSTA", 
+      "qualified_name": "HWINSTA", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HWND|assignment", 
+      "kind": "assignment", 
+      "line": 73, 
+      "name": "HWND", 
+      "qualified_name": "HWND", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SC_HANDLE|assignment", 
+      "kind": "assignment", 
+      "line": 74, 
+      "name": "SC_HANDLE", 
+      "qualified_name": "SC_HANDLE", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SERVICE_STATUS_HANDLE|assignment", 
+      "kind": "assignment", 
+      "line": 75, 
+      "name": "SERVICE_STATUS_HANDLE", 
+      "qualified_name": "SERVICE_STATUS_HANDLE", 
+      "value_expression": "Name(id='HANDLE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RECT|class", 
+      "kind": "class", 
+      "line": 77, 
+      "name": "RECT", 
+      "qualified_name": "RECT", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RECT._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 78, 
+      "name": "_fields_", 
+      "qualified_name": "RECT._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='left'), Name(id='c_long', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='top'), Name(id='c_long', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='right'), Name(id='c_long', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='bottom'), Name(id='c_long', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "tagRECT|assignment", 
+      "kind": "assignment", 
+      "line": 84, 
+      "name": "tagRECT", 
+      "qualified_name": "tagRECT", 
+      "value_expression": "Name(id='RECT', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_RECTL|assignment", 
+      "kind": "assignment", 
+      "line": 84, 
+      "name": "_RECTL", 
+      "qualified_name": "_RECTL", 
+      "value_expression": "Name(id='RECT', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RECTL|assignment", 
+      "kind": "assignment", 
+      "line": 84, 
+      "name": "RECTL", 
+      "qualified_name": "RECTL", 
+      "value_expression": "Name(id='RECT', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_SMALL_RECT|class", 
+      "kind": "class", 
+      "line": 86, 
+      "name": "_SMALL_RECT", 
+      "qualified_name": "_SMALL_RECT", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_SMALL_RECT._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 87, 
+      "name": "_fields_", 
+      "qualified_name": "_SMALL_RECT._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='Left'), Name(id='c_short', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='Top'), Name(id='c_short', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='Right'), Name(id='c_short', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='Bottom'), Name(id='c_short', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SMALL_RECT|assignment", 
+      "kind": "assignment", 
+      "line": 93, 
+      "name": "SMALL_RECT", 
+      "qualified_name": "SMALL_RECT", 
+      "value_expression": "Name(id='_SMALL_RECT', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_COORD|class", 
+      "kind": "class", 
+      "line": 95, 
+      "name": "_COORD", 
+      "qualified_name": "_COORD", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_COORD._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 96, 
+      "name": "_fields_", 
+      "qualified_name": "_COORD._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='X'), Name(id='c_short', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='Y'), Name(id='c_short', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POINT|class", 
+      "kind": "class", 
+      "line": 99, 
+      "name": "POINT", 
+      "qualified_name": "POINT", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POINT._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 100, 
+      "name": "_fields_", 
+      "qualified_name": "POINT._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='x'), Name(id='c_long', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='y'), Name(id='c_long', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "tagPOINT|assignment", 
+      "kind": "assignment", 
+      "line": 103, 
+      "name": "tagPOINT", 
+      "qualified_name": "tagPOINT", 
+      "value_expression": "Name(id='POINT', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_POINTL|assignment", 
+      "kind": "assignment", 
+      "line": 103, 
+      "name": "_POINTL", 
+      "qualified_name": "_POINTL", 
+      "value_expression": "Name(id='POINT', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POINTL|assignment", 
+      "kind": "assignment", 
+      "line": 103, 
+      "name": "POINTL", 
+      "qualified_name": "POINTL", 
+      "value_expression": "Name(id='POINT', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SIZE|class", 
+      "kind": "class", 
+      "line": 105, 
+      "name": "SIZE", 
+      "qualified_name": "SIZE", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SIZE._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 106, 
+      "name": "_fields_", 
+      "qualified_name": "SIZE._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='cx'), Name(id='c_long', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='cy'), Name(id='c_long', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "tagSIZE|assignment", 
+      "kind": "assignment", 
+      "line": 109, 
+      "name": "tagSIZE", 
+      "qualified_name": "tagSIZE", 
+      "value_expression": "Name(id='SIZE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SIZEL|assignment", 
+      "kind": "assignment", 
+      "line": 109, 
+      "name": "SIZEL", 
+      "qualified_name": "SIZEL", 
+      "value_expression": "Name(id='SIZE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "red", 
+        "green", 
+        "blue"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RGB|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 111, 
+      "name": "RGB", 
+      "qualified_name": "RGB", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FILETIME|class", 
+      "kind": "class", 
+      "line": 115, 
+      "name": "FILETIME", 
+      "qualified_name": "FILETIME", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FILETIME._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 116, 
+      "name": "_fields_", 
+      "qualified_name": "FILETIME._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='dwLowDateTime'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='dwHighDateTime'), Name(id='DWORD', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_FILETIME|assignment", 
+      "kind": "assignment", 
+      "line": 119, 
+      "name": "_FILETIME", 
+      "qualified_name": "_FILETIME", 
+      "value_expression": "Name(id='FILETIME', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MSG|class", 
+      "kind": "class", 
+      "line": 121, 
+      "name": "MSG", 
+      "qualified_name": "MSG", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MSG._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 122, 
+      "name": "_fields_", 
+      "qualified_name": "MSG._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='hWnd'), Name(id='HWND', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='message'), Name(id='c_uint', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='wParam'), Name(id='WPARAM', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='lParam'), Name(id='LPARAM', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='time'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='pt'), Name(id='POINT', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "tagMSG|assignment", 
+      "kind": "assignment", 
+      "line": 130, 
+      "name": "tagMSG", 
+      "qualified_name": "tagMSG", 
+      "value_expression": "Name(id='MSG', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MAX_PATH|assignment", 
+      "kind": "assignment", 
+      "line": 131, 
+      "name": "MAX_PATH", 
+      "qualified_name": "MAX_PATH", 
+      "value_expression": "Num(n=260)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WIN32_FIND_DATAA|class", 
+      "kind": "class", 
+      "line": 133, 
+      "name": "WIN32_FIND_DATAA", 
+      "qualified_name": "WIN32_FIND_DATAA", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WIN32_FIND_DATAA._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 134, 
+      "name": "_fields_", 
+      "qualified_name": "WIN32_FIND_DATAA._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='dwFileAttributes'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='ftCreationTime'), Name(id='FILETIME', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='ftLastAccessTime'), Name(id='FILETIME', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='ftLastWriteTime'), Name(id='FILETIME', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='nFileSizeHigh'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='nFileSizeLow'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='dwReserved0'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='dwReserved1'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='cFileName'), BinOp(left=Name(id='c_char', ctx=Load()), op=Mult(), right=Name(id='MAX_PATH', ctx=Load()))], ctx=Load()), Tuple(elts=[Str(s='cAlternateFileName'), BinOp(left=Name(id='c_char', ctx=Load()), op=Mult(), right=Num(n=14))], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WIN32_FIND_DATAW|class", 
+      "kind": "class", 
+      "line": 146, 
+      "name": "WIN32_FIND_DATAW", 
+      "qualified_name": "WIN32_FIND_DATAW", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WIN32_FIND_DATAW._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 147, 
+      "name": "_fields_", 
+      "qualified_name": "WIN32_FIND_DATAW._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='dwFileAttributes'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='ftCreationTime'), Name(id='FILETIME', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='ftLastAccessTime'), Name(id='FILETIME', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='ftLastWriteTime'), Name(id='FILETIME', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='nFileSizeHigh'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='nFileSizeLow'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='dwReserved0'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='dwReserved1'), Name(id='DWORD', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='cFileName'), BinOp(left=Name(id='c_wchar', ctx=Load()), op=Mult(), right=Name(id='MAX_PATH', ctx=Load()))], ctx=Load()), Tuple(elts=[Str(s='cAlternateFileName'), BinOp(left=Name(id='c_wchar', ctx=Load()), op=Mult(), right=Num(n=14))], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 159, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='ATOM'), Str(s='BOOL'), Str(s='BOOLEAN'), Str(s='BYTE'), Str(s='COLORREF'), Str(s='DOUBLE'), Str(s='DWORD'), Str(s='FILETIME'), Str(s='FLOAT'), Str(s='HACCEL'), Str(s='HANDLE'), Str(s='HBITMAP'), Str(s='HBRUSH'), Str(s='HCOLORSPACE'), Str(s='HDC'), Str(s='HDESK'), Str(s='HDWP'), Str(s='HENHMETAFILE'), Str(s='HFONT'), Str(s='HGDIOBJ'), Str(s='HGLOBAL'), Str(s='HHOOK'), Str(s='HICON'), Str(s='HINSTANCE'), Str(s='HKEY'), Str(s='HKL'), Str(s='HLOCAL'), Str(s='HMENU'), Str(s='HMETAFILE'), Str(s='HMODULE'), Str(s='HMONITOR'), Str(s='HPALETTE'), Str(s='HPEN'), Str(s='HRGN'), Str(s='HRSRC'), Str(s='HSTR'), Str(s='HTASK'), Str(s='HWINSTA'), Str(s='HWND'), Str(s='INT'), Str(s='LANGID'), Str(s='LARGE_INTEGER'), Str(s='LCID'), Str(s='LCTYPE'), Str(s='LGRPID'), Str(s='LONG'), Str(s='LPARAM'), Str(s='LPCOLESTR'), Str(s='LPCSTR'), Str(s='LPCVOID'), Str(s='LPCWSTR'), Str(s='LPOLESTR'), Str(s='LPSTR'), Str(s='LPVOID'), Str(s='LPWSTR'), Str(s='MAX_PATH'), Str(s='MSG'), Str(s='OLESTR'), Str(s='POINT'), Str(s='POINTL'), Str(s='RECT'), Str(s='RECTL'), Str(s='RGB'), Str(s='SC_HANDLE'), Str(s='SERVICE_STATUS_HANDLE'), Str(s='SHORT'), Str(s='SIZE'), Str(s='SIZEL'), Str(s='SMALL_RECT'), Str(s='UINT'), Str(s='ULARGE_INTEGER'), Str(s='ULONG'), Str(s='USHORT'), Str(s='VARIANT_BOOL'), Str(s='WCHAR'), Str(s='WIN32_FIND_DATAA'), Str(s='WIN32_FIND_DATAW'), Str(s='WORD'), Str(s='WPARAM'), Str(s='_COORD'), Str(s='_FILETIME'), Str(s='_LARGE_INTEGER'), Str(s='_POINTL'), Str(s='_RECTL'), Str(s='_SMALL_RECT'), Str(s='_ULARGE_INTEGER'), Str(s='tagMSG'), Str(s='tagPOINT'), Str(s='tagRECT'), Str(s", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

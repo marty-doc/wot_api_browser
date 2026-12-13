@@ -1,0 +1,246 @@
+{
+  "analyzed_source_sha1": "f1a469ef94ecc346becfb2851b7d1441ad3ce522", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 7, 
+      "scope": "MapboxPermissions"
+    }, 
+    {
+      "attribute": "isInPrimeTime", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__mapboxController.isInPrimeTime", 
+      "line_number": 10, 
+      "scope": "MapboxPermissions.canCreateSquad"
+    }, 
+    {
+      "attribute": "__mapboxController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__mapboxController", 
+      "line_number": 10, 
+      "scope": "MapboxPermissions.canCreateSquad"
+    }, 
+    {
+      "attribute": "canCreateSquad", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().canCreateSquad", 
+      "line_number": 11, 
+      "scope": "MapboxPermissions.canCreateSquad"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MapboxPermissions", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapboxPermissions.canCreateSquad", 
+      "target_name": "self.__mapboxController.isInPrimeTime"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapboxPermissions.canCreateSquad", 
+      "target_name": "super().canCreateSquad"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MapboxPermissions.canCreateSquad", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "MapboxPermissions.canCreateSquad", 
+      "test": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__mapboxController', ctx=Load()), attr='isInPrimeTime', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "MapboxPermissions.canCreateSquad", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='MapboxPermissions', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='canCreateSquad', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "MapboxPermissions.canCreateSquad", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "permissions", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "dependency", 
+      "scope": "MapboxPermissions"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "IMapboxController", 
+      "scope": "MapboxPermissions"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "MapboxPermissions.canCreateSquad"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "MapboxPermissions.canCreateSquad"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "MapboxPermissions", 
+      "scope": "MapboxPermissions.canCreateSquad"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "MapboxPermissions.canCreateSquad"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "False", 
+      "scope": "MapboxPermissions.canCreateSquad"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PreQueuePermissions"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "permissions", 
+      "target_name": "gui.prb_control.entities.base.pre_queue.permissions"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "permissions", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IMapboxController"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "permissions", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "permissions.MapboxPermissions", 
+      "target_name": "PreQueuePermissions"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f1a469ef94ecc346becfb2851b7d1441ad3ce522", 
+  "size_bytes": 560, 
+  "source_path": "scripts/client/gui/prb_control/entities/mapbox/pre_queue/permissions.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PreQueuePermissions', ctx=Load())"
+      ], 
+      "bases": [
+        "PreQueuePermissions"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxPermissions|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "MapboxPermissions", 
+      "qualified_name": "MapboxPermissions", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxPermissions.__mapboxController|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__mapboxController", 
+      "qualified_name": "MapboxPermissions.__mapboxController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IMapboxController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxPermissions.canCreateSquad|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "canCreateSquad", 
+      "qualified_name": "MapboxPermissions.canCreateSquad", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

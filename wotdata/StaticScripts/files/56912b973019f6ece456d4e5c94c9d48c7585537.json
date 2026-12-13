@@ -1,0 +1,220 @@
+{
+  "analyzed_source_sha1": "55f09fdc0dd2d0473b51fa13085bdfe48b54828b", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 10, 
+      "scope": "MainView.__init__"
+    }, 
+    {
+      "attribute": "MAIN_VIEW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ViewFlags.MAIN_VIEW", 
+      "line_number": 10, 
+      "scope": "MainView.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MainView.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MainView.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "MainView.__init__", 
+      "target_name": "ViewSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MainView.__init__", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "main_view", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "MainView.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "MainView", 
+      "scope": "MainView.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "MainView.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ViewSettings", 
+      "scope": "MainView.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "entryID", 
+      "scope": "MainView.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ViewFlags", 
+      "scope": "MainView.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ViewModel", 
+      "scope": "MainView.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "main_view", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewFlags"
+        }, 
+        {
+          "alias": "", 
+          "name": "ViewSettings"
+        }, 
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "main_view", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewImpl"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "main_view", 
+      "target_name": "gui.impl.pub"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "main_view.MainView", 
+      "target_name": "ViewImpl"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "55f09fdc0dd2d0473b51fa13085bdfe48b54828b", 
+  "size_bytes": 383, 
+  "source_path": "scripts/client/gui/impl/pub/main_view.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewImpl', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewImpl"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MainView|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "MainView", 
+      "qualified_name": "MainView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MainView.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "MainView.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entryID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MainView.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "MainView.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

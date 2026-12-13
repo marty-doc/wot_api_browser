@@ -1,0 +1,140 @@
+{
+  "analyzed_source_sha1": "33617c95a96d652dc2eb59f5da1449e29374bf40", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LSTeamScopeNumberingFinder._getSquadRange", 
+      "target_name": "lrange"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "LSTeamScopeNumberingFinder._getSquadRange", 
+      "value_expression": "Call(func=Name(id='lrange', ctx=Load()), args=[Num(n=2), Num(n=6)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ls_squad_finder", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "lrange", 
+      "scope": "LSTeamScopeNumberingFinder._getSquadRange"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_squad_finder", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "lrange"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_squad_finder", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TeamScopeNumberingFinder"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_squad_finder", 
+      "target_name": "gui.battle_control.arena_info.squad_finder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "ls_squad_finder.LSTeamScopeNumberingFinder", 
+      "target_name": "TeamScopeNumberingFinder"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "33617c95a96d652dc2eb59f5da1449e29374bf40", 
+  "size_bytes": 423, 
+  "source_path": "scripts/client/last_stand/gui/battle_control/arena_info/ls_squad_finder.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='TeamScopeNumberingFinder', ctx=Load())"
+      ], 
+      "bases": [
+        "TeamScopeNumberingFinder"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSTeamScopeNumberingFinder|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "LSTeamScopeNumberingFinder", 
+      "qualified_name": "LSTeamScopeNumberingFinder", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSTeamScopeNumberingFinder.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "LSTeamScopeNumberingFinder.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSTeamScopeNumberingFinder._getSquadRange|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "_getSquadRange", 
+      "qualified_name": "LSTeamScopeNumberingFinder._getSquadRange", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,559 @@
+{
+  "analyzed_source_sha1": "03bedcfcaf60b9c49a88b16d606796aa19b07dc2", 
+  "attribute_accesses": [
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "defaults.update", 
+      "line_number": 10, 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "attribute": "__new__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__new__", 
+      "line_number": 11, 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "attribute": "_asdict", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._asdict", 
+      "line_number": 14, 
+      "scope": "AdventCalendarConfig.asDict"
+    }, 
+    {
+      "attribute": "_fields", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._fields", 
+      "line_number": 17, 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "data.items", 
+      "line_number": 18, 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "attribute": "_replace", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._replace", 
+      "line_number": 19, 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "attribute": "doors", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.doors", 
+      "line_number": 23, 
+      "scope": "AdventCalendarConfig.doorsCount"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.doors.get", 
+      "line_number": 26, 
+      "scope": "AdventCalendarConfig.isSpecialDay"
+    }, 
+    {
+      "attribute": "doors", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.doors", 
+      "line_number": 26, 
+      "scope": "AdventCalendarConfig.isSpecialDay"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "isEnabled", 
+        "startDate", 
+        "doors", 
+        "postEventStartDate", 
+        "postEventEndDate", 
+        "currencies", 
+        "doorOpenTokenMask", 
+        "downloadImgUrl"
+      ], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AdventCalendarConfig.__new__", 
+      "target_name": "dict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AdventCalendarConfig.__new__", 
+      "target_name": "defaults.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AdventCalendarConfig.__new__", 
+      "target_name": "super().__new__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AdventCalendarConfig.__new__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AdventCalendarConfig.asDict", 
+      "target_name": "self._asdict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AdventCalendarConfig.replace", 
+      "target_name": "dict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AdventCalendarConfig.replace", 
+      "target_name": "data.items"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AdventCalendarConfig.replace", 
+      "target_name": "self._replace"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AdventCalendarConfig.doorsCount", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AdventCalendarConfig.isSpecialDay", 
+      "target_name": "self.doors.get"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "AdventCalendarConfig.__new__", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='AdventCalendarConfig', ctx=Load()), Name(id='cls', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='__new__', ctx=Load()), args=[Name(id='cls', ctx=Load())], keywords=[], starargs=None, kwargs=Name(id='defaults', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "AdventCalendarConfig.asDict", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_asdict', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "AdventCalendarConfig.replace", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_replace', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=Name(id='dataToUpdate', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "AdventCalendarConfig.doorsCount", 
+      "value_expression": "Call(func=Name(id='len', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='doors', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "AdventCalendarConfig.isSpecialDay", 
+      "value_expression": "Call(func=Attribute(value=Subscript(value=Attribute(value=Name(id='self', ctx=Load()), attr='doors', ctx=Load()), slice=Index(value=BinOp(left=Name(id='dayId', ctx=Load()), op=Sub(), right=Num(n=1))), ctx=Load()), attr='get', ctx=Load()), args=[Str(s='isSpecialDay'), Name(id='False', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "server_settings", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "dict", 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "False", 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "defaults", 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "kwargs", 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "AdventCalendarConfig", 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "cls", 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "cls", 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "defaults", 
+      "scope": "AdventCalendarConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "AdventCalendarConfig.asDict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "dict", 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "k", 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "v", 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "data", 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "k", 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "allowedFields", 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "dataToUpdate", 
+      "scope": "AdventCalendarConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "len", 
+      "scope": "AdventCalendarConfig.doorsCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "AdventCalendarConfig.doorsCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "AdventCalendarConfig.isSpecialDay"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "dayId", 
+      "scope": "AdventCalendarConfig.isSpecialDay"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "False", 
+      "scope": "AdventCalendarConfig.isSpecialDay"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "server_settings", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "server_settings", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "server_settings.AdventCalendarConfig", 
+      "target_name": "namedtuple()"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "03bedcfcaf60b9c49a88b16d606796aa19b07dc2", 
+  "size_bytes": 1132, 
+  "source_path": "scripts/client/advent_calendar/helpers/server_settings.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='AdventCalendarConfig'), Tuple(elts=[Str(s='isEnabled'), Str(s='startDate'), Str(s='postEventStartDate'), Str(s='postEventEndDate'), Str(s='currencies'), Str(s='doors'), Str(s='doorOpenTokenMask'), Str(s='downloadImgUrl')], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "bases": [
+        "namedtuple()"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AdventCalendarConfig|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "AdventCalendarConfig", 
+      "qualified_name": "AdventCalendarConfig", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AdventCalendarConfig.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "__slots__", 
+      "qualified_name": "AdventCalendarConfig.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AdventCalendarConfig.__new__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 8, 
+      "name": "__new__", 
+      "qualified_name": "AdventCalendarConfig.__new__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AdventCalendarConfig.__new__.defaults|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "defaults", 
+      "qualified_name": "AdventCalendarConfig.__new__.defaults", 
+      "value_expression": "Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='isEnabled', value=Name(id='False', ctx=Load())), keyword(arg='startDate', value=Num(n=0)), keyword(arg='doors', value=List(elts=[], ctx=Load())), keyword(arg='postEventStartDate', value=Num(n=0)), keyword(arg='postEventEndDate', value=Num(n=0)), keyword(arg='currencies', value=List(elts=[], ctx=Load())), keyword(arg='doorOpenTokenMask', value=Str(s='')), keyword(arg='downloadImgUrl', value=Str(s=''))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AdventCalendarConfig.asDict|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "asDict", 
+      "qualified_name": "AdventCalendarConfig.asDict", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AdventCalendarConfig.replace|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "replace", 
+      "qualified_name": "AdventCalendarConfig.replace", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AdventCalendarConfig.replace.allowedFields|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "allowedFields", 
+      "qualified_name": "AdventCalendarConfig.replace.allowedFields", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_fields', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AdventCalendarConfig.replace.dataToUpdate|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "dataToUpdate", 
+      "qualified_name": "AdventCalendarConfig.replace.dataToUpdate", 
+      "value_expression": "Call(func=Name(id='dict', ctx=Load()), args=[GeneratorExp(elt=Tuple(elts=[Name(id='k', ctx=Load()), Name(id='v', ctx=Load())], ctx=Load()), generators=[comprehension(target=Tuple(elts=[Name(id='k', ctx=Store()), Name(id='v', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='data', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ifs=[Compare(left=Name(id='k', ctx=Load()), ops=[In()], comparators=[Name(id='allowedFields', ctx=Load())])])])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AdventCalendarConfig.doorsCount|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "doorsCount", 
+      "qualified_name": "AdventCalendarConfig.doorsCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "dayId"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AdventCalendarConfig.isSpecialDay|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "isSpecialDay", 
+      "qualified_name": "AdventCalendarConfig.isSpecialDay", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

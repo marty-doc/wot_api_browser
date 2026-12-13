@@ -1,0 +1,262 @@
+{
+  "analyzed_source_sha1": "757b05fb1f20400a70a23d17e5161104f2699afd", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 8, 
+      "scope": "RewardsSelectionViewModel.__init__"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 11, 
+      "scope": "RewardsSelectionViewModel._initialize"
+    }, 
+    {
+      "attribute": "onLoadedView", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onLoadedView", 
+      "line_number": 12, 
+      "scope": "RewardsSelectionViewModel._initialize"
+    }, 
+    {
+      "attribute": "_addCommand", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addCommand", 
+      "line_number": 12, 
+      "scope": "RewardsSelectionViewModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "RewardsSelectionViewModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "RewardsSelectionViewModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "RewardsSelectionViewModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "RewardsSelectionViewModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "RewardsSelectionViewModel._initialize", 
+      "target_name": "self._addCommand"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "RewardsSelectionViewModel._initialize", 
+      "target": "self.onLoadedView", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_addCommand', ctx=Load()), args=[Str(s='onLoadedView')], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "rewards_selection_view_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "RewardsSelectionViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "RewardsSelectionViewModel", 
+      "scope": "RewardsSelectionViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "RewardsSelectionViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "properties", 
+      "scope": "RewardsSelectionViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "commands", 
+      "scope": "RewardsSelectionViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "RewardsSelectionViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "RewardsSelectionViewModel", 
+      "scope": "RewardsSelectionViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "RewardsSelectionViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "RewardsSelectionViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "RewardsSelectionViewModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SelectableRewardBaseModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "rewards_selection_view_model", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.common.selectable_reward_base_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "rewards_selection_view_model.RewardsSelectionViewModel", 
+      "target_name": "SelectableRewardBaseModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "757b05fb1f20400a70a23d17e5161104f2699afd", 
+  "size_bytes": 674, 
+  "source_path": "scripts/client/frontline/gui/impl/gen/view_models/views/lobby/views/rewards_selection_view/rewards_selection_view_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SelectableRewardBaseModel', ctx=Load())"
+      ], 
+      "bases": [
+        "SelectableRewardBaseModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RewardsSelectionViewModel|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "RewardsSelectionViewModel", 
+      "qualified_name": "RewardsSelectionViewModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RewardsSelectionViewModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__slots__", 
+      "qualified_name": "RewardsSelectionViewModel.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='onLoadedView')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=1)", 
+        "Num(n=1)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RewardsSelectionViewModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "RewardsSelectionViewModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RewardsSelectionViewModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_initialize", 
+      "qualified_name": "RewardsSelectionViewModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

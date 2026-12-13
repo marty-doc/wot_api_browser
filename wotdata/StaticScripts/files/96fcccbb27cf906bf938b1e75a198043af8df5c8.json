@@ -1,0 +1,231 @@
+{
+  "analyzed_source_sha1": "9493525e7bd9cf4b72ee6a82938899526e619681", 
+  "attribute_accesses": [
+    {
+      "attribute": "testmod", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "doctest.testmod", 
+      "line_number": 8, 
+      "scope": "TestCase.test"
+    }, 
+    {
+      "attribute": "test_objects", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ctypes.test.test_objects", 
+      "line_number": 8, 
+      "scope": "TestCase.test"
+    }, 
+    {
+      "attribute": "test", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ctypes.test", 
+      "line_number": 8, 
+      "scope": "TestCase.test"
+    }, 
+    {
+      "attribute": "assertFalse", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.assertFalse", 
+      "line_number": 9, 
+      "scope": "TestCase.test"
+    }, 
+    {
+      "attribute": "testmod", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "doctest.testmod", 
+      "line_number": 13, 
+      "scope": "test_objects"
+    }, 
+    {
+      "attribute": "test_objects", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ctypes.test.test_objects", 
+      "line_number": 13, 
+      "scope": "test_objects"
+    }, 
+    {
+      "attribute": "test", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ctypes.test", 
+      "line_number": 13, 
+      "scope": "test_objects"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TestCase.test", 
+      "target_name": "doctest.testmod"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TestCase.test", 
+      "target_name": "self.assertFalse"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "test_objects", 
+      "target_name": "doctest.testmod"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "test_objects", 
+      "test": "Compare(left=Name(id='__name__', ctx=Load()), ops=[Eq()], comparators=[Str(s='__main__')])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "test_objects", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "doctest", 
+      "scope": "TestCase.test"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "ctypes", 
+      "scope": "TestCase.test"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "TestCase.test"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "failures", 
+      "scope": "TestCase.test"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "__name__", 
+      "scope": "test_objects"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "doctest", 
+      "scope": "test_objects"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ctypes", 
+      "scope": "test_objects"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_objects", 
+      "target_name": "unittest"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_objects", 
+      "target_name": "doctest"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_objects", 
+      "target_name": "sys"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_objects", 
+      "target_name": "ctypes.test.test_objects"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_objects.TestCase", 
+      "target_name": "unittest.TestCase"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9493525e7bd9cf4b72ee6a82938899526e619681", 
+  "size_bytes": 414, 
+  "source_path": "scripts/common/Lib/ctypes/test/test_objects.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='unittest', ctx=Load()), attr='TestCase', ctx=Load())"
+      ], 
+      "bases": [
+        "unittest.TestCase"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestCase|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "TestCase", 
+      "qualified_name": "TestCase", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestCase.test|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "test", 
+      "qualified_name": "TestCase.test", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

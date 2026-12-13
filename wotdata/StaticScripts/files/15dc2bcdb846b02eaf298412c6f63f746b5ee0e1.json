@@ -1,0 +1,403 @@
+{
+  "analyzed_source_sha1": "b13f2ea714eec690cd7bdc01bd11f50812b69afe", 
+  "attribute_accesses": [
+    {
+      "attribute": "getClientVersion", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "version.getClientVersion", 
+      "line_number": 10, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "getLocalizationVersion", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "version.getLocalizationVersion", 
+      "line_number": 11, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "version", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "clientVersion.version", 
+      "line_number": 12, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "overrides", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "clientVersion.meta.overrides", 
+      "line_number": 13, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "meta", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "clientVersion.meta", 
+      "line_number": 13, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "client", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "clientVersion.meta.client", 
+      "line_number": 14, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "meta", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "clientVersion.meta", 
+      "line_number": 14, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "realm", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "clientVersion.meta.realm", 
+      "line_number": 15, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "meta", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "clientVersion.meta", 
+      "line_number": 15, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "version", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "locVersion.version", 
+      "line_number": 16, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "revision", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "locVersion.revision", 
+      "line_number": 17, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "language", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "locVersion.language", 
+      "line_number": 18, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "IS_DEVELOPMENT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "constants.IS_DEVELOPMENT", 
+      "line_number": 19, 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.error", 
+      "line_number": 20, 
+      "scope": "getClientPDCVersion"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "version", 
+      "target_name": "getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getClientPDCVersion", 
+      "target_name": "version.getClientVersion"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getClientPDCVersion", 
+      "target_name": "version.getLocalizationVersion"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getClientPDCVersion", 
+      "target_name": "_logger.error"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "getClientPDCVersion", 
+      "test": "BoolOp(op=And(), values=[UnaryOp(op=Not(), operand=Attribute(value=Name(id='constants', ctx=Load()), attr='IS_DEVELOPMENT', ctx=Load())), Compare(left=Str(s=''), ops=[In()], comparators=[Name(id='result', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "getClientPDCVersion", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "getClientPDCVersion", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "version", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "getLogger", 
+      "scope": "version"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "version", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "version", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "clientVersion", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "clientVersion", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "clientVersion", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "clientVersion", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "locVersion", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "locVersion", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "locVersion", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "constants", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "result", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "_logger", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "result", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "None", 
+      "scope": "getClientPDCVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "result", 
+      "scope": "getClientPDCVersion"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "version", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "version", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "version", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "version"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "version", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getLogger"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "version", 
+      "target_name": "persistent_data_cache_common.common"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b13f2ea714eec690cd7bdc01bd11f50812b69afe", 
+  "size_bytes": 781, 
+  "source_path": "scripts/client/persistent_data_cache/version.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Name(id='getLogger', ctx=Load()), args=[Str(s='Version')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getClientPDCVersion|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "getClientPDCVersion", 
+      "qualified_name": "getClientPDCVersion", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getClientPDCVersion.clientVersion|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "clientVersion", 
+      "qualified_name": "getClientPDCVersion.clientVersion", 
+      "value_expression": "Call(func=Attribute(value=Name(id='version', ctx=Load()), attr='getClientVersion', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getClientPDCVersion.locVersion|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "locVersion", 
+      "qualified_name": "getClientPDCVersion.locVersion", 
+      "value_expression": "Call(func=Attribute(value=Name(id='version', ctx=Load()), attr='getLocalizationVersion', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getClientPDCVersion.result|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "result", 
+      "qualified_name": "getClientPDCVersion.result", 
+      "value_expression": "Tuple(elts=[Attribute(value=Name(id='clientVersion', ctx=Load()), attr='version', ctx=Load()), Attribute(value=Attribute(value=Name(id='clientVersion', ctx=Load()), attr='meta', ctx=Load()), attr='overrides', ctx=Load()), Attribute(value=Attribute(value=Name(id='clientVersion', ctx=Load()), attr='meta', ctx=Load()), attr='client', ctx=Load()), Attribute(value=Attribute(value=Name(id='clientVersion', ctx=Load()), attr='meta', ctx=Load()), attr='realm', ctx=Load()), Attribute(value=Name(id='locVersion', ctx=Load()), attr='version', ctx=Load()), Attribute(value=Name(id='locVersion', ctx=Load()), attr='revision', ctx=Load()), Attribute(value=Name(id='locVersion', ctx=Load()), attr='language', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

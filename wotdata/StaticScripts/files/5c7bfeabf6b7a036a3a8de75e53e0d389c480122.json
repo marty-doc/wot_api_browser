@@ -1,0 +1,117 @@
+{
+  "analyzed_source_sha1": "d61bcbc1c264900deaa853d06dca9152434a5dfb", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 10, 
+      "scope": "PageSubModelPresenter.pageId"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "NotImplementedError", 
+      "scope": "PageSubModelPresenter.pageId"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SubModelPresenter"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "frameworks.wulf.view.submodel_presenter"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.PageSubModelPresenter", 
+      "target_name": "SubModelPresenter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d61bcbc1c264900deaa853d06dca9152434a5dfb", 
+  "size_bytes": 348, 
+  "source_path": "scripts/client/comp7/gui/impl/lobby/meta_view/pages/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SubModelPresenter', ctx=Load())"
+      ], 
+      "bases": [
+        "SubModelPresenter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PageSubModelPresenter|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "PageSubModelPresenter", 
+      "qualified_name": "PageSubModelPresenter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PageSubModelPresenter.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "__slots__", 
+      "qualified_name": "PageSubModelPresenter.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PageSubModelPresenter.pageId|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "pageId", 
+      "qualified_name": "PageSubModelPresenter.pageId", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

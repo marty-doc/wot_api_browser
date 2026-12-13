@@ -1,0 +1,228 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "9c112283a93ce089d94e54a0ecd92ed9c22a0e7d", 
+  "attribute_accesses": [
+    {
+      "attribute": "g_replayCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleReplay.g_replayCtrl", 
+      "line_number": 9, 
+      "scope": "LSArenaDescription.isInvitationEnabled"
+    }, 
+    {
+      "attribute": "isPlaying", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "replayCtrl.isPlaying", 
+      "line_number": 10, 
+      "scope": "LSArenaDescription.isInvitationEnabled"
+    }, 
+    {
+      "attribute": "getArenaBonusType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._visitor.getArenaBonusType", 
+      "line_number": 13, 
+      "scope": "LSArenaDescription.getArenaBonusType"
+    }, 
+    {
+      "attribute": "_visitor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._visitor", 
+      "line_number": 13, 
+      "scope": "LSArenaDescription.getArenaBonusType"
+    }
+  ], 
+  "bytecode_size_bytes": 1104, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LSArenaDescription.getArenaBonusType", 
+      "target_name": "self._visitor.getArenaBonusType"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "LSArenaDescription.isInvitationEnabled", 
+      "value_expression": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='replayCtrl', ctx=Load()), attr='isPlaying', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "LSArenaDescription.getArenaBonusType", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_visitor', ctx=Load()), attr='getArenaBonusType', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_a_qrit', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\e31e7af9d85a_ls_arena_descrs.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 519, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1104, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:33:19 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:33:19 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "ls_arena_descrs", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "BattleReplay", 
+      "scope": "LSArenaDescription.isInvitationEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "replayCtrl", 
+      "scope": "LSArenaDescription.isInvitationEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "LSArenaDescription.getArenaBonusType"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_arena_descrs", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_arena_descrs", 
+      "target_name": "BattleReplay"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ArenaWithLabelDescription"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_arena_descrs", 
+      "target_name": "gui.battle_control.arena_info.arena_descrs"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "ls_arena_descrs.LSArenaDescription", 
+      "target_name": "ArenaWithLabelDescription"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b2d251bee93007eadb4d851871d418f0a0ae487f", 
+  "size_bytes": 519, 
+  "source_path": "scripts/client/last_stand/gui/battle_control/arena_info/ls_arena_descrs.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ArenaWithLabelDescription', ctx=Load())"
+      ], 
+      "bases": [
+        "ArenaWithLabelDescription"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSArenaDescription|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "LSArenaDescription", 
+      "qualified_name": "LSArenaDescription", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSArenaDescription.isInvitationEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "isInvitationEnabled", 
+      "qualified_name": "LSArenaDescription.isInvitationEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSArenaDescription.isInvitationEnabled.replayCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "replayCtrl", 
+      "qualified_name": "LSArenaDescription.isInvitationEnabled.replayCtrl", 
+      "value_expression": "Attribute(value=Name(id='BattleReplay', ctx=Load()), attr='g_replayCtrl', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSArenaDescription.getArenaBonusType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getArenaBonusType", 
+      "qualified_name": "LSArenaDescription.getArenaBonusType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

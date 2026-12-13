@@ -1,0 +1,346 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "45873d7f322b08c59273f1b7139ff4fa8523be3a", 
+  "attribute_accesses": [
+    {
+      "attribute": "vehicle_tooltip", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono.hangar.vehicle_tooltip", 
+      "line_number": 13, 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "attribute": "hangar", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono.hangar", 
+      "line_number": 13, 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "attribute": "mono", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono", 
+      "line_number": 13, 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "attribute": "views", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views", 
+      "line_number": 13, 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "attribute": "getArgument", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "event.getArgument", 
+      "line_number": 14, 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "attribute": "createToolTipContent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().createToolTipContent", 
+      "line_number": 15, 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }
+  ], 
+  "bytecode_size_bytes": 1454, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FLVehicleInventoryPresenter.createToolTipContent", 
+      "target_name": "R.views.mono.hangar.vehicle_tooltip"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FLVehicleInventoryPresenter.createToolTipContent", 
+      "target_name": "FLCarouselVehicleTooltipView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FLVehicleInventoryPresenter.createToolTipContent", 
+      "target_name": "event.getArgument"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "event", 
+        "contentID"
+      ], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FLVehicleInventoryPresenter.createToolTipContent", 
+      "target_name": "super().createToolTipContent"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FLVehicleInventoryPresenter.createToolTipContent", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "FLVehicleInventoryPresenter._getIsBpEntityValid", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent", 
+      "test": "Compare(left=Name(id='contentID', ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='views', ctx=Load()), attr='mono', ctx=Load()), attr='hangar', ctx=Load()), attr='vehicle_tooltip', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent", 
+      "value_expression": "Call(func=Name(id='FLCarouselVehicleTooltipView', ctx=Load()), args=[Call(func=Attribute(value=Name(id='event', ctx=Load()), attr='getArgument', ctx=Load()), args=[Str(s='inventoryId')], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='FLVehicleInventoryPresenter', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='createToolTipContent', ctx=Load()), args=[], keywords=[keyword(arg='event', value=Name(id='event', ctx=Load())), keyword(arg='contentID', value=Name(id='contentID', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_hhpq_z', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\e93c54ffa50f_fl_vehicle_inventory_presenter.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 826, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1454, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:11:58 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:11:58 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "fl_vehicle_inventory_presenter", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "False", 
+      "scope": "FLVehicleInventoryPresenter._getIsBpEntityValid"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "contentID", 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "R", 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "FLCarouselVehicleTooltipView", 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "event", 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "super", 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "FLVehicleInventoryPresenter", 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "event", 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "contentID", 
+      "scope": "FLVehicleInventoryPresenter.createToolTipContent"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fl_vehicle_inventory_presenter", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FLCarouselVehicleTooltipView"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fl_vehicle_inventory_presenter", 
+      "target_name": "frontline.gui.impl.lobby.tooltips.carousel_vehicle_tooltip"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleInventoryPresenter"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fl_vehicle_inventory_presenter", 
+      "target_name": "gui.impl.lobby.hangar.presenters.vehicle_inventory_presenter"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fl_vehicle_inventory_presenter", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "fl_vehicle_inventory_presenter.FLVehicleInventoryPresenter", 
+      "target_name": "VehicleInventoryPresenter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "516b19951c2e768185dd422bcf5fe1401f84314d", 
+  "size_bytes": 826, 
+  "source_path": "scripts/client/frontline/gui/impl/lobby/presenters/fl_vehicle_inventory_presenter.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleInventoryPresenter', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleInventoryPresenter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLVehicleInventoryPresenter|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "FLVehicleInventoryPresenter", 
+      "qualified_name": "FLVehicleInventoryPresenter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLVehicleInventoryPresenter._getIsBpEntityValid|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "_getIsBpEntityValid", 
+      "qualified_name": "FLVehicleInventoryPresenter._getIsBpEntityValid", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "event", 
+        "contentID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLVehicleInventoryPresenter.createToolTipContent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "createToolTipContent", 
+      "qualified_name": "FLVehicleInventoryPresenter.createToolTipContent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

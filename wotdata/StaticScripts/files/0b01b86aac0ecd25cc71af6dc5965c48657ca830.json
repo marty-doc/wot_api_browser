@@ -1,0 +1,243 @@
+{
+  "analyzed_source_sha1": "2856b93136f1aa8bac9d60e57ef24119e6b21640", 
+  "attribute_accesses": [
+    {
+      "attribute": "strCompactDescr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vType.strCompactDescr", 
+      "line_number": 6, 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "attribute": "level", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "descriptor.chassis.level", 
+      "line_number": 7, 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "attribute": "chassis", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "descriptor.chassis", 
+      "line_number": 7, 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "attribute": "level", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "descriptor.turret.level", 
+      "line_number": 7, 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "attribute": "turret", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "descriptor.turret", 
+      "line_number": 7, 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "attribute": "level", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "descriptor.gun.level", 
+      "line_number": 7, 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "attribute": "gun", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "descriptor.gun", 
+      "line_number": 7, 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "attribute": "level", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "descriptor.radio.level", 
+      "line_number": 7, 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "attribute": "radio", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "descriptor.radio", 
+      "line_number": 7, 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "attribute": "level", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "descriptor.engine.level", 
+      "line_number": 7, 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "attribute": "engine", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "descriptor.engine", 
+      "line_number": 7, 
+      "scope": "getVehicleLevel"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "compactDescr"
+      ], 
+      "line_number": 6, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getVehicleLevel", 
+      "target_name": "VehicleDescr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 5, 
+      "relation_type": "CALLS", 
+      "source_name": "getVehicleLevel", 
+      "target_name": "max"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "getVehicleLevel", 
+      "value_expression": "Call(func=Name(id='max', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='descriptor', ctx=Load()), attr='chassis', ctx=Load()), attr='level', ctx=Load()), Attribute(value=Attribute(value=Name(id='descriptor', ctx=Load()), attr='turret', ctx=Load()), attr='level', ctx=Load()), Attribute(value=Attribute(value=Name(id='descriptor', ctx=Load()), attr='gun', ctx=Load()), attr='level', ctx=Load()), Attribute(value=Attribute(value=Name(id='descriptor', ctx=Load()), attr='radio', ctx=Load()), attr='level', ctx=Load()), Attribute(value=Attribute(value=Name(id='descriptor', ctx=Load()), attr='engine', ctx=Load()), attr='level', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "utils", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "VehicleDescr", 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "vType", 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "max", 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "descriptor", 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "descriptor", 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "descriptor", 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "descriptor", 
+      "scope": "getVehicleLevel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "descriptor", 
+      "scope": "getVehicleLevel"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleDescr"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "items.vehicles"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2856b93136f1aa8bac9d60e57ef24119e6b21640", 
+  "size_bytes": 429, 
+  "source_path": "scripts/client/battle_royale/gui/Scaleform/daapi/view/battle/shared/utils.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "vType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getVehicleLevel|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "getVehicleLevel", 
+      "qualified_name": "getVehicleLevel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getVehicleLevel.descriptor|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "descriptor", 
+      "qualified_name": "getVehicleLevel.descriptor", 
+      "value_expression": "Call(func=Name(id='VehicleDescr', ctx=Load()), args=[], keywords=[keyword(arg='compactDescr', value=Attribute(value=Name(id='vType', ctx=Load()), attr='strCompactDescr', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

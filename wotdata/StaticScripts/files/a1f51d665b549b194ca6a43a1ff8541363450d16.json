@@ -1,0 +1,294 @@
+{
+  "analyzed_source_sha1": "d35dc45facd1ba0c32b13ab944e5984f190eaa53", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "PaginationMeta.showPage"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "PaginationMeta.as_setPageS"
+    }, 
+    {
+      "attribute": "as_setPage", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setPage", 
+      "line_number": 11, 
+      "scope": "PaginationMeta.as_setPageS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "PaginationMeta.as_setPageS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 14, 
+      "scope": "PaginationMeta.as_setEnabledS"
+    }, 
+    {
+      "attribute": "as_setEnabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setEnabled", 
+      "line_number": 15, 
+      "scope": "PaginationMeta.as_setEnabledS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 15, 
+      "scope": "PaginationMeta.as_setEnabledS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PaginationMeta.showPage", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PaginationMeta.as_setPageS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PaginationMeta.as_setPageS", 
+      "target_name": "self.flashObject.as_setPage"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PaginationMeta.as_setEnabledS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PaginationMeta.as_setEnabledS", 
+      "target_name": "self.flashObject.as_setEnabled"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "PaginationMeta.as_setPageS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "PaginationMeta.as_setPageS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setPage', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "PaginationMeta.as_setEnabledS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "PaginationMeta.as_setEnabledS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setEnabled', ctx=Load()), args=[Name(id='leftEnabled', ctx=Load()), Name(id='rightEnabled', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "PaginationMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "PaginationMeta.showPage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "PaginationMeta.as_setPageS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "PaginationMeta.as_setPageS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "value", 
+      "scope": "PaginationMeta.as_setPageS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "PaginationMeta.as_setEnabledS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "PaginationMeta.as_setEnabledS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "leftEnabled", 
+      "scope": "PaginationMeta.as_setEnabledS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "rightEnabled", 
+      "scope": "PaginationMeta.as_setEnabledS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseDAAPIComponent"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "PaginationMeta", 
+      "target_name": "gui.Scaleform.framework.entities.BaseDAAPIComponent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "PaginationMeta.PaginationMeta", 
+      "target_name": "BaseDAAPIComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d35dc45facd1ba0c32b13ab944e5984f190eaa53", 
+  "size_bytes": 591, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/PaginationMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseDAAPIComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseDAAPIComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaginationMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "PaginationMeta", 
+      "qualified_name": "PaginationMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "dir"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaginationMeta.showPage|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "showPage", 
+      "qualified_name": "PaginationMeta.showPage", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaginationMeta.as_setPageS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_setPageS", 
+      "qualified_name": "PaginationMeta.as_setPageS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "leftEnabled", 
+        "rightEnabled"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaginationMeta.as_setEnabledS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "as_setEnabledS", 
+      "qualified_name": "PaginationMeta.as_setEnabledS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

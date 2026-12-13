@@ -1,0 +1,154 @@
+{
+  "analyzed_source_sha1": "0fa40c46d0ce7f3249d31f095ed773b77906c4ee", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "VehicleCompareConfiguratorMainMeta.as_showViewS"
+    }, 
+    {
+      "attribute": "as_showView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_showView", 
+      "line_number": 8, 
+      "scope": "VehicleCompareConfiguratorMainMeta.as_showViewS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "VehicleCompareConfiguratorMainMeta.as_showViewS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleCompareConfiguratorMainMeta.as_showViewS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleCompareConfiguratorMainMeta.as_showViewS", 
+      "target_name": "self.flashObject.as_showView"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "VehicleCompareConfiguratorMainMeta.as_showViewS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "VehicleCompareConfiguratorMainMeta.as_showViewS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_showView', ctx=Load()), args=[Name(id='alias', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "VehicleCompareConfiguratorMainMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "VehicleCompareConfiguratorMainMeta.as_showViewS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "VehicleCompareConfiguratorMainMeta.as_showViewS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "alias", 
+      "scope": "VehicleCompareConfiguratorMainMeta.as_showViewS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleCompareCommonViewMeta"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleCompareConfiguratorMainMeta", 
+      "target_name": "gui.Scaleform.daapi.view.meta.VehicleCompareCommonViewMeta"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "VehicleCompareConfiguratorMainMeta.VehicleCompareConfiguratorMainMeta", 
+      "target_name": "VehicleCompareCommonViewMeta"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0fa40c46d0ce7f3249d31f095ed773b77906c4ee", 
+  "size_bytes": 409, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/VehicleCompareConfiguratorMainMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleCompareCommonViewMeta', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleCompareCommonViewMeta"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleCompareConfiguratorMainMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "VehicleCompareConfiguratorMainMeta", 
+      "qualified_name": "VehicleCompareConfiguratorMainMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "alias"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleCompareConfiguratorMainMeta.as_showViewS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_showViewS", 
+      "qualified_name": "VehicleCompareConfiguratorMainMeta.as_showViewS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

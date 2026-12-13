@@ -1,0 +1,238 @@
+{
+  "analyzed_source_sha1": "ec5b162dc212e7d8403c210a537481be5442b08f", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "CrewOperationsPopOverMeta.invokeOperation"
+    }, 
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 10, 
+      "scope": "CrewOperationsPopOverMeta.onToggleClick"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 13, 
+      "scope": "CrewOperationsPopOverMeta.as_updateS"
+    }, 
+    {
+      "attribute": "as_update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_update", 
+      "line_number": 14, 
+      "scope": "CrewOperationsPopOverMeta.as_updateS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 14, 
+      "scope": "CrewOperationsPopOverMeta.as_updateS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CrewOperationsPopOverMeta.invokeOperation", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CrewOperationsPopOverMeta.onToggleClick", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CrewOperationsPopOverMeta.as_updateS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CrewOperationsPopOverMeta.as_updateS", 
+      "target_name": "self.flashObject.as_update"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "CrewOperationsPopOverMeta.as_updateS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "CrewOperationsPopOverMeta.as_updateS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_update', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "CrewOperationsPopOverMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "CrewOperationsPopOverMeta.invokeOperation"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "CrewOperationsPopOverMeta.onToggleClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "CrewOperationsPopOverMeta.as_updateS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "CrewOperationsPopOverMeta.as_updateS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "data", 
+      "scope": "CrewOperationsPopOverMeta.as_updateS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SmartPopOverView"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "CrewOperationsPopOverMeta", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.popover.SmartPopOverView"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "CrewOperationsPopOverMeta.CrewOperationsPopOverMeta", 
+      "target_name": "SmartPopOverView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ec5b162dc212e7d8403c210a537481be5442b08f", 
+  "size_bytes": 558, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/CrewOperationsPopOverMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SmartPopOverView', ctx=Load())"
+      ], 
+      "bases": [
+        "SmartPopOverView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CrewOperationsPopOverMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "CrewOperationsPopOverMeta", 
+      "qualified_name": "CrewOperationsPopOverMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "operationName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CrewOperationsPopOverMeta.invokeOperation|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "invokeOperation", 
+      "qualified_name": "CrewOperationsPopOverMeta.invokeOperation", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "operationName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CrewOperationsPopOverMeta.onToggleClick|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "onToggleClick", 
+      "qualified_name": "CrewOperationsPopOverMeta.onToggleClick", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CrewOperationsPopOverMeta.as_updateS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "as_updateS", 
+      "qualified_name": "CrewOperationsPopOverMeta.as_updateS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

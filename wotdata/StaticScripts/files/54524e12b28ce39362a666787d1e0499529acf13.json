@@ -1,0 +1,202 @@
+{
+  "analyzed_source_sha1": "f6b8e750b263073d414e724897efcae12a4f7c72", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 8, 
+      "scope": "MigrationProxy.__init__"
+    }, 
+    {
+      "attribute": "_proto", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._proto", 
+      "line_number": 9, 
+      "scope": "MigrationProxy.__init__"
+    }, 
+    {
+      "attribute": "_proto", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._proto", 
+      "line_number": 12, 
+      "scope": "MigrationProxy.clear"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MigrationProxy.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MigrationProxy.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "MigrationProxy.__init__", 
+      "target": "self._proto", 
+      "value_expression": "Name(id='proto', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "MigrationProxy.clear", 
+      "target": "self._proto", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "MigrationProxy.clear", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "proxy", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "MigrationProxy.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "MigrationProxy", 
+      "scope": "MigrationProxy.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "MigrationProxy.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "MigrationProxy.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "proto", 
+      "scope": "MigrationProxy.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "MigrationProxy.clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "MigrationProxy.clear"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "proxy.MigrationProxy", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f6b8e750b263073d414e724897efcae12a4f7c72", 
+  "size_bytes": 314, 
+  "source_path": "scripts/client/messenger/proto/migration/proxy.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MigrationProxy|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "MigrationProxy", 
+      "qualified_name": "MigrationProxy", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MigrationProxy.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__slots__", 
+      "qualified_name": "MigrationProxy.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='_proto')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "proto"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MigrationProxy.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "MigrationProxy.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MigrationProxy.clear|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "clear", 
+      "qualified_name": "MigrationProxy.clear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

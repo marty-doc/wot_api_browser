@@ -1,0 +1,137 @@
+{
+  "analyzed_source_sha1": "b8de28913078a8f7e5b5d3f3b39f87111d3fd96c", 
+  "attribute_accesses": [
+    {
+      "attribute": "Client", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.Domain.Client", 
+      "line_number": 9, 
+      "scope": "GrinchExpirable"
+    }, 
+    {
+      "attribute": "Domain", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.Domain", 
+      "line_number": 9, 
+      "scope": "GrinchExpirable"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "GrinchExpirable", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "CGF", 
+      "scope": "GrinchExpirable"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchExpirable", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchExpirable", 
+      "target_name": "CGF"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DynamicScriptComponent"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchExpirable", 
+      "target_name": "script_component.DynamicScriptComponent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "GrinchExpirable.GrinchExpirable", 
+      "target_name": "DynamicScriptComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b8de28913078a8f7e5b5d3f3b39f87111d3fd96c", 
+  "size_bytes": 335, 
+  "source_path": "scripts/client/GrinchExpirable.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='DynamicScriptComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "DynamicScriptComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchExpirable|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "GrinchExpirable", 
+      "qualified_name": "GrinchExpirable", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchExpirable.category|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "category", 
+      "qualified_name": "GrinchExpirable.category", 
+      "value_expression": "Str(s='Grinch')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchExpirable.editorTitle|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "editorTitle", 
+      "qualified_name": "GrinchExpirable.editorTitle", 
+      "value_expression": "Str(s='Grinch Expirable')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchExpirable.domain|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "domain", 
+      "qualified_name": "GrinchExpirable.domain", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='CGF', ctx=Load()), attr='Domain', ctx=Load()), attr='Client', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

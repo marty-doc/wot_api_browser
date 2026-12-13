@@ -1,0 +1,582 @@
+{
+  "analyzed_source_sha1": "118dd43e67d819ec3f17083c60a587a6483ce54d", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 9, 
+      "scope": "earned_currency_tooltips"
+    }, 
+    {
+      "attribute": "CREDITS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CurrenciesConstants.CREDITS", 
+      "line_number": 15, 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "attribute": "GOLD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CurrenciesConstants.GOLD", 
+      "line_number": 16, 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "attribute": "CRYSTAL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CurrenciesConstants.CRYSTAL", 
+      "line_number": 17, 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "attribute": "XP_COST", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CurrenciesConstants.XP_COST", 
+      "line_number": 18, 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "attribute": "FREE_XP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CurrenciesConstants.FREE_XP", 
+      "line_number": 19, 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "attribute": "TMEN_XP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CurrenciesConstants.TMEN_XP", 
+      "line_number": 20, 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ctx.get", 
+      "line_number": 24, 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "attribute": "setCurrencyType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.setCurrencyType", 
+      "line_number": 28, 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._CURRENCY_VALUES_PACKERS.get", 
+      "line_number": 29, 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "attribute": "_CURRENCY_VALUES_PACKERS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._CURRENCY_VALUES_PACKERS", 
+      "line_number": 29, 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "attribute": "packModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "currencyPacker.packModel", 
+      "line_number": 32, 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "target_name": "ctx.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "target_name": "model.setCurrencyType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "target_name": "CurrencyType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "target_name": "cls._CURRENCY_VALUES_PACKERS.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "target_name": "currencyPacker.packModel"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "earned_currency_tooltips", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "test": "Compare(left=Name(id='currencyType', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 30, 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "test": "Compare(left=Name(id='currencyPacker', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "earned_currency_tooltips", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "typing", 
+      "scope": "earned_currency_tooltips"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "CurrenciesConstants", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "CurrenciesConstants", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "CurrenciesConstants", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "CurrenciesConstants", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "CurrenciesConstants", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "CurrenciesConstants", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "FunCreditsPacker", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "FunGoldPacker", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "FunCrystalsPacker", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "FunXpPacker", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "FunXpPacker", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "FunTmenXpPacker", 
+      "scope": "FunEarnedCurrencyTooltipsPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "ctx", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "currencyType", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "None", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "model", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "CurrencyType", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "currencyType", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "cls", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "currencyType", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "currencyPacker", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "None", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "currencyPacker", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "model", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "currencyType", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "battleResults", 
+      "scope": "FunEarnedCurrencyTooltipsPacker.packTooltip"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "earned_currency_tooltips", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "earned_currency_tooltips", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FunTmenXpPacker"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "earned_currency_tooltips", 
+      "target_name": "fun_random.gui.battle_results.economics.fun_tmen_xp_packer"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FunCreditsPacker"
+        }, 
+        {
+          "alias": "", 
+          "name": "FunCrystalsPacker"
+        }, 
+        {
+          "alias": "", 
+          "name": "FunXpPacker"
+        }, 
+        {
+          "alias": "", 
+          "name": "FunGoldPacker"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "earned_currency_tooltips", 
+      "target_name": "fun_random.gui.battle_results.economics.fun_currency_packers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CurrencyType"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "earned_currency_tooltips", 
+      "target_name": "fun_random.gui.impl.gen.view_models.views.lobby.tooltips.fun_random_economic_tooltip_view_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ITooltipPacker"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "earned_currency_tooltips", 
+      "target_name": "gui.battle_results.presenters.packers.interfaces"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CurrenciesConstants"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "earned_currency_tooltips", 
+      "target_name": "gui.battle_results.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FunRandomEconomicTooltipViewModel"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "earned_currency_tooltips", 
+      "target_name": "fun_random.gui.impl.gen.view_models.views.lobby.tooltips.fun_random_economic_tooltip_view_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleResults"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "earned_currency_tooltips", 
+      "target_name": "gui.battle_results.stats_ctrl"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "earned_currency_tooltips.FunEarnedCurrencyTooltipsPacker", 
+      "target_name": "ITooltipPacker"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "118dd43e67d819ec3f17083c60a587a6483ce54d", 
+  "size_bytes": 1792, 
+  "source_path": "scripts/client/fun_random/gui/battle_results/tooltips/earned_currency_tooltips.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ITooltipPacker', ctx=Load())"
+      ], 
+      "bases": [
+        "ITooltipPacker"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEarnedCurrencyTooltipsPacker|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "FunEarnedCurrencyTooltipsPacker", 
+      "qualified_name": "FunEarnedCurrencyTooltipsPacker", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEarnedCurrencyTooltipsPacker.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "__slots__", 
+      "qualified_name": "FunEarnedCurrencyTooltipsPacker.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEarnedCurrencyTooltipsPacker._CURRENCY_VALUES_PACKERS|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "_CURRENCY_VALUES_PACKERS", 
+      "qualified_name": "FunEarnedCurrencyTooltipsPacker._CURRENCY_VALUES_PACKERS", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='CurrenciesConstants', ctx=Load()), attr='CREDITS', ctx=Load()), Attribute(value=Name(id='CurrenciesConstants', ctx=Load()), attr='GOLD', ctx=Load()), Attribute(value=Name(id='CurrenciesConstants', ctx=Load()), attr='CRYSTAL', ctx=Load()), Attribute(value=Name(id='CurrenciesConstants', ctx=Load()), attr='XP_COST', ctx=Load()), Attribute(value=Name(id='CurrenciesConstants', ctx=Load()), attr='FREE_XP', ctx=Load()), Attribute(value=Name(id='CurrenciesConstants', ctx=Load()), attr='TMEN_XP', ctx=Load())], values=[Name(id='FunCreditsPacker', ctx=Load()), Name(id='FunGoldPacker', ctx=Load()), Name(id='FunCrystalsPacker', ctx=Load()), Name(id='FunXpPacker', ctx=Load()), Name(id='FunXpPacker', ctx=Load()), Name(id='FunTmenXpPacker', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "model", 
+        "battleResults", 
+        "ctx"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEarnedCurrencyTooltipsPacker.packTooltip|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "packTooltip", 
+      "qualified_name": "FunEarnedCurrencyTooltipsPacker.packTooltip", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEarnedCurrencyTooltipsPacker.packTooltip.currencyType|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "currencyType", 
+      "qualified_name": "FunEarnedCurrencyTooltipsPacker.packTooltip.currencyType", 
+      "value_expression": "Call(func=Attribute(value=Name(id='ctx', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='currencyType')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEarnedCurrencyTooltipsPacker.packTooltip.currencyPacker|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "currencyPacker", 
+      "qualified_name": "FunEarnedCurrencyTooltipsPacker.packTooltip.currencyPacker", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='cls', ctx=Load()), attr='_CURRENCY_VALUES_PACKERS', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='currencyType', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

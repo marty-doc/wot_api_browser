@@ -1,0 +1,161 @@
+{
+  "analyzed_source_sha1": "5b2fd3f3b28f06b153d404b682d61e0fc71f43fa", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "FortDisconnectViewMeta.as_setWarningTextsS"
+    }, 
+    {
+      "attribute": "as_setWarningTexts", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setWarningTexts", 
+      "line_number": 8, 
+      "scope": "FortDisconnectViewMeta.as_setWarningTextsS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "FortDisconnectViewMeta.as_setWarningTextsS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FortDisconnectViewMeta.as_setWarningTextsS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FortDisconnectViewMeta.as_setWarningTextsS", 
+      "target_name": "self.flashObject.as_setWarningTexts"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "FortDisconnectViewMeta.as_setWarningTextsS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "FortDisconnectViewMeta.as_setWarningTextsS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setWarningTexts', ctx=Load()), args=[Name(id='warningTxt', ctx=Load()), Name(id='warningDescTxt', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "FortDisconnectViewMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "FortDisconnectViewMeta.as_setWarningTextsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "FortDisconnectViewMeta.as_setWarningTextsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "warningTxt", 
+      "scope": "FortDisconnectViewMeta.as_setWarningTextsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "warningDescTxt", 
+      "scope": "FortDisconnectViewMeta.as_setWarningTextsS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseDAAPIComponent"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FortDisconnectViewMeta", 
+      "target_name": "gui.Scaleform.framework.entities.BaseDAAPIComponent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "FortDisconnectViewMeta.FortDisconnectViewMeta", 
+      "target_name": "BaseDAAPIComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5b2fd3f3b28f06b153d404b682d61e0fc71f43fa", 
+  "size_bytes": 414, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/FortDisconnectViewMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseDAAPIComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseDAAPIComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FortDisconnectViewMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "FortDisconnectViewMeta", 
+      "qualified_name": "FortDisconnectViewMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "warningTxt", 
+        "warningDescTxt"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FortDisconnectViewMeta.as_setWarningTextsS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_setWarningTextsS", 
+      "qualified_name": "FortDisconnectViewMeta.as_setWarningTextsS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

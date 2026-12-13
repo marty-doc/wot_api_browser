@@ -1,0 +1,240 @@
+{
+  "analyzed_source_sha1": "f71a3e1b0d6ada7f014b84a8b5f5a31355b5f022", 
+  "attribute_accesses": [
+    {
+      "attribute": "Client", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.Domain.Client", 
+      "line_number": 11, 
+      "scope": "StorageStateComponent"
+    }, 
+    {
+      "attribute": "Domain", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.Domain", 
+      "line_number": 11, 
+      "scope": "StorageStateComponent"
+    }, 
+    {
+      "attribute": "ALL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "StorageStateKey.ALL", 
+      "line_number": 12, 
+      "scope": "StorageStateComponent"
+    }, 
+    {
+      "attribute": "String", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.PropertyType.String", 
+      "line_number": 13, 
+      "scope": "StorageStateComponent"
+    }, 
+    {
+      "attribute": "PropertyType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.PropertyType", 
+      "line_number": 13, 
+      "scope": "StorageStateComponent"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "type", 
+        "editorName", 
+        "value", 
+        "annotations"
+      ], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StorageStateComponent", 
+      "target_name": "ComponentProperty"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "storage_state_component", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "CGF", 
+      "scope": "StorageStateComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "name", 
+      "scope": "StorageStateComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "name", 
+      "scope": "StorageStateComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "StorageStateKey", 
+      "scope": "StorageStateComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ComponentProperty", 
+      "scope": "StorageStateComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "CGF", 
+      "scope": "StorageStateComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "names", 
+      "scope": "StorageStateComponent"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "storage_state_component", 
+      "target_name": "CGF"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ComponentProperty"
+        }, 
+        {
+          "alias": "", 
+          "name": "registerComponent"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "storage_state_component", 
+      "target_name": "cgf_script.registration"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StorageStateKey"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "storage_state_component", 
+      "target_name": "gui.pet_system.constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "storage_state_component.StorageStateComponent", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f71a3e1b0d6ada7f014b84a8b5f5a31355b5f022", 
+  "size_bytes": 613, 
+  "source_path": "scripts/client/gui/pet_system/cgf_components/storage_state_component.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [
+        "Name(id='registerComponent', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StorageStateComponent|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "StorageStateComponent", 
+      "qualified_name": "StorageStateComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StorageStateComponent.group|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "group", 
+      "qualified_name": "StorageStateComponent.group", 
+      "value_expression": "Str(s='Pet system')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StorageStateComponent.editorTitle|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "editorTitle", 
+      "qualified_name": "StorageStateComponent.editorTitle", 
+      "value_expression": "Str(s='Pet Storage State Component')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StorageStateComponent.domain|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "domain", 
+      "qualified_name": "StorageStateComponent.domain", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='CGF', ctx=Load()), attr='Domain', ctx=Load()), attr='Client', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StorageStateComponent.names|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "names", 
+      "qualified_name": "StorageStateComponent.names", 
+      "value_expression": "DictComp(key=Name(id='name', ctx=Load()), value=Name(id='name', ctx=Load()), generators=[comprehension(target=Name(id='name', ctx=Store()), iter=Attribute(value=Name(id='StorageStateKey', ctx=Load()), attr='ALL', ctx=Load()), ifs=[])])", 
+      "value_node_type": "DictComp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StorageStateComponent.storageObjectKey|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "storageObjectKey", 
+      "qualified_name": "StorageStateComponent.storageObjectKey", 
+      "value_expression": "Call(func=Name(id='ComponentProperty', ctx=Load()), args=[], keywords=[keyword(arg='type', value=Attribute(value=Attribute(value=Name(id='CGF', ctx=Load()), attr='PropertyType', ctx=Load()), attr='String', ctx=Load())), keyword(arg='editorName', value=Str(s='storage object key')), keyword(arg='value', value=Str(s='active')), keyword(arg='annotations', value=Dict(keys=[Str(s='comboBox')], values=[Name(id='names', ctx=Load())]))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

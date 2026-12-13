@@ -1,0 +1,683 @@
+{
+  "analyzed_source_sha1": "2b810e48c2212a62f3ab986f2163af201bb7b001", 
+  "attribute_accesses": [
+    {
+      "attribute": "actionName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "action.actionName", 
+      "line_number": 31, 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "attribute": "actionName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "action.actionName", 
+      "line_number": 32, 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "attribute": "configure", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.configure", 
+      "line_number": 34, 
+      "scope": "ControlFactory._createEntryByAction"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ControlFactory.__del__", 
+      "target_name": "LOG_DEBUG"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ControlFactory.createPlayerInfo", 
+      "target_name": "PlayerDecorator"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ControlFactory._createEntryByAction", 
+      "target_name": "clazz"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ControlFactory._createEntryByAction", 
+      "target_name": "result.configure"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ControlFactory._createEntryByType", 
+      "target_name": "clazz"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 51, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ControlFactory._createEntityByType", 
+      "target_name": "clazz"
+    }
+  ], 
+  "control_flow": [
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 12, 
+      "scope": "ControlFactory.createEntry"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 15, 
+      "scope": "ControlFactory.createEntryByAction"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 18, 
+      "scope": "ControlFactory.createEntity"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "ControlFactory.createPlayerInfo", 
+      "value_expression": "Call(func=Name(id='PlayerDecorator', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 24, 
+      "scope": "ControlFactory.createStateEntity"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 27, 
+      "scope": "ControlFactory.createLeaveCtx"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 31, 
+      "scope": "ControlFactory._createEntryByAction", 
+      "test": "Compare(left=Attribute(value=Name(id='action', ctx=Load()), attr='actionName', ctx=Load()), ops=[In()], comparators=[Name(id='available', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 35, 
+      "scope": "ControlFactory._createEntryByAction", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "ControlFactory._createEntryByAction", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 41, 
+      "scope": "ControlFactory._createEntryByType", 
+      "test": "Compare(left=Name(id='entryType', ctx=Load()), ops=[In()], comparators=[Name(id='available', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 43, 
+      "scope": "ControlFactory._createEntryByType", 
+      "value_expression": "Call(func=Name(id='clazz', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 45, 
+      "scope": "ControlFactory._createEntryByType", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 49, 
+      "scope": "ControlFactory._createEntityByType", 
+      "test": "Compare(left=Name(id='entityType', ctx=Load()), ops=[In()], comparators=[Name(id='available', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 51, 
+      "scope": "ControlFactory._createEntityByType", 
+      "value_expression": "Call(func=Name(id='clazz', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=Name(id='kwargs', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 53, 
+      "scope": "ControlFactory._createEntityByType", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ControlFactory", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "LOG_DEBUG", 
+      "scope": "ControlFactory.__del__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "ControlFactory.__del__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "NotImplementedError", 
+      "scope": "ControlFactory.createEntry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "NotImplementedError", 
+      "scope": "ControlFactory.createEntryByAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "NotImplementedError", 
+      "scope": "ControlFactory.createEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "PlayerDecorator", 
+      "scope": "ControlFactory.createPlayerInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "NotImplementedError", 
+      "scope": "ControlFactory.createStateEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "NotImplementedError", 
+      "scope": "ControlFactory.createLeaveCtx"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "action", 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "available", 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "available", 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "action", 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "clazz", 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "result", 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "action", 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "result", 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "None", 
+      "scope": "ControlFactory._createEntryByAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "entryType", 
+      "scope": "ControlFactory._createEntryByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "available", 
+      "scope": "ControlFactory._createEntryByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "available", 
+      "scope": "ControlFactory._createEntryByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "entryType", 
+      "scope": "ControlFactory._createEntryByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "clazz", 
+      "scope": "ControlFactory._createEntryByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "None", 
+      "scope": "ControlFactory._createEntryByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "entityType", 
+      "scope": "ControlFactory._createEntityByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "available", 
+      "scope": "ControlFactory._createEntityByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "available", 
+      "scope": "ControlFactory._createEntityByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "entityType", 
+      "scope": "ControlFactory._createEntityByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "clazz", 
+      "scope": "ControlFactory._createEntityByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "kwargs", 
+      "scope": "ControlFactory._createEntityByType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "None", 
+      "scope": "ControlFactory._createEntityByType"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_DEBUG"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ControlFactory", 
+      "target_name": "debug_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PlayerDecorator"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ControlFactory", 
+      "target_name": "gui.prb_control.items"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FUNCTIONAL_FLAG"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ControlFactory", 
+      "target_name": "gui.prb_control.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "ControlFactory.ControlFactory", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2b810e48c2212a62f3ab986f2163af201bb7b001", 
+  "size_bytes": 1600, 
+  "source_path": "scripts/client/gui/prb_control/factories/ControlFactory.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "ControlFactory", 
+      "qualified_name": "ControlFactory", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory.__del__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__del__", 
+      "qualified_name": "ControlFactory.__del__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory.createEntry|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "createEntry", 
+      "qualified_name": "ControlFactory.createEntry", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "action"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory.createEntryByAction|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "createEntryByAction", 
+      "qualified_name": "ControlFactory.createEntryByAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory.createEntity|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "createEntity", 
+      "qualified_name": "ControlFactory.createEntity", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory.createPlayerInfo|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "createPlayerInfo", 
+      "qualified_name": "ControlFactory.createPlayerInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory.createStateEntity|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "createStateEntity", 
+      "qualified_name": "ControlFactory.createStateEntity", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "flags", 
+        "entityType"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Attribute(value=Name(id='FUNCTIONAL_FLAG', ctx=Load()), attr='UNDEFINED', ctx=Load())", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory.createLeaveCtx|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "createLeaveCtx", 
+      "qualified_name": "ControlFactory.createLeaveCtx", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "action", 
+        "available"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory._createEntryByAction|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "_createEntryByAction", 
+      "qualified_name": "ControlFactory._createEntryByAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory._createEntryByAction.clazz|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "clazz", 
+      "qualified_name": "ControlFactory._createEntryByAction.clazz", 
+      "value_expression": "Subscript(value=Name(id='available', ctx=Load()), slice=Index(value=Attribute(value=Name(id='action', ctx=Load()), attr='actionName', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory._createEntryByAction.result|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "result", 
+      "qualified_name": "ControlFactory._createEntryByAction.result", 
+      "value_expression": "Call(func=Name(id='clazz', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "entryType", 
+        "available"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory._createEntryByType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "_createEntryByType", 
+      "qualified_name": "ControlFactory._createEntryByType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory._createEntryByType.clazz|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "clazz", 
+      "qualified_name": "ControlFactory._createEntryByType.clazz", 
+      "value_expression": "Subscript(value=Name(id='available', ctx=Load()), slice=Index(value=Name(id='entryType', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "entityType", 
+        "available"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory._createEntityByType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": "kwargs", 
+      "line": 47, 
+      "name": "_createEntityByType", 
+      "qualified_name": "ControlFactory._createEntityByType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ControlFactory._createEntityByType.clazz|assignment", 
+      "kind": "assignment", 
+      "line": 50, 
+      "name": "clazz", 
+      "qualified_name": "ControlFactory._createEntityByType.clazz", 
+      "value_expression": "Subscript(value=Name(id='available', ctx=Load()), slice=Index(value=Name(id='entityType', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

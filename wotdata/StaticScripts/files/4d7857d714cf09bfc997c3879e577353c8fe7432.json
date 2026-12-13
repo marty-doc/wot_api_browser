@@ -1,0 +1,458 @@
+{
+  "analyzed_source_sha1": "7aff6cb32b22950a497fa2a57fd99004ece4d3af", 
+  "attribute_accesses": [
+    {
+      "attribute": "STATE_HANGAR_PLACE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.STATE_HANGAR_PLACE", 
+      "line_number": 19, 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "attribute": "STATE_HP_CLANS_INSIDE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.STATE_HP_CLANS_INSIDE", 
+      "line_number": 20, 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "attribute": "STATE_HANGAR_PLACE_CLANS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.STATE_HANGAR_PLACE_CLANS", 
+      "line_number": 19, 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "attribute": "STATE_HP_CLANS_INSIDE_SUPPLY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.STATE_HP_CLANS_INSIDE_SUPPLY", 
+      "line_number": 20, 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "attribute": "STATE_HP_CLANS_INSIDE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.STATE_HP_CLANS_INSIDE", 
+      "line_number": 20, 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "attribute": "STATE_HP_CLANS_INSIDE_MAIN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.STATE_HP_CLANS_INSIDE_MAIN", 
+      "line_number": 20, 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "attribute": "ENTER_EVENT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.ENTER_EVENT", 
+      "line_number": 20, 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "attribute": "EXIT_EVENT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.EXIT_EVENT", 
+      "line_number": 20, 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "attribute": "STATE_HANGAR_FILTERED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.STATE_HANGAR_FILTERED", 
+      "line_number": 24, 
+      "scope": "getInfoPageSoundSpace"
+    }, 
+    {
+      "attribute": "STATE_HANGAR_FILTERED_ON", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.STATE_HANGAR_FILTERED_ON", 
+      "line_number": 24, 
+      "scope": "getInfoPageSoundSpace"
+    }, 
+    {
+      "attribute": "STATE_HANGAR_FILTERED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.STATE_HANGAR_FILTERED", 
+      "line_number": 24, 
+      "scope": "getInfoPageSoundSpace"
+    }, 
+    {
+      "attribute": "STATE_HANGAR_FILTERED_OFF", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SOUNDS.STATE_HANGAR_FILTERED_OFF", 
+      "line_number": 24, 
+      "scope": "getInfoPageSoundSpace"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "name", 
+        "entranceStates", 
+        "exitStates", 
+        "persistentSounds", 
+        "stoppableSounds", 
+        "priorities", 
+        "autoStart", 
+        "enterEvent", 
+        "exitEvent"
+      ], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getMainSoundSpace", 
+      "target_name": "CommonSoundSpaceSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "name", 
+        "entranceStates", 
+        "exitStates", 
+        "persistentSounds", 
+        "stoppableSounds", 
+        "priorities", 
+        "autoStart"
+      ], 
+      "line_number": 24, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getInfoPageSoundSpace", 
+      "target_name": "CommonSoundSpaceSettings"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "getMainSoundSpace", 
+      "value_expression": "Call(func=Name(id='CommonSoundSpaceSettings', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='clan_supply_main_view')), keyword(arg='entranceStates', value=Dict(keys=[Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='STATE_HANGAR_PLACE', ctx=Load()), Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='STATE_HP_CLANS_INSIDE', ctx=Load())], values=[Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='STATE_HANGAR_PLACE_CLANS', ctx=Load()), Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='STATE_HP_CLANS_INSIDE_SUPPLY', ctx=Load())])), keyword(arg='exitStates', value=Dict(keys=[Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='STATE_HP_CLANS_INSIDE', ctx=Load())], values=[Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='STATE_HP_CLANS_INSIDE_MAIN', ctx=Load())])), keyword(arg='persistentSounds', value=Tuple(elts=[], ctx=Load())), keyword(arg='stoppableSounds', value=Tuple(elts=[], ctx=Load())), keyword(arg='priorities', value=Tuple(elts=[], ctx=Load())), keyword(arg='autoStart', value=Name(id='True', ctx=Load())), keyword(arg='enterEvent', value=Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='ENTER_EVENT', ctx=Load())), keyword(arg='exitEvent', value=Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='EXIT_EVENT', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "getInfoPageSoundSpace", 
+      "value_expression": "Call(func=Name(id='CommonSoundSpaceSettings', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='clan_supply_info_page')), keyword(arg='entranceStates', value=Dict(keys=[Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='STATE_HANGAR_FILTERED', ctx=Load())], values=[Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='STATE_HANGAR_FILTERED_ON', ctx=Load())])), keyword(arg='exitStates', value=Dict(keys=[Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='STATE_HANGAR_FILTERED', ctx=Load())], values=[Attribute(value=Name(id='SOUNDS', ctx=Load()), attr='STATE_HANGAR_FILTERED_OFF', ctx=Load())])), keyword(arg='persistentSounds', value=Tuple(elts=[], ctx=Load())), keyword(arg='stoppableSounds', value=Tuple(elts=[], ctx=Load())), keyword(arg='priorities', value=Tuple(elts=[], ctx=Load())), keyword(arg='autoStart', value=Name(id='True', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "sound_helper", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "CommonSoundSpaceSettings", 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "SOUNDS", 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "SOUNDS", 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "SOUNDS", 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "SOUNDS", 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "SOUNDS", 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "SOUNDS", 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "True", 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "SOUNDS", 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "SOUNDS", 
+      "scope": "getMainSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "CommonSoundSpaceSettings", 
+      "scope": "getInfoPageSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "SOUNDS", 
+      "scope": "getInfoPageSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "SOUNDS", 
+      "scope": "getInfoPageSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "SOUNDS", 
+      "scope": "getInfoPageSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "SOUNDS", 
+      "scope": "getInfoPageSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "True", 
+      "scope": "getInfoPageSoundSpace"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CONST_CONTAINER"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sound_helper", 
+      "target_name": "shared_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CommonSoundSpaceSettings"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sound_helper", 
+      "target_name": "sound_gui_manager"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "sound_helper.SOUNDS", 
+      "target_name": "CONST_CONTAINER"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7aff6cb32b22950a497fa2a57fd99004ece4d3af", 
+  "size_bytes": 1564, 
+  "source_path": "scripts/client/gui/impl/lobby/clan_supply/sound_helper.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "SOUNDS", 
+      "qualified_name": "SOUNDS", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS.ENTER_EVENT|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "ENTER_EVENT", 
+      "qualified_name": "SOUNDS.ENTER_EVENT", 
+      "value_expression": "Str(s='clans_supply_map_carro45t_enter')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS.EXIT_EVENT|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "EXIT_EVENT", 
+      "qualified_name": "SOUNDS.EXIT_EVENT", 
+      "value_expression": "Str(s='clans_supply_map_carro45t_exit')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS.STATE_HP_CLANS_INSIDE|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "STATE_HP_CLANS_INSIDE", 
+      "qualified_name": "SOUNDS.STATE_HP_CLANS_INSIDE", 
+      "value_expression": "Str(s='STATE_hp_clans_inside')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS.STATE_HP_CLANS_INSIDE_SUPPLY|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "STATE_HP_CLANS_INSIDE_SUPPLY", 
+      "qualified_name": "SOUNDS.STATE_HP_CLANS_INSIDE_SUPPLY", 
+      "value_expression": "Str(s='STATE_hp_clans_inside_supply')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS.STATE_HP_CLANS_INSIDE_MAIN|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "STATE_HP_CLANS_INSIDE_MAIN", 
+      "qualified_name": "SOUNDS.STATE_HP_CLANS_INSIDE_MAIN", 
+      "value_expression": "Str(s='STATE_hp_clans_inside_main')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS.STATE_HANGAR_FILTERED|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "STATE_HANGAR_FILTERED", 
+      "qualified_name": "SOUNDS.STATE_HANGAR_FILTERED", 
+      "value_expression": "Str(s='STATE_hangar_filtered')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS.STATE_HANGAR_FILTERED_ON|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "STATE_HANGAR_FILTERED_ON", 
+      "qualified_name": "SOUNDS.STATE_HANGAR_FILTERED_ON", 
+      "value_expression": "Str(s='STATE_hangar_filtered_on')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS.STATE_HANGAR_FILTERED_OFF|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "STATE_HANGAR_FILTERED_OFF", 
+      "qualified_name": "SOUNDS.STATE_HANGAR_FILTERED_OFF", 
+      "value_expression": "Str(s='STATE_hangar_filtered_off')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS.STATE_HANGAR_PLACE|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "STATE_HANGAR_PLACE", 
+      "qualified_name": "SOUNDS.STATE_HANGAR_PLACE", 
+      "value_expression": "Str(s='STATE_hangar_place')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUNDS.STATE_HANGAR_PLACE_CLANS|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "STATE_HANGAR_PLACE_CLANS", 
+      "qualified_name": "SOUNDS.STATE_HANGAR_PLACE_CLANS", 
+      "value_expression": "Str(s='STATE_hangar_place_clans')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getMainSoundSpace|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getMainSoundSpace", 
+      "qualified_name": "getMainSoundSpace", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getInfoPageSoundSpace|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "getInfoPageSoundSpace", 
+      "qualified_name": "getInfoPageSoundSpace", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

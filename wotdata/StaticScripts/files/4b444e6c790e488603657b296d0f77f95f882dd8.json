@@ -1,0 +1,170 @@
+{
+  "analyzed_source_sha1": "2e2123f080b9b8510e63d3209ab2c4cc8e7f4e02", 
+  "attribute_accesses": [
+    {
+      "attribute": "isFavorite", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.isFavorite", 
+      "line_number": 7, 
+      "scope": "vehicleComparisonKey"
+    }, 
+    {
+      "attribute": "nationName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.nationName", 
+      "line_number": 8, 
+      "scope": "vehicleComparisonKey"
+    }, 
+    {
+      "attribute": "type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.type", 
+      "line_number": 9, 
+      "scope": "vehicleComparisonKey"
+    }, 
+    {
+      "attribute": "level", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.level", 
+      "line_number": 10, 
+      "scope": "vehicleComparisonKey"
+    }, 
+    {
+      "attribute": "userName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.userName", 
+      "line_number": 11, 
+      "scope": "vehicleComparisonKey"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "vehicleComparisonKey", 
+      "value_expression": "Tuple(elts=[UnaryOp(op=Not(), operand=Attribute(value=Name(id='vehicle', ctx=Load()), attr='isFavorite', ctx=Load())), Subscript(value=Name(id='GUI_NATIONS_ORDER_INDEX', ctx=Load()), slice=Index(value=Attribute(value=Name(id='vehicle', ctx=Load()), attr='nationName', ctx=Load())), ctx=Load()), Subscript(value=Name(id='VEHICLE_TYPES_ORDER_INDICES', ctx=Load()), slice=Index(value=Attribute(value=Name(id='vehicle', ctx=Load()), attr='type', ctx=Load())), ctx=Load()), Attribute(value=Name(id='vehicle', ctx=Load()), attr='level', ctx=Load()), Attribute(value=Name(id='vehicle', ctx=Load()), attr='userName', ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "vehicle", 
+      "scope": "vehicleComparisonKey"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "GUI_NATIONS_ORDER_INDEX", 
+      "scope": "vehicleComparisonKey"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "vehicle", 
+      "scope": "vehicleComparisonKey"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "VEHICLE_TYPES_ORDER_INDICES", 
+      "scope": "vehicleComparisonKey"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "vehicle", 
+      "scope": "vehicleComparisonKey"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "vehicle", 
+      "scope": "vehicleComparisonKey"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "vehicle", 
+      "scope": "vehicleComparisonKey"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GUI_NATIONS_ORDER_INDEX"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VEHICLE_TYPES_ORDER_INDICES"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.shared.gui_items.Vehicle"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2e2123f080b9b8510e63d3209ab2c4cc8e7f4e02", 
+  "size_bytes": 445, 
+  "source_path": "scripts/client/last_stand/gui/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "vehicle"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "vehicleComparisonKey|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "vehicleComparisonKey", 
+      "qualified_name": "vehicleComparisonKey", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

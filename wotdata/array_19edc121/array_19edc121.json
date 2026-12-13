@@ -1,0 +1,167 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "array.ArrayType|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/array", 
+      "source_name": "array.ArrayType", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "array.array|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/array", 
+      "source_name": "array.array", 
+      "target_name": "__builtin__.object"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "9a50cbe4c16d748acf69ea12d63f75a536f452d7", 
+      "source": {
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 3 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-12T22:36:50Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:36:50Z", 
+  "module": "array", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 3 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 5, 
+        "attribute_names": [
+          "ArrayType", 
+          "array"
+        ]
+      }, 
+      "doc": "This module defines an object type which can efficiently represent\nan array of basic values: characters, integers, floating point\nnumbers.  Arrays are sequence types and behave very much like lists,\nexcept that the type of objects stored in them is constrained.  The\ntype is specified at object creation time by using a type code, which\nis a single character.  The following type codes are defined:\n\n    Type code   C Type             Minimum size in bytes \n    'c'         character          1 \n    'b'         signed integer     1 \n    'B'         unsigned integer   1 \n    'u'         Unicode character  2 \n    'h'         signed integer     2 \n    'H'         unsigned integer   2 \n    'i'         signed integer     2 \n    'I'         unsigned integer   2 \n    'l'         signed integer     4 \n    'L'         unsigned integer   4 \n    'f'         floating point     4 \n    'd'         floating point     8 \n\nThe constructor is:\n\narray(typecode [, initializer]) -- create a new array\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "array", 
+      "kind": "module", 
+      "module": "array", 
+      "name": "array", 
+      "qualified_name": "array", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "array", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 50, 
+        "attribute_names": [
+          "append", 
+          "buffer_info", 
+          "byteswap", 
+          "count", 
+          "extend", 
+          "fromfile", 
+          "fromlist", 
+          "fromstring", 
+          "fromunicode", 
+          "index", 
+          "insert", 
+          "itemsize", 
+          "pop", 
+          "read", 
+          "remove", 
+          "reverse", 
+          "tofile", 
+          "tolist", 
+          "tostring", 
+          "tounicode", 
+          "typecode", 
+          "write"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "array(typecode [, initializer]) -> array\n\nReturn a new array whose items are restricted by typecode, and\ninitialized from the optional initializer value, which must be a list,\nstring or iterable over elements of the appropriate type.\n\nArrays represent basic values and behave very much like lists, except\nthe type of objects stored in them is constrained.\n\nMethods:\n\nappend() -- append a new item to the end of the array\nbuffer_info() -- return information giving the current memory info\nbyteswap() -- byteswap all the items of the array\ncount() -- return number of occurrences of an object\nextend() -- extend array by appending multiple elements from an iterable\nfromfile() -- read items from a file object\nfromlist() -- append items from the list\nfromstring() -- append items from the string\nindex() -- return index of first occurrence of an object\ninsert() -- insert a new item into the array at a provided position\npop() -- remove and return item (default last)\nread() -- DEPRECATED, use fromfile()\nremove() -- remove first occurrence of an object\nreverse() -- reverse the order of the items in the array\ntofile() -- write all items to a file object\ntolist() -- return the array converted to an ordinary list\ntostring() -- return the array converted to a string\nwrite() -- DEPRECATED, use tofile()\n\nAttributes:\n\ntypecode -- the typecode character used to create the array\nitemsize -- the length in bytes of one array item\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "array.ArrayType", 
+      "kind": "class", 
+      "module": "array", 
+      "name": "ArrayType", 
+      "qualified_name": "array.ArrayType", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "array", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 50, 
+        "attribute_names": [
+          "append", 
+          "buffer_info", 
+          "byteswap", 
+          "count", 
+          "extend", 
+          "fromfile", 
+          "fromlist", 
+          "fromstring", 
+          "fromunicode", 
+          "index", 
+          "insert", 
+          "itemsize", 
+          "pop", 
+          "read", 
+          "remove", 
+          "reverse", 
+          "tofile", 
+          "tolist", 
+          "tostring", 
+          "tounicode", 
+          "typecode", 
+          "write"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "array(typecode [, initializer]) -> array\n\nReturn a new array whose items are restricted by typecode, and\ninitialized from the optional initializer value, which must be a list,\nstring or iterable over elements of the appropriate type.\n\nArrays represent basic values and behave very much like lists, except\nthe type of objects stored in them is constrained.\n\nMethods:\n\nappend() -- append a new item to the end of the array\nbuffer_info() -- return information giving the current memory info\nbyteswap() -- byteswap all the items of the array\ncount() -- return number of occurrences of an object\nextend() -- extend array by appending multiple elements from an iterable\nfromfile() -- read items from a file object\nfromlist() -- append items from the list\nfromstring() -- append items from the string\nindex() -- return index of first occurrence of an object\ninsert() -- insert a new item into the array at a provided position\npop() -- remove and return item (default last)\nread() -- DEPRECATED, use fromfile()\nremove() -- remove first occurrence of an object\nreverse() -- reverse the order of the items in the array\ntofile() -- write all items to a file object\ntolist() -- return the array converted to an ordinary list\ntostring() -- return the array converted to a string\nwrite() -- DEPRECATED, use tofile()\n\nAttributes:\n\ntypecode -- the typecode character used to create the array\nitemsize -- the length in bytes of one array item\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "array.array", 
+      "kind": "class", 
+      "module": "array", 
+      "name": "array", 
+      "qualified_name": "array.array", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "array", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "array runtime API", 
+  "unknowns": []
+}

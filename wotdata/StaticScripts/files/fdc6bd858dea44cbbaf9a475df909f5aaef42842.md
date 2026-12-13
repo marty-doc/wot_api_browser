@@ -1,0 +1,205 @@
+# Static script analysis
+
+- Source: scripts/client/gui/Scaleform/daapi/view/battle/shared/vehicle_mechanics/decorative_crosshairs/accuracy_crosshair.py
+- Source type: loose
+- Package: 
+- SHA-1: 5e8cb07ddae8b9ae68e332e306900c3cfa64f96a
+- Status: **SOURCE_PARSED**
+- Module: accuracy_crosshair
+
+Static evidence does not prove runtime loading, reachability or safety.
+
+## Module
+
+(No module docstring recorded.)
+
+## Classes, functions, methods and assignments
+
+- AccuracyDecorativeCrosshair — class (line 16)
+  - Bases: AccuracyStackDecorativeCrosshairMeta; ContainersListener; IMechanicStatesListenerLogic
+- AccuracyDecorativeCrosshair.__init__ — method (line 18)
+  - Arguments: self
+- AccuracyDecorativeCrosshair.onStatePrepared — method (line 26)
+  - Arguments: self; state
+  - Decorators: Name(id='eventHandler', ctx=Load())
+- AccuracyDecorativeCrosshair.onStateObservation — method (line 32)
+  - Arguments: self; state
+  - Decorators: Name(id='eventHandler', ctx=Load())
+- AccuracyDecorativeCrosshair.onStateTick — method (line 36)
+  - Arguments: self; state
+  - Decorators: Name(id='eventHandler', ctx=Load())
+- AccuracyDecorativeCrosshair._getViewUpdaters — method (line 40)
+  - Arguments: self
+- AccuracyDecorativeCrosshair.updateSpeedLimit — method (line 43)
+  - Arguments: self; value; forced
+  - Defaults: Name(id='False', ctx=Load())
+- AccuracyDecorativeCrosshair.onVehicleStateUpdated — method (line 48)
+  - Arguments: self; stateID; value
+- AccuracyDecorativeCrosshair.onVehicleStateUpdated.isSpeedLimitActive — assignment (line 51)
+- AccuracyDecorativeCrosshair.__update — method (line 54)
+  - Arguments: self; state
+
+## Imports and inheritance
+
+- accuracy_crosshair -> __future__ (IMPORTS, line 2)
+- accuracy_crosshair -> typing (IMPORTS, line 3)
+- accuracy_crosshair -> events_containers.common.containers (IMPORTS, line 4)
+- accuracy_crosshair -> events_handler (IMPORTS, line 5)
+- accuracy_crosshair -> gui.battle_control.battle_constants (IMPORTS, line 6)
+- accuracy_crosshair -> gui.Scaleform.daapi.view.meta.AccuracyStackDecorativeCrosshairMeta (IMPORTS, line 7)
+- accuracy_crosshair -> gui.veh_mechanics.battle.updaters.mechanics.mechanic_passenger_updater (IMPORTS, line 8)
+- accuracy_crosshair -> gui.veh_mechanics.battle.updaters.mechanics.mechanic_states_updater (IMPORTS, line 9)
+- accuracy_crosshair -> gui.veh_mechanics.battle.updaters.vehicle_state_updater (IMPORTS, line 10)
+- accuracy_crosshair -> items.vehicle_mechanics_types (IMPORTS, line 11)
+- accuracy_crosshair -> vehicles.mechanics.mechanic_states (IMPORTS, line 12)
+- accuracy_crosshair -> AccuracyStacksController (IMPORTS, line 14)
+- accuracy_crosshair.AccuracyDecorativeCrosshair -> AccuracyStackDecorativeCrosshairMeta (INHERITS, line 16)
+- accuracy_crosshair.AccuracyDecorativeCrosshair -> ContainersListener (INHERITS, line 16)
+- accuracy_crosshair.AccuracyDecorativeCrosshair -> IMechanicStatesListenerLogic (INHERITS, line 16)
+
+## Function and method calls
+
+- AccuracyDecorativeCrosshair.__init__ -> super().__init__ (line 19)
+- AccuracyDecorativeCrosshair.__init__ -> super (line 19)
+- AccuracyDecorativeCrosshair.onStatePrepared -> self.as_setInitDataS (line 29)
+- AccuracyDecorativeCrosshair.onStatePrepared -> self.updateSpeedLimit (line 30)
+- AccuracyDecorativeCrosshair.onStateObservation -> self.__update (line 34)
+- AccuracyDecorativeCrosshair.onStateTick -> self.__update (line 38)
+- AccuracyDecorativeCrosshair._getViewUpdaters -> VehicleMechanicPassengerUpdater (line 41)
+- AccuracyDecorativeCrosshair._getViewUpdaters -> VehicleMechanicStatesUpdater (line 41)
+- AccuracyDecorativeCrosshair._getViewUpdaters -> VehicleStateUpdater (line 41)
+- AccuracyDecorativeCrosshair.updateSpeedLimit -> self.as_setSpeedLimitActiveS (line 46)
+- AccuracyDecorativeCrosshair.onVehicleStateUpdated -> abs (line 51)
+- AccuracyDecorativeCrosshair.onVehicleStateUpdated -> self.updateSpeedLimit (line 52)
+- AccuracyDecorativeCrosshair.__update -> self.as_setStacksProgresS (line 58)
+- AccuracyDecorativeCrosshair.__update -> self.as_setGainingActiveS (line 61)
+
+## Attribute access
+
+- typing.TYPE_CHECKING [LOAD] (line 13)
+- super().__init__ [LOAD] (line 19)
+- self.__level [STORE] (line 20)
+- self.__progress [STORE] (line 21)
+- self.__speedThreshold [STORE] (line 22)
+- self.__isGainingActive [STORE] (line 23)
+- self.__isSpeedLimitActive [STORE] (line 24)
+- self.__speedThreshold [STORE] (line 28)
+- state.speedThreshold [LOAD] (line 28)
+- self.as_setInitDataS [LOAD] (line 29)
+- state.maxLevel [LOAD] (line 29)
+- self.__speedThreshold [LOAD] (line 29)
+- self.updateSpeedLimit [LOAD] (line 30)
+- self.__isSpeedLimitActive [LOAD] (line 30)
+- self.__update [LOAD] (line 34)
+- self.__update [LOAD] (line 38)
+- VehicleMechanicKeys.ACCURACY_STACKS [LOAD] (line 41)
+- VehicleMechanicKeys.ACCURACY_STACKS [LOAD] (line 41)
+- self.__isSpeedLimitActive [LOAD] (line 44)
+- self.__isSpeedLimitActive [STORE] (line 45)
+- self.as_setSpeedLimitActiveS [LOAD] (line 46)
+- self.__isSpeedLimitActive [LOAD] (line 46)
+- VEHICLE_VIEW_STATE.SPEED [LOAD] (line 49)
+- self.__speedThreshold [LOAD] (line 51)
+- self.updateSpeedLimit [LOAD] (line 52)
+- self.__level [LOAD] (line 55)
+- state.level [LOAD] (line 55)
+- self.__progress [LOAD] (line 55)
+- state.progress [LOAD] (line 55)
+- self.__level [STORE] (line 56)
+- state.level [LOAD] (line 56)
+- self.__progress [STORE] (line 57)
+- state.progress [LOAD] (line 57)
+- self.as_setStacksProgresS [LOAD] (line 58)
+- self.__level [LOAD] (line 58)
+- self.__progress [LOAD] (line 58)
+- self.__isGainingActive [LOAD] (line 59)
+- state.isGainingActive [LOAD] (line 59)
+- self.__isGainingActive [STORE] (line 60)
+- state.isGainingActive [LOAD] (line 60)
+- self.as_setGainingActiveS [LOAD] (line 61)
+- self.__isGainingActive [LOAD] (line 61)
+
+## Control flow and exception handling
+
+- IF in accuracy_crosshair (line 13)
+- ATTRIBUTE_ASSIGNMENT in AccuracyDecorativeCrosshair.__init__ (line 20)
+- ATTRIBUTE_ASSIGNMENT in AccuracyDecorativeCrosshair.__init__ (line 21)
+- ATTRIBUTE_ASSIGNMENT in AccuracyDecorativeCrosshair.__init__ (line 22)
+- ATTRIBUTE_ASSIGNMENT in AccuracyDecorativeCrosshair.__init__ (line 23)
+- ATTRIBUTE_ASSIGNMENT in AccuracyDecorativeCrosshair.__init__ (line 24)
+- ATTRIBUTE_ASSIGNMENT in AccuracyDecorativeCrosshair.onStatePrepared (line 28)
+- RETURN in AccuracyDecorativeCrosshair._getViewUpdaters (line 41)
+- IF in AccuracyDecorativeCrosshair.updateSpeedLimit (line 44)
+- ATTRIBUTE_ASSIGNMENT in AccuracyDecorativeCrosshair.updateSpeedLimit (line 45)
+- IF in AccuracyDecorativeCrosshair.onVehicleStateUpdated (line 49)
+- RETURN in AccuracyDecorativeCrosshair.onVehicleStateUpdated (line 50)
+- IF in AccuracyDecorativeCrosshair.__update (line 55)
+- ATTRIBUTE_ASSIGNMENT in AccuracyDecorativeCrosshair.__update (line 56)
+- ATTRIBUTE_ASSIGNMENT in AccuracyDecorativeCrosshair.__update (line 57)
+- IF in AccuracyDecorativeCrosshair.__update (line 59)
+- ATTRIBUTE_ASSIGNMENT in AccuracyDecorativeCrosshair.__update (line 60)
+
+## Name references
+
+- typing in accuracy_crosshair (line 13)
+- super in AccuracyDecorativeCrosshair.__init__ (line 19)
+- AccuracyDecorativeCrosshair in AccuracyDecorativeCrosshair.__init__ (line 19)
+- self in AccuracyDecorativeCrosshair.__init__ (line 19)
+- self in AccuracyDecorativeCrosshair.__init__ (line 20)
+- self in AccuracyDecorativeCrosshair.__init__ (line 21)
+- self in AccuracyDecorativeCrosshair.__init__ (line 22)
+- self in AccuracyDecorativeCrosshair.__init__ (line 23)
+- False in AccuracyDecorativeCrosshair.__init__ (line 23)
+- self in AccuracyDecorativeCrosshair.__init__ (line 24)
+- False in AccuracyDecorativeCrosshair.__init__ (line 24)
+- self in AccuracyDecorativeCrosshair.onStatePrepared (line 28)
+- state in AccuracyDecorativeCrosshair.onStatePrepared (line 28)
+- self in AccuracyDecorativeCrosshair.onStatePrepared (line 29)
+- state in AccuracyDecorativeCrosshair.onStatePrepared (line 29)
+- self in AccuracyDecorativeCrosshair.onStatePrepared (line 29)
+- self in AccuracyDecorativeCrosshair.onStatePrepared (line 30)
+- self in AccuracyDecorativeCrosshair.onStatePrepared (line 30)
+- True in AccuracyDecorativeCrosshair.onStatePrepared (line 30)
+- self in AccuracyDecorativeCrosshair.onStateObservation (line 34)
+- state in AccuracyDecorativeCrosshair.onStateObservation (line 34)
+- self in AccuracyDecorativeCrosshair.onStateTick (line 38)
+- state in AccuracyDecorativeCrosshair.onStateTick (line 38)
+- VehicleMechanicPassengerUpdater in AccuracyDecorativeCrosshair._getViewUpdaters (line 41)
+- VehicleMechanicKeys in AccuracyDecorativeCrosshair._getViewUpdaters (line 41)
+- self in AccuracyDecorativeCrosshair._getViewUpdaters (line 41)
+- VehicleMechanicStatesUpdater in AccuracyDecorativeCrosshair._getViewUpdaters (line 41)
+- VehicleMechanicKeys in AccuracyDecorativeCrosshair._getViewUpdaters (line 41)
+- self in AccuracyDecorativeCrosshair._getViewUpdaters (line 41)
+- VehicleStateUpdater in AccuracyDecorativeCrosshair._getViewUpdaters (line 41)
+- self in AccuracyDecorativeCrosshair._getViewUpdaters (line 41)
+- self in AccuracyDecorativeCrosshair.updateSpeedLimit (line 44)
+- value in AccuracyDecorativeCrosshair.updateSpeedLimit (line 44)
+- forced in AccuracyDecorativeCrosshair.updateSpeedLimit (line 44)
+- self in AccuracyDecorativeCrosshair.updateSpeedLimit (line 45)
+- value in AccuracyDecorativeCrosshair.updateSpeedLimit (line 45)
+- self in AccuracyDecorativeCrosshair.updateSpeedLimit (line 46)
+- self in AccuracyDecorativeCrosshair.updateSpeedLimit (line 46)
+- stateID in AccuracyDecorativeCrosshair.onVehicleStateUpdated (line 49)
+- VEHICLE_VIEW_STATE in AccuracyDecorativeCrosshair.onVehicleStateUpdated (line 49)
+- abs in AccuracyDecorativeCrosshair.onVehicleStateUpdated (line 51)
+- value in AccuracyDecorativeCrosshair.onVehicleStateUpdated (line 51)
+- self in AccuracyDecorativeCrosshair.onVehicleStateUpdated (line 51)
+- self in AccuracyDecorativeCrosshair.onVehicleStateUpdated (line 52)
+- isSpeedLimitActive in AccuracyDecorativeCrosshair.onVehicleStateUpdated (line 52)
+- self in AccuracyDecorativeCrosshair.__update (line 55)
+- state in AccuracyDecorativeCrosshair.__update (line 55)
+- self in AccuracyDecorativeCrosshair.__update (line 55)
+- state in AccuracyDecorativeCrosshair.__update (line 55)
+- self in AccuracyDecorativeCrosshair.__update (line 56)
+- state in AccuracyDecorativeCrosshair.__update (line 56)
+- self in AccuracyDecorativeCrosshair.__update (line 57)
+- state in AccuracyDecorativeCrosshair.__update (line 57)
+- self in AccuracyDecorativeCrosshair.__update (line 58)
+- self in AccuracyDecorativeCrosshair.__update (line 58)
+- self in AccuracyDecorativeCrosshair.__update (line 58)
+- self in AccuracyDecorativeCrosshair.__update (line 59)
+- state in AccuracyDecorativeCrosshair.__update (line 59)
+- self in AccuracyDecorativeCrosshair.__update (line 60)
+- state in AccuracyDecorativeCrosshair.__update (line 60)
+- self in AccuracyDecorativeCrosshair.__update (line 61)
+- self in AccuracyDecorativeCrosshair.__update (line 61)

@@ -1,0 +1,479 @@
+{
+  "analyzed_source_sha1": "92beb5aa2fd0330cd43a3968e9349a36e3c28185", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 10, 
+      "scope": "MapBoxAwardsViewModel.__init__"
+    }, 
+    {
+      "attribute": "_getViewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getViewModel", 
+      "line_number": 14, 
+      "scope": "MapBoxAwardsViewModel.rewards"
+    }, 
+    {
+      "attribute": "_getNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getNumber", 
+      "line_number": 21, 
+      "scope": "MapBoxAwardsViewModel.getBattlesNumber"
+    }, 
+    {
+      "attribute": "_setNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setNumber", 
+      "line_number": 24, 
+      "scope": "MapBoxAwardsViewModel.setBattlesNumber"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 27, 
+      "scope": "MapBoxAwardsViewModel._initialize"
+    }, 
+    {
+      "attribute": "_addViewModelProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addViewModelProperty", 
+      "line_number": 28, 
+      "scope": "MapBoxAwardsViewModel._initialize"
+    }, 
+    {
+      "attribute": "_addNumberProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addNumberProperty", 
+      "line_number": 29, 
+      "scope": "MapBoxAwardsViewModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapBoxAwardsViewModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MapBoxAwardsViewModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MapBoxAwardsViewModel.rewards", 
+      "target_name": "self._getViewModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MapBoxAwardsViewModel.getBattlesNumber", 
+      "target_name": "self._getNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MapBoxAwardsViewModel.setBattlesNumber", 
+      "target_name": "self._setNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapBoxAwardsViewModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MapBoxAwardsViewModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MapBoxAwardsViewModel._initialize", 
+      "target_name": "self._addViewModelProperty"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapBoxAwardsViewModel._initialize", 
+      "target_name": "UserListModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MapBoxAwardsViewModel._initialize", 
+      "target_name": "self._addNumberProperty"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "MapBoxAwardsViewModel.rewards", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getViewModel', ctx=Load()), args=[Num(n=0)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "MapBoxAwardsViewModel.getRewardsType", 
+      "value_expression": "Name(id='IconBonusModel', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "MapBoxAwardsViewModel.getBattlesNumber", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getNumber', ctx=Load()), args=[Num(n=1)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "map_box_awards_view_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "MapBoxAwardsViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "MapBoxAwardsViewModel", 
+      "scope": "MapBoxAwardsViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "MapBoxAwardsViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "properties", 
+      "scope": "MapBoxAwardsViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "commands", 
+      "scope": "MapBoxAwardsViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "MapBoxAwardsViewModel.rewards"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "IconBonusModel", 
+      "scope": "MapBoxAwardsViewModel.getRewardsType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "MapBoxAwardsViewModel.getBattlesNumber"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "MapBoxAwardsViewModel.setBattlesNumber"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "value", 
+      "scope": "MapBoxAwardsViewModel.setBattlesNumber"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "super", 
+      "scope": "MapBoxAwardsViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "MapBoxAwardsViewModel", 
+      "scope": "MapBoxAwardsViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "MapBoxAwardsViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "MapBoxAwardsViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "UserListModel", 
+      "scope": "MapBoxAwardsViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "MapBoxAwardsViewModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "map_box_awards_view_model", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UserListModel"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "map_box_awards_view_model", 
+      "target_name": "gui.impl.wrappers.user_list_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IconBonusModel"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "map_box_awards_view_model", 
+      "target_name": "gui.impl.gen.view_models.common.missions.bonuses.icon_bonus_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "map_box_awards_view_model.MapBoxAwardsViewModel", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "92beb5aa2fd0330cd43a3968e9349a36e3c28185", 
+  "size_bytes": 1028, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/views/lobby/mapbox/map_box_awards_view_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapBoxAwardsViewModel|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "MapBoxAwardsViewModel", 
+      "qualified_name": "MapBoxAwardsViewModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapBoxAwardsViewModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "MapBoxAwardsViewModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=2)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapBoxAwardsViewModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "MapBoxAwardsViewModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapBoxAwardsViewModel.rewards|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "rewards", 
+      "qualified_name": "MapBoxAwardsViewModel.rewards", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapBoxAwardsViewModel.getRewardsType|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getRewardsType", 
+      "qualified_name": "MapBoxAwardsViewModel.getRewardsType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapBoxAwardsViewModel.getBattlesNumber|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "getBattlesNumber", 
+      "qualified_name": "MapBoxAwardsViewModel.getBattlesNumber", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapBoxAwardsViewModel.setBattlesNumber|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "setBattlesNumber", 
+      "qualified_name": "MapBoxAwardsViewModel.setBattlesNumber", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapBoxAwardsViewModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "_initialize", 
+      "qualified_name": "MapBoxAwardsViewModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

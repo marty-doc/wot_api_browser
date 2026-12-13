@@ -1,0 +1,234 @@
+{
+  "analyzed_source_sha1": "70ae12e554e6630b5672942700de5b43ea2ec6cc", 
+  "attribute_accesses": [
+    {
+      "attribute": "warnpy3k", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "warnings.warnpy3k", 
+      "line_number": 4, 
+      "scope": "dbhash"
+    }, 
+    {
+      "attribute": "modules", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.modules", 
+      "line_number": 8, 
+      "scope": "dbhash"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "bsddb.error", 
+      "line_number": 12, 
+      "scope": "dbhash"
+    }, 
+    {
+      "attribute": "hashopen", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "bsddb.hashopen", 
+      "line_number": 15, 
+      "scope": "open"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "stacklevel"
+      ], 
+      "line_number": 4, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "dbhash", 
+      "target_name": "warnings.warnpy3k"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "open", 
+      "target_name": "bsddb.hashopen"
+    }
+  ], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 5, 
+      "scope": "dbhash"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 7, 
+      "scope": "dbhash", 
+      "target": ""
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 8, 
+      "scope": "dbhash", 
+      "targets": [
+        "Subscript(value=Attribute(value=Name(id='sys', ctx=Load()), attr='modules', ctx=Load()), slice=Index(value=Name(id='__name__', ctx=Load())), ctx=Del())"
+      ]
+    }, 
+    {
+      "exception_expression": "", 
+      "kind": "RAISE", 
+      "line": 9, 
+      "scope": "dbhash"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "open", 
+      "value_expression": "Call(func=Attribute(value=Name(id='bsddb', ctx=Load()), attr='hashopen', ctx=Load()), args=[Name(id='file', ctx=Load()), Name(id='flag', ctx=Load()), Name(id='mode', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "dbhash", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "warnings", 
+      "scope": "dbhash"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "ImportError", 
+      "scope": "dbhash"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "sys", 
+      "scope": "dbhash"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "__name__", 
+      "scope": "dbhash"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "bsddb", 
+      "scope": "dbhash"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "bsddb", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "file", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "flag", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "mode", 
+      "scope": "open"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dbhash", 
+      "target_name": "sys"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dbhash", 
+      "target_name": "warnings"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dbhash", 
+      "target_name": "bsddb"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "70ae12e554e6630b5672942700de5b43ea2ec6cc", 
+  "size_bytes": 385, 
+  "source_path": "scripts/common/Lib/dbhash.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='error'), Str(s='open')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "error|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "error", 
+      "qualified_name": "error", 
+      "value_expression": "Attribute(value=Name(id='bsddb', ctx=Load()), attr='error', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "file", 
+        "flag", 
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='r')", 
+        "Num(n=438)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "open|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "open", 
+      "qualified_name": "open", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

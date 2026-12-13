@@ -1,0 +1,751 @@
+{
+  "analyzed_source_sha1": "6ed352e74419284ff5df8030630184f2e11cd27a", 
+  "attribute_accesses": [
+    {
+      "attribute": "byteorder", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.byteorder", 
+      "line_number": 6, 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "structures.append", 
+      "line_number": 31, 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "byteswapped_structures.append", 
+      "line_number": 32, 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "attribute": "assertEqual", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.assertEqual", 
+      "line_number": 38, 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "attribute": "offset", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typ.value.offset", 
+      "line_number": 38, 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typ.value", 
+      "line_number": 38, 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "o.value", 
+      "line_number": 40, 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "attribute": "assertEqual", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.assertEqual", 
+      "line_number": 41, 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "o.value", 
+      "line_number": 41, 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "attribute": "assertEqual", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.assertEqual", 
+      "line_number": 45, 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "attribute": "offset", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typ.value.offset", 
+      "line_number": 45, 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typ.value", 
+      "line_number": 45, 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "o.value", 
+      "line_number": 47, 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "attribute": "assertEqual", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.assertEqual", 
+      "line_number": 48, 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "o.value", 
+      "line_number": 48, 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "attribute": "main", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "unittest.main", 
+      "line_number": 52, 
+      "scope": "test_unaligned_structures"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "test_unaligned_structures", 
+      "target_name": "structures.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "test_unaligned_structures", 
+      "target_name": "byteswapped_structures.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TestStructures.test_native", 
+      "target_name": "self.assertEqual"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TestStructures.test_native", 
+      "target_name": "typ"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TestStructures.test_native", 
+      "target_name": "self.assertEqual"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 45, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TestStructures.test_swapped", 
+      "target_name": "self.assertEqual"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TestStructures.test_swapped", 
+      "target_name": "typ"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TestStructures.test_swapped", 
+      "target_name": "self.assertEqual"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "test_unaligned_structures", 
+      "target_name": "unittest.main"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "test_unaligned_structures", 
+      "test": "Compare(left=Attribute(value=Name(id='sys', ctx=Load()), attr='byteorder', ctx=Load()), ops=[Eq()], comparators=[Str(s='little')])"
+    }, 
+    {
+      "iterator": "List(elts=[Name(id='c_short', ctx=Load()), Name(id='c_int', ctx=Load()), Name(id='c_long', ctx=Load()), Name(id='c_longlong', ctx=Load()), Name(id='c_float', ctx=Load()), Name(id='c_double', ctx=Load()), Name(id='c_ushort', ctx=Load()), Name(id='c_uint', ctx=Load()), Name(id='c_ulong', ctx=Load()), Name(id='c_ulonglong', ctx=Load())], ctx=Load())", 
+      "kind": "FOR", 
+      "line": 10, 
+      "scope": "test_unaligned_structures", 
+      "target": "Name(id='typ', ctx=Store())"
+    }, 
+    {
+      "iterator": "Name(id='structures', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 37, 
+      "scope": "TestStructures.test_native", 
+      "target": "Name(id='typ', ctx=Store())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 40, 
+      "scope": "TestStructures.test_native", 
+      "target": "o.value", 
+      "value_expression": "Num(n=4)"
+    }, 
+    {
+      "iterator": "Name(id='byteswapped_structures', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 44, 
+      "scope": "TestStructures.test_swapped", 
+      "target": "Name(id='typ', ctx=Store())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 47, 
+      "scope": "TestStructures.test_swapped", 
+      "target": "o.value", 
+      "value_expression": "Num(n=4)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 51, 
+      "scope": "test_unaligned_structures", 
+      "test": "Compare(left=Name(id='__name__', ctx=Load()), ops=[Eq()], comparators=[Str(s='__main__')])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "test_unaligned_structures", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "sys", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "BigEndianStructure", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "LittleEndianStructure", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "c_short", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "c_int", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "c_long", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "c_longlong", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "c_float", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "c_double", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "c_ushort", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "c_uint", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "c_ulong", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "c_ulonglong", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "c_byte", 
+      "scope": "X"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "typ", 
+      "scope": "X"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "c_byte", 
+      "scope": "Y"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "typ", 
+      "scope": "Y"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "structures", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "X", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "byteswapped_structures", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "Y", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "structures", 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "self", 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "typ", 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "typ", 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "o", 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "self", 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "o", 
+      "scope": "TestStructures.test_native"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "byteswapped_structures", 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "self", 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "typ", 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "typ", 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "o", 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "self", 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "o", 
+      "scope": "TestStructures.test_swapped"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "__name__", 
+      "scope": "test_unaligned_structures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "unittest", 
+      "scope": "test_unaligned_structures"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_unaligned_structures", 
+      "target_name": "sys"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_unaligned_structures", 
+      "target_name": "unittest"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_unaligned_structures", 
+      "target_name": "ctypes"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 21, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_unaligned_structures.X", 
+      "target_name": "Structure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 26, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_unaligned_structures.Y", 
+      "target_name": "SwappedStructure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 34, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_unaligned_structures.TestStructures", 
+      "target_name": "unittest.TestCase"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6ed352e74419284ff5df8030630184f2e11cd27a", 
+  "size_bytes": 1220, 
+  "source_path": "scripts/common/Lib/ctypes/test/test_unaligned_structures.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "structures|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "structures", 
+      "qualified_name": "structures", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "byteswapped_structures|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "byteswapped_structures", 
+      "qualified_name": "byteswapped_structures", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SwappedStructure|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "SwappedStructure", 
+      "qualified_name": "SwappedStructure", 
+      "value_expression": "Name(id='BigEndianStructure', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SwappedStructure|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "SwappedStructure", 
+      "qualified_name": "SwappedStructure", 
+      "value_expression": "Name(id='LittleEndianStructure', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "X|class", 
+      "kind": "class", 
+      "line": 21, 
+      "name": "X", 
+      "qualified_name": "X", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "X._pack_|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "_pack_", 
+      "qualified_name": "X._pack_", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "X._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "_fields_", 
+      "qualified_name": "X._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='pad'), Name(id='c_byte', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='value'), Name(id='typ', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='SwappedStructure', ctx=Load())"
+      ], 
+      "bases": [
+        "SwappedStructure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Y|class", 
+      "kind": "class", 
+      "line": 26, 
+      "name": "Y", 
+      "qualified_name": "Y", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Y._pack_|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "_pack_", 
+      "qualified_name": "Y._pack_", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Y._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "_fields_", 
+      "qualified_name": "Y._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='pad'), Name(id='c_byte', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='value'), Name(id='typ', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='unittest', ctx=Load()), attr='TestCase', ctx=Load())"
+      ], 
+      "bases": [
+        "unittest.TestCase"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestStructures|class", 
+      "kind": "class", 
+      "line": 34, 
+      "name": "TestStructures", 
+      "qualified_name": "TestStructures", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestStructures.test_native|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "test_native", 
+      "qualified_name": "TestStructures.test_native", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestStructures.test_native.o|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "o", 
+      "qualified_name": "TestStructures.test_native.o", 
+      "value_expression": "Call(func=Name(id='typ', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestStructures.test_swapped|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 43, 
+      "name": "test_swapped", 
+      "qualified_name": "TestStructures.test_swapped", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestStructures.test_swapped.o|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "o", 
+      "qualified_name": "TestStructures.test_swapped.o", 
+      "value_expression": "Call(func=Name(id='typ', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

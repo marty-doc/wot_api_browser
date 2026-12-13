@@ -1,0 +1,345 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "c271e7856b28b95a20cd6fcdff6aac959a79a889", 
+  "attribute_accesses": [
+    {
+      "attribute": "doCmdIntArr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base.doCmdIntArr", 
+      "line_number": 11, 
+      "scope": "GrinchAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "base", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base", 
+      "line_number": 11, 
+      "scope": "GrinchAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "REQUEST_ID_NO_RESPONSE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.REQUEST_ID_NO_RESPONSE", 
+      "line_number": 11, 
+      "scope": "GrinchAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "CMD_ENQUEUE_IN_BATTLE_QUEUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.CMD_ENQUEUE_IN_BATTLE_QUEUE", 
+      "line_number": 11, 
+      "scope": "GrinchAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "GRINCH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "QUEUE_TYPE.GRINCH", 
+      "line_number": 11, 
+      "scope": "GrinchAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "isPlayerEntityChanging", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "events.isPlayerEntityChanging", 
+      "line_number": 14, 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }, 
+    {
+      "attribute": "doCmdInt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base.doCmdInt", 
+      "line_number": 15, 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }, 
+    {
+      "attribute": "base", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base", 
+      "line_number": 15, 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }, 
+    {
+      "attribute": "REQUEST_ID_NO_RESPONSE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.REQUEST_ID_NO_RESPONSE", 
+      "line_number": 15, 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }, 
+    {
+      "attribute": "CMD_DEQUEUE_FROM_BATTLE_QUEUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.CMD_DEQUEUE_FROM_BATTLE_QUEUE", 
+      "line_number": 15, 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }, 
+    {
+      "attribute": "GRINCH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "QUEUE_TYPE.GRINCH", 
+      "line_number": 15, 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }
+  ], 
+  "bytecode_size_bytes": 1259, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchAccountComponent.enqueueBattle", 
+      "target_name": "self.base.doCmdIntArr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchAccountComponent.dequeueBattle", 
+      "target_name": "self.base.doCmdInt"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "GrinchAccountComponent.dequeueBattle", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='events', ctx=Load()), attr='isPlayerEntityChanging', ctx=Load()))"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_cpkl87', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\fea1ea24e797_GrinchAccountComponent.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 761, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1259, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:23:21 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:23:21 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "GrinchAccountComponent", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "GrinchAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "AccountCommands", 
+      "scope": "GrinchAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "AccountCommands", 
+      "scope": "GrinchAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "QUEUE_TYPE", 
+      "scope": "GrinchAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "vehInvID", 
+      "scope": "GrinchAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "events", 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "AccountCommands", 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "AccountCommands", 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "QUEUE_TYPE", 
+      "scope": "GrinchAccountComponent.dequeueBattle"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchAccountComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchAccountComponent", 
+      "target_name": "AccountCommands"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseAccountExtensionComponent"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchAccountComponent", 
+      "target_name": "BaseAccountExtensionComponent"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "QUEUE_TYPE"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchAccountComponent", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "events", 
+          "name": "g_playerEvents"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchAccountComponent", 
+      "target_name": "PlayerEvents"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "GrinchAccountComponent.GrinchAccountComponent", 
+      "target_name": "BaseAccountExtensionComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "87800cb72691ddcfa8620f0248878209e354593b", 
+  "size_bytes": 761, 
+  "source_path": "scripts/client/GrinchAccountComponent.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseAccountExtensionComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseAccountExtensionComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchAccountComponent|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "GrinchAccountComponent", 
+      "qualified_name": "GrinchAccountComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehInvID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchAccountComponent.enqueueBattle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "enqueueBattle", 
+      "qualified_name": "GrinchAccountComponent.enqueueBattle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchAccountComponent.dequeueBattle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "dequeueBattle", 
+      "qualified_name": "GrinchAccountComponent.dequeueBattle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

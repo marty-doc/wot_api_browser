@@ -1,0 +1,316 @@
+{
+  "analyzed_source_sha1": "4f02bb41c20b5111d0a4f1b1b06d4abbc2f05b9f", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isAvatarReady", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isAvatarReady", 
+      "line_number": 8, 
+      "scope": "VehicleSkillCounter.set_counterValue"
+    }, 
+    {
+      "attribute": "__updateCounter", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__updateCounter", 
+      "line_number": 9, 
+      "scope": "VehicleSkillCounter.set_counterValue"
+    }, 
+    {
+      "attribute": "__updateCounter", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__updateCounter", 
+      "line_number": 12, 
+      "scope": "VehicleSkillCounter._onAvatarReady"
+    }, 
+    {
+      "attribute": "handleEvent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_eventBus.handleEvent", 
+      "line_number": 16, 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }, 
+    {
+      "attribute": "RoleSkillEvent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "events.RoleSkillEvent", 
+      "line_number": 16, 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }, 
+    {
+      "attribute": "COUNTER_CHANGED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "events.RoleSkillEvent.COUNTER_CHANGED", 
+      "line_number": 16, 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }, 
+    {
+      "attribute": "RoleSkillEvent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "events.RoleSkillEvent", 
+      "line_number": 16, 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }, 
+    {
+      "attribute": "counterValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.counterValue", 
+      "line_number": 16, 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }, 
+    {
+      "attribute": "BATTLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EVENT_BUS_SCOPE.BATTLE", 
+      "line_number": 16, 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleSkillCounter.set_counterValue", 
+      "target_name": "self.__updateCounter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleSkillCounter._onAvatarReady", 
+      "target_name": "self.__updateCounter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "scope"
+      ], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleSkillCounter.__updateCounter", 
+      "target_name": "g_eventBus.handleEvent"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleSkillCounter.__updateCounter", 
+      "target_name": "events.RoleSkillEvent"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "VehicleSkillCounter.set_counterValue", 
+      "test": "Attribute(value=Name(id='self', ctx=Load()), attr='_isAvatarReady', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "VehicleSkillCounter", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "VehicleSkillCounter.set_counterValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "VehicleSkillCounter.set_counterValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "VehicleSkillCounter._onAvatarReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "g_eventBus", 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "events", 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "events", 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "EVENT_BUS_SCOPE", 
+      "scope": "VehicleSkillCounter.__updateCounter"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleSkillCounter", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DynamicScriptComponent"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleSkillCounter", 
+      "target_name": "script_component.DynamicScriptComponent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "VehicleSkillCounter.VehicleSkillCounter", 
+      "target_name": "DynamicScriptComponent"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_eventBus"
+        }, 
+        {
+          "alias": "", 
+          "name": "events"
+        }, 
+        {
+          "alias": "", 
+          "name": "EVENT_BUS_SCOPE"
+        }
+      ], 
+      "line_number": 15, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleSkillCounter", 
+      "target_name": "gui.shared"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4f02bb41c20b5111d0a4f1b1b06d4abbc2f05b9f", 
+  "size_bytes": 660, 
+  "source_path": "scripts/client/VehicleSkillCounter.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='DynamicScriptComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "DynamicScriptComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleSkillCounter|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "VehicleSkillCounter", 
+      "qualified_name": "VehicleSkillCounter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "prev"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleSkillCounter.set_counterValue|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "set_counterValue", 
+      "qualified_name": "VehicleSkillCounter.set_counterValue", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleSkillCounter._onAvatarReady|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "_onAvatarReady", 
+      "qualified_name": "VehicleSkillCounter._onAvatarReady", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleSkillCounter.__updateCounter|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__updateCounter", 
+      "qualified_name": "VehicleSkillCounter.__updateCounter", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

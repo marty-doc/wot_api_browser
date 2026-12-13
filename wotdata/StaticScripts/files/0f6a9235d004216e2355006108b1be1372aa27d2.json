@@ -1,0 +1,552 @@
+{
+  "analyzed_source_sha1": "51194c7bfabab59cc0a07a731547937c529988c2", 
+  "attribute_accesses": [
+    {
+      "attribute": "st_mtime", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.stat().st_mtime", 
+      "line_number": 24, 
+      "scope": "listdir"
+    }, 
+    {
+      "attribute": "stat", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.stat", 
+      "line_number": 24, 
+      "scope": "listdir"
+    }, 
+    {
+      "attribute": "listdir", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.listdir", 
+      "line_number": 26, 
+      "scope": "listdir"
+    }, 
+    {
+      "attribute": "sort", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "list.sort", 
+      "line_number": 27, 
+      "scope": "listdir"
+    }, 
+    {
+      "attribute": "isdir", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.path.isdir", 
+      "line_number": 36, 
+      "scope": "annotate"
+    }, 
+    {
+      "attribute": "path", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.path", 
+      "line_number": 36, 
+      "scope": "annotate"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.path.join", 
+      "line_number": 36, 
+      "scope": "annotate"
+    }, 
+    {
+      "attribute": "path", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.path", 
+      "line_number": 36, 
+      "scope": "annotate"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "stacklevel"
+      ], 
+      "line_number": 3, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "dircache", 
+      "target_name": "warnpy3k"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "listdir", 
+      "target_name": "os.stat"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "listdir", 
+      "target_name": "os.listdir"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "listdir", 
+      "target_name": "list.sort"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "annotate", 
+      "target_name": "range"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "annotate", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "annotate", 
+      "target_name": "os.path.isdir"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "annotate", 
+      "target_name": "os.path.join"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "DELETE", 
+      "line": 4, 
+      "scope": "dircache", 
+      "targets": [
+        "Name(id='warnpy3k', ctx=Del())"
+      ]
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 13, 
+      "names": [
+        "cache"
+      ], 
+      "scope": "reset"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 18, 
+      "scope": "listdir"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 20, 
+      "scope": "listdir", 
+      "targets": [
+        "Subscript(value=Name(id='cache', ctx=Load()), slice=Index(value=Name(id='path', ctx=Load())), ctx=Del())"
+      ]
+    }, 
+    {
+      "exception_type": "Name(id='KeyError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 21, 
+      "scope": "listdir", 
+      "target": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "listdir", 
+      "test": "Compare(left=Name(id='mtime', ctx=Load()), ops=[NotEq()], comparators=[Name(id='cached_mtime', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "listdir", 
+      "value_expression": "Name(id='list', ctx=Load())"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='range', ctx=Load()), args=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='list', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 35, 
+      "scope": "annotate", 
+      "target": "Name(id='i', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 36, 
+      "scope": "annotate", 
+      "test": "Call(func=Attribute(value=Attribute(value=Name(id='os', ctx=Load()), attr='path', ctx=Load()), attr='isdir', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='os', ctx=Load()), attr='path', ctx=Load()), attr='join', ctx=Load()), args=[Name(id='head', ctx=Load()), Subscript(value=Name(id='list', ctx=Load()), slice=Index(value=Name(id='i', ctx=Load())), ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "dircache", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "warnpy3k", 
+      "scope": "dircache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "cache", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "path", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "cache", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "path", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "KeyError", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "os", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "path", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "mtime", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "cached_mtime", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "os", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "path", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "list", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "cache", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "path", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "mtime", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "list", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "list", 
+      "scope": "listdir"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "listdir", 
+      "scope": "dircache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "range", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "len", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "list", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "os", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "os", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "head", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "list", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "i", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "list", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "i", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "list", 
+      "scope": "annotate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "i", 
+      "scope": "annotate"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "warnpy3k"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dircache", 
+      "target_name": "warnings"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dircache", 
+      "target_name": "os"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "51194c7bfabab59cc0a07a731547937c529988c2", 
+  "size_bytes": 819, 
+  "source_path": "scripts/common/Lib/dircache.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='listdir'), Str(s='opendir'), Str(s='annotate'), Str(s='reset')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "cache|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "cache", 
+      "qualified_name": "cache", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reset|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "reset", 
+      "qualified_name": "reset", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reset.cache|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "cache", 
+      "qualified_name": "reset.cache", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "path"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "listdir|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "listdir", 
+      "qualified_name": "listdir", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "listdir.mtime|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "mtime", 
+      "qualified_name": "listdir.mtime", 
+      "value_expression": "Attribute(value=Call(func=Attribute(value=Name(id='os', ctx=Load()), attr='stat', ctx=Load()), args=[Name(id='path', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='st_mtime', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "listdir.list|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "list", 
+      "qualified_name": "listdir.list", 
+      "value_expression": "Call(func=Attribute(value=Name(id='os', ctx=Load()), attr='listdir', ctx=Load()), args=[Name(id='path', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "opendir|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "opendir", 
+      "qualified_name": "opendir", 
+      "value_expression": "Name(id='listdir', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "head", 
+        "list"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "annotate|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "annotate", 
+      "qualified_name": "annotate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

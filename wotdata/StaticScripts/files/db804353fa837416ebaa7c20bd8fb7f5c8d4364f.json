@@ -1,0 +1,721 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "2f5de361d81482dace3521801c42d2c8df27bfc8", 
+  "attribute_accesses": [
+    {
+      "attribute": "readString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dataSection.readString", 
+      "line_number": 25, 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "attribute": "readBool", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dataSection.readBool", 
+      "line_number": 31, 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "attribute": "readStrings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dataSection.readStrings", 
+      "line_number": 36, 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "attribute": "split", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "modes.split", 
+      "line_number": 40, 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 42, 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "postMortemData.update", 
+      "line_number": 45, 
+      "scope": "readPostMortemSection"
+    }
+  ], 
+  "bytecode_size_bytes": 1875, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "readPostMortemSection", 
+      "target_name": "dataSection.readString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "readPostMortemSection", 
+      "target_name": "LOG_ERROR"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "readPostMortemSection", 
+      "target_name": "dataSection.readBool"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "readPostMortemSection", 
+      "target_name": "list"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "readPostMortemSection", 
+      "target_name": "dataSection.readStrings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "readPostMortemSection", 
+      "target_name": "modes.split"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "readPostMortemSection", 
+      "target_name": "LOG_ERROR"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "readPostMortemSection", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 45, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "readPostMortemSection", 
+      "target_name": "postMortemData.update"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 22, 
+      "scope": "readPostMortemSection", 
+      "test": "Compare(left=Name(id='dataSection', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "readPostMortemSection", 
+      "value_expression": "Name(id='postMortemData', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 26, 
+      "scope": "readPostMortemSection", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='modes', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "readPostMortemSection", 
+      "value_expression": "Name(id='postMortemData', ctx=Load())"
+    }, 
+    {
+      "iterator": "Name(id='supportedFeatures', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 30, 
+      "scope": "readPostMortemSection", 
+      "target": "Name(id='feature', ctx=Store())"
+    }, 
+    {
+      "iterator": "Name(id='supportedModifiers', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 34, 
+      "scope": "readPostMortemSection", 
+      "target": "Name(id='modifierName', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 35, 
+      "scope": "readPostMortemSection", 
+      "test": "Subscript(value=Name(id='dataSection', ctx=Load()), slice=Index(value=Name(id='modifierName', ctx=Load())), ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 37, 
+      "scope": "readPostMortemSection", 
+      "test": "Name(id='modifierList', ctx=Load())"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='modes', ctx=Load()), attr='split', ctx=Load()), args=[Str(s=' ')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 40, 
+      "scope": "readPostMortemSection", 
+      "target": "Name(id='name', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 41, 
+      "scope": "readPostMortemSection", 
+      "test": "Compare(left=Name(id='name', ctx=Load()), ops=[NotIn()], comparators=[Name(id='ARENA_BONUS_TYPE_NAMES', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 47, 
+      "scope": "readPostMortemSection", 
+      "value_expression": "Name(id='postMortemData', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_c1v6tm', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\db804353fa83_post_mortem_common.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1776, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1875, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:33:04 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:33:04 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "post_mortem_common", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "DEATH_FREE_CAM", 
+      "scope": "POSTMORTEM_FEATURES"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "KILL_CAM", 
+      "scope": "POSTMORTEM_FEATURES"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "LOOK_AT_KILLER", 
+      "scope": "POSTMORTEM_FEATURES"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "POST_MORTEM", 
+      "scope": "POSTMORTEM_MODIFIERS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "DEATH_FREE_CAM", 
+      "scope": "POSTMORTEM_MODIFIERS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "KILL_CAM", 
+      "scope": "POSTMORTEM_MODIFIERS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "dataSection", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "None", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "postMortemData", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "dataSection", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "modes", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "LOG_ERROR", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "postMortemData", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "supportedFeatures", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "modeSettings", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "feature", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "dataSection", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "feature", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "supportedModifiers", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "dataSection", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "modifierName", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "list", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "dataSection", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "modifierName", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "modifierList", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "modifiers", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "modifierName", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "modifierList", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "modes", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "name", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "ARENA_BONUS_TYPE_NAMES", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "LOG_ERROR", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "name", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "postMortemData", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "name", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "modeSettings", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "postMortemData", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "name", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "modifiers", 
+      "scope": "readPostMortemSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "postMortemData", 
+      "scope": "readPostMortemSection"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "post_mortem_common", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ARENA_BONUS_TYPE_NAMES"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "post_mortem_common", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_ERROR"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "post_mortem_common", 
+      "target_name": "debug_utils"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e2109bd9655fa68e151aa59befa7555f55f210f1", 
+  "size_bytes": 1776, 
+  "source_path": "scripts/common/post_mortem_common.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POSTMORTEM_FEATURES|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "POSTMORTEM_FEATURES", 
+      "qualified_name": "POSTMORTEM_FEATURES", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POSTMORTEM_FEATURES.DEATH_FREE_CAM|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "DEATH_FREE_CAM", 
+      "qualified_name": "POSTMORTEM_FEATURES.DEATH_FREE_CAM", 
+      "value_expression": "Str(s='deathfreecam')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POSTMORTEM_FEATURES.KILL_CAM|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "KILL_CAM", 
+      "qualified_name": "POSTMORTEM_FEATURES.KILL_CAM", 
+      "value_expression": "Str(s='killcam')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POSTMORTEM_FEATURES.LOOK_AT_KILLER|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "LOOK_AT_KILLER", 
+      "qualified_name": "POSTMORTEM_FEATURES.LOOK_AT_KILLER", 
+      "value_expression": "Str(s='lookAtKiller')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POSTMORTEM_FEATURES.ALL|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "ALL", 
+      "qualified_name": "POSTMORTEM_FEATURES.ALL", 
+      "value_expression": "Tuple(elts=[Name(id='DEATH_FREE_CAM', ctx=Load()), Name(id='KILL_CAM', ctx=Load()), Name(id='LOOK_AT_KILLER', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POSTMORTEM_MODIFIERS|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "POSTMORTEM_MODIFIERS", 
+      "qualified_name": "POSTMORTEM_MODIFIERS", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POSTMORTEM_MODIFIERS.POST_MORTEM|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "POST_MORTEM", 
+      "qualified_name": "POSTMORTEM_MODIFIERS.POST_MORTEM", 
+      "value_expression": "Str(s='postmortemModifiers')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POSTMORTEM_MODIFIERS.DEATH_FREE_CAM|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "DEATH_FREE_CAM", 
+      "qualified_name": "POSTMORTEM_MODIFIERS.DEATH_FREE_CAM", 
+      "value_expression": "Str(s='deathfreecamModifiers')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POSTMORTEM_MODIFIERS.KILL_CAM|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "KILL_CAM", 
+      "qualified_name": "POSTMORTEM_MODIFIERS.KILL_CAM", 
+      "value_expression": "Str(s='killcamModifiers')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POSTMORTEM_MODIFIERS.ALL|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "ALL", 
+      "qualified_name": "POSTMORTEM_MODIFIERS.ALL", 
+      "value_expression": "Tuple(elts=[Name(id='POST_MORTEM', ctx=Load()), Name(id='DEATH_FREE_CAM', ctx=Load()), Name(id='KILL_CAM', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "dataSection", 
+        "supportedFeatures", 
+        "supportedModifiers"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Attribute(value=Name(id='POSTMORTEM_FEATURES', ctx=Load()), attr='ALL', ctx=Load())", 
+        "Attribute(value=Name(id='POSTMORTEM_MODIFIERS', ctx=Load()), attr='ALL', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "readPostMortemSection|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "readPostMortemSection", 
+      "qualified_name": "readPostMortemSection", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "readPostMortemSection.postMortemData|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "postMortemData", 
+      "qualified_name": "readPostMortemSection.postMortemData", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "readPostMortemSection.modes|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "modes", 
+      "qualified_name": "readPostMortemSection.modes", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dataSection', ctx=Load()), attr='readString', ctx=Load()), args=[Str(s='bonusType')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "readPostMortemSection.modeSettings|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "modeSettings", 
+      "qualified_name": "readPostMortemSection.modeSettings", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "readPostMortemSection.modifiers|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "modifiers", 
+      "qualified_name": "readPostMortemSection.modifiers", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "readPostMortemSection.modifierList|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "modifierList", 
+      "qualified_name": "readPostMortemSection.modifierList", 
+      "value_expression": "Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Subscript(value=Name(id='dataSection', ctx=Load()), slice=Index(value=Name(id='modifierName', ctx=Load())), ctx=Load()), attr='readStrings', ctx=Load()), args=[Str(s='modifier')], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

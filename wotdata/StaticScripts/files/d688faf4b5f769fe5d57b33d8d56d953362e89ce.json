@@ -1,0 +1,591 @@
+{
+  "analyzed_source_sha1": "e66a2b7593f72cecb2df2cf24de864a90d1cc4ab", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 5, 
+      "scope": "Settings"
+    }, 
+    {
+      "attribute": "scriptConfig", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.scriptConfig", 
+      "line_number": 41, 
+      "scope": "Settings.__init__"
+    }, 
+    {
+      "attribute": "engineConfig", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.engineConfig", 
+      "line_number": 42, 
+      "scope": "Settings.__init__"
+    }, 
+    {
+      "attribute": "userPrefs", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.userPrefs", 
+      "line_number": 43, 
+      "scope": "Settings.__init__"
+    }, 
+    {
+      "attribute": "savePreferences", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.savePreferences", 
+      "line_number": 46, 
+      "scope": "Settings.save"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Settings.save", 
+      "target_name": "BigWorld.savePreferences"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "Settings", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 41, 
+      "scope": "Settings.__init__", 
+      "target": "self.scriptConfig", 
+      "value_expression": "Name(id='scriptConfig', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 42, 
+      "scope": "Settings.__init__", 
+      "target": "self.engineConfig", 
+      "value_expression": "Name(id='engineConfig', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 43, 
+      "scope": "Settings.__init__", 
+      "target": "self.userPrefs", 
+      "value_expression": "Name(id='userPrefs', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "Settings", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "typing", 
+      "scope": "Settings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "None", 
+      "scope": "Settings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "self", 
+      "scope": "Settings.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "scriptConfig", 
+      "scope": "Settings.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "self", 
+      "scope": "Settings.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "engineConfig", 
+      "scope": "Settings.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "self", 
+      "scope": "Settings.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "userPrefs", 
+      "scope": "Settings.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "BigWorld", 
+      "scope": "Settings.save"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "Settings", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "Settings", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "Settings", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DataSection"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "Settings", 
+      "target_name": "ResMgr"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 38, 
+      "relation_type": "INHERITS", 
+      "source_name": "Settings.Settings", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e66a2b7593f72cecb2df2cf24de864a90d1cc4ab", 
+  "size_bytes": 1648, 
+  "source_path": "scripts/client/Settings.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "g_instance|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "g_instance", 
+      "qualified_name": "g_instance", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_UPDATE_URL|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "KEY_UPDATE_URL", 
+      "qualified_name": "KEY_UPDATE_URL", 
+      "value_expression": "Str(s='updateUrl')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_CONTROL_MODE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "KEY_CONTROL_MODE", 
+      "qualified_name": "KEY_CONTROL_MODE", 
+      "value_expression": "Str(s='controlMode')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_LOGIN_INFO|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "KEY_LOGIN_INFO", 
+      "qualified_name": "KEY_LOGIN_INFO", 
+      "value_expression": "Str(s='loginInfo')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_SCREEN_SIZE|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "KEY_SCREEN_SIZE", 
+      "qualified_name": "KEY_SCREEN_SIZE", 
+      "value_expression": "Str(s='screenSize')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_VIDEO_MODE|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "KEY_VIDEO_MODE", 
+      "qualified_name": "KEY_VIDEO_MODE", 
+      "value_expression": "Str(s='videoMode')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_LOBBY_TOOLTIP_DELAY|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "KEY_LOBBY_TOOLTIP_DELAY", 
+      "qualified_name": "KEY_LOBBY_TOOLTIP_DELAY", 
+      "value_expression": "Str(s='lobbyTooltipDelay')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_SOUND_PREFERENCES|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "KEY_SOUND_PREFERENCES", 
+      "qualified_name": "KEY_SOUND_PREFERENCES", 
+      "value_expression": "Str(s='soundPrefs')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_REPLAY_PREFERENCES|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "KEY_REPLAY_PREFERENCES", 
+      "qualified_name": "KEY_REPLAY_PREFERENCES", 
+      "value_expression": "Str(s='replayPrefs')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "APPLICATION_CLOSE_DELAY|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "APPLICATION_CLOSE_DELAY", 
+      "qualified_name": "APPLICATION_CLOSE_DELAY", 
+      "value_expression": "Str(s='closeApplicationDelay')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_MESSENGER_PREFERENCES|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "KEY_MESSENGER_PREFERENCES", 
+      "qualified_name": "KEY_MESSENGER_PREFERENCES", 
+      "value_expression": "Str(s='messengerPrefs')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_ACCOUNT_SETTINGS|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "KEY_ACCOUNT_SETTINGS", 
+      "qualified_name": "KEY_ACCOUNT_SETTINGS", 
+      "value_expression": "Str(s='accounts')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_COMMAND_MAPPING|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "KEY_COMMAND_MAPPING", 
+      "qualified_name": "KEY_COMMAND_MAPPING", 
+      "value_expression": "Str(s='commandMapping')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_SHOW_STARTUP_MOVIE|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "KEY_SHOW_STARTUP_MOVIE", 
+      "qualified_name": "KEY_SHOW_STARTUP_MOVIE", 
+      "value_expression": "Str(s='showStartupMovie')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_VOIP_CAPTURE_DEVICE|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "KEY_VOIP_CAPTURE_DEVICE", 
+      "qualified_name": "KEY_VOIP_CAPTURE_DEVICE", 
+      "value_expression": "Str(s='captureDevice')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_ENABLE_EDGE_DETECT_AA|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "KEY_ENABLE_EDGE_DETECT_AA", 
+      "qualified_name": "KEY_ENABLE_EDGE_DETECT_AA", 
+      "value_expression": "Str(s='enableEdgeDetectAA')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_WINDOWS_STORED_DATA|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "KEY_WINDOWS_STORED_DATA", 
+      "qualified_name": "KEY_WINDOWS_STORED_DATA", 
+      "value_expression": "Str(s='windowsStoredData')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_FOV|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "KEY_FOV", 
+      "qualified_name": "KEY_FOV", 
+      "value_expression": "Str(s='fov')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_GUI_NOTIFY_INFO|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "KEY_GUI_NOTIFY_INFO", 
+      "qualified_name": "KEY_GUI_NOTIFY_INFO", 
+      "value_expression": "Str(s='guiNotifyInfo')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_DYNAMIC_FOV|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "KEY_DYNAMIC_FOV", 
+      "qualified_name": "KEY_DYNAMIC_FOV", 
+      "value_expression": "Str(s='dynamicFov')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_DYNAMIC_FOV_ENABLED|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "KEY_DYNAMIC_FOV_ENABLED", 
+      "qualified_name": "KEY_DYNAMIC_FOV_ENABLED", 
+      "value_expression": "Str(s='dynamicFovEnabled')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IGB_HARDWARE_ACCELERATION_ENABLED|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "IGB_HARDWARE_ACCELERATION_ENABLED", 
+      "qualified_name": "IGB_HARDWARE_ACCELERATION_ENABLED", 
+      "value_expression": "Str(s='igbHardwareAccelerationEnabled')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "INTRO_VIDEO_VERSION|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "INTRO_VIDEO_VERSION", 
+      "qualified_name": "INTRO_VIDEO_VERSION", 
+      "value_expression": "Str(s='introVideoVersion')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VIDEO_BUFFERING_TIME|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "VIDEO_BUFFERING_TIME", 
+      "qualified_name": "VIDEO_BUFFERING_TIME", 
+      "value_expression": "Str(s='videoBufferingTime')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POPUPS_WINDOWS_DISABLED|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "POPUPS_WINDOWS_DISABLED", 
+      "qualified_name": "POPUPS_WINDOWS_DISABLED", 
+      "value_expression": "Str(s='popupsWindowsDisabled')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_MAPS_TRAINING_PREFERENCES|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "KEY_MAPS_TRAINING_PREFERENCES", 
+      "qualified_name": "KEY_MAPS_TRAINING_PREFERENCES", 
+      "value_expression": "Str(s='mapsTraining')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "QUICK_TRANING_TIPS|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "QUICK_TRANING_TIPS", 
+      "qualified_name": "QUICK_TRANING_TIPS", 
+      "value_expression": "Str(s='quickTrainingTips')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "KEY_BUY_VEHICLE_VIEW_PREFERENCES|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "KEY_BUY_VEHICLE_VIEW_PREFERENCES", 
+      "qualified_name": "KEY_BUY_VEHICLE_VIEW_PREFERENCES", 
+      "value_expression": "Str(s='buyVehicleView')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DROP_SKILLS|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "DROP_SKILLS", 
+      "qualified_name": "DROP_SKILLS", 
+      "value_expression": "Str(s='dropSkills')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SHOW_PBH|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "SHOW_PBH", 
+      "qualified_name": "SHOW_PBH", 
+      "value_expression": "Str(s='showPBH')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Settings|class", 
+      "kind": "class", 
+      "line": 38, 
+      "name": "Settings", 
+      "qualified_name": "Settings", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "scriptConfig", 
+        "engineConfig", 
+        "userPrefs"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Settings.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "__init__", 
+      "qualified_name": "Settings.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Settings.save|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 45, 
+      "name": "save", 
+      "qualified_name": "Settings.save", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

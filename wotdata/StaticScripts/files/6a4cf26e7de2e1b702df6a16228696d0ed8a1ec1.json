@@ -1,0 +1,455 @@
+{
+  "analyzed_source_sha1": "90e44eb0e937601e8bb247d4c70c22bd1b2f7800", 
+  "attribute_accesses": [
+    {
+      "attribute": "THUNDER_STRIKE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VEHICLE_VIEW_STATE.THUNDER_STRIKE", 
+      "line_number": 9, 
+      "scope": "VehicleThunderStrikeComponent"
+    }, 
+    {
+      "attribute": "THUNDER_STRIKE_STATE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BATTLE_MARKER_STATES.THUNDER_STRIKE_STATE", 
+      "line_number": 10, 
+      "scope": "VehicleThunderStrikeComponent"
+    }, 
+    {
+      "attribute": "__id", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__id", 
+      "line_number": 13, 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 14, 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "attribute": "__TIMER_VIEW_ID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__TIMER_VIEW_ID", 
+      "line_number": 14, 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "attribute": "__MARKER_ID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__MARKER_ID", 
+      "line_number": 14, 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "attribute": "__id", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__id", 
+      "line_number": 17, 
+      "scope": "VehicleThunderStrikeComponent._updateTimer"
+    }, 
+    {
+      "attribute": "_updateTimer", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._updateTimer", 
+      "line_number": 18, 
+      "scope": "VehicleThunderStrikeComponent._updateTimer"
+    }, 
+    {
+      "attribute": "duration", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getEquipment().duration", 
+      "line_number": 21, 
+      "scope": "VehicleThunderStrikeComponent._getDuration"
+    }, 
+    {
+      "attribute": "_getEquipment", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getEquipment", 
+      "line_number": 21, 
+      "scope": "VehicleThunderStrikeComponent._getDuration"
+    }, 
+    {
+      "attribute": "THUNDER_STRIKE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleRoyaleEquipments.THUNDER_STRIKE", 
+      "line_number": 21, 
+      "scope": "VehicleThunderStrikeComponent._getDuration"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleThunderStrikeComponent.__init__", 
+      "target_name": "id"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleThunderStrikeComponent.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleThunderStrikeComponent.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleThunderStrikeComponent._updateTimer", 
+      "target_name": "super()._updateTimer"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleThunderStrikeComponent._updateTimer", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleThunderStrikeComponent._getDuration", 
+      "target_name": "self._getEquipment"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "VehicleThunderStrikeComponent.__init__", 
+      "target": "self.__id", 
+      "value_expression": "Call(func=Name(id='id', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "VehicleThunderStrikeComponent._getDuration", 
+      "value_expression": "Attribute(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getEquipment', ctx=Load()), args=[Attribute(value=Name(id='BattleRoyaleEquipments', ctx=Load()), attr='THUNDER_STRIKE', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='duration', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "VehicleThunderStrikeComponent", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "VEHICLE_VIEW_STATE", 
+      "scope": "VehicleThunderStrikeComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "BATTLE_MARKER_STATES", 
+      "scope": "VehicleThunderStrikeComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "id", 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "super", 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "VehicleThunderStrikeComponent", 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "VehicleThunderStrikeComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "data", 
+      "scope": "VehicleThunderStrikeComponent._updateTimer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "VehicleThunderStrikeComponent._updateTimer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "super", 
+      "scope": "VehicleThunderStrikeComponent._updateTimer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "VehicleThunderStrikeComponent", 
+      "scope": "VehicleThunderStrikeComponent._updateTimer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "VehicleThunderStrikeComponent._updateTimer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "data", 
+      "scope": "VehicleThunderStrikeComponent._updateTimer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "VehicleThunderStrikeComponent._getDuration"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "BattleRoyaleEquipments", 
+      "scope": "VehicleThunderStrikeComponent._getDuration"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleThunderStrikeComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BATTLE_MARKER_STATES"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleThunderStrikeComponent", 
+      "target_name": "gui.Scaleform.genConsts.BATTLE_MARKER_STATES"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VEHICLE_VIEW_STATE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleThunderStrikeComponent", 
+      "target_name": "gui.battle_control.battle_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleAbilityBaseComponent"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleThunderStrikeComponent", 
+      "target_name": "VehicleAbilityBaseComponent"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleRoyaleEquipments"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleThunderStrikeComponent", 
+      "target_name": "battle_royale.gui.constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "VehicleThunderStrikeComponent.VehicleThunderStrikeComponent", 
+      "target_name": "VehicleAbilityBaseComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "90e44eb0e937601e8bb247d4c70c22bd1b2f7800", 
+  "size_bytes": 1002, 
+  "source_path": "scripts/client/VehicleThunderStrikeComponent.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleAbilityBaseComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleAbilityBaseComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleThunderStrikeComponent|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "VehicleThunderStrikeComponent", 
+      "qualified_name": "VehicleThunderStrikeComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleThunderStrikeComponent.__TIMER_VIEW_ID|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__TIMER_VIEW_ID", 
+      "qualified_name": "VehicleThunderStrikeComponent.__TIMER_VIEW_ID", 
+      "value_expression": "Attribute(value=Name(id='VEHICLE_VIEW_STATE', ctx=Load()), attr='THUNDER_STRIKE', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleThunderStrikeComponent.__MARKER_ID|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__MARKER_ID", 
+      "qualified_name": "VehicleThunderStrikeComponent.__MARKER_ID", 
+      "value_expression": "Attribute(value=Name(id='BATTLE_MARKER_STATES', ctx=Load()), attr='THUNDER_STRIKE_STATE', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleThunderStrikeComponent.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "__init__", 
+      "qualified_name": "VehicleThunderStrikeComponent.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleThunderStrikeComponent._updateTimer|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "_updateTimer", 
+      "qualified_name": "VehicleThunderStrikeComponent._updateTimer", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleThunderStrikeComponent._getDuration|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "_getDuration", 
+      "qualified_name": "VehicleThunderStrikeComponent._getDuration", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

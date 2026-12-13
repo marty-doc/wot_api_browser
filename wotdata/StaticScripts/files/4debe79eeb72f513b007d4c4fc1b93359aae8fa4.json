@@ -1,0 +1,343 @@
+{
+  "analyzed_source_sha1": "fcaa4e415482c4e0a33cb6e0af2d254eb942bf01", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "BattleTimerMeta.as_setTotalTimeS"
+    }, 
+    {
+      "attribute": "as_setTotalTime", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setTotalTime", 
+      "line_number": 8, 
+      "scope": "BattleTimerMeta.as_setTotalTimeS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "BattleTimerMeta.as_setTotalTimeS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 11, 
+      "scope": "BattleTimerMeta.as_setColorS"
+    }, 
+    {
+      "attribute": "as_setColor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setColor", 
+      "line_number": 12, 
+      "scope": "BattleTimerMeta.as_setColorS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 12, 
+      "scope": "BattleTimerMeta.as_setColorS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 15, 
+      "scope": "BattleTimerMeta.as_showBattleTimerS"
+    }, 
+    {
+      "attribute": "as_showBattleTimer", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_showBattleTimer", 
+      "line_number": 16, 
+      "scope": "BattleTimerMeta.as_showBattleTimerS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 16, 
+      "scope": "BattleTimerMeta.as_showBattleTimerS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleTimerMeta.as_setTotalTimeS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleTimerMeta.as_setTotalTimeS", 
+      "target_name": "self.flashObject.as_setTotalTime"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleTimerMeta.as_setColorS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleTimerMeta.as_setColorS", 
+      "target_name": "self.flashObject.as_setColor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleTimerMeta.as_showBattleTimerS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleTimerMeta.as_showBattleTimerS", 
+      "target_name": "self.flashObject.as_showBattleTimer"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "BattleTimerMeta.as_setTotalTimeS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "BattleTimerMeta.as_setTotalTimeS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setTotalTime', ctx=Load()), args=[Name(id='minutes', ctx=Load()), Name(id='seconds', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "BattleTimerMeta.as_setColorS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "BattleTimerMeta.as_setColorS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setColor', ctx=Load()), args=[Name(id='criticalColor', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "BattleTimerMeta.as_showBattleTimerS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "BattleTimerMeta.as_showBattleTimerS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_showBattleTimer', ctx=Load()), args=[Name(id='show', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "BattleTimerMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "BattleTimerMeta.as_setTotalTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "BattleTimerMeta.as_setTotalTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "minutes", 
+      "scope": "BattleTimerMeta.as_setTotalTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "seconds", 
+      "scope": "BattleTimerMeta.as_setTotalTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "BattleTimerMeta.as_setColorS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "BattleTimerMeta.as_setColorS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "criticalColor", 
+      "scope": "BattleTimerMeta.as_setColorS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "BattleTimerMeta.as_showBattleTimerS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "BattleTimerMeta.as_showBattleTimerS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "show", 
+      "scope": "BattleTimerMeta.as_showBattleTimerS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseDAAPIComponent"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BattleTimerMeta", 
+      "target_name": "gui.Scaleform.framework.entities.BaseDAAPIComponent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "BattleTimerMeta.BattleTimerMeta", 
+      "target_name": "BaseDAAPIComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fcaa4e415482c4e0a33cb6e0af2d254eb942bf01", 
+  "size_bytes": 660, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/BattleTimerMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseDAAPIComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseDAAPIComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleTimerMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "BattleTimerMeta", 
+      "qualified_name": "BattleTimerMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "minutes", 
+        "seconds"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleTimerMeta.as_setTotalTimeS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_setTotalTimeS", 
+      "qualified_name": "BattleTimerMeta.as_setTotalTimeS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "criticalColor"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleTimerMeta.as_setColorS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "as_setColorS", 
+      "qualified_name": "BattleTimerMeta.as_setColorS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "show"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleTimerMeta.as_showBattleTimerS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "as_showBattleTimerS", 
+      "qualified_name": "BattleTimerMeta.as_showBattleTimerS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

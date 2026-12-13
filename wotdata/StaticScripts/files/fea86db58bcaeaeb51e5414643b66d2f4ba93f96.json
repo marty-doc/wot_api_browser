@@ -1,0 +1,90 @@
+{
+  "analyzed_source_sha1": "fed12f5ba27bf283397c0d6ee4ea7f5a934ba24c", 
+  "attribute_accesses": [
+    {
+      "attribute": "RANKED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_GUI_TYPE.RANKED", 
+      "line_number": 5, 
+      "scope": "RankedStorage"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ranked_storage", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "ARENA_GUI_TYPE", 
+      "scope": "RankedStorage"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SessionStorage"
+        }, 
+        {
+          "alias": "", 
+          "name": "ARENA_GUI_TYPE"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ranked_storage", 
+      "target_name": "gui.prb_control.storages.local_storage"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ranked_storage.RankedStorage", 
+      "target_name": "SessionStorage"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fed12f5ba27bf283397c0d6ee4ea7f5a934ba24c", 
+  "size_bytes": 241, 
+  "source_path": "scripts/client/gui/prb_control/storages/ranked_storage.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SessionStorage', ctx=Load())"
+      ], 
+      "bases": [
+        "SessionStorage"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankedStorage|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "RankedStorage", 
+      "qualified_name": "RankedStorage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankedStorage._GUI_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "_GUI_TYPE", 
+      "qualified_name": "RankedStorage._GUI_TYPE", 
+      "value_expression": "Attribute(value=Name(id='ARENA_GUI_TYPE', ctx=Load()), attr='RANKED', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

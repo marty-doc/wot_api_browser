@@ -1,0 +1,996 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "77ce127af54257f58d5df4bcbeb5ebf4115febcc", 
+  "attribute_accesses": [
+    {
+      "attribute": "unpack", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "struct.unpack", 
+      "line_number": 349, 
+      "scope": "__getVersion"
+    }, 
+    {
+      "attribute": "unpack", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "struct.unpack", 
+      "line_number": 379, 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "attribute": "getTankmanDossierDescr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dossiers2.getTankmanDossierDescr", 
+      "line_number": 383, 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "attribute": "expand", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "d2.expand", 
+      "line_number": 384, 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "attribute": "eventsEnabled", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "total.eventsEnabled", 
+      "line_number": 385, 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "attribute": "expand", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "d2.expand", 
+      "line_number": 387, 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "attribute": "eventsEnabled", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "achievements.eventsEnabled", 
+      "line_number": 388, 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "data.get", 
+      "line_number": 416, 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "attribute": "makeCompDescr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "d2.makeCompDescr", 
+      "line_number": 418, 
+      "scope": "updateDossierCompDescr"
+    }
+  ], 
+  "bytecode_size_bytes": 9324, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 349, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "__getVersion", 
+      "target_name": "struct.unpack"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 363, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "updateDossierCompDescr", 
+      "target_name": "__getVersion"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 378, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "updateDossierCompDescr", 
+      "target_name": "__buildRecordsFmt"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 379, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "updateDossierCompDescr", 
+      "target_name": "struct.unpack"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 380, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "updateDossierCompDescr", 
+      "target_name": "enumerate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 383, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "updateDossierCompDescr", 
+      "target_name": "dossiers2.getTankmanDossierDescr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 384, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "updateDossierCompDescr", 
+      "target_name": "d2.expand"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 387, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "updateDossierCompDescr", 
+      "target_name": "d2.expand"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 416, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "updateDossierCompDescr", 
+      "target_name": "data.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 418, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "updateDossierCompDescr", 
+      "target_name": "d2.makeCompDescr"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 349, 
+      "scope": "__getVersion", 
+      "value_expression": "Subscript(value=Call(func=Attribute(value=Name(id='struct', ctx=Load()), attr='unpack', ctx=Load()), args=[Str(s='<H'), Subscript(value=Name(id='compDescr', ctx=Load()), slice=Slice(lower=Num(n=0), upper=Num(n=2), step=None), ctx=Load())], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=0)), ctx=Load())"
+    }, 
+    {
+      "iterator": "Name(id='recordsLayout', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 354, 
+      "scope": "__buildRecordsFmt", 
+      "target": "Name(id='record', ctx=Store())"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 356, 
+      "operator": "Add", 
+      "scope": "__buildRecordsFmt", 
+      "target": "fmt", 
+      "value_expression": "Subscript(value=Name(id='packing', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 358, 
+      "scope": "__buildRecordsFmt", 
+      "value_expression": "Name(id='fmt', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 366, 
+      "scope": "updateDossierCompDescr", 
+      "test": "Compare(left=Name(id='verDescr', ctx=Load()), ops=[Eq()], comparators=[Num(n=10)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 369, 
+      "scope": "updateDossierCompDescr", 
+      "test": "Compare(left=Name(id='verDescr', ctx=Load()), ops=[Eq()], comparators=[Num(n=11)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 372, 
+      "scope": "updateDossierCompDescr", 
+      "test": "Compare(left=Name(id='verDescr', ctx=Load()), ops=[Eq()], comparators=[Num(n=12)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 375, 
+      "scope": "updateDossierCompDescr", 
+      "test": "Compare(left=Name(id='verDescr', ctx=Load()), ops=[Eq()], comparators=[Num(n=13)])"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='enumerate', ctx=Load()), args=[Name(id='recordsLayout', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 380, 
+      "scope": "updateDossierCompDescr", 
+      "target": "Tuple(elts=[Name(id='index', ctx=Store()), Name(id='record', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 385, 
+      "scope": "updateDossierCompDescr", 
+      "target": "total.eventsEnabled", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 388, 
+      "scope": "updateDossierCompDescr", 
+      "target": "achievements.eventsEnabled", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "iterator": "List(elts=[Str(s='warrior'), Str(s='invader'), Str(s='sniper'), Str(s='defender'), Str(s='steelwall'), Str(s='supporter'), Str(s='scout'), Str(s='evileye'), Str(s='medalWittmann'), Str(s='medalOrlik'), Str(s='medalOskin'), Str(s='medalHalonen'), Str(s='medalBurda'), Str(s='medalBillotte'), Str(s='medalKolobanov'), Str(s='medalFadin'), Str(s='medalRadleyWalters'), Str(s='medalBrunoPietro'), Str(s='medalTarczay'), Str(s='medalPascucci'), Str(s='medalDumitru'), Str(s='medalLehvaslaiho'), Str(s='medalNikolas'), Str(s='medalLafayettePool'), Str(s='heroesOfRassenay'), Str(s='medalDeLanglade'), Str(s='medalTamadaYoshio')], ctx=Load())", 
+      "kind": "FOR", 
+      "line": 389, 
+      "scope": "updateDossierCompDescr", 
+      "target": "Name(id='record', ctx=Store())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 418, 
+      "scope": "updateDossierCompDescr", 
+      "value_expression": "Call(func=Attribute(value=Name(id='d2', ctx=Load()), attr='makeCompDescr', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_vrb33m', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\e67fbf41918a_tankmen_dossier1_updater.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 11178, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 9324, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:17:39 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:17:39 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "tankmen_dossier1_updater", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 349, 
+      "name": "struct", 
+      "scope": "__getVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 349, 
+      "name": "compDescr", 
+      "scope": "__getVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 354, 
+      "name": "recordsLayout", 
+      "scope": "__buildRecordsFmt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 355, 
+      "name": "recordPackings", 
+      "scope": "__buildRecordsFmt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 355, 
+      "name": "record", 
+      "scope": "__buildRecordsFmt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 356, 
+      "name": "packing", 
+      "scope": "__buildRecordsFmt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 358, 
+      "name": "fmt", 
+      "scope": "__buildRecordsFmt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 363, 
+      "name": "__getVersion", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 363, 
+      "name": "compDescr", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 364, 
+      "name": "__TANKMAN_LAYOUT_14", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 365, 
+      "name": "__RECORD_PACKING_14", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 366, 
+      "name": "verDescr", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 367, 
+      "name": "__TANKMAN_LAYOUT_10", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 368, 
+      "name": "__RECORD_PACKING_10", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 369, 
+      "name": "verDescr", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 370, 
+      "name": "__TANKMAN_LAYOUT_11", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 371, 
+      "name": "__RECORD_PACKING_11", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 372, 
+      "name": "verDescr", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 373, 
+      "name": "__TANKMAN_LAYOUT_12", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 374, 
+      "name": "__RECORD_PACKING_12", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 375, 
+      "name": "verDescr", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 376, 
+      "name": "__TANKMAN_LAYOUT_13", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 377, 
+      "name": "__RECORD_PACKING_13", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 378, 
+      "name": "__buildRecordsFmt", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 378, 
+      "name": "recordsLayout", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 378, 
+      "name": "record_packing", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 379, 
+      "name": "struct", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 379, 
+      "name": "fmt", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 379, 
+      "name": "compDescr", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 380, 
+      "name": "enumerate", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 380, 
+      "name": "recordsLayout", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 381, 
+      "name": "data", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 381, 
+      "name": "record", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 381, 
+      "name": "values", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 381, 
+      "name": "index", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 383, 
+      "name": "dossiers2", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 384, 
+      "name": "d2", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 385, 
+      "name": "total", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 385, 
+      "name": "False", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 386, 
+      "name": "total", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 386, 
+      "name": "data", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 387, 
+      "name": "d2", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 388, 
+      "name": "achievements", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 388, 
+      "name": "False", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 416, 
+      "name": "achievements", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 416, 
+      "name": "record", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 416, 
+      "name": "data", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 416, 
+      "name": "record", 
+      "scope": "updateDossierCompDescr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 418, 
+      "name": "d2", 
+      "scope": "updateDossierCompDescr"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tankmen_dossier1_updater", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tankmen_dossier1_updater", 
+      "target_name": "dossiers2"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tankmen_dossier1_updater", 
+      "target_name": "struct"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6dc72543ea1499248e081dccdd6e69bce726956f", 
+  "size_bytes": 11178, 
+  "source_path": "scripts/common/dossiers2/custom/tankmen_dossier1_updater.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__TANKMAN_LAYOUT_10|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__TANKMAN_LAYOUT_10", 
+      "qualified_name": "__TANKMAN_LAYOUT_10", 
+      "value_expression": "List(elts=[Str(s='_version'), Str(s='lastBattleTime'), Str(s='battleLifeTime'), Str(s='maxFrags'), Str(s='xp'), Str(s='maxXP'), Str(s='battlesCount'), Str(s='wins'), Str(s='losses'), Str(s='survivedBattles'), Str(s='winAndSurvived'), Str(s='frags'), Str(s='frags8p'), Str(s='fragsBeast'), Str(s='shots'), Str(s='directHits'), Str(s='spotted'), Str(s='damageDealt'), Str(s='damageReceived'), Str(s='treesCut'), Str(s='capturePoints'), Str(s='droppedCapturePoints'), Str(s='sniperSeries'), Str(s='maxSniperSeries'), Str(s='invincibleSeries'), Str(s='maxInvincibleSeries'), Str(s='diehardSeries'), Str(s='maxDiehardSeries'), Str(s='killingSeries'), Str(s='maxKillingSeries'), Str(s='piercingSeries'), Str(s='maxPiercingSeries'), Str(s='battleHeroes'), Str(s='warrior'), Str(s='invader'), Str(s='sniper'), Str(s='defender'), Str(s='steelwall'), Str(s='supporter'), Str(s='scout'), Str(s='medalKay'), Str(s='medalCarius'), Str(s='medalKnispel'), Str(s='medalPoppel'), Str(s='medalAbrams'), Str(s='medalLeClerc'), Str(s='medalLavrinenko'), Str(s='medalEkins'), Str(s='medalWittmann'), Str(s='medalOrlik'), Str(s='medalOskin'), Str(s='medalHalonen'), Str(s='medalBurda'), Str(s='medalBillotte'), Str(s='medalKolobanov'), Str(s='medalFadin'), Str(s='beasthunter'), Str(s='titleSniper'), Str(s='invincible'), Str(s='diehard'), Str(s='raider'), Str(s='handOfDeath'), Str(s='armorPiercer'), Str(s='kamikaze'), Str(s='lumberjack')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__TANKMAN_LAYOUT_11|assignment", 
+      "kind": "assignment", 
+      "line": 70, 
+      "name": "__TANKMAN_LAYOUT_11", 
+      "qualified_name": "__TANKMAN_LAYOUT_11", 
+      "value_expression": "List(elts=[Str(s='_version'), Str(s='battlesCount'), Str(s='warrior'), Str(s='invader'), Str(s='sniper'), Str(s='defender'), Str(s='steelwall'), Str(s='supporter'), Str(s='scout'), Str(s='evileye'), Str(s='medalWittmann'), Str(s='medalOrlik'), Str(s='medalOskin'), Str(s='medalHalonen'), Str(s='medalBurda'), Str(s='medalBillotte'), Str(s='medalKolobanov'), Str(s='medalFadin'), Str(s='medalHeroesOfRassenai'), Str(s='medalDeLaglanda'), Str(s='medalTamadaYoshio'), Str(s='medalErohin'), Str(s='medalHoroshilov'), Str(s='medalLister')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__TANKMAN_LAYOUT_12|assignment", 
+      "kind": "assignment", 
+      "line": 94, 
+      "name": "__TANKMAN_LAYOUT_12", 
+      "qualified_name": "__TANKMAN_LAYOUT_12", 
+      "value_expression": "List(elts=[Str(s='_version'), Str(s='battlesCount'), Str(s='warrior'), Str(s='invader'), Str(s='sniper'), Str(s='defender'), Str(s='steelwall'), Str(s='supporter'), Str(s='scout'), Str(s='evileye'), Str(s='medalWittmann'), Str(s='medalOrlik'), Str(s='medalOskin'), Str(s='medalHalonen'), Str(s='medalBurda'), Str(s='medalBillotte'), Str(s='medalKolobanov'), Str(s='medalFadin'), Str(s='medalRadleyWalters'), Str(s='medalBrunoPietro'), Str(s='medalTarczay'), Str(s='medalPascucci'), Str(s='medalDumitru'), Str(s='medalLehvaslaiho'), Str(s='medalNikolas'), Str(s='medalLafayettePool')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__TANKMAN_LAYOUT_13|assignment", 
+      "kind": "assignment", 
+      "line": 120, 
+      "name": "__TANKMAN_LAYOUT_13", 
+      "qualified_name": "__TANKMAN_LAYOUT_13", 
+      "value_expression": "List(elts=[Str(s='_version'), Str(s='battlesCount'), Str(s='warrior'), Str(s='invader'), Str(s='sniper'), Str(s='defender'), Str(s='steelwall'), Str(s='supporter'), Str(s='scout'), Str(s='evileye'), Str(s='medalWittmann'), Str(s='medalOrlik'), Str(s='medalOskin'), Str(s='medalHalonen'), Str(s='medalBurda'), Str(s='medalBillotte'), Str(s='medalKolobanov'), Str(s='medalFadin'), Str(s='medalRadleyWalters'), Str(s='medalBrunoPietro'), Str(s='medalTarczay'), Str(s='medalPascucci'), Str(s='medalDumitru'), Str(s='medalLehvaslaiho'), Str(s='medalNikolas'), Str(s='medalLafayettePool'), Str(s='heroesOfRassenay')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__TANKMAN_LAYOUT_14|assignment", 
+      "kind": "assignment", 
+      "line": 147, 
+      "name": "__TANKMAN_LAYOUT_14", 
+      "qualified_name": "__TANKMAN_LAYOUT_14", 
+      "value_expression": "List(elts=[Str(s='_version'), Str(s='battlesCount'), Str(s='warrior'), Str(s='invader'), Str(s='sniper'), Str(s='defender'), Str(s='steelwall'), Str(s='supporter'), Str(s='scout'), Str(s='evileye'), Str(s='medalWittmann'), Str(s='medalOrlik'), Str(s='medalOskin'), Str(s='medalHalonen'), Str(s='medalBurda'), Str(s='medalBillotte'), Str(s='medalKolobanov'), Str(s='medalFadin'), Str(s='medalRadleyWalters'), Str(s='medalBrunoPietro'), Str(s='medalTarczay'), Str(s='medalPascucci'), Str(s='medalDumitru'), Str(s='medalLehvaslaiho'), Str(s='medalNikolas'), Str(s='medalLafayettePool'), Str(s='heroesOfRassenay'), Str(s='medalDeLanglade'), Str(s='medalTamadaYoshio')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__RECORD_PACKING_10|assignment", 
+      "kind": "assignment", 
+      "line": 176, 
+      "name": "__RECORD_PACKING_10", 
+      "qualified_name": "__RECORD_PACKING_10", 
+      "value_expression": "Dict(keys=[Str(s='spotted'), Str(s='medalCarius'), Str(s='medalHalonen'), Str(s='invader'), Str(s='medalFadin'), Str(s='armorPiercer'), Str(s='damageReceived'), Str(s='sniperSeries'), Str(s='battleLifeTime'), Str(s='battleHeroes'), Str(s='medalOskin'), Str(s='droppedCapturePoints'), Str(s='defender'), Str(s='xp'), Str(s='medalLeClerc'), Str(s='invincibleSeries'), Str(s='supporter'), Str(s='maxInvincibleSeries'), Str(s='steelwall'), Str(s='medalAbrams'), Str(s='maxFrags'), Str(s='fragsBeast'), Str(s='maxDiehardSeries'), Str(s='winAndSurvived'), Str(s='killingSeries'), Str(s='lastBattleTime'), Str(s='piercingSeries'), Str(s='diehard'), Str(s='maxSniperSeries'), Str(s='medalKay'), Str(s='medalEkins'), Str(s='handOfDeath'), Str(s='frags'), Str(s='sniper'), Str(s='medalPoppel'), Str(s='warrior'), Str(s='titleSniper'), Str(s='treesCut'), Str(s='maxXP'), Str(s='medalWittmann'), Str(s='survivedBattles'), Str(s='medalBurda'), Str(s='maxPiercingSeries'), Str(s='battlesCount'), Str(s='scout'), Str(s='beasthunter'), Str(s='kamikaze'), Str(s='raider'), Str(s='diehardSeries'), Str(s='medalBillotte'), Str(s='medalLavrinenko'), Str(s='medalKolobanov'), Str(s='wins'), Str(s='lumberjack'), Str(s='losses'), Str(s='damageDealt'), Str(s='_version'), Str(s='medalKnispel'), Str(s='medalOrlik'), Str(s='maxKillingSeries'), Str(s='shots'), Str(s='invincible'), Str(s='frags8p'), Str(s='capturePoints'), Str(s='directHits')], values=[Tuple(elts=[Str(s='I'), Num(n=4), Num(n=4000000001L)], ctx=Load()), Tuple(elts=[Str(s='B'), Num(n=1), Num(n=4)], ctx=Load()), Tuple(elts=[Str(s='B'), Num(n=1), Num(n=201)]", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__RECORD_PACKING_11|assignment", 
+      "kind": "assignment", 
+      "line": 241, 
+      "name": "__RECORD_PACKING_11", 
+      "qualified_name": "__RECORD_PACKING_11", 
+      "value_expression": "Dict(keys=[Str(s='medalFadin'), Str(s='defender'), Str(s='supporter'), Str(s='sniper'), Str(s='medalHoroshilov'), Str(s='scout'), Str(s='medalKolobanov'), Str(s='invader'), Str(s='warrior'), Str(s='medalWittmann'), Str(s='medalBillotte'), Str(s='_version'), Str(s='evileye'), Str(s='medalHalonen'), Str(s='steelwall'), Str(s='medalDeLaglanda'), Str(s='battlesCount'), Str(s='medalOskin'), Str(s='medalTamadaYoshio'), Str(s='medalErohin'), Str(s='medalOrlik'), Str(s='medalBurda'), Str(s='medalLister'), Str(s='medalHeroesOfRassenai')], values=[Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=32767)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='I'), Num(n=4), Num(n=4000000001L)], ctx=Load(", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__RECORD_PACKING_12|assignment", 
+      "kind": "assignment", 
+      "line": 265, 
+      "name": "__RECORD_PACKING_12", 
+      "qualified_name": "__RECORD_PACKING_12", 
+      "value_expression": "Dict(keys=[Str(s='medalFadin'), Str(s='defender'), Str(s='supporter'), Str(s='medalLehvaslaiho'), Str(s='medalPascucci'), Str(s='sniper'), Str(s='scout'), Str(s='medalKolobanov'), Str(s='medalLafayettePool'), Str(s='invader'), Str(s='warrior'), Str(s='medalWittmann'), Str(s='medalRadleyWalters'), Str(s='medalBillotte'), Str(s='_version'), Str(s='evileye'), Str(s='medalHalonen'), Str(s='steelwall'), Str(s='medalTarczay'), Str(s='battlesCount'), Str(s='medalOskin'), Str(s='medalDumitru'), Str(s='medalBrunoPietro'), Str(s='medalOrlik'), Str(s='medalBurda'), Str(s='medalNikolas')], values=[Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=32767)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__RECORD_PACKING_13|assignment", 
+      "kind": "assignment", 
+      "line": 291, 
+      "name": "__RECORD_PACKING_13", 
+      "qualified_name": "__RECORD_PACKING_13", 
+      "value_expression": "Dict(keys=[Str(s='medalFadin'), Str(s='heroesOfRassenay'), Str(s='defender'), Str(s='supporter'), Str(s='medalLehvaslaiho'), Str(s='medalPascucci'), Str(s='sniper'), Str(s='scout'), Str(s='medalKolobanov'), Str(s='medalLafayettePool'), Str(s='invader'), Str(s='warrior'), Str(s='medalWittmann'), Str(s='medalRadleyWalters'), Str(s='medalBillotte'), Str(s='_version'), Str(s='evileye'), Str(s='medalHalonen'), Str(s='steelwall'), Str(s='medalTarczay'), Str(s='battlesCount'), Str(s='medalOskin'), Str(s='medalDumitru'), Str(s='medalBrunoPietro'), Str(s='medalOrlik'), Str(s='medalBurda'), Str(s='medalNikolas')], values=[Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=32767)], c", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__RECORD_PACKING_14|assignment", 
+      "kind": "assignment", 
+      "line": 318, 
+      "name": "__RECORD_PACKING_14", 
+      "qualified_name": "__RECORD_PACKING_14", 
+      "value_expression": "Dict(keys=[Str(s='medalHalonen'), Str(s='medalFadin'), Str(s='heroesOfRassenay'), Str(s='defender'), Str(s='supporter'), Str(s='steelwall'), Str(s='medalLehvaslaiho'), Str(s='medalPascucci'), Str(s='medalTarczay'), Str(s='sniper'), Str(s='battlesCount'), Str(s='scout'), Str(s='medalOskin'), Str(s='medalKolobanov'), Str(s='medalLafayettePool'), Str(s='medalOrlik'), Str(s='medalDumitru'), Str(s='invader'), Str(s='medalBrunoPietro'), Str(s='medalRadleyWalters'), Str(s='medalDeLanglade'), Str(s='medalTamadaYoshio'), Str(s='warrior'), Str(s='medalWittmann'), Str(s='medalBurda'), Str(s='medalNikolas'), Str(s='medalBillotte'), Str(s='_version'), Str(s='evileye')], values=[Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='I'), Num(n=4), Num(n=4000000001L)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx=Load()), Tuple(elts=[Str(s='H'), Num(n=2), Num(n=60001)], ctx", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "compDescr"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__getVersion|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 348, 
+      "name": "__getVersion", 
+      "qualified_name": "__getVersion", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "recordsLayout", 
+        "recordPackings"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__buildRecordsFmt|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 352, 
+      "name": "__buildRecordsFmt", 
+      "qualified_name": "__buildRecordsFmt", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__buildRecordsFmt.fmt|assignment", 
+      "kind": "assignment", 
+      "line": 353, 
+      "name": "fmt", 
+      "qualified_name": "__buildRecordsFmt.fmt", 
+      "value_expression": "Str(s='<')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__buildRecordsFmt.packing|assignment", 
+      "kind": "assignment", 
+      "line": 355, 
+      "name": "packing", 
+      "qualified_name": "__buildRecordsFmt.packing", 
+      "value_expression": "Subscript(value=Name(id='recordPackings', ctx=Load()), slice=Index(value=Name(id='record', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "compDescr"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 361, 
+      "name": "updateDossierCompDescr", 
+      "qualified_name": "updateDossierCompDescr", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.data|assignment", 
+      "kind": "assignment", 
+      "line": 362, 
+      "name": "data", 
+      "qualified_name": "updateDossierCompDescr.data", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.verDescr|assignment", 
+      "kind": "assignment", 
+      "line": 363, 
+      "name": "verDescr", 
+      "qualified_name": "updateDossierCompDescr.verDescr", 
+      "value_expression": "Call(func=Name(id='__getVersion', ctx=Load()), args=[Name(id='compDescr', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.recordsLayout|assignment", 
+      "kind": "assignment", 
+      "line": 364, 
+      "name": "recordsLayout", 
+      "qualified_name": "updateDossierCompDescr.recordsLayout", 
+      "value_expression": "Name(id='__TANKMAN_LAYOUT_14', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.record_packing|assignment", 
+      "kind": "assignment", 
+      "line": 365, 
+      "name": "record_packing", 
+      "qualified_name": "updateDossierCompDescr.record_packing", 
+      "value_expression": "Name(id='__RECORD_PACKING_14', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.recordsLayout|assignment", 
+      "kind": "assignment", 
+      "line": 367, 
+      "name": "recordsLayout", 
+      "qualified_name": "updateDossierCompDescr.recordsLayout", 
+      "value_expression": "Name(id='__TANKMAN_LAYOUT_10', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.record_packing|assignment", 
+      "kind": "assignment", 
+      "line": 368, 
+      "name": "record_packing", 
+      "qualified_name": "updateDossierCompDescr.record_packing", 
+      "value_expression": "Name(id='__RECORD_PACKING_10', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.recordsLayout|assignment", 
+      "kind": "assignment", 
+      "line": 370, 
+      "name": "recordsLayout", 
+      "qualified_name": "updateDossierCompDescr.recordsLayout", 
+      "value_expression": "Name(id='__TANKMAN_LAYOUT_11', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.record_packing|assignment", 
+      "kind": "assignment", 
+      "line": 371, 
+      "name": "record_packing", 
+      "qualified_name": "updateDossierCompDescr.record_packing", 
+      "value_expression": "Name(id='__RECORD_PACKING_11', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.recordsLayout|assignment", 
+      "kind": "assignment", 
+      "line": 373, 
+      "name": "recordsLayout", 
+      "qualified_name": "updateDossierCompDescr.recordsLayout", 
+      "value_expression": "Name(id='__TANKMAN_LAYOUT_12', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.record_packing|assignment", 
+      "kind": "assignment", 
+      "line": 374, 
+      "name": "record_packing", 
+      "qualified_name": "updateDossierCompDescr.record_packing", 
+      "value_expression": "Name(id='__RECORD_PACKING_12', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.recordsLayout|assignment", 
+      "kind": "assignment", 
+      "line": 376, 
+      "name": "recordsLayout", 
+      "qualified_name": "updateDossierCompDescr.recordsLayout", 
+      "value_expression": "Name(id='__TANKMAN_LAYOUT_13', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.record_packing|assignment", 
+      "kind": "assignment", 
+      "line": 377, 
+      "name": "record_packing", 
+      "qualified_name": "updateDossierCompDescr.record_packing", 
+      "value_expression": "Name(id='__RECORD_PACKING_13', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.fmt|assignment", 
+      "kind": "assignment", 
+      "line": 378, 
+      "name": "fmt", 
+      "qualified_name": "updateDossierCompDescr.fmt", 
+      "value_expression": "Call(func=Name(id='__buildRecordsFmt', ctx=Load()), args=[Name(id='recordsLayout', ctx=Load()), Name(id='record_packing', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.values|assignment", 
+      "kind": "assignment", 
+      "line": 379, 
+      "name": "values", 
+      "qualified_name": "updateDossierCompDescr.values", 
+      "value_expression": "Call(func=Attribute(value=Name(id='struct', ctx=Load()), attr='unpack', ctx=Load()), args=[Name(id='fmt', ctx=Load()), Name(id='compDescr', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.d2|assignment", 
+      "kind": "assignment", 
+      "line": 383, 
+      "name": "d2", 
+      "qualified_name": "updateDossierCompDescr.d2", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dossiers2', ctx=Load()), attr='getTankmanDossierDescr', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.total|assignment", 
+      "kind": "assignment", 
+      "line": 384, 
+      "name": "total", 
+      "qualified_name": "updateDossierCompDescr.total", 
+      "value_expression": "Call(func=Attribute(value=Name(id='d2', ctx=Load()), attr='expand', ctx=Load()), args=[Str(s='total')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "updateDossierCompDescr.achievements|assignment", 
+      "kind": "assignment", 
+      "line": 387, 
+      "name": "achievements", 
+      "qualified_name": "updateDossierCompDescr.achievements", 
+      "value_expression": "Call(func=Attribute(value=Name(id='d2', ctx=Load()), attr='expand', ctx=Load()), args=[Str(s='achievements')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

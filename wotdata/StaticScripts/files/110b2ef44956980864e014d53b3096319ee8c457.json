@@ -1,0 +1,425 @@
+{
+  "analyzed_source_sha1": "98027bed25d6a3bce317237aba27ccfbb97864fc", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 7, 
+      "scope": "easy_tank_equip_helpers"
+    }, 
+    {
+      "attribute": "level", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.level", 
+      "line_number": 12, 
+      "scope": "isAvailableForVehicle"
+    }, 
+    {
+      "attribute": "minVehicleLevel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "easyTankEquipController.config.minVehicleLevel", 
+      "line_number": 12, 
+      "scope": "isAvailableForVehicle"
+    }, 
+    {
+      "attribute": "config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "easyTankEquipController.config", 
+      "line_number": 12, 
+      "scope": "isAvailableForVehicle"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.getSettings().get", 
+      "line_number": 16, 
+      "scope": "getEasyTankEquipSetting"
+    }, 
+    {
+      "attribute": "getSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.getSettings", 
+      "line_number": 16, 
+      "scope": "getEasyTankEquipSetting"
+    }, 
+    {
+      "attribute": "EASY_TANK_EQUIP_SETTINGS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EasyTankEquip.EASY_TANK_EQUIP_SETTINGS", 
+      "line_number": 16, 
+      "scope": "getEasyTankEquipSetting"
+    }, 
+    {
+      "attribute": "getSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.getSettings", 
+      "line_number": 20, 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "attribute": "EASY_TANK_EQUIP_SETTINGS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EasyTankEquip.EASY_TANK_EQUIP_SETTINGS", 
+      "line_number": 20, 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settings.update", 
+      "line_number": 21, 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "attribute": "setSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.setSettings", 
+      "line_number": 22, 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "attribute": "EASY_TANK_EQUIP_SETTINGS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EasyTankEquip.EASY_TANK_EQUIP_SETTINGS", 
+      "line_number": 22, 
+      "scope": "setEasyTankEquipSetting"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getEasyTankEquipSetting", 
+      "target_name": "AccountSettings.getSettings().get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getEasyTankEquipSetting", 
+      "target_name": "AccountSettings.getSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setEasyTankEquipSetting", 
+      "target_name": "AccountSettings.getSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setEasyTankEquipSetting", 
+      "target_name": "settings.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "setEasyTankEquipSetting", 
+      "target_name": "AccountSettings.setSettings"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "easy_tank_equip_helpers", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "isAvailableForVehicle", 
+      "value_expression": "BoolOp(op=And(), values=[Compare(left=Name(id='vehicle', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Compare(left=Attribute(value=Name(id='vehicle', ctx=Load()), attr='level', ctx=Load()), ops=[GtE()], comparators=[Attribute(value=Attribute(value=Name(id='easyTankEquipController', ctx=Load()), attr='config', ctx=Load()), attr='minVehicleLevel', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "getEasyTankEquipSetting", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='AccountSettings', ctx=Load()), attr='getSettings', ctx=Load()), args=[Attribute(value=Name(id='EasyTankEquip', ctx=Load()), attr='EASY_TANK_EQUIP_SETTINGS', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='get', ctx=Load()), args=[Name(id='settingName', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "easy_tank_equip_helpers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "typing", 
+      "scope": "easy_tank_equip_helpers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "vehicle", 
+      "scope": "isAvailableForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "isAvailableForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "vehicle", 
+      "scope": "isAvailableForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "easyTankEquipController", 
+      "scope": "isAvailableForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "AccountSettings", 
+      "scope": "getEasyTankEquipSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "EasyTankEquip", 
+      "scope": "getEasyTankEquipSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "settingName", 
+      "scope": "getEasyTankEquipSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "AccountSettings", 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "EasyTankEquip", 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "settings", 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "settingName", 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "settingValue", 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "AccountSettings", 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "EasyTankEquip", 
+      "scope": "setEasyTankEquipSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "settings", 
+      "scope": "setEasyTankEquipSetting"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_helpers", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AccountSettings"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_helpers", 
+      "target_name": "account_helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EasyTankEquip"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_helpers", 
+      "target_name": "account_helpers.AccountSettings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_helpers", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IEasyTankEquipController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_helpers", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Vehicle"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_helpers", 
+      "target_name": "gui.shared.gui_items.Vehicle"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "98027bed25d6a3bce317237aba27ccfbb97864fc", 
+  "size_bytes": 1055, 
+  "source_path": "scripts/client/gui/easy_tank_equip/easy_tank_equip_helpers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "vehicle", 
+        "easyTankEquipController"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='easyTankEquipController', value=Name(id='IEasyTankEquipController', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isAvailableForVehicle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "isAvailableForVehicle", 
+      "qualified_name": "isAvailableForVehicle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "settingName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getEasyTankEquipSetting|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getEasyTankEquipSetting", 
+      "qualified_name": "getEasyTankEquipSetting", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "settingName", 
+        "settingValue"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setEasyTankEquipSetting|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "setEasyTankEquipSetting", 
+      "qualified_name": "setEasyTankEquipSetting", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setEasyTankEquipSetting.settings|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "settings", 
+      "qualified_name": "setEasyTankEquipSetting.settings", 
+      "value_expression": "Call(func=Attribute(value=Name(id='AccountSettings', ctx=Load()), attr='getSettings', ctx=Load()), args=[Attribute(value=Name(id='EasyTankEquip', ctx=Load()), attr='EASY_TANK_EQUIP_SETTINGS', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

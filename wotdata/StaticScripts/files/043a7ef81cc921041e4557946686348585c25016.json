@@ -1,0 +1,630 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "e2a5463be5f8ac9661b8e298157677990442d85c", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 7, 
+      "scope": "token_style_resources"
+    }, 
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 8, 
+      "scope": "token_style_resources"
+    }, 
+    {
+      "attribute": "_styleID", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._styleID", 
+      "line_number": 15, 
+      "scope": "GrinchTokenStyleResources.__init__"
+    }, 
+    {
+      "attribute": "_styleID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._styleID", 
+      "line_number": 18, 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "attribute": "warning", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.warning", 
+      "line_number": 20, 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "attribute": "_styleID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._styleID", 
+      "line_number": 20, 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "attribute": "image", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "backport.image", 
+      "line_number": 23, 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "attribute": "_styleID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._styleID", 
+      "line_number": 26, 
+      "scope": "GrinchTokenStyleResources.getTitle"
+    }, 
+    {
+      "attribute": "_styleID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._styleID", 
+      "line_number": 29, 
+      "scope": "GrinchTokenStyleResources.getDescription"
+    }
+  ], 
+  "bytecode_size_bytes": 2442, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "token_style_resources", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchTokenStyleResources.getImage", 
+      "target_name": "getGrinchTokenImage"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchTokenStyleResources.getImage", 
+      "target_name": "_logger.warning"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchTokenStyleResources.getImage", 
+      "target_name": "backport.image"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchTokenStyleResources.getTitle", 
+      "target_name": "getGrinchTokenName"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchTokenStyleResources.getDescription", 
+      "target_name": "getGrinchTokenDescription"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "registerGrinchTokenStyleResources", 
+      "target_name": "registerTokenStyleResources"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerGrinchTokenStyleResources", 
+      "target_name": "GrinchTokenStyleResources"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "token_style_resources", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 15, 
+      "scope": "GrinchTokenStyleResources.__init__", 
+      "target": "self._styleID", 
+      "value_expression": "Name(id='styleID', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "GrinchTokenStyleResources.getImage", 
+      "test": "Compare(left=Name(id='resource', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "GrinchTokenStyleResources.getImage", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "GrinchTokenStyleResources.getImage", 
+      "value_expression": "Call(func=Attribute(value=Name(id='backport', ctx=Load()), attr='image', ctx=Load()), args=[Name(id='resource', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "GrinchTokenStyleResources.getTitle", 
+      "value_expression": "Call(func=Name(id='getGrinchTokenName', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='_styleID', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "GrinchTokenStyleResources.getDescription", 
+      "value_expression": "Call(func=Name(id='getGrinchTokenDescription', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='_styleID', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Name(id='GRINCH_TOKEN_STYLES', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 34, 
+      "scope": "registerGrinchTokenStyleResources", 
+      "target": "Name(id='styleID', ctx=Store())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_n9ikcg', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\043a7ef81cc9_token_style_resources.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1332, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2442, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:23:04 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:23:04 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "token_style_resources", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "logging", 
+      "scope": "token_style_resources"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "__name__", 
+      "scope": "token_style_resources"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "typing", 
+      "scope": "token_style_resources"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "GrinchTokenStyleResources.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "styleID", 
+      "scope": "GrinchTokenStyleResources.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "getGrinchTokenImage", 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "size", 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "resource", 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "None", 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "_logger", 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "size", 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "backport", 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "resource", 
+      "scope": "GrinchTokenStyleResources.getImage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "getGrinchTokenName", 
+      "scope": "GrinchTokenStyleResources.getTitle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "GrinchTokenStyleResources.getTitle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "getGrinchTokenDescription", 
+      "scope": "GrinchTokenStyleResources.getDescription"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "GrinchTokenStyleResources.getDescription"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "GRINCH_TOKEN_STYLES", 
+      "scope": "registerGrinchTokenStyleResources"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "registerTokenStyleResources", 
+      "scope": "registerGrinchTokenStyleResources"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "styleID", 
+      "scope": "registerGrinchTokenStyleResources"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "GrinchTokenStyleResources", 
+      "scope": "registerGrinchTokenStyleResources"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "styleID", 
+      "scope": "registerGrinchTokenStyleResources"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "token_style_resources", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "token_style_resources", 
+      "target_name": "logging"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "token_style_resources", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "backport"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "token_style_resources", 
+      "target_name": "gui.impl"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GRINCH_TOKEN_STYLES"
+        }, 
+        {
+          "alias": "", 
+          "name": "getGrinchTokenDescription"
+        }, 
+        {
+          "alias": "", 
+          "name": "getGrinchTokenImage"
+        }, 
+        {
+          "alias": "", 
+          "name": "getGrinchTokenName"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "token_style_resources", 
+      "target_name": "grinch_progression.gui.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Optional"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "token_style_resources", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "token_style_resources.GrinchTokenStyleResources", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "registerTokenStyleResources"
+        }
+      ], 
+      "line_number": 33, 
+      "relation_type": "IMPORTS", 
+      "source_name": "token_style_resources", 
+      "target_name": "gui.shared.system_factory"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "cb5e2b423accde08fa1a2c41b4dbabaa594bbee4", 
+  "size_bytes": 1332, 
+  "source_path": "scripts/client/grinch_progression/gui/server_events/token_style_resources.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchTokenStyleResources|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "GrinchTokenStyleResources", 
+      "qualified_name": "GrinchTokenStyleResources", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchTokenStyleResources.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "__slots__", 
+      "qualified_name": "GrinchTokenStyleResources.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='_styleID')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "styleID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchTokenStyleResources.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__init__", 
+      "qualified_name": "GrinchTokenStyleResources.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "size"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchTokenStyleResources.getImage|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getImage", 
+      "qualified_name": "GrinchTokenStyleResources.getImage", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchTokenStyleResources.getImage.resource|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "resource", 
+      "qualified_name": "GrinchTokenStyleResources.getImage.resource", 
+      "value_expression": "Call(func=Name(id='getGrinchTokenImage', ctx=Load()), args=[Name(id='size', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='_styleID', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchTokenStyleResources.getTitle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "getTitle", 
+      "qualified_name": "GrinchTokenStyleResources.getTitle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchTokenStyleResources.getDescription|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "getDescription", 
+      "qualified_name": "GrinchTokenStyleResources.getDescription", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerGrinchTokenStyleResources|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "registerGrinchTokenStyleResources", 
+      "qualified_name": "registerGrinchTokenStyleResources", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

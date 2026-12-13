@@ -1,0 +1,178 @@
+{
+  "analyzed_source_sha1": "cac5639c68b32600e52649eefc54bcb31e84fbe9", 
+  "attribute_accesses": [
+    {
+      "attribute": "__appearance", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__appearance", 
+      "line_number": 9, 
+      "scope": "VehiclePickupComponent.__init__"
+    }, 
+    {
+      "attribute": "time", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.time", 
+      "line_number": 10, 
+      "scope": "VehiclePickupComponent.__init__"
+    }, 
+    {
+      "attribute": "__appearance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__appearance", 
+      "line_number": 14, 
+      "scope": "VehiclePickupComponent.appearance"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "VehiclePickupComponent.__init__", 
+      "target": "self.__appearance", 
+      "value_expression": "Name(id='appearance', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "VehiclePickupComponent.__init__", 
+      "target": "self.time", 
+      "value_expression": "Num(n=0.0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "VehiclePickupComponent.appearance", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__appearance', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "vehicle_pickup_component", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "VehiclePickupComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "appearance", 
+      "scope": "VehiclePickupComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "VehiclePickupComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "VehiclePickupComponent.appearance"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "vehicle_pickup_component.VehiclePickupComponent", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "cac5639c68b32600e52649eefc54bcb31e84fbe9", 
+  "size_bytes": 371, 
+  "source_path": "scripts/client/vehicle_systems/components/vehicle_pickup_component.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePickupComponent|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "VehiclePickupComponent", 
+      "qualified_name": "VehiclePickupComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePickupComponent.MAX_ANGLE_DEVIATION|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "MAX_ANGLE_DEVIATION", 
+      "qualified_name": "VehiclePickupComponent.MAX_ANGLE_DEVIATION", 
+      "value_expression": "Num(n=5.0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePickupComponent.MAX_LIFETIME|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "MAX_LIFETIME", 
+      "qualified_name": "VehiclePickupComponent.MAX_LIFETIME", 
+      "value_expression": "Num(n=1.0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "appearance"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePickupComponent.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "VehiclePickupComponent.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePickupComponent.appearance|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "appearance", 
+      "qualified_name": "VehiclePickupComponent.appearance", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

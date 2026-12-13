@@ -1,0 +1,343 @@
+{
+  "analyzed_source_sha1": "798443e617791f083df93842596239b5504b4735", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "FrontlineFullStatsMeta.as_initializeTextS"
+    }, 
+    {
+      "attribute": "as_initializeText", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_initializeText", 
+      "line_number": 8, 
+      "scope": "FrontlineFullStatsMeta.as_initializeTextS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "FrontlineFullStatsMeta.as_initializeTextS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 11, 
+      "scope": "FrontlineFullStatsMeta.as_setIsInteractiveS"
+    }, 
+    {
+      "attribute": "as_setIsInteractive", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setIsInteractive", 
+      "line_number": 12, 
+      "scope": "FrontlineFullStatsMeta.as_setIsInteractiveS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 12, 
+      "scope": "FrontlineFullStatsMeta.as_setIsInteractiveS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 15, 
+      "scope": "FrontlineFullStatsMeta.as_setGeneralBonusS"
+    }, 
+    {
+      "attribute": "as_setGeneralBonus", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setGeneralBonus", 
+      "line_number": 16, 
+      "scope": "FrontlineFullStatsMeta.as_setGeneralBonusS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 16, 
+      "scope": "FrontlineFullStatsMeta.as_setGeneralBonusS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineFullStatsMeta.as_initializeTextS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineFullStatsMeta.as_initializeTextS", 
+      "target_name": "self.flashObject.as_initializeText"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineFullStatsMeta.as_setIsInteractiveS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineFullStatsMeta.as_setIsInteractiveS", 
+      "target_name": "self.flashObject.as_setIsInteractive"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineFullStatsMeta.as_setGeneralBonusS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineFullStatsMeta.as_setGeneralBonusS", 
+      "target_name": "self.flashObject.as_setGeneralBonus"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "FrontlineFullStatsMeta.as_initializeTextS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "FrontlineFullStatsMeta.as_initializeTextS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_initializeText', ctx=Load()), args=[Name(id='myLaneText', ctx=Load()), Name(id='allLanesText', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "FrontlineFullStatsMeta.as_setIsInteractiveS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "FrontlineFullStatsMeta.as_setIsInteractiveS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setIsInteractive', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "FrontlineFullStatsMeta.as_setGeneralBonusS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "FrontlineFullStatsMeta.as_setGeneralBonusS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setGeneralBonus', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "FrontlineFullStatsMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "FrontlineFullStatsMeta.as_initializeTextS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "FrontlineFullStatsMeta.as_initializeTextS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "myLaneText", 
+      "scope": "FrontlineFullStatsMeta.as_initializeTextS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "allLanesText", 
+      "scope": "FrontlineFullStatsMeta.as_initializeTextS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "FrontlineFullStatsMeta.as_setIsInteractiveS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "FrontlineFullStatsMeta.as_setIsInteractiveS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "value", 
+      "scope": "FrontlineFullStatsMeta.as_setIsInteractiveS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "FrontlineFullStatsMeta.as_setGeneralBonusS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "FrontlineFullStatsMeta.as_setGeneralBonusS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "value", 
+      "scope": "FrontlineFullStatsMeta.as_setGeneralBonusS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StatsBase"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FrontlineFullStatsMeta", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.base_stats"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "FrontlineFullStatsMeta.FrontlineFullStatsMeta", 
+      "target_name": "StatsBase"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "798443e617791f083df93842596239b5504b4735", 
+  "size_bytes": 696, 
+  "source_path": "scripts/client/frontline/gui/Scaleform/daapi/view/meta/FrontlineFullStatsMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='StatsBase', ctx=Load())"
+      ], 
+      "bases": [
+        "StatsBase"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlineFullStatsMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "FrontlineFullStatsMeta", 
+      "qualified_name": "FrontlineFullStatsMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "myLaneText", 
+        "allLanesText"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlineFullStatsMeta.as_initializeTextS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_initializeTextS", 
+      "qualified_name": "FrontlineFullStatsMeta.as_initializeTextS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlineFullStatsMeta.as_setIsInteractiveS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "as_setIsInteractiveS", 
+      "qualified_name": "FrontlineFullStatsMeta.as_setIsInteractiveS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlineFullStatsMeta.as_setGeneralBonusS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "as_setGeneralBonusS", 
+      "qualified_name": "FrontlineFullStatsMeta.as_setGeneralBonusS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

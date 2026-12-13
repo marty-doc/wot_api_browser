@@ -1,0 +1,223 @@
+{
+  "analyzed_source_sha1": "21149b5788c11bd1757c7ecc9f9b9478eb825206", 
+  "attribute_accesses": [
+    {
+      "attribute": "CRITICAL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ZONE_STATE.CRITICAL", 
+      "line_number": 11, 
+      "scope": "BrTimerViewState.fromZone"
+    }, 
+    {
+      "attribute": "CRITICAL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BrTimerViewState.CRITICAL", 
+      "line_number": 12, 
+      "scope": "BrTimerViewState.fromZone"
+    }, 
+    {
+      "attribute": "WARNING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ZONE_STATE.WARNING", 
+      "line_number": 13, 
+      "scope": "BrTimerViewState.fromZone"
+    }, 
+    {
+      "attribute": "WARNING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BrTimerViewState.WARNING", 
+      "line_number": 14, 
+      "scope": "BrTimerViewState.fromZone"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "BrTimerViewState.fromZone", 
+      "test": "Compare(left=Name(id='state', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='ZONE_STATE', ctx=Load()), attr='CRITICAL', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "BrTimerViewState.fromZone", 
+      "value_expression": "Attribute(value=Name(id='BrTimerViewState', ctx=Load()), attr='CRITICAL', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "BrTimerViewState.fromZone", 
+      "test": "Compare(left=Name(id='state', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='ZONE_STATE', ctx=Load()), attr='WARNING', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "BrTimerViewState.fromZone", 
+      "value_expression": "Attribute(value=Name(id='BrTimerViewState', ctx=Load()), attr='WARNING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "BrTimerViewState.fromZone", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "battle_constants", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "state", 
+      "scope": "BrTimerViewState.fromZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "ZONE_STATE", 
+      "scope": "BrTimerViewState.fromZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "BrTimerViewState", 
+      "scope": "BrTimerViewState.fromZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "state", 
+      "scope": "BrTimerViewState.fromZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ZONE_STATE", 
+      "scope": "BrTimerViewState.fromZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "BrTimerViewState", 
+      "scope": "BrTimerViewState.fromZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "None", 
+      "scope": "BrTimerViewState.fromZone"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TIMER_VIEW_STATE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_constants", 
+      "target_name": "gui.battle_control.battle_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ZONE_STATE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_constants", 
+      "target_name": "death_zones_helpers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "battle_constants.BrTimerViewState", 
+      "target_name": "TIMER_VIEW_STATE"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "21149b5788c11bd1757c7ecc9f9b9478eb825206", 
+  "size_bytes": 588, 
+  "source_path": "scripts/client/battle_royale/gui/battle_control/battle_constants.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='TIMER_VIEW_STATE', ctx=Load())"
+      ], 
+      "bases": [
+        "TIMER_VIEW_STATE"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BrTimerViewState|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "BrTimerViewState", 
+      "qualified_name": "BrTimerViewState", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BrTimerViewState.DAMAGING|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "DAMAGING", 
+      "qualified_name": "BrTimerViewState.DAMAGING", 
+      "value_expression": "Str(s='damaging')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "state"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BrTimerViewState.fromZone|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "fromZone", 
+      "qualified_name": "BrTimerViewState.fromZone", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

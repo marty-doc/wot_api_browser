@@ -1,0 +1,121 @@
+{
+  "analyzed_source_sha1": "778ffd3478ce8f6facfc4bc200d1a753cb067a51", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "WinbackPermissions.canCreateSquad", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "WinbackPermissions.hasSquadArrow", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "permissions", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "False", 
+      "scope": "WinbackPermissions.canCreateSquad"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "True", 
+      "scope": "WinbackPermissions.hasSquadArrow"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PreQueuePermissions"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "permissions", 
+      "target_name": "gui.prb_control.entities.base.pre_queue.permissions"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "permissions.WinbackPermissions", 
+      "target_name": "PreQueuePermissions"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "778ffd3478ce8f6facfc4bc200d1a753cb067a51", 
+  "size_bytes": 337, 
+  "source_path": "scripts/client/gui/prb_control/entities/winback/pre_queue/permissions.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PreQueuePermissions', ctx=Load())"
+      ], 
+      "bases": [
+        "PreQueuePermissions"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WinbackPermissions|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "WinbackPermissions", 
+      "qualified_name": "WinbackPermissions", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WinbackPermissions.canCreateSquad|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "canCreateSquad", 
+      "qualified_name": "WinbackPermissions.canCreateSquad", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WinbackPermissions.hasSquadArrow|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "hasSquadArrow", 
+      "qualified_name": "WinbackPermissions.hasSquadArrow", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

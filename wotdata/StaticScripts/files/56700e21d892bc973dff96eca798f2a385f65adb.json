@@ -1,0 +1,538 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "7ac7b574986a002dc9b210b0014e00e4448b1dae", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 9, 
+      "scope": "icon_set"
+    }, 
+    {
+      "attribute": "invalid", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.invalid", 
+      "line_number": 16, 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "attribute": "setPath", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "iconVM.setPath", 
+      "line_number": 18, 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "attribute": "addViewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "target.addViewModel", 
+      "line_number": 19, 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 27, 
+      "scope": "IconSet.__init__"
+    }
+  ], 
+  "bytecode_size_bytes": 1871, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_addIconResIdsToViewModelArray", 
+      "target_name": "R.invalid"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_addIconResIdsToViewModelArray", 
+      "target_name": "IconViewModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_addIconResIdsToViewModelArray", 
+      "target_name": "iconVM.setPath"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_addIconResIdsToViewModelArray", 
+      "target_name": "target.addViewModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "IconSet.__init__", 
+      "target_name": "IconSetData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 5, 
+      "relation_type": "CALLS", 
+      "source_name": "IconSet.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "IconSet.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "icon_set", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "_addIconResIdsToViewModelArray", 
+      "test": "Name(id='source', ctx=Load())"
+    }, 
+    {
+      "iterator": "Name(id='source', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 15, 
+      "scope": "_addIconResIdsToViewModelArray", 
+      "target": "Name(id='resID', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "_addIconResIdsToViewModelArray", 
+      "test": "Compare(left=Name(id='resID', ctx=Load()), ops=[NotEq()], comparators=[Call(func=Attribute(value=Name(id='R', ctx=Load()), attr='invalid', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "IconSet.__init__", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_rstovz', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\56700e21d892_icon_set.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1301, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1871, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:38:43 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:38:43 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "icon_set", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "typing", 
+      "scope": "icon_set"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "source", 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "source", 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "resID", 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "R", 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "IconViewModel", 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "iconVM", 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "resID", 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "target", 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "iconVM", 
+      "scope": "_addIconResIdsToViewModelArray"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "IconSetData", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "iconResID", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "None", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "None", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "super", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "IconSet", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "iconsRes", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "backgroundResIDList", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "overlayResIDList", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "layoutID", 
+      "scope": "IconSet.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "iconPositionLogic", 
+      "scope": "IconSet.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "icon_set", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "icon_set", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IconSetData"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "icon_set", 
+      "target_name": "gui.impl.dialogs.sub_views.common"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MultipleIconsSet"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "icon_set", 
+      "target_name": "gui.impl.dialogs.sub_views.icon.multiple_icons_set"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "icon_set", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IconViewModel"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "icon_set", 
+      "target_name": "gui.impl.gen.view_models.views.dialogs.sub_views.icon_view_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IconPositionLogicEnum"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "icon_set", 
+      "target_name": "gui.impl.gen.view_models.views.dialogs.sub_views.multiple_icons_set_view_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "List"
+        }, 
+        {
+          "alias": "", 
+          "name": "Optional"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "icon_set", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Array"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "icon_set", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 22, 
+      "relation_type": "INHERITS", 
+      "source_name": "icon_set.IconSet", 
+      "target_name": "MultipleIconsSet"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "99e028a1a43d0ed0e7022539008ad21dcb403549", 
+  "size_bytes": 1301, 
+  "source_path": "scripts/client/gui/impl/dialogs/widgets/icon_set.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "source", 
+        "target"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_addIconResIdsToViewModelArray|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "_addIconResIdsToViewModelArray", 
+      "qualified_name": "_addIconResIdsToViewModelArray", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_addIconResIdsToViewModelArray.iconVM|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "iconVM", 
+      "qualified_name": "_addIconResIdsToViewModelArray.iconVM", 
+      "value_expression": "Call(func=Name(id='IconViewModel', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='MultipleIconsSet', ctx=Load())"
+      ], 
+      "bases": [
+        "MultipleIconsSet"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IconSet|class", 
+      "kind": "class", 
+      "line": 22, 
+      "name": "IconSet", 
+      "qualified_name": "IconSet", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IconSet.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "__slots__", 
+      "qualified_name": "IconSet.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "iconResID", 
+        "backgroundResIDList", 
+        "overlayResIDList", 
+        "layoutID", 
+        "iconPositionLogic"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Attribute(value=Attribute(value=Name(id='IconPositionLogicEnum', ctx=Load()), attr='CENTREDANDTHROUGHCONTENT', ctx=Load()), attr='value', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IconSet.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "__init__", 
+      "qualified_name": "IconSet.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IconSet.__init__.iconsRes|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "iconsRes", 
+      "qualified_name": "IconSet.__init__.iconsRes", 
+      "value_expression": "List(elts=[Call(func=Name(id='IconSetData', ctx=Load()), args=[Name(id='iconResID', ctx=Load()), Name(id='None', ctx=Load()), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

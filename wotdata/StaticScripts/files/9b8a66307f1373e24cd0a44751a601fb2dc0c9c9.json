@@ -1,0 +1,338 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "5e0f22d59e4827ca9acdb6b61e5a9f80b787c947", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 7, 
+      "scope": "common"
+    }, 
+    {
+      "attribute": "getServerSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "lobbyContext.getServerSettings", 
+      "line_number": 11, 
+      "scope": "makeCacheMgr"
+    }, 
+    {
+      "attribute": "useCdnResourceCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settings.collectionsConfig.useCdnResourceCache", 
+      "line_number": 12, 
+      "scope": "makeCacheMgr"
+    }, 
+    {
+      "attribute": "collectionsConfig", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settings.collectionsConfig", 
+      "line_number": 12, 
+      "scope": "makeCacheMgr"
+    }, 
+    {
+      "attribute": "getCollectionsContentConfigUrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settings.fileServer.getCollectionsContentConfigUrl", 
+      "line_number": 13, 
+      "scope": "makeCacheMgr"
+    }, 
+    {
+      "attribute": "fileServer", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settings.fileServer", 
+      "line_number": 13, 
+      "scope": "makeCacheMgr"
+    }, 
+    {
+      "attribute": "warning", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.warning", 
+      "line_number": 15, 
+      "scope": "makeCacheMgr"
+    }
+  ], 
+  "bytecode_size_bytes": 1074, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "common", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "makeCacheMgr", 
+      "target_name": "lobbyContext.getServerSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "makeCacheMgr", 
+      "target_name": "settings.fileServer.getCollectionsContentConfigUrl"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "makeCacheMgr", 
+      "target_name": "CollectionsCdnCacheMgr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "makeCacheMgr", 
+      "target_name": "_logger.warning"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "makeCacheMgr", 
+      "target_name": "CollectionsLocalCacheMgr"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "makeCacheMgr", 
+      "test": "Attribute(value=Attribute(value=Name(id='settings', ctx=Load()), attr='collectionsConfig', ctx=Load()), attr='useCdnResourceCache', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "makeCacheMgr", 
+      "test": "Call(func=Attribute(value=Attribute(value=Name(id='settings', ctx=Load()), attr='fileServer', ctx=Load()), attr='getCollectionsContentConfigUrl', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "makeCacheMgr", 
+      "value_expression": "Call(func=Name(id='CollectionsCdnCacheMgr', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "makeCacheMgr", 
+      "value_expression": "Call(func=Name(id='CollectionsLocalCacheMgr', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_79k6uo', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\9b8a66307f13_common.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 808, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1074, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:32:06 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:32:06 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "common", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "logging", 
+      "scope": "common"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "__name__", 
+      "scope": "common"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "lobbyContext", 
+      "scope": "makeCacheMgr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "settings", 
+      "scope": "makeCacheMgr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "settings", 
+      "scope": "makeCacheMgr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "CollectionsCdnCacheMgr", 
+      "scope": "makeCacheMgr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "_logger", 
+      "scope": "makeCacheMgr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "CollectionsLocalCacheMgr", 
+      "scope": "makeCacheMgr"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CollectionsCdnCacheMgr"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "gui.collection.resources.cdn.cache"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CollectionsLocalCacheMgr"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "gui.collection.resources.local.cache"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ILobbyContext"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "skeletons.gui.lobby_context"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e668b0406f202269d354c3fc084cb94f7cb848f2", 
+  "size_bytes": 808, 
+  "source_path": "scripts/client/gui/collection/resources/common.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "lobbyContext"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='lobbyContext', value=Name(id='ILobbyContext', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "makeCacheMgr|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "makeCacheMgr", 
+      "qualified_name": "makeCacheMgr", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "makeCacheMgr.settings|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "settings", 
+      "qualified_name": "makeCacheMgr.settings", 
+      "value_expression": "Call(func=Attribute(value=Name(id='lobbyContext', ctx=Load()), attr='getServerSettings', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

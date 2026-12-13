@@ -1,0 +1,443 @@
+# gui.impl.lobby.crystals_promo.states runtime API
+
+- Module: gui.impl.lobby.crystals_promo.states
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:57:26Z
+- Symbols: 28
+- Resources: 0
+
+## Runtime symbols
+
+### gui.impl.lobby.crystals_promo.states
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 19, 
+  "attribute_names": [
+    "CrystalsPromoState", 
+    "CrystalsPromoView", 
+    "GuiImplViewLobbyState", 
+    "LobbyStateDescription", 
+    "R", 
+    "ScopeTemplates", 
+    "TopScopeTopLayerState", 
+    "TransitionType", 
+    "ViewKey", 
+    "backport", 
+    "registerStates", 
+    "registerTransitions", 
+    "typing"
+  ]
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoState
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 9, 
+  "attribute_names": [
+    "STATE_ID", 
+    "VIEW_KEY", 
+    "_Node__counter", 
+    "_PARENT_CLS", 
+    "getNavigationDescription", 
+    "registerTransitions"
+  ], 
+  "bases": [
+    "gui.lobby_state_machine.states.GuiImplViewLobbyState"
+  ]
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoState.getNavigationDescription
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoState"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoState.registerTransitions
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoState"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 21, 
+  "attribute_names": [
+    "_CrystalsPromoView__appLoader", 
+    "_CrystalsPromoView__createConditionModel", 
+    "_CrystalsPromoView__fillBattleItemModel", 
+    "_CrystalsPromoView__fillBattleTypesByVehicle", 
+    "_CrystalsPromoView__goToShopHandler", 
+    "_CrystalsPromoView__lobbyContext", 
+    "_CrystalsPromoView__onServerSettingsChanged", 
+    "_CrystalsPromoView__updateCondition", 
+    "_abc_cache", 
+    "_abc_negative_cache", 
+    "_abc_negative_cache_version", 
+    "_abc_registry", 
+    "_finalize", 
+    "_initialize", 
+    "_onLoading", 
+    "viewModel"
+  ], 
+  "bases": [
+    "gui.impl.pub.view_impl.ViewImpl"
+  ]
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__createConditionModel
+
+- Kind: method
+- Signature: (position, win, defeat)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoView"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__fillBattleItemModel
+
+- Kind: method
+- Signature: (cls, model, item)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoView"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__fillBattleTypesByVehicle
+
+- Kind: method
+- Signature: (self, battleTypes, levelInfo, vehicleInfo)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoView"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__goToShopHandler
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoView"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__onServerSettingsChanged
+
+- Kind: method
+- Signature: (self, diff)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoView"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__updateCondition
+
+- Kind: method
+- Signature: (self, model)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoView"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView._finalize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoView"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView._initialize
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoView"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView._onLoading
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoView"
+}
+
+### gui.impl.lobby.crystals_promo.states.CrystalsPromoView.viewModel
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.crystals_promo.states.CrystalsPromoView"
+}
+
+### gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "_focusView", 
+    "_getViewLoadCtx", 
+    "_getViewLoadParams", 
+    "_onEntered"
+  ], 
+  "bases": [
+    "gui.lobby_state_machine.states.LobbyState"
+  ]
+}
+
+### gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState._focusView
+
+- Kind: method
+- Signature: (self, view, event)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState"
+}
+
+### gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState._getViewLoadCtx
+
+- Kind: method
+- Signature: (self, event)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState"
+}
+
+### gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState._getViewLoadParams
+
+- Kind: method
+- Signature: (self, event)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState"
+}
+
+### gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState._onEntered
+
+- Kind: method
+- Signature: (self, event)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState"
+}
+
+### gui.impl.lobby.crystals_promo.states.LobbyStateDescription
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 6, 
+  "attribute_names": [
+    "Info"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.impl.lobby.crystals_promo.states.TopScopeTopLayerState
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "STATE_ID", 
+    "_Node__counter", 
+    "_PARENT_CLS", 
+    "registerStates", 
+    "registerTransitions"
+  ], 
+  "bases": [
+    "gui.lobby_state_machine.states.LobbyState"
+  ]
+}
+
+### gui.impl.lobby.crystals_promo.states.TopScopeTopLayerState.registerStates
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.TopScopeTopLayerState"
+}
+
+### gui.impl.lobby.crystals_promo.states.TopScopeTopLayerState.registerTransitions
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.crystals_promo.states.TopScopeTopLayerState"
+}
+
+### gui.impl.lobby.crystals_promo.states.TransitionType
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 20, 
+  "attribute_names": [
+    "EXTERNAL", 
+    "INTERNAL", 
+    "_member_map_", 
+    "_member_names_", 
+    "_member_type_", 
+    "_value2member_map_"
+  ], 
+  "bases": [
+    "enum.IntEnum"
+  ]
+}
+
+### gui.impl.lobby.crystals_promo.states.ViewKey
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [], 
+  "bases": [
+    "gui.Scaleform.framework.entities.View._ViewKey"
+  ]
+}
+
+### gui.impl.lobby.crystals_promo.states.registerStates
+
+- Kind: function
+- Signature: (machine)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.impl.lobby.crystals_promo.states.registerTransitions
+
+- Kind: function
+- Signature: (machine)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoState — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoState.getNavigationDescription (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoState — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoState.registerTransitions (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoState — INHERITS → gui.lobby_state_machine.states.GuiImplViewLobbyState (Runtime class __bases__)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__createConditionModel (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__fillBattleItemModel (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__fillBattleTypesByVehicle (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__goToShopHandler (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__onServerSettingsChanged (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoView._CrystalsPromoView__updateCondition (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoView._finalize (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoView._initialize (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.CrystalsPromoView._onLoading (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — DECLARES_PROPERTY → gui.impl.lobby.crystals_promo.states.CrystalsPromoView.viewModel (Runtime property descriptor)
+- gui.impl.lobby.crystals_promo.states.CrystalsPromoView — INHERITS → gui.impl.pub.view_impl.ViewImpl (Runtime class __bases__)
+- gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState._focusView (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState._getViewLoadCtx (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState._getViewLoadParams (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState._onEntered (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.GuiImplViewLobbyState — INHERITS → gui.lobby_state_machine.states.LobbyState (Runtime class __bases__)
+- gui.impl.lobby.crystals_promo.states.LobbyStateDescription — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.impl.lobby.crystals_promo.states.TopScopeTopLayerState — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.TopScopeTopLayerState.registerStates (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.TopScopeTopLayerState — DECLARES_METHOD → gui.impl.lobby.crystals_promo.states.TopScopeTopLayerState.registerTransitions (Runtime class dictionary)
+- gui.impl.lobby.crystals_promo.states.TopScopeTopLayerState — INHERITS → gui.lobby_state_machine.states.LobbyState (Runtime class __bases__)
+- gui.impl.lobby.crystals_promo.states.TransitionType — INHERITS → enum.IntEnum (Runtime class __bases__)
+- gui.impl.lobby.crystals_promo.states.ViewKey — INHERITS → gui.Scaleform.framework.entities.View._ViewKey (Runtime class __bases__)
+- gui.impl.lobby.crystals_promo.states — IMPORTS → gui.Scaleform.framework.ScopeTemplates (Runtime module namespace reference)
+- gui.impl.lobby.crystals_promo.states — IMPORTS → gui.impl.backport (Runtime module namespace reference)
+- gui.impl.lobby.crystals_promo.states — IMPORTS → typing (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:57:26Z | runtime_introspection | Read-only REPL inventory: 28 symbols and 28 relationships.

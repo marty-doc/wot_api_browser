@@ -1,0 +1,501 @@
+{
+  "analyzed_source_sha1": "d583e0126a94f0298e7e2eec535cfd89def42ed9", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 7, 
+      "scope": "stance_dance_control"
+    }, 
+    {
+      "attribute": "__mechanic", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__mechanic", 
+      "line_number": 13, 
+      "scope": "StanceDanceControl.__init__"
+    }, 
+    {
+      "attribute": "__mechanic", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__mechanic", 
+      "line_number": 16, 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "attribute": "isFired", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CommandMapping.g_instance.isFired", 
+      "line_number": 18, 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "attribute": "g_instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CommandMapping.g_instance", 
+      "line_number": 18, 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "attribute": "CMD_CM_VEHICLE_SWITCH_AUTOROTATION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CommandMapping.CMD_CM_VEHICLE_SWITCH_AUTOROTATION", 
+      "line_number": 18, 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "attribute": "trySwitchStance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "mechanicComponent.trySwitchStance", 
+      "line_number": 19, 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "attribute": "isFired", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CommandMapping.g_instance.isFired", 
+      "line_number": 20, 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "attribute": "g_instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CommandMapping.g_instance", 
+      "line_number": 20, 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "attribute": "CMD_CM_SPECIAL_ABILITY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CommandMapping.CMD_CM_SPECIAL_ABILITY", 
+      "line_number": 20, 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "attribute": "tryUseActiveAbility", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "mechanicComponent.tryUseActiveAbility", 
+      "line_number": 21, 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StanceDanceControl.handleKeyEvent", 
+      "target_name": "getPlayerVehicleMechanicComponent"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StanceDanceControl.handleKeyEvent", 
+      "target_name": "CommandMapping.g_instance.isFired"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StanceDanceControl.handleKeyEvent", 
+      "target_name": "mechanicComponent.trySwitchStance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StanceDanceControl.handleKeyEvent", 
+      "target_name": "CommandMapping.g_instance.isFired"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StanceDanceControl.handleKeyEvent", 
+      "target_name": "mechanicComponent.tryUseActiveAbility"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "createStanceDanceControl", 
+      "target_name": "StanceDanceControl"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "stance_dance_control", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "StanceDanceControl.__init__", 
+      "target": "self.__mechanic", 
+      "value_expression": "Name(id='mechanic', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "StanceDanceControl.handleKeyEvent", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Name(id='mechanicComponent', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Name(id='isDown', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "StanceDanceControl.handleKeyEvent", 
+      "test": "Call(func=Attribute(value=Attribute(value=Name(id='CommandMapping', ctx=Load()), attr='g_instance', ctx=Load()), attr='isFired', ctx=Load()), args=[Attribute(value=Name(id='CommandMapping', ctx=Load()), attr='CMD_CM_VEHICLE_SWITCH_AUTOROTATION', ctx=Load()), Name(id='key', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "StanceDanceControl.handleKeyEvent", 
+      "value_expression": "Call(func=Attribute(value=Name(id='mechanicComponent', ctx=Load()), attr='trySwitchStance', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "StanceDanceControl.handleKeyEvent", 
+      "test": "Call(func=Attribute(value=Attribute(value=Name(id='CommandMapping', ctx=Load()), attr='g_instance', ctx=Load()), attr='isFired', ctx=Load()), args=[Attribute(value=Name(id='CommandMapping', ctx=Load()), attr='CMD_CM_SPECIAL_ABILITY', ctx=Load()), Name(id='key', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "StanceDanceControl.handleKeyEvent", 
+      "value_expression": "Call(func=Attribute(value=Name(id='mechanicComponent', ctx=Load()), attr='tryUseActiveAbility', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "StanceDanceControl.handleKeyEvent", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "createStanceDanceControl", 
+      "value_expression": "Call(func=Name(id='StanceDanceControl', ctx=Load()), args=[Name(id='mechanic', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "stance_dance_control", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "typing", 
+      "scope": "stance_dance_control"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "StanceDanceControl.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "mechanic", 
+      "scope": "StanceDanceControl.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "getPlayerVehicleMechanicComponent", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "mechanicComponent", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "None", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "isDown", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "CommandMapping", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "CommandMapping", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "key", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "mechanicComponent", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "CommandMapping", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "CommandMapping", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "key", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "mechanicComponent", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "False", 
+      "scope": "StanceDanceControl.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "StanceDanceControl", 
+      "scope": "createStanceDanceControl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "mechanic", 
+      "scope": "createStanceDanceControl"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "stance_dance_control", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "stance_dance_control", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "stance_dance_control", 
+      "target_name": "CommandMapping"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "InputHandlerCommand"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "stance_dance_control", 
+      "target_name": "AvatarInputHandler.commands.input_handler_command"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getPlayerVehicleMechanicComponent"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "stance_dance_control", 
+      "target_name": "vehicles.mechanics.mechanic_helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicKey"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "stance_dance_control", 
+      "target_name": "items.vehicle_mechanics_types"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "stance_dance_control.StanceDanceControl", 
+      "target_name": "InputHandlerCommand"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d583e0126a94f0298e7e2eec535cfd89def42ed9", 
+  "size_bytes": 1209, 
+  "source_path": "scripts/client/AvatarInputHandler/commands/mechanic_controls/stance_dance_control.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='InputHandlerCommand', ctx=Load())"
+      ], 
+      "bases": [
+        "InputHandlerCommand"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StanceDanceControl|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "StanceDanceControl", 
+      "qualified_name": "StanceDanceControl", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "mechanic"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StanceDanceControl.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "__init__", 
+      "qualified_name": "StanceDanceControl.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isDown", 
+        "key", 
+        "mods", 
+        "event"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StanceDanceControl.handleKeyEvent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "handleKeyEvent", 
+      "qualified_name": "StanceDanceControl.handleKeyEvent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StanceDanceControl.handleKeyEvent.mechanicComponent|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "mechanicComponent", 
+      "qualified_name": "StanceDanceControl.handleKeyEvent.mechanicComponent", 
+      "value_expression": "Call(func=Name(id='getPlayerVehicleMechanicComponent', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='__mechanic', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mechanic"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createStanceDanceControl|function", 
+      "kind": "function", 
+      "kwarg": "__", 
+      "line": 25, 
+      "name": "createStanceDanceControl", 
+      "qualified_name": "createStanceDanceControl", 
+      "return_annotation": "", 
+      "vararg": "_", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

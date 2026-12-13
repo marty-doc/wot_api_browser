@@ -1,0 +1,136 @@
+{
+  "analyzed_source_sha1": "6e0f4acdd63c2e197d5847a70a7694e00272a70b", 
+  "attribute_accesses": [
+    {
+      "attribute": "showBadges", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "shared_events.showBadges", 
+      "line_number": 10, 
+      "scope": "BadgesWebApiMixin.openBadges"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BadgesWebApiMixin.openBadges", 
+      "target_name": "shared_events.showBadges"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "badges", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "shared_events", 
+      "scope": "BadgesWebApiMixin.openBadges"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "w2c"
+        }, 
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "shared_events", 
+          "name": "event_dispatcher"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges", 
+      "target_name": "gui.shared"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "badges.BadgesWebApiMixin", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6e0f4acdd63c2e197d5847a70a7694e00272a70b", 
+  "size_bytes": 350, 
+  "source_path": "scripts/client/web/web_client_api/ui/badges.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BadgesWebApiMixin|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "BadgesWebApiMixin", 
+      "qualified_name": "BadgesWebApiMixin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='W2CSchema', ctx=Load()), Str(s='badges')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BadgesWebApiMixin.openBadges|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "openBadges", 
+      "qualified_name": "BadgesWebApiMixin.openBadges", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

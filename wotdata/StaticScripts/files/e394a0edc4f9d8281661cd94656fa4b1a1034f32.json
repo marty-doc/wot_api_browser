@@ -1,0 +1,116 @@
+{
+  "analyzed_source_sha1": "9f77eb390ff9e5113859987e41bb2561698c6af8", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "comp7_core_constants", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_core_constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ConstInjector"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_core_constants", 
+      "target_name": "constants_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "battle_constants"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_core_constants", 
+      "target_name": "gui.battle_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "comp7_core_constants.BATTLE_CTRL_ID", 
+      "target_name": "battle_constants.BATTLE_CTRL_ID"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "comp7_core_constants.BATTLE_CTRL_ID", 
+      "target_name": "ConstInjector"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9f77eb390ff9e5113859987e41bb2561698c6af8", 
+  "size_bytes": 352, 
+  "source_path": "scripts/client/comp7_core/gui/comp7_core_constants.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='battle_constants', ctx=Load()), attr='BATTLE_CTRL_ID', ctx=Load())", 
+        "Name(id='ConstInjector', ctx=Load())"
+      ], 
+      "bases": [
+        "battle_constants.BATTLE_CTRL_ID", 
+        "ConstInjector"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BATTLE_CTRL_ID|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "BATTLE_CTRL_ID", 
+      "qualified_name": "BATTLE_CTRL_ID", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BATTLE_CTRL_ID.COMP7_VOIP_CTRL|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "COMP7_VOIP_CTRL", 
+      "qualified_name": "BATTLE_CTRL_ID.COMP7_VOIP_CTRL", 
+      "value_expression": "Num(n=102)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BATTLE_CTRL_ID.COMP7_VEHICLE_BAN_CTRL|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "COMP7_VEHICLE_BAN_CTRL", 
+      "qualified_name": "BATTLE_CTRL_ID.COMP7_VEHICLE_BAN_CTRL", 
+      "value_expression": "Num(n=105)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

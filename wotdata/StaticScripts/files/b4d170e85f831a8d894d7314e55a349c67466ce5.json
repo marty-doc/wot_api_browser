@@ -1,0 +1,3362 @@
+{
+  "analyzed_source_sha1": "6eaafffae858b9976d70c32c59e6db6624ffbba0", 
+  "attribute_accesses": [
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 378, 
+      "scope": "ARENAS.all"
+    }, 
+    {
+      "attribute": "ALL_ENUM", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.ALL_ENUM", 
+      "line_number": 379, 
+      "scope": "ARENAS.all"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 380, 
+      "scope": "ARENAS.all"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 378, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ARENAS.all", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 380, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ARENAS.all", 
+      "target_name": "LOG_WARNING"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 380, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ARENAS.all", 
+      "target_name": "format"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 379, 
+      "scope": "ARENAS.all", 
+      "test": "Compare(left=Name(id='outcome', ctx=Load()), ops=[NotIn()], comparators=[Attribute(value=Name(id='cls', ctx=Load()), attr='ALL_ENUM', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 381, 
+      "scope": "ARENAS.all", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 383, 
+      "scope": "ARENAS.all", 
+      "value_expression": "Name(id='outcome', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ARENAS", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 190, 
+      "name": "TYPE_CTF_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 191, 
+      "name": "TYPE_CTF_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 192, 
+      "name": "TYPE_DOMINATION_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 193, 
+      "name": "TYPE_DOMINATION_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 194, 
+      "name": "TYPE_ASSAULT_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 195, 
+      "name": "TYPE_ASSAULT_DESCRIPTION1", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 196, 
+      "name": "TYPE_ASSAULT_DESCRIPTION2", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 197, 
+      "name": "TYPE_ASSAULT2_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 198, 
+      "name": "TYPE_ASSAULT2_DESCRIPTION1", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 199, 
+      "name": "TYPE_ASSAULT2_DESCRIPTION2", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 200, 
+      "name": "TYPE_CTF2_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 201, 
+      "name": "TYPE_CTF2_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 202, 
+      "name": "TYPE_ESCORT_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 203, 
+      "name": "TYPE_ESCORT_DESCRIPTION1", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 204, 
+      "name": "TYPE_ESCORT_DESCRIPTION2", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 205, 
+      "name": "TYPE_NATIONS_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 206, 
+      "name": "TYPE_NATIONS_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 207, 
+      "name": "TYPE_FALLOUT_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 208, 
+      "name": "TYPE_FALLOUT_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 209, 
+      "name": "TYPE_FALLOUT1_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 210, 
+      "name": "TYPE_FALLOUT1_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 211, 
+      "name": "TYPE_FALLOUT2_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 212, 
+      "name": "TYPE_FALLOUT2_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 213, 
+      "name": "TYPE_FALLOUT3_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 214, 
+      "name": "TYPE_FALLOUT3_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 215, 
+      "name": "TYPE_FALLOUT4_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 216, 
+      "name": "TYPE_FALLOUT4_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 217, 
+      "name": "TYPE_FALLOUT5_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 218, 
+      "name": "TYPE_FALLOUT5_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 219, 
+      "name": "TYPE_FALLOUT6_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 220, 
+      "name": "TYPE_FALLOUT6_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 221, 
+      "name": "TYPE_FALLOUTMUTLITEAM_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 222, 
+      "name": "TYPE_CTF30X30_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 223, 
+      "name": "TYPE_CTF30X30_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 224, 
+      "name": "TYPE_DOMINATION30X30_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 225, 
+      "name": "TYPE_DOMINATION30X30_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 226, 
+      "name": "TYPE_RTS_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 227, 
+      "name": "TYPE_RTS_DESCRIPTION_COMMANDER", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 228, 
+      "name": "TYPE_RTS_DESCRIPTION_TANKMAN", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 229, 
+      "name": "TYPE_RTS_BOOTCAMP_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 230, 
+      "name": "TYPE_RTS_BOOTCAMP_DESCRIPTION_COMMANDER", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 231, 
+      "name": "TYPE_COMP7_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 232, 
+      "name": "TYPE_COMP7_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 233, 
+      "name": "TYPE_COMP7_SHORT_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 234, 
+      "name": "INVALID_MAP_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 235, 
+      "name": "C_01_KARELIA_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 236, 
+      "name": "C_01_KARELIA_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 237, 
+      "name": "C_02_MALINOVKA_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 238, 
+      "name": "C_02_MALINOVKA_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 239, 
+      "name": "C_04_HIMMELSDORF_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 240, 
+      "name": "C_04_HIMMELSDORF_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 241, 
+      "name": "C_05_PROHOROVKA_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 242, 
+      "name": "C_05_PROHOROVKA_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 243, 
+      "name": "C_06_ENSK_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 244, 
+      "name": "C_06_ENSK_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 245, 
+      "name": "C_07_LAKEVILLE_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 246, 
+      "name": "C_07_LAKEVILLE_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 247, 
+      "name": "C_08_RUINBERG_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 248, 
+      "name": "C_08_RUINBERG_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 249, 
+      "name": "C_10_HILLS_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 250, 
+      "name": "C_10_HILLS_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 251, 
+      "name": "C_11_MUROVANKA_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 252, 
+      "name": "C_11_MUROVANKA_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 253, 
+      "name": "C_13_ERLENBERG_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 254, 
+      "name": "C_13_ERLENBERG_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 255, 
+      "name": "C_14_SIEGFRIED_LINE_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 256, 
+      "name": "C_14_SIEGFRIED_LINE_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 257, 
+      "name": "C_17_MUNCHEN_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 258, 
+      "name": "C_17_MUNCHEN_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 259, 
+      "name": "C_18_CLIFF_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 260, 
+      "name": "C_18_CLIFF_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 261, 
+      "name": "C_29_EL_HALLOUF_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 262, 
+      "name": "C_31_AIRFIELD_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 263, 
+      "name": "C_31_AIRFIELD_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 264, 
+      "name": "C_33_FJORD_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 265, 
+      "name": "C_33_FJORD_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 266, 
+      "name": "C_34_REDSHIRE_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 267, 
+      "name": "C_34_REDSHIRE_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 268, 
+      "name": "C_35_STEPPES_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 269, 
+      "name": "C_35_STEPPES_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 270, 
+      "name": "C_36_FISHING_BAY_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 271, 
+      "name": "C_36_FISHING_BAY_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 272, 
+      "name": "C_37_CAUCASUS_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 273, 
+      "name": "C_37_CAUCASUS_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 274, 
+      "name": "C_38_MANNERHEIM_LINE_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 275, 
+      "name": "C_38_MANNERHEIM_LINE_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 276, 
+      "name": "C_44_NORTH_AMERICA_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 277, 
+      "name": "C_44_NORTH_AMERICA_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 278, 
+      "name": "C_19_MONASTERY_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 279, 
+      "name": "C_19_MONASTERY_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 280, 
+      "name": "C_23_WESTFELD_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 281, 
+      "name": "C_23_WESTFELD_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 282, 
+      "name": "C_28_DESERT_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 283, 
+      "name": "C_28_DESERT_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 284, 
+      "name": "C_29_EL_HALLOUF_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 285, 
+      "name": "C_45_NORTH_AMERICA_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 286, 
+      "name": "C_45_NORTH_AMERICA_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 287, 
+      "name": "C_47_CANADA_A_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 288, 
+      "name": "C_47_CANADA_A_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 289, 
+      "name": "C_59_ASIA_GREAT_WALL_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 290, 
+      "name": "C_59_ASIA_GREAT_WALL_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 291, 
+      "name": "C_63_TUNDRA_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 292, 
+      "name": "C_63_TUNDRA_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 293, 
+      "name": "C_101_DDAY_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 294, 
+      "name": "C_101_DDAY_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 295, 
+      "name": "C_101_DDAY_SM24_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 296, 
+      "name": "C_101_DDAY_SM24_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 297, 
+      "name": "C_115_SWEDEN_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 298, 
+      "name": "C_112_EIFFEL_TOWER_CTF_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 299, 
+      "name": "C_112_EIFFEL_TOWER_CTF_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 300, 
+      "name": "C_114_CZECH_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 301, 
+      "name": "C_115_SWEDEN_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 302, 
+      "name": "C_208_BF_EPIC_NORMANDY_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 303, 
+      "name": "C_208_BF_EPIC_NORMANDY_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 304, 
+      "name": "TYPE_EPIC_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 305, 
+      "name": "TYPE_EPIC_NAME_INQUOTES", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 306, 
+      "name": "TYPE_EPIC_DESCRIPTION1", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 307, 
+      "name": "TYPE_EPIC_DESCRIPTION2", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 308, 
+      "name": "C_03_CAMPANIA_BIG_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 309, 
+      "name": "C_03_CAMPANIA_BIG_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 310, 
+      "name": "C_217_ER_ALASKA_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 311, 
+      "name": "C_217_ER_ALASKA_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 312, 
+      "name": "C_114_CZECH_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 313, 
+      "name": "C_99_POLAND_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 314, 
+      "name": "C_99_POLAND_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 315, 
+      "name": "C_250_BR_BATTLE_CITY2_1_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 316, 
+      "name": "C_250_BR_BATTLE_CITY2_1_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 317, 
+      "name": "C_95_LOST_CITY_CTF_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 318, 
+      "name": "C_95_LOST_CITY_CTF_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 319, 
+      "name": "C_209_WG_EPIC_SUBURBIA_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 320, 
+      "name": "C_209_WG_EPIC_SUBURBIA_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 321, 
+      "name": "C_105_GERMANY_SM24_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 322, 
+      "name": "C_105_GERMANY_SM24_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 323, 
+      "name": "C_105_GERMANY_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 324, 
+      "name": "C_105_GERMANY_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 325, 
+      "name": "C_60_ASIA_MIAO_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 326, 
+      "name": "C_60_ASIA_MIAO_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 327, 
+      "name": "C_251_BR_BATTLE_CITY3_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 328, 
+      "name": "C_127_JAPORT_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 329, 
+      "name": "C_127_JAPORT_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 330, 
+      "name": "C_252_BR_BATTLE_CITY4_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 331, 
+      "name": "C_252_BR_BATTLE_CITY4_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 332, 
+      "name": "C_128_LAST_FRONTIER_V_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 333, 
+      "name": "C_128_LAST_FRONTIER_V_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 334, 
+      "name": "C_108_NORMANDY_NOM_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 335, 
+      "name": "C_108_NORMANDY_NOM_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 336, 
+      "name": "C_14_SIEGFRIED_LINE_NOM_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 337, 
+      "name": "C_14_SIEGFRIED_LINE_NOM_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 338, 
+      "name": "C_121_LOST_PARADISE_V_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 339, 
+      "name": "C_121_LOST_PARADISE_V_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 340, 
+      "name": "TYPE_WINBACK_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 341, 
+      "name": "TYPE_WINBACK_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 342, 
+      "name": "C_210_BF_EPIC_DESERT_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 343, 
+      "name": "C_210_BF_EPIC_DESERT_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 344, 
+      "name": "C_140_FALL_TANKS_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 345, 
+      "name": "C_140_FALL_TANKS_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 346, 
+      "name": "C_141_DASH_TO_GO_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 347, 
+      "name": "C_141_DASH_TO_GO_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 348, 
+      "name": "C_142_ROAD_TO_DASH_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 349, 
+      "name": "C_142_ROAD_TO_DASH_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 350, 
+      "name": "C_08_RUINBERG_SM24_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 351, 
+      "name": "C_08_RUINBERG_SM24_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 352, 
+      "name": "C_227_GIFT_DEFEND_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 353, 
+      "name": "C_229_LAST_GIFT_STANDING_IMPROVED_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 354, 
+      "name": "C_14_SIEGFRIED_LINE_WT_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 355, 
+      "name": "C_34_REDSHIRE_WT_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 356, 
+      "name": "C_35_STEPPES_WT_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 357, 
+      "name": "C_06_ENSK_BIG_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 358, 
+      "name": "C_06_ENSK_BIG_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 359, 
+      "name": "C_212_EPIC_RANDOM_VALLEY_SM25_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 360, 
+      "name": "C_212_EPIC_RANDOM_VALLEY_SM25_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 361, 
+      "name": "C_120_GRAF_ZEPPELIN_SCC_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 362, 
+      "name": "C_120_GRAF_ZEPPELIN_SCC_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 363, 
+      "name": "C_120_GRAF_ZEPPELIN_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 364, 
+      "name": "C_120_GRAF_ZEPPELIN_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 365, 
+      "name": "C_28_DESERT_COMP7_NB_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 366, 
+      "name": "C_28_DESERT_COMP7_NB_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 367, 
+      "name": "C_115_SWEDEN_COMP7_NB_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 368, 
+      "name": "C_115_SWEDEN_COMP7_NB_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 369, 
+      "name": "C_35_STEPPES_COMP7_NB_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 370, 
+      "name": "C_35_STEPPES_COMP7_NB_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 371, 
+      "name": "C_128_LAST_FRONTIER_V_COMP7_NB_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 372, 
+      "name": "C_128_LAST_FRONTIER_V_COMP7_NB_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 373, 
+      "name": "C_212_EPIC_RANDOM_VALLEY_NAME", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 374, 
+      "name": "C_212_EPIC_RANDOM_VALLEY_DESCRIPTION", 
+      "scope": "ARENAS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 378, 
+      "name": "key0", 
+      "scope": "ARENAS.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 379, 
+      "name": "outcome", 
+      "scope": "ARENAS.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 379, 
+      "name": "cls", 
+      "scope": "ARENAS.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 380, 
+      "name": "LOG_WARNING", 
+      "scope": "ARENAS.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 380, 
+      "name": "outcome", 
+      "scope": "ARENAS.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 381, 
+      "name": "None", 
+      "scope": "ARENAS.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 383, 
+      "name": "outcome", 
+      "scope": "ARENAS.all"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_WARNING"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ARENAS", 
+      "target_name": "debug_utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ARENAS.ARENAS", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6eaafffae858b9976d70c32c59e6db6624ffbba0", 
+  "size_bytes": 18534, 
+  "source_path": "scripts/client/gui/Scaleform/locale/ARENAS.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ARENAS", 
+      "qualified_name": "ARENAS", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_CTF_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "TYPE_CTF_NAME", 
+      "qualified_name": "ARENAS.TYPE_CTF_NAME", 
+      "value_expression": "Str(s='#arenas:type/ctf/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_CTF_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "TYPE_CTF_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_CTF_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/ctf/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_DOMINATION_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "TYPE_DOMINATION_NAME", 
+      "qualified_name": "ARENAS.TYPE_DOMINATION_NAME", 
+      "value_expression": "Str(s='#arenas:type/domination/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_DOMINATION_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "TYPE_DOMINATION_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_DOMINATION_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/domination/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_ASSAULT_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "TYPE_ASSAULT_NAME", 
+      "qualified_name": "ARENAS.TYPE_ASSAULT_NAME", 
+      "value_expression": "Str(s='#arenas:type/assault/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_ASSAULT_DESCRIPTION1|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "TYPE_ASSAULT_DESCRIPTION1", 
+      "qualified_name": "ARENAS.TYPE_ASSAULT_DESCRIPTION1", 
+      "value_expression": "Str(s='#arenas:type/assault/description1')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_ASSAULT_DESCRIPTION2|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "TYPE_ASSAULT_DESCRIPTION2", 
+      "qualified_name": "ARENAS.TYPE_ASSAULT_DESCRIPTION2", 
+      "value_expression": "Str(s='#arenas:type/assault/description2')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_ASSAULT2_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "TYPE_ASSAULT2_NAME", 
+      "qualified_name": "ARENAS.TYPE_ASSAULT2_NAME", 
+      "value_expression": "Str(s='#arenas:type/assault2/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_ASSAULT2_DESCRIPTION1|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "TYPE_ASSAULT2_DESCRIPTION1", 
+      "qualified_name": "ARENAS.TYPE_ASSAULT2_DESCRIPTION1", 
+      "value_expression": "Str(s='#arenas:type/assault2/description1')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_ASSAULT2_DESCRIPTION2|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "TYPE_ASSAULT2_DESCRIPTION2", 
+      "qualified_name": "ARENAS.TYPE_ASSAULT2_DESCRIPTION2", 
+      "value_expression": "Str(s='#arenas:type/assault2/description2')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_CTF2_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "TYPE_CTF2_NAME", 
+      "qualified_name": "ARENAS.TYPE_CTF2_NAME", 
+      "value_expression": "Str(s='#arenas:type/ctf2/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_CTF2_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "TYPE_CTF2_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_CTF2_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/ctf2/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_ESCORT_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "TYPE_ESCORT_NAME", 
+      "qualified_name": "ARENAS.TYPE_ESCORT_NAME", 
+      "value_expression": "Str(s='#arenas:type/escort/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_ESCORT_DESCRIPTION1|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "TYPE_ESCORT_DESCRIPTION1", 
+      "qualified_name": "ARENAS.TYPE_ESCORT_DESCRIPTION1", 
+      "value_expression": "Str(s='#arenas:type/escort/description1')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_ESCORT_DESCRIPTION2|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "TYPE_ESCORT_DESCRIPTION2", 
+      "qualified_name": "ARENAS.TYPE_ESCORT_DESCRIPTION2", 
+      "value_expression": "Str(s='#arenas:type/escort/description2')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_NATIONS_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "TYPE_NATIONS_NAME", 
+      "qualified_name": "ARENAS.TYPE_NATIONS_NAME", 
+      "value_expression": "Str(s='#arenas:type/nations/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_NATIONS_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "TYPE_NATIONS_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_NATIONS_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/nations/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "TYPE_FALLOUT_NAME", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT_NAME", 
+      "value_expression": "Str(s='#arenas:type/fallout/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "TYPE_FALLOUT_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/fallout/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT1_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "TYPE_FALLOUT1_NAME", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT1_NAME", 
+      "value_expression": "Str(s='#arenas:type/fallout1/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT1_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "TYPE_FALLOUT1_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT1_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/fallout1/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT2_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "TYPE_FALLOUT2_NAME", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT2_NAME", 
+      "value_expression": "Str(s='#arenas:type/fallout2/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT2_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "TYPE_FALLOUT2_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT2_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/fallout2/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT3_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "TYPE_FALLOUT3_NAME", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT3_NAME", 
+      "value_expression": "Str(s='#arenas:type/fallout3/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT3_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "TYPE_FALLOUT3_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT3_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/fallout3/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT4_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "TYPE_FALLOUT4_NAME", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT4_NAME", 
+      "value_expression": "Str(s='#arenas:type/fallout4/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT4_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "TYPE_FALLOUT4_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT4_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/fallout4/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT5_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "TYPE_FALLOUT5_NAME", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT5_NAME", 
+      "value_expression": "Str(s='#arenas:type/fallout5/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT5_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "TYPE_FALLOUT5_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT5_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/fallout5/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT6_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "TYPE_FALLOUT6_NAME", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT6_NAME", 
+      "value_expression": "Str(s='#arenas:type/fallout6/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUT6_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "TYPE_FALLOUT6_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_FALLOUT6_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/fallout6/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_FALLOUTMUTLITEAM_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "TYPE_FALLOUTMUTLITEAM_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_FALLOUTMUTLITEAM_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/falloutMutliteam/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_CTF30X30_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "TYPE_CTF30X30_NAME", 
+      "qualified_name": "ARENAS.TYPE_CTF30X30_NAME", 
+      "value_expression": "Str(s='#arenas:type/ctf30x30/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_CTF30X30_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "TYPE_CTF30X30_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_CTF30X30_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/ctf30x30/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_DOMINATION30X30_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "TYPE_DOMINATION30X30_NAME", 
+      "qualified_name": "ARENAS.TYPE_DOMINATION30X30_NAME", 
+      "value_expression": "Str(s='#arenas:type/domination30x30/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_DOMINATION30X30_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "TYPE_DOMINATION30X30_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_DOMINATION30X30_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/domination30x30/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_RTS_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "TYPE_RTS_NAME", 
+      "qualified_name": "ARENAS.TYPE_RTS_NAME", 
+      "value_expression": "Str(s='#arenas:type/rts/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_RTS_DESCRIPTION_COMMANDER|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "TYPE_RTS_DESCRIPTION_COMMANDER", 
+      "qualified_name": "ARENAS.TYPE_RTS_DESCRIPTION_COMMANDER", 
+      "value_expression": "Str(s='#arenas:type/rts/description/commander')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_RTS_DESCRIPTION_TANKMAN|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "TYPE_RTS_DESCRIPTION_TANKMAN", 
+      "qualified_name": "ARENAS.TYPE_RTS_DESCRIPTION_TANKMAN", 
+      "value_expression": "Str(s='#arenas:type/rts/description/tankman')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_RTS_BOOTCAMP_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 44, 
+      "name": "TYPE_RTS_BOOTCAMP_NAME", 
+      "qualified_name": "ARENAS.TYPE_RTS_BOOTCAMP_NAME", 
+      "value_expression": "Str(s='#arenas:type/rts_bootcamp/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_RTS_BOOTCAMP_DESCRIPTION_COMMANDER|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "TYPE_RTS_BOOTCAMP_DESCRIPTION_COMMANDER", 
+      "qualified_name": "ARENAS.TYPE_RTS_BOOTCAMP_DESCRIPTION_COMMANDER", 
+      "value_expression": "Str(s='#arenas:type/rts_bootcamp/description/commander')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_COMP7_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "TYPE_COMP7_NAME", 
+      "qualified_name": "ARENAS.TYPE_COMP7_NAME", 
+      "value_expression": "Str(s='#arenas:type/comp7/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_COMP7_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 47, 
+      "name": "TYPE_COMP7_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_COMP7_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/comp7/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_COMP7_SHORT_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 48, 
+      "name": "TYPE_COMP7_SHORT_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_COMP7_SHORT_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/comp7/short_description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.INVALID_MAP_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 49, 
+      "name": "INVALID_MAP_NAME", 
+      "qualified_name": "ARENAS.INVALID_MAP_NAME", 
+      "value_expression": "Str(s='#arenas:invalid_map/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_01_KARELIA_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 50, 
+      "name": "C_01_KARELIA_NAME", 
+      "qualified_name": "ARENAS.C_01_KARELIA_NAME", 
+      "value_expression": "Str(s='#arenas:01_karelia/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_01_KARELIA_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 51, 
+      "name": "C_01_KARELIA_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_01_KARELIA_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:01_karelia/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_02_MALINOVKA_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 52, 
+      "name": "C_02_MALINOVKA_NAME", 
+      "qualified_name": "ARENAS.C_02_MALINOVKA_NAME", 
+      "value_expression": "Str(s='#arenas:02_malinovka/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_02_MALINOVKA_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "C_02_MALINOVKA_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_02_MALINOVKA_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:02_malinovka/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_04_HIMMELSDORF_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 54, 
+      "name": "C_04_HIMMELSDORF_NAME", 
+      "qualified_name": "ARENAS.C_04_HIMMELSDORF_NAME", 
+      "value_expression": "Str(s='#arenas:04_himmelsdorf/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_04_HIMMELSDORF_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 55, 
+      "name": "C_04_HIMMELSDORF_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_04_HIMMELSDORF_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:04_himmelsdorf/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_05_PROHOROVKA_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 56, 
+      "name": "C_05_PROHOROVKA_NAME", 
+      "qualified_name": "ARENAS.C_05_PROHOROVKA_NAME", 
+      "value_expression": "Str(s='#arenas:05_prohorovka/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_05_PROHOROVKA_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 57, 
+      "name": "C_05_PROHOROVKA_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_05_PROHOROVKA_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:05_prohorovka/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_06_ENSK_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 58, 
+      "name": "C_06_ENSK_NAME", 
+      "qualified_name": "ARENAS.C_06_ENSK_NAME", 
+      "value_expression": "Str(s='#arenas:06_ensk/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_06_ENSK_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 59, 
+      "name": "C_06_ENSK_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_06_ENSK_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:06_ensk/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_07_LAKEVILLE_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 60, 
+      "name": "C_07_LAKEVILLE_NAME", 
+      "qualified_name": "ARENAS.C_07_LAKEVILLE_NAME", 
+      "value_expression": "Str(s='#arenas:07_lakeville/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_07_LAKEVILLE_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 61, 
+      "name": "C_07_LAKEVILLE_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_07_LAKEVILLE_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:07_lakeville/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_08_RUINBERG_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 62, 
+      "name": "C_08_RUINBERG_NAME", 
+      "qualified_name": "ARENAS.C_08_RUINBERG_NAME", 
+      "value_expression": "Str(s='#arenas:08_ruinberg/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_08_RUINBERG_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 63, 
+      "name": "C_08_RUINBERG_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_08_RUINBERG_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:08_ruinberg/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_10_HILLS_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 64, 
+      "name": "C_10_HILLS_NAME", 
+      "qualified_name": "ARENAS.C_10_HILLS_NAME", 
+      "value_expression": "Str(s='#arenas:10_hills/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_10_HILLS_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 65, 
+      "name": "C_10_HILLS_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_10_HILLS_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:10_hills/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_11_MUROVANKA_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 66, 
+      "name": "C_11_MUROVANKA_NAME", 
+      "qualified_name": "ARENAS.C_11_MUROVANKA_NAME", 
+      "value_expression": "Str(s='#arenas:11_murovanka/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_11_MUROVANKA_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 67, 
+      "name": "C_11_MUROVANKA_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_11_MUROVANKA_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:11_murovanka/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_13_ERLENBERG_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 68, 
+      "name": "C_13_ERLENBERG_NAME", 
+      "qualified_name": "ARENAS.C_13_ERLENBERG_NAME", 
+      "value_expression": "Str(s='#arenas:13_erlenberg/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_13_ERLENBERG_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 69, 
+      "name": "C_13_ERLENBERG_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_13_ERLENBERG_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:13_erlenberg/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_14_SIEGFRIED_LINE_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 70, 
+      "name": "C_14_SIEGFRIED_LINE_NAME", 
+      "qualified_name": "ARENAS.C_14_SIEGFRIED_LINE_NAME", 
+      "value_expression": "Str(s='#arenas:14_siegfried_line/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_14_SIEGFRIED_LINE_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 71, 
+      "name": "C_14_SIEGFRIED_LINE_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_14_SIEGFRIED_LINE_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:14_siegfried_line/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_17_MUNCHEN_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 72, 
+      "name": "C_17_MUNCHEN_NAME", 
+      "qualified_name": "ARENAS.C_17_MUNCHEN_NAME", 
+      "value_expression": "Str(s='#arenas:17_munchen/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_17_MUNCHEN_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 73, 
+      "name": "C_17_MUNCHEN_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_17_MUNCHEN_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:17_munchen/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_18_CLIFF_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 74, 
+      "name": "C_18_CLIFF_NAME", 
+      "qualified_name": "ARENAS.C_18_CLIFF_NAME", 
+      "value_expression": "Str(s='#arenas:18_cliff/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_18_CLIFF_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 75, 
+      "name": "C_18_CLIFF_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_18_CLIFF_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:18_cliff/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_29_EL_HALLOUF_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 76, 
+      "name": "C_29_EL_HALLOUF_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_29_EL_HALLOUF_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:29_el_hallouf/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_31_AIRFIELD_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 77, 
+      "name": "C_31_AIRFIELD_NAME", 
+      "qualified_name": "ARENAS.C_31_AIRFIELD_NAME", 
+      "value_expression": "Str(s='#arenas:31_airfield/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_31_AIRFIELD_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 78, 
+      "name": "C_31_AIRFIELD_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_31_AIRFIELD_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:31_airfield/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_33_FJORD_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 79, 
+      "name": "C_33_FJORD_NAME", 
+      "qualified_name": "ARENAS.C_33_FJORD_NAME", 
+      "value_expression": "Str(s='#arenas:33_fjord/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_33_FJORD_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 80, 
+      "name": "C_33_FJORD_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_33_FJORD_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:33_fjord/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_34_REDSHIRE_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 81, 
+      "name": "C_34_REDSHIRE_NAME", 
+      "qualified_name": "ARENAS.C_34_REDSHIRE_NAME", 
+      "value_expression": "Str(s='#arenas:34_redshire/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_34_REDSHIRE_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 82, 
+      "name": "C_34_REDSHIRE_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_34_REDSHIRE_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:34_redshire/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_35_STEPPES_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 83, 
+      "name": "C_35_STEPPES_NAME", 
+      "qualified_name": "ARENAS.C_35_STEPPES_NAME", 
+      "value_expression": "Str(s='#arenas:35_steppes/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_35_STEPPES_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 84, 
+      "name": "C_35_STEPPES_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_35_STEPPES_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:35_steppes/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_36_FISHING_BAY_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 85, 
+      "name": "C_36_FISHING_BAY_NAME", 
+      "qualified_name": "ARENAS.C_36_FISHING_BAY_NAME", 
+      "value_expression": "Str(s='#arenas:36_fishing_bay/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_36_FISHING_BAY_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 86, 
+      "name": "C_36_FISHING_BAY_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_36_FISHING_BAY_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:36_fishing_bay/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_37_CAUCASUS_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 87, 
+      "name": "C_37_CAUCASUS_NAME", 
+      "qualified_name": "ARENAS.C_37_CAUCASUS_NAME", 
+      "value_expression": "Str(s='#arenas:37_caucasus/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_37_CAUCASUS_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 88, 
+      "name": "C_37_CAUCASUS_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_37_CAUCASUS_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:37_caucasus/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_38_MANNERHEIM_LINE_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 89, 
+      "name": "C_38_MANNERHEIM_LINE_NAME", 
+      "qualified_name": "ARENAS.C_38_MANNERHEIM_LINE_NAME", 
+      "value_expression": "Str(s='#arenas:38_mannerheim_line/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_38_MANNERHEIM_LINE_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 90, 
+      "name": "C_38_MANNERHEIM_LINE_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_38_MANNERHEIM_LINE_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:38_mannerheim_line/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_44_NORTH_AMERICA_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 91, 
+      "name": "C_44_NORTH_AMERICA_NAME", 
+      "qualified_name": "ARENAS.C_44_NORTH_AMERICA_NAME", 
+      "value_expression": "Str(s='#arenas:44_north_america/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_44_NORTH_AMERICA_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 92, 
+      "name": "C_44_NORTH_AMERICA_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_44_NORTH_AMERICA_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:44_north_america/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_19_MONASTERY_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 93, 
+      "name": "C_19_MONASTERY_NAME", 
+      "qualified_name": "ARENAS.C_19_MONASTERY_NAME", 
+      "value_expression": "Str(s='#arenas:19_monastery/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_19_MONASTERY_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 94, 
+      "name": "C_19_MONASTERY_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_19_MONASTERY_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:19_monastery/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_23_WESTFELD_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 95, 
+      "name": "C_23_WESTFELD_NAME", 
+      "qualified_name": "ARENAS.C_23_WESTFELD_NAME", 
+      "value_expression": "Str(s='#arenas:23_westfeld/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_23_WESTFELD_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 96, 
+      "name": "C_23_WESTFELD_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_23_WESTFELD_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:23_westfeld/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_28_DESERT_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 97, 
+      "name": "C_28_DESERT_NAME", 
+      "qualified_name": "ARENAS.C_28_DESERT_NAME", 
+      "value_expression": "Str(s='#arenas:28_desert/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_28_DESERT_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 98, 
+      "name": "C_28_DESERT_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_28_DESERT_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:28_desert/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_29_EL_HALLOUF_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 99, 
+      "name": "C_29_EL_HALLOUF_NAME", 
+      "qualified_name": "ARENAS.C_29_EL_HALLOUF_NAME", 
+      "value_expression": "Str(s='#arenas:29_el_hallouf/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_45_NORTH_AMERICA_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 100, 
+      "name": "C_45_NORTH_AMERICA_NAME", 
+      "qualified_name": "ARENAS.C_45_NORTH_AMERICA_NAME", 
+      "value_expression": "Str(s='#arenas:45_north_america/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_45_NORTH_AMERICA_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 101, 
+      "name": "C_45_NORTH_AMERICA_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_45_NORTH_AMERICA_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:45_north_america/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_47_CANADA_A_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 102, 
+      "name": "C_47_CANADA_A_NAME", 
+      "qualified_name": "ARENAS.C_47_CANADA_A_NAME", 
+      "value_expression": "Str(s='#arenas:47_canada_a/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_47_CANADA_A_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 103, 
+      "name": "C_47_CANADA_A_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_47_CANADA_A_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:47_canada_a/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_59_ASIA_GREAT_WALL_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 104, 
+      "name": "C_59_ASIA_GREAT_WALL_NAME", 
+      "qualified_name": "ARENAS.C_59_ASIA_GREAT_WALL_NAME", 
+      "value_expression": "Str(s='#arenas:59_asia_great_wall/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_59_ASIA_GREAT_WALL_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 105, 
+      "name": "C_59_ASIA_GREAT_WALL_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_59_ASIA_GREAT_WALL_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:59_asia_great_wall/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_63_TUNDRA_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 106, 
+      "name": "C_63_TUNDRA_NAME", 
+      "qualified_name": "ARENAS.C_63_TUNDRA_NAME", 
+      "value_expression": "Str(s='#arenas:63_tundra/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_63_TUNDRA_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 107, 
+      "name": "C_63_TUNDRA_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_63_TUNDRA_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:63_tundra/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_101_DDAY_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 108, 
+      "name": "C_101_DDAY_NAME", 
+      "qualified_name": "ARENAS.C_101_DDAY_NAME", 
+      "value_expression": "Str(s='#arenas:101_dday/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_101_DDAY_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 109, 
+      "name": "C_101_DDAY_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_101_DDAY_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:101_dday/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_101_DDAY_SM24_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 110, 
+      "name": "C_101_DDAY_SM24_NAME", 
+      "qualified_name": "ARENAS.C_101_DDAY_SM24_NAME", 
+      "value_expression": "Str(s='#arenas:101_dday_sm24/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_101_DDAY_SM24_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 111, 
+      "name": "C_101_DDAY_SM24_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_101_DDAY_SM24_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:101_dday_sm24/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_115_SWEDEN_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 112, 
+      "name": "C_115_SWEDEN_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_115_SWEDEN_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:115_sweden/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_112_EIFFEL_TOWER_CTF_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 113, 
+      "name": "C_112_EIFFEL_TOWER_CTF_NAME", 
+      "qualified_name": "ARENAS.C_112_EIFFEL_TOWER_CTF_NAME", 
+      "value_expression": "Str(s='#arenas:112_eiffel_tower_ctf/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_112_EIFFEL_TOWER_CTF_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 114, 
+      "name": "C_112_EIFFEL_TOWER_CTF_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_112_EIFFEL_TOWER_CTF_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:112_eiffel_tower_ctf/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_114_CZECH_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 115, 
+      "name": "C_114_CZECH_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_114_CZECH_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:114_czech/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_115_SWEDEN_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 116, 
+      "name": "C_115_SWEDEN_NAME", 
+      "qualified_name": "ARENAS.C_115_SWEDEN_NAME", 
+      "value_expression": "Str(s='#arenas:115_sweden/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_208_BF_EPIC_NORMANDY_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 117, 
+      "name": "C_208_BF_EPIC_NORMANDY_NAME", 
+      "qualified_name": "ARENAS.C_208_BF_EPIC_NORMANDY_NAME", 
+      "value_expression": "Str(s='#arenas:208_bf_epic_normandy/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_208_BF_EPIC_NORMANDY_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 118, 
+      "name": "C_208_BF_EPIC_NORMANDY_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_208_BF_EPIC_NORMANDY_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:208_bf_epic_normandy/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_EPIC_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 119, 
+      "name": "TYPE_EPIC_NAME", 
+      "qualified_name": "ARENAS.TYPE_EPIC_NAME", 
+      "value_expression": "Str(s='#arenas:type/epic/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_EPIC_NAME_INQUOTES|assignment", 
+      "kind": "assignment", 
+      "line": 120, 
+      "name": "TYPE_EPIC_NAME_INQUOTES", 
+      "qualified_name": "ARENAS.TYPE_EPIC_NAME_INQUOTES", 
+      "value_expression": "Str(s='#arenas:type/epic/name/inQuotes')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_EPIC_DESCRIPTION1|assignment", 
+      "kind": "assignment", 
+      "line": 121, 
+      "name": "TYPE_EPIC_DESCRIPTION1", 
+      "qualified_name": "ARENAS.TYPE_EPIC_DESCRIPTION1", 
+      "value_expression": "Str(s='#arenas:type/epic/description1')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_EPIC_DESCRIPTION2|assignment", 
+      "kind": "assignment", 
+      "line": 122, 
+      "name": "TYPE_EPIC_DESCRIPTION2", 
+      "qualified_name": "ARENAS.TYPE_EPIC_DESCRIPTION2", 
+      "value_expression": "Str(s='#arenas:type/epic/description2')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_03_CAMPANIA_BIG_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 123, 
+      "name": "C_03_CAMPANIA_BIG_NAME", 
+      "qualified_name": "ARENAS.C_03_CAMPANIA_BIG_NAME", 
+      "value_expression": "Str(s='#arenas:03_campania_big/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_03_CAMPANIA_BIG_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 124, 
+      "name": "C_03_CAMPANIA_BIG_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_03_CAMPANIA_BIG_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:03_campania_big/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_217_ER_ALASKA_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 125, 
+      "name": "C_217_ER_ALASKA_NAME", 
+      "qualified_name": "ARENAS.C_217_ER_ALASKA_NAME", 
+      "value_expression": "Str(s='#arenas:217_er_alaska/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_217_ER_ALASKA_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 126, 
+      "name": "C_217_ER_ALASKA_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_217_ER_ALASKA_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:217_er_alaska/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_114_CZECH_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 127, 
+      "name": "C_114_CZECH_NAME", 
+      "qualified_name": "ARENAS.C_114_CZECH_NAME", 
+      "value_expression": "Str(s='#arenas:114_czech/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_99_POLAND_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 128, 
+      "name": "C_99_POLAND_NAME", 
+      "qualified_name": "ARENAS.C_99_POLAND_NAME", 
+      "value_expression": "Str(s='#arenas:99_poland/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_99_POLAND_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 129, 
+      "name": "C_99_POLAND_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_99_POLAND_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:99_poland/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_250_BR_BATTLE_CITY2_1_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 130, 
+      "name": "C_250_BR_BATTLE_CITY2_1_NAME", 
+      "qualified_name": "ARENAS.C_250_BR_BATTLE_CITY2_1_NAME", 
+      "value_expression": "Str(s='#arenas:250_br_battle_city2-1/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_250_BR_BATTLE_CITY2_1_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 131, 
+      "name": "C_250_BR_BATTLE_CITY2_1_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_250_BR_BATTLE_CITY2_1_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:250_br_battle_city2-1/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_95_LOST_CITY_CTF_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 132, 
+      "name": "C_95_LOST_CITY_CTF_NAME", 
+      "qualified_name": "ARENAS.C_95_LOST_CITY_CTF_NAME", 
+      "value_expression": "Str(s='#arenas:95_lost_city_ctf/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_95_LOST_CITY_CTF_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 133, 
+      "name": "C_95_LOST_CITY_CTF_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_95_LOST_CITY_CTF_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:95_lost_city_ctf/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_209_WG_EPIC_SUBURBIA_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 134, 
+      "name": "C_209_WG_EPIC_SUBURBIA_NAME", 
+      "qualified_name": "ARENAS.C_209_WG_EPIC_SUBURBIA_NAME", 
+      "value_expression": "Str(s='#arenas:209_wg_epic_suburbia/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_209_WG_EPIC_SUBURBIA_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 135, 
+      "name": "C_209_WG_EPIC_SUBURBIA_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_209_WG_EPIC_SUBURBIA_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:209_wg_epic_suburbia/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_105_GERMANY_SM24_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 136, 
+      "name": "C_105_GERMANY_SM24_NAME", 
+      "qualified_name": "ARENAS.C_105_GERMANY_SM24_NAME", 
+      "value_expression": "Str(s='#arenas:105_germany_sm24/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_105_GERMANY_SM24_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 137, 
+      "name": "C_105_GERMANY_SM24_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_105_GERMANY_SM24_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:105_germany_sm24/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_105_GERMANY_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 138, 
+      "name": "C_105_GERMANY_NAME", 
+      "qualified_name": "ARENAS.C_105_GERMANY_NAME", 
+      "value_expression": "Str(s='#arenas:105_germany/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_105_GERMANY_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 139, 
+      "name": "C_105_GERMANY_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_105_GERMANY_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:105_germany/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_60_ASIA_MIAO_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 140, 
+      "name": "C_60_ASIA_MIAO_NAME", 
+      "qualified_name": "ARENAS.C_60_ASIA_MIAO_NAME", 
+      "value_expression": "Str(s='#arenas:60_asia_miao/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_60_ASIA_MIAO_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 141, 
+      "name": "C_60_ASIA_MIAO_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_60_ASIA_MIAO_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:60_asia_miao/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_251_BR_BATTLE_CITY3_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 142, 
+      "name": "C_251_BR_BATTLE_CITY3_NAME", 
+      "qualified_name": "ARENAS.C_251_BR_BATTLE_CITY3_NAME", 
+      "value_expression": "Str(s='#arenas:251_br_battle_city3/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_127_JAPORT_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 143, 
+      "name": "C_127_JAPORT_NAME", 
+      "qualified_name": "ARENAS.C_127_JAPORT_NAME", 
+      "value_expression": "Str(s='#arenas:127_japort/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_127_JAPORT_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 144, 
+      "name": "C_127_JAPORT_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_127_JAPORT_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:127_japort/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_252_BR_BATTLE_CITY4_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 145, 
+      "name": "C_252_BR_BATTLE_CITY4_NAME", 
+      "qualified_name": "ARENAS.C_252_BR_BATTLE_CITY4_NAME", 
+      "value_expression": "Str(s='#arenas:252_br_battle_city4/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_252_BR_BATTLE_CITY4_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 146, 
+      "name": "C_252_BR_BATTLE_CITY4_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_252_BR_BATTLE_CITY4_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:252_br_battle_city4/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_128_LAST_FRONTIER_V_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 147, 
+      "name": "C_128_LAST_FRONTIER_V_NAME", 
+      "qualified_name": "ARENAS.C_128_LAST_FRONTIER_V_NAME", 
+      "value_expression": "Str(s='#arenas:128_last_frontier_v/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_128_LAST_FRONTIER_V_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 148, 
+      "name": "C_128_LAST_FRONTIER_V_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_128_LAST_FRONTIER_V_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:128_last_frontier_v/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_108_NORMANDY_NOM_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 149, 
+      "name": "C_108_NORMANDY_NOM_NAME", 
+      "qualified_name": "ARENAS.C_108_NORMANDY_NOM_NAME", 
+      "value_expression": "Str(s='#arenas:108_normandy_nom/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_108_NORMANDY_NOM_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 150, 
+      "name": "C_108_NORMANDY_NOM_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_108_NORMANDY_NOM_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:108_normandy_nom/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_14_SIEGFRIED_LINE_NOM_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 151, 
+      "name": "C_14_SIEGFRIED_LINE_NOM_NAME", 
+      "qualified_name": "ARENAS.C_14_SIEGFRIED_LINE_NOM_NAME", 
+      "value_expression": "Str(s='#arenas:14_siegfried_line_nom/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_14_SIEGFRIED_LINE_NOM_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 152, 
+      "name": "C_14_SIEGFRIED_LINE_NOM_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_14_SIEGFRIED_LINE_NOM_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:14_siegfried_line_nom/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_121_LOST_PARADISE_V_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 153, 
+      "name": "C_121_LOST_PARADISE_V_NAME", 
+      "qualified_name": "ARENAS.C_121_LOST_PARADISE_V_NAME", 
+      "value_expression": "Str(s='#arenas:121_lost_paradise_v/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_121_LOST_PARADISE_V_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 154, 
+      "name": "C_121_LOST_PARADISE_V_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_121_LOST_PARADISE_V_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:121_lost_paradise_v/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_WINBACK_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 155, 
+      "name": "TYPE_WINBACK_NAME", 
+      "qualified_name": "ARENAS.TYPE_WINBACK_NAME", 
+      "value_expression": "Str(s='#arenas:type/winback/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.TYPE_WINBACK_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 156, 
+      "name": "TYPE_WINBACK_DESCRIPTION", 
+      "qualified_name": "ARENAS.TYPE_WINBACK_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:type/winback/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_210_BF_EPIC_DESERT_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 157, 
+      "name": "C_210_BF_EPIC_DESERT_NAME", 
+      "qualified_name": "ARENAS.C_210_BF_EPIC_DESERT_NAME", 
+      "value_expression": "Str(s='#arenas:210_bf_epic_desert/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_210_BF_EPIC_DESERT_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 158, 
+      "name": "C_210_BF_EPIC_DESERT_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_210_BF_EPIC_DESERT_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:210_bf_epic_desert/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_140_FALL_TANKS_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 159, 
+      "name": "C_140_FALL_TANKS_NAME", 
+      "qualified_name": "ARENAS.C_140_FALL_TANKS_NAME", 
+      "value_expression": "Str(s='#arenas:140_fall_tanks/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_140_FALL_TANKS_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 160, 
+      "name": "C_140_FALL_TANKS_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_140_FALL_TANKS_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:140_fall_tanks/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_141_DASH_TO_GO_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 161, 
+      "name": "C_141_DASH_TO_GO_NAME", 
+      "qualified_name": "ARENAS.C_141_DASH_TO_GO_NAME", 
+      "value_expression": "Str(s='#arenas:141_dash_to_go/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_141_DASH_TO_GO_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 162, 
+      "name": "C_141_DASH_TO_GO_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_141_DASH_TO_GO_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:141_dash_to_go/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_142_ROAD_TO_DASH_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 163, 
+      "name": "C_142_ROAD_TO_DASH_NAME", 
+      "qualified_name": "ARENAS.C_142_ROAD_TO_DASH_NAME", 
+      "value_expression": "Str(s='#arenas:142_road_to_dash/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_142_ROAD_TO_DASH_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 164, 
+      "name": "C_142_ROAD_TO_DASH_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_142_ROAD_TO_DASH_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:142_road_to_dash/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_08_RUINBERG_SM24_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 165, 
+      "name": "C_08_RUINBERG_SM24_NAME", 
+      "qualified_name": "ARENAS.C_08_RUINBERG_SM24_NAME", 
+      "value_expression": "Str(s='#arenas:08_ruinberg_sm24/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_08_RUINBERG_SM24_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 166, 
+      "name": "C_08_RUINBERG_SM24_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_08_RUINBERG_SM24_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:08_ruinberg_sm24/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_227_GIFT_DEFEND_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 167, 
+      "name": "C_227_GIFT_DEFEND_NAME", 
+      "qualified_name": "ARENAS.C_227_GIFT_DEFEND_NAME", 
+      "value_expression": "Str(s='#arenas:227_gift_defend/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_229_LAST_GIFT_STANDING_IMPROVED_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 168, 
+      "name": "C_229_LAST_GIFT_STANDING_IMPROVED_NAME", 
+      "qualified_name": "ARENAS.C_229_LAST_GIFT_STANDING_IMPROVED_NAME", 
+      "value_expression": "Str(s='#arenas:229_last_gift_standing_improved/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_14_SIEGFRIED_LINE_WT_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 169, 
+      "name": "C_14_SIEGFRIED_LINE_WT_NAME", 
+      "qualified_name": "ARENAS.C_14_SIEGFRIED_LINE_WT_NAME", 
+      "value_expression": "Str(s='#arenas:14_siegfried_line_wt/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_34_REDSHIRE_WT_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 170, 
+      "name": "C_34_REDSHIRE_WT_NAME", 
+      "qualified_name": "ARENAS.C_34_REDSHIRE_WT_NAME", 
+      "value_expression": "Str(s='#arenas:34_redshire_wt/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_35_STEPPES_WT_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 171, 
+      "name": "C_35_STEPPES_WT_NAME", 
+      "qualified_name": "ARENAS.C_35_STEPPES_WT_NAME", 
+      "value_expression": "Str(s='#arenas:35_steppes_wt/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_06_ENSK_BIG_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 172, 
+      "name": "C_06_ENSK_BIG_NAME", 
+      "qualified_name": "ARENAS.C_06_ENSK_BIG_NAME", 
+      "value_expression": "Str(s='#arenas:06_ensk_big/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_06_ENSK_BIG_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 173, 
+      "name": "C_06_ENSK_BIG_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_06_ENSK_BIG_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:06_ensk_big/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_212_EPIC_RANDOM_VALLEY_SM25_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 174, 
+      "name": "C_212_EPIC_RANDOM_VALLEY_SM25_NAME", 
+      "qualified_name": "ARENAS.C_212_EPIC_RANDOM_VALLEY_SM25_NAME", 
+      "value_expression": "Str(s='#arenas:212_epic_random_valley_sm25/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_212_EPIC_RANDOM_VALLEY_SM25_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 175, 
+      "name": "C_212_EPIC_RANDOM_VALLEY_SM25_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_212_EPIC_RANDOM_VALLEY_SM25_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:212_epic_random_valley_sm25/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_120_GRAF_ZEPPELIN_SCC_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 176, 
+      "name": "C_120_GRAF_ZEPPELIN_SCC_NAME", 
+      "qualified_name": "ARENAS.C_120_GRAF_ZEPPELIN_SCC_NAME", 
+      "value_expression": "Str(s='#arenas:120_graf_zeppelin_scc/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_120_GRAF_ZEPPELIN_SCC_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 177, 
+      "name": "C_120_GRAF_ZEPPELIN_SCC_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_120_GRAF_ZEPPELIN_SCC_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:120_graf_zeppelin_scc/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_120_GRAF_ZEPPELIN_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 178, 
+      "name": "C_120_GRAF_ZEPPELIN_NAME", 
+      "qualified_name": "ARENAS.C_120_GRAF_ZEPPELIN_NAME", 
+      "value_expression": "Str(s='#arenas:120_graf_zeppelin/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_120_GRAF_ZEPPELIN_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 179, 
+      "name": "C_120_GRAF_ZEPPELIN_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_120_GRAF_ZEPPELIN_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:120_graf_zeppelin/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_28_DESERT_COMP7_NB_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 180, 
+      "name": "C_28_DESERT_COMP7_NB_NAME", 
+      "qualified_name": "ARENAS.C_28_DESERT_COMP7_NB_NAME", 
+      "value_expression": "Str(s='#arenas:28_desert_comp7_nb/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_28_DESERT_COMP7_NB_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 181, 
+      "name": "C_28_DESERT_COMP7_NB_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_28_DESERT_COMP7_NB_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:28_desert_comp7_nb/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_115_SWEDEN_COMP7_NB_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 182, 
+      "name": "C_115_SWEDEN_COMP7_NB_NAME", 
+      "qualified_name": "ARENAS.C_115_SWEDEN_COMP7_NB_NAME", 
+      "value_expression": "Str(s='#arenas:115_sweden_comp7_nb/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_115_SWEDEN_COMP7_NB_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 183, 
+      "name": "C_115_SWEDEN_COMP7_NB_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_115_SWEDEN_COMP7_NB_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:115_sweden_comp7_nb/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_35_STEPPES_COMP7_NB_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 184, 
+      "name": "C_35_STEPPES_COMP7_NB_NAME", 
+      "qualified_name": "ARENAS.C_35_STEPPES_COMP7_NB_NAME", 
+      "value_expression": "Str(s='#arenas:35_steppes_comp7_nb/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_35_STEPPES_COMP7_NB_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 185, 
+      "name": "C_35_STEPPES_COMP7_NB_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_35_STEPPES_COMP7_NB_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:35_steppes_comp7_nb/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_128_LAST_FRONTIER_V_COMP7_NB_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 186, 
+      "name": "C_128_LAST_FRONTIER_V_COMP7_NB_NAME", 
+      "qualified_name": "ARENAS.C_128_LAST_FRONTIER_V_COMP7_NB_NAME", 
+      "value_expression": "Str(s='#arenas:128_last_frontier_v_comp7_nb/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_128_LAST_FRONTIER_V_COMP7_NB_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 187, 
+      "name": "C_128_LAST_FRONTIER_V_COMP7_NB_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_128_LAST_FRONTIER_V_COMP7_NB_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:128_last_frontier_v_comp7_nb/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_212_EPIC_RANDOM_VALLEY_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 188, 
+      "name": "C_212_EPIC_RANDOM_VALLEY_NAME", 
+      "qualified_name": "ARENAS.C_212_EPIC_RANDOM_VALLEY_NAME", 
+      "value_expression": "Str(s='#arenas:212_epic_random_valley/name')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.C_212_EPIC_RANDOM_VALLEY_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 189, 
+      "name": "C_212_EPIC_RANDOM_VALLEY_DESCRIPTION", 
+      "qualified_name": "ARENAS.C_212_EPIC_RANDOM_VALLEY_DESCRIPTION", 
+      "value_expression": "Str(s='#arenas:212_epic_random_valley/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.ALL_ENUM|assignment", 
+      "kind": "assignment", 
+      "line": 190, 
+      "name": "ALL_ENUM", 
+      "qualified_name": "ARENAS.ALL_ENUM", 
+      "value_expression": "Tuple(elts=[Name(id='TYPE_CTF_NAME', ctx=Load()), Name(id='TYPE_CTF_DESCRIPTION', ctx=Load()), Name(id='TYPE_DOMINATION_NAME', ctx=Load()), Name(id='TYPE_DOMINATION_DESCRIPTION', ctx=Load()), Name(id='TYPE_ASSAULT_NAME', ctx=Load()), Name(id='TYPE_ASSAULT_DESCRIPTION1', ctx=Load()), Name(id='TYPE_ASSAULT_DESCRIPTION2', ctx=Load()), Name(id='TYPE_ASSAULT2_NAME', ctx=Load()), Name(id='TYPE_ASSAULT2_DESCRIPTION1', ctx=Load()), Name(id='TYPE_ASSAULT2_DESCRIPTION2', ctx=Load()), Name(id='TYPE_CTF2_NAME', ctx=Load()), Name(id='TYPE_CTF2_DESCRIPTION', ctx=Load()), Name(id='TYPE_ESCORT_NAME', ctx=Load()), Name(id='TYPE_ESCORT_DESCRIPTION1', ctx=Load()), Name(id='TYPE_ESCORT_DESCRIPTION2', ctx=Load()), Name(id='TYPE_NATIONS_NAME', ctx=Load()), Name(id='TYPE_NATIONS_DESCRIPTION', ctx=Load()), Name(id='TYPE_FALLOUT_NAME', ctx=Load()), Name(id='TYPE_FALLOUT_DESCRIPTION', ctx=Load()), Name(id='TYPE_FALLOUT1_NAME', ctx=Load()), Name(id='TYPE_FALLOUT1_DESCRIPTION', ctx=Load()), Name(id='TYPE_FALLOUT2_NAME', ctx=Load()), Name(id='TYPE_FALLOUT2_DESCRIPTION', ctx=Load()), Name(id='TYPE_FALLOUT3_NAME', ctx=Load()), Name(id='TYPE_FALLOUT3_DESCRIPTION', ctx=Load()), Name(id='TYPE_FALLOUT4_NAME', ctx=Load()), Name(id='TYPE_FALLOUT4_DESCRIPTION', ctx=Load()), Name(id='TYPE_FALLOUT5_NAME', ctx=Load()), Name(id='TYPE_FALLOUT5_DESCRIPTION', ctx=Load()), Name(id='TYPE_FALLOUT6_NAME', ctx=Load()), Name(id='TYPE_FALLOUT6_DESCRIPTION', ctx=Load()), Name(id='TYPE_FALLOUTMUTLITEAM_DESCRIPTION', ctx=Load()), Name(id='TYPE_CTF30X30_NAME', ctx=Load()), Name(id='TYPE_CTF30X30_DESCRIPTION', ctx=Load()), Name(i", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "key0"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.all|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 376, 
+      "name": "all", 
+      "qualified_name": "ARENAS.all", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ARENAS.all.outcome|assignment", 
+      "kind": "assignment", 
+      "line": 378, 
+      "name": "outcome", 
+      "qualified_name": "ARENAS.all.outcome", 
+      "value_expression": "Call(func=Attribute(value=Str(s='#arenas:{}'), attr='format', ctx=Load()), args=[Name(id='key0', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

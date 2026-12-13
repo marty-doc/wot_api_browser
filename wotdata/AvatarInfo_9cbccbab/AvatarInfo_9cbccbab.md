@@ -1,0 +1,58 @@
+# AvatarInfo runtime API
+
+- Module: AvatarInfo
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:37:34Z
+- Symbols: 2
+- Resources: 0
+
+## Runtime symbols
+
+### AvatarInfo
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 9, 
+  "attribute_names": [
+    "AvatarInfo", 
+    "BigWorld", 
+    "absolute_import"
+  ]
+}
+
+### AvatarInfo.AvatarInfo
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 3, 
+  "attribute_names": [], 
+  "bases": [
+    "BigWorld.Entity"
+  ]
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- AvatarInfo.AvatarInfo — INHERITS → BigWorld.Entity (Runtime class __bases__)
+- AvatarInfo — IMPORTS → BigWorld (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:37:34Z | runtime_introspection | Read-only REPL inventory: 2 symbols and 2 relationships.

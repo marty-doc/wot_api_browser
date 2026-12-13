@@ -1,0 +1,252 @@
+{
+  "analyzed_source_sha1": "fb2f555073a059a576ee307acb1d62737c291eda", 
+  "attribute_accesses": [
+    {
+      "attribute": "image", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "backport.image", 
+      "line_number": 13, 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }, 
+    {
+      "attribute": "reward", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.images.advent_calendar_ho.gui.maps.icons.advent_calendar.notifications.reward", 
+      "line_number": 13, 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }, 
+    {
+      "attribute": "notifications", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.images.advent_calendar_ho.gui.maps.icons.advent_calendar.notifications", 
+      "line_number": 13, 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }, 
+    {
+      "attribute": "advent_calendar", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.images.advent_calendar_ho.gui.maps.icons.advent_calendar", 
+      "line_number": 13, 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }, 
+    {
+      "attribute": "icons", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.images.advent_calendar_ho.gui.maps.icons", 
+      "line_number": 13, 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }, 
+    {
+      "attribute": "maps", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.images.advent_calendar_ho.gui.maps", 
+      "line_number": 13, 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }, 
+    {
+      "attribute": "gui", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.images.advent_calendar_ho.gui", 
+      "line_number": 13, 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }, 
+    {
+      "attribute": "advent_calendar_ho", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.images.advent_calendar_ho", 
+      "line_number": 13, 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }, 
+    {
+      "attribute": "images", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.images", 
+      "line_number": 13, 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AvailableDoorsView.rewardImagePath", 
+      "target_name": "backport.image"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AvailableDoorsView.rewardImagePath", 
+      "target_name": "R.images.advent_calendar_ho.gui.maps.icons.advent_calendar.notifications.reward"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "AvailableDoorsView.rewardImagePath", 
+      "value_expression": "Call(func=Attribute(value=Name(id='backport', ctx=Load()), attr='image', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='images', ctx=Load()), attr='advent_calendar_ho', ctx=Load()), attr='gui', ctx=Load()), attr='maps', ctx=Load()), attr='icons', ctx=Load()), attr='advent_calendar', ctx=Load()), attr='notifications', ctx=Load()), attr='reward', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "available_doors_view", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "backport", 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "R", 
+      "scope": "AvailableDoorsView.rewardImagePath"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "available_doors_view", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "BaseAvailableDoorsView", 
+          "name": "AvailableDoorsView"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "available_doors_view", 
+      "target_name": "advent_calendar.gui.impl.lobby.feature.notifications.available_doors_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "backport"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "available_doors_view", 
+      "target_name": "gui.impl"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "available_doors_view", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "available_doors_view.AvailableDoorsView", 
+      "target_name": "BaseAvailableDoorsView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fb2f555073a059a576ee307acb1d62737c291eda", 
+  "size_bytes": 961, 
+  "source_path": "scripts/client/advent_calendar_ho/gui/impl/lobby/feature/notifications/available_doors_view.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseAvailableDoorsView', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseAvailableDoorsView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvailableDoorsView|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "AvailableDoorsView", 
+      "qualified_name": "AvailableDoorsView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvailableDoorsView._DESCRIPTION_RESOURCE|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_DESCRIPTION_RESOURCE", 
+      "qualified_name": "AvailableDoorsView._DESCRIPTION_RESOURCE", 
+      "value_expression": "Str(s='coui://advent_calendar_ho/gui/gameface/_dist/production/mono/plugins/lobby/advent_calendar_notification_description/advent_calendar_notification_description.js')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvailableDoorsView._BACKGROUND_RESOURCE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_BACKGROUND_RESOURCE", 
+      "qualified_name": "AvailableDoorsView._BACKGROUND_RESOURCE", 
+      "value_expression": "Str(s='coui://advent_calendar_ho/gui/gameface/_dist/production/mono/plugins/lobby/advent_calendar_notification_background/advent_calendar_notification_background.js')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvailableDoorsView.rewardImagePath|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "rewardImagePath", 
+      "qualified_name": "AvailableDoorsView.rewardImagePath", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

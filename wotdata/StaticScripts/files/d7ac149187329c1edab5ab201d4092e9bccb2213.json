@@ -1,0 +1,125 @@
+{
+  "analyzed_source_sha1": "db022a6145b52a13b97ddd63deba842adba1c8c4", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.UserDataObject.__init__", 
+      "line_number": 8, 
+      "scope": "BenchmarkLocation.__init__"
+    }, 
+    {
+      "attribute": "UserDataObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.UserDataObject", 
+      "line_number": 8, 
+      "scope": "BenchmarkLocation.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BenchmarkLocation.__init__", 
+      "target_name": "BigWorld.UserDataObject.__init__"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "BenchmarkLocation", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "BigWorld", 
+      "scope": "BenchmarkLocation.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "BenchmarkLocation.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BenchmarkLocation", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BenchmarkLocation", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "BenchmarkLocation.BenchmarkLocation", 
+      "target_name": "BigWorld.UserDataObject"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "db022a6145b52a13b97ddd63deba842adba1c8c4", 
+  "size_bytes": 242, 
+  "source_path": "scripts/client/BenchmarkLocation.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='BigWorld', ctx=Load()), attr='UserDataObject', ctx=Load())"
+      ], 
+      "bases": [
+        "BigWorld.UserDataObject"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BenchmarkLocation|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "BenchmarkLocation", 
+      "qualified_name": "BenchmarkLocation", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BenchmarkLocation.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "BenchmarkLocation.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

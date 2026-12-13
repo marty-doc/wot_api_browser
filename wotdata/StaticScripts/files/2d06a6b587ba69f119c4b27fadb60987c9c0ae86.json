@@ -1,0 +1,299 @@
+{
+  "analyzed_source_sha1": "8fea8a96d01d81473b0d8992ebbb4b690087c73c", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 15, 
+      "scope": "MapboxWebApi"
+    }, 
+    {
+      "attribute": "handleSurveyCompleted", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__mapboxCtrl.handleSurveyCompleted", 
+      "line_number": 19, 
+      "scope": "MapboxWebApi.handleSurveyCompleted"
+    }, 
+    {
+      "attribute": "__mapboxCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__mapboxCtrl", 
+      "line_number": 19, 
+      "scope": "MapboxWebApi.handleSurveyCompleted"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.name", 
+      "line_number": 19, 
+      "scope": "MapboxWebApi.handleSurveyCompleted"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "type"
+      ], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_SurveyCompletedSchema", 
+      "target_name": "Field"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MapboxWebApi", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MapboxWebApi.handleSurveyCompleted", 
+      "target_name": "self.__mapboxCtrl.handleSurveyCompleted"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "Field", 
+      "scope": "_SurveyCompletedSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "True", 
+      "scope": "_SurveyCompletedSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "basestring", 
+      "scope": "_SurveyCompletedSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "dependency", 
+      "scope": "MapboxWebApi"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "IMapboxController", 
+      "scope": "MapboxWebApi"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "MapboxWebApi.handleSurveyCompleted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "cmd", 
+      "scope": "MapboxWebApi.handleSurveyCompleted"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "basestring"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "past.builtins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IMapboxController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "w2c"
+        }, 
+        {
+          "alias": "", 
+          "name": "w2capi"
+        }, 
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }, 
+        {
+          "alias": "", 
+          "name": "Field"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__._SurveyCompletedSchema", 
+      "target_name": "W2CSchema"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.MapboxWebApi", 
+      "target_name": "W2CSchema"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "8fea8a96d01d81473b0d8992ebbb4b690087c73c", 
+  "size_bytes": 697, 
+  "source_path": "scripts/client/web/web_client_api/mapbox/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_SurveyCompletedSchema|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "_SurveyCompletedSchema", 
+      "qualified_name": "_SurveyCompletedSchema", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_SurveyCompletedSchema.name|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "name", 
+      "qualified_name": "_SurveyCompletedSchema.name", 
+      "value_expression": "Call(func=Name(id='Field', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='True', ctx=Load())), keyword(arg='type', value=Name(id='basestring', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2capi', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='mapbox')), keyword(arg='key', value=Str(s='action'))], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxWebApi|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "MapboxWebApi", 
+      "qualified_name": "MapboxWebApi", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxWebApi.__mapboxCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "__mapboxCtrl", 
+      "qualified_name": "MapboxWebApi.__mapboxCtrl", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IMapboxController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='_SurveyCompletedSchema', ctx=Load())], keywords=[keyword(arg='name', value=Str(s='survey_complete'))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxWebApi.handleSurveyCompleted|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "handleSurveyCompleted", 
+      "qualified_name": "MapboxWebApi.handleSurveyCompleted", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

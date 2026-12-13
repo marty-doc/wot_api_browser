@@ -1,0 +1,447 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "8401f60e1afe559d6fc633634c5575f7f0a71f78", 
+  "attribute_accesses": [
+    {
+      "attribute": "checkAny", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BONUS_CAPS.checkAny", 
+      "line_number": 139, 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "attribute": "ACHIEVEMENT_CONDITIONS_EXT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BONUS_CAPS.ACHIEVEMENT_CONDITIONS_EXT", 
+      "line_number": 139, 
+      "scope": "getAchievementCondition"
+    }
+  ], 
+  "bytecode_size_bytes": 6406, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "arena_achievements", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "arena_achievements", 
+      "target_name": "dict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "arena_achievements", 
+      "target_name": "enumerate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 126, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "arena_achievements", 
+      "target_name": "lrange"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 139, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getAchievementCondition", 
+      "target_name": "BONUS_CAPS.checkAny"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 139, 
+      "scope": "getAchievementCondition", 
+      "test": "Call(func=Attribute(value=Name(id='BONUS_CAPS', ctx=Load()), attr='checkAny', ctx=Load()), args=[Name(id='arenaBonusType', ctx=Load()), Attribute(value=Name(id='BONUS_CAPS', ctx=Load()), attr='ACHIEVEMENT_CONDITIONS_EXT', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 140, 
+      "scope": "getAchievementCondition", 
+      "test": "Compare(left=Name(id='medal', ctx=Load()), ops=[In()], comparators=[Name(id='ACHIEVEMENT_CONDITIONS_EXT', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 141, 
+      "scope": "getAchievementCondition", 
+      "value_expression": "Subscript(value=Name(id='ACHIEVEMENT_CONDITIONS_EXT', ctx=Load()), slice=Index(value=Name(id='medal', ctx=Load())), ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 142, 
+      "scope": "getAchievementCondition", 
+      "test": "Compare(left=Name(id='medal', ctx=Load()), ops=[In()], comparators=[Name(id='ACHIEVEMENT_CONDITIONS', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 143, 
+      "scope": "getAchievementCondition", 
+      "value_expression": "Subscript(value=Name(id='ACHIEVEMENT_CONDITIONS', ctx=Load()), slice=Index(value=Name(id='medal', ctx=Load())), ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 144, 
+      "scope": "getAchievementCondition", 
+      "value_expression": "Dict(keys=[], values=[])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_t3yssb', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\8d9d57b3b8fd_arena_achievements.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 7472, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 6406, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:07:42 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:07:42 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "arena_achievements", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "set", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "RECORD_DB_IDS", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "name", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "RECORD_DB_IDS", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "name", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "dict", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "x", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "x", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "enumerate", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "INBATTLE_SERIES", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "_BILLOTTE_CMN_CNDS", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "_BILLOTTE_CMN_CNDS", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "_BILLOTTE_CMN_CNDS", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 126, 
+      "name": "lrange", 
+      "scope": "arena_achievements"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 139, 
+      "name": "BONUS_CAPS", 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 139, 
+      "name": "arenaBonusType", 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 139, 
+      "name": "BONUS_CAPS", 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 140, 
+      "name": "medal", 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 140, 
+      "name": "ACHIEVEMENT_CONDITIONS_EXT", 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 141, 
+      "name": "ACHIEVEMENT_CONDITIONS_EXT", 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 141, 
+      "name": "medal", 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 142, 
+      "name": "medal", 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 142, 
+      "name": "ACHIEVEMENT_CONDITIONS", 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 143, 
+      "name": "ACHIEVEMENT_CONDITIONS", 
+      "scope": "getAchievementCondition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 143, 
+      "name": "medal", 
+      "scope": "getAchievementCondition"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_achievements", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "lrange"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_achievements", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RECORD_DB_IDS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_achievements", 
+      "target_name": "dossiers2.custom.records"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "BONUS_CAPS", 
+          "name": "ARENA_BONUS_TYPE_CAPS"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_achievements", 
+      "target_name": "arena_bonus_type_caps"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3746ba717f0bdb1a96476b2a2e7a523c463e1ae1", 
+  "size_bytes": 7472, 
+  "source_path": "scripts/common/arena_achievements.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ACHIEVEMENTS|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "ACHIEVEMENTS", 
+      "qualified_name": "ACHIEVEMENTS", 
+      "value_expression": "Tuple(elts=[Str(s='warrior'), Str(s='invader'), Str(s='sniper'), Str(s='sniper2'), Str(s='mainGun'), Str(s='defender'), Str(s='steelwall'), Str(s='supporter'), Str(s='scout'), Str(s='evileye'), Str(s='medalWittmann'), Str(s='medalOrlik'), Str(s='medalOskin'), Str(s='medalHalonen'), Str(s='medalBurda'), Str(s='medalBillotte'), Str(s='medalKolobanov'), Str(s='medalFadin'), Str(s='medalRadleyWalters'), Str(s='medalLafayettePool'), Str(s='medalLehvaslaiho'), Str(s='medalNikolas'), Str(s='medalPascucci'), Str(s='medalDumitru'), Str(s='medalBrunoPietro'), Str(s='medalTarczay'), Str(s='heroesOfRassenay'), Str(s='medalDeLanglade'), Str(s='medalTamadaYoshio'), Str(s='raider'), Str(s='kamikaze'), Str(s='huntsman'), Str(s='bombardier'), Str(s='luckyDevil'), Str(s='ironMan'), Str(s='sturdy'), Str(s='alaric'), Str(s='lumberjack'), Str(s='medalBrothersInArms'), Str(s='medalCrucialContribution'), Str(s='armoredFist'), Str(s='kingOfTheHill'), Str(s='willToWinSpirit'), Str(s='shoulderToShoulder'), Str(s='aloneInTheField'), Str(s='fallenFlags'), Str(s='effectiveSupport'), Str(s='falloutDieHard'), Str(s='stormLord'), Str(s='winnerLaurels'), Str(s='predator'), Str(s='unreachable'), Str(s='champion'), Str(s='bannerman'), Str(s='markIProtector'), Str(s='markIBaseProtector'), Str(s='markIBomberman'), Str(s='markIRepairer'), Str(s='occupyingForce'), Str(s='ironShield'), Str(s='generalOfTheArmy'), Str(s='supremeGun'), Str(s='smallArmy'), Str(s='frontlineMedal'), Str(s='se12019Medal'), Str(s='bootcampMedal'), Str(s='se2020Medal'), Str(s='hw2019Medal'), Str(s='hw2019Medal1'), Str(s='hw2019Medal2'), S", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ACHIEVEMENTS_WITH_REWARD|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "ACHIEVEMENTS_WITH_REWARD", 
+      "qualified_name": "ACHIEVEMENTS_WITH_REWARD", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[BinOp(left=ListComp(elt=Subscript(value=Name(id='RECORD_DB_IDS', ctx=Load()), slice=Index(value=Tuple(elts=[Str(s='achievements'), Name(id='name', ctx=Load())], ctx=Load())), ctx=Load()), generators=[comprehension(target=Name(id='name', ctx=Store()), iter=Tuple(elts=[Str(s='warrior'), Str(s='invader'), Str(s='sniper'), Str(s='sniper2'), Str(s='mainGun'), Str(s='defender'), Str(s='steelwall'), Str(s='supporter'), Str(s='scout'), Str(s='evileye'), Str(s='heroesOfRassenay'), Str(s='medalFadin'), Str(s='medalNikolas'), Str(s='medalPascucci'), Str(s='medalLehvaslaiho'), Str(s='medalRadleyWalters'), Str(s='medalHalonen'), Str(s='medalDumitru'), Str(s='medalDeLanglade'), Str(s='medalOrlik'), Str(s='medalOskin'), Str(s='medalLafayettePool'), Str(s='medalBurda'), Str(s='medalTamadaYoshio'), Str(s='medalBrothersInArms'), Str(s='medalCrucialContribution'), Str(s='huntsman'), Str(s='medalStark'), Str(s='medalGore')], ctx=Load()), ifs=[])]), op=Add(), right=ListComp(elt=Subscript(value=Name(id='RECORD_DB_IDS', ctx=Load()), slice=Index(value=Tuple(elts=[Str(s='falloutAchievements'), Name(id='name', ctx=Load())], ctx=Load())), ctx=Load()), generators=[comprehension(target=Name(id='name', ctx=Store()), iter=Tuple(elts=[Str(s='shoulderToShoulder'), Str(s='falloutDieHard'), Str(s='champion'), Str(s='bannerman')], ctx=Load()), ifs=[])]))], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "INBATTLE_SERIES|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "INBATTLE_SERIES", 
+      "qualified_name": "INBATTLE_SERIES", 
+      "value_expression": "Tuple(elts=[Str(s='sniper'), Str(s='killing'), Str(s='piercing')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "INBATTLE_SERIES_INDICES|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "INBATTLE_SERIES_INDICES", 
+      "qualified_name": "INBATTLE_SERIES_INDICES", 
+      "value_expression": "Call(func=Name(id='dict', ctx=Load()), args=[GeneratorExp(elt=Tuple(elts=[Subscript(value=Name(id='x', ctx=Load()), slice=Index(value=Num(n=1)), ctx=Load()), Subscript(value=Name(id='x', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load())], ctx=Load()), generators=[comprehension(target=Name(id='x', ctx=Store()), iter=Call(func=Name(id='enumerate', ctx=Load()), args=[Name(id='INBATTLE_SERIES', ctx=Load())], keywords=[], starargs=None, kwargs=None), ifs=[])])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_BILLOTTE_CMN_CNDS|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "_BILLOTTE_CMN_CNDS", 
+      "qualified_name": "_BILLOTTE_CMN_CNDS", 
+      "value_expression": "Dict(keys=[Str(s='hpPercentage'), Str(s='minCrits')], values=[Num(n=20), Num(n=5)])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ACHIEVEMENT_CONDITIONS|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "ACHIEVEMENT_CONDITIONS", 
+      "qualified_name": "ACHIEVEMENT_CONDITIONS", 
+      "value_expression": "Dict(keys=[Str(s='warrior'), Str(s='invader'), Str(s='sniper'), Str(s='sniper2'), Str(s='mainGun'), Str(s='defender'), Str(s='steelwall'), Str(s='supporter'), Str(s='scout'), Str(s='evileye'), Str(s='medalRadleyWalters'), Str(s='medalLafayettePool'), Str(s='heroesOfRassenay'), Str(s='medalOrlik'), Str(s='medalLehvaslaiho'), Str(s='medalOskin'), Str(s='medalNikolas'), Str(s='medalHalonen'), Str(s='medalPascucci'), Str(s='medalDumitru'), Str(s='medalBurda'), Str(s='medalBillotte'), Str(s='medalBrunoPietro'), Str(s='medalTarczay'), Str(s='medalKolobanov'), Str(s='medalBrothersInArms'), Str(s='medalCrucialContribution'), Str(s='medalDeLanglade'), Str(s='medalTamadaYoshio'), Str(s='kamikaze'), Str(s='huntsman'), Str(s='bombardier'), Str(s='luckyDevil'), Str(s='ironMan'), Str(s='sturdy'), Str(s='alaric'), Str(s='wolfAmongSheep'), Str(s='geniusForWar'), Str(s='willToWinSpirit'), Str(s='fightingReconnaissance'), Str(s='monolith'), Str(s='medalMonolith'), Str(s='medalAntiSpgFire'), Str(s='medalStark'), Str(s='medalGore'), Str(s='medalCoolBlood'), Str(s='promisingFighter'), Str(s='heavyFire'), Str(s='fighter'), Str(s='duelist'), Str(s='bonecrusher'), Str(s='charmed'), Str(s='tacticalAdvantage'), Str(s='secretOperations'), Str(s='shoulderToShoulder'), Str(s='aloneInTheField'), Str(s='fallenFlags'), Str(s='effectiveSupport'), Str(s='falloutDieHard'), Str(s='predator'), Str(s='champion'), Str(s='bannerman'), Str(s='ironShield'), Str(s='occupyingForce'), Str(s='supremeGun'), Str(s='smallArmy'), Str(s='steamTopLeague'), Str(s='artilleryFortEquipment')], values=[Dict(keys=[Str(s='minFrags'", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ACHIEVEMENT_CONDITIONS_EXT|assignment", 
+      "kind": "assignment", 
+      "line": 127, 
+      "name": "ACHIEVEMENT_CONDITIONS_EXT", 
+      "qualified_name": "ACHIEVEMENT_CONDITIONS_EXT", 
+      "value_expression": "Dict(keys=[Str(s='warrior'), Str(s='heroesOfRassenay'), Str(s='medalLafayettePool'), Str(s='medalRadleyWalters')], values=[Dict(keys=[Str(s='minFrags'), Str(s='minKills')], values=[Num(n=8), Num(n=8)]), Dict(keys=[Str(s='minKills'), Str(s='maxKills')], values=[Num(n=21), Num(n=255)]), Dict(keys=[Str(s='minLevel'), Str(s='minKills'), Str(s='maxKills')], values=[Num(n=5), Num(n=13), Num(n=20)]), Dict(keys=[Str(s='minLevel'), Str(s='minKills'), Str(s='maxKills')], values=[Num(n=5), Num(n=10), Num(n=12)])])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "arenaBonusType", 
+        "medal"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAchievementCondition|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 138, 
+      "name": "getAchievementCondition", 
+      "qualified_name": "getAchievementCondition", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

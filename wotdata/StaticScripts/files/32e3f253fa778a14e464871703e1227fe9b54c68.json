@@ -1,0 +1,469 @@
+{
+  "analyzed_source_sha1": "9431d7f57cf9f14eecc2323cb91661e9c6b1ed09", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 3, 
+      "scope": "base"
+    }, 
+    {
+      "attribute": "_viewModel", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._viewModel", 
+      "line_number": 10, 
+      "scope": "FeatureItem.__init__"
+    }, 
+    {
+      "attribute": "_viewModel", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._viewModel", 
+      "line_number": 16, 
+      "scope": "FeatureItem.finalize"
+    }, 
+    {
+      "attribute": "transaction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._viewModel.transaction", 
+      "line_number": 30, 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "attribute": "_viewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._viewModel", 
+      "line_number": 30, 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "attribute": "_fillModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._fillModel", 
+      "line_number": 31, 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "attribute": "_fillModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._fillModel", 
+      "line_number": 33, 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "attribute": "_viewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._viewModel", 
+      "line_number": 37, 
+      "scope": "FeatureItem.getViewModel"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FeatureItem.fill", 
+      "target_name": "self._viewModel.transaction"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FeatureItem.fill", 
+      "target_name": "self._fillModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FeatureItem.fill", 
+      "target_name": "self._fillModel"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 3, 
+      "scope": "base", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "FeatureItem.__init__", 
+      "target": "self._viewModel", 
+      "value_expression": "Name(id='viewModel', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "FeatureItem.finalize", 
+      "target": "self._viewModel", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "FeatureItem.finalize", 
+      "value_expression": ""
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 26, 
+      "scope": "FeatureItem._fillModel"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 29, 
+      "scope": "FeatureItem.fill", 
+      "test": "Compare(left=Name(id='ctx', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "context_expressions": [
+        "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_viewModel', ctx=Load()), attr='transaction', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "kind": "WITH", 
+      "line": 30, 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "FeatureItem.fill", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "FeatureItem.getViewModel", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_viewModel', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "base", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "typing", 
+      "scope": "base"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "FeatureItem.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "viewModel", 
+      "scope": "FeatureItem.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "FeatureItem.finalize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "None", 
+      "scope": "FeatureItem.finalize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "NotImplementedError", 
+      "scope": "FeatureItem._fillModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "ctx", 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "None", 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "self", 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "tx", 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "self", 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "ctx", 
+      "scope": "FeatureItem.fill"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "self", 
+      "scope": "FeatureItem.getViewModel"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Union"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AccountDashboardModel"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.account_dashboard.account_dashboard_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "base.FeatureItem", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9431d7f57cf9f14eecc2323cb91661e9c6b1ed09", 
+  "size_bytes": 997, 
+  "source_path": "scripts/client/gui/impl/lobby/account_dashboard/features/base.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FeatureItem|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "FeatureItem", 
+      "qualified_name": "FeatureItem", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "viewModel"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FeatureItem.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "FeatureItem.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FeatureItem.initialize|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 12, 
+      "name": "initialize", 
+      "qualified_name": "FeatureItem.initialize", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FeatureItem.finalize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "finalize", 
+      "qualified_name": "FeatureItem.finalize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "event", 
+        "contentID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FeatureItem.createToolTipContent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "createToolTipContent", 
+      "qualified_name": "FeatureItem.createToolTipContent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "event"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FeatureItem.createPopOverContent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "createPopOverContent", 
+      "qualified_name": "FeatureItem.createPopOverContent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FeatureItem._fillModel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "_fillModel", 
+      "qualified_name": "FeatureItem._fillModel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FeatureItem.fill|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "fill", 
+      "qualified_name": "FeatureItem.fill", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FeatureItem.getViewModel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "getViewModel", 
+      "qualified_name": "FeatureItem.getViewModel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

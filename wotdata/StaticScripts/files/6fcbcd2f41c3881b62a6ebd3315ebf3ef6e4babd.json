@@ -1,0 +1,336 @@
+{
+  "analyzed_source_sha1": "3e253c3cd4e2a8b77ac6e964b18de2969d2b4af5", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 8, 
+      "scope": "DialogBaseFocusViewModel.__init__"
+    }, 
+    {
+      "attribute": "_getNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getNumber", 
+      "line_number": 11, 
+      "scope": "DialogBaseFocusViewModel.getFocusedIndex"
+    }, 
+    {
+      "attribute": "_setNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setNumber", 
+      "line_number": 14, 
+      "scope": "DialogBaseFocusViewModel.setFocusedIndex"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 17, 
+      "scope": "DialogBaseFocusViewModel._initialize"
+    }, 
+    {
+      "attribute": "_addNumberProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addNumberProperty", 
+      "line_number": 18, 
+      "scope": "DialogBaseFocusViewModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogBaseFocusViewModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogBaseFocusViewModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogBaseFocusViewModel.getFocusedIndex", 
+      "target_name": "self._getNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogBaseFocusViewModel.setFocusedIndex", 
+      "target_name": "self._setNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogBaseFocusViewModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogBaseFocusViewModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogBaseFocusViewModel._initialize", 
+      "target_name": "self._addNumberProperty"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "DialogBaseFocusViewModel.getFocusedIndex", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getNumber', ctx=Load()), args=[Num(n=0)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "dialog_base_focus_view_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "DialogBaseFocusViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "DialogBaseFocusViewModel", 
+      "scope": "DialogBaseFocusViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "DialogBaseFocusViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "properties", 
+      "scope": "DialogBaseFocusViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "commands", 
+      "scope": "DialogBaseFocusViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "DialogBaseFocusViewModel.getFocusedIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "DialogBaseFocusViewModel.setFocusedIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "value", 
+      "scope": "DialogBaseFocusViewModel.setFocusedIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "super", 
+      "scope": "DialogBaseFocusViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "DialogBaseFocusViewModel", 
+      "scope": "DialogBaseFocusViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "DialogBaseFocusViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "DialogBaseFocusViewModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dialog_base_focus_view_model", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "dialog_base_focus_view_model.DialogBaseFocusViewModel", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3e253c3cd4e2a8b77ac6e964b18de2969d2b4af5", 
+  "size_bytes": 656, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/views/dialogs/dialog_base_focus_view_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogBaseFocusViewModel|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "DialogBaseFocusViewModel", 
+      "qualified_name": "DialogBaseFocusViewModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogBaseFocusViewModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__slots__", 
+      "qualified_name": "DialogBaseFocusViewModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=1)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogBaseFocusViewModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "DialogBaseFocusViewModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogBaseFocusViewModel.getFocusedIndex|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getFocusedIndex", 
+      "qualified_name": "DialogBaseFocusViewModel.getFocusedIndex", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogBaseFocusViewModel.setFocusedIndex|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "setFocusedIndex", 
+      "qualified_name": "DialogBaseFocusViewModel.setFocusedIndex", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogBaseFocusViewModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "_initialize", 
+      "qualified_name": "DialogBaseFocusViewModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

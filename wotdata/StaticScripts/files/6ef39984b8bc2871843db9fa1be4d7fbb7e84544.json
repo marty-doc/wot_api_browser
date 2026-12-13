@@ -1,0 +1,198 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "d3ff978dc623ae4d2e8746cccfc2f38bead7ef1e", 
+  "attribute_accesses": [
+    {
+      "attribute": "addInstance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "manager.addInstance", 
+      "line_number": 9, 
+      "scope": "getAppLoaderConfig"
+    }
+  ], 
+  "bytecode_size_bytes": 888, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "finalizer"
+      ], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getAppLoaderConfig", 
+      "target_name": "manager.addInstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getAppLoaderConfig", 
+      "target_name": "AppLoader"
+    }
+  ], 
+  "control_flow": [], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_u_cu5l', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\6ef39984b8bc___init__.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 538, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 888, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:24:10 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:24:10 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "manager", 
+      "scope": "getAppLoaderConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "IAppLoader", 
+      "scope": "getAppLoaderConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "AppLoader", 
+      "scope": "getAppLoaderConfig"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "settings"
+        }, 
+        {
+          "alias": "", 
+          "name": "decorators"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.app_loader"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "app_getter"
+        }, 
+        {
+          "alias": "", 
+          "name": "def_lobby"
+        }, 
+        {
+          "alias": "", 
+          "name": "def_battle"
+        }, 
+        {
+          "alias": "", 
+          "name": "sf_lobby"
+        }, 
+        {
+          "alias": "", 
+          "name": "sf_battle"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.app_loader.decorators"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AppLoader"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.app_loader.loader"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IAppLoader"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "skeletons.gui.app_loader"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "aa91324f415da6d55d430fc0184b31d441219ea2", 
+  "size_bytes": 538, 
+  "source_path": "scripts/client/gui/app_loader/__init__.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='getAppLoaderConfig'), Str(s='decorators'), Str(s='settings'), Str(s='app_getter'), Str(s='def_lobby'), Str(s='def_battle'), Str(s='sf_lobby'), Str(s='sf_battle')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "manager"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAppLoaderConfig|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "getAppLoaderConfig", 
+      "qualified_name": "getAppLoaderConfig", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

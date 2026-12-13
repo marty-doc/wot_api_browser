@@ -1,0 +1,126 @@
+{
+  "analyzed_source_sha1": "68deaf5f1b94b5872b3bf2cf1f8bd3bebb371395", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "FixObject.transform", 
+      "target_name": "touch_import_top"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_object", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "touch_import_top", 
+      "scope": "FixObject.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "node", 
+      "scope": "FixObject.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_object", 
+      "target_name": "lib2to3"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "touch_import_top"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_object", 
+      "target_name": "libfuturize.fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_object.FixObject", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "68deaf5f1b94b5872b3bf2cf1f8bd3bebb371395", 
+  "size_bytes": 397, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/libfuturize/fixes/fix_object.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixObject|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FixObject", 
+      "qualified_name": "FixObject", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixObject.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "PATTERN", 
+      "qualified_name": "FixObject.PATTERN", 
+      "value_expression": "Str(s=u\"classdef< 'class' NAME '(' name='object' ')' colon=':' any >\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixObject.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "transform", 
+      "qualified_name": "FixObject.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

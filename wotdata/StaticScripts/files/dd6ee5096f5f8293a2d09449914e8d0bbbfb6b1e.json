@@ -1,0 +1,380 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "13404df5403e68c300e3093ee44a1849257de671", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 5, 
+      "scope": "easy_tank_equip_buy_price_builder"
+    }, 
+    {
+      "attribute": "CRYSTAL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Currency.CRYSTAL", 
+      "line_number": 14, 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "attribute": "EQUIP_COIN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Currency.EQUIP_COIN", 
+      "line_number": 15, 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "attribute": "GOLD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Currency.GOLD", 
+      "line_number": 16, 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "attribute": "CREDITS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Currency.CREDITS", 
+      "line_number": 17, 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "price.get", 
+      "line_number": 19, 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }
+  ], 
+  "bytecode_size_bytes": 1235, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator", 
+      "target_name": "price.get"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "easy_tank_equip_buy_price_builder", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "iterator": "Name(id='order', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 18, 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator", 
+      "target": "Name(id='c', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator", 
+      "test": "Compare(left=Name(id='value', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 21, 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator", 
+      "value_expression": "Tuple(elts=[Name(id='c', ctx=Load()), Name(id='value', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_zvl_jr', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\dd6ee5096f5f_easy_tank_equip_buy_price_builder.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 782, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1235, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:06:42 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:06:42 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "easy_tank_equip_buy_price_builder", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "typing", 
+      "scope": "easy_tank_equip_buy_price_builder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "Union", 
+      "scope": "easy_tank_equip_buy_price_builder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "Money", 
+      "scope": "easy_tank_equip_buy_price_builder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "Dict", 
+      "scope": "easy_tank_equip_buy_price_builder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "Currency", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "Currency", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "Currency", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "Currency", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "order", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "price", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "c", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "value", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "c", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "value", 
+      "scope": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_buy_price_builder", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Currency"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_buy_price_builder", 
+      "target_name": "gui.shared.money"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BuyPriceModelBuilder"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_buy_price_builder", 
+      "target_name": "gui.impl.wrappers.user_compound_price_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Tuple"
+        }, 
+        {
+          "alias": "", 
+          "name": "Dict"
+        }, 
+        {
+          "alias": "", 
+          "name": "Union"
+        }, 
+        {
+          "alias": "", 
+          "name": "Iterable"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_buy_price_builder", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Money"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_buy_price_builder", 
+      "target_name": "gui.shared.money"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "easy_tank_equip_buy_price_builder.EasyTankEquipBuyPriceModelBuilder", 
+      "target_name": "BuyPriceModelBuilder"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "614c3d3c842f344746bb898ffde66df0fcb5f1e8", 
+  "size_bytes": 782, 
+  "source_path": "scripts/client/gui/impl/lobby/easy_tank_equip/easy_tank_equip_buy_price_builder.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Price|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "Price", 
+      "qualified_name": "Price", 
+      "value_expression": "Subscript(value=Name(id='Union', ctx=Load()), slice=Index(value=Tuple(elts=[Name(id='Money', ctx=Load()), Name(id='Dict', ctx=Load())], ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='BuyPriceModelBuilder', ctx=Load())"
+      ], 
+      "bases": [
+        "BuyPriceModelBuilder"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EasyTankEquipBuyPriceModelBuilder|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "EasyTankEquipBuyPriceModelBuilder", 
+      "qualified_name": "EasyTankEquipBuyPriceModelBuilder", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "price"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_getCurrencyIterator", 
+      "qualified_name": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator.order|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "order", 
+      "qualified_name": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator.order", 
+      "value_expression": "Tuple(elts=[Attribute(value=Name(id='Currency', ctx=Load()), attr='CRYSTAL', ctx=Load()), Attribute(value=Name(id='Currency', ctx=Load()), attr='EQUIP_COIN', ctx=Load()), Attribute(value=Name(id='Currency', ctx=Load()), attr='GOLD', ctx=Load()), Attribute(value=Name(id='Currency', ctx=Load()), attr='CREDITS', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator.value|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "value", 
+      "qualified_name": "EasyTankEquipBuyPriceModelBuilder._getCurrencyIterator.value", 
+      "value_expression": "Call(func=Attribute(value=Name(id='price', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='c', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

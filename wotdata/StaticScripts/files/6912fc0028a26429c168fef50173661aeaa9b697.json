@@ -1,0 +1,443 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "a0752f801ff3272a0f2893bd413caa75bc1339f7", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 11, 
+      "scope": "StoryModeIngameHelpWindow.__init__"
+    }, 
+    {
+      "attribute": "_uiLogger", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._uiLogger", 
+      "line_number": 12, 
+      "scope": "StoryModeIngameHelpWindow.__init__"
+    }, 
+    {
+      "attribute": "HELP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "LogWindows.HELP", 
+      "line_number": 12, 
+      "scope": "StoryModeIngameHelpWindow.__init__"
+    }, 
+    {
+      "attribute": "logOpen", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._uiLogger.logOpen", 
+      "line_number": 15, 
+      "scope": "StoryModeIngameHelpWindow._populate"
+    }, 
+    {
+      "attribute": "_uiLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._uiLogger", 
+      "line_number": 15, 
+      "scope": "StoryModeIngameHelpWindow._populate"
+    }, 
+    {
+      "attribute": "_populate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._populate", 
+      "line_number": 16, 
+      "scope": "StoryModeIngameHelpWindow._populate"
+    }, 
+    {
+      "attribute": "_dispose", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._dispose", 
+      "line_number": 19, 
+      "scope": "StoryModeIngameHelpWindow._dispose"
+    }, 
+    {
+      "attribute": "logClose", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._uiLogger.logClose", 
+      "line_number": 20, 
+      "scope": "StoryModeIngameHelpWindow._dispose"
+    }, 
+    {
+      "attribute": "_uiLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._uiLogger", 
+      "line_number": 20, 
+      "scope": "StoryModeIngameHelpWindow._dispose"
+    }
+  ], 
+  "bytecode_size_bytes": 1593, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeIngameHelpWindow.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeIngameHelpWindow.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeIngameHelpWindow.__init__", 
+      "target_name": "WindowLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeIngameHelpWindow._populate", 
+      "target_name": "self._uiLogger.logOpen"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeIngameHelpWindow._populate", 
+      "target_name": "super()._populate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeIngameHelpWindow._populate", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeIngameHelpWindow._dispose", 
+      "target_name": "super()._dispose"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeIngameHelpWindow._dispose", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeIngameHelpWindow._dispose", 
+      "target_name": "self._uiLogger.logClose"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "StoryModeIngameHelpWindow.__init__", 
+      "target": "self._uiLogger", 
+      "value_expression": "Call(func=Name(id='WindowLogger', ctx=Load()), args=[Attribute(value=Name(id='LogWindows', ctx=Load()), attr='HELP', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_oelnck', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\6912fc0028a2_ingame_help.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 824, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1593, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:57:08 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:57:08 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "ingame_help", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "StoryModeIngameHelpWindow.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "StoryModeIngameHelpWindow", 
+      "scope": "StoryModeIngameHelpWindow.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "StoryModeIngameHelpWindow.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "ctx", 
+      "scope": "StoryModeIngameHelpWindow.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "StoryModeIngameHelpWindow.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "WindowLogger", 
+      "scope": "StoryModeIngameHelpWindow.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "LogWindows", 
+      "scope": "StoryModeIngameHelpWindow.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "StoryModeIngameHelpWindow._populate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "super", 
+      "scope": "StoryModeIngameHelpWindow._populate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "StoryModeIngameHelpWindow", 
+      "scope": "StoryModeIngameHelpWindow._populate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "StoryModeIngameHelpWindow._populate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "super", 
+      "scope": "StoryModeIngameHelpWindow._dispose"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "StoryModeIngameHelpWindow", 
+      "scope": "StoryModeIngameHelpWindow._dispose"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "StoryModeIngameHelpWindow._dispose"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "StoryModeIngameHelpWindow._dispose"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ingame_help", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ingame_help", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IngameHelpWindow"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ingame_help", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.ingame_help"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LogWindows"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ingame_help", 
+      "target_name": "story_mode.uilogging.story_mode.consts"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WindowLogger"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ingame_help", 
+      "target_name": "story_mode.uilogging.story_mode.loggers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "ingame_help.StoryModeIngameHelpWindow", 
+      "target_name": "IngameHelpWindow"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2f47122b32412ce1bc02154f21fc57a43d21f4cf", 
+  "size_bytes": 824, 
+  "source_path": "scripts/client/story_mode/gui/scaleform/daapi/view/battle/ingame_help.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IngameHelpWindow', ctx=Load())"
+      ], 
+      "bases": [
+        "IngameHelpWindow"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeIngameHelpWindow|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "StoryModeIngameHelpWindow", 
+      "qualified_name": "StoryModeIngameHelpWindow", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeIngameHelpWindow.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "StoryModeIngameHelpWindow.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeIngameHelpWindow._populate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "_populate", 
+      "qualified_name": "StoryModeIngameHelpWindow._populate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeIngameHelpWindow._dispose|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "_dispose", 
+      "qualified_name": "StoryModeIngameHelpWindow._dispose", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

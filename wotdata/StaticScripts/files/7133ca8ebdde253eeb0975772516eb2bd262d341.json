@@ -1,0 +1,641 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "f749155e2b3b45f2252fe9881fd38de23daffbcd", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 5, 
+      "scope": "algorithms"
+    }, 
+    {
+      "attribute": "TypeVar", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TypeVar", 
+      "line_number": 7, 
+      "scope": "algorithms"
+    }, 
+    {
+      "attribute": "heappush", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "heapq.heappush", 
+      "line_number": 11, 
+      "scope": "shortestPath"
+    }, 
+    {
+      "attribute": "heappop", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "heapq.heappop", 
+      "line_number": 16, 
+      "scope": "shortestPath"
+    }, 
+    {
+      "attribute": "heappush", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "heapq.heappush", 
+      "line_number": 23, 
+      "scope": "shortestPath"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "path.append", 
+      "line_number": 31, 
+      "scope": "shortestPath"
+    }
+  ], 
+  "bytecode_size_bytes": 1407, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "algorithms", 
+      "target_name": "typing.TypeVar"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "shortestPath", 
+      "target_name": "heapq.heappush"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "shortestPath", 
+      "target_name": "float"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "shortestPath", 
+      "target_name": "heapq.heappop"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "shortestPath", 
+      "target_name": "heapq.heappush"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "shortestPath", 
+      "target_name": "path.append"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "algorithms", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 15, 
+      "scope": "shortestPath", 
+      "test": "Name(id='pq', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "shortestPath", 
+      "test": "Compare(left=Name(id='currentDistance', ctx=Load()), ops=[Gt()], comparators=[Subscript(value=Name(id='distances', ctx=Load()), slice=Index(value=Name(id='currentNode', ctx=Load())), ctx=Load())])"
+    }, 
+    {
+      "iterator": "Subscript(value=Name(id='graph', ctx=Load()), slice=Index(value=Name(id='currentNode', ctx=Load())), ctx=Load())", 
+      "kind": "FOR", 
+      "line": 19, 
+      "scope": "shortestPath", 
+      "target": "Tuple(elts=[Name(id='node', ctx=Store()), Name(id='distance', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 20, 
+      "operator": "Add", 
+      "scope": "shortestPath", 
+      "target": "distance", 
+      "value_expression": "Name(id='currentDistance', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "shortestPath", 
+      "test": "Compare(left=Name(id='distance', ctx=Load()), ops=[Lt()], comparators=[Subscript(value=Name(id='distances', ctx=Load()), slice=Index(value=Name(id='node', ctx=Load())), ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "shortestPath", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Subscript(value=Name(id='previous', ctx=Load()), slice=Index(value=Name(id='start', ctx=Load())), ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Compare(left=Name(id='start', ctx=Load()), ops=[NotEq()], comparators=[Name(id='end', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "shortestPath", 
+      "value_expression": "Name(id='path', ctx=Load())"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 30, 
+      "scope": "shortestPath", 
+      "test": "Compare(left=Name(id='end', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "shortestPath", 
+      "value_expression": "Subscript(value=Name(id='path', ctx=Load()), slice=Slice(lower=None, upper=None, step=Num(n=-1)), ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc__fv7qm', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\7133ca8ebdde_algorithms.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1096, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1407, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:23:38 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:23:38 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "algorithms", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "typing", 
+      "scope": "algorithms"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "typing", 
+      "scope": "algorithms"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "heapq", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "pq", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "start", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "node", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "float", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "graph", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "distances", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "start", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "node", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "None", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "graph", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "pq", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "heapq", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "pq", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "currentDistance", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "distances", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "currentNode", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "graph", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "currentNode", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "currentDistance", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "distance", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "distances", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "node", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "distances", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "node", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "distance", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "heapq", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "pq", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "distance", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "node", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "previous", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "node", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "currentNode", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "previous", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "start", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "None", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "start", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "end", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "path", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "end", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "None", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "path", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "end", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "previous", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "end", 
+      "scope": "shortestPath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "path", 
+      "scope": "shortestPath"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "algorithms", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "algorithms", 
+      "target_name": "heapq"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "algorithms", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Dict"
+        }, 
+        {
+          "alias": "", 
+          "name": "List"
+        }, 
+        {
+          "alias": "", 
+          "name": "Tuple"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "algorithms", 
+      "target_name": "typing"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d9264e6a229ac25d7d03847a0f0d2b79c9299e16", 
+  "size_bytes": 1096, 
+  "source_path": "scripts/client/helpers/algorithms.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "T|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "T", 
+      "qualified_name": "T", 
+      "value_expression": "Call(func=Attribute(value=Name(id='typing', ctx=Load()), attr='TypeVar', ctx=Load()), args=[Str(s='T')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "graph", 
+        "start", 
+        "end"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "shortestPath|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "shortestPath", 
+      "qualified_name": "shortestPath", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "shortestPath.pq|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "pq", 
+      "qualified_name": "shortestPath.pq", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "shortestPath.distances|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "distances", 
+      "qualified_name": "shortestPath.distances", 
+      "value_expression": "DictComp(key=Name(id='node', ctx=Load()), value=Call(func=Name(id='float', ctx=Load()), args=[Str(s='inf')], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Name(id='node', ctx=Store()), iter=Name(id='graph', ctx=Load()), ifs=[])])", 
+      "value_node_type": "DictComp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "shortestPath.previous|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "previous", 
+      "qualified_name": "shortestPath.previous", 
+      "value_expression": "DictComp(key=Name(id='node', ctx=Load()), value=Name(id='None', ctx=Load()), generators=[comprehension(target=Name(id='node', ctx=Store()), iter=Name(id='graph', ctx=Load()), ifs=[])])", 
+      "value_node_type": "DictComp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "shortestPath.path|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "path", 
+      "qualified_name": "shortestPath.path", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "shortestPath.end|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "end", 
+      "qualified_name": "shortestPath.end", 
+      "value_expression": "Subscript(value=Name(id='previous', ctx=Load()), slice=Index(value=Name(id='end', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

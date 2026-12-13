@@ -1,0 +1,203 @@
+{
+  "analyzed_source_sha1": "c510dd7087251188d7a494b85fedcd1dadc9cfdd", 
+  "attribute_accesses": [
+    {
+      "attribute": "INGAME_TOURNAMENT_GET_DATA", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.INGAME_TOURNAMENT_GET_DATA", 
+      "line_number": 8, 
+      "scope": "IngameTournamentGetDataCtx.getRequestType"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "IngameTournamentGetDataCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='INGAME_TOURNAMENT_GET_DATA', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "IngameTournamentGetDataCtx.isAuthorizationRequired", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "IngameTournamentGetDataCtx.isClanSyncRequired", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "IngameTournamentGetDataCtx.isCaching", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "context", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "WebRequestDataType", 
+      "scope": "IngameTournamentGetDataCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "False", 
+      "scope": "IngameTournamentGetDataCtx.isAuthorizationRequired"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "False", 
+      "scope": "IngameTournamentGetDataCtx.isClanSyncRequired"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "False", 
+      "scope": "IngameTournamentGetDataCtx.isCaching"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebRequestDataType"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "context", 
+      "target_name": "gui.wgcg.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RequestCtx"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "context", 
+      "target_name": "gui.shared.utils.requesters"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "context.IngameTournamentGetDataCtx", 
+      "target_name": "RequestCtx"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c510dd7087251188d7a494b85fedcd1dadc9cfdd", 
+  "size_bytes": 494, 
+  "source_path": "scripts/client/gui/wgcg/ingame_tournaments/context.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='RequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "RequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IngameTournamentGetDataCtx|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "IngameTournamentGetDataCtx", 
+      "qualified_name": "IngameTournamentGetDataCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IngameTournamentGetDataCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "getRequestType", 
+      "qualified_name": "IngameTournamentGetDataCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IngameTournamentGetDataCtx.isAuthorizationRequired|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "isAuthorizationRequired", 
+      "qualified_name": "IngameTournamentGetDataCtx.isAuthorizationRequired", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IngameTournamentGetDataCtx.isClanSyncRequired|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "isClanSyncRequired", 
+      "qualified_name": "IngameTournamentGetDataCtx.isClanSyncRequired", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IngameTournamentGetDataCtx.isCaching|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "isCaching", 
+      "qualified_name": "IngameTournamentGetDataCtx.isCaching", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,804 @@
+{
+  "analyzed_source_sha1": "f19dcf498193d32912577aeb0b23400ce463982b", 
+  "attribute_accesses": [
+    {
+      "attribute": "_locator", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._locator", 
+      "line_number": 19, 
+      "scope": "ContentHandler.__init__"
+    }, 
+    {
+      "attribute": "_locator", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._locator", 
+      "line_number": 23, 
+      "scope": "ContentHandler.setDocumentLocator"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "exception_expression": "Name(id='exception', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 7, 
+      "scope": "ErrorHandler.error"
+    }, 
+    {
+      "exception_expression": "Name(id='exception', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 10, 
+      "scope": "ErrorHandler.fatalError"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 19, 
+      "scope": "ContentHandler.__init__", 
+      "target": "self._locator", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "ContentHandler.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 23, 
+      "scope": "ContentHandler.setDocumentLocator", 
+      "target": "self._locator", 
+      "value_expression": "Name(id='locator', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 74, 
+      "scope": "EntityResolver.resolveEntity", 
+      "value_expression": "Name(id='systemId', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "handler", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "exception", 
+      "scope": "ErrorHandler.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "exception", 
+      "scope": "ErrorHandler.fatalError"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "exception", 
+      "scope": "ErrorHandler.warning"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "ContentHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "None", 
+      "scope": "ContentHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "ContentHandler.setDocumentLocator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "locator", 
+      "scope": "ContentHandler.setDocumentLocator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 74, 
+      "name": "systemId", 
+      "scope": "EntityResolver.resolveEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 83, 
+      "name": "feature_namespaces", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 84, 
+      "name": "feature_namespace_prefixes", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 85, 
+      "name": "feature_string_interning", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 86, 
+      "name": "feature_validation", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 87, 
+      "name": "feature_external_ges", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 88, 
+      "name": "feature_external_pes", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 95, 
+      "name": "property_lexical_handler", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 96, 
+      "name": "property_dom_node", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 97, 
+      "name": "property_declaration_handler", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 98, 
+      "name": "property_xml_string", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 99, 
+      "name": "property_encoding", 
+      "scope": "handler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 100, 
+      "name": "property_interning_dict", 
+      "scope": "handler"
+    }
+  ], 
+  "relationships": [], 
+  "schema_version": 2, 
+  "sha1": "f19dcf498193d32912577aeb0b23400ce463982b", 
+  "size_bytes": 2648, 
+  "source_path": "scripts/common/Lib/xml/sax/handler.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "version|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "version", 
+      "qualified_name": "version", 
+      "value_expression": "Str(s='2.0beta')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ErrorHandler|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ErrorHandler", 
+      "qualified_name": "ErrorHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "exception"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ErrorHandler.error|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "error", 
+      "qualified_name": "ErrorHandler.error", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "exception"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ErrorHandler.fatalError|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "fatalError", 
+      "qualified_name": "ErrorHandler.fatalError", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "exception"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ErrorHandler.warning|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "warning", 
+      "qualified_name": "ErrorHandler.warning", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "ContentHandler", 
+      "qualified_name": "ContentHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "__init__", 
+      "qualified_name": "ContentHandler.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "locator"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.setDocumentLocator|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "setDocumentLocator", 
+      "qualified_name": "ContentHandler.setDocumentLocator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.startDocument|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "startDocument", 
+      "qualified_name": "ContentHandler.startDocument", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.endDocument|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "endDocument", 
+      "qualified_name": "ContentHandler.endDocument", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "prefix", 
+        "uri"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.startPrefixMapping|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "startPrefixMapping", 
+      "qualified_name": "ContentHandler.startPrefixMapping", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "prefix"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.endPrefixMapping|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "endPrefixMapping", 
+      "qualified_name": "ContentHandler.endPrefixMapping", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "attrs"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.startElement|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 37, 
+      "name": "startElement", 
+      "qualified_name": "ContentHandler.startElement", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.endElement|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "endElement", 
+      "qualified_name": "ContentHandler.endElement", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "qname", 
+        "attrs"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.startElementNS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 43, 
+      "name": "startElementNS", 
+      "qualified_name": "ContentHandler.startElementNS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "qname"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.endElementNS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 46, 
+      "name": "endElementNS", 
+      "qualified_name": "ContentHandler.endElementNS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "content"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.characters|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 49, 
+      "name": "characters", 
+      "qualified_name": "ContentHandler.characters", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "whitespace"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.ignorableWhitespace|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 52, 
+      "name": "ignorableWhitespace", 
+      "qualified_name": "ContentHandler.ignorableWhitespace", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "target", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.processingInstruction|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 55, 
+      "name": "processingInstruction", 
+      "qualified_name": "ContentHandler.processingInstruction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContentHandler.skippedEntity|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 58, 
+      "name": "skippedEntity", 
+      "qualified_name": "ContentHandler.skippedEntity", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DTDHandler|class", 
+      "kind": "class", 
+      "line": 62, 
+      "name": "DTDHandler", 
+      "qualified_name": "DTDHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "publicId", 
+        "systemId"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DTDHandler.notationDecl|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 64, 
+      "name": "notationDecl", 
+      "qualified_name": "DTDHandler.notationDecl", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "publicId", 
+        "systemId", 
+        "ndata"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DTDHandler.unparsedEntityDecl|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 67, 
+      "name": "unparsedEntityDecl", 
+      "qualified_name": "DTDHandler.unparsedEntityDecl", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EntityResolver|class", 
+      "kind": "class", 
+      "line": 71, 
+      "name": "EntityResolver", 
+      "qualified_name": "EntityResolver", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "publicId", 
+        "systemId"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EntityResolver.resolveEntity|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 73, 
+      "name": "resolveEntity", 
+      "qualified_name": "EntityResolver.resolveEntity", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "feature_namespaces|assignment", 
+      "kind": "assignment", 
+      "line": 77, 
+      "name": "feature_namespaces", 
+      "qualified_name": "feature_namespaces", 
+      "value_expression": "Str(s='http://xml.org/sax/features/namespaces')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "feature_namespace_prefixes|assignment", 
+      "kind": "assignment", 
+      "line": 78, 
+      "name": "feature_namespace_prefixes", 
+      "qualified_name": "feature_namespace_prefixes", 
+      "value_expression": "Str(s='http://xml.org/sax/features/namespace-prefixes')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "feature_string_interning|assignment", 
+      "kind": "assignment", 
+      "line": 79, 
+      "name": "feature_string_interning", 
+      "qualified_name": "feature_string_interning", 
+      "value_expression": "Str(s='http://xml.org/sax/features/string-interning')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "feature_validation|assignment", 
+      "kind": "assignment", 
+      "line": 80, 
+      "name": "feature_validation", 
+      "qualified_name": "feature_validation", 
+      "value_expression": "Str(s='http://xml.org/sax/features/validation')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "feature_external_ges|assignment", 
+      "kind": "assignment", 
+      "line": 81, 
+      "name": "feature_external_ges", 
+      "qualified_name": "feature_external_ges", 
+      "value_expression": "Str(s='http://xml.org/sax/features/external-general-entities')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "feature_external_pes|assignment", 
+      "kind": "assignment", 
+      "line": 82, 
+      "name": "feature_external_pes", 
+      "qualified_name": "feature_external_pes", 
+      "value_expression": "Str(s='http://xml.org/sax/features/external-parameter-entities')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "all_features|assignment", 
+      "kind": "assignment", 
+      "line": 83, 
+      "name": "all_features", 
+      "qualified_name": "all_features", 
+      "value_expression": "List(elts=[Name(id='feature_namespaces', ctx=Load()), Name(id='feature_namespace_prefixes', ctx=Load()), Name(id='feature_string_interning', ctx=Load()), Name(id='feature_validation', ctx=Load()), Name(id='feature_external_ges', ctx=Load()), Name(id='feature_external_pes', ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "property_lexical_handler|assignment", 
+      "kind": "assignment", 
+      "line": 89, 
+      "name": "property_lexical_handler", 
+      "qualified_name": "property_lexical_handler", 
+      "value_expression": "Str(s='http://xml.org/sax/properties/lexical-handler')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "property_declaration_handler|assignment", 
+      "kind": "assignment", 
+      "line": 90, 
+      "name": "property_declaration_handler", 
+      "qualified_name": "property_declaration_handler", 
+      "value_expression": "Str(s='http://xml.org/sax/properties/declaration-handler')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "property_dom_node|assignment", 
+      "kind": "assignment", 
+      "line": 91, 
+      "name": "property_dom_node", 
+      "qualified_name": "property_dom_node", 
+      "value_expression": "Str(s='http://xml.org/sax/properties/dom-node')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "property_xml_string|assignment", 
+      "kind": "assignment", 
+      "line": 92, 
+      "name": "property_xml_string", 
+      "qualified_name": "property_xml_string", 
+      "value_expression": "Str(s='http://xml.org/sax/properties/xml-string')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "property_encoding|assignment", 
+      "kind": "assignment", 
+      "line": 93, 
+      "name": "property_encoding", 
+      "qualified_name": "property_encoding", 
+      "value_expression": "Str(s='http://www.python.org/sax/properties/encoding')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "property_interning_dict|assignment", 
+      "kind": "assignment", 
+      "line": 94, 
+      "name": "property_interning_dict", 
+      "qualified_name": "property_interning_dict", 
+      "value_expression": "Str(s='http://www.python.org/sax/properties/interning-dict')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "all_properties|assignment", 
+      "kind": "assignment", 
+      "line": 95, 
+      "name": "all_properties", 
+      "qualified_name": "all_properties", 
+      "value_expression": "List(elts=[Name(id='property_lexical_handler', ctx=Load()), Name(id='property_dom_node', ctx=Load()), Name(id='property_declaration_handler', ctx=Load()), Name(id='property_xml_string', ctx=Load()), Name(id='property_encoding', ctx=Load()), Name(id='property_interning_dict', ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "f6806c3df08d199eb3612674165e93c4a9201654", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 10, 
+      "scope": "EventComponentOverride.__init__"
+    }, 
+    {
+      "attribute": "__usualObject", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__usualObject", 
+      "line_number": 11, 
+      "scope": "EventComponentOverride.__init__"
+    }, 
+    {
+      "attribute": "__eventObject", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventObject", 
+      "line_number": 12, 
+      "scope": "EventComponentOverride.__init__"
+    }, 
+    {
+      "attribute": "getArena", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "avatar_getter.getArena", 
+      "line_number": 15, 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "attribute": "guiType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "arena.guiType", 
+      "line_number": 16, 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "attribute": "EVENT_BATTLES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_GUI_TYPE.EVENT_BATTLES", 
+      "line_number": 16, 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "attribute": "__eventObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventObject", 
+      "line_number": 18, 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "attribute": "__usualObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__usualObject", 
+      "line_number": 19, 
+      "scope": "EventComponentOverride.__call__"
+    }
+  ], 
+  "bytecode_size_bytes": 1361, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EventComponentOverride.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventComponentOverride.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EventComponentOverride.__call__", 
+      "target_name": "avatar_getter.getArena"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "EventComponentOverride.__init__", 
+      "target": "self.__usualObject", 
+      "value_expression": "Name(id='usualObject', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "EventComponentOverride.__init__", 
+      "target": "self.__eventObject", 
+      "value_expression": "Name(id='eventObject', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "EventComponentOverride.__call__", 
+      "test": "Name(id='isEvent', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "EventComponentOverride.__call__", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__eventObject', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "EventComponentOverride.__call__", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__usualObject', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_rvczuh', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\4796db4ca1df_component_override.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 755, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1361, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:26:07 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:26:07 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "component_override", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "EventComponentOverride.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "EventComponentOverride", 
+      "scope": "EventComponentOverride.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "EventComponentOverride.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "EventComponentOverride.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "usualObject", 
+      "scope": "EventComponentOverride.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "EventComponentOverride.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "eventObject", 
+      "scope": "EventComponentOverride.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "avatar_getter", 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "arena", 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "arena", 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ARENA_GUI_TYPE", 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "False", 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "isEvent", 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "EventComponentOverride.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "EventComponentOverride.__call__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_override", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "avatar_getter"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_override", 
+      "target_name": "gui.battle_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ARENA_GUI_TYPE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_override", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "component_override.EventComponentOverride", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e0a4232d32c52c2ec72a2e63aa818578701ae5c9", 
+  "size_bytes": 755, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/event/component_override.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventComponentOverride|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "EventComponentOverride", 
+      "qualified_name": "EventComponentOverride", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventComponentOverride.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "EventComponentOverride.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='__usualObject'), Str(s='__eventObject')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "usualObject", 
+        "eventObject"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventComponentOverride.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "EventComponentOverride.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventComponentOverride.__call__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__call__", 
+      "qualified_name": "EventComponentOverride.__call__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventComponentOverride.__call__.arena|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "arena", 
+      "qualified_name": "EventComponentOverride.__call__.arena", 
+      "value_expression": "Call(func=Attribute(value=Name(id='avatar_getter', ctx=Load()), attr='getArena', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventComponentOverride.__call__.isEvent|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "isEvent", 
+      "qualified_name": "EventComponentOverride.__call__.isEvent", 
+      "value_expression": "IfExp(test=Name(id='arena', ctx=Load()), body=Compare(left=Attribute(value=Name(id='arena', ctx=Load()), attr='guiType', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='ARENA_GUI_TYPE', ctx=Load()), attr='EVENT_BATTLES', ctx=Load())]), orelse=Name(id='False', ctx=Load()))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

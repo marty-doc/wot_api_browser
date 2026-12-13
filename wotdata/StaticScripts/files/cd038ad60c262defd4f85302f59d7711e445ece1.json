@@ -1,0 +1,1719 @@
+{
+  "analyzed_source_sha1": "ae470ddbf5dde5a751ee9f5b6b427a753d4324d5", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 4, 
+      "scope": "interfaces"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "interfaces", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "IProtoPlugin.isConnected", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 46, 
+      "scope": "IProtoSettings.isEnabled", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 52, 
+      "scope": "IProtoLimits.getMessageMaxLength"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 55, 
+      "scope": "IProtoLimits.getBroadcastCoolDown"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 58, 
+      "scope": "IProtoLimits.getHistoryMaxLength"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 64, 
+      "scope": "IBattleCommandFactory.createByName", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 67, 
+      "scope": "IBattleCommandFactory.createByNameTarget", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 70, 
+      "scope": "IBattleCommandFactory.createByPosition", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 73, 
+      "scope": "IBattleCommandFactory.createByObjectiveIndex", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 76, 
+      "scope": "IBattleCommandFactory.createByBaseIndexAndName", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 79, 
+      "scope": "IBattleCommandFactory.create4Reload", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 82, 
+      "scope": "IBattleCommandFactory.createReplyByName", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 85, 
+      "scope": "IBattleCommandFactory.createCancelReplyByName", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 88, 
+      "scope": "IBattleCommandFactory.createClearChatCommandsFromTarget", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 98, 
+      "scope": "IEntityFindCriteria.filter", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 125, 
+      "scope": "ISearchProcessor.getSearchResultLimit", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 131, 
+      "scope": "IChatMessage.getMessage", 
+      "value_expression": "Str(s='')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 137, 
+      "scope": "IChatError.getTitle", 
+      "value_expression": "Str(s='')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 140, 
+      "scope": "IChatError.isModal", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 146, 
+      "scope": "IVOIPChatProvider.getChannelParams", 
+      "value_expression": "Tuple(elts=[Str(s=''), Str(s='')], ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 158, 
+      "scope": "IVOIPChatController.start"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 161, 
+      "scope": "IVOIPChatController.stop"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 164, 
+      "scope": "IVOIPChatController.isReady"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 167, 
+      "scope": "IVOIPChatController.isPlayerSpeaking"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 170, 
+      "scope": "IVOIPChatController.isVOIPEnabled"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 173, 
+      "scope": "IVOIPChatController.isVivox"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 176, 
+      "scope": "IVOIPChatController.invalidateInitialization"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 179, 
+      "scope": "IVOIPChatController.requestCaptureDevices"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 182, 
+      "scope": "IVOIPChatController.isCurrentChannelEnabled"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 185, 
+      "scope": "IVOIPChatController.enableCurrentChannel"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 191, 
+      "scope": "IUserSearchLimits.getMaxResultSize"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 194, 
+      "scope": "IUserSearchLimits.getRequestCooldown"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "interfaces", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "typing", 
+      "scope": "interfaces"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "False", 
+      "scope": "IProtoPlugin.isConnected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "False", 
+      "scope": "IProtoSettings.isEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "NotImplementedError", 
+      "scope": "IProtoLimits.getMessageMaxLength"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "NotImplementedError", 
+      "scope": "IProtoLimits.getBroadcastCoolDown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "NotImplementedError", 
+      "scope": "IProtoLimits.getHistoryMaxLength"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "None", 
+      "scope": "IBattleCommandFactory.createByName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "None", 
+      "scope": "IBattleCommandFactory.createByNameTarget"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "None", 
+      "scope": "IBattleCommandFactory.createByPosition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 73, 
+      "name": "None", 
+      "scope": "IBattleCommandFactory.createByObjectiveIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 76, 
+      "name": "None", 
+      "scope": "IBattleCommandFactory.createByBaseIndexAndName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 79, 
+      "name": "None", 
+      "scope": "IBattleCommandFactory.create4Reload"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 82, 
+      "name": "None", 
+      "scope": "IBattleCommandFactory.createReplyByName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 85, 
+      "name": "None", 
+      "scope": "IBattleCommandFactory.createCancelReplyByName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 88, 
+      "name": "None", 
+      "scope": "IBattleCommandFactory.createClearChatCommandsFromTarget"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 98, 
+      "name": "False", 
+      "scope": "IEntityFindCriteria.filter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 140, 
+      "name": "False", 
+      "scope": "IChatError.isModal"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 158, 
+      "name": "NotImplementedError", 
+      "scope": "IVOIPChatController.start"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 161, 
+      "name": "NotImplementedError", 
+      "scope": "IVOIPChatController.stop"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 164, 
+      "name": "NotImplementedError", 
+      "scope": "IVOIPChatController.isReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 167, 
+      "name": "NotImplementedError", 
+      "scope": "IVOIPChatController.isPlayerSpeaking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 170, 
+      "name": "NotImplementedError", 
+      "scope": "IVOIPChatController.isVOIPEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 173, 
+      "name": "NotImplementedError", 
+      "scope": "IVOIPChatController.isVivox"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 176, 
+      "name": "NotImplementedError", 
+      "scope": "IVOIPChatController.invalidateInitialization"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 179, 
+      "name": "NotImplementedError", 
+      "scope": "IVOIPChatController.requestCaptureDevices"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 182, 
+      "name": "NotImplementedError", 
+      "scope": "IVOIPChatController.isCurrentChannelEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 185, 
+      "name": "NotImplementedError", 
+      "scope": "IVOIPChatController.enableCurrentChannel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 191, 
+      "name": "NotImplementedError", 
+      "scope": "IUserSearchLimits.getMaxResultSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 194, 
+      "name": "NotImplementedError", 
+      "scope": "IUserSearchLimits.getRequestCooldown"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Optional"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MarkerType"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "chat_commands_consts"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_OutCmdDecorator"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "messenger.proto.bw_chat2.battle_chat_cmd"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IProtoPlugin", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 37, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IProtoSettings", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 49, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IProtoLimits", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 61, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IBattleCommandFactory", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 91, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IUnitCommandFactory", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 95, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IEntityFindCriteria", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 101, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.ISearchHandler", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 113, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.ISearchProcessor", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 128, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IChatMessage", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 134, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IChatError", 
+      "target_name": "IChatMessage"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 143, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IVOIPChatProvider", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 155, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IVOIPChatController", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 188, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IUserSearchLimits", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ae470ddbf5dde5a751ee9f5b6b427a753d4324d5", 
+  "size_bytes": 3967, 
+  "source_path": "scripts/client/messenger/proto/interfaces.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoPlugin|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "IProtoPlugin", 
+      "qualified_name": "IProtoPlugin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoPlugin.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__slots__", 
+      "qualified_name": "IProtoPlugin.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='__weakref__')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "scope"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoPlugin.connect|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "connect", 
+      "qualified_name": "IProtoPlugin.connect", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoPlugin.disconnect|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "disconnect", 
+      "qualified_name": "IProtoPlugin.disconnect", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "scope"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoPlugin.view|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "view", 
+      "qualified_name": "IProtoPlugin.view", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoPlugin.goToReplay|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "goToReplay", 
+      "qualified_name": "IProtoPlugin.goToReplay", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "msgFilterChain"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoPlugin.setFilters|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "setFilters", 
+      "qualified_name": "IProtoPlugin.setFilters", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoPlugin.init|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "init", 
+      "qualified_name": "IProtoPlugin.init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoPlugin.clear|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "clear", 
+      "qualified_name": "IProtoPlugin.clear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoPlugin.isConnected|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "isConnected", 
+      "qualified_name": "IProtoPlugin.isConnected", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoSettings|class", 
+      "kind": "class", 
+      "line": 37, 
+      "name": "IProtoSettings", 
+      "qualified_name": "IProtoSettings", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoSettings.update|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "update", 
+      "qualified_name": "IProtoSettings.update", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoSettings.clear|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 42, 
+      "name": "clear", 
+      "qualified_name": "IProtoSettings.clear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoSettings.isEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 45, 
+      "name": "isEnabled", 
+      "qualified_name": "IProtoSettings.isEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoLimits|class", 
+      "kind": "class", 
+      "line": 49, 
+      "name": "IProtoLimits", 
+      "qualified_name": "IProtoLimits", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoLimits.getMessageMaxLength|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 51, 
+      "name": "getMessageMaxLength", 
+      "qualified_name": "IProtoLimits.getMessageMaxLength", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoLimits.getBroadcastCoolDown|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 54, 
+      "name": "getBroadcastCoolDown", 
+      "qualified_name": "IProtoLimits.getBroadcastCoolDown", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IProtoLimits.getHistoryMaxLength|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 57, 
+      "name": "getHistoryMaxLength", 
+      "qualified_name": "IProtoLimits.getHistoryMaxLength", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IBattleCommandFactory|class", 
+      "kind": "class", 
+      "line": 61, 
+      "name": "IBattleCommandFactory", 
+      "qualified_name": "IBattleCommandFactory", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "args"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IBattleCommandFactory.createByName|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 63, 
+      "name": "createByName", 
+      "qualified_name": "IBattleCommandFactory.createByName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "targetID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IBattleCommandFactory.createByNameTarget|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 66, 
+      "name": "createByNameTarget", 
+      "qualified_name": "IBattleCommandFactory.createByNameTarget", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "position", 
+        "name", 
+        "reloadTime"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0.0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IBattleCommandFactory.createByPosition|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 69, 
+      "name": "createByPosition", 
+      "qualified_name": "IBattleCommandFactory.createByPosition", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "idx", 
+        "isAtk", 
+        "actionName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IBattleCommandFactory.createByObjectiveIndex|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 72, 
+      "name": "createByObjectiveIndex", 
+      "qualified_name": "IBattleCommandFactory.createByObjectiveIndex", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "pointID", 
+        "commandName", 
+        "baseName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IBattleCommandFactory.createByBaseIndexAndName|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 75, 
+      "name": "createByBaseIndexAndName", 
+      "qualified_name": "IBattleCommandFactory.createByBaseIndexAndName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isCassetteClip", 
+        "timeLeft", 
+        "quantity"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IBattleCommandFactory.create4Reload|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 78, 
+      "name": "create4Reload", 
+      "qualified_name": "IBattleCommandFactory.create4Reload", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "replyID", 
+        "replyType", 
+        "replierID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IBattleCommandFactory.createReplyByName|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 81, 
+      "name": "createReplyByName", 
+      "qualified_name": "IBattleCommandFactory.createReplyByName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "replyID", 
+        "replyType", 
+        "replierID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IBattleCommandFactory.createCancelReplyByName|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 84, 
+      "name": "createCancelReplyByName", 
+      "qualified_name": "IBattleCommandFactory.createCancelReplyByName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "targetID", 
+        "targetMarkerType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IBattleCommandFactory.createClearChatCommandsFromTarget|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 87, 
+      "name": "createClearChatCommandsFromTarget", 
+      "qualified_name": "IBattleCommandFactory.createClearChatCommandsFromTarget", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUnitCommandFactory|class", 
+      "kind": "class", 
+      "line": 91, 
+      "name": "IUnitCommandFactory", 
+      "qualified_name": "IUnitCommandFactory", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IEntityFindCriteria|class", 
+      "kind": "class", 
+      "line": 95, 
+      "name": "IEntityFindCriteria", 
+      "qualified_name": "IEntityFindCriteria", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IEntityFindCriteria.filter|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 97, 
+      "name": "filter", 
+      "qualified_name": "IEntityFindCriteria.filter", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ISearchHandler|class", 
+      "kind": "class", 
+      "line": 101, 
+      "name": "ISearchHandler", 
+      "qualified_name": "ISearchHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "result"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ISearchHandler.onSearchComplete|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 103, 
+      "name": "onSearchComplete", 
+      "qualified_name": "ISearchHandler.onSearchComplete", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "reason"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ISearchHandler.onSearchFailed|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 106, 
+      "name": "onSearchFailed", 
+      "qualified_name": "ISearchHandler.onSearchFailed", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ISearchHandler.onExcludeFromSearch|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 109, 
+      "name": "onExcludeFromSearch", 
+      "qualified_name": "ISearchHandler.onExcludeFromSearch", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ISearchProcessor|class", 
+      "kind": "class", 
+      "line": 113, 
+      "name": "ISearchProcessor", 
+      "qualified_name": "ISearchProcessor", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "handler"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ISearchProcessor.addHandler|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 115, 
+      "name": "addHandler", 
+      "qualified_name": "ISearchProcessor.addHandler", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "handler"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ISearchProcessor.removeHandler|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 118, 
+      "name": "removeHandler", 
+      "qualified_name": "ISearchProcessor.removeHandler", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "token"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ISearchProcessor.find|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 121, 
+      "name": "find", 
+      "qualified_name": "ISearchProcessor.find", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ISearchProcessor.getSearchResultLimit|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 124, 
+      "name": "getSearchResultLimit", 
+      "qualified_name": "ISearchProcessor.getSearchResultLimit", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IChatMessage|class", 
+      "kind": "class", 
+      "line": 128, 
+      "name": "IChatMessage", 
+      "qualified_name": "IChatMessage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IChatMessage.getMessage|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 130, 
+      "name": "getMessage", 
+      "qualified_name": "IChatMessage.getMessage", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IChatMessage', ctx=Load())"
+      ], 
+      "bases": [
+        "IChatMessage"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IChatError|class", 
+      "kind": "class", 
+      "line": 134, 
+      "name": "IChatError", 
+      "qualified_name": "IChatError", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IChatError.getTitle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 136, 
+      "name": "getTitle", 
+      "qualified_name": "IChatError.getTitle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IChatError.isModal|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 139, 
+      "name": "isModal", 
+      "qualified_name": "IChatError.isModal", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatProvider|class", 
+      "kind": "class", 
+      "line": 143, 
+      "name": "IVOIPChatProvider", 
+      "qualified_name": "IVOIPChatProvider", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatProvider.getChannelParams|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 145, 
+      "name": "getChannelParams", 
+      "qualified_name": "IVOIPChatProvider.getChannelParams", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "reset"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatProvider.requestCredentials|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 148, 
+      "name": "requestCredentials", 
+      "qualified_name": "IVOIPChatProvider.requestCredentials", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatProvider.logVivoxLogin|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 151, 
+      "name": "logVivoxLogin", 
+      "qualified_name": "IVOIPChatProvider.logVivoxLogin", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController|class", 
+      "kind": "class", 
+      "line": 155, 
+      "name": "IVOIPChatController", 
+      "qualified_name": "IVOIPChatController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController.start|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 157, 
+      "name": "start", 
+      "qualified_name": "IVOIPChatController.start", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController.stop|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 160, 
+      "name": "stop", 
+      "qualified_name": "IVOIPChatController.stop", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController.isReady|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 163, 
+      "name": "isReady", 
+      "qualified_name": "IVOIPChatController.isReady", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "accountDBID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController.isPlayerSpeaking|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 166, 
+      "name": "isPlayerSpeaking", 
+      "qualified_name": "IVOIPChatController.isPlayerSpeaking", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController.isVOIPEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 169, 
+      "name": "isVOIPEnabled", 
+      "qualified_name": "IVOIPChatController.isVOIPEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController.isVivox|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 172, 
+      "name": "isVivox", 
+      "qualified_name": "IVOIPChatController.isVivox", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController.invalidateInitialization|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 175, 
+      "name": "invalidateInitialization", 
+      "qualified_name": "IVOIPChatController.invalidateInitialization", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "firstTime", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController.requestCaptureDevices|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 178, 
+      "name": "requestCaptureDevices", 
+      "qualified_name": "IVOIPChatController.requestCaptureDevices", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController.isCurrentChannelEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 181, 
+      "name": "isCurrentChannelEnabled", 
+      "qualified_name": "IVOIPChatController.isCurrentChannelEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "enabled"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVOIPChatController.enableCurrentChannel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 184, 
+      "name": "enableCurrentChannel", 
+      "qualified_name": "IVOIPChatController.enableCurrentChannel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUserSearchLimits|class", 
+      "kind": "class", 
+      "line": 188, 
+      "name": "IUserSearchLimits", 
+      "qualified_name": "IUserSearchLimits", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUserSearchLimits.getMaxResultSize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 190, 
+      "name": "getMaxResultSize", 
+      "qualified_name": "IUserSearchLimits.getMaxResultSize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUserSearchLimits.getRequestCooldown|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 193, 
+      "name": "getRequestCooldown", 
+      "qualified_name": "IUserSearchLimits.getRequestCooldown", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

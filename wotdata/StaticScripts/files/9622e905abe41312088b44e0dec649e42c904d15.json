@@ -1,0 +1,196 @@
+{
+  "analyzed_source_sha1": "649302f2dc9b2b4050d6fe9cda21c6ba51844209", 
+  "attribute_accesses": [
+    {
+      "attribute": "transform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().transform", 
+      "line_number": 8, 
+      "scope": "FixXrangeWithImport.transform"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixXrangeWithImport.transform", 
+      "target_name": "super().transform"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixXrangeWithImport.transform", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "FixXrangeWithImport.transform", 
+      "target_name": "touch_import_top"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "FixXrangeWithImport.transform", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_xrange_with_import", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "FixXrangeWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "FixXrangeWithImport", 
+      "scope": "FixXrangeWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "FixXrangeWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "node", 
+      "scope": "FixXrangeWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "results", 
+      "scope": "FixXrangeWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "touch_import_top", 
+      "scope": "FixXrangeWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "node", 
+      "scope": "FixXrangeWithImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "result", 
+      "scope": "FixXrangeWithImport.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FixXrange"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_xrange_with_import", 
+      "target_name": "lib2to3.fixes.fix_xrange"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "touch_import_top"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_xrange_with_import", 
+      "target_name": "libfuturize.fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_xrange_with_import.FixXrangeWithImport", 
+      "target_name": "FixXrange"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "649302f2dc9b2b4050d6fe9cda21c6ba51844209", 
+  "size_bytes": 444, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/libfuturize/fixes/fix_xrange_with_import.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='FixXrange', ctx=Load())"
+      ], 
+      "bases": [
+        "FixXrange"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixXrangeWithImport|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FixXrangeWithImport", 
+      "qualified_name": "FixXrangeWithImport", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixXrangeWithImport.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "transform", 
+      "qualified_name": "FixXrangeWithImport.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixXrangeWithImport.transform.result|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "result", 
+      "qualified_name": "FixXrangeWithImport.transform.result", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='FixXrangeWithImport', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='transform', ctx=Load()), args=[Name(id='node', ctx=Load()), Name(id='results', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

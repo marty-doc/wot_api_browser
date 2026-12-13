@@ -1,0 +1,197 @@
+{
+  "analyzed_source_sha1": "d671845070a96c46512c190cca223954d3b26c81", 
+  "attribute_accesses": [
+    {
+      "attribute": "_createPlugins", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._createPlugins", 
+      "line_number": 9, 
+      "scope": "FunRandomBattleHintPanel._createPlugins"
+    }, 
+    {
+      "attribute": "updatePlugins", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "plugins.updatePlugins", 
+      "line_number": 10, 
+      "scope": "FunRandomBattleHintPanel._createPlugins"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomBattleHintPanel._createPlugins", 
+      "target_name": "super()._createPlugins"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomBattleHintPanel._createPlugins", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomBattleHintPanel._createPlugins", 
+      "target_name": "plugins.updatePlugins"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "FunRandomBattleHintPanel._createPlugins", 
+      "value_expression": "Call(func=Attribute(value=Name(id='plugins', ctx=Load()), attr='updatePlugins', ctx=Load()), args=[Name(id='commonPlugins', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "component", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "super", 
+      "scope": "FunRandomBattleHintPanel._createPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "FunRandomBattleHintPanel", 
+      "scope": "FunRandomBattleHintPanel._createPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "FunRandomBattleHintPanel._createPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "plugins", 
+      "scope": "FunRandomBattleHintPanel._createPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "commonPlugins", 
+      "scope": "FunRandomBattleHintPanel._createPlugins"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "plugins"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component", 
+      "target_name": "fun_random.gui.Scaleform.daapi.view.battle.hint_panel"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleHintPanel"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.hint_panel.component"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "component.FunRandomBattleHintPanel", 
+      "target_name": "BattleHintPanel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d671845070a96c46512c190cca223954d3b26c81", 
+  "size_bytes": 536, 
+  "source_path": "scripts/client/fun_random/gui/Scaleform/daapi/view/battle/hint_panel/component.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BattleHintPanel', ctx=Load())"
+      ], 
+      "bases": [
+        "BattleHintPanel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomBattleHintPanel|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "FunRandomBattleHintPanel", 
+      "qualified_name": "FunRandomBattleHintPanel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomBattleHintPanel._createPlugins|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "_createPlugins", 
+      "qualified_name": "FunRandomBattleHintPanel._createPlugins", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomBattleHintPanel._createPlugins.commonPlugins|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "commonPlugins", 
+      "qualified_name": "FunRandomBattleHintPanel._createPlugins.commonPlugins", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='FunRandomBattleHintPanel', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_createPlugins', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

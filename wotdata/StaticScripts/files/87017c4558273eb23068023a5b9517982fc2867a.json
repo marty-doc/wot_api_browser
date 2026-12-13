@@ -1,0 +1,83 @@
+{
+  "analyzed_source_sha1": "371cb375171020bfc63e02061e88185a75a66c97", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "clan_profile_event", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "clan_profile_event", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SharedEvent"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "clan_profile_event", 
+      "target_name": "gui.shared.event_bus"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "clan_profile_event.ClanProfileEvent", 
+      "target_name": "SharedEvent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "371cb375171020bfc63e02061e88185a75a66c97", 
+  "size_bytes": 266, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/clans/clan_profile_event.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SharedEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "SharedEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanProfileEvent|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "ClanProfileEvent", 
+      "qualified_name": "ClanProfileEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanProfileEvent.CLOSE_CLAN_PROFILE|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "CLOSE_CLAN_PROFILE", 
+      "qualified_name": "ClanProfileEvent.CLOSE_CLAN_PROFILE", 
+      "value_expression": "Str(s='closeClanProfile')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

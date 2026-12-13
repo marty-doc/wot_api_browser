@@ -1,0 +1,340 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "datetime.datetime|INHERITS|datetime.date", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/datetime", 
+      "source_name": "datetime.datetime", 
+      "target_name": "datetime.date"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "datetime.date|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/datetime", 
+      "source_name": "datetime.date", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "datetime.timedelta|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/datetime", 
+      "source_name": "datetime.timedelta", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "datetime.time|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/datetime", 
+      "source_name": "datetime.time", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "datetime.tzinfo|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/datetime", 
+      "source_name": "datetime.tzinfo", 
+      "target_name": "__builtin__.object"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "a2acba82e73fd7c9163ff39ed6cd15f93628d2f3", 
+      "source": {
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 8 symbols and 5 relationships.", 
+      "timestamp_utc": "2026-12-12T22:36:50Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:36:50Z", 
+  "module": "datetime", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 8 runtime symbols and 5 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 11, 
+        "attribute_names": [
+          "MAXYEAR", 
+          "MINYEAR", 
+          "date", 
+          "datetime", 
+          "datetime_CAPI", 
+          "time", 
+          "timedelta", 
+          "tzinfo"
+        ]
+      }, 
+      "doc": "Fast implementation of the datetime type.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "datetime", 
+      "kind": "module", 
+      "module": "datetime", 
+      "name": "datetime", 
+      "qualified_name": "datetime", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "datetime", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "datetime.MAXYEAR", 
+      "kind": "constant", 
+      "module": "datetime", 
+      "name": "MAXYEAR", 
+      "qualified_name": "datetime.MAXYEAR", 
+      "representation": "9999", 
+      "signature": "", 
+      "source": {
+        "module": "datetime", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "datetime.MINYEAR", 
+      "kind": "constant", 
+      "module": "datetime", 
+      "name": "MINYEAR", 
+      "qualified_name": "datetime.MINYEAR", 
+      "representation": "1", 
+      "signature": "", 
+      "source": {
+        "module": "datetime", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 36, 
+        "attribute_names": [
+          "ctime", 
+          "day", 
+          "fromordinal", 
+          "fromtimestamp", 
+          "isocalendar", 
+          "isoformat", 
+          "isoweekday", 
+          "max", 
+          "min", 
+          "month", 
+          "replace", 
+          "resolution", 
+          "strftime", 
+          "timetuple", 
+          "today", 
+          "toordinal", 
+          "weekday", 
+          "year"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "date(year, month, day) --> date object", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "datetime.date", 
+      "kind": "class", 
+      "module": "datetime", 
+      "name": "date", 
+      "qualified_name": "datetime.date", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "datetime", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 43, 
+        "attribute_names": [
+          "astimezone", 
+          "combine", 
+          "ctime", 
+          "date", 
+          "dst", 
+          "fromtimestamp", 
+          "hour", 
+          "isoformat", 
+          "max", 
+          "microsecond", 
+          "min", 
+          "minute", 
+          "now", 
+          "replace", 
+          "resolution", 
+          "second", 
+          "strptime", 
+          "time", 
+          "timetuple", 
+          "timetz", 
+          "tzinfo", 
+          "tzname", 
+          "utcfromtimestamp", 
+          "utcnow", 
+          "utcoffset", 
+          "utctimetuple"
+        ], 
+        "bases": [
+          "datetime.date"
+        ]
+      }, 
+      "doc": "datetime(year, month, day[, hour[, minute[, second[, microsecond[,tzinfo]]]]])\n\nThe year, month and day arguments are required. tzinfo may be None, or an\ninstance of a tzinfo subclass. The remaining arguments may be ints or longs.\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "datetime.datetime", 
+      "kind": "class", 
+      "module": "datetime", 
+      "name": "datetime", 
+      "qualified_name": "datetime.datetime", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "datetime", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 29, 
+        "attribute_names": [
+          "dst", 
+          "hour", 
+          "isoformat", 
+          "max", 
+          "microsecond", 
+          "min", 
+          "minute", 
+          "replace", 
+          "resolution", 
+          "second", 
+          "strftime", 
+          "tzinfo", 
+          "tzname", 
+          "utcoffset"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "time([hour[, minute[, second[, microsecond[, tzinfo]]]]]) --> a time object\n\nAll arguments are optional. tzinfo may be None, or an instance of\na tzinfo subclass. The remaining arguments may be ints or longs.\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "datetime.time", 
+      "kind": "class", 
+      "module": "datetime", 
+      "name": "time", 
+      "qualified_name": "datetime.time", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "datetime", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 34, 
+        "attribute_names": [
+          "days", 
+          "max", 
+          "microseconds", 
+          "min", 
+          "resolution", 
+          "seconds", 
+          "total_seconds"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "Difference between two datetime values.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "datetime.timedelta", 
+      "kind": "class", 
+      "module": "datetime", 
+      "name": "timedelta", 
+      "qualified_name": "datetime.timedelta", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "datetime", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [
+          "dst", 
+          "fromutc", 
+          "tzname", 
+          "utcoffset"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "Abstract base class for time zone info objects.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "datetime.tzinfo", 
+      "kind": "class", 
+      "module": "datetime", 
+      "name": "tzinfo", 
+      "qualified_name": "datetime.tzinfo", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "datetime", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "datetime runtime API", 
+  "unknowns": []
+}

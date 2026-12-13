@@ -1,0 +1,148 @@
+{
+  "analyzed_source_sha1": "e9f8c139210bfb72b6e030b8ec43fc4749e0339b", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getVehicleRestorePrice", 
+      "target_name": "int"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "getVehicleRestorePrice", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='int', ctx=Load()), args=[BinOp(left=BinOp(left=Name(id='credits', ctx=Load()), op=Mult(), right=Name(id='sellPriceFactor', ctx=Load())), op=Mult(), right=Name(id='sellToRestoreFactor', ctx=Load()))], keywords=[], starargs=None, kwargs=None), Num(n=0)], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ItemRestore", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "defaultBuyPrice", 
+      "scope": "getVehicleRestorePrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "defaultBuyPrice", 
+      "scope": "getVehicleRestorePrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "exchangeRate", 
+      "scope": "getVehicleRestorePrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "int", 
+      "scope": "getVehicleRestorePrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "credits", 
+      "scope": "getVehicleRestorePrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "sellPriceFactor", 
+      "scope": "getVehicleRestorePrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "sellToRestoreFactor", 
+      "scope": "getVehicleRestorePrice"
+    }
+  ], 
+  "relationships": [], 
+  "schema_version": 2, 
+  "sha1": "e9f8c139210bfb72b6e030b8ec43fc4749e0339b", 
+  "size_bytes": 359, 
+  "source_path": "scripts/common/ItemRestore.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RESTORE_VEHICLE_TYPE|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "RESTORE_VEHICLE_TYPE", 
+      "qualified_name": "RESTORE_VEHICLE_TYPE", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RESTORE_VEHICLE_TYPE.PREMIUM|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "PREMIUM", 
+      "qualified_name": "RESTORE_VEHICLE_TYPE.PREMIUM", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RESTORE_VEHICLE_TYPE.ACTION|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "ACTION", 
+      "qualified_name": "RESTORE_VEHICLE_TYPE.ACTION", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "defaultBuyPrice", 
+        "exchangeRate", 
+        "sellPriceFactor", 
+        "sellToRestoreFactor"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getVehicleRestorePrice|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "getVehicleRestorePrice", 
+      "qualified_name": "getVehicleRestorePrice", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getVehicleRestorePrice.credits|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "credits", 
+      "qualified_name": "getVehicleRestorePrice.credits", 
+      "value_expression": "BinOp(left=Subscript(value=Name(id='defaultBuyPrice', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load()), op=Add(), right=BinOp(left=Subscript(value=Name(id='defaultBuyPrice', ctx=Load()), slice=Index(value=Num(n=1)), ctx=Load()), op=Mult(), right=Name(id='exchangeRate', ctx=Load())))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

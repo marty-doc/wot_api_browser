@@ -1,0 +1,514 @@
+{
+  "analyzed_source_sha1": "57bb75723af2fc623c6947908ec3b0d51f9bd8d2", 
+  "attribute_accesses": [
+    {
+      "attribute": "DEFAULT_SCOPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ScopeTemplates.DEFAULT_SCOPE", 
+      "line_number": 22, 
+      "scope": "FreeXPInfoBaseMeta.getViewScopeType"
+    }, 
+    {
+      "attribute": "FREE_X_P_INFO_WINDOW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.FREE_X_P_INFO_WINDOW", 
+      "line_number": 25, 
+      "scope": "FreeXPInfoBaseMeta.getEventType"
+    }, 
+    {
+      "attribute": "makeString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "i18n.makeString", 
+      "line_number": 31, 
+      "scope": "FreeXPInfoMeta.getTitle"
+    }, 
+    {
+      "attribute": "FREEXPINFO_TITLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "DIALOGS.FREEXPINFO_TITLE", 
+      "line_number": 31, 
+      "scope": "FreeXPInfoMeta.getTitle"
+    }, 
+    {
+      "attribute": "makeString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "i18n.makeString", 
+      "line_number": 34, 
+      "scope": "FreeXPInfoMeta.getSubmitLbl"
+    }, 
+    {
+      "attribute": "FREEXPINFO_SUBMITBTNLBL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "DIALOGS.FREEXPINFO_SUBMITBTNLBL", 
+      "line_number": 34, 
+      "scope": "FreeXPInfoMeta.getSubmitLbl"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FreeXPInfoMeta.getTitle", 
+      "target_name": "i18n.makeString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FreeXPInfoMeta.getSubmitLbl", 
+      "target_name": "i18n.makeString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "FreeXPInfoMeta.getTextInfo", 
+      "target_name": "makeHtmlString"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "FreeXPInfoBaseMeta.getTitle", 
+      "value_expression": "Str(s='')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "FreeXPInfoBaseMeta.getSubmitLbl", 
+      "value_expression": "Str(s='')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "FreeXPInfoBaseMeta.getTextInfo", 
+      "value_expression": "Str(s='')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "FreeXPInfoBaseMeta.getViewScopeType", 
+      "value_expression": "Attribute(value=Name(id='ScopeTemplates', ctx=Load()), attr='DEFAULT_SCOPE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "FreeXPInfoBaseMeta.getEventType", 
+      "value_expression": "Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='FREE_X_P_INFO_WINDOW', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "FreeXPInfoMeta.getTitle", 
+      "value_expression": "Call(func=Attribute(value=Name(id='i18n', ctx=Load()), attr='makeString', ctx=Load()), args=[Attribute(value=Name(id='DIALOGS', ctx=Load()), attr='FREEXPINFO_TITLE', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "FreeXPInfoMeta.getSubmitLbl", 
+      "value_expression": "Call(func=Attribute(value=Name(id='i18n', ctx=Load()), attr='makeString', ctx=Load()), args=[Attribute(value=Name(id='DIALOGS', ctx=Load()), attr='FREEXPINFO_SUBMITBTNLBL', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 40, 
+      "scope": "FreeXPInfoMeta.getTextInfo", 
+      "value_expression": "Name(id='text', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "FreeXPInfoDialogMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "ScopeTemplates", 
+      "scope": "FreeXPInfoBaseMeta.getViewScopeType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "VIEW_ALIAS", 
+      "scope": "FreeXPInfoBaseMeta.getEventType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "i18n", 
+      "scope": "FreeXPInfoMeta.getTitle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "DIALOGS", 
+      "scope": "FreeXPInfoMeta.getTitle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "i18n", 
+      "scope": "FreeXPInfoMeta.getSubmitLbl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "DIALOGS", 
+      "scope": "FreeXPInfoMeta.getSubmitLbl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "makeHtmlString", 
+      "scope": "FreeXPInfoMeta.getTextInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "text", 
+      "scope": "FreeXPInfoMeta.getTextInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "msgFormatted", 
+      "scope": "FreeXPInfoMeta.getTextInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "text", 
+      "scope": "FreeXPInfoMeta.getTextInfo"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FreeXPInfoDialogMeta", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "makeHtmlString"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FreeXPInfoDialogMeta", 
+      "target_name": "gui"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IDialogMeta"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FreeXPInfoDialogMeta", 
+      "target_name": "gui.Scaleform.daapi.view.dialogs"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ScopeTemplates"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FreeXPInfoDialogMeta", 
+      "target_name": "gui.Scaleform.framework"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DIALOGS"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FreeXPInfoDialogMeta", 
+      "target_name": "gui.Scaleform.locale.DIALOGS"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "i18n"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FreeXPInfoDialogMeta", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VIEW_ALIAS"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FreeXPInfoDialogMeta", 
+      "target_name": "gui.Scaleform.daapi.settings.views"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "FreeXPInfoDialogMeta.FreeXPInfoBaseMeta", 
+      "target_name": "IDialogMeta"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 28, 
+      "relation_type": "INHERITS", 
+      "source_name": "FreeXPInfoDialogMeta.FreeXPInfoMeta", 
+      "target_name": "FreeXPInfoBaseMeta"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "57bb75723af2fc623c6947908ec3b0d51f9bd8d2", 
+  "size_bytes": 1180, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/dialogs/FreeXPInfoDialogMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IDialogMeta', ctx=Load())"
+      ], 
+      "bases": [
+        "IDialogMeta"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoBaseMeta|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "FreeXPInfoBaseMeta", 
+      "qualified_name": "FreeXPInfoBaseMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoBaseMeta.getTitle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getTitle", 
+      "qualified_name": "FreeXPInfoBaseMeta.getTitle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoBaseMeta.getSubmitLbl|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getSubmitLbl", 
+      "qualified_name": "FreeXPInfoBaseMeta.getSubmitLbl", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoBaseMeta.getTextInfo|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getTextInfo", 
+      "qualified_name": "FreeXPInfoBaseMeta.getTextInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoBaseMeta.getViewScopeType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "getViewScopeType", 
+      "qualified_name": "FreeXPInfoBaseMeta.getViewScopeType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoBaseMeta.getEventType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "getEventType", 
+      "qualified_name": "FreeXPInfoBaseMeta.getEventType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='FreeXPInfoBaseMeta', ctx=Load())"
+      ], 
+      "bases": [
+        "FreeXPInfoBaseMeta"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoMeta|class", 
+      "kind": "class", 
+      "line": 28, 
+      "name": "FreeXPInfoMeta", 
+      "qualified_name": "FreeXPInfoMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoMeta.getTitle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "getTitle", 
+      "qualified_name": "FreeXPInfoMeta.getTitle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoMeta.getSubmitLbl|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "getSubmitLbl", 
+      "qualified_name": "FreeXPInfoMeta.getSubmitLbl", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoMeta.getTextInfo|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "getTextInfo", 
+      "qualified_name": "FreeXPInfoMeta.getTextInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoMeta.getTextInfo.text|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "text", 
+      "qualified_name": "FreeXPInfoMeta.getTextInfo.text", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FreeXPInfoMeta.getTextInfo.msgFormatted|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "msgFormatted", 
+      "qualified_name": "FreeXPInfoMeta.getTextInfo.msgFormatted", 
+      "value_expression": "Call(func=Name(id='makeHtmlString', ctx=Load()), args=[Str(s='html_templates:lobby/dialogs'), Str(s='freeXPInfo'), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

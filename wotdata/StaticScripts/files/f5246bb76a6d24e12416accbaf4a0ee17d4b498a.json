@@ -1,0 +1,886 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "6185bf58fbceae523241f613e4e76ef2d9c8d6e9", 
+  "attribute_accesses": [
+    {
+      "attribute": "platform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.platform", 
+      "line_number": 7, 
+      "scope": "setup"
+    }, 
+    {
+      "attribute": "version_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.version_info", 
+      "line_number": 7, 
+      "scope": "setup"
+    }, 
+    {
+      "attribute": "run", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "build_ext.run", 
+      "line_number": 18, 
+      "scope": "optional_build_ext.run"
+    }, 
+    {
+      "attribute": "build_extension", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "build_ext.build_extension", 
+      "line_number": 24, 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "attribute": "exc_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.exc_info", 
+      "line_number": 28, 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "attribute": "read", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "open().read", 
+      "line_number": 33, 
+      "scope": "setup"
+    }, 
+    {
+      "attribute": "platform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.platform", 
+      "line_number": 45, 
+      "scope": "main"
+    }, 
+    {
+      "attribute": "write", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.stderr.write", 
+      "line_number": 52, 
+      "scope": "main"
+    }, 
+    {
+      "attribute": "stderr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.stderr", 
+      "line_number": 52, 
+      "scope": "main"
+    }
+  ], 
+  "bytecode_size_bytes": 3794, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "optional_build_ext.run", 
+      "target_name": "build_ext.run"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "optional_build_ext.run", 
+      "target_name": "BuildError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "optional_build_ext.build_extension", 
+      "target_name": "build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "optional_build_ext.build_extension", 
+      "target_name": "BuildError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "optional_build_ext.build_extension", 
+      "target_name": "str"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "optional_build_ext.build_extension", 
+      "target_name": "sys.exc_info"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "optional_build_ext.build_extension", 
+      "target_name": "BuildError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setup", 
+      "target_name": "eval"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "setup", 
+      "target_name": "open().read"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "setup", 
+      "target_name": "open"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "name", 
+        "version", 
+        "description", 
+        "long_description", 
+        "author", 
+        "author_email", 
+        "url", 
+        "packages", 
+        "package_dir", 
+        "ext_modules", 
+        "license", 
+        "classifiers", 
+        "cmdclass"
+      ], 
+      "line_number": 34, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "setup", 
+      "target_name": "dict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "include_dirs", 
+        "sources", 
+        "headers"
+      ], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setup", 
+      "target_name": "Extension"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "main", 
+      "target_name": "hasattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 50, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "main", 
+      "target_name": "setup"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "main", 
+      "target_name": "sys.stderr.write"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 54, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "main", 
+      "target_name": "setup"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 58, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "setup", 
+      "target_name": "main"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "setup", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='sys', ctx=Load()), attr='platform', ctx=Load()), ops=[Eq()], comparators=[Str(s='win32')]), Compare(left=Attribute(value=Name(id='sys', ctx=Load()), attr='version_info', ctx=Load()), ops=[Gt()], comparators=[Tuple(elts=[Num(n=2), Num(n=6)], ctx=Load())])])"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 8, 
+      "operator": "Add", 
+      "scope": "setup", 
+      "target": "build_errors", 
+      "value_expression": "Tuple(elts=[Name(id='IOError', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 17, 
+      "scope": "optional_build_ext.run"
+    }, 
+    {
+      "exception_type": "Name(id='DistutilsPlatformError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 19, 
+      "scope": "optional_build_ext.run", 
+      "target": ""
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='BuildError', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 20, 
+      "scope": "optional_build_ext.run"
+    }, 
+    {
+      "handler_count": 2, 
+      "kind": "TRY_EXCEPT", 
+      "line": 23, 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "exception_type": "Name(id='build_errors', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 25, 
+      "scope": "optional_build_ext.build_extension", 
+      "target": "be"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='BuildError', ctx=Load()), args=[Name(id='be', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 26, 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "exception_type": "Name(id='ValueError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 27, 
+      "scope": "optional_build_ext.build_extension", 
+      "target": "ve"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 28, 
+      "scope": "optional_build_ext.build_extension", 
+      "test": "Compare(left=Str(s=\"'path'\"), ops=[In()], comparators=[Call(func=Name(id='str', ctx=Load()), args=[Subscript(value=Call(func=Attribute(value=Name(id='sys', ctx=Load()), attr='exc_info', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=1)), ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='BuildError', ctx=Load()), args=[Name(id='ve', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 29, 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "exception_expression": "", 
+      "kind": "RAISE", 
+      "line": 30, 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 47, 
+      "scope": "main", 
+      "test": "BoolOp(op=Or(), values=[Name(id='is_jython', ctx=Load()), Name(id='is_pypy', ctx=Load())])"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 48, 
+      "scope": "main", 
+      "targets": [
+        "Subscript(value=Name(id='setup_options', ctx=Load()), slice=Index(value=Str(s='ext_modules')), ctx=Del())"
+      ]
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 49, 
+      "scope": "main"
+    }, 
+    {
+      "exception_type": "Name(id='BuildError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 51, 
+      "scope": "main", 
+      "target": "be"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 53, 
+      "scope": "main", 
+      "targets": [
+        "Subscript(value=Name(id='setup_options', ctx=Load()), slice=Index(value=Str(s='ext_modules')), ctx=Del())"
+      ]
+    }, 
+    {
+      "kind": "IF", 
+      "line": 57, 
+      "scope": "setup", 
+      "test": "Compare(left=Name(id='__name__', ctx=Load()), ops=[Eq()], comparators=[Str(s='__main__')])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_g93zrz', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\f5246bb76a6d_setup.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 2862, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 3794, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:33:47 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:33:47 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "setup", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "CCompilerError", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "DistutilsExecError", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "DistutilsPlatformError", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "sys", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "sys", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "IOError", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "build_ext", 
+      "scope": "optional_build_ext.run"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "optional_build_ext.run"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "DistutilsPlatformError", 
+      "scope": "optional_build_ext.run"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "BuildError", 
+      "scope": "optional_build_ext.run"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "build_ext", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "ext", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "build_errors", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "BuildError", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "be", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "ValueError", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "str", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "sys", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "BuildError", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "ve", 
+      "scope": "optional_build_ext.build_extension"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "eval", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "open", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "dict", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "VERSION", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "Extension", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "optional_build_ext", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "sys", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "hasattr", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "sys", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "is_jython", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "is_pypy", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "setup_options", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "setup", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "setup_options", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "BuildError", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "sys", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "be", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "setup_options", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "setup", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "setup_options", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "__name__", 
+      "scope": "setup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "main", 
+      "scope": "setup"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "build_ext"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "setup", 
+      "target_name": "distutils.command.build_ext"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CCompilerError"
+        }, 
+        {
+          "alias": "", 
+          "name": "DistutilsExecError"
+        }, 
+        {
+          "alias": "", 
+          "name": "DistutilsPlatformError"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "setup", 
+      "target_name": "distutils.errors"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "setup", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "setup"
+        }, 
+        {
+          "alias": "", 
+          "name": "Extension"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "setup", 
+      "target_name": "setuptools"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "setup.BuildError", 
+      "target_name": "Exception"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "setup.optional_build_ext", 
+      "target_name": "build_ext"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f654625c48610eab92a1883ea8dc9754e5643baa", 
+  "size_bytes": 2862, 
+  "source_path": "scripts/common/site-packages/cbor-1.0.0/setup.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "build_errors|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "build_errors", 
+      "qualified_name": "build_errors", 
+      "value_expression": "Tuple(elts=[Name(id='CCompilerError', ctx=Load()), Name(id='DistutilsExecError', ctx=Load()), Name(id='DistutilsPlatformError', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Exception', ctx=Load())"
+      ], 
+      "bases": [
+        "Exception"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BuildError|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "BuildError", 
+      "qualified_name": "BuildError", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='build_ext', ctx=Load())"
+      ], 
+      "bases": [
+        "build_ext"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "optional_build_ext|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "optional_build_ext", 
+      "qualified_name": "optional_build_ext", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "optional_build_ext.run|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "run", 
+      "qualified_name": "optional_build_ext.run", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ext"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "optional_build_ext.build_extension|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "build_extension", 
+      "qualified_name": "optional_build_ext.build_extension", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VERSION|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "VERSION", 
+      "qualified_name": "VERSION", 
+      "value_expression": "Call(func=Name(id='eval', ctx=Load()), args=[Call(func=Attribute(value=Call(func=Name(id='open', ctx=Load()), args=[Str(s='cbor/VERSION.py'), Str(s='rb')], keywords=[], starargs=None, kwargs=None), attr='read', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setup_options|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "setup_options", 
+      "qualified_name": "setup_options", 
+      "value_expression": "Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='cbor')), keyword(arg='version', value=Name(id='VERSION', ctx=Load())), keyword(arg='description', value=Str(s='RFC 7049 - Concise Binary Object Representation')), keyword(arg='long_description', value=Str(s=\"\\nAn implementation of RFC 7049 - Concise Binary Object Representation (CBOR).\\n\\nCBOR is comparable to JSON, has a superset of JSON's ability, but serializes to a binary format which is smaller and faster to generate and parse.\\n\\nThe two primary functions are cbor.loads() and cbor.dumps().\\n\\nThis library includes a C implementation which runs 3-5 times faster than the Python standard library's C-accelerated implementanion of JSON. This is also includes a 100% Python implementation.\\n\")), keyword(arg='author', value=Str(s='Brian Olson')), keyword(arg='author_email', value=Str(s='bolson@bolson.org')), keyword(arg='url', value=Str(s='https://bitbucket.org/bodhisnarkva/cbor')), keyword(arg='packages', value=List(elts=[Str(s='cbor')], ctx=Load())), keyword(arg='package_dir', value=Dict(keys=[Str(s='cbor')], values=[Str(s='cbor')])), keyword(arg='ext_modules', value=List(elts=[Call(func=Name(id='Extension', ctx=Load()), args=[Str(s='cbor._cbor')], keywords=[keyword(arg='include_dirs', value=List(elts=[Str(s='c/')], ctx=Load())), keyword(arg='sources', value=List(elts=[Str(s='c/cbormodule.c')], ctx=Load())), keyword(arg='headers', value=List(elts=[Str(s='c/cbor.h')], ctx=Load()))], starargs=None, kwargs=None)], ctx=Load())), keyword(arg='license', value=Str(s='Apache')), keyword(arg='", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "main|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 44, 
+      "name": "main", 
+      "qualified_name": "main", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "main.is_jython|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "is_jython", 
+      "qualified_name": "main.is_jython", 
+      "value_expression": "Compare(left=Str(s='java'), ops=[In()], comparators=[Attribute(value=Name(id='sys', ctx=Load()), attr='platform', ctx=Load())])", 
+      "value_node_type": "Compare", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "main.is_pypy|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "is_pypy", 
+      "qualified_name": "main.is_pypy", 
+      "value_expression": "Call(func=Name(id='hasattr', ctx=Load()), args=[Name(id='sys', ctx=Load()), Str(s='pypy_translation_info')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

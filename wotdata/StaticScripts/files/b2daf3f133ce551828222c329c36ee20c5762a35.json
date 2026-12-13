@@ -1,0 +1,781 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "90afdce832698f08359cef496f7810d7f02091c1", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "packer"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 13, 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "attribute": "cid", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.cid", 
+      "line_number": 14, 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "attribute": "channel", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.channel", 
+      "line_number": 15, 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "attribute": "status", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.status", 
+      "line_number": 16, 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "attribute": "fromString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SubscriptionServerStatus.fromString", 
+      "line_number": 16, 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "attribute": "seqid", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.seqid", 
+      "line_number": 17, 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "attribute": "data", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.data", 
+      "line_number": 18, 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "attribute": "channel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.channel", 
+      "line_number": 22, 
+      "scope": "ServiceMessage.isStatusReceived"
+    }, 
+    {
+      "attribute": "status", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.status", 
+      "line_number": 22, 
+      "scope": "ServiceMessage.isStatusReceived"
+    }, 
+    {
+      "attribute": "cid", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.cid", 
+      "line_number": 26, 
+      "scope": "ServiceMessage.isMessageReceived"
+    }, 
+    {
+      "attribute": "data", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.data", 
+      "line_number": 26, 
+      "scope": "ServiceMessage.isMessageReceived"
+    }, 
+    {
+      "attribute": "isStatusReceived", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.isStatusReceived", 
+      "line_number": 30, 
+      "scope": "ServiceMessage.isValid"
+    }, 
+    {
+      "attribute": "isMessageReceived", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.isMessageReceived", 
+      "line_number": 30, 
+      "scope": "ServiceMessage.isValid"
+    }, 
+    {
+      "attribute": "dumps", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cbor.dumps", 
+      "line_number": 34, 
+      "scope": "packCommand"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "command.value", 
+      "line_number": 35, 
+      "scope": "packCommand"
+    }, 
+    {
+      "attribute": "loads", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cbor.loads", 
+      "line_number": 40, 
+      "scope": "unpackMessage"
+    }
+  ], 
+  "bytecode_size_bytes": 2262, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ServiceMessage.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ServiceMessage.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ServiceMessage.__init__", 
+      "target_name": "SubscriptionServerStatus.fromString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "packCommand", 
+      "target_name": "cbor.dumps"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unpackMessage", 
+      "target_name": "cbor.loads"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "unpackMessage", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "unpackMessage", 
+      "target_name": "ServiceMessage"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "packer", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 14, 
+      "scope": "ServiceMessage.__init__", 
+      "target": "self.cid", 
+      "value_expression": "Name(id='cid', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 15, 
+      "scope": "ServiceMessage.__init__", 
+      "target": "self.channel", 
+      "value_expression": "Name(id='channel', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "ServiceMessage.__init__", 
+      "target": "self.status", 
+      "value_expression": "Call(func=Attribute(value=Name(id='SubscriptionServerStatus', ctx=Load()), attr='fromString', ctx=Load()), args=[Name(id='status', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "ServiceMessage.__init__", 
+      "target": "self.seqid", 
+      "value_expression": "Name(id='seqid', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "ServiceMessage.__init__", 
+      "target": "self.data", 
+      "value_expression": "Name(id='data', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "ServiceMessage.isStatusReceived", 
+      "value_expression": "BoolOp(op=And(), values=[Attribute(value=Name(id='self', ctx=Load()), attr='channel', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='status', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "ServiceMessage.isMessageReceived", 
+      "value_expression": "BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='cid', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='data', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "ServiceMessage.isValid", 
+      "value_expression": "BoolOp(op=Or(), values=[Attribute(value=Name(id='self', ctx=Load()), attr='isStatusReceived', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='isMessageReceived', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 36, 
+      "scope": "packCommand", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 41, 
+      "scope": "unpackMessage", 
+      "test": "UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='raw', ctx=Load()), Name(id='dict', ctx=Load())], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 43, 
+      "scope": "unpackMessage", 
+      "value_expression": "Call(func=Name(id='ServiceMessage', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=Name(id='raw', ctx=Load()))"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_sngqvi', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\b2daf3f133ce_packer.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1346, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2262, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:34:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:34:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "packer", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "packer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ServiceMessage", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "cid", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "channel", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "SubscriptionServerStatus", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "status", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "seqid", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "data", 
+      "scope": "ServiceMessage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "ServiceMessage.isStatusReceived"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "ServiceMessage.isStatusReceived"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "ServiceMessage.isMessageReceived"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "None", 
+      "scope": "ServiceMessage.isMessageReceived"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "ServiceMessage.isMessageReceived"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "None", 
+      "scope": "ServiceMessage.isMessageReceived"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "ServiceMessage.isValid"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "ServiceMessage.isValid"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "cbor", 
+      "scope": "packCommand"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "channel", 
+      "scope": "packCommand"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "command", 
+      "scope": "packCommand"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "result", 
+      "scope": "packCommand"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "cbor", 
+      "scope": "unpackMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "payload", 
+      "scope": "unpackMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "isinstance", 
+      "scope": "unpackMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "raw", 
+      "scope": "unpackMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "dict", 
+      "scope": "unpackMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "ServiceMessage", 
+      "scope": "unpackMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "raw", 
+      "scope": "unpackMessage"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "packer", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "packer", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "packer", 
+      "target_name": "cbor"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SubscriptionServerStatus"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "packer", 
+      "target_name": "gui.game_control.reactive_comm.constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SubscriptionCommand"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "packer", 
+      "target_name": "gui.game_control.reactive_comm.constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "packer.ServiceMessage", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d478b30fa43a28fbebe4dbed9a4659f702a0bb04", 
+  "size_bytes": 1346, 
+  "source_path": "scripts/client/gui/game_control/reactive_comm/packer.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ServiceMessage|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "ServiceMessage", 
+      "qualified_name": "ServiceMessage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ServiceMessage.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__slots__", 
+      "qualified_name": "ServiceMessage.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='cid'), Str(s='channel'), Str(s='status'), Str(s='seqid'), Str(s='data')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cid", 
+        "channel", 
+        "status", 
+        "seqid", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Str(s='')", 
+        "Str(s='')", 
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ServiceMessage.__init__|method", 
+      "kind": "method", 
+      "kwarg": "_", 
+      "line": 12, 
+      "name": "__init__", 
+      "qualified_name": "ServiceMessage.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ServiceMessage.isStatusReceived|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "isStatusReceived", 
+      "qualified_name": "ServiceMessage.isStatusReceived", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ServiceMessage.isMessageReceived|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "isMessageReceived", 
+      "qualified_name": "ServiceMessage.isMessageReceived", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ServiceMessage.isValid|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "isValid", 
+      "qualified_name": "ServiceMessage.isValid", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "channel", 
+        "command"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packCommand|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "packCommand", 
+      "qualified_name": "packCommand", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packCommand.result|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "result", 
+      "qualified_name": "packCommand.result", 
+      "value_expression": "Call(func=Attribute(value=Name(id='cbor', ctx=Load()), attr='dumps', ctx=Load()), args=[Dict(keys=[Str(s='channel'), Str(s='cmd')], values=[Name(id='channel', ctx=Load()), Attribute(value=Name(id='command', ctx=Load()), attr='value', ctx=Load())])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "payload"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unpackMessage|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "unpackMessage", 
+      "qualified_name": "unpackMessage", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unpackMessage.raw|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "raw", 
+      "qualified_name": "unpackMessage.raw", 
+      "value_expression": "Call(func=Attribute(value=Name(id='cbor', ctx=Load()), attr='loads', ctx=Load()), args=[Name(id='payload', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unpackMessage.raw|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "raw", 
+      "qualified_name": "unpackMessage.raw", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

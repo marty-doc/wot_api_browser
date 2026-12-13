@@ -1,0 +1,497 @@
+{
+  "analyzed_source_sha1": "832b49e8990c4330c5a93d4a8addf35aefff57fa", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 9, 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "attribute": "_fps", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._fps", 
+      "line_number": 10, 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "attribute": "_ping", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._ping", 
+      "line_number": 11, 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "attribute": "_isLaggingNow", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isLaggingNow", 
+      "line_number": 12, 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 16, 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "attribute": "_isLaggingNow", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isLaggingNow", 
+      "line_number": 19, 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "attribute": "as_updatePingFPSLagInfoS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.as_updatePingFPSLagInfoS", 
+      "line_number": 20, 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "attribute": "as_updatePingFPSInfoS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.as_updatePingFPSInfoS", 
+      "line_number": 22, 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "attribute": "_ping", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._ping", 
+      "line_number": 23, 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "attribute": "_fps", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._fps", 
+      "line_number": 23, 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "attribute": "_isLaggingNow", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isLaggingNow", 
+      "line_number": 23, 
+      "scope": "DebugPanel.updateDebugInfo"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DebugPanel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DebugPanel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DebugPanel.updateDebugInfo", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "DebugPanel.updateDebugInfo", 
+      "target_name": "str"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "DebugPanel.updateDebugInfo", 
+      "target_name": "self.as_updatePingFPSLagInfoS"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DebugPanel.updateDebugInfo", 
+      "target_name": "self.as_updatePingFPSInfoS"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "DebugPanel.__init__", 
+      "target": "self._fps", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "DebugPanel.__init__", 
+      "target": "self._ping", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "DebugPanel.__init__", 
+      "target": "self._isLaggingNow", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "DebugPanel.updateDebugInfo", 
+      "test": "Compare(left=Name(id='fpsReplay', ctx=Load()), ops=[Gt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "DebugPanel.updateDebugInfo", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='_isLaggingNow', ctx=Load()), ops=[NotEq()], comparators=[Name(id='isLaggingNow', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "debug_panel", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "super", 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "DebugPanel", 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "False", 
+      "scope": "DebugPanel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "fpsReplay", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "fpsReplay", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "fps", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "str", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "fps", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "isLaggingNow", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "ping", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "fps", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "isLaggingNow", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "ping", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "fps", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "ping", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "fps", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "isLaggingNow", 
+      "scope": "DebugPanel.updateDebugInfo"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "debug_panel", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DebugPanelMeta"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "debug_panel", 
+      "target_name": "gui.Scaleform.daapi.view.meta.DebugPanelMeta"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IDebugPanel"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "debug_panel", 
+      "target_name": "gui.battle_control.controllers.debug_ctrl"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "debug_panel.DebugPanel", 
+      "target_name": "DebugPanelMeta"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "debug_panel.DebugPanel", 
+      "target_name": "IDebugPanel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "832b49e8990c4330c5a93d4a8addf35aefff57fa", 
+  "size_bytes": 926, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/shared/debug_panel.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='DebugPanelMeta', ctx=Load())", 
+        "Name(id='IDebugPanel', ctx=Load())"
+      ], 
+      "bases": [
+        "DebugPanelMeta", 
+        "IDebugPanel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DebugPanel|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "DebugPanel", 
+      "qualified_name": "DebugPanel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DebugPanel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "DebugPanel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ping", 
+        "fps", 
+        "isLaggingNow", 
+        "fpsReplay"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DebugPanel.updateDebugInfo|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "updateDebugInfo", 
+      "qualified_name": "DebugPanel.updateDebugInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DebugPanel.updateDebugInfo.fps|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "fps", 
+      "qualified_name": "DebugPanel.updateDebugInfo.fps", 
+      "value_expression": "Call(func=Attribute(value=Str(s='{0}({1})'), attr='format', ctx=Load()), args=[Name(id='fpsReplay', ctx=Load()), Name(id='fps', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DebugPanel.updateDebugInfo.fps|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "fps", 
+      "qualified_name": "DebugPanel.updateDebugInfo.fps", 
+      "value_expression": "Call(func=Name(id='str', ctx=Load()), args=[Name(id='fps', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

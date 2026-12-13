@@ -1,0 +1,641 @@
+{
+  "analyzed_source_sha1": "25aae3ddd6ba49fb4b0db13df31d5cde30004a1c", 
+  "attribute_accesses": [
+    {
+      "attribute": "editwin", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.editwin", 
+      "line_number": 10, 
+      "scope": "ZoomHeight.__init__"
+    }, 
+    {
+      "attribute": "top", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.editwin.top", 
+      "line_number": 13, 
+      "scope": "ZoomHeight.zoom_height_event"
+    }, 
+    {
+      "attribute": "editwin", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.editwin", 
+      "line_number": 13, 
+      "scope": "ZoomHeight.zoom_height_event"
+    }, 
+    {
+      "attribute": "wm_geometry", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "top.wm_geometry", 
+      "line_number": 18, 
+      "scope": "zoom_height"
+    }, 
+    {
+      "attribute": "match", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "re.match", 
+      "line_number": 19, 
+      "scope": "zoom_height"
+    }, 
+    {
+      "attribute": "bell", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "top.bell", 
+      "line_number": 21, 
+      "scope": "zoom_height"
+    }, 
+    {
+      "attribute": "groups", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "m.groups", 
+      "line_number": 23, 
+      "scope": "zoom_height"
+    }, 
+    {
+      "attribute": "winfo_screenheight", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "top.winfo_screenheight", 
+      "line_number": 24, 
+      "scope": "zoom_height"
+    }, 
+    {
+      "attribute": "platform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.platform", 
+      "line_number": 25, 
+      "scope": "zoom_height"
+    }, 
+    {
+      "attribute": "isAquaTk", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "macosxSupport.isAquaTk", 
+      "line_number": 28, 
+      "scope": "zoom_height"
+    }, 
+    {
+      "attribute": "wm_geometry", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "top.wm_geometry", 
+      "line_number": 41, 
+      "scope": "zoom_height"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ZoomHeight.zoom_height_event", 
+      "target_name": "zoom_height"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "zoom_height", 
+      "target_name": "top.wm_geometry"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "zoom_height", 
+      "target_name": "re.match"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "zoom_height", 
+      "target_name": "top.bell"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "zoom_height", 
+      "target_name": "map"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "zoom_height", 
+      "target_name": "m.groups"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "zoom_height", 
+      "target_name": "top.winfo_screenheight"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "zoom_height", 
+      "target_name": "macosxSupport.isAquaTk"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "zoom_height", 
+      "target_name": "top.wm_geometry"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "ZoomHeight.__init__", 
+      "target": "self.editwin", 
+      "value_expression": "Name(id='editwin', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "zoom_height", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='m', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "zoom_height", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "zoom_height", 
+      "test": "Compare(left=Attribute(value=Name(id='sys', ctx=Load()), attr='platform', ctx=Load()), ops=[Eq()], comparators=[Str(s='win32')])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 28, 
+      "scope": "zoom_height", 
+      "test": "Call(func=Attribute(value=Name(id='macosxSupport', ctx=Load()), attr='isAquaTk', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 34, 
+      "scope": "zoom_height", 
+      "test": "Compare(left=Name(id='height', ctx=Load()), ops=[GtE()], comparators=[Name(id='newheight', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ZoomHeight", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "ZoomHeight.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "editwin", 
+      "scope": "ZoomHeight.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "ZoomHeight.zoom_height_event"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "zoom_height", 
+      "scope": "ZoomHeight.zoom_height_event"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "top", 
+      "scope": "ZoomHeight.zoom_height_event"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "top", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "re", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "geom", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "m", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "top", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "map", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "int", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "m", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "top", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "sys", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "newheight", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "macosxSupport", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "newheight", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "newy", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "newheight", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "height", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "newheight", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "width", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "newheight", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "x", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "newy", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "top", 
+      "scope": "zoom_height"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "newgeom", 
+      "scope": "zoom_height"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ZoomHeight", 
+      "target_name": "re"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ZoomHeight", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "macosxSupport"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ZoomHeight", 
+      "target_name": "idlelib"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "25aae3ddd6ba49fb4b0db13df31d5cde30004a1c", 
+  "size_bytes": 1075, 
+  "source_path": "scripts/common/Lib/idlelib/ZoomHeight.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ZoomHeight|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "ZoomHeight", 
+      "qualified_name": "ZoomHeight", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ZoomHeight.menudefs|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "menudefs", 
+      "qualified_name": "ZoomHeight.menudefs", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='windows'), List(elts=[Tuple(elts=[Str(s='_Zoom Height'), Str(s='<<zoom-height>>')], ctx=Load())], ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "editwin"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ZoomHeight.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "ZoomHeight.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "event"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ZoomHeight.zoom_height_event|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "zoom_height_event", 
+      "qualified_name": "ZoomHeight.zoom_height_event", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ZoomHeight.zoom_height_event.top|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "top", 
+      "qualified_name": "ZoomHeight.zoom_height_event.top", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='editwin', ctx=Load()), attr='top', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "top"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "zoom_height", 
+      "qualified_name": "zoom_height", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.geom|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "geom", 
+      "qualified_name": "zoom_height.geom", 
+      "value_expression": "Call(func=Attribute(value=Name(id='top', ctx=Load()), attr='wm_geometry', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.m|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "m", 
+      "qualified_name": "zoom_height.m", 
+      "value_expression": "Call(func=Attribute(value=Name(id='re', ctx=Load()), attr='match', ctx=Load()), args=[Str(s='(\\\\d+)x(\\\\d+)\\\\+(-?\\\\d+)\\\\+(-?\\\\d+)'), Name(id='geom', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.newheight|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "newheight", 
+      "qualified_name": "zoom_height.newheight", 
+      "value_expression": "Call(func=Attribute(value=Name(id='top', ctx=Load()), attr='winfo_screenheight', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.newy|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "newy", 
+      "qualified_name": "zoom_height.newy", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.newheight|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "newheight", 
+      "qualified_name": "zoom_height.newheight", 
+      "value_expression": "BinOp(left=Name(id='newheight', ctx=Load()), op=Sub(), right=Num(n=72))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.newy|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "newy", 
+      "qualified_name": "zoom_height.newy", 
+      "value_expression": "Num(n=22)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.newheight|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "newheight", 
+      "qualified_name": "zoom_height.newheight", 
+      "value_expression": "BinOp(left=BinOp(left=Name(id='newheight', ctx=Load()), op=Sub(), right=Name(id='newy', ctx=Load())), op=Sub(), right=Num(n=88))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.newy|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "newy", 
+      "qualified_name": "zoom_height.newy", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.newheight|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "newheight", 
+      "qualified_name": "zoom_height.newheight", 
+      "value_expression": "BinOp(left=Name(id='newheight', ctx=Load()), op=Sub(), right=Num(n=88))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.newgeom|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "newgeom", 
+      "qualified_name": "zoom_height.newgeom", 
+      "value_expression": "Str(s='')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zoom_height.newgeom|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "newgeom", 
+      "qualified_name": "zoom_height.newgeom", 
+      "value_expression": "BinOp(left=Str(s='%dx%d+%d+%d'), op=Mod(), right=Tuple(elts=[Name(id='width', ctx=Load()), Name(id='newheight', ctx=Load()), Name(id='x', ctx=Load()), Name(id='newy', ctx=Load())], ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

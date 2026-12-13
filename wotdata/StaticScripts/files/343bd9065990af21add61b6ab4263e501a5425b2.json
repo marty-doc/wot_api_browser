@@ -1,0 +1,352 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "b482e2e13657ab043dac77e22db8701be67bfb9b", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 5, 
+      "scope": "configs"
+    }, 
+    {
+      "attribute": "version", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.version", 
+      "line_number": 12, 
+      "scope": "BasePDCConfig.__init__"
+    }, 
+    {
+      "attribute": "cacheFilePath", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.cacheFilePath", 
+      "line_number": 15, 
+      "scope": "BasePDCConfig.__init__"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 18, 
+      "scope": "BasePDCConfig.__repr__"
+    }, 
+    {
+      "attribute": "__name__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__class__.__name__", 
+      "line_number": 18, 
+      "scope": "BasePDCConfig.__repr__"
+    }, 
+    {
+      "attribute": "__class__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__class__", 
+      "line_number": 18, 
+      "scope": "BasePDCConfig.__repr__"
+    }, 
+    {
+      "attribute": "version", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.version", 
+      "line_number": 18, 
+      "scope": "BasePDCConfig.__repr__"
+    }, 
+    {
+      "attribute": "cacheFilePath", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.cacheFilePath", 
+      "line_number": 18, 
+      "scope": "BasePDCConfig.__repr__"
+    }
+  ], 
+  "bytecode_size_bytes": 1222, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BasePDCConfig.__init__", 
+      "target_name": "SoftException"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "BasePDCConfig.__repr__", 
+      "target_name": "format"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "configs", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "BasePDCConfig.__init__", 
+      "target": "self.version", 
+      "value_expression": "Name(id='version', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "BasePDCConfig.__init__", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='cacheFilePath', ctx=Load()))"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='SoftException', ctx=Load()), args=[Str(s='Cache file path cannot be empty.')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 14, 
+      "scope": "BasePDCConfig.__init__"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 15, 
+      "scope": "BasePDCConfig.__init__", 
+      "target": "self.cacheFilePath", 
+      "value_expression": "Name(id='cacheFilePath', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "BasePDCConfig.__repr__", 
+      "value_expression": "Call(func=Attribute(value=Str(s='<{}>(version={}, cacheFilePath={})'), attr='format', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__class__', ctx=Load()), attr='__name__', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='version', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='cacheFilePath', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_zykgvm', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\343bd9065990_configs.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 714, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1222, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:32:36 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:32:36 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "configs", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "typing", 
+      "scope": "configs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "BasePDCConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "version", 
+      "scope": "BasePDCConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "cacheFilePath", 
+      "scope": "BasePDCConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "SoftException", 
+      "scope": "BasePDCConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "BasePDCConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "cacheFilePath", 
+      "scope": "BasePDCConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "BasePDCConfig.__repr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "BasePDCConfig.__repr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "BasePDCConfig.__repr__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "configs", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "configs", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SoftException"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "configs", 
+      "target_name": "soft_exception"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TPDCVersion"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "configs", 
+      "target_name": "persistent_data_cache_common.types"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "configs.BasePDCConfig", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5301a8e5578cf981e83bd3362da036bab5c2a645", 
+  "size_bytes": 714, 
+  "source_path": "scripts/common/persistent_data_cache_common/configs.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePDCConfig|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "BasePDCConfig", 
+      "qualified_name": "BasePDCConfig", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePDCConfig.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__slots__", 
+      "qualified_name": "BasePDCConfig.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='version'), Str(s='cacheFilePath')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "version", 
+        "cacheFilePath"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePDCConfig.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "__init__", 
+      "qualified_name": "BasePDCConfig.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePDCConfig.__repr__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "__repr__", 
+      "qualified_name": "BasePDCConfig.__repr__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

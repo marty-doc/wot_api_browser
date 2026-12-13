@@ -1,0 +1,447 @@
+{
+  "analyzed_source_sha1": "360904975daada15ef4a4b9384de01d1aa8b2331", 
+  "attribute_accesses": [
+    {
+      "attribute": "spaceID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().spaceID", 
+      "line_number": 18, 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 18, 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "attribute": "query", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.query", 
+      "line_number": 19, 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "attribute": "GameObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.GameObject", 
+      "line_number": 19, 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "attribute": "TransformComponent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.TransformComponent", 
+      "line_number": 19, 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "attribute": "capturablePointName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "baseComponent.capturablePointName", 
+      "line_number": 21, 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "attribute": "worldTransform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "transform.worldTransform", 
+      "line_number": 22, 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "attribute": "translation", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "newMatrix.translation", 
+      "line_number": 23, 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "attribute": "worldPosition", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "transform.worldPosition", 
+      "line_number": 23, 
+      "scope": "getCapturablePointTransform"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getCapturablePointTransform", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "getCapturablePointTransform", 
+      "target_name": "CGF.query"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getCapturablePointTransform", 
+      "target_name": "Matrix"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getCapturablePointTransform", 
+      "target_name": "Vector3"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getCapturablePointTransform", 
+      "target_name": "Matrix"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "capturable_point", 
+      "test": "Name(id='IS_EDITOR', ctx=Load())"
+    }, 
+    {
+      "iterator": "Name(id='query', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 20, 
+      "scope": "getCapturablePointTransform", 
+      "target": "Tuple(elts=[Name(id='_', ctx=Store()), Name(id='baseComponent', ctx=Store()), Name(id='transform', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "getCapturablePointTransform", 
+      "test": "Compare(left=Name(id='name', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='baseComponent', ctx=Load()), attr='capturablePointName', ctx=Load())])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 23, 
+      "scope": "getCapturablePointTransform", 
+      "target": "newMatrix.translation", 
+      "value_expression": "BinOp(left=Attribute(value=Name(id='transform', ctx=Load()), attr='worldPosition', ctx=Load()), op=Add(), right=Call(func=Name(id='Vector3', ctx=Load()), args=[Num(n=0), Name(id='Y_MARKER_OFFSET', ctx=Load()), Num(n=0)], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "getCapturablePointTransform", 
+      "value_expression": "Name(id='newMatrix', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "getCapturablePointTransform", 
+      "value_expression": "Call(func=Name(id='Matrix', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "capturable_point", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "IS_EDITOR", 
+      "scope": "capturable_point"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "BigWorld", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "CGF", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "spaceID", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "CGF", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "GrinchCapturablePointComponent", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "CGF", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "query", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "name", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "baseComponent", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "Matrix", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "transform", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "newMatrix", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "transform", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "Vector3", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "Y_MARKER_OFFSET", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "newMatrix", 
+      "scope": "getCapturablePointTransform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "Matrix", 
+      "scope": "getCapturablePointTransform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "capturable_point", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "capturable_point", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "capturable_point", 
+      "target_name": "CGF"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Vector3"
+        }, 
+        {
+          "alias": "", 
+          "name": "Matrix"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "capturable_point", 
+      "target_name": "Math"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IS_EDITOR"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "capturable_point", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "capturable_point.GrinchCapturablePointComponent", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GrinchCapturablePointComponent"
+        }
+      ], 
+      "line_number": 14, 
+      "relation_type": "IMPORTS", 
+      "source_name": "capturable_point", 
+      "target_name": "GrinchCapturablePointComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "360904975daada15ef4a4b9384de01d1aa8b2331", 
+  "size_bytes": 898, 
+  "source_path": "scripts/client/grinch/cgf/capturable_point.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchCapturablePointComponent|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "GrinchCapturablePointComponent", 
+      "qualified_name": "GrinchCapturablePointComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Y_MARKER_OFFSET|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "Y_MARKER_OFFSET", 
+      "qualified_name": "Y_MARKER_OFFSET", 
+      "value_expression": "Num(n=40)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCapturablePointTransform|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getCapturablePointTransform", 
+      "qualified_name": "getCapturablePointTransform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCapturablePointTransform.spaceID|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "spaceID", 
+      "qualified_name": "getCapturablePointTransform.spaceID", 
+      "value_expression": "Attribute(value=Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='player', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='spaceID', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCapturablePointTransform.query|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "query", 
+      "qualified_name": "getCapturablePointTransform.query", 
+      "value_expression": "Call(func=Attribute(value=Name(id='CGF', ctx=Load()), attr='query', ctx=Load()), args=[Name(id='spaceID', ctx=Load()), Attribute(value=Name(id='CGF', ctx=Load()), attr='GameObject', ctx=Load()), Name(id='GrinchCapturablePointComponent', ctx=Load()), Attribute(value=Name(id='CGF', ctx=Load()), attr='TransformComponent', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCapturablePointTransform.newMatrix|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "newMatrix", 
+      "qualified_name": "getCapturablePointTransform.newMatrix", 
+      "value_expression": "Call(func=Name(id='Matrix', ctx=Load()), args=[Attribute(value=Name(id='transform', ctx=Load()), attr='worldTransform', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "7a837e0310dae2af2f3d47413881e45a95f707ac", 
+  "attribute_accesses": [
+    {
+      "attribute": "wg_precacheScaleformResource", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.wg_precacheScaleformResource", 
+      "line_number": 11, 
+      "scope": "add"
+    }, 
+    {
+      "attribute": "wg_eraseScaleformResFromCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.wg_eraseScaleformResFromCache", 
+      "line_number": 22, 
+      "scope": "clear"
+    }
+  ], 
+  "bytecode_size_bytes": 1469, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "add", 
+      "target_name": "BigWorld.wg_precacheScaleformResource"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "add", 
+      "target_name": "LOG_DEBUG"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "add", 
+      "target_name": "LOG_ERROR"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "clear", 
+      "target_name": "BigWorld.wg_eraseScaleformResFromCache"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "clear", 
+      "target_name": "LOG_DEBUG"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "clear", 
+      "target_name": "LOG_ERROR"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "fo_precache", 
+      "test": "Name(id='_IS_ENABLED', ctx=Load())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 10, 
+      "scope": "add"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "add", 
+      "test": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "exception_type": "Name(id='AttributeError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 14, 
+      "scope": "add", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "add", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 21, 
+      "scope": "clear"
+    }, 
+    {
+      "exception_type": "Name(id='AttributeError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 24, 
+      "scope": "clear", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "add", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_f9r8nf', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\9073d0caffae_fo_precache.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1019, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1469, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:13:43 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:13:43 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "fo_precache", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "True", 
+      "scope": "fo_precache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "_IS_ENABLED", 
+      "scope": "fo_precache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "True", 
+      "scope": "add"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "BigWorld", 
+      "scope": "add"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "path", 
+      "scope": "add"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "forced", 
+      "scope": "add"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "result", 
+      "scope": "add"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "LOG_DEBUG", 
+      "scope": "add"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "path", 
+      "scope": "add"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "AttributeError", 
+      "scope": "add"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "LOG_ERROR", 
+      "scope": "add"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "result", 
+      "scope": "add"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "BigWorld", 
+      "scope": "clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "path", 
+      "scope": "clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "LOG_DEBUG", 
+      "scope": "clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "path", 
+      "scope": "clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "AttributeError", 
+      "scope": "clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "LOG_ERROR", 
+      "scope": "clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "True", 
+      "scope": "add"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fo_precache", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fo_precache", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_ERROR"
+        }, 
+        {
+          "alias": "", 
+          "name": "LOG_DEBUG"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fo_precache", 
+      "target_name": "debug_utils"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c20ef17dd8f6cb640f77afb2d4167ded98190df7", 
+  "size_bytes": 1019, 
+  "source_path": "scripts/client/gui/shared/fo_precache.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_IS_ENABLED|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "_IS_ENABLED", 
+      "qualified_name": "_IS_ENABLED", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "path", 
+        "forced"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "add|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "add", 
+      "qualified_name": "add", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "add.result|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "result", 
+      "qualified_name": "add.result", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "add.result|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "result", 
+      "qualified_name": "add.result", 
+      "value_expression": "Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='wg_precacheScaleformResource', ctx=Load()), args=[Name(id='path', ctx=Load()), Name(id='forced', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "path"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "clear|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "clear", 
+      "qualified_name": "clear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "path", 
+        "forced"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "add|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "add", 
+      "qualified_name": "add", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "path"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "clear|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "clear", 
+      "qualified_name": "clear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

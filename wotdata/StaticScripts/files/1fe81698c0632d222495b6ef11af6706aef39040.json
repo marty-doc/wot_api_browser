@@ -1,0 +1,550 @@
+{
+  "analyzed_source_sha1": "d86d1e6629a367da20671b53346f28d636191f1f", 
+  "attribute_accesses": [
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 15, 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "attribute": "getPrimeTimeStatus", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "brController.getPrimeTimeStatus", 
+      "line_number": 16, 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "attribute": "isOnlyForBattleRoyaleBattles", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_currentVehicle.isOnlyForBattleRoyaleBattles", 
+      "line_number": 17, 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "attribute": "AVAILABLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PrimeTimeStatus.AVAILABLE", 
+      "line_number": 17, 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "attribute": "MODE_NOT_AVAILABLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PRE_QUEUE_RESTRICTION.MODE_NOT_AVAILABLE", 
+      "line_number": 18, 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "attribute": "_validate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._validate", 
+      "line_number": 19, 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "attribute": "_createStateValidator", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._createStateValidator", 
+      "line_number": 25, 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleValidator._validate", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleValidator._validate", 
+      "target_name": "brController.getPrimeTimeStatus"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleValidator._validate", 
+      "target_name": "g_currentVehicle.isOnlyForBattleRoyaleBattles"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleValidator._validate", 
+      "target_name": "ValidationResult"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleValidator._validate", 
+      "target_name": "super()._validate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleValidator._validate", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleActionsValidator._createStateValidator", 
+      "target_name": "super()._createStateValidator"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleActionsValidator._createStateValidator", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleActionsValidator._createStateValidator", 
+      "target_name": "ActionsValidatorComposite"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleActionsValidator._createStateValidator", 
+      "target_name": "BattleRoyaleValidator"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "BattleRoyaleValidator._validate", 
+      "test": "BoolOp(op=And(), values=[Call(func=Attribute(value=Name(id='g_currentVehicle', ctx=Load()), attr='isOnlyForBattleRoyaleBattles', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Compare(left=Name(id='status', ctx=Load()), ops=[NotEq()], comparators=[Attribute(value=Name(id='PrimeTimeStatus', ctx=Load()), attr='AVAILABLE', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "BattleRoyaleValidator._validate", 
+      "value_expression": "Call(func=Name(id='ValidationResult', ctx=Load()), args=[Name(id='False', ctx=Load()), Attribute(value=Name(id='PRE_QUEUE_RESTRICTION', ctx=Load()), attr='MODE_NOT_AVAILABLE', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "BattleRoyaleValidator._validate", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='BattleRoyaleValidator', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_validate', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator", 
+      "value_expression": "Call(func=Name(id='ActionsValidatorComposite', ctx=Load()), args=[Name(id='entity', ctx=Load()), List(elts=[Name(id='baseValidator', ctx=Load()), Call(func=Name(id='BattleRoyaleValidator', ctx=Load()), args=[Name(id='entity', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "actions_validator", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "dependency", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "IBattleRoyaleController", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "brController", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "g_currentVehicle", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "status", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "PrimeTimeStatus", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "ValidationResult", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "False", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "PRE_QUEUE_RESTRICTION", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "super", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "BattleRoyaleValidator", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "BattleRoyaleValidator._validate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "super", 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "BattleRoyaleActionsValidator", 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "entity", 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "ActionsValidatorComposite", 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "entity", 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "baseValidator", 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "BattleRoyaleValidator", 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "entity", 
+      "scope": "BattleRoyaleActionsValidator._createStateValidator"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_validator", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_currentVehicle"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_validator", 
+      "target_name": "CurrentVehicle"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseActionsValidator"
+        }, 
+        {
+          "alias": "", 
+          "name": "ActionsValidatorComposite"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_validator", 
+      "target_name": "gui.prb_control.entities.base.actions_validator"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PreQueueActionsValidator"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_validator", 
+      "target_name": "gui.prb_control.entities.base.pre_queue.actions_validator"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ValidationResult"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_validator", 
+      "target_name": "gui.prb_control.items"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PRE_QUEUE_RESTRICTION"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_validator", 
+      "target_name": "gui.prb_control.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PrimeTimeStatus"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_validator", 
+      "target_name": "gui.periodic_battles.models"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_validator", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleRoyaleController"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_validator", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "actions_validator.BattleRoyaleValidator", 
+      "target_name": "BaseActionsValidator"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 22, 
+      "relation_type": "INHERITS", 
+      "source_name": "actions_validator.BattleRoyaleActionsValidator", 
+      "target_name": "PreQueueActionsValidator"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d86d1e6629a367da20671b53346f28d636191f1f", 
+  "size_bytes": 1452, 
+  "source_path": "scripts/client/battle_royale/gui/prb_control/entities/regular/pre_queue/actions_validator.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseActionsValidator', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseActionsValidator"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleValidator|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "BattleRoyaleValidator", 
+      "qualified_name": "BattleRoyaleValidator", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleValidator._validate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "_validate", 
+      "qualified_name": "BattleRoyaleValidator._validate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleValidator._validate.brController|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "brController", 
+      "qualified_name": "BattleRoyaleValidator._validate.brController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IBattleRoyaleController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='PreQueueActionsValidator', ctx=Load())"
+      ], 
+      "bases": [
+        "PreQueueActionsValidator"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleActionsValidator|class", 
+      "kind": "class", 
+      "line": 22, 
+      "name": "BattleRoyaleActionsValidator", 
+      "qualified_name": "BattleRoyaleActionsValidator", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleActionsValidator._createStateValidator|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "_createStateValidator", 
+      "qualified_name": "BattleRoyaleActionsValidator._createStateValidator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleActionsValidator._createStateValidator.baseValidator|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "baseValidator", 
+      "qualified_name": "BattleRoyaleActionsValidator._createStateValidator.baseValidator", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='BattleRoyaleActionsValidator', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_createStateValidator', ctx=Load()), args=[Name(id='entity', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

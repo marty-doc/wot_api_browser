@@ -1,0 +1,103 @@
+{
+  "analyzed_source_sha1": "c175b65c76dace428e9165b6f291d26ec6e193b2", 
+  "attribute_accesses": [
+    {
+      "attribute": "EPIC_BATTLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_GUI_TYPE.EPIC_BATTLE", 
+      "line_number": 6, 
+      "scope": "FrontLineStorage"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "frontline_storage", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "ARENA_GUI_TYPE", 
+      "scope": "FrontLineStorage"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "frontline_storage", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SessionStorage"
+        }, 
+        {
+          "alias": "", 
+          "name": "ARENA_GUI_TYPE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "frontline_storage", 
+      "target_name": "gui.prb_control.storages.local_storage"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "frontline_storage.FrontLineStorage", 
+      "target_name": "SessionStorage"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c175b65c76dace428e9165b6f291d26ec6e193b2", 
+  "size_bytes": 312, 
+  "source_path": "scripts/client/frontline/gui/prb_control/storages/frontline_storage.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SessionStorage', ctx=Load())"
+      ], 
+      "bases": [
+        "SessionStorage"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontLineStorage|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FrontLineStorage", 
+      "qualified_name": "FrontLineStorage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontLineStorage._GUI_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "_GUI_TYPE", 
+      "qualified_name": "FrontLineStorage._GUI_TYPE", 
+      "value_expression": "Attribute(value=Name(id='ARENA_GUI_TYPE', ctx=Load()), attr='EPIC_BATTLE', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

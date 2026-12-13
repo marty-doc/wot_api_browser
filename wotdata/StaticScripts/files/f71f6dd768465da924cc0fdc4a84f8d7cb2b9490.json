@@ -1,0 +1,351 @@
+{
+  "analyzed_source_sha1": "678e373f6e3c66e15d6e14f9ebcae137bc2cdd2c", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 8, 
+      "scope": "w2c_api"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.custom_parameters.get", 
+      "line_number": 14, 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "attribute": "custom_parameters", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.custom_parameters", 
+      "line_number": 14, 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "attribute": "isBundleActive", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "openBundle.isBundleActive", 
+      "line_number": 15, 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.error", 
+      "line_number": 18, 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "attribute": "addTabIdCallback", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "OpenTabWebApi.addTabIdCallback", 
+      "line_number": 20, 
+      "scope": "registerOpenBundleWebApi"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "w2c_api", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "registerOpenBundleWebApi._showOpenBundle", 
+      "target_name": "cmd.custom_parameters.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "bundleID"
+      ], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "registerOpenBundleWebApi._showOpenBundle", 
+      "target_name": "openBundle.isBundleActive"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "bundleID"
+      ], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "registerOpenBundleWebApi._showOpenBundle", 
+      "target_name": "showOpenBundleMainView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "registerOpenBundleWebApi._showOpenBundle", 
+      "target_name": "_logger.error"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "registerOpenBundleWebApi", 
+      "target_name": "OpenTabWebApi.addTabIdCallback"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "registerOpenBundleWebApi._showOpenBundle", 
+      "test": "Call(func=Attribute(value=Name(id='openBundle', ctx=Load()), attr='isBundleActive', ctx=Load()), args=[], keywords=[keyword(arg='bundleID', value=Name(id='bundleID', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "registerOpenBundleWebApi", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "w2c_api", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "logging", 
+      "scope": "w2c_api"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "__name__", 
+      "scope": "w2c_api"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "cmd", 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "False", 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "openBundle", 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "bundleID", 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "showOpenBundleMainView", 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "bundleID", 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "_logger", 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "bundleID", 
+      "scope": "registerOpenBundleWebApi._showOpenBundle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "OpenTabWebApi", 
+      "scope": "registerOpenBundleWebApi"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "_showOpenBundle", 
+      "scope": "registerOpenBundleWebApi"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "w2c_api", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "w2c_api", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "w2c_api", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "showOpenBundleMainView"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "w2c_api", 
+      "target_name": "open_bundle.gui.shared.event_dispatcher"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IOpenBundleController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "w2c_api", 
+      "target_name": "open_bundle.skeletons.open_bundle_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "OpenTabWebApi"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "w2c_api", 
+      "target_name": "web.web_client_api.ui"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "678e373f6e3c66e15d6e14f9ebcae137bc2cdd2c", 
+  "size_bytes": 917, 
+  "source_path": "scripts/client/open_bundle/web/w2c_api.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerOpenBundleWebApi|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "registerOpenBundleWebApi", 
+      "qualified_name": "registerOpenBundleWebApi", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "_", 
+        "cmd", 
+        "openBundle"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='openBundle', value=Name(id='IOpenBundleController', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerOpenBundleWebApi._showOpenBundle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_showOpenBundle", 
+      "qualified_name": "registerOpenBundleWebApi._showOpenBundle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerOpenBundleWebApi._showOpenBundle.bundleID|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "bundleID", 
+      "qualified_name": "registerOpenBundleWebApi._showOpenBundle.bundleID", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='cmd', ctx=Load()), attr='custom_parameters', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='bundle_id'), Name(id='False', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

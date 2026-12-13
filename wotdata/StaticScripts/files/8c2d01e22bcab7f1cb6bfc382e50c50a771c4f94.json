@@ -1,0 +1,594 @@
+{
+  "analyzed_source_sha1": "7f05d5d83a2c9eea0172f5b2a0bdc8153753d0c9", 
+  "attribute_accesses": [
+    {
+      "attribute": "createMechanicsParamsOrigin", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sc.MechanicsParams.createMechanicsParamsOrigin", 
+      "line_number": 20, 
+      "scope": "SafeUnpickler.__init__"
+    }, 
+    {
+      "attribute": "MechanicsParams", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sc.MechanicsParams", 
+      "line_number": 20, 
+      "scope": "SafeUnpickler.__init__"
+    }, 
+    {
+      "attribute": "deepcopy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "copy.deepcopy", 
+      "line_number": 20, 
+      "scope": "SafeUnpickler.__init__"
+    }, 
+    {
+      "attribute": "PICKLE_SAFE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.PICKLE_SAFE", 
+      "line_number": 24, 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "attribute": "UnpicklingError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pickle.UnpicklingError", 
+      "line_number": 25, 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "attribute": "modules", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.modules", 
+      "line_number": 27, 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "attribute": "PICKLE_SAFE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.PICKLE_SAFE", 
+      "line_number": 28, 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "attribute": "UnpicklingError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pickle.UnpicklingError", 
+      "line_number": 30, 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "attribute": "Unpickler", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pickle.Unpickler", 
+      "line_number": 36, 
+      "scope": "SafeUnpickler.loads"
+    }, 
+    {
+      "attribute": "find_global", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pickle_obj.find_global", 
+      "line_number": 37, 
+      "scope": "SafeUnpickler.loads"
+    }, 
+    {
+      "attribute": "find_class", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.find_class", 
+      "line_number": 37, 
+      "scope": "SafeUnpickler.loads"
+    }, 
+    {
+      "attribute": "load", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pickle_obj.load", 
+      "line_number": 38, 
+      "scope": "SafeUnpickler.loads"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SafeUnpickler.find_class", 
+      "target_name": "pickle.UnpicklingError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SafeUnpickler.find_class", 
+      "target_name": "__import__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SafeUnpickler.find_class", 
+      "target_name": "pickle.UnpicklingError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "SafeUnpickler.find_class", 
+      "target_name": "getattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SafeUnpickler.loads", 
+      "target_name": "pickle.Unpickler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SafeUnpickler.loads", 
+      "target_name": "BytesIO"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SafeUnpickler.loads", 
+      "target_name": "pickle_obj.load"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 20, 
+      "scope": "SafeUnpickler.__init__", 
+      "target": "sc.MechanicsParams.createMechanicsParamsOrigin", 
+      "value_expression": "Attribute(value=Name(id='copy', ctx=Load()), attr='deepcopy', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "SafeUnpickler.find_class", 
+      "test": "Compare(left=Name(id='module', ctx=Load()), ops=[NotIn()], comparators=[Attribute(value=Name(id='cls', ctx=Load()), attr='PICKLE_SAFE', ctx=Load())])"
+    }, 
+    {
+      "exception_expression": "Call(func=Attribute(value=Name(id='pickle', ctx=Load()), attr='UnpicklingError', ctx=Load()), args=[BinOp(left=Str(s='Attempting to unpickle unsafe module %s'), op=Mod(), right=Name(id='module', ctx=Load()))], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 25, 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 29, 
+      "scope": "SafeUnpickler.find_class", 
+      "test": "Compare(left=Name(id='name', ctx=Load()), ops=[NotIn()], comparators=[Name(id='classesSet', ctx=Load())])"
+    }, 
+    {
+      "exception_expression": "Call(func=Attribute(value=Name(id='pickle', ctx=Load()), attr='UnpicklingError', ctx=Load()), args=[BinOp(left=Str(s='Attempting to unpickle unsafe class %s'), op=Mod(), right=Name(id='name', ctx=Load()))], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 30, 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "SafeUnpickler.find_class", 
+      "value_expression": "Name(id='klass', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 37, 
+      "scope": "SafeUnpickler.loads", 
+      "target": "pickle_obj.find_global", 
+      "value_expression": "Attribute(value=Name(id='cls', ctx=Load()), attr='find_class', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 38, 
+      "scope": "SafeUnpickler.loads", 
+      "value_expression": "Call(func=Attribute(value=Name(id='pickle_obj', ctx=Load()), attr='load', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "SafeUnpickler", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "sc", 
+      "scope": "SafeUnpickler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "copy", 
+      "scope": "SafeUnpickler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "module", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "cls", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "pickle", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "module", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "__import__", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "module", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "sys", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "module", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "cls", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "module", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "name", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "classesSet", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "pickle", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "name", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "getattr", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "mod", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "name", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "klass", 
+      "scope": "SafeUnpickler.find_class"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "pickle", 
+      "scope": "SafeUnpickler.loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "BytesIO", 
+      "scope": "SafeUnpickler.loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "pickle_string", 
+      "scope": "SafeUnpickler.loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "pickle_obj", 
+      "scope": "SafeUnpickler.loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "cls", 
+      "scope": "SafeUnpickler.loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "pickle_obj", 
+      "scope": "SafeUnpickler.loads"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SafeUnpickler", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SafeUnpickler", 
+      "target_name": "sys"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SafeUnpickler", 
+      "target_name": "copy"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BytesIO"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SafeUnpickler", 
+      "target_name": "io"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "pickle"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SafeUnpickler", 
+      "target_name": "future.moves"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "SafeUnpickler.SafeUnpickler", 
+      "target_name": "object"
+    }, 
+    {
+      "alias": "sc", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 19, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SafeUnpickler", 
+      "target_name": "items.components.shared_components"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7f05d5d83a2c9eea0172f5b2a0bdc8153753d0c9", 
+  "size_bytes": 1336, 
+  "source_path": "scripts/client/SafeUnpickler.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SafeUnpickler|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "SafeUnpickler", 
+      "qualified_name": "SafeUnpickler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SafeUnpickler.PICKLE_SAFE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "PICKLE_SAFE", 
+      "qualified_name": "SafeUnpickler.PICKLE_SAFE", 
+      "value_expression": "Dict(keys=[Str(s='__builtin__'), Str(s='datetime'), Str(s='_BWp'), Str(s='Math')], values=[Set(elts=[Str(s='object'), Str(s='set'), Str(s='frozenset'), Str(s='list'), Str(s='tuple')]), Set(elts=[Str(s='datetime')]), Set(elts=[Str(s='Array'), Str(s='FixedDict')]), Set(elts=[Str(s='Vector2'), Str(s='Vector3')])])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SafeUnpickler.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "__init__", 
+      "qualified_name": "SafeUnpickler.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "module", 
+        "name"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SafeUnpickler.find_class|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "find_class", 
+      "qualified_name": "SafeUnpickler.find_class", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SafeUnpickler.find_class.mod|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "mod", 
+      "qualified_name": "SafeUnpickler.find_class.mod", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='sys', ctx=Load()), attr='modules', ctx=Load()), slice=Index(value=Name(id='module', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SafeUnpickler.find_class.classesSet|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "classesSet", 
+      "qualified_name": "SafeUnpickler.find_class.classesSet", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='cls', ctx=Load()), attr='PICKLE_SAFE', ctx=Load()), slice=Index(value=Name(id='module', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SafeUnpickler.find_class.klass|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "klass", 
+      "qualified_name": "SafeUnpickler.find_class.klass", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='mod', ctx=Load()), Name(id='name', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "pickle_string"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SafeUnpickler.loads|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "loads", 
+      "qualified_name": "SafeUnpickler.loads", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SafeUnpickler.loads.pickle_obj|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "pickle_obj", 
+      "qualified_name": "SafeUnpickler.loads.pickle_obj", 
+      "value_expression": "Call(func=Attribute(value=Name(id='pickle', ctx=Load()), attr='Unpickler', ctx=Load()), args=[Call(func=Name(id='BytesIO', ctx=Load()), args=[Name(id='pickle_string', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

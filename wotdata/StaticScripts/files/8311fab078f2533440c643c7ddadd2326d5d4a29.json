@@ -1,0 +1,152 @@
+{
+  "analyzed_source_sha1": "3df504baa4edc380ce5cf29ce731ef93db1a7515", 
+  "attribute_accesses": [
+    {
+      "attribute": "alreadyAchieved", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "validators.alreadyAchieved", 
+      "line_number": 9, 
+      "scope": "Deprecated.checkIsValid"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "Deprecated.checkIsValid", 
+      "target_name": "validators.alreadyAchieved"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "Deprecated.checkIsValid", 
+      "value_expression": "Call(func=Attribute(value=Name(id='validators', ctx=Load()), attr='alreadyAchieved', ctx=Load()), args=[Name(id='cls', ctx=Load()), Name(id='name', ctx=Load()), Name(id='block', ctx=Load()), Name(id='dossier', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "Deprecated", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "validators", 
+      "scope": "Deprecated.checkIsValid"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "cls", 
+      "scope": "Deprecated.checkIsValid"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "name", 
+      "scope": "Deprecated.checkIsValid"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "block", 
+      "scope": "Deprecated.checkIsValid"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "dossier", 
+      "scope": "Deprecated.checkIsValid"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "Deprecated", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "validators"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "Deprecated", 
+      "target_name": "gui.shared.gui_items.dossier.achievements"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "Deprecated.Deprecated", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3df504baa4edc380ce5cf29ce731ef93db1a7515", 
+  "size_bytes": 383, 
+  "source_path": "scripts/client/gui/shared/gui_items/dossier/achievements/abstract/mixins/Deprecated.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Deprecated|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "Deprecated", 
+      "qualified_name": "Deprecated", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "block", 
+        "name", 
+        "dossier"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Deprecated.checkIsValid|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "checkIsValid", 
+      "qualified_name": "Deprecated.checkIsValid", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

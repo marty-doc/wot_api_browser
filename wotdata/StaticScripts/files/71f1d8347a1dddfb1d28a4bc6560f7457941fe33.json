@@ -1,0 +1,1208 @@
+{
+  "analyzed_source_sha1": "a31777fe763be3fa4878f939064e245c8a69148d", 
+  "attribute_accesses": [
+    {
+      "attribute": "version_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.version_info", 
+      "line_number": 3, 
+      "scope": "PKCS8"
+    }, 
+    {
+      "attribute": "version_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.version_info", 
+      "line_number": 3, 
+      "scope": "PKCS8"
+    }, 
+    {
+      "attribute": "decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "der.decode", 
+      "line_number": 12, 
+      "scope": "decode_der"
+    }, 
+    {
+      "attribute": "encode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pk_info.encode", 
+      "line_number": 20, 
+      "scope": "wrap"
+    }, 
+    {
+      "attribute": "encrypt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PBES2.encrypt", 
+      "line_number": 27, 
+      "scope": "wrap"
+    }, 
+    {
+      "attribute": "decrypt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pbes.decrypt", 
+      "line_number": 36, 
+      "scope": "unwrap"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "decode_der().value", 
+      "line_number": 53, 
+      "scope": "unwrap"
+    }, 
+    {
+      "attribute": "payload", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "decode_der().payload", 
+      "line_number": 54, 
+      "scope": "unwrap"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "decode_der", 
+      "target_name": "obj_class"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "decode_der", 
+      "target_name": "der.decode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "wrap", 
+      "target_name": "DerNull"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "wrap", 
+      "target_name": "newDerSequence"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "wrap", 
+      "target_name": "newDerSequence"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "wrap", 
+      "target_name": "DerObjectId"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "wrap", 
+      "target_name": "newDerOctetString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "wrap", 
+      "target_name": "pk_info.encode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "wrap", 
+      "target_name": "tobytes"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 5, 
+      "relation_type": "CALLS", 
+      "source_name": "wrap", 
+      "target_name": "PBES2.encrypt"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "tobytes"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "pbes.decrypt"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 44, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "ValueError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 45, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "decode_der"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "ValueError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 49, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "ValueError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 50, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "decode_der"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 51, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "ValueError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 53, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "decode_der"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 54, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "decode_der"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 55, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 55, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unwrap", 
+      "target_name": "b"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 3, 
+      "scope": "PKCS8", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Subscript(value=Attribute(value=Name(id='sys', ctx=Load()), attr='version_info', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load()), ops=[Eq()], comparators=[Num(n=2)]), Compare(left=Subscript(value=Attribute(value=Name(id='sys', ctx=Load()), attr='version_info', ctx=Load()), slice=Index(value=Num(n=1)), ctx=Load()), ops=[Eq()], comparators=[Num(n=1)])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "decode_der", 
+      "value_expression": "Name(id='der', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "wrap", 
+      "test": "Compare(left=Name(id='key_params', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "wrap", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='passphrase', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "wrap", 
+      "value_expression": "Name(id='pk_info_der', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "wrap", 
+      "test": "Compare(left=Name(id='protection', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "wrap", 
+      "value_expression": "Call(func=Attribute(value=Name(id='PBES2', ctx=Load()), attr='encrypt', ctx=Load()), args=[Name(id='pk_info_der', ctx=Load()), Name(id='passphrase', ctx=Load()), Name(id='protection', ctx=Load()), Name(id='prot_params', ctx=Load()), Name(id='randfunc', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 31, 
+      "scope": "unwrap", 
+      "test": "Name(id='passphrase', ctx=Load())"
+    }, 
+    {
+      "iterator": "Tuple(elts=[Name(id='PBES1', ctx=Load()), Name(id='PBES2', ctx=Load())], ctx=Load())", 
+      "kind": "FOR", 
+      "line": 34, 
+      "scope": "unwrap", 
+      "target": "Name(id='pbes', ctx=Store())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 35, 
+      "scope": "unwrap"
+    }, 
+    {
+      "exception_type": "Name(id='ValueError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 37, 
+      "scope": "unwrap", 
+      "target": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 43, 
+      "scope": "unwrap", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='found', ctx=Load()))"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ValueError', ctx=Load()), args=[Str(s='Unsupported PKCS#5 Object ID ')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 44, 
+      "scope": "unwrap"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 46, 
+      "scope": "unwrap", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='pk_info', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Num(n=2)]), UnaryOp(op=Not(), operand=Name(id='passphrase', ctx=Load()))])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ValueError', ctx=Load()), args=[Str(s='Not a valid clear PKCS#8 structure (maybe it is encrypted?)')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 47, 
+      "scope": "unwrap"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 48, 
+      "scope": "unwrap", 
+      "test": "BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Compare(left=Num(n=3), ops=[LtE(), LtE()], comparators=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='pk_info', ctx=Load())], keywords=[], starargs=None, kwargs=None), Num(n=4)])), Compare(left=Subscript(value=Name(id='pk_info', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load()), ops=[NotEq()], comparators=[Num(n=0)])])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ValueError', ctx=Load()), args=[Str(s='Not a valid PrivateKeyInfo SEQUENCE')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 49, 
+      "scope": "unwrap"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 51, 
+      "scope": "unwrap", 
+      "test": "UnaryOp(op=Not(), operand=Compare(left=Num(n=1), ops=[LtE(), LtE()], comparators=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='algo_id', ctx=Load())], keywords=[], starargs=None, kwargs=None), Num(n=2)]))"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ValueError', ctx=Load()), args=[Str(s='Not a valid AlgorithmIdentifier SEQUENCE')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 52, 
+      "scope": "unwrap"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 55, 
+      "scope": "unwrap", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='algo_id', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Num(n=2)]), Compare(left=Subscript(value=Name(id='algo_id', ctx=Load()), slice=Index(value=Num(n=1)), ctx=Load()), ops=[NotEq()], comparators=[Call(func=Name(id='b', ctx=Load()), args=[Str(s='\\x05\\x00')], keywords=[], starargs=None, kwargs=None)])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 59, 
+      "scope": "unwrap", 
+      "value_expression": "Tuple(elts=[Name(id='algo', ctx=Load()), Name(id='private_key', ctx=Load()), Name(id='params', ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "PKCS8", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "sys", 
+      "scope": "PKCS8"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "sys", 
+      "scope": "PKCS8"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "obj_class", 
+      "scope": "decode_der"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "der", 
+      "scope": "decode_der"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "binstr", 
+      "scope": "decode_der"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "der", 
+      "scope": "decode_der"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "key_params", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "None", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "DerNull", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "newDerSequence", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "newDerSequence", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "DerObjectId", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "key_oid", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "key_params", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "newDerOctetString", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "private_key", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "pk_info", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "passphrase", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "pk_info_der", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "tobytes", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "passphrase", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "protection", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "None", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "PBES2", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "pk_info_der", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "passphrase", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "protection", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "prot_params", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "randfunc", 
+      "scope": "wrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "passphrase", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "tobytes", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "passphrase", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "False", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "PBES1", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "PBES2", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "pbes", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "p8_private_key", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "passphrase", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "ValueError", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "True", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "found", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "ValueError", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "decode_der", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "DerSequence", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "p8_private_key", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "len", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "pk_info", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "passphrase", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "ValueError", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "len", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "pk_info", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "pk_info", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "ValueError", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "decode_der", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "DerSequence", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "pk_info", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "len", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "algo_id", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "ValueError", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "decode_der", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "DerObjectId", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "algo_id", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "decode_der", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "DerOctetString", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "pk_info", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "len", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "algo_id", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "algo_id", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "b", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "algo_id", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "None", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "algo", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "private_key", 
+      "scope": "unwrap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "params", 
+      "scope": "unwrap"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "PKCS8", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "PKCS8", 
+      "target_name": "Crypto.Util.py21compat"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "PKCS8", 
+      "target_name": "Crypto.Util.py3compat"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "PKCS8", 
+      "target_name": "Crypto.Util.asn1"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PBES1"
+        }, 
+        {
+          "alias": "", 
+          "name": "PBES2"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "PKCS8", 
+      "target_name": "Crypto.IO._PBES"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a31777fe763be3fa4878f939064e245c8a69148d", 
+  "size_bytes": 2276, 
+  "source_path": "scripts/common/Lib/Crypto/IO/PKCS8.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='wrap'), Str(s='unwrap')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "obj_class", 
+        "binstr"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "decode_der|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "decode_der", 
+      "qualified_name": "decode_der", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "decode_der.der|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "der", 
+      "qualified_name": "decode_der.der", 
+      "value_expression": "Call(func=Name(id='obj_class', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "private_key", 
+        "key_oid", 
+        "passphrase", 
+        "protection", 
+        "prot_params", 
+        "key_params", 
+        "randfunc"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "wrap|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "wrap", 
+      "qualified_name": "wrap", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "wrap.key_params|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "key_params", 
+      "qualified_name": "wrap.key_params", 
+      "value_expression": "Call(func=Name(id='DerNull', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "wrap.pk_info|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "pk_info", 
+      "qualified_name": "wrap.pk_info", 
+      "value_expression": "Call(func=Name(id='newDerSequence', ctx=Load()), args=[Num(n=0), Call(func=Name(id='newDerSequence', ctx=Load()), args=[Call(func=Name(id='DerObjectId', ctx=Load()), args=[Name(id='key_oid', ctx=Load())], keywords=[], starargs=None, kwargs=None), Name(id='key_params', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='newDerOctetString', ctx=Load()), args=[Name(id='private_key', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "wrap.pk_info_der|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "pk_info_der", 
+      "qualified_name": "wrap.pk_info_der", 
+      "value_expression": "Call(func=Attribute(value=Name(id='pk_info', ctx=Load()), attr='encode', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "wrap.passphrase|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "passphrase", 
+      "qualified_name": "wrap.passphrase", 
+      "value_expression": "Call(func=Name(id='tobytes', ctx=Load()), args=[Name(id='passphrase', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "wrap.protection|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "protection", 
+      "qualified_name": "wrap.protection", 
+      "value_expression": "Str(s='PBKDF2WithHMAC-SHA1AndDES-EDE3-CBC')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "p8_private_key", 
+        "passphrase"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "unwrap", 
+      "qualified_name": "unwrap", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap.passphrase|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "passphrase", 
+      "qualified_name": "unwrap.passphrase", 
+      "value_expression": "Call(func=Name(id='tobytes', ctx=Load()), args=[Name(id='passphrase', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap.found|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "found", 
+      "qualified_name": "unwrap.found", 
+      "value_expression": "Name(id='False', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap.p8_private_key|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "p8_private_key", 
+      "qualified_name": "unwrap.p8_private_key", 
+      "value_expression": "Call(func=Attribute(value=Name(id='pbes', ctx=Load()), attr='decrypt', ctx=Load()), args=[Name(id='p8_private_key', ctx=Load()), Name(id='passphrase', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap.found|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "found", 
+      "qualified_name": "unwrap.found", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap.pk_info|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "pk_info", 
+      "qualified_name": "unwrap.pk_info", 
+      "value_expression": "Call(func=Name(id='decode_der', ctx=Load()), args=[Name(id='DerSequence', ctx=Load()), Name(id='p8_private_key', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap.algo_id|assignment", 
+      "kind": "assignment", 
+      "line": 50, 
+      "name": "algo_id", 
+      "qualified_name": "unwrap.algo_id", 
+      "value_expression": "Call(func=Name(id='decode_der', ctx=Load()), args=[Name(id='DerSequence', ctx=Load()), Subscript(value=Name(id='pk_info', ctx=Load()), slice=Index(value=Num(n=1)), ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap.algo|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "algo", 
+      "qualified_name": "unwrap.algo", 
+      "value_expression": "Attribute(value=Call(func=Name(id='decode_der', ctx=Load()), args=[Name(id='DerObjectId', ctx=Load()), Subscript(value=Name(id='algo_id', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='value', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap.private_key|assignment", 
+      "kind": "assignment", 
+      "line": 54, 
+      "name": "private_key", 
+      "qualified_name": "unwrap.private_key", 
+      "value_expression": "Attribute(value=Call(func=Name(id='decode_der', ctx=Load()), args=[Name(id='DerOctetString', ctx=Load()), Subscript(value=Name(id='pk_info', ctx=Load()), slice=Index(value=Num(n=2)), ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='payload', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap.params|assignment", 
+      "kind": "assignment", 
+      "line": 56, 
+      "name": "params", 
+      "qualified_name": "unwrap.params", 
+      "value_expression": "Subscript(value=Name(id='algo_id', ctx=Load()), slice=Index(value=Num(n=1)), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unwrap.params|assignment", 
+      "kind": "assignment", 
+      "line": 58, 
+      "name": "params", 
+      "qualified_name": "unwrap.params", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

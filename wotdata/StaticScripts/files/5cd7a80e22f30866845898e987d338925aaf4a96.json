@@ -1,0 +1,439 @@
+{
+  "analyzed_source_sha1": "5a5fc71f4914f128feab2fd2fdf043a8bfac544c", 
+  "attribute_accesses": [
+    {
+      "attribute": "getSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.getSettings", 
+      "line_number": 9, 
+      "scope": "getSettings"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settings.get", 
+      "line_number": 10, 
+      "scope": "getSettings"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ACCOUNT_DEFAULT_SETTINGS.get", 
+      "line_number": 10, 
+      "scope": "getSettings"
+    }, 
+    {
+      "attribute": "getSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.getSettings", 
+      "line_number": 14, 
+      "scope": "setSettings"
+    }, 
+    {
+      "attribute": "setSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.setSettings", 
+      "line_number": 16, 
+      "scope": "setSettings"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getSettings", 
+      "target_name": "AccountSettings.getSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getSettings", 
+      "target_name": "settings.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getSettings", 
+      "target_name": "ACCOUNT_DEFAULT_SETTINGS.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setSettings", 
+      "target_name": "AccountSettings.getSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "setSettings", 
+      "target_name": "AccountSettings.setSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isBannerSeen", 
+      "target_name": "getSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "setBannerSeen", 
+      "target_name": "setSettings"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "getSettings", 
+      "value_expression": "Call(func=Attribute(value=Name(id='settings', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='name', ctx=Load()), Call(func=Attribute(value=Subscript(value=Name(id='ACCOUNT_DEFAULT_SETTINGS', ctx=Load()), slice=Index(value=Name(id='_GRINCH_KEY', ctx=Load())), ctx=Load()), attr='get', ctx=Load()), args=[Name(id='name', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "isBannerSeen", 
+      "value_expression": "Call(func=Name(id='getSettings', ctx=Load()), args=[Name(id='BANNER_SEEN', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "setBannerSeen", 
+      "value_expression": "Call(func=Name(id='setSettings', ctx=Load()), args=[Name(id='BANNER_SEEN', ctx=Load()), Name(id='seen', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "GrinchAccountSettings", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "_GRINCH_KEY", 
+      "scope": "GrinchAccountSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "BANNER_SEEN", 
+      "scope": "GrinchAccountSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "False", 
+      "scope": "GrinchAccountSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "AccountSettings", 
+      "scope": "getSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "_GRINCH_KEY", 
+      "scope": "getSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "settings", 
+      "scope": "getSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "name", 
+      "scope": "getSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ACCOUNT_DEFAULT_SETTINGS", 
+      "scope": "getSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "_GRINCH_KEY", 
+      "scope": "getSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "name", 
+      "scope": "getSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "AccountSettings", 
+      "scope": "setSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_GRINCH_KEY", 
+      "scope": "setSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "settings", 
+      "scope": "setSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "name", 
+      "scope": "setSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "value", 
+      "scope": "setSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "AccountSettings", 
+      "scope": "setSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "_GRINCH_KEY", 
+      "scope": "setSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "settings", 
+      "scope": "setSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "getSettings", 
+      "scope": "isBannerSeen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "BANNER_SEEN", 
+      "scope": "isBannerSeen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "setSettings", 
+      "scope": "setBannerSeen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "BANNER_SEEN", 
+      "scope": "setBannerSeen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "seen", 
+      "scope": "setBannerSeen"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchAccountSettings", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AccountSettings"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchAccountSettings", 
+      "target_name": "account_helpers"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5a5fc71f4914f128feab2fd2fdf043a8bfac544c", 
+  "size_bytes": 754, 
+  "source_path": "scripts/client/GrinchAccountSettings.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_GRINCH_KEY|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "_GRINCH_KEY", 
+      "qualified_name": "_GRINCH_KEY", 
+      "value_expression": "Str(s='grinch_key')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BANNER_SEEN|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "BANNER_SEEN", 
+      "qualified_name": "BANNER_SEEN", 
+      "value_expression": "Str(s='bannerSeen')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ACCOUNT_DEFAULT_SETTINGS|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "ACCOUNT_DEFAULT_SETTINGS", 
+      "qualified_name": "ACCOUNT_DEFAULT_SETTINGS", 
+      "value_expression": "Dict(keys=[Name(id='_GRINCH_KEY', ctx=Load())], values=[Dict(keys=[Name(id='BANNER_SEEN', ctx=Load())], values=[Name(id='False', ctx=Load())])])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSettings|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "getSettings", 
+      "qualified_name": "getSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSettings.settings|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "settings", 
+      "qualified_name": "getSettings.settings", 
+      "value_expression": "Call(func=Attribute(value=Name(id='AccountSettings', ctx=Load()), attr='getSettings', ctx=Load()), args=[Name(id='_GRINCH_KEY', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "name", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setSettings|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "setSettings", 
+      "qualified_name": "setSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setSettings.settings|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "settings", 
+      "qualified_name": "setSettings.settings", 
+      "value_expression": "Call(func=Attribute(value=Name(id='AccountSettings', ctx=Load()), attr='getSettings', ctx=Load()), args=[Name(id='_GRINCH_KEY', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isBannerSeen|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "isBannerSeen", 
+      "qualified_name": "isBannerSeen", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "seen"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='True', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setBannerSeen|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "setBannerSeen", 
+      "qualified_name": "setBannerSeen", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "analyzed_source_sha1": "ce005856a55c437fd4f1e10657338860dcab6795", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 4, 
+      "scope": "components_packer"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unpack_component", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unpack_component", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unpack_component", 
+      "target_name": "int"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "components_packer", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "pack_component", 
+      "value_expression": "BinOp(left=BinOp(left=Name(id='p_grade', ctx=Load()), op=BitOr(), right=Name(id='p_team', ctx=Load())), op=BitOr(), right=Name(id='p_id', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "unpack_component", 
+      "value_expression": "Tuple(elts=[Name(id='compId', ctx=Load()), Name(id='grade', ctx=Load()), Name(id='team', ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "components_packer", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "typing", 
+      "scope": "components_packer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "_MASK_ID", 
+      "scope": "components_packer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "_MASK_GRADE", 
+      "scope": "components_packer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "_MASK_ID", 
+      "scope": "components_packer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "grade", 
+      "scope": "pack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "_MASK_GRADE", 
+      "scope": "pack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "team", 
+      "scope": "pack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "_MASK_TEAM", 
+      "scope": "pack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "compId", 
+      "scope": "pack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "_MASK_ID", 
+      "scope": "pack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "p_grade", 
+      "scope": "pack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "p_team", 
+      "scope": "pack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "p_id", 
+      "scope": "pack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "int", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "packed", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "_MASK_TEAM", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "int", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "packed", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "_MASK_GRADE", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "int", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "packed", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "_MASK_ID", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "compId", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "grade", 
+      "scope": "unpack_component"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "team", 
+      "scope": "unpack_component"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "components_packer", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "components_packer", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Tuple"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "components_packer", 
+      "target_name": "typing"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ce005856a55c437fd4f1e10657338860dcab6795", 
+  "size_bytes": 696, 
+  "source_path": "scripts/common/dog_tags_common/components_packer.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_MASK_ID|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "_MASK_ID", 
+      "qualified_name": "_MASK_ID", 
+      "value_expression": "Num(n=4294967295L)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_MASK_GRADE|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_MASK_GRADE", 
+      "qualified_name": "_MASK_GRADE", 
+      "value_expression": "BinOp(left=Num(n=1099511627775L), op=Sub(), right=Name(id='_MASK_ID', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_MASK_TEAM|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_MASK_TEAM", 
+      "qualified_name": "_MASK_TEAM", 
+      "value_expression": "BinOp(left=BinOp(left=Num(n=281474976710655L), op=Sub(), right=Name(id='_MASK_GRADE', ctx=Load())), op=Sub(), right=Name(id='_MASK_ID', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "compId", 
+        "grade", 
+        "team"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pack_component|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "pack_component", 
+      "qualified_name": "pack_component", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pack_component.p_grade|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "p_grade", 
+      "qualified_name": "pack_component.p_grade", 
+      "value_expression": "BinOp(left=BinOp(left=Name(id='grade', ctx=Load()), op=LShift(), right=Num(n=32)), op=BitAnd(), right=Name(id='_MASK_GRADE', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pack_component.p_team|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "p_team", 
+      "qualified_name": "pack_component.p_team", 
+      "value_expression": "BinOp(left=BinOp(left=Name(id='team', ctx=Load()), op=LShift(), right=Num(n=40)), op=BitAnd(), right=Name(id='_MASK_TEAM', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pack_component.p_id|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "p_id", 
+      "qualified_name": "pack_component.p_id", 
+      "value_expression": "BinOp(left=Name(id='compId', ctx=Load()), op=BitAnd(), right=Name(id='_MASK_ID', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "packed"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unpack_component|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "unpack_component", 
+      "qualified_name": "unpack_component", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unpack_component.team|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "team", 
+      "qualified_name": "unpack_component.team", 
+      "value_expression": "Call(func=Name(id='int', ctx=Load()), args=[BinOp(left=BinOp(left=Name(id='packed', ctx=Load()), op=BitAnd(), right=Name(id='_MASK_TEAM', ctx=Load())), op=RShift(), right=Num(n=40))], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unpack_component.grade|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "grade", 
+      "qualified_name": "unpack_component.grade", 
+      "value_expression": "Call(func=Name(id='int', ctx=Load()), args=[BinOp(left=BinOp(left=Name(id='packed', ctx=Load()), op=BitAnd(), right=Name(id='_MASK_GRADE', ctx=Load())), op=RShift(), right=Num(n=32))], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unpack_component.compId|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "compId", 
+      "qualified_name": "unpack_component.compId", 
+      "value_expression": "Call(func=Name(id='int', ctx=Load()), args=[BinOp(left=Name(id='packed', ctx=Load()), op=BitAnd(), right=Name(id='_MASK_ID', ctx=Load()))], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

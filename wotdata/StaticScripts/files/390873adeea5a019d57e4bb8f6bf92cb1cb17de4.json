@@ -1,0 +1,332 @@
+{
+  "analyzed_source_sha1": "92aadcfcd1aefe0ecab885b7e6cb106157abffa7", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 9, 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__"
+    }, 
+    {
+      "attribute": "_arenaUniqueID", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._arenaUniqueID", 
+      "line_number": 10, 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__"
+    }, 
+    {
+      "attribute": "_rating", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._rating", 
+      "line_number": 11, 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__"
+    }, 
+    {
+      "attribute": "submitPlayerSatisfactionRating", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().submitPlayerSatisfactionRating", 
+      "line_number": 14, 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 14, 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }, 
+    {
+      "attribute": "_arenaUniqueID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._arenaUniqueID", 
+      "line_number": 14, 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }, 
+    {
+      "attribute": "_rating", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._rating", 
+      "line_number": 14, 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }, 
+    {
+      "attribute": "_response", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._response", 
+      "line_number": 14, 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PlayerSatisfactionRatingProcessor.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PlayerSatisfactionRatingProcessor.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "PlayerSatisfactionRatingProcessor._request", 
+      "target_name": "BigWorld.player().submitPlayerSatisfactionRating"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PlayerSatisfactionRatingProcessor._request", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "errStr"
+      ], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PlayerSatisfactionRatingProcessor._request", 
+      "target_name": "self._response"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__", 
+      "target": "self._arenaUniqueID", 
+      "value_expression": "Name(id='arenaUniqueID', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__", 
+      "target": "self._rating", 
+      "value_expression": "Name(id='rating', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "player_satisfaction_rating", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "super", 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "PlayerSatisfactionRatingProcessor", 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "arenaUniqueID", 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "rating", 
+      "scope": "PlayerSatisfactionRatingProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "BigWorld", 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "code", 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "callback", 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "errStr", 
+      "scope": "PlayerSatisfactionRatingProcessor._request"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_satisfaction_rating", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_satisfaction_rating", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Processor"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_satisfaction_rating", 
+      "target_name": "gui.shared.gui_items.processors"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "player_satisfaction_rating.PlayerSatisfactionRatingProcessor", 
+      "target_name": "Processor"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "92aadcfcd1aefe0ecab885b7e6cb106157abffa7", 
+  "size_bytes": 656, 
+  "source_path": "scripts/client/gui/shared/gui_items/processors/player_satisfaction_rating.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Processor', ctx=Load())"
+      ], 
+      "bases": [
+        "Processor"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PlayerSatisfactionRatingProcessor|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "PlayerSatisfactionRatingProcessor", 
+      "qualified_name": "PlayerSatisfactionRatingProcessor", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "arenaUniqueID", 
+        "rating"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PlayerSatisfactionRatingProcessor.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "PlayerSatisfactionRatingProcessor.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PlayerSatisfactionRatingProcessor._request|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "_request", 
+      "qualified_name": "PlayerSatisfactionRatingProcessor._request", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

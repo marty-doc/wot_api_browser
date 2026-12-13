@@ -1,0 +1,418 @@
+{
+  "analyzed_source_sha1": "17742eae9a4ae4cd54c159e0a4c4b1f68868410b", 
+  "attribute_accesses": [
+    {
+      "attribute": "getStateByCls", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "getLobbyStateMachine().getStateByCls", 
+      "line_number": 10, 
+      "scope": "isBattleResultsStateEntered"
+    }, 
+    {
+      "attribute": "isEntered", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "state.isEntered", 
+      "line_number": 11, 
+      "scope": "isBattleResultsStateEntered"
+    }, 
+    {
+      "attribute": "isStPatrick", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "battleRoyaleController.isStPatrick", 
+      "line_number": 16, 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "attribute": "STPATRICK", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SubMode.STPATRICK", 
+      "line_number": 17, 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "attribute": "STPCOIN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CoinType.STPCOIN", 
+      "line_number": 18, 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "attribute": "DEFAULT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SubMode.DEFAULT", 
+      "line_number": 20, 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "attribute": "BRCOIN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CoinType.BRCOIN", 
+      "line_number": 21, 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "attribute": "setSubMode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.setSubMode", 
+      "line_number": 22, 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "attribute": "setCoinType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.setCoinType", 
+      "line_number": 23, 
+      "scope": "setEventInfo"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isBattleResultsStateEntered", 
+      "target_name": "getLobbyStateMachine().getStateByCls"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "isBattleResultsStateEntered", 
+      "target_name": "getLobbyStateMachine"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "isBattleResultsStateEntered", 
+      "target_name": "state.isEntered"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "setEventInfo", 
+      "target_name": "battleRoyaleController.isStPatrick"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setEventInfo", 
+      "target_name": "model.setSubMode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setEventInfo", 
+      "target_name": "model.setCoinType"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "isBattleResultsStateEntered", 
+      "value_expression": "BoolOp(op=And(), values=[Name(id='state', ctx=Load()), Call(func=Attribute(value=Name(id='state', ctx=Load()), attr='isEntered', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "setEventInfo", 
+      "test": "Call(func=Attribute(value=Name(id='battleRoyaleController', ctx=Load()), attr='isStPatrick', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "utils", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "getLobbyStateMachine", 
+      "scope": "isBattleResultsStateEntered"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "BattleRoyaleBattleResultsState", 
+      "scope": "isBattleResultsStateEntered"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "state", 
+      "scope": "isBattleResultsStateEntered"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "state", 
+      "scope": "isBattleResultsStateEntered"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "battleRoyaleController", 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "SubMode", 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "CoinType", 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "SubMode", 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "CoinType", 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "model", 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "subMode", 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "model", 
+      "scope": "setEventInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "coinType", 
+      "scope": "setEventInfo"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SubMode"
+        }, 
+        {
+          "alias": "", 
+          "name": "CoinType"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "battle_royale.gui.impl.gen.view_models.views.lobby.enums"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleRoyaleBattleResultsState"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "battle_royale.gui.impl.lobby.views.states"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getLobbyStateMachine"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "gui.Scaleform.lobby_entry"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleRoyaleController"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "skeletons.gui.game_control"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "17742eae9a4ae4cd54c159e0a4c4b1f68868410b", 
+  "size_bytes": 1037, 
+  "source_path": "scripts/client/battle_royale/gui/impl/lobby/br_helpers/utils.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isBattleResultsStateEntered|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "isBattleResultsStateEntered", 
+      "qualified_name": "isBattleResultsStateEntered", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isBattleResultsStateEntered.state|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "state", 
+      "qualified_name": "isBattleResultsStateEntered.state", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='getLobbyStateMachine', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='getStateByCls', ctx=Load()), args=[Name(id='BattleRoyaleBattleResultsState', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "model", 
+        "battleRoyaleController"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='battleRoyaleController', value=Name(id='IBattleRoyaleController', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setEventInfo|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "setEventInfo", 
+      "qualified_name": "setEventInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setEventInfo.subMode|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "subMode", 
+      "qualified_name": "setEventInfo.subMode", 
+      "value_expression": "Attribute(value=Name(id='SubMode', ctx=Load()), attr='STPATRICK', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setEventInfo.coinType|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "coinType", 
+      "qualified_name": "setEventInfo.coinType", 
+      "value_expression": "Attribute(value=Name(id='CoinType', ctx=Load()), attr='STPCOIN', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setEventInfo.subMode|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "subMode", 
+      "qualified_name": "setEventInfo.subMode", 
+      "value_expression": "Attribute(value=Name(id='SubMode', ctx=Load()), attr='DEFAULT', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setEventInfo.coinType|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "coinType", 
+      "qualified_name": "setEventInfo.coinType", 
+      "value_expression": "Attribute(value=Name(id='CoinType', ctx=Load()), attr='BRCOIN', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

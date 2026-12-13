@@ -1,0 +1,161 @@
+{
+  "analyzed_source_sha1": "f43d34bbcaa27525994145edb23439861d483d4d", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS"
+    }, 
+    {
+      "attribute": "as_setGunStackProgress", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setGunStackProgress", 
+      "line_number": 8, 
+      "scope": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS", 
+      "target_name": "self.flashObject.as_setGunStackProgress"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setGunStackProgress', ctx=Load()), args=[Name(id='count', ctx=Load()), Name(id='progress', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "FuryDecorativeCrosshairMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "count", 
+      "scope": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "progress", 
+      "scope": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleDecorativeCrosshair"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FuryDecorativeCrosshairMeta", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.vehicle_mechanics.decorative_crosshairs.vehicle_decorative_crosshair"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "FuryDecorativeCrosshairMeta.FuryDecorativeCrosshairMeta", 
+      "target_name": "VehicleDecorativeCrosshair"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f43d34bbcaa27525994145edb23439861d483d4d", 
+  "size_bytes": 482, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/FuryDecorativeCrosshairMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleDecorativeCrosshair', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleDecorativeCrosshair"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FuryDecorativeCrosshairMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "FuryDecorativeCrosshairMeta", 
+      "qualified_name": "FuryDecorativeCrosshairMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "count", 
+        "progress"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_setGunStackProgressS", 
+      "qualified_name": "FuryDecorativeCrosshairMeta.as_setGunStackProgressS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

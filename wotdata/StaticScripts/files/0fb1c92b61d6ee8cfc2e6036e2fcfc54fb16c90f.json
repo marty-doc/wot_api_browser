@@ -1,0 +1,386 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "8e0ef0a0bc35afe524f36b36aaac7686bd9d1fc5", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 13, 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "attribute": "__availableGoldAmount", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__availableGoldAmount", 
+      "line_number": 14, 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "attribute": "__availableGoldAmount", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__availableGoldAmount", 
+      "line_number": 17, 
+      "scope": "EasyTankEquipExchangeContent._getAvailableGoldAmount"
+    }, 
+    {
+      "attribute": "GOLD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CurrencyType.GOLD", 
+      "line_number": 17, 
+      "scope": "EasyTankEquipExchangeContent._getAvailableGoldAmount"
+    }, 
+    {
+      "attribute": "__availableGoldAmount", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__availableGoldAmount", 
+      "line_number": 17, 
+      "scope": "EasyTankEquipExchangeContent._getAvailableGoldAmount"
+    }
+  ], 
+  "bytecode_size_bytes": 1702, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "EasyTankEquipExchangeContent.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EasyTankEquipExchangeContent.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EasyTankEquipExchangeContent._getAvailableGoldAmount", 
+      "target_name": "getCurrencyValueFromType"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "easy_tank_equip_exchange_content", 
+      "test": "Name(id='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 14, 
+      "scope": "EasyTankEquipExchangeContent.__init__", 
+      "target": "self.__availableGoldAmount", 
+      "value_expression": "Name(id='availableGoldAmount', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "EasyTankEquipExchangeContent._getAvailableGoldAmount", 
+      "value_expression": "Name(id='availableGoldAmount', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_f9mlme', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\0fb1c92b61d6_easy_tank_equip_exchange_content.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1126, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1702, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:06:41 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:06:41 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "easy_tank_equip_exchange_content", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "TYPE_CHECKING", 
+      "scope": "easy_tank_equip_exchange_content"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "EasyTankEquipExchangeContent", 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "fromItem", 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "toItem", 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "viewModel", 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "needItem", 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "availableGoldAmount", 
+      "scope": "EasyTankEquipExchangeContent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "EasyTankEquipExchangeContent._getAvailableGoldAmount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "getCurrencyValueFromType", 
+      "scope": "EasyTankEquipExchangeContent._getAvailableGoldAmount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "CurrencyType", 
+      "scope": "EasyTankEquipExchangeContent._getAvailableGoldAmount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "EasyTankEquipExchangeContent._getAvailableGoldAmount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "availableGoldAmount", 
+      "scope": "EasyTankEquipExchangeContent._getAvailableGoldAmount"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TYPE_CHECKING"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_exchange_content", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CurrencyType"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_exchange_content", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.exchange.currency_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ExchangeContent"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_exchange_content", 
+      "target_name": "gui.impl.lobby.dialogs.contents.exchange_content"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getCurrencyValueFromType"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_exchange_content", 
+      "target_name": "gui.impl.lobby.exchange.currency_tab_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ExchangePanelModel"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_exchange_content", 
+      "target_name": "gui.impl.gen.view_models.common.exchange_panel_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ExchangeMoneyInfo"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "easy_tank_equip_exchange_content", 
+      "target_name": "gui.impl.lobby.dialogs.contents.exchange_content"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "easy_tank_equip_exchange_content.EasyTankEquipExchangeContent", 
+      "target_name": "ExchangeContent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fa7e8a3e3b3759c07fbfc32870522936dfe0a38d", 
+  "size_bytes": 1126, 
+  "source_path": "scripts/client/gui/impl/lobby/easy_tank_equip/dialogs/contents/easy_tank_equip_exchange_content.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ExchangeContent', ctx=Load())"
+      ], 
+      "bases": [
+        "ExchangeContent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EasyTankEquipExchangeContent|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "EasyTankEquipExchangeContent", 
+      "qualified_name": "EasyTankEquipExchangeContent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "fromItem", 
+        "toItem", 
+        "viewModel", 
+        "needItem", 
+        "availableGoldAmount"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Num(n=0)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EasyTankEquipExchangeContent.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "__init__", 
+      "qualified_name": "EasyTankEquipExchangeContent.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EasyTankEquipExchangeContent._getAvailableGoldAmount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "_getAvailableGoldAmount", 
+      "qualified_name": "EasyTankEquipExchangeContent._getAvailableGoldAmount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EasyTankEquipExchangeContent._getAvailableGoldAmount.availableGoldAmount|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "availableGoldAmount", 
+      "qualified_name": "EasyTankEquipExchangeContent._getAvailableGoldAmount.availableGoldAmount", 
+      "value_expression": "IfExp(test=Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='__availableGoldAmount', ctx=Load()), ops=[Eq()], comparators=[Num(n=0)]), body=Call(func=Name(id='getCurrencyValueFromType', ctx=Load()), args=[Attribute(value=Name(id='CurrencyType', ctx=Load()), attr='GOLD', ctx=Load())], keywords=[], starargs=None, kwargs=None), orelse=Attribute(value=Name(id='self', ctx=Load()), attr='__availableGoldAmount', ctx=Load()))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

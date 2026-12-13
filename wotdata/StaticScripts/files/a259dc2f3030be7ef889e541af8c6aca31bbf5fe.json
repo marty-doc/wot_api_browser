@@ -1,0 +1,180 @@
+{
+  "analyzed_source_sha1": "e0e27d2b867ccdf2f4ceeeba53c10a6455fbbbd5", 
+  "attribute_accesses": [
+    {
+      "attribute": "showDashboardView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "shared_events.showDashboardView", 
+      "line_number": 10, 
+      "scope": "PremiumViewsWebApiMixin.openPremiumDashboardWindow"
+    }, 
+    {
+      "attribute": "showMapsBlacklistView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "shared_events.showMapsBlacklistView", 
+      "line_number": 14, 
+      "scope": "PremiumViewsWebApiMixin.openMapsBlacklistView"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PremiumViewsWebApiMixin.openPremiumDashboardWindow", 
+      "target_name": "shared_events.showDashboardView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PremiumViewsWebApiMixin.openMapsBlacklistView", 
+      "target_name": "shared_events.showMapsBlacklistView"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "premium", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "shared_events", 
+      "scope": "PremiumViewsWebApiMixin.openPremiumDashboardWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "shared_events", 
+      "scope": "PremiumViewsWebApiMixin.openMapsBlacklistView"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "premium", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "w2c"
+        }, 
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "premium", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "shared_events", 
+          "name": "event_dispatcher"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "premium", 
+      "target_name": "gui.shared"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "premium.PremiumViewsWebApiMixin", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e0e27d2b867ccdf2f4ceeeba53c10a6455fbbbd5", 
+  "size_bytes": 518, 
+  "source_path": "scripts/client/web/web_client_api/ui/premium.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PremiumViewsWebApiMixin|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "PremiumViewsWebApiMixin", 
+      "qualified_name": "PremiumViewsWebApiMixin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "_"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='W2CSchema', ctx=Load()), Str(s='premium_dashboard')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PremiumViewsWebApiMixin.openPremiumDashboardWindow|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "openPremiumDashboardWindow", 
+      "qualified_name": "PremiumViewsWebApiMixin.openPremiumDashboardWindow", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "_"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='W2CSchema', ctx=Load()), Str(s='maps_blacklist')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PremiumViewsWebApiMixin.openMapsBlacklistView|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "openMapsBlacklistView", 
+      "qualified_name": "PremiumViewsWebApiMixin.openMapsBlacklistView", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

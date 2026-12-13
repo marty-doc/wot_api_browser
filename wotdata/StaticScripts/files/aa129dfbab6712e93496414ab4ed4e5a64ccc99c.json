@@ -1,0 +1,306 @@
+{
+  "analyzed_source_sha1": "c2690229d2e9b1ff2c749bfa3ac11aa03907727e", 
+  "attribute_accesses": [
+    {
+      "attribute": "endswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.name.endswith", 
+      "line_number": 5, 
+      "scope": "frontline_battle_carousel_filters"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.name", 
+      "line_number": 5, 
+      "scope": "frontline_battle_carousel_filters"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().update", 
+      "line_number": 10, 
+      "scope": "FLRentedCriteriaGroup.update"
+    }, 
+    {
+      "attribute": "_criteria", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._criteria", 
+      "line_number": 12, 
+      "scope": "FLRentedCriteriaGroup.update"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "frontline_battle_carousel_filters", 
+      "target_name": "RequestCriteria"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "frontline_battle_carousel_filters", 
+      "target_name": "PredicateCondition"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "frontline_battle_carousel_filters", 
+      "target_name": "item.name.endswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FLRentedCriteriaGroup.update", 
+      "target_name": "super().update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FLRentedCriteriaGroup.update", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "FLRentedCriteriaGroup.update", 
+      "test": "UnaryOp(op=Not(), operand=Subscript(value=Name(id='filters', ctx=Load()), slice=Index(value=Str(s='rented')), ctx=Load()))"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 12, 
+      "operator": "BitOr", 
+      "scope": "FLRentedCriteriaGroup.update", 
+      "target": "self._criteria", 
+      "value_expression": "UnaryOp(op=Invert(), operand=Name(id='FL_RENT', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "FLRentedCriteriaGroup.isApplicableFor", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "frontline_battle_carousel_filters", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "RequestCriteria", 
+      "scope": "frontline_battle_carousel_filters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "PredicateCondition", 
+      "scope": "frontline_battle_carousel_filters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "item", 
+      "scope": "frontline_battle_carousel_filters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "FLRentedCriteriaGroup.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "FLRentedCriteriaGroup", 
+      "scope": "FLRentedCriteriaGroup.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "FLRentedCriteriaGroup.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "filters", 
+      "scope": "FLRentedCriteriaGroup.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "filters", 
+      "scope": "FLRentedCriteriaGroup.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "FLRentedCriteriaGroup.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "FL_RENT", 
+      "scope": "FLRentedCriteriaGroup.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "True", 
+      "scope": "FLRentedCriteriaGroup.isApplicableFor"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "frontline_battle_carousel_filters", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RoleCriteriesGroup"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "frontline_battle_carousel_filters", 
+      "target_name": "gui.filters.carousel_filter"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RequestCriteria"
+        }, 
+        {
+          "alias": "", 
+          "name": "PredicateCondition"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "frontline_battle_carousel_filters", 
+      "target_name": "gui.shared.utils.requesters.ItemsRequester"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "frontline_battle_carousel_filters.FLRentedCriteriaGroup", 
+      "target_name": "RoleCriteriesGroup"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c2690229d2e9b1ff2c749bfa3ac11aa03907727e", 
+  "size_bytes": 702, 
+  "source_path": "scripts/client/frontline/gui/Scaleform/daapi/view/battle/frontline_battle_carousel_filters.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FL_RENT|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "FL_RENT", 
+      "qualified_name": "FL_RENT", 
+      "value_expression": "Call(func=Name(id='RequestCriteria', ctx=Load()), args=[Call(func=Name(id='PredicateCondition', ctx=Load()), args=[Lambda(args=arguments(args=[Name(id='item', ctx=Param())], vararg=None, kwarg=None, defaults=[]), body=Call(func=Attribute(value=Attribute(value=Name(id='item', ctx=Load()), attr='name', ctx=Load()), attr='endswith', ctx=Load()), args=[Str(s='_FL')], keywords=[], starargs=None, kwargs=None))], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='RoleCriteriesGroup', ctx=Load())"
+      ], 
+      "bases": [
+        "RoleCriteriesGroup"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLRentedCriteriaGroup|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "FLRentedCriteriaGroup", 
+      "qualified_name": "FLRentedCriteriaGroup", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "filters"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLRentedCriteriaGroup.update|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "update", 
+      "qualified_name": "FLRentedCriteriaGroup.update", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehicle"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLRentedCriteriaGroup.isApplicableFor|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "isApplicableFor", 
+      "qualified_name": "FLRentedCriteriaGroup.isApplicableFor", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

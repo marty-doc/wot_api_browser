@@ -1,0 +1,475 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "705f15dad4d80ecbc1d2ccf34a8f6b9ccc0a3dab", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 8, 
+      "scope": "path"
+    }, 
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 10, 
+      "scope": "path"
+    }, 
+    {
+      "attribute": "warning", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.warning", 
+      "line_number": 14, 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "attribute": "replace", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "newPath.replace", 
+      "line_number": 18, 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "newPath.startswith", 
+      "line_number": 19, 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "attribute": "IMG", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GF_RES_PROTOCOL.IMG", 
+      "line_number": 19, 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "join", 
+      "line_number": 20, 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "attribute": "IMG", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GF_RES_PROTOCOL.IMG", 
+      "line_number": 20, 
+      "scope": "normalizeGfImagePath"
+    }
+  ], 
+  "bytecode_size_bytes": 1030, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "path", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "normalizeGfImagePath", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "normalizeGfImagePath", 
+      "target_name": "_logger.warning"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "normalizeGfImagePath", 
+      "target_name": "getAbsoluteUrl"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "normalizeGfImagePath", 
+      "target_name": "str"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "normalizeGfImagePath", 
+      "target_name": "newPath.replace"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "normalizeGfImagePath", 
+      "target_name": "newPath.startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "normalizeGfImagePath", 
+      "target_name": "join"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "path", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "normalizeGfImagePath", 
+      "test": "BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='imgPath', ctx=Load()), Name(id='basestring', ctx=Load())], keywords=[], starargs=None, kwargs=None)), UnaryOp(op=Not(), operand=Name(id='imgPath', ctx=Load()))])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "normalizeGfImagePath", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "normalizeGfImagePath", 
+      "test": "UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='newPath', ctx=Load()), attr='startswith', ctx=Load()), args=[Attribute(value=Name(id='GF_RES_PROTOCOL', ctx=Load()), attr='IMG', ctx=Load())], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "normalizeGfImagePath", 
+      "value_expression": "Name(id='newPath', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_rxs5eo', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\b5c203f3ee21_path.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 787, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1030, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:15:46 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:15:46 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "path", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "typing", 
+      "scope": "path"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "logging", 
+      "scope": "path"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "__name__", 
+      "scope": "path"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "isinstance", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "imgPath", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "basestring", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "imgPath", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_logger", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "imgPath", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "getAbsoluteUrl", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "str", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "imgPath", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "newPath", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "newPath", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "GF_RES_PROTOCOL", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "GF_RES_PROTOCOL", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "newPath", 
+      "scope": "normalizeGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "newPath", 
+      "scope": "normalizeGfImagePath"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "path", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "path", 
+      "target_name": "logging"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "path", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "basestring"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "path", 
+      "target_name": "past.builtins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GF_RES_PROTOCOL"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "path", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getAbsoluteUrl"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "path", 
+      "target_name": "gui.shared.utils.functions"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Optional"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "path", 
+      "target_name": "typing"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "22a90a58a41fffe54045f02734c910380d84143d", 
+  "size_bytes": 787, 
+  "source_path": "scripts/client/gui/impl/utils/path.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "imgPath"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "normalizeGfImagePath|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "normalizeGfImagePath", 
+      "qualified_name": "normalizeGfImagePath", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "normalizeGfImagePath.newPath|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "newPath", 
+      "qualified_name": "normalizeGfImagePath.newPath", 
+      "value_expression": "Call(func=Name(id='getAbsoluteUrl', ctx=Load()), args=[Call(func=Name(id='str', ctx=Load()), args=[Name(id='imgPath', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "normalizeGfImagePath.newPath|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "newPath", 
+      "qualified_name": "normalizeGfImagePath.newPath", 
+      "value_expression": "Call(func=Attribute(value=Name(id='newPath', ctx=Load()), attr='replace', ctx=Load()), args=[Str(s='\\\\'), Str(s='/')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "normalizeGfImagePath.newPath|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "newPath", 
+      "qualified_name": "normalizeGfImagePath.newPath", 
+      "value_expression": "Call(func=Attribute(value=Str(s=''), attr='join', ctx=Load()), args=[Tuple(elts=[Attribute(value=Name(id='GF_RES_PROTOCOL', ctx=Load()), attr='IMG', ctx=Load()), Name(id='newPath', ctx=Load())], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

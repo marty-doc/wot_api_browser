@@ -1,0 +1,154 @@
+{
+  "analyzed_source_sha1": "29d26f0304053c1867c53bbbc21cb96fd5e3e3a2", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS"
+    }, 
+    {
+      "attribute": "as_setPostmortemPanelCanBeVisible", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setPostmortemPanelCanBeVisible", 
+      "line_number": 8, 
+      "scope": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS", 
+      "target_name": "self.flashObject.as_setPostmortemPanelCanBeVisible"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setPostmortemPanelCanBeVisible', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "BattleRoyalePostmortemPanelMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "value", 
+      "scope": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PostmortemPanel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BattleRoyalePostmortemPanelMeta", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.postmortem_panel"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "BattleRoyalePostmortemPanelMeta.BattleRoyalePostmortemPanelMeta", 
+      "target_name": "PostmortemPanel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "29d26f0304053c1867c53bbbc21cb96fd5e3e3a2", 
+  "size_bytes": 418, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/BattleRoyalePostmortemPanelMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PostmortemPanel', ctx=Load())"
+      ], 
+      "bases": [
+        "PostmortemPanel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyalePostmortemPanelMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "BattleRoyalePostmortemPanelMeta", 
+      "qualified_name": "BattleRoyalePostmortemPanelMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_setPostmortemPanelCanBeVisibleS", 
+      "qualified_name": "BattleRoyalePostmortemPanelMeta.as_setPostmortemPanelCanBeVisibleS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

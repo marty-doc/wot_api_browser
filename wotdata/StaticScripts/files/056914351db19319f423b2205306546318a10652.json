@@ -1,0 +1,475 @@
+{
+  "analyzed_source_sha1": "6bc8f7ade5782f37e1439f882a8e33508f54caf9", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 9, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler"
+    }, 
+    {
+      "attribute": "init", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().init", 
+      "line_number": 12, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "attribute": "onUpdated", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__exchangeRatesProvider.get().onUpdated", 
+      "line_number": 14, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__exchangeRatesProvider.get", 
+      "line_number": 14, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "attribute": "__exchangeRatesProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__exchangeRatesProvider", 
+      "line_number": 14, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "attribute": "__sendNotify", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sendNotify", 
+      "line_number": 14, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "attribute": "onUpdated", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__exchangeRatesProvider.get().onUpdated", 
+      "line_number": 18, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__exchangeRatesProvider.get", 
+      "line_number": 18, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "attribute": "__exchangeRatesProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__exchangeRatesProvider", 
+      "line_number": 18, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "attribute": "__sendNotify", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sendNotify", 
+      "line_number": 18, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "attribute": "fini", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().fini", 
+      "line_number": 20, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PersonalExchangeRatesDiscountsEventHandler", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PersonalExchangeRatesDiscountsEventHandler.init", 
+      "target_name": "super().init"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PersonalExchangeRatesDiscountsEventHandler.init", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PersonalExchangeRatesDiscountsEventHandler.init", 
+      "target_name": "self.__exchangeRatesProvider.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PersonalExchangeRatesDiscountsEventHandler.fini", 
+      "target_name": "self.__exchangeRatesProvider.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PersonalExchangeRatesDiscountsEventHandler.fini", 
+      "target_name": "super().fini"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PersonalExchangeRatesDiscountsEventHandler.fini", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Name(id='EXCHANGE_RATE_TYPES', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 13, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init", 
+      "target": "Name(id='exchangeType', ctx=Store())"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 14, 
+      "operator": "Add", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init", 
+      "target": "self.__exchangeRatesProvider.get().onUpdated", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__sendNotify', ctx=Load())"
+    }, 
+    {
+      "iterator": "Name(id='EXCHANGE_RATE_TYPES', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 17, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini", 
+      "target": "Name(id='exchangeType', ctx=Store())"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 18, 
+      "operator": "Sub", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini", 
+      "target": "self.__exchangeRatesProvider.get().onUpdated", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__sendNotify', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.__sendNotify", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "dependency", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "IExchangeRatesWithDiscountsProvider", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "super", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "PersonalExchangeRatesDiscountsEventHandler", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "EXCHANGE_RATE_TYPES", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "exchangeType", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "EXCHANGE_RATE_TYPES", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "exchangeType", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "super", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "PersonalExchangeRatesDiscountsEventHandler", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "None", 
+      "scope": "PersonalExchangeRatesDiscountsEventHandler.__sendNotify"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EXCHANGE_RATE_TYPES"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "exchange.personal_discounts_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IExchangeRatesWithDiscountsProvider"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "C2WHandler"
+        }, 
+        {
+          "alias": "", 
+          "name": "c2w"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "web.client_web_api.api"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.PersonalExchangeRatesDiscountsEventHandler", 
+      "target_name": "C2WHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6bc8f7ade5782f37e1439f882a8e33508f54caf9", 
+  "size_bytes": 1088, 
+  "source_path": "scripts/client/web/client_web_api/exchange/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='C2WHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "C2WHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PersonalExchangeRatesDiscountsEventHandler|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "PersonalExchangeRatesDiscountsEventHandler", 
+      "qualified_name": "PersonalExchangeRatesDiscountsEventHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PersonalExchangeRatesDiscountsEventHandler.__exchangeRatesProvider|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__exchangeRatesProvider", 
+      "qualified_name": "PersonalExchangeRatesDiscountsEventHandler.__exchangeRatesProvider", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IExchangeRatesWithDiscountsProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PersonalExchangeRatesDiscountsEventHandler.init|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "init", 
+      "qualified_name": "PersonalExchangeRatesDiscountsEventHandler.init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PersonalExchangeRatesDiscountsEventHandler.fini|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "fini", 
+      "qualified_name": "PersonalExchangeRatesDiscountsEventHandler.fini", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='c2w', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='personal_exchange_rates_discounts_changed'))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PersonalExchangeRatesDiscountsEventHandler.__sendNotify|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "__sendNotify", 
+      "qualified_name": "PersonalExchangeRatesDiscountsEventHandler.__sendNotify", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

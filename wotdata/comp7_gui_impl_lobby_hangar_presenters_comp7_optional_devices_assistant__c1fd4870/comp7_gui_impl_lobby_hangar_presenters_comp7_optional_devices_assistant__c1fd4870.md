@@ -1,0 +1,335 @@
+# comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter runtime API
+
+- Module: comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:39:02Z
+- Symbols: 21
+- Resources: 0
+
+## Runtime symbols
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 13, 
+  "attribute_names": [
+    "Comp7OptionalDevicesAssistantPresenter", 
+    "OptionalDevicesAssistantPresenter", 
+    "_Comp7OptionalDevicesObserver", 
+    "_OptionalDevicesObserver", 
+    "absolute_import", 
+    "typing", 
+    "visitor"
+  ]
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.Comp7OptionalDevicesAssistantPresenter
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 8, 
+  "attribute_names": [
+    "_STATES_OBSERVER", 
+    "_abc_cache", 
+    "_abc_negative_cache", 
+    "_abc_negative_cache_version", 
+    "_abc_registry"
+  ], 
+  "bases": [
+    "gui.impl.lobby.hangar.presenters.optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+  ]
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 21, 
+  "attribute_names": [
+    "_OptionalDevicesAssistantPresenter__onConfigModelUpdated", 
+    "_OptionalDevicesAssistantPresenter__onEquipEntered", 
+    "_OptionalDevicesAssistantPresenter__onVehicleChanged", 
+    "_OptionalDevicesAssistantPresenter__validateWotPlusOptDeviseAssistance", 
+    "_STATES_OBSERVER", 
+    "_abc_cache", 
+    "_abc_negative_cache", 
+    "_abc_negative_cache_version", 
+    "_abc_registry", 
+    "_createOptionalDevicesAssistantPanel", 
+    "_finalize", 
+    "_getEvents", 
+    "_removeOptionalDevicesAssistantPanel", 
+    "_wotPlusController", 
+    "createToolTipContent", 
+    "prepare", 
+    "viewModel"
+  ], 
+  "bases": [
+    "gui.impl.pub.view_component.ViewComponent", 
+    "gui.prb_control.entities.listener.IGlobalListener"
+  ]
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._OptionalDevicesAssistantPresenter__onConfigModelUpdated
+
+- Kind: method
+- Signature: (self, gpKey)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._OptionalDevicesAssistantPresenter__onEquipEntered
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._OptionalDevicesAssistantPresenter__onVehicleChanged
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._OptionalDevicesAssistantPresenter__validateWotPlusOptDeviseAssistance
+
+- Kind: method
+- Signature: (self, userHasSubscription)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._createOptionalDevicesAssistantPanel
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._finalize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._getEvents
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._removeOptionalDevicesAssistantPanel
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter.createToolTipContent
+
+- Kind: method
+- Signature: (self, event, contentID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter.prepare
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter.viewModel
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._Comp7OptionalDevicesObserver
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 3, 
+  "attribute_names": [
+    "isObservingState"
+  ], 
+  "bases": [
+    "gui.impl.lobby.hangar.presenters.optional_devices_assistant_presenter._OptionalDevicesObserver"
+  ]
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._Comp7OptionalDevicesObserver.isObservingState
+
+- Kind: method
+- Signature: (self, state)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._Comp7OptionalDevicesObserver"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 9, 
+  "attribute_names": [
+    "clear", 
+    "isObservingState", 
+    "onEnterState", 
+    "onExitState"
+  ], 
+  "bases": [
+    "frameworks_common.state_machine.observers.BaseStateObserver"
+  ]
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver.clear
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver.isObservingState
+
+- Kind: method
+- Signature: (self, state)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver.onEnterState
+
+- Kind: method
+- Signature: (self, state, event)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver"
+}
+
+### comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver.onExitState
+
+- Kind: method
+- Signature: (self, state, event)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver"
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.Comp7OptionalDevicesAssistantPresenter — INHERITS → gui.impl.lobby.hangar.presenters.optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter (Runtime class __bases__)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._OptionalDevicesAssistantPresenter__onConfigModelUpdated (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._OptionalDevicesAssistantPresenter__onEquipEntered (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._OptionalDevicesAssistantPresenter__onVehicleChanged (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._OptionalDevicesAssistantPresenter__validateWotPlusOptDeviseAssistance (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._createOptionalDevicesAssistantPanel (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._finalize (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._getEvents (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter._removeOptionalDevicesAssistantPanel (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter.createToolTipContent (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter.prepare (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — DECLARES_PROPERTY → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter.viewModel (Runtime property descriptor)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — INHERITS → gui.impl.pub.view_component.ViewComponent (Runtime class __bases__)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter.OptionalDevicesAssistantPresenter — INHERITS → gui.prb_control.entities.listener.IGlobalListener (Runtime class __bases__)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._Comp7OptionalDevicesObserver — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._Comp7OptionalDevicesObserver.isObservingState (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._Comp7OptionalDevicesObserver — INHERITS → gui.impl.lobby.hangar.presenters.optional_devices_assistant_presenter._OptionalDevicesObserver (Runtime class __bases__)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver.clear (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver.isObservingState (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver.onEnterState (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver — DECLARES_METHOD → comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver.onExitState (Runtime class dictionary)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter._OptionalDevicesObserver — INHERITS → frameworks_common.state_machine.observers.BaseStateObserver (Runtime class __bases__)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter — IMPORTS → frameworks_common.state_machine.visitor (Runtime module namespace reference)
+- comp7.gui.impl.lobby.hangar.presenters.comp7_optional_devices_assistant_presenter — IMPORTS → typing (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:39:02Z | runtime_introspection | Read-only REPL inventory: 21 symbols and 23 relationships.

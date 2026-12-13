@@ -1,0 +1,201 @@
+{
+  "analyzed_source_sha1": "edd0493f9a8045c72cd4c2c14276e5a465ceca75", 
+  "attribute_accesses": [
+    {
+      "attribute": "_assembleBonusCapsComponents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ClientArenaComponentAssembler._assembleBonusCapsComponents", 
+      "line_number": 10, 
+      "scope": "EpicRandomBattleComponentAssembler.assembleComponents"
+    }, 
+    {
+      "attribute": "_addArenaComponents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ClientArenaComponentAssembler._addArenaComponents", 
+      "line_number": 11, 
+      "scope": "EpicRandomBattleComponentAssembler.assembleComponents"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicRandomBattleComponentAssembler.assembleComponents", 
+      "target_name": "ClientArenaComponentAssembler._assembleBonusCapsComponents"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicRandomBattleComponentAssembler.assembleComponents", 
+      "target_name": "ClientArenaComponentAssembler._addArenaComponents"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicRandomBattleComponentAssembler.assembleComponents", 
+      "target_name": "getPlayerTypeSpecificComponentsForEpicRandom"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "epic_random_battle_component_assembler", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ClientArenaComponentAssembler", 
+      "scope": "EpicRandomBattleComponentAssembler.assembleComponents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "componentSystem", 
+      "scope": "EpicRandomBattleComponentAssembler.assembleComponents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "ClientArenaComponentAssembler", 
+      "scope": "EpicRandomBattleComponentAssembler.assembleComponents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "componentSystem", 
+      "scope": "EpicRandomBattleComponentAssembler.assembleComponents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "getPlayerTypeSpecificComponentsForEpicRandom", 
+      "scope": "EpicRandomBattleComponentAssembler.assembleComponents"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "epic_random_battle_component_assembler", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ClientArenaComponentAssembler"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "epic_random_battle_component_assembler", 
+      "target_name": "arena_component_system.client_arena_component_assembler"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getPlayerTypeSpecificComponentsForEpicRandom"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "epic_random_battle_component_assembler", 
+      "target_name": "arena_components.player_type_specific_components"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "epic_random_battle_component_assembler.EpicRandomBattleComponentAssembler", 
+      "target_name": "ClientArenaComponentAssembler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "edd0493f9a8045c72cd4c2c14276e5a465ceca75", 
+  "size_bytes": 790, 
+  "source_path": "scripts/client_common/arena_component_system/epic_random_battle_component_assembler.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ClientArenaComponentAssembler', ctx=Load())"
+      ], 
+      "bases": [
+        "ClientArenaComponentAssembler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicRandomBattleComponentAssembler|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "EpicRandomBattleComponentAssembler", 
+      "qualified_name": "EpicRandomBattleComponentAssembler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "componentSystem"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicRandomBattleComponentAssembler.assembleComponents|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "assembleComponents", 
+      "qualified_name": "EpicRandomBattleComponentAssembler.assembleComponents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "componentSystem"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicRandomBattleComponentAssembler.disassembleComponents|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "disassembleComponents", 
+      "qualified_name": "EpicRandomBattleComponentAssembler.disassembleComponents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

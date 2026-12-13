@@ -1,0 +1,267 @@
+{
+  "analyzed_source_sha1": "eec4bde2a262d090238dc52e21dd1f9b16ebad6b", 
+  "attribute_accesses": [
+    {
+      "attribute": "copy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "allBadges.copy", 
+      "line_number": 10, 
+      "scope": "buildBadge"
+    }, 
+    {
+      "attribute": "createBadge", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance().createBadge", 
+      "line_number": 12, 
+      "scope": "buildBadge"
+    }, 
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 12, 
+      "scope": "buildBadge"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "buildBadge", 
+      "target_name": "getAvailableBadges"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "buildBadge", 
+      "target_name": "allBadges.copy"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "extraData"
+      ], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "buildBadge", 
+      "target_name": "dependency.instance().createBadge"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "buildBadge", 
+      "target_name": "dependency.instance"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "buildBadge", 
+      "test": "Compare(left=Name(id='badgeID', ctx=Load()), ops=[NotEq()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "buildBadge", 
+      "test": "Compare(left=Name(id='badgeDescriptor', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "buildBadge", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IGuiItemsFactory', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='createBadge', ctx=Load()), args=[Name(id='badgeDescriptor', ctx=Load())], keywords=[keyword(arg='extraData', value=Name(id='extraData', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "buildBadge", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "badges", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "badgeID", 
+      "scope": "buildBadge"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "getAvailableBadges", 
+      "scope": "buildBadge"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "allBadges", 
+      "scope": "buildBadge"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "badgeID", 
+      "scope": "buildBadge"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "badgeDescriptor", 
+      "scope": "buildBadge"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "None", 
+      "scope": "buildBadge"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "dependency", 
+      "scope": "buildBadge"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "IGuiItemsFactory", 
+      "scope": "buildBadge"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "badgeDescriptor", 
+      "scope": "buildBadge"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "extraData", 
+      "scope": "buildBadge"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getAvailableBadges"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges", 
+      "target_name": "gui.doc_loaders.badges_loader"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IGuiItemsFactory"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "badges", 
+      "target_name": "skeletons.gui.shared.gui_items"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "eec4bde2a262d090238dc52e21dd1f9b16ebad6b", 
+  "size_bytes": 576, 
+  "source_path": "scripts/client/gui/shared/badges.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "badgeID", 
+        "extraData"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "buildBadge|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "buildBadge", 
+      "qualified_name": "buildBadge", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "buildBadge.allBadges|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "allBadges", 
+      "qualified_name": "buildBadge.allBadges", 
+      "value_expression": "Call(func=Name(id='getAvailableBadges', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "buildBadge.badgeDescriptor|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "badgeDescriptor", 
+      "qualified_name": "buildBadge.badgeDescriptor", 
+      "value_expression": "Call(func=Attribute(value=Subscript(value=Name(id='allBadges', ctx=Load()), slice=Index(value=Name(id='badgeID', ctx=Load())), ctx=Load()), attr='copy', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

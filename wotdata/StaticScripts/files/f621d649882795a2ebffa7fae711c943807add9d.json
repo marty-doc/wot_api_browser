@@ -1,0 +1,385 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "e5d5a4dbd7cc4f9104f1fc48121ae8db409653f8", 
+  "attribute_accesses": [
+    {
+      "attribute": "showStrongholdsWindow", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_eventDispatcher.showStrongholdsWindow", 
+      "line_number": 10, 
+      "scope": "StrongholdActionsHandler.showGUI"
+    }, 
+    {
+      "attribute": "_sendBattleQueueRequest", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._sendBattleQueueRequest", 
+      "line_number": 13, 
+      "scope": "StrongholdActionsHandler.exitFromQueue"
+    }, 
+    {
+      "attribute": "request", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._entity.request", 
+      "line_number": 19, 
+      "scope": "StrongholdActionsHandler._sendBattleQueueRequest"
+    }, 
+    {
+      "attribute": "_entity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._entity", 
+      "line_number": 19, 
+      "scope": "StrongholdActionsHandler._sendBattleQueueRequest"
+    }, 
+    {
+      "attribute": "request", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._entity.request", 
+      "line_number": 22, 
+      "scope": "StrongholdActionsHandler.exitFromPlayersMatchingMode"
+    }, 
+    {
+      "attribute": "_entity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._entity", 
+      "line_number": 22, 
+      "scope": "StrongholdActionsHandler.exitFromPlayersMatchingMode"
+    }
+  ], 
+  "bytecode_size_bytes": 1999, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdActionsHandler.showGUI", 
+      "target_name": "g_eventDispatcher.showStrongholdsWindow"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "action"
+      ], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdActionsHandler.exitFromQueue", 
+      "target_name": "self._sendBattleQueueRequest"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdActionsHandler._sendBattleQueueRequest", 
+      "target_name": "self._entity.request"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "action"
+      ], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdActionsHandler._sendBattleQueueRequest", 
+      "target_name": "BattleQueueUnitCtx"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdActionsHandler.exitFromPlayersMatchingMode", 
+      "target_name": "self._entity.request"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdActionsHandler.exitFromPlayersMatchingMode", 
+      "target_name": "StopPlayersMatchingBaseExternalUnitCtx"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "StrongholdActionsHandler._canDoAutoSearch", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_a7hwwt', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\f621d6498827_actions_handler.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 974, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1999, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:22:49 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:22:49 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "actions_handler", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "g_eventDispatcher", 
+      "scope": "StrongholdActionsHandler.showGUI"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "StrongholdActionsHandler.exitFromQueue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "False", 
+      "scope": "StrongholdActionsHandler._canDoAutoSearch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "StrongholdActionsHandler._sendBattleQueueRequest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "BattleQueueUnitCtx", 
+      "scope": "StrongholdActionsHandler._sendBattleQueueRequest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "action", 
+      "scope": "StrongholdActionsHandler._sendBattleQueueRequest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "StrongholdActionsHandler.exitFromPlayersMatchingMode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "StopPlayersMatchingBaseExternalUnitCtx", 
+      "scope": "StrongholdActionsHandler.exitFromPlayersMatchingMode"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StopPlayersMatchingBaseExternalUnitCtx"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handler", 
+      "target_name": "gui.prb_control.entities.base.external_battle_unit.base_external_battle_ctx"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_eventDispatcher"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handler", 
+      "target_name": "gui.prb_control.events_dispatcher"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UnitActionsHandler"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handler", 
+      "target_name": "gui.prb_control.entities.base.unit.actions_handler"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleQueueUnitCtx"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handler", 
+      "target_name": "gui.prb_control.entities.base.unit.ctx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "actions_handler.StrongholdActionsHandler", 
+      "target_name": "UnitActionsHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6e7960764502f6920eff279c48d2b72ec62e8e9f", 
+  "size_bytes": 974, 
+  "source_path": "scripts/client/gui/prb_control/entities/stronghold/unit/actions_handler.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='UnitActionsHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "UnitActionsHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdActionsHandler|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "StrongholdActionsHandler", 
+      "qualified_name": "StrongholdActionsHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdActionsHandler.showGUI|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "showGUI", 
+      "qualified_name": "StrongholdActionsHandler.showGUI", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdActionsHandler.exitFromQueue|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "exitFromQueue", 
+      "qualified_name": "StrongholdActionsHandler.exitFromQueue", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "unit", 
+        "stats"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdActionsHandler._canDoAutoSearch|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "_canDoAutoSearch", 
+      "qualified_name": "StrongholdActionsHandler._canDoAutoSearch", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vInvID", 
+        "action"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)", 
+        "Num(n=1)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdActionsHandler._sendBattleQueueRequest|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "_sendBattleQueueRequest", 
+      "qualified_name": "StrongholdActionsHandler._sendBattleQueueRequest", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdActionsHandler.exitFromPlayersMatchingMode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "exitFromPlayersMatchingMode", 
+      "qualified_name": "StrongholdActionsHandler.exitFromPlayersMatchingMode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

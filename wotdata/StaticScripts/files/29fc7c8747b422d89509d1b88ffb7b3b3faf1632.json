@@ -1,0 +1,178 @@
+{
+  "analyzed_source_sha1": "3e3ac08a4190a88165cfc17b31251b0237625d21", 
+  "attribute_accesses": [
+    {
+      "attribute": "CLIENT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ASPECT.CLIENT", 
+      "line_number": 14, 
+      "scope": "BitMask.blockAspects"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "BitMask.blockAspects", 
+      "value_expression": "List(elts=[Attribute(value=Name(id='ASPECT', ctx=Load()), attr='CLIENT', ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "bitmask_blocks", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "EQUIPMENT_ERROR_STATES", 
+      "scope": "BitMask"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "CollisionFlags", 
+      "scope": "BitMask"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "VEHICLE_HIT_FLAGS", 
+      "scope": "BitMask"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ASPECT", 
+      "scope": "BitMask.blockAspects"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bitmask_blocks", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EQUIPMENT_ERROR_STATES"
+        }, 
+        {
+          "alias": "", 
+          "name": "CollisionFlags"
+        }, 
+        {
+          "alias": "", 
+          "name": "VEHICLE_HIT_FLAGS"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bitmask_blocks", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BitMaskBase"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bitmask_blocks", 
+      "target_name": "visual_script.bitmask_blocks_common"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ASPECT"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bitmask_blocks", 
+      "target_name": "visual_script.misc"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "bitmask_blocks.BitMask", 
+      "target_name": "BitMaskBase"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3e3ac08a4190a88165cfc17b31251b0237625d21", 
+  "size_bytes": 563, 
+  "source_path": "scripts/client/visual_script_client/bitmask_blocks.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BitMaskBase', ctx=Load())"
+      ], 
+      "bases": [
+        "BitMaskBase"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BitMask|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "BitMask", 
+      "qualified_name": "BitMask", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BitMask._MASK_TYPES|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_MASK_TYPES", 
+      "qualified_name": "BitMask._MASK_TYPES", 
+      "value_expression": "Dict(keys=[Str(s='Equipment ErrorStates'), Str(s='Collision Flags'), Str(s='Vehicle Hit Flags')], values=[Name(id='EQUIPMENT_ERROR_STATES', ctx=Load()), Name(id='CollisionFlags', ctx=Load()), Name(id='VEHICLE_HIT_FLAGS', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BitMask.blockAspects|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "blockAspects", 
+      "qualified_name": "BitMask.blockAspects", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

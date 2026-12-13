@@ -1,0 +1,1176 @@
+{
+  "analyzed_source_sha1": "fd78cca6f34973a18e1e6b23c5396ad31eab6e53", 
+  "attribute_accesses": [
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 97, 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel"
+    }, 
+    {
+      "attribute": "POPOVER_LABEL_ROLES_ENUM", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.POPOVER_LABEL_ROLES_ENUM", 
+      "line_number": 98, 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 99, 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 97, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TANK_CAROUSEL_FILTER.getRolesLabel", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 99, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TANK_CAROUSEL_FILTER.getRolesLabel", 
+      "target_name": "LOG_WARNING"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 99, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TANK_CAROUSEL_FILTER.getRolesLabel", 
+      "target_name": "format"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 98, 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel", 
+      "test": "Compare(left=Name(id='outcome', ctx=Load()), ops=[NotIn()], comparators=[Attribute(value=Name(id='cls', ctx=Load()), attr='POPOVER_LABEL_ROLES_ENUM', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 100, 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 102, 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel", 
+      "value_expression": "Name(id='outcome', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "TANK_CAROUSEL_FILTER", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 90, 
+      "name": "POPOVER_LABEL_ROLES_LIGHTTANK", 
+      "scope": "TANK_CAROUSEL_FILTER"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 91, 
+      "name": "POPOVER_LABEL_ROLES_MEDIUMTANK", 
+      "scope": "TANK_CAROUSEL_FILTER"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 92, 
+      "name": "POPOVER_LABEL_ROLES_HEAVYTANK", 
+      "scope": "TANK_CAROUSEL_FILTER"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 93, 
+      "name": "POPOVER_LABEL_ROLES_AT_SPG", 
+      "scope": "TANK_CAROUSEL_FILTER"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 97, 
+      "name": "vehType", 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 98, 
+      "name": "outcome", 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 98, 
+      "name": "cls", 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 99, 
+      "name": "LOG_WARNING", 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 99, 
+      "name": "outcome", 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 100, 
+      "name": "None", 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 102, 
+      "name": "outcome", 
+      "scope": "TANK_CAROUSEL_FILTER.getRolesLabel"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_WARNING"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "TANK_CAROUSEL_FILTER", 
+      "target_name": "debug_utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "TANK_CAROUSEL_FILTER.TANK_CAROUSEL_FILTER", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fd78cca6f34973a18e1e6b23c5396ad31eab6e53", 
+  "size_bytes": 7386, 
+  "source_path": "scripts/client/gui/Scaleform/locale/TANK_CAROUSEL_FILTER.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "TANK_CAROUSEL_FILTER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_PARAMS|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "TOOLTIP_PARAMS", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_PARAMS", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/params')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_INVENTORY|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "TOOLTIP_INVENTORY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_INVENTORY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/inventory')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.CHECKBOX_INVENTORY|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "CHECKBOX_INVENTORY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.CHECKBOX_INVENTORY", 
+      "value_expression": "Str(s='#tank_carousel_filter:checkbox/inventory')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_TITLE|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "POPOVER_TITLE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_TITLE", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/title')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_NATIONS|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "POPOVER_LABEL_NATIONS", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_NATIONS", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/nations')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_VEHICLETYPES|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "POPOVER_LABEL_VEHICLETYPES", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_VEHICLETYPES", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/vehicleTypes')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_VEHICLEROLE|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "POPOVER_LABEL_VEHICLEROLE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_VEHICLEROLE", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/vehicleRole')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_LEVELS|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "POPOVER_LABEL_LEVELS", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_LEVELS", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/levels')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_SPECIALS|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "POPOVER_LABEL_SPECIALS", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_SPECIALS", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/specials')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_HIDDEN|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "POPOVER_LABEL_HIDDEN", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_HIDDEN", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/hidden')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_PROGRESSIONS|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "POPOVER_LABEL_PROGRESSIONS", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_PROGRESSIONS", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/progressions')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_CUSTOMIZATION|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "POPOVER_LABEL_CUSTOMIZATION", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_CUSTOMIZATION", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/customization')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_ROLES_LIGHTTANK|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "POPOVER_LABEL_ROLES_LIGHTTANK", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_ROLES_LIGHTTANK", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/roles/lightTank')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_ROLES_MEDIUMTANK|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "POPOVER_LABEL_ROLES_MEDIUMTANK", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_ROLES_MEDIUMTANK", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/roles/mediumTank')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_ROLES_HEAVYTANK|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "POPOVER_LABEL_ROLES_HEAVYTANK", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_ROLES_HEAVYTANK", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/roles/heavyTank')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_ROLES_AT_SPG|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "POPOVER_LABEL_ROLES_AT_SPG", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_ROLES_AT_SPG", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/roles/AT-SPG')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_SEARCHNAMEVEHICLE|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "POPOVER_LABEL_SEARCHNAMEVEHICLE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_SEARCHNAMEVEHICLE", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/label/searchNameVehicle')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_PREMIUM|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "POPOVER_CHECKBOX_PREMIUM", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_PREMIUM", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/checkbox/premium')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_ELITE|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "POPOVER_CHECKBOX_ELITE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_ELITE", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/checkbox/elite')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_FAVORITE|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "POPOVER_CHECKBOX_FAVORITE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_FAVORITE", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/checkbox/favorite')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_RENTED|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "POPOVER_CHECKBOX_RENTED", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_RENTED", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/checkbox/rented')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_EVENT|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "POPOVER_CHECKBOX_EVENT", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_EVENT", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/checkbox/event')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_BATTLEROYALE|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "POPOVER_CHECKBOX_BATTLEROYALE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_BATTLEROYALE", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/checkbox/battleRoyale')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_UNLOCK_AVAILABLE|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "POPOVER_CHECKBOX_UNLOCK_AVAILABLE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_CHECKBOX_UNLOCK_AVAILABLE", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/checkbox/unlock_available')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_COUNTER|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "POPOVER_COUNTER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_COUNTER", 
+      "value_expression": "Str(s='#tank_carousel_filter:popover/counter')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_TOGGLESWITCHCAROUSEL_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "TOOLTIP_TOGGLESWITCHCAROUSEL_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_TOGGLESWITCHCAROUSEL_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/toggleSwitchCarousel/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_TOGGLESWITCHCAROUSEL_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "TOOLTIP_TOGGLESWITCHCAROUSEL_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_TOGGLESWITCHCAROUSEL_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/toggleSwitchCarousel/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_PARAMS_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "TOOLTIP_PARAMS_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_PARAMS_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/params/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_PARAMS_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "TOOLTIP_PARAMS_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_PARAMS_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/params/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_NATIONS_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "TOOLTIP_NATIONS_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_NATIONS_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/nations/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_VEHICLETYPES_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "TOOLTIP_VEHICLETYPES_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_VEHICLETYPES_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/vehicleTypes/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_ROLE_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "TOOLTIP_ROLE_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_ROLE_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/role/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_PREMIUM_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "TOOLTIP_PREMIUM_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_PREMIUM_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/premium/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_PREMIUM_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "TOOLTIP_PREMIUM_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_PREMIUM_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/premium/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_CRYSTALS_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "TOOLTIP_CRYSTALS_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_CRYSTALS_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/crystals/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_CRYSTALS_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "TOOLTIP_CRYSTALS_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_CRYSTALS_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/crystals/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_FREEXPRESERVE_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "TOOLTIP_FREEXPRESERVE_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_FREEXPRESERVE_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/freeXpReserve/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_FREEXPRESERVE_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "TOOLTIP_FREEXPRESERVE_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_FREEXPRESERVE_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/freeXpReserve/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_CLANRENTED_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "TOOLTIP_CLANRENTED_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_CLANRENTED_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/clanRented/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_CLANRENTED_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 44, 
+      "name": "TOOLTIP_CLANRENTED_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_CLANRENTED_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/clanRented/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_ELITE_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "TOOLTIP_ELITE_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_ELITE_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/elite/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_ELITE_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "TOOLTIP_ELITE_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_ELITE_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/elite/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_FAVORITE_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 47, 
+      "name": "TOOLTIP_FAVORITE_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_FAVORITE_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/favorite/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_FAVORITE_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 48, 
+      "name": "TOOLTIP_FAVORITE_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_FAVORITE_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/favorite/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_BONUS_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 49, 
+      "name": "TOOLTIP_BONUS_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_BONUS_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/bonus/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_BONUS_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 50, 
+      "name": "TOOLTIP_BONUS_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_BONUS_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/bonus/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_RENTED_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 51, 
+      "name": "TOOLTIP_RENTED_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_RENTED_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/rented/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_RENTED_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 52, 
+      "name": "TOOLTIP_RENTED_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_RENTED_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/rented/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_RANKED_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "TOOLTIP_RANKED_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_RANKED_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/ranked/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_RANKED_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 54, 
+      "name": "TOOLTIP_RANKED_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_RANKED_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/ranked/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_EVENT_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 55, 
+      "name": "TOOLTIP_EVENT_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_EVENT_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/event/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_EVENT_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 56, 
+      "name": "TOOLTIP_EVENT_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_EVENT_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/event/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_BATTLEROYALE_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 57, 
+      "name": "TOOLTIP_BATTLEROYALE_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_BATTLEROYALE_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/battleRoyale/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_BATTLEROYALE_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 58, 
+      "name": "TOOLTIP_BATTLEROYALE_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_BATTLEROYALE_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/battleRoyale/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_RTSBATTLES_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 59, 
+      "name": "TOOLTIP_RTSBATTLES_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_RTSBATTLES_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/rtsBattles/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_RTSBATTLES_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 60, 
+      "name": "TOOLTIP_RTSBATTLES_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_RTSBATTLES_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/rtsBattles/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_IGR_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 61, 
+      "name": "TOOLTIP_IGR_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_IGR_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/igr/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_IGR_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 62, 
+      "name": "TOOLTIP_IGR_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_IGR_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/igr/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_GAMEMODE_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 63, 
+      "name": "TOOLTIP_GAMEMODE_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_GAMEMODE_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/gameMode/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_GAMEMODE_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 64, 
+      "name": "TOOLTIP_GAMEMODE_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_GAMEMODE_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/gameMode/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_ISCOMMONPROGRESSION_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 65, 
+      "name": "TOOLTIP_ISCOMMONPROGRESSION_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_ISCOMMONPROGRESSION_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/isCommonProgression/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_ISCOMMONPROGRESSION_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 66, 
+      "name": "TOOLTIP_ISCOMMONPROGRESSION_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_ISCOMMONPROGRESSION_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/isCommonProgression/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_ISCOMPETITIVEPROGRESSION_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 67, 
+      "name": "TOOLTIP_ISCOMPETITIVEPROGRESSION_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_ISCOMPETITIVEPROGRESSION_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/isCompetitiveProgression/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_ISCOMPETITIVEPROGRESSION_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 68, 
+      "name": "TOOLTIP_ISCOMPETITIVEPROGRESSION_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_ISCOMPETITIVEPROGRESSION_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/isCompetitiveProgression/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_SEARCHINPUT_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 69, 
+      "name": "TOOLTIP_SEARCHINPUT_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_SEARCHINPUT_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/searchInput/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_SEARCHINPUT_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 70, 
+      "name": "TOOLTIP_SEARCHINPUT_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_SEARCHINPUT_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/searchInput/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_INVENTORY_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 71, 
+      "name": "TOOLTIP_INVENTORY_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_INVENTORY_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/inventory/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_INVENTORY_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 72, 
+      "name": "TOOLTIP_INVENTORY_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_INVENTORY_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/inventory/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_CUSTOMIZATION_CANINSTALLATTACHMENTS_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 73, 
+      "name": "TOOLTIP_CUSTOMIZATION_CANINSTALLATTACHMENTS_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_CUSTOMIZATION_CANINSTALLATTACHMENTS_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/customization/canInstallAttachments/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_CUSTOMIZATION_OWN3DSTYLE_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 74, 
+      "name": "TOOLTIP_CUSTOMIZATION_OWN3DSTYLE_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_CUSTOMIZATION_OWN3DSTYLE_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/customization/own3DStyle/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_BROKEN_HEADER|assignment", 
+      "kind": "assignment", 
+      "line": 75, 
+      "name": "TOOLTIP_BROKEN_HEADER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_BROKEN_HEADER", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/broken/header')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.TOOLTIP_BROKEN_BODY|assignment", 
+      "kind": "assignment", 
+      "line": 76, 
+      "name": "TOOLTIP_BROKEN_BODY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.TOOLTIP_BROKEN_BODY", 
+      "value_expression": "Str(s='#tank_carousel_filter:tooltip/broken/body')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_HEADER_TITLE|assignment", 
+      "kind": "assignment", 
+      "line": 77, 
+      "name": "INFOTIP_HEADER_TITLE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_HEADER_TITLE", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/header/title')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_HEADER_DESCRIPTION|assignment", 
+      "kind": "assignment", 
+      "line": 78, 
+      "name": "INFOTIP_HEADER_DESCRIPTION", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_HEADER_DESCRIPTION", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/header/description')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_NATIONS|assignment", 
+      "kind": "assignment", 
+      "line": 79, 
+      "name": "INFOTIP_NATIONS", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_NATIONS", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/nations')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_VEHICLETYPES|assignment", 
+      "kind": "assignment", 
+      "line": 80, 
+      "name": "INFOTIP_VEHICLETYPES", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_VEHICLETYPES", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/vehicleTypes')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_LEVELS|assignment", 
+      "kind": "assignment", 
+      "line": 81, 
+      "name": "INFOTIP_LEVELS", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_LEVELS", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/levels')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_SEARCHNAMEVEHICLE|assignment", 
+      "kind": "assignment", 
+      "line": 82, 
+      "name": "INFOTIP_SEARCHNAMEVEHICLE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_SEARCHNAMEVEHICLE", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/searchNameVehicle')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_ONLY|assignment", 
+      "kind": "assignment", 
+      "line": 83, 
+      "name": "INFOTIP_ONLY", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_ONLY", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/only')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_ONLY_PREMIUM|assignment", 
+      "kind": "assignment", 
+      "line": 84, 
+      "name": "INFOTIP_ONLY_PREMIUM", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_ONLY_PREMIUM", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/only/premium')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_ONLY_ELITE|assignment", 
+      "kind": "assignment", 
+      "line": 85, 
+      "name": "INFOTIP_ONLY_ELITE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_ONLY_ELITE", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/only/elite')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_ONLY_FAVORITE|assignment", 
+      "kind": "assignment", 
+      "line": 86, 
+      "name": "INFOTIP_ONLY_FAVORITE", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_ONLY_FAVORITE", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/only/favorite')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_RENT|assignment", 
+      "kind": "assignment", 
+      "line": 87, 
+      "name": "INFOTIP_RENT", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_RENT", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/rent')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_EVENT|assignment", 
+      "kind": "assignment", 
+      "line": 88, 
+      "name": "INFOTIP_EVENT", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_EVENT", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/event')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.INFOTIP_COUNTER|assignment", 
+      "kind": "assignment", 
+      "line": 89, 
+      "name": "INFOTIP_COUNTER", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.INFOTIP_COUNTER", 
+      "value_expression": "Str(s='#tank_carousel_filter:infotip/counter')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_ROLES_ENUM|assignment", 
+      "kind": "assignment", 
+      "line": 90, 
+      "name": "POPOVER_LABEL_ROLES_ENUM", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.POPOVER_LABEL_ROLES_ENUM", 
+      "value_expression": "Tuple(elts=[Name(id='POPOVER_LABEL_ROLES_LIGHTTANK', ctx=Load()), Name(id='POPOVER_LABEL_ROLES_MEDIUMTANK', ctx=Load()), Name(id='POPOVER_LABEL_ROLES_HEAVYTANK', ctx=Load()), Name(id='POPOVER_LABEL_ROLES_AT_SPG', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "vehType"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.getRolesLabel|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 95, 
+      "name": "getRolesLabel", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.getRolesLabel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TANK_CAROUSEL_FILTER.getRolesLabel.outcome|assignment", 
+      "kind": "assignment", 
+      "line": 97, 
+      "name": "outcome", 
+      "qualified_name": "TANK_CAROUSEL_FILTER.getRolesLabel.outcome", 
+      "value_expression": "Call(func=Attribute(value=Str(s='#tank_carousel_filter:popover/label/roles/{}'), attr='format', ctx=Load()), args=[Name(id='vehType', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

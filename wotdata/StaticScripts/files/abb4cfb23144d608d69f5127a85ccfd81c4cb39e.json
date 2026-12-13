@@ -1,0 +1,226 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "68429f0dab6145fb1c5ea5c9f6019ddcce825614", 
+  "attribute_accesses": [
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.value", 
+      "line_number": 11, 
+      "scope": "Settings.__lt__"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "other.value", 
+      "line_number": 11, 
+      "scope": "Settings.__lt__"
+    }, 
+    {
+      "attribute": "SHOW_VICTIMS_DT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Settings.SHOW_VICTIMS_DT", 
+      "line_number": 14, 
+      "scope": "settings_constants"
+    }, 
+    {
+      "attribute": "SHOW_DT_TO_KILLER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Settings.SHOW_DT_TO_KILLER", 
+      "line_number": 15, 
+      "scope": "settings_constants"
+    }
+  ], 
+  "bytecode_size_bytes": 850, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "Settings.__lt__", 
+      "value_expression": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='value', ctx=Load()), ops=[Lt()], comparators=[Attribute(value=Name(id='other', ctx=Load()), attr='value', ctx=Load())])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_r3c1k5', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\abb4cfb23144_settings_constants.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 439, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 850, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:11:51 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:11:51 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "settings_constants", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "Settings.__lt__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "other", 
+      "scope": "Settings.__lt__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "Settings", 
+      "scope": "settings_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "Settings", 
+      "scope": "settings_constants"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings_constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enum"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings_constants", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "settings_constants.Settings", 
+      "target_name": "Enum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "eab93e1c6b69890b6ae59b4cfa858e462998d42b", 
+  "size_bytes": 439, 
+  "source_path": "scripts/common/dog_tags_common/settings_constants.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DT_PDATA_KEY|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "DT_PDATA_KEY", 
+      "qualified_name": "DT_PDATA_KEY", 
+      "value_expression": "Str(s='dogTags')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Settings|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "Settings", 
+      "qualified_name": "Settings", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Settings.SHOW_VICTIMS_DT|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "SHOW_VICTIMS_DT", 
+      "qualified_name": "Settings.SHOW_VICTIMS_DT", 
+      "value_expression": "Str(s='showVictimsDogTag')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Settings.SHOW_DT_TO_KILLER|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "SHOW_DT_TO_KILLER", 
+      "qualified_name": "Settings.SHOW_DT_TO_KILLER", 
+      "value_expression": "Str(s='showDogTagToKiller')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Settings.__lt__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__lt__", 
+      "qualified_name": "Settings.__lt__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SETTINGS_POSITIONS|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "SETTINGS_POSITIONS", 
+      "qualified_name": "SETTINGS_POSITIONS", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='Settings', ctx=Load()), attr='SHOW_VICTIMS_DT', ctx=Load()), Attribute(value=Name(id='Settings', ctx=Load()), attr='SHOW_DT_TO_KILLER', ctx=Load())], values=[Num(n=1), Num(n=2)])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "a52eb9844ba23b17497b33f2888645ab94cc23d8", 
+  "attribute_accesses": [], 
+  "bytecode_size_bytes": 1000, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAddAllFutureBuiltins.transform", 
+      "target_name": "touch_import_top"
+    }
+  ], 
+  "control_flow": [], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_ukh_t8', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\70d6bf4b7bd7_fix_add_all_future_builtins.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 462, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1000, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:35:20 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:35:20 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "fix_add_all_future_builtins", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "True", 
+      "scope": "FixAddAllFutureBuiltins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "touch_import_top", 
+      "scope": "FixAddAllFutureBuiltins.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "node", 
+      "scope": "FixAddAllFutureBuiltins.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "unicode_literals"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_add_all_future_builtins", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_add_all_future_builtins", 
+      "target_name": "lib2to3"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "touch_import_top"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_add_all_future_builtins", 
+      "target_name": "libfuturize.fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_add_all_future_builtins.FixAddAllFutureBuiltins", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "880c5d7402b2bb437c57590c5d4bcea95e26d35c", 
+  "size_bytes": 462, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/libpasteurize/fixes/fix_add_all_future_builtins.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAddAllFutureBuiltins|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "FixAddAllFutureBuiltins", 
+      "qualified_name": "FixAddAllFutureBuiltins", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAddAllFutureBuiltins.BM_compatible|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "BM_compatible", 
+      "qualified_name": "FixAddAllFutureBuiltins.BM_compatible", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAddAllFutureBuiltins.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "PATTERN", 
+      "qualified_name": "FixAddAllFutureBuiltins.PATTERN", 
+      "value_expression": "Str(s=u'file_input')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAddAllFutureBuiltins.run_order|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "run_order", 
+      "qualified_name": "FixAddAllFutureBuiltins.run_order", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAddAllFutureBuiltins.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "transform", 
+      "qualified_name": "FixAddAllFutureBuiltins.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

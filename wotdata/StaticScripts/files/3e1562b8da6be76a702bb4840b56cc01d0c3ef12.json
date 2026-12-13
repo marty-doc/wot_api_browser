@@ -1,0 +1,280 @@
+{
+  "analyzed_source_sha1": "2baaa5274b23ee1a17adf7f7f6bb55f0bf98c69f", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 10, 
+      "scope": "ExtensionBrowser.__init__"
+    }, 
+    {
+      "attribute": "_dispose", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._dispose", 
+      "line_number": 15, 
+      "scope": "ExtensionBrowser._dispose"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ExtensionBrowser.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ExtensionBrowser.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ExtensionBrowser.__init__", 
+      "target_name": "playSound"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ExtensionBrowser._dispose", 
+      "target_name": "playSound"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ExtensionBrowser._dispose", 
+      "target_name": "super()._dispose"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ExtensionBrowser._dispose", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "extension_browser", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "ExtensionBrowser.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ExtensionBrowser", 
+      "scope": "ExtensionBrowser.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "ExtensionBrowser.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ctx", 
+      "scope": "ExtensionBrowser.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "playSound", 
+      "scope": "ExtensionBrowser.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "ABOUT_GAME_MODE_ENTER", 
+      "scope": "ExtensionBrowser.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "playSound", 
+      "scope": "ExtensionBrowser._dispose"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ABOUT_GAME_MODE_EXIT", 
+      "scope": "ExtensionBrowser._dispose"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "super", 
+      "scope": "ExtensionBrowser._dispose"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ExtensionBrowser", 
+      "scope": "ExtensionBrowser._dispose"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "ExtensionBrowser._dispose"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "extension_browser", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebViewTransparent"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "extension_browser", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.shared.web_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "playSound"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "extension_browser", 
+      "target_name": "last_stand.gui.sounds"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ABOUT_GAME_MODE_ENTER"
+        }, 
+        {
+          "alias": "", 
+          "name": "ABOUT_GAME_MODE_EXIT"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "extension_browser", 
+      "target_name": "last_stand.gui.sounds.sound_constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "extension_browser.ExtensionBrowser", 
+      "target_name": "WebViewTransparent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2baaa5274b23ee1a17adf7f7f6bb55f0bf98c69f", 
+  "size_bytes": 675, 
+  "source_path": "scripts/client/last_stand/gui/scaleform/daapi/view/lobby/hangar/extension_browser.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='WebViewTransparent', ctx=Load())"
+      ], 
+      "bases": [
+        "WebViewTransparent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExtensionBrowser|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "ExtensionBrowser", 
+      "qualified_name": "ExtensionBrowser", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExtensionBrowser.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "ExtensionBrowser.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExtensionBrowser._dispose|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "_dispose", 
+      "qualified_name": "ExtensionBrowser._dispose", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

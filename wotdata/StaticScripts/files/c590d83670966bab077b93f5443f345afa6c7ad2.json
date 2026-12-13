@@ -1,0 +1,519 @@
+{
+  "analyzed_source_sha1": "74812fa6930805ffbe2857b399927a2f6f7f6d79", 
+  "attribute_accesses": [
+    {
+      "attribute": "getUser", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.usersStorage.getUser", 
+      "line_number": 24, 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "attribute": "usersStorage", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.usersStorage", 
+      "line_number": 24, 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "attribute": "user_id", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.user_id", 
+      "line_number": 24, 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "attribute": "isIgnored", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "receiver.isIgnored", 
+      "line_number": 25, 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "attribute": "createPrivateChannel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.proto.contacts.createPrivateChannel", 
+      "line_number": 26, 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "attribute": "contacts", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.proto.contacts", 
+      "line_number": 26, 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "attribute": "proto", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.proto", 
+      "line_number": 26, 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "attribute": "user_id", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.user_id", 
+      "line_number": 26, 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "attribute": "encode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.user_name.encode", 
+      "line_number": 26, 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "attribute": "user_name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.user_name", 
+      "line_number": 26, 
+      "scope": "ChatWebApiMixin.openChat"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "type"
+      ], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_OpenChatSchema", 
+      "target_name": "Field"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "type"
+      ], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_OpenChatSchema", 
+      "target_name": "Field"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ChatWebApiMixin", 
+      "target_name": "MessengerStorageDescriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ChatWebApiMixin.openChat", 
+      "target_name": "self.usersStorage.getUser"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ChatWebApiMixin.openChat", 
+      "target_name": "receiver.isIgnored"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ChatWebApiMixin.openChat", 
+      "target_name": "self.proto.contacts.createPrivateChannel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ChatWebApiMixin.openChat", 
+      "target_name": "cmd.user_name.encode"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "ChatWebApiMixin.proto", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "ChatWebApiMixin.openChat", 
+      "test": "BoolOp(op=And(), values=[Name(id='receiver', ctx=Load()), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='receiver', ctx=Load()), attr='isIgnored', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None))])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "chat", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "Field", 
+      "scope": "_OpenChatSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "True", 
+      "scope": "_OpenChatSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "SPA_ID_TYPES", 
+      "scope": "_OpenChatSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "Field", 
+      "scope": "_OpenChatSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "True", 
+      "scope": "_OpenChatSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "basestring", 
+      "scope": "_OpenChatSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "MessengerStorageDescriptor", 
+      "scope": "ChatWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "UsersStorage", 
+      "scope": "ChatWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "ChatWebApiMixin.proto"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "cmd", 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "receiver", 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "receiver", 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "cmd", 
+      "scope": "ChatWebApiMixin.openChat"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "cmd", 
+      "scope": "ChatWebApiMixin.openChat"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "chat", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "basestring"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "chat", 
+      "target_name": "past.builtins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PROTO_TYPE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "chat", 
+      "target_name": "messenger.m_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "proto_getter"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "chat", 
+      "target_name": "messenger.proto"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UsersStorage"
+        }, 
+        {
+          "alias": "", 
+          "name": "MessengerStorageDescriptor"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "chat", 
+      "target_name": "messenger.storage"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }, 
+        {
+          "alias": "", 
+          "name": "Field"
+        }, 
+        {
+          "alias": "", 
+          "name": "w2c"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "chat", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SPA_ID_TYPES"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "chat", 
+      "target_name": "web.web_client_api.common"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "chat._OpenChatSchema", 
+      "target_name": "W2CSchema"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "chat.ChatWebApiMixin", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "74812fa6930805ffbe2857b399927a2f6f7f6d79", 
+  "size_bytes": 1022, 
+  "source_path": "scripts/client/web/web_client_api/ui/chat.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_OpenChatSchema|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "_OpenChatSchema", 
+      "qualified_name": "_OpenChatSchema", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_OpenChatSchema.user_id|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "user_id", 
+      "qualified_name": "_OpenChatSchema.user_id", 
+      "value_expression": "Call(func=Name(id='Field', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='True', ctx=Load())), keyword(arg='type', value=Name(id='SPA_ID_TYPES', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_OpenChatSchema.user_name|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "user_name", 
+      "qualified_name": "_OpenChatSchema.user_name", 
+      "value_expression": "Call(func=Name(id='Field', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='True', ctx=Load())), keyword(arg='type', value=Name(id='basestring', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChatWebApiMixin|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "ChatWebApiMixin", 
+      "qualified_name": "ChatWebApiMixin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChatWebApiMixin.usersStorage|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "usersStorage", 
+      "qualified_name": "ChatWebApiMixin.usersStorage", 
+      "value_expression": "Call(func=Name(id='MessengerStorageDescriptor', ctx=Load()), args=[Name(id='UsersStorage', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='proto_getter', ctx=Load()), args=[Attribute(value=Name(id='PROTO_TYPE', ctx=Load()), attr='MIGRATION', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChatWebApiMixin.proto|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "proto", 
+      "qualified_name": "ChatWebApiMixin.proto", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='_OpenChatSchema', ctx=Load()), Str(s='chat_window')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChatWebApiMixin.openChat|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "openChat", 
+      "qualified_name": "ChatWebApiMixin.openChat", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChatWebApiMixin.openChat.receiver|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "receiver", 
+      "qualified_name": "ChatWebApiMixin.openChat.receiver", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='usersStorage', ctx=Load()), attr='getUser', ctx=Load()), args=[Attribute(value=Name(id='cmd', ctx=Load()), attr='user_id', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

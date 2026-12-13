@@ -1,0 +1,196 @@
+{
+  "analyzed_source_sha1": "a9422a6027dac223351f607918a5b7f20e1a0fc1", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "ProfileSummaryMeta.getGlobalRating"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "ProfileSummaryMeta.as_setUserDataS"
+    }, 
+    {
+      "attribute": "as_setUserData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setUserData", 
+      "line_number": 11, 
+      "scope": "ProfileSummaryMeta.as_setUserDataS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "ProfileSummaryMeta.as_setUserDataS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ProfileSummaryMeta.getGlobalRating", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ProfileSummaryMeta.as_setUserDataS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ProfileSummaryMeta.as_setUserDataS", 
+      "target_name": "self.flashObject.as_setUserData"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "ProfileSummaryMeta.as_setUserDataS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "ProfileSummaryMeta.as_setUserDataS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setUserData', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ProfileSummaryMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "ProfileSummaryMeta.getGlobalRating"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "ProfileSummaryMeta.as_setUserDataS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "ProfileSummaryMeta.as_setUserDataS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "data", 
+      "scope": "ProfileSummaryMeta.as_setUserDataS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ProfileAchievementSection"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ProfileSummaryMeta", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.profile.ProfileAchievementSection"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ProfileSummaryMeta.ProfileSummaryMeta", 
+      "target_name": "ProfileAchievementSection"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a9422a6027dac223351f607918a5b7f20e1a0fc1", 
+  "size_bytes": 478, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/ProfileSummaryMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ProfileAchievementSection', ctx=Load())"
+      ], 
+      "bases": [
+        "ProfileAchievementSection"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileSummaryMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ProfileSummaryMeta", 
+      "qualified_name": "ProfileSummaryMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "userName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileSummaryMeta.getGlobalRating|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "getGlobalRating", 
+      "qualified_name": "ProfileSummaryMeta.getGlobalRating", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileSummaryMeta.as_setUserDataS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_setUserDataS", 
+      "qualified_name": "ProfileSummaryMeta.as_setUserDataS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

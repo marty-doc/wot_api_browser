@@ -1,0 +1,147 @@
+{
+  "analyzed_source_sha1": "1edc6beee98b01050e906e22a0e5f3f0803ea919", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "ClanProfilePersonnelViewMeta.as_getMembersDPS"
+    }, 
+    {
+      "attribute": "as_getMembersDP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_getMembersDP", 
+      "line_number": 8, 
+      "scope": "ClanProfilePersonnelViewMeta.as_getMembersDPS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "ClanProfilePersonnelViewMeta.as_getMembersDPS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanProfilePersonnelViewMeta.as_getMembersDPS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanProfilePersonnelViewMeta.as_getMembersDPS", 
+      "target_name": "self.flashObject.as_getMembersDP"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "ClanProfilePersonnelViewMeta.as_getMembersDPS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "ClanProfilePersonnelViewMeta.as_getMembersDPS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_getMembersDP', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ClanProfilePersonnelViewMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "ClanProfilePersonnelViewMeta.as_getMembersDPS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "ClanProfilePersonnelViewMeta.as_getMembersDPS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ClanProfileBaseView"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ClanProfilePersonnelViewMeta", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.clans.profile.ClanProfileBaseView"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ClanProfilePersonnelViewMeta.ClanProfilePersonnelViewMeta", 
+      "target_name": "ClanProfileBaseView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1edc6beee98b01050e906e22a0e5f3f0803ea919", 
+  "size_bytes": 381, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/ClanProfilePersonnelViewMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ClanProfileBaseView', ctx=Load())"
+      ], 
+      "bases": [
+        "ClanProfileBaseView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanProfilePersonnelViewMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ClanProfilePersonnelViewMeta", 
+      "qualified_name": "ClanProfilePersonnelViewMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanProfilePersonnelViewMeta.as_getMembersDPS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_getMembersDPS", 
+      "qualified_name": "ClanProfilePersonnelViewMeta.as_getMembersDPS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

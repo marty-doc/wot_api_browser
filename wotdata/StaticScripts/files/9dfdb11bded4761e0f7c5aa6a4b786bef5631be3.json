@@ -1,0 +1,126 @@
+{
+  "analyzed_source_sha1": "76bdfcd5979b231ec69656075a1642f3ce1b46ca", 
+  "attribute_accesses": [
+    {
+      "attribute": "DEFAULT_SCREEN_MAP_IMAGE_RES_PATH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settings.DEFAULT_SCREEN_MAP_IMAGE_RES_PATH", 
+      "line_number": 9, 
+      "scope": "ArenaDescription.getScreenIcon"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "ArenaDescription.getScreenIcon", 
+      "value_expression": "Attribute(value=Name(id='settings', ctx=Load()), attr='DEFAULT_SCREEN_MAP_IMAGE_RES_PATH', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "arena_descr", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "settings", 
+      "scope": "ArenaDescription.getScreenIcon"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_descr", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "settings"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_descr", 
+      "target_name": "gui.battle_control.arena_info"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ArenaWithLabelDescription"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_descr", 
+      "target_name": "gui.battle_control.arena_info.arena_descrs"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "arena_descr.ArenaDescription", 
+      "target_name": "ArenaWithLabelDescription"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "76bdfcd5979b231ec69656075a1642f3ce1b46ca", 
+  "size_bytes": 411, 
+  "source_path": "scripts/client/story_mode/gui/battle_control/arena_descr.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ArenaWithLabelDescription', ctx=Load())"
+      ], 
+      "bases": [
+        "ArenaWithLabelDescription"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ArenaDescription|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "ArenaDescription", 
+      "qualified_name": "ArenaDescription", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ArenaDescription.getScreenIcon|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "getScreenIcon", 
+      "qualified_name": "ArenaDescription.getScreenIcon", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

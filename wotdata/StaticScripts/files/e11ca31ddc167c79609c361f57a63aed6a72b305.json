@@ -1,0 +1,271 @@
+{
+  "analyzed_source_sha1": "1210b50acd547a07cdc57a4003d544f24dc3f297", 
+  "attribute_accesses": [
+    {
+      "attribute": "replace", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "newPath.replace", 
+      "line_number": 11, 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "newPath.startswith", 
+      "line_number": 12, 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "attribute": "IMG", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GF_RES_PROTOCOL.IMG", 
+      "line_number": 12, 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "join", 
+      "line_number": 13, 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "attribute": "IMG", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GF_RES_PROTOCOL.IMG", 
+      "line_number": 13, 
+      "scope": "getGfImagePath"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getGfImagePath", 
+      "target_name": "getAbsoluteUrl"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getGfImagePath", 
+      "target_name": "newPath.replace"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getGfImagePath", 
+      "target_name": "newPath.startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getGfImagePath", 
+      "target_name": "join"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "getGfImagePath", 
+      "test": "Compare(left=Name(id='imgPath', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "getGfImagePath", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "getGfImagePath", 
+      "test": "UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='newPath', ctx=Load()), attr='startswith', ctx=Load()), args=[Attribute(value=Name(id='GF_RES_PROTOCOL', ctx=Load()), attr='IMG', ctx=Load())], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "getGfImagePath", 
+      "value_expression": "Name(id='newPath', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "imgPath", 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "None", 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "getAbsoluteUrl", 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "imgPath", 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "newPath", 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "newPath", 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "GF_RES_PROTOCOL", 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "GF_RES_PROTOCOL", 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "newPath", 
+      "scope": "getGfImagePath"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "newPath", 
+      "scope": "getGfImagePath"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GF_RES_PROTOCOL"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getAbsoluteUrl"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.shared.utils.functions"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1210b50acd547a07cdc57a4003d544f24dc3f297", 
+  "size_bytes": 496, 
+  "source_path": "scripts/client/gui/impl/lobby/offers/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "imgPath"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getGfImagePath|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "getGfImagePath", 
+      "qualified_name": "getGfImagePath", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getGfImagePath.newPath|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "newPath", 
+      "qualified_name": "getGfImagePath.newPath", 
+      "value_expression": "Call(func=Name(id='getAbsoluteUrl', ctx=Load()), args=[Name(id='imgPath', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getGfImagePath.newPath|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "newPath", 
+      "qualified_name": "getGfImagePath.newPath", 
+      "value_expression": "Call(func=Attribute(value=Name(id='newPath', ctx=Load()), attr='replace', ctx=Load()), args=[Str(s='\\\\'), Str(s='/')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getGfImagePath.newPath|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "newPath", 
+      "qualified_name": "getGfImagePath.newPath", 
+      "value_expression": "Call(func=Attribute(value=Str(s=''), attr='join', ctx=Load()), args=[List(elts=[Attribute(value=Name(id='GF_RES_PROTOCOL', ctx=Load()), attr='IMG', ctx=Load()), Name(id='newPath', ctx=Load())], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

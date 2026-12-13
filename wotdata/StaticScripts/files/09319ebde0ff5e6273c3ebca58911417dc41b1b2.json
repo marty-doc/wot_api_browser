@@ -1,0 +1,722 @@
+{
+  "analyzed_source_sha1": "5190c263280062ebb20b40ccba75b052c60cb379", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 7, 
+      "scope": "collector20"
+    }, 
+    {
+      "attribute": "openSection", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ResMgr.openSection", 
+      "line_number": 17, 
+      "scope": "_readConfig"
+    }, 
+    {
+      "attribute": "split", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehiclesSection.readString().split", 
+      "line_number": 24, 
+      "scope": "_readConfig"
+    }, 
+    {
+      "attribute": "readString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehiclesSection.readString", 
+      "line_number": 24, 
+      "scope": "_readConfig"
+    }, 
+    {
+      "attribute": "add", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.add", 
+      "line_number": 29, 
+      "scope": "_readConfig"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "collector20", 
+      "target_name": "frozenset"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_readConfig", 
+      "target_name": "ResMgr.openSection"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_readConfig", 
+      "target_name": "SoftException"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_readConfig", 
+      "target_name": "SoftException"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_readConfig", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_readConfig", 
+      "target_name": "vehiclesSection.readString().split"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_readConfig", 
+      "target_name": "vehiclesSection.readString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_readConfig", 
+      "target_name": "makeVehicleTypeCompDescrByName"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_readConfig", 
+      "target_name": "SoftException"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_readConfig", 
+      "target_name": "result.add"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_readConfig", 
+      "target_name": "frozenset"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "loadCollector20Config", 
+      "target_name": "_readConfig"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getCollector20Config", 
+      "target_name": "loadCollector20Config"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "collector20", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "_readConfig", 
+      "test": "Compare(left=Name(id='section', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='SoftException', ctx=Load()), args=[BinOp(left=Str(s='Collector20 vehicles config is not found at %s!'), op=Mod(), right=Name(id='COLLECTOR20_CONFIG_PATH', ctx=Load()))], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 19, 
+      "scope": "_readConfig"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "_readConfig", 
+      "test": "Compare(left=Name(id='vehiclesSection', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='SoftException', ctx=Load()), args=[BinOp(left=Str(s='%s section is not found in %s!'), op=Mod(), right=Tuple(elts=[Name(id='CONFIG_SECTION', ctx=Load()), Name(id='COLLECTOR20_CONFIG_PATH', ctx=Load())], ctx=Load()))], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 22, 
+      "scope": "_readConfig"
+    }, 
+    {
+      "iterator": "Name(id='vehicleNames', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 25, 
+      "scope": "_readConfig", 
+      "target": "Name(id='vehicleName', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "_readConfig", 
+      "test": "Compare(left=Name(id='vehTypeCompDescr', ctx=Load()), ops=[In()], comparators=[Name(id='result', ctx=Load())])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='SoftException', ctx=Load()), args=[BinOp(left=Str(s='%r specified more than once in %s!'), op=Mod(), right=Tuple(elts=[Name(id='vehicleName', ctx=Load()), Name(id='COLLECTOR20_CONFIG_PATH', ctx=Load())], ctx=Load()))], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 28, 
+      "scope": "_readConfig"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "_readConfig", 
+      "value_expression": "Call(func=Name(id='frozenset', ctx=Load()), args=[Name(id='result', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 35, 
+      "names": [
+        "_g_collector20Config"
+      ], 
+      "scope": "loadCollector20Config"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 36, 
+      "scope": "loadCollector20Config", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='_g_collector20Config', ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 41, 
+      "scope": "getCollector20Config", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='_g_collector20Config', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 43, 
+      "scope": "getCollector20Config", 
+      "value_expression": "Name(id='_g_collector20Config', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "collector20", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "typing", 
+      "scope": "collector20"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "int", 
+      "scope": "collector20"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "frozenset", 
+      "scope": "collector20"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "ResMgr", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "COLLECTOR20_CONFIG_PATH", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "section", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "None", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "SoftException", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "COLLECTOR20_CONFIG_PATH", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "section", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "CONFIG_SECTION", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "vehiclesSection", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "None", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "SoftException", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "CONFIG_SECTION", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "COLLECTOR20_CONFIG_PATH", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "set", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "vehiclesSection", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "vehicleNames", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "makeVehicleTypeCompDescrByName", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "vehicleName", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "vehTypeCompDescr", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "result", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "SoftException", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "vehicleName", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "COLLECTOR20_CONFIG_PATH", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "result", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "vehTypeCompDescr", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "frozenset", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "result", 
+      "scope": "_readConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "_g_collector20Config", 
+      "scope": "loadCollector20Config"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "_readConfig", 
+      "scope": "loadCollector20Config"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "_g_collector20Config", 
+      "scope": "getCollector20Config"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "loadCollector20Config", 
+      "scope": "getCollector20Config"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "_g_collector20Config", 
+      "scope": "getCollector20Config"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "collector20", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "collector20", 
+      "target_name": "ResMgr"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "collector20", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "makeVehicleTypeCompDescrByName"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "collector20", 
+      "target_name": "items.vehicles"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SoftException"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "collector20", 
+      "target_name": "soft_exception"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FrozenSet"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "collector20", 
+      "target_name": "typing"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5190c263280062ebb20b40ccba75b052c60cb379", 
+  "size_bytes": 1634, 
+  "source_path": "scripts/common/dossiers2/custom/collector20.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehCD|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "VehCD", 
+      "qualified_name": "VehCD", 
+      "value_expression": "Name(id='int', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLLECTOR20_CONFIG_PATH|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "COLLECTOR20_CONFIG_PATH", 
+      "qualified_name": "COLLECTOR20_CONFIG_PATH", 
+      "value_expression": "Str(s='scripts/item_defs/collector20.xml')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CONFIG_SECTION|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "CONFIG_SECTION", 
+      "qualified_name": "CONFIG_SECTION", 
+      "value_expression": "Str(s='collector20Vehicles')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLLECTOR20_MEDAL_ID|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "COLLECTOR20_MEDAL_ID", 
+      "qualified_name": "COLLECTOR20_MEDAL_ID", 
+      "value_expression": "Str(s='twoPointZeroCollectorMedal')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLLECTOR20_BADGE_IDS|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "COLLECTOR20_BADGE_IDS", 
+      "qualified_name": "COLLECTOR20_BADGE_IDS", 
+      "value_expression": "Tuple(elts=[Num(n=215), Num(n=216)], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_g_collector20Config|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "_g_collector20Config", 
+      "qualified_name": "_g_collector20Config", 
+      "value_expression": "Call(func=Name(id='frozenset', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readConfig|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "_readConfig", 
+      "qualified_name": "_readConfig", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readConfig.section|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "section", 
+      "qualified_name": "_readConfig.section", 
+      "value_expression": "Call(func=Attribute(value=Name(id='ResMgr', ctx=Load()), attr='openSection', ctx=Load()), args=[Name(id='COLLECTOR20_CONFIG_PATH', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readConfig.vehiclesSection|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "vehiclesSection", 
+      "qualified_name": "_readConfig.vehiclesSection", 
+      "value_expression": "Subscript(value=Name(id='section', ctx=Load()), slice=Index(value=Name(id='CONFIG_SECTION', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readConfig.result|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "result", 
+      "qualified_name": "_readConfig.result", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readConfig.vehicleNames|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "vehicleNames", 
+      "qualified_name": "_readConfig.vehicleNames", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='vehiclesSection', ctx=Load()), attr='readString', ctx=Load()), args=[Str(s='')], keywords=[], starargs=None, kwargs=None), attr='split', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readConfig.vehTypeCompDescr|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "vehTypeCompDescr", 
+      "qualified_name": "_readConfig.vehTypeCompDescr", 
+      "value_expression": "Call(func=Name(id='makeVehicleTypeCompDescrByName', ctx=Load()), args=[Name(id='vehicleName', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "loadCollector20Config|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "loadCollector20Config", 
+      "qualified_name": "loadCollector20Config", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "loadCollector20Config._g_collector20Config|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "_g_collector20Config", 
+      "qualified_name": "loadCollector20Config._g_collector20Config", 
+      "value_expression": "Call(func=Name(id='_readConfig', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCollector20Config|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "getCollector20Config", 
+      "qualified_name": "getCollector20Config", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

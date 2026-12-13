@@ -1,0 +1,554 @@
+{
+  "analyzed_source_sha1": "2838d60dabaa611335e1c71d8fa3ce080c795e83", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 9, 
+      "scope": "bonuses"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 14, 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "attribute": "_name", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._name", 
+      "line_number": 15, 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "attribute": "getAwardHeader", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOOLTIPS.getAwardHeader", 
+      "line_number": 21, 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "attribute": "getName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getName", 
+      "line_number": 21, 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "attribute": "getAwardBody", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOOLTIPS.getAwardBody", 
+      "line_number": 22, 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "attribute": "getName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getName", 
+      "line_number": 22, 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "attribute": "match", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "COMP7_WEEKLY_QUESTS_COMPLETE_TOKEN_REGEXP.match", 
+      "line_number": 27, 
+      "scope": "isComp7WeeklyQuestToken"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "bonuses", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7TokenWeeklyRewardBonus.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7TokenWeeklyRewardBonus.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7TokenWeeklyRewardBonus.getTooltip", 
+      "target_name": "TOOLTIPS.getAwardHeader"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7TokenWeeklyRewardBonus.getTooltip", 
+      "target_name": "self.getName"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7TokenWeeklyRewardBonus.getTooltip", 
+      "target_name": "TOOLTIPS.getAwardBody"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7TokenWeeklyRewardBonus.getTooltip", 
+      "target_name": "self.getName"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7TokenWeeklyRewardBonus.getTooltip", 
+      "target_name": "makeTooltip"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isComp7WeeklyQuestToken", 
+      "target_name": "COMP7_WEEKLY_QUESTS_COMPLETE_TOKEN_REGEXP.match"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 15, 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__", 
+      "target": "self._name", 
+      "value_expression": "Name(id='COMP7_TOKEN_WEEKLY_REWARD_NAME', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "Comp7TokenWeeklyRewardBonus.isShowInGUI", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip", 
+      "value_expression": "Call(func=Name(id='makeTooltip', ctx=Load()), args=[BoolOp(op=Or(), values=[Name(id='header', ctx=Load()), Name(id='None', ctx=Load())]), BoolOp(op=Or(), values=[Name(id='body', ctx=Load()), Name(id='None', ctx=Load())])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "isComp7WeeklyQuestToken", 
+      "value_expression": "Call(func=Attribute(value=Name(id='COMP7_WEEKLY_QUESTS_COMPLETE_TOKEN_REGEXP', ctx=Load()), attr='match', ctx=Load()), args=[Name(id='tID', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "bonuses", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "logging", 
+      "scope": "bonuses"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "__name__", 
+      "scope": "bonuses"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "super", 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "Comp7TokenWeeklyRewardBonus", 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "name", 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "value", 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "isCompensation", 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ctx", 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "COMP7_TOKEN_WEEKLY_REWARD_NAME", 
+      "scope": "Comp7TokenWeeklyRewardBonus.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "False", 
+      "scope": "Comp7TokenWeeklyRewardBonus.isShowInGUI"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "TOOLTIPS", 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "TOOLTIPS", 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "makeTooltip", 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "header", 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "None", 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "body", 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "None", 
+      "scope": "Comp7TokenWeeklyRewardBonus.getTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "COMP7_WEEKLY_QUESTS_COMPLETE_TOKEN_REGEXP", 
+      "scope": "isComp7WeeklyQuestToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "tID", 
+      "scope": "isComp7WeeklyQuestToken"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonuses", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonuses", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "COMP7_WEEKLY_QUESTS_COMPLETE_TOKEN_REGEXP"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonuses", 
+      "target_name": "comp7_common_const"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TOOLTIPS"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonuses", 
+      "target_name": "gui.Scaleform.locale.TOOLTIPS"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TokensBonus"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonuses", 
+      "target_name": "gui.server_events.bonuses"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "makeTooltip"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonuses", 
+      "target_name": "gui.shared.utils.functions"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "bonuses.Comp7TokenWeeklyRewardBonus", 
+      "target_name": "TokensBonus"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2838d60dabaa611335e1c71d8fa3ce080c795e83", 
+  "size_bytes": 1088, 
+  "source_path": "scripts/client/comp7/gui/server_events/bonuses.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COMP7_TOKEN_WEEKLY_REWARD_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "COMP7_TOKEN_WEEKLY_REWARD_NAME", 
+      "qualified_name": "COMP7_TOKEN_WEEKLY_REWARD_NAME", 
+      "value_expression": "Str(s='comp7TokenWeeklyReward')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='TokensBonus', ctx=Load())"
+      ], 
+      "bases": [
+        "TokensBonus"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7TokenWeeklyRewardBonus|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "Comp7TokenWeeklyRewardBonus", 
+      "qualified_name": "Comp7TokenWeeklyRewardBonus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "value", 
+        "isCompensation", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7TokenWeeklyRewardBonus.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "__init__", 
+      "qualified_name": "Comp7TokenWeeklyRewardBonus.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7TokenWeeklyRewardBonus.isShowInGUI|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "isShowInGUI", 
+      "qualified_name": "Comp7TokenWeeklyRewardBonus.isShowInGUI", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7TokenWeeklyRewardBonus.getTooltip|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "getTooltip", 
+      "qualified_name": "Comp7TokenWeeklyRewardBonus.getTooltip", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7TokenWeeklyRewardBonus.getTooltip.header|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "header", 
+      "qualified_name": "Comp7TokenWeeklyRewardBonus.getTooltip.header", 
+      "value_expression": "Call(func=Attribute(value=Name(id='TOOLTIPS', ctx=Load()), attr='getAwardHeader', ctx=Load()), args=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getName', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7TokenWeeklyRewardBonus.getTooltip.body|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "body", 
+      "qualified_name": "Comp7TokenWeeklyRewardBonus.getTooltip.body", 
+      "value_expression": "Call(func=Attribute(value=Name(id='TOOLTIPS', ctx=Load()), attr='getAwardBody', ctx=Load()), args=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getName', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "tID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isComp7WeeklyQuestToken|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "isComp7WeeklyQuestToken", 
+      "qualified_name": "isComp7WeeklyQuestToken", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

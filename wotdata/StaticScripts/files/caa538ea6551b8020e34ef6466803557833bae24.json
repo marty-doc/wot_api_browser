@@ -1,0 +1,896 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "5daaca30893e6141bcfbb238c1f3dc5e89c5c38c", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 15, 
+      "scope": "common"
+    }, 
+    {
+      "attribute": "onCallback", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onCallback", 
+      "line_number": 20, 
+      "scope": "WebEventSender.__init__"
+    }, 
+    {
+      "attribute": "_handlers", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._handlers", 
+      "line_number": 21, 
+      "scope": "WebEventSender.__init__"
+    }, 
+    {
+      "attribute": "_createHandlers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._createHandlers", 
+      "line_number": 21, 
+      "scope": "WebEventSender.__init__"
+    }, 
+    {
+      "attribute": "_handlers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._handlers", 
+      "line_number": 24, 
+      "scope": "WebEventSender.init"
+    }, 
+    {
+      "attribute": "init", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "handler.init", 
+      "line_number": 25, 
+      "scope": "WebEventSender.init"
+    }, 
+    {
+      "attribute": "_handlers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._handlers", 
+      "line_number": 28, 
+      "scope": "WebEventSender.fini"
+    }, 
+    {
+      "attribute": "fini", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "handler.fini", 
+      "line_number": 29, 
+      "scope": "WebEventSender.fini"
+    }, 
+    {
+      "attribute": "_handlers", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._handlers", 
+      "line_number": 31, 
+      "scope": "WebEventSender.fini"
+    }, 
+    {
+      "attribute": "onCallback", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onCallback", 
+      "line_number": 35, 
+      "scope": "WebEventSender.sendEvent"
+    }, 
+    {
+      "attribute": "debug", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.debug", 
+      "line_number": 36, 
+      "scope": "WebEventSender.sendEvent"
+    }
+  ], 
+  "bytecode_size_bytes": 2739, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "common", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender.__init__", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender.__init__", 
+      "target_name": "self._createHandlers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender.init", 
+      "target_name": "handler.init"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender.fini", 
+      "target_name": "handler.fini"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender.sendEvent", 
+      "target_name": "self.onCallback"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender.sendEvent", 
+      "target_name": "_logger.debug"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "BalanceEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "UnifiedTradeInEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "VehicleCompareEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "VehicleStateEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "ReactiveCommunicationEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 44, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "PlatformEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 45, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "RankedEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "BrowsersBridgeC2W"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "TelecomTokenEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "BattlePassEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 49, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "SeniorityAwardsEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 50, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebEventSender._createHandlers", 
+      "target_name": "PersonalExchangeRatesDiscountsEventHandler"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 20, 
+      "scope": "WebEventSender.__init__", 
+      "target": "self.onCallback", 
+      "value_expression": "Call(func=Name(id='Event', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 21, 
+      "scope": "WebEventSender.__init__", 
+      "target": "self._handlers", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_createHandlers', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Attribute(value=Name(id='self', ctx=Load()), attr='_handlers', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 24, 
+      "scope": "WebEventSender.init", 
+      "target": "Name(id='handler', ctx=Store())"
+    }, 
+    {
+      "iterator": "Attribute(value=Name(id='self', ctx=Load()), attr='_handlers', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 28, 
+      "scope": "WebEventSender.fini", 
+      "target": "Name(id='handler', ctx=Store())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 31, 
+      "scope": "WebEventSender.fini", 
+      "target": "self._handlers", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "WebEventSender.fini", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "WebEventSender._createHandlers", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='BalanceEventHandler', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='UnifiedTradeInEventHandler', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='VehicleCompareEventHandler', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='VehicleStateEventHandler', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='ReactiveCommunicationEventHandler', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='PlatformEventHandler', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='RankedEventHandler', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='BrowsersBridgeC2W', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='TelecomTokenEventHandler', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='BattlePassEventHandler', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='SeniorityAwardsEventHandler', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='PersonalExchangeRatesDiscountsEventHandler', ctx=Load()), args=[Name(i"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_xjixct', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\caa538ea6551_common.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 2017, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2739, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:04:31 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:04:32 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "common", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "logging", 
+      "scope": "common"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "__name__", 
+      "scope": "common"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "WebEventSender.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "Event", 
+      "scope": "WebEventSender.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "WebEventSender.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "WebEventSender.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "WebEventSender.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "handler", 
+      "scope": "WebEventSender.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "WebEventSender.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "handler", 
+      "scope": "WebEventSender.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "self", 
+      "scope": "WebEventSender.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "None", 
+      "scope": "WebEventSender.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "self", 
+      "scope": "WebEventSender.sendEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "webEvent", 
+      "scope": "WebEventSender.sendEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "_logger", 
+      "scope": "WebEventSender.sendEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "webEvent", 
+      "scope": "WebEventSender.sendEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "BalanceEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "UnifiedTradeInEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "VehicleCompareEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "VehicleStateEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "ReactiveCommunicationEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "PlatformEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "RankedEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "BrowsersBridgeC2W", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "TelecomTokenEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "BattlePassEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "SeniorityAwardsEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "PersonalExchangeRatesDiscountsEventHandler", 
+      "scope": "WebEventSender._createHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "self", 
+      "scope": "WebEventSender._createHandlers"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Event"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattlePassEventHandler"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.client_web_api.battle_pass"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PersonalExchangeRatesDiscountsEventHandler"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.client_web_api.exchange"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PlatformEventHandler"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.client_web_api.platform"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BrowsersBridgeC2W"
+        }, 
+        {
+          "alias": "", 
+          "name": "RankedEventHandler"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.client_web_api.ranked"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ReactiveCommunicationEventHandler"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.client_web_api.reactive_comm"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SeniorityAwardsEventHandler"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.client_web_api.seniority_awards"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BalanceEventHandler"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.client_web_api.shop.stats"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TelecomTokenEventHandler"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.client_web_api.shop.telecom_rentals"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UnifiedTradeInEventHandler"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.client_web_api.shop.unified_trade_in"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleCompareEventHandler"
+        }, 
+        {
+          "alias": "", 
+          "name": "VehicleStateEventHandler"
+        }
+      ], 
+      "line_number": 14, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.client_web_api.util.vehicle"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 17, 
+      "relation_type": "INHERITS", 
+      "source_name": "common.WebEventSender", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "61a38c3abe4f729ddd48dfe26225797a2331ef4b", 
+  "size_bytes": 2017, 
+  "source_path": "scripts/client/web/client_web_api/common.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebEventSender|class", 
+      "kind": "class", 
+      "line": 17, 
+      "name": "WebEventSender", 
+      "qualified_name": "WebEventSender", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebEventSender.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "__init__", 
+      "qualified_name": "WebEventSender.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebEventSender.init|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "init", 
+      "qualified_name": "WebEventSender.init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebEventSender.fini|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "fini", 
+      "qualified_name": "WebEventSender.fini", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "webEvent"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebEventSender.sendEvent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "sendEvent", 
+      "qualified_name": "WebEventSender.sendEvent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebEventSender._createHandlers|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 38, 
+      "name": "_createHandlers", 
+      "qualified_name": "WebEventSender._createHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

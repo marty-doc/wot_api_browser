@@ -1,0 +1,164 @@
+{
+  "analyzed_source_sha1": "49845049515d851b7aab184296352d484735afb4", 
+  "attribute_accesses": [
+    {
+      "attribute": "pingMeAndThenJustTouchMe", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.pingMeAndThenJustTouchMe", 
+      "line_number": 11, 
+      "scope": "LaPingerComponent.pingMeAndThenJustTouchMe"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 5, 
+      "relation_type": "CALLS", 
+      "source_name": "LaPingerComponent.pingMeAndThenJustTouchMe", 
+      "target_name": "BigWorld.pingMeAndThenJustTouchMe"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "LaPingerComponent", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "BigWorld", 
+      "scope": "LaPingerComponent.pingMeAndThenJustTouchMe"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "ip", 
+      "scope": "LaPingerComponent.pingMeAndThenJustTouchMe"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "port", 
+      "scope": "LaPingerComponent.pingMeAndThenJustTouchMe"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "dbID", 
+      "scope": "LaPingerComponent.pingMeAndThenJustTouchMe"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "iterations", 
+      "scope": "LaPingerComponent.pingMeAndThenJustTouchMe"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "timeout", 
+      "scope": "LaPingerComponent.pingMeAndThenJustTouchMe"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "LaPingerComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "LaPingerComponent", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "LaPingerComponent.LaPingerComponent", 
+      "target_name": "BigWorld.StaticScriptComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "49845049515d851b7aab184296352d484735afb4", 
+  "size_bytes": 385, 
+  "source_path": "scripts/client/LaPingerComponent.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='BigWorld', ctx=Load()), attr='StaticScriptComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BigWorld.StaticScriptComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LaPingerComponent|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "LaPingerComponent", 
+      "qualified_name": "LaPingerComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LaPingerComponent.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "LaPingerComponent.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ip", 
+        "port", 
+        "dbID", 
+        "iterations", 
+        "timeout"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LaPingerComponent.pingMeAndThenJustTouchMe|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "pingMeAndThenJustTouchMe", 
+      "qualified_name": "LaPingerComponent.pingMeAndThenJustTouchMe", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "analyzed_source_sha1": "9c7982b2c1be8a7643cef8aacf89bbcda9aa9b2c", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 8, 
+      "scope": "utils"
+    }, 
+    {
+      "attribute": "uuid4", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "uuid.uuid4", 
+      "line_number": 13, 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "attribute": "setPayload", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "getCache().setPayload", 
+      "line_number": 14, 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "attribute": "pushClientMessage", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "systemMessages.proto.serviceChannel.pushClientMessage", 
+      "line_number": 15, 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "attribute": "serviceChannel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "systemMessages.proto.serviceChannel", 
+      "line_number": 15, 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "attribute": "proto", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "systemMessages.proto", 
+      "line_number": 15, 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "attribute": "GF_SM_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SCH_CLIENT_MSG_TYPE.GF_SM_TYPE", 
+      "line_number": 17, 
+      "scope": "pushGFNotification"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "pushGFNotification", 
+      "target_name": "str"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "pushGFNotification", 
+      "target_name": "uuid.uuid4"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "pushGFNotification", 
+      "target_name": "getCache().setPayload"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "pushGFNotification", 
+      "target_name": "getCache"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "msgType"
+      ], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "pushGFNotification", 
+      "target_name": "systemMessages.proto.serviceChannel.pushClientMessage"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "pushGFNotification", 
+      "target_name": "dict"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "utils", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "utils", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "typing", 
+      "scope": "utils"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "str", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "uuid", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "getCache", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "gfDataID", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "data", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "systemMessages", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "gfDataID", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "gfTemplate", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "notificationGuiSettings", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "notificationGuiSettings", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "dict", 
+      "scope": "pushGFNotification"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "SCH_CLIENT_MSG_TYPE", 
+      "scope": "pushGFNotification"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "uuid"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getCache"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "gui.impl.lobby.gf_notifications.cache"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SCH_CLIENT_MSG_TYPE"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "messenger.m_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ISystemMessages"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "skeletons.gui.system_messages"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GFNotificationTemplates"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "gui.impl.lobby.gf_notifications.constants"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9c7982b2c1be8a7643cef8aacf89bbcda9aa9b2c", 
+  "size_bytes": 922, 
+  "source_path": "scripts/client/gui/impl/lobby/gf_notifications/utils.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "gfTemplate", 
+        "data", 
+        "notificationGuiSettings", 
+        "systemMessages"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='systemMessages', value=Name(id='ISystemMessages', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pushGFNotification|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "pushGFNotification", 
+      "qualified_name": "pushGFNotification", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pushGFNotification.gfDataID|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "gfDataID", 
+      "qualified_name": "pushGFNotification.gfDataID", 
+      "value_expression": "Call(func=Name(id='str', ctx=Load()), args=[Call(func=Attribute(value=Name(id='uuid', ctx=Load()), attr='uuid4', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

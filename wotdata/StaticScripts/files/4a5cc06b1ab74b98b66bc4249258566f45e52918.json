@@ -1,0 +1,213 @@
+{
+  "analyzed_source_sha1": "a5f0ba66c7f0ed4d4524d14070d68737d57a2f82", 
+  "attribute_accesses": [
+    {
+      "attribute": "VEH_CMP_CUSTOMIZATION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOOLTIPS_CONSTANTS.VEH_CMP_CUSTOMIZATION", 
+      "line_number": 10, 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "attribute": "VEH_CMP_CUSTOMIZATION_UI", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOOLTIPS_CONSTANTS.VEH_CMP_CUSTOMIZATION_UI", 
+      "line_number": 10, 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "attribute": "VehCmpCustomizationTooltip", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "veh_cmp.VehCmpCustomizationTooltip", 
+      "line_number": 10, 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "attribute": "HangarParamContext", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "contexts.HangarParamContext", 
+      "line_number": 10, 
+      "scope": "getTooltipBuilders"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getTooltipBuilders", 
+      "target_name": "DataBuilder"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getTooltipBuilders", 
+      "target_name": "veh_cmp.VehCmpCustomizationTooltip"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getTooltipBuilders", 
+      "target_name": "contexts.HangarParamContext"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "getTooltipBuilders", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='DataBuilder', ctx=Load()), args=[Attribute(value=Name(id='TOOLTIPS_CONSTANTS', ctx=Load()), attr='VEH_CMP_CUSTOMIZATION', ctx=Load()), Attribute(value=Name(id='TOOLTIPS_CONSTANTS', ctx=Load()), attr='VEH_CMP_CUSTOMIZATION_UI', ctx=Load()), Call(func=Attribute(value=Name(id='veh_cmp', ctx=Load()), attr='VehCmpCustomizationTooltip', ctx=Load()), args=[Call(func=Attribute(value=Name(id='contexts', ctx=Load()), attr='HangarParamContext', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "veh_cmp_builders", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "DataBuilder", 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "TOOLTIPS_CONSTANTS", 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "TOOLTIPS_CONSTANTS", 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "veh_cmp", 
+      "scope": "getTooltipBuilders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "contexts", 
+      "scope": "getTooltipBuilders"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_cmp_builders", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TOOLTIPS_CONSTANTS"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_cmp_builders", 
+      "target_name": "gui.Scaleform.genConsts.TOOLTIPS_CONSTANTS"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "contexts"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_cmp_builders", 
+      "target_name": "gui.shared.tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "veh_cmp"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_cmp_builders", 
+      "target_name": "gui.shared.tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DataBuilder"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_cmp_builders", 
+      "target_name": "gui.shared.tooltips.builders"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a5f0ba66c7f0ed4d4524d14070d68737d57a2f82", 
+  "size_bytes": 587, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/tooltips/veh_cmp_builders.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='getTooltipBuilders')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getTooltipBuilders|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "getTooltipBuilders", 
+      "qualified_name": "getTooltipBuilders", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

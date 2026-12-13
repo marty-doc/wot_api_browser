@@ -1,0 +1,495 @@
+{
+  "analyzed_source_sha1": "03cac87cc10f941f3679318743f8967915b722a7", 
+  "attribute_accesses": [
+    {
+      "attribute": "initPerks", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_cache.initPerks", 
+      "line_number": 13, 
+      "scope": "init"
+    }, 
+    {
+      "attribute": "__perks", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__perks", 
+      "line_number": 20, 
+      "scope": "Cache.__init__"
+    }, 
+    {
+      "attribute": "__perks", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__perks", 
+      "line_number": 24, 
+      "scope": "Cache.initPerks"
+    }, 
+    {
+      "attribute": "__perks", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__perks", 
+      "line_number": 25, 
+      "scope": "Cache.initPerks"
+    }, 
+    {
+      "attribute": "__perks", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__perks", 
+      "line_number": 26, 
+      "scope": "Cache.initPerks"
+    }, 
+    {
+      "attribute": "__perks", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__perks", 
+      "line_number": 31, 
+      "scope": "Cache.perks"
+    }, 
+    {
+      "attribute": "initPerks", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.initPerks", 
+      "line_number": 32, 
+      "scope": "Cache.perks"
+    }, 
+    {
+      "attribute": "__perks", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__perks", 
+      "line_number": 33, 
+      "scope": "Cache.perks"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "init", 
+      "target_name": "Cache"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "init", 
+      "target_name": "g_cache.initPerks"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Cache.initPerks", 
+      "target_name": "PerksCashe"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Cache.initPerks", 
+      "target_name": "readPerksCacheFromXML"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Cache.perks", 
+      "target_name": "self.initPerks"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "GLOBAL", 
+      "line": 10, 
+      "names": [
+        "g_cache"
+      ], 
+      "scope": "init"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "init", 
+      "test": "Name(id='preloadEverything', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 20, 
+      "scope": "Cache.__init__", 
+      "target": "self.__perks", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "Cache.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "Cache.initPerks", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='__perks', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 25, 
+      "scope": "Cache.initPerks", 
+      "target": "self.__perks", 
+      "value_expression": "Call(func=Name(id='PerksCashe', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "Cache.initPerks", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 31, 
+      "scope": "Cache.perks", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='__perks', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "Cache.perks", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__perks', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "perks", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "ITEM_DEFS_PATH", 
+      "scope": "perks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "None", 
+      "scope": "perks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "Cache", 
+      "scope": "init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "preloadEverything", 
+      "scope": "init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "g_cache", 
+      "scope": "init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "Cache.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "Cache.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "Cache.initPerks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "None", 
+      "scope": "Cache.initPerks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "Cache.initPerks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "PerksCashe", 
+      "scope": "Cache.initPerks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "readPerksCacheFromXML", 
+      "scope": "Cache.initPerks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "Cache.initPerks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "_PERK_XML_PATH", 
+      "scope": "Cache.initPerks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "self", 
+      "scope": "Cache.perks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "None", 
+      "scope": "Cache.perks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "self", 
+      "scope": "Cache.perks"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "self", 
+      "scope": "Cache.perks"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "perks", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ITEM_DEFS_PATH"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "perks", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "readPerksCacheFromXML"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "perks", 
+      "target_name": "items.readers.perks_readers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PerksCashe"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "perks", 
+      "target_name": "items.components.perks_components"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "perks.Cache", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "03cac87cc10f941f3679318743f8967915b722a7", 
+  "size_bytes": 885, 
+  "source_path": "scripts/common/items/perks.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_PERK_XML_PATH|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "_PERK_XML_PATH", 
+      "qualified_name": "_PERK_XML_PATH", 
+      "value_expression": "BinOp(left=Name(id='ITEM_DEFS_PATH', ctx=Load()), op=Add(), right=Str(s='perks/'))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "g_cache|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "g_cache", 
+      "qualified_name": "g_cache", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "preloadEverything"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "init|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "init", 
+      "qualified_name": "init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "init.g_cache|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "g_cache", 
+      "qualified_name": "init.g_cache", 
+      "value_expression": "Call(func=Name(id='Cache', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "Cache", 
+      "qualified_name": "Cache", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "__slots__", 
+      "qualified_name": "Cache.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='__perks')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "__init__", 
+      "qualified_name": "Cache.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.initPerks|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "initPerks", 
+      "qualified_name": "Cache.initPerks", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.perks|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "perks", 
+      "qualified_name": "Cache.perks", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

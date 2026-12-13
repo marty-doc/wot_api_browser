@@ -1,0 +1,90 @@
+{
+  "analyzed_source_sha1": "49fcdb4127d35046bd8df88eee275875dd728829", 
+  "attribute_accesses": [
+    {
+      "attribute": "EVENT_BATTLES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_GUI_TYPE.EVENT_BATTLES", 
+      "line_number": 5, 
+      "scope": "EventBattlesStorage"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "event_battles_storage", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "ARENA_GUI_TYPE", 
+      "scope": "EventBattlesStorage"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SessionStorage"
+        }, 
+        {
+          "alias": "", 
+          "name": "ARENA_GUI_TYPE"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "event_battles_storage", 
+      "target_name": "gui.prb_control.storages.local_storage"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "event_battles_storage.EventBattlesStorage", 
+      "target_name": "SessionStorage"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "49fcdb4127d35046bd8df88eee275875dd728829", 
+  "size_bytes": 261, 
+  "source_path": "scripts/client/gui/prb_control/storages/event_battles_storage.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SessionStorage', ctx=Load())"
+      ], 
+      "bases": [
+        "SessionStorage"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBattlesStorage|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "EventBattlesStorage", 
+      "qualified_name": "EventBattlesStorage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBattlesStorage._GUI_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "_GUI_TYPE", 
+      "qualified_name": "EventBattlesStorage._GUI_TYPE", 
+      "value_expression": "Attribute(value=Name(id='ARENA_GUI_TYPE', ctx=Load()), attr='EVENT_BATTLES', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

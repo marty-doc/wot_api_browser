@@ -1,0 +1,339 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "030a926cd43feafbd7580e387504ed70ea355d75", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 9, 
+      "scope": "WheeledDashMiscEvents.__init__"
+    }, 
+    {
+      "attribute": "onImpulseStarted", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onImpulseStarted", 
+      "line_number": 10, 
+      "scope": "WheeledDashMiscEvents.__init__"
+    }, 
+    {
+      "attribute": "_createEvent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._createEvent", 
+      "line_number": 10, 
+      "scope": "WheeledDashMiscEvents.__init__"
+    }, 
+    {
+      "attribute": "IGNORED_EVENTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ClientEventsContainerDebugger.IGNORED_EVENTS", 
+      "line_number": 17, 
+      "scope": "WheeledDashMiscEventsDebugger"
+    }
+  ], 
+  "bytecode_size_bytes": 1579, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WheeledDashMiscEvents.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "WheeledDashMiscEvents.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WheeledDashMiscEvents.__init__", 
+      "target_name": "self._createEvent"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WheeledDashMiscEvents._createEventsDebugger", 
+      "target_name": "WheeledDashMiscEventsDebugger"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "WheeledDashMiscEvents.__init__", 
+      "target": "self.onImpulseStarted", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_createEvent', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "WheeledDashMiscEvents._createEventsDebugger", 
+      "value_expression": "Call(func=Name(id='WheeledDashMiscEventsDebugger', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_fno2bw', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\2b0f4efe1b59_mechanic_events.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 873, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1579, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:02:28 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:02:28 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "mechanic_events", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "super", 
+      "scope": "WheeledDashMiscEvents.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "WheeledDashMiscEvents", 
+      "scope": "WheeledDashMiscEvents.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "WheeledDashMiscEvents.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "WheeledDashMiscEvents.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "WheeledDashMiscEvents.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "WheeledDashMiscEventsDebugger", 
+      "scope": "WheeledDashMiscEvents._createEventsDebugger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "WheeledDashMiscEvents._createEventsDebugger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "ClientEventsContainerDebugger", 
+      "scope": "WheeledDashMiscEventsDebugger"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_events", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ClientEventsContainer"
+        }, 
+        {
+          "alias": "", 
+          "name": "ClientEventsContainerDebugger"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_events", 
+      "target_name": "events_containers.common.containers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IWheeledDashEventsLogic"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_events", 
+      "target_name": "vehicles.mechanics.generic_mechanics.wheeled_dash.mechanic_interfaces"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_events.WheeledDashMiscEvents", 
+      "target_name": "ClientEventsContainer"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_events.WheeledDashMiscEvents", 
+      "target_name": "IWheeledDashEventsLogic"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_events.WheeledDashMiscEventsDebugger", 
+      "target_name": "ClientEventsContainerDebugger"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "92731f5ba267bb967e0e19b843ecdebe8afa4cc7", 
+  "size_bytes": 873, 
+  "source_path": "scripts/client/vehicles/mechanics/generic_mechanics/wheeled_dash/mechanic_events.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ClientEventsContainer', ctx=Load())", 
+        "Name(id='IWheeledDashEventsLogic', ctx=Load())"
+      ], 
+      "bases": [
+        "ClientEventsContainer", 
+        "IWheeledDashEventsLogic"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WheeledDashMiscEvents|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "WheeledDashMiscEvents", 
+      "qualified_name": "WheeledDashMiscEvents", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WheeledDashMiscEvents.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "WheeledDashMiscEvents.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WheeledDashMiscEvents._createEventsDebugger|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_createEventsDebugger", 
+      "qualified_name": "WheeledDashMiscEvents._createEventsDebugger", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ClientEventsContainerDebugger', ctx=Load())"
+      ], 
+      "bases": [
+        "ClientEventsContainerDebugger"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WheeledDashMiscEventsDebugger|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "WheeledDashMiscEventsDebugger", 
+      "qualified_name": "WheeledDashMiscEventsDebugger", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WheeledDashMiscEventsDebugger.IGNORED_EVENTS|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "IGNORED_EVENTS", 
+      "qualified_name": "WheeledDashMiscEventsDebugger.IGNORED_EVENTS", 
+      "value_expression": "BinOp(left=Attribute(value=Name(id='ClientEventsContainerDebugger', ctx=Load()), attr='IGNORED_EVENTS', ctx=Load()), op=Add(), right=Tuple(elts=[Str(s='onImpulseStarted')], ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WheeledDashMiscEventsDebugger._EVENTS_DEBUG_PREFIX|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "_EVENTS_DEBUG_PREFIX", 
+      "qualified_name": "WheeledDashMiscEventsDebugger._EVENTS_DEBUG_PREFIX", 
+      "value_expression": "Str(s='WHEELED_DASH_MISC')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

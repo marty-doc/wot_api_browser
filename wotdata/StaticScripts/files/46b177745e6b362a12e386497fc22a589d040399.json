@@ -1,0 +1,909 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "da10cb52e7a31d6ce7201a761b05b485859190ba", 
+  "attribute_accesses": [
+    {
+      "attribute": "is_multipart", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.is_multipart", 
+      "line_number": 12, 
+      "scope": "walk"
+    }, 
+    {
+      "attribute": "get_payload", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.get_payload", 
+      "line_number": 13, 
+      "scope": "walk"
+    }, 
+    {
+      "attribute": "walk", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "subpart.walk", 
+      "line_number": 14, 
+      "scope": "walk"
+    }, 
+    {
+      "attribute": "walk", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "msg.walk", 
+      "line_number": 19, 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "attribute": "get_payload", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "subpart.get_payload", 
+      "line_number": 20, 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "attribute": "walk", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "msg.walk", 
+      "line_number": 27, 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "attribute": "get_content_maintype", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "subpart.get_content_maintype", 
+      "line_number": 28, 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "attribute": "get_content_subtype", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "subpart.get_content_subtype", 
+      "line_number": 29, 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "attribute": "stdout", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.stdout", 
+      "line_number": 37, 
+      "scope": "_structure"
+    }, 
+    {
+      "attribute": "get_content_type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "msg.get_content_type", 
+      "line_number": 39, 
+      "scope": "_structure"
+    }, 
+    {
+      "attribute": "get_default_type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "msg.get_default_type", 
+      "line_number": 41, 
+      "scope": "_structure"
+    }, 
+    {
+      "attribute": "is_multipart", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "msg.is_multipart", 
+      "line_number": 44, 
+      "scope": "_structure"
+    }, 
+    {
+      "attribute": "get_payload", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "msg.get_payload", 
+      "line_number": 45, 
+      "scope": "_structure"
+    }
+  ], 
+  "bytecode_size_bytes": 2199, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "walk", 
+      "target_name": "self.is_multipart"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "walk", 
+      "target_name": "self.get_payload"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "walk", 
+      "target_name": "subpart.walk"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "body_line_iterator", 
+      "target_name": "msg.walk"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "decode"
+      ], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "body_line_iterator", 
+      "target_name": "subpart.get_payload"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "body_line_iterator", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "body_line_iterator", 
+      "target_name": "StringIO"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "typed_subpart_iterator", 
+      "target_name": "msg.walk"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "typed_subpart_iterator", 
+      "target_name": "subpart.get_content_maintype"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "typed_subpart_iterator", 
+      "target_name": "subpart.get_content_subtype"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "end", 
+        "file"
+      ], 
+      "line_number": 39, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_structure", 
+      "target_name": "print"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_structure", 
+      "target_name": "msg.get_content_type"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "file"
+      ], 
+      "line_number": 41, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_structure", 
+      "target_name": "print"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_structure", 
+      "target_name": "msg.get_default_type"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "file"
+      ], 
+      "line_number": 43, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_structure", 
+      "target_name": "print"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 44, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_structure", 
+      "target_name": "msg.is_multipart"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 45, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_structure", 
+      "target_name": "msg.get_payload"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "_structure", 
+      "target_name": "_structure"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "YIELD", 
+      "line": 11, 
+      "scope": "walk", 
+      "value_expression": "Name(id='self', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "walk", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='is_multipart', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='get_payload', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 13, 
+      "scope": "walk", 
+      "target": "Name(id='subpart', ctx=Store())"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='subpart', ctx=Load()), attr='walk', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 14, 
+      "scope": "walk", 
+      "target": "Name(id='subsubpart', ctx=Store())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 15, 
+      "scope": "walk", 
+      "value_expression": "Name(id='subsubpart', ctx=Load())"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='msg', ctx=Load()), attr='walk', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 19, 
+      "scope": "body_line_iterator", 
+      "target": "Name(id='subpart', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "body_line_iterator", 
+      "test": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='payload', ctx=Load()), Name(id='str', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='StringIO', ctx=Load()), args=[Name(id='payload', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 22, 
+      "scope": "body_line_iterator", 
+      "target": "Name(id='line', ctx=Store())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 23, 
+      "scope": "body_line_iterator", 
+      "value_expression": "Name(id='line', ctx=Load())"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='msg', ctx=Load()), attr='walk', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 27, 
+      "scope": "typed_subpart_iterator", 
+      "target": "Name(id='subpart', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 28, 
+      "scope": "typed_subpart_iterator", 
+      "test": "Compare(left=Call(func=Attribute(value=Name(id='subpart', ctx=Load()), attr='get_content_maintype', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Name(id='maintype', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 29, 
+      "scope": "typed_subpart_iterator", 
+      "test": "BoolOp(op=Or(), values=[Compare(left=Name(id='subtype', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())]), Compare(left=Call(func=Attribute(value=Name(id='subpart', ctx=Load()), attr='get_content_subtype', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Name(id='subtype', ctx=Load())])])"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 30, 
+      "scope": "typed_subpart_iterator", 
+      "value_expression": "Name(id='subpart', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "typed_subpart_iterator", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 36, 
+      "scope": "_structure", 
+      "test": "Compare(left=Name(id='fp', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 40, 
+      "scope": "_structure", 
+      "test": "Name(id='include_default', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 44, 
+      "scope": "_structure", 
+      "test": "Call(func=Attribute(value=Name(id='msg', ctx=Load()), attr='is_multipart', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='msg', ctx=Load()), attr='get_payload', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 45, 
+      "scope": "_structure", 
+      "target": "Name(id='subpart', ctx=Store())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 48, 
+      "scope": "_structure", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_flvcwx', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\46b177745e6b_iterators.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1555, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2199, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:34:07 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:34:07 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "iterators", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "walk"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "walk"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "walk"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "subpart", 
+      "scope": "walk"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "subsubpart", 
+      "scope": "walk"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "msg", 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "subpart", 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "decode", 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "isinstance", 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "payload", 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "str", 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "StringIO", 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "payload", 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "line", 
+      "scope": "body_line_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "msg", 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "subpart", 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "maintype", 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "subtype", 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "None", 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "subpart", 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "subtype", 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "subpart", 
+      "scope": "typed_subpart_iterator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "fp", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "None", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "sys", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "level", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "print", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "tab", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "msg", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "fp", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "include_default", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "print", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "msg", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "fp", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "print", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "fp", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "msg", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "msg", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "_structure", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "subpart", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "fp", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "level", 
+      "scope": "_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "include_default", 
+      "scope": "_structure"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "print_function"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "iterators", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "unicode_literals"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "iterators", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "division"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "iterators", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "iterators", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "iterators", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StringIO"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "iterators", 
+      "target_name": "io"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0a3561aeee71979c88069a6fb7b7e2678023a39c", 
+  "size_bytes": 1555, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/future/backports/email/iterators.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s=u'body_line_iterator'), Str(s=u'typed_subpart_iterator'), Str(s=u'walk')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "walk|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "walk", 
+      "qualified_name": "walk", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "msg", 
+        "decode"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "body_line_iterator|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "body_line_iterator", 
+      "qualified_name": "body_line_iterator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "body_line_iterator.payload|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "payload", 
+      "qualified_name": "body_line_iterator.payload", 
+      "value_expression": "Call(func=Attribute(value=Name(id='subpart', ctx=Load()), attr='get_payload', ctx=Load()), args=[], keywords=[keyword(arg='decode', value=Name(id='decode', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "msg", 
+        "maintype", 
+        "subtype"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s=u'text')", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "typed_subpart_iterator|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "typed_subpart_iterator", 
+      "qualified_name": "typed_subpart_iterator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "msg", 
+        "fp", 
+        "level", 
+        "include_default"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Num(n=0)", 
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_structure|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "_structure", 
+      "qualified_name": "_structure", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_structure.fp|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "fp", 
+      "qualified_name": "_structure.fp", 
+      "value_expression": "Attribute(value=Name(id='sys', ctx=Load()), attr='stdout', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_structure.tab|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "tab", 
+      "qualified_name": "_structure.tab", 
+      "value_expression": "BinOp(left=Str(s=u' '), op=Mult(), right=BinOp(left=Name(id='level', ctx=Load()), op=Mult(), right=Num(n=4)))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

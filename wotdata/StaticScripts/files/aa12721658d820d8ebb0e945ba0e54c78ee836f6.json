@@ -1,0 +1,103 @@
+{
+  "analyzed_source_sha1": "d59dd6290954280ae699b40a49e8b980682f1794", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 4, 
+      "scope": "itertools"
+    }, 
+    {
+      "exception_type": "Name(id='NameError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 7, 
+      "scope": "itertools", 
+      "target": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "itertools", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "izip_longest", 
+      "scope": "itertools"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "ifilterfalse", 
+      "scope": "itertools"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "NameError", 
+      "scope": "itertools"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "itertools", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "itertools", 
+      "target_name": "itertools"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d59dd6290954280ae699b40a49e8b980682f1794", 
+  "size_bytes": 253, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/future/moves/itertools.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "zip_longest|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "zip_longest", 
+      "qualified_name": "zip_longest", 
+      "value_expression": "Name(id='izip_longest', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "filterfalse|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "filterfalse", 
+      "qualified_name": "filterfalse", 
+      "value_expression": "Name(id='ifilterfalse', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

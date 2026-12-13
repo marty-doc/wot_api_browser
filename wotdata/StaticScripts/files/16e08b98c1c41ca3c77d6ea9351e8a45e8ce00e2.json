@@ -1,0 +1,457 @@
+{
+  "analyzed_source_sha1": "1baab46171ffa1e7d7e183a31a34c164ce63308c", 
+  "attribute_accesses": [
+    {
+      "attribute": "header", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.headerButton.tooltips.grinchSquad.header", 
+      "line_number": 21, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "grinchSquad", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.headerButton.tooltips.grinchSquad", 
+      "line_number": 21, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "tooltips", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.headerButton.tooltips", 
+      "line_number": 21, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "headerButton", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.headerButton", 
+      "line_number": 21, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "platoon", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon", 
+      "line_number": 21, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "strings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings", 
+      "line_number": 21, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "body", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.headerButton.tooltips.grinchSquad.body", 
+      "line_number": 22, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "grinchSquad", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.headerButton.tooltips.grinchSquad", 
+      "line_number": 22, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "tooltips", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.headerButton.tooltips", 
+      "line_number": 22, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "headerButton", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.headerButton", 
+      "line_number": 22, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "platoon", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon", 
+      "line_number": 22, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "attribute": "strings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings", 
+      "line_number": 22, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchLobbyHeaderHelper._getDisabledFightTooltipData", 
+      "target_name": "getGrinchFightBtnTooltipData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchLobbyHeaderHelper._getOutSquadTooltipData", 
+      "target_name": "R.strings.platoon.headerButton.tooltips.grinchSquad.header"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchLobbyHeaderHelper._getOutSquadTooltipData", 
+      "target_name": "R.strings.platoon.headerButton.tooltips.grinchSquad.body"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "controls_helpers", 
+      "test": "Name(id='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "GrinchLobbyHeaderHelper._getDisabledFightTooltipData", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='getGrinchFightBtnTooltipData', ctx=Load()), args=[Name(id='prbValidation', ctx=Load()), Name(id='isInSquad', ctx=Load())], keywords=[], starargs=None, kwargs=None), Name(id='False', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData", 
+      "value_expression": "Tuple(elts=[Name(id='header', ctx=Load()), Name(id='body', ctx=Load()), Dict(keys=[], values=[])], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "GrinchLobbyHeaderHelper.getHeaderType", 
+      "value_expression": "Name(id='GrinchLobbyHeader', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "controls_helpers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "TYPE_CHECKING", 
+      "scope": "controls_helpers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "getGrinchFightBtnTooltipData", 
+      "scope": "GrinchLobbyHeaderHelper._getDisabledFightTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "prbValidation", 
+      "scope": "GrinchLobbyHeaderHelper._getDisabledFightTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "isInSquad", 
+      "scope": "GrinchLobbyHeaderHelper._getDisabledFightTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "False", 
+      "scope": "GrinchLobbyHeaderHelper._getDisabledFightTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "R", 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "R", 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "header", 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "body", 
+      "scope": "GrinchLobbyHeaderHelper._getOutSquadTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "GrinchLobbyHeader", 
+      "scope": "GrinchLobbyHeaderHelper.getHeaderType"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TYPE_CHECKING"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getGrinchFightBtnTooltipData"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "grinch.gui.Scaleform.daapi.view.lobby.header.helpers.fight_btn_tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GrinchLobbyHeader"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "grinch.gui.impl.lobby.page.lobby_header"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DefaultLobbyHeaderHelper"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.header.helpers.controls_helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Type"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewComponent"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "gui.impl.pub.view_component"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "controls_helpers.GrinchLobbyHeaderHelper", 
+      "target_name": "DefaultLobbyHeaderHelper"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1baab46171ffa1e7d7e183a31a34c164ce63308c", 
+  "size_bytes": 1195, 
+  "source_path": "scripts/client/grinch/gui/Scaleform/daapi/view/lobby/header/helpers/controls_helpers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='DefaultLobbyHeaderHelper', ctx=Load())"
+      ], 
+      "bases": [
+        "DefaultLobbyHeaderHelper"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchLobbyHeaderHelper|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "GrinchLobbyHeaderHelper", 
+      "qualified_name": "GrinchLobbyHeaderHelper", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchLobbyHeaderHelper.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "__slots__", 
+      "qualified_name": "GrinchLobbyHeaderHelper.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "prbValidation", 
+        "isInSquad"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchLobbyHeaderHelper._getDisabledFightTooltipData|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "_getDisabledFightTooltipData", 
+      "qualified_name": "GrinchLobbyHeaderHelper._getDisabledFightTooltipData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "_"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchLobbyHeaderHelper._getOutSquadTooltipData|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "_getOutSquadTooltipData", 
+      "qualified_name": "GrinchLobbyHeaderHelper._getOutSquadTooltipData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchLobbyHeaderHelper._getOutSquadTooltipData.header|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "header", 
+      "qualified_name": "GrinchLobbyHeaderHelper._getOutSquadTooltipData.header", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='strings', ctx=Load()), attr='platoon', ctx=Load()), attr='headerButton', ctx=Load()), attr='tooltips', ctx=Load()), attr='grinchSquad', ctx=Load()), attr='header', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchLobbyHeaderHelper._getOutSquadTooltipData.body|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "body", 
+      "qualified_name": "GrinchLobbyHeaderHelper._getOutSquadTooltipData.body", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='strings', ctx=Load()), attr='platoon', ctx=Load()), attr='headerButton', ctx=Load()), attr='tooltips', ctx=Load()), attr='grinchSquad', ctx=Load()), attr='body', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchLobbyHeaderHelper.getHeaderType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "getHeaderType", 
+      "qualified_name": "GrinchLobbyHeaderHelper.getHeaderType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

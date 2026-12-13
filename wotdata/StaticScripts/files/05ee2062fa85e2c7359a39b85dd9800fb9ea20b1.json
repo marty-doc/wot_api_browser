@@ -1,0 +1,225 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "a89b33bf55e7e286b5b9d149b1451b1b8f1efb08", 
+  "attribute_accesses": [
+    {
+      "attribute": "g_instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MessengerEntry.g_instance", 
+      "line_number": 8, 
+      "scope": "messengerEntryProperty.__get__"
+    }, 
+    {
+      "attribute": "channelsCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MessengerEntry.g_instance.gui.channelsCtrl", 
+      "line_number": 14, 
+      "scope": "channelsCtrlProperty.__get__"
+    }, 
+    {
+      "attribute": "gui", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MessengerEntry.g_instance.gui", 
+      "line_number": 14, 
+      "scope": "channelsCtrlProperty.__get__"
+    }, 
+    {
+      "attribute": "g_instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MessengerEntry.g_instance", 
+      "line_number": 14, 
+      "scope": "channelsCtrlProperty.__get__"
+    }
+  ], 
+  "bytecode_size_bytes": 1011, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "messengerEntryProperty.__get__", 
+      "value_expression": "Attribute(value=Name(id='MessengerEntry', ctx=Load()), attr='g_instance', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "channelsCtrlProperty.__get__", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Name(id='MessengerEntry', ctx=Load()), attr='g_instance', ctx=Load()), attr='gui', ctx=Load()), attr='channelsCtrl', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_wxlbsc', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\05ee2062fa85_inject.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 415, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1011, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:43:18 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:43:18 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "inject", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "MessengerEntry", 
+      "scope": "messengerEntryProperty.__get__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "MessengerEntry", 
+      "scope": "channelsCtrlProperty.__get__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "inject", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MessengerEntry"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "inject", 
+      "target_name": "messenger"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "inject.messengerEntryProperty", 
+      "target_name": "property"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "inject.channelsCtrlProperty", 
+      "target_name": "property"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "98e5d85ac69450deb7b0fccb0b95c60d76e57cb1", 
+  "size_bytes": 415, 
+  "source_path": "scripts/client/messenger/inject.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "bases": [
+        "property"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "messengerEntryProperty|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "messengerEntryProperty", 
+      "qualified_name": "messengerEntryProperty", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "obj", 
+        "objType"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "messengerEntryProperty.__get__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__get__", 
+      "qualified_name": "messengerEntryProperty.__get__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "bases": [
+        "property"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "channelsCtrlProperty|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "channelsCtrlProperty", 
+      "qualified_name": "channelsCtrlProperty", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "obj", 
+        "objType"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "channelsCtrlProperty.__get__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "__get__", 
+      "qualified_name": "channelsCtrlProperty.__get__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

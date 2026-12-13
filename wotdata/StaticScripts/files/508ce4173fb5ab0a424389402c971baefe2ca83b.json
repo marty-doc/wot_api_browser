@@ -1,0 +1,252 @@
+{
+  "analyzed_source_sha1": "c9bcc78f2880320ce8d88c12c66295eb90f3e468", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_updateS"
+    }, 
+    {
+      "attribute": "as_update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_update", 
+      "line_number": 8, 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_updateS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_updateS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 11, 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_setSideS"
+    }, 
+    {
+      "attribute": "as_setSide", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setSide", 
+      "line_number": 12, 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_setSideS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 12, 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_setSideS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapsTrainingPrebattleTimerMeta.as_updateS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MapsTrainingPrebattleTimerMeta.as_updateS", 
+      "target_name": "self.flashObject.as_update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapsTrainingPrebattleTimerMeta.as_setSideS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MapsTrainingPrebattleTimerMeta.as_setSideS", 
+      "target_name": "self.flashObject.as_setSide"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_updateS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_updateS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_update', ctx=Load()), args=[Name(id='data', ctx=Load()), Name(id='text', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_setSideS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_setSideS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setSide', ctx=Load()), args=[Name(id='side', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "MapsTrainingPrebattleTimerMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_updateS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_updateS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "data", 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_updateS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "text", 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_updateS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_setSideS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_setSideS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "side", 
+      "scope": "MapsTrainingPrebattleTimerMeta.as_setSideS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PreBattleTimerBase"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "MapsTrainingPrebattleTimerMeta", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.prebattle_timers.timer_base"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "MapsTrainingPrebattleTimerMeta.MapsTrainingPrebattleTimerMeta", 
+      "target_name": "PreBattleTimerBase"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c9bcc78f2880320ce8d88c12c66295eb90f3e468", 
+  "size_bytes": 520, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/MapsTrainingPrebattleTimerMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PreBattleTimerBase', ctx=Load())"
+      ], 
+      "bases": [
+        "PreBattleTimerBase"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingPrebattleTimerMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "MapsTrainingPrebattleTimerMeta", 
+      "qualified_name": "MapsTrainingPrebattleTimerMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data", 
+        "text"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingPrebattleTimerMeta.as_updateS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_updateS", 
+      "qualified_name": "MapsTrainingPrebattleTimerMeta.as_updateS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "side"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingPrebattleTimerMeta.as_setSideS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "as_setSideS", 
+      "qualified_name": "MapsTrainingPrebattleTimerMeta.as_setSideS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

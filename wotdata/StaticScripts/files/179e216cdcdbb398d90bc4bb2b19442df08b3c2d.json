@@ -1,0 +1,282 @@
+{
+  "analyzed_source_sha1": "fa4d02d318da46ee8d835d1fc02ecb029771263f", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 8, 
+      "scope": "UserMissionChildPresenter"
+    }, 
+    {
+      "attribute": "GROUP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.GROUP", 
+      "line_number": 14, 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged"
+    }, 
+    {
+      "attribute": "setGroupVisibility", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._widgetService.setGroupVisibility", 
+      "line_number": 16, 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged"
+    }, 
+    {
+      "attribute": "_widgetService", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._widgetService", 
+      "line_number": 16, 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged"
+    }, 
+    {
+      "attribute": "GROUP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.GROUP", 
+      "line_number": 16, 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged"
+    }, 
+    {
+      "attribute": "isVisible", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.isVisible", 
+      "line_number": 16, 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "UserMissionChildPresenter", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "UserMissionChildPresenter._notifyVisibilityChanged", 
+      "target_name": "self._widgetService.setGroupVisibility"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "UserMissionChildPresenter._notifyVisibilityChanged", 
+      "target_name": "self.isVisible"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "UserMissionChildPresenter.isVisible", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='GROUP', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "base_child_presenter", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "dependency", 
+      "scope": "UserMissionChildPresenter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "IUserMissionWidgetService", 
+      "scope": "UserMissionChildPresenter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "True", 
+      "scope": "UserMissionChildPresenter.isVisible"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "UserMissionChildPresenter._notifyVisibilityChanged"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_child_presenter", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IUserMissionWidgetService"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_child_presenter", 
+      "target_name": "gui.impl.lobby.user_missions.hangar_widget.services"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_child_presenter", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "base_child_presenter.UserMissionChildPresenter", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fa4d02d318da46ee8d835d1fc02ecb029771263f", 
+  "size_bytes": 626, 
+  "source_path": "scripts/client/gui/impl/lobby/user_missions/hangar_widget/presenters/base_child_presenter.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UserMissionChildPresenter|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "UserMissionChildPresenter", 
+      "qualified_name": "UserMissionChildPresenter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UserMissionChildPresenter.GROUP|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "GROUP", 
+      "qualified_name": "UserMissionChildPresenter.GROUP", 
+      "value_expression": "Str(s='')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UserMissionChildPresenter._widgetService|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_widgetService", 
+      "qualified_name": "UserMissionChildPresenter._widgetService", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IUserMissionWidgetService', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UserMissionChildPresenter.isVisible|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "isVisible", 
+      "qualified_name": "UserMissionChildPresenter.isVisible", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UserMissionChildPresenter._notifyVisibilityChanged|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "_notifyVisibilityChanged", 
+      "qualified_name": "UserMissionChildPresenter._notifyVisibilityChanged", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,930 @@
+# frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel runtime API
+
+- Module: frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:40:56Z
+- Symbols: 61
+- Resources: 0
+
+## Runtime symbols
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 17, 
+  "attribute_names": [
+    "ARENA_PERIOD", 
+    "BigWorld", 
+    "EPIC_SOUND", 
+    "FrontlineReinforcementPanel", 
+    "FrontlineReinforcementPanelMeta", 
+    "IArenaPeriodController", 
+    "IBattleSessionProvider", 
+    "absolute_import", 
+    "dependency", 
+    "getSoundNotifications", 
+    "time_utils"
+  ]
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.ARENA_PERIOD
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "AFTERBATTLE", 
+    "BATTLE", 
+    "IDLE", 
+    "PREBATTLE", 
+    "WAITING"
+  ], 
+  "bases": []
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.EPIC_SOUND
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 71, 
+  "attribute_names": [
+    "BF_EB_AIRSTRIKE_ATK", 
+    "BF_EB_AIRSTRIKE_DEF", 
+    "BF_EB_AIR_STRIKE_WARNING", 
+    "BF_EB_AIR_SUPPORT", 
+    "BF_EB_ALL_ENEMIES_DESTROYED", 
+    "BF_EB_BASE_CAPTURE_SIREN_SOUND", 
+    "BF_EB_CLOSED_ZONE_ARTILLERY", 
+    "BF_EB_ENTER_CLOSED_ZONE", 
+    "BF_EB_ENTER_PROTECTION_ZONE", 
+    "BF_EB_EQUIPMENT_SOUND_LIST", 
+    "BF_EB_GENERAL", 
+    "BF_EB_GLOBAL_MESSAGE", 
+    "BF_EB_HQ_DESTROYED_ATK_OR_DEF", 
+    "BF_EB_LANDING_ZONE_PROTECTION", 
+    "BF_EB_MAIN_OBJECTIVES_ALL_DOWN", 
+    "BF_EB_MAIN_OBJECTIVES_ONE_DESTROYED", 
+    "BF_EB_MAIN_OBJECTIVES_ONLY_ONE_LEFT", 
+    "BF_EB_MAIN_OBJECTIVES_REACHED_ATK", 
+    "BF_EB_MAIN_OBJECTIVES_REACHED_DEF", 
+    "BF_EB_NEW_OBJECTIVE", 
+    "BF_EB_OBJECTIVE_UNDER_ATTACK_ATK", 
+    "BF_EB_OBJECTIVE_UNDER_ATTACK_DEF", 
+    "BF_EB_RANK_UP", 
+    "BF_EB_RECOVERY_CANCELED", 
+    "BF_EB_RECOVERY_REQUESTED", 
+    "BF_EB_RECOVERY_SUCCESSFUL", 
+    "BF_EB_REINFORCEMENTS_ARRIVED", 
+    "BF_EB_REINFORCEMENTS_CEASED", 
+    "BF_EB_RETREAT_SUCCESSFUL", 
+    "BF_EB_SPECIFIC_TIME", 
+    "BF_EB_START_BATTLE", 
+    "BF_EB_STOP_TICKING", 
+    "BF_EB_TIME_OUT", 
+    "BF_EB_VO_MESSAGES", 
+    "BF_EB_WPN_ZONE_PROTECTION", 
+    "BF_EB_ZONE_CAPTURED_ATK", 
+    "BF_EB_ZONE_CAPTURED_DEF", 
+    "BF_EB_ZONE_CONTESTED_ATK", 
+    "BF_EB_ZONE_CONTESTED_DEF", 
+    "EB_ABILITY_MINEFIELD_APPLY", 
+    "EB_ABILITY_MINEFIELD_BLOCK", 
+    "EB_ABILITY_MINEFIELD_HITS_TARGET", 
+    "EB_ABILITY_RENOVATION_COMPLETED", 
+    "EB_ABILITY_STEALTH_START", 
+    "EB_ABILITY_STEALTH_STOP", 
+    "EB_READY_FOR_DEPLOYMENT", 
+    "EB_TANKS_UNLOCKED", 
+    "EB_UI_ADD_TIME_EMERGENCE", 
+    "EB_UI_CANNON_DESTRUCTION_CROSS", 
+    "EB_UI_CANNON_DESTRUCTION_DISAPPEARANCE", 
+    "EB_UI_CANNON_DESTRUCTION_EMERGENCE", 
+    "EB_UI_REPPAIR_POINT_COMPLETED", 
+    "EB_UI_REPPAIR_POINT_PROGRESS", 
+    "EB_UI_REPPAIR_POINT_PROGRESS_STOP", 
+    "EB_VO_RESERVE_UNLOCKED", 
+    "EB_VO_RESERVE_UPGRADED", 
+    "EB_VO_TANKS_UNLOCKED", 
+    "EPIC_MSG_SOUNDS_ENABLED", 
+    "EQUIPMENT_ACTIVATED", 
+    "GAMEMODE_DEFAULT", 
+    "GAMEMODE_GROUP", 
+    "GAMEMODE_STATE", 
+    "GUI_MAIN_AWARD", 
+    "GUI_REWARD_SCREEN", 
+    "HANGAR", 
+    "PROGRESS_PAGE_ENTER", 
+    "PROGRESS_PAGE_EXIT"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 16, 
+  "attribute_names": [
+    "_FrontlineReinforcementPanel__onPeriodChange", 
+    "_FrontlineReinforcementPanel__onReinforcementTimerUpdated", 
+    "_FrontlineReinforcementPanel__onRespawnLivesUpdated", 
+    "_FrontlineReinforcementPanel__onRespawnVisibilityChanged", 
+    "_FrontlineReinforcementPanel__onTeamRespawnLivesRestored", 
+    "_FrontlineReinforcementPanel__playSound", 
+    "_FrontlineReinforcementPanel__sendTimestamp", 
+    "_FrontlineReinforcementPanel__tick", 
+    "_dispose", 
+    "_populate", 
+    "invalidatePeriodInfo", 
+    "sessionProvider", 
+    "setPeriodInfo"
+  ], 
+  "bases": [
+    "frontline.gui.Scaleform.daapi.view.meta.FrontlineReinforcementPanelMeta.FrontlineReinforcementPanelMeta", 
+    "gui.battle_control.arena_info.interfaces.IArenaPeriodController"
+  ]
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__onPeriodChange
+
+- Kind: method
+- Signature: (self, period)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__onReinforcementTimerUpdated
+
+- Kind: method
+- Signature: (self, nextReinforcementTimer)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__onRespawnLivesUpdated
+
+- Kind: method
+- Signature: (self, playerLives)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__onRespawnVisibilityChanged
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__onTeamRespawnLivesRestored
+
+- Kind: method
+- Signature: (self, teams)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__playSound
+
+- Kind: method
+- Signature: (self, eventName)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__sendTimestamp
+
+- Kind: method
+- Signature: (self, nextReinforcementTimer)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__tick
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._dispose
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._populate
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel.invalidatePeriodInfo
+
+- Kind: method
+- Signature: (self, period, endTime, length, additionalInfo)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel.setPeriodInfo
+
+- Kind: method
+- Signature: (self, period, endTime, length, additionalInfo)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 5, 
+  "attribute_names": [
+    "as_setPlayerLivesS", 
+    "as_setTimeS", 
+    "as_setTimestampS"
+  ], 
+  "bases": [
+    "gui.Scaleform.framework.entities.BaseDAAPIComponent.BaseDAAPIComponent"
+  ]
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta.as_setPlayerLivesS
+
+- Kind: method
+- Signature: (self, lives)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta.as_setTimeS
+
+- Kind: method
+- Signature: (self, time)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta.as_setTimestampS
+
+- Kind: method
+- Signature: (self, timestamp, servertime)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 6, 
+  "attribute_names": [
+    "getCtrlScope", 
+    "invalidatePeriodInfo", 
+    "setPeriodInfo"
+  ], 
+  "bases": [
+    "gui.battle_control.arena_info.interfaces.IArenaController"
+  ]
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController.getCtrlScope
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController.invalidatePeriodInfo
+
+- Kind: method
+- Signature: (self, period, endTime, length, additionalInfo)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController.setPeriodInfo
+
+- Kind: method
+- Signature: (self, period, endTime, length, additionalInfo)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 41, 
+  "attribute_names": [
+    "addArenaCtrl", 
+    "addHitDirection", 
+    "addViewComponent", 
+    "arenaVisitor", 
+    "battleCache", 
+    "dynamic", 
+    "exit", 
+    "getArenaDP", 
+    "getCtx", 
+    "getExitResult", 
+    "handleContexChatCommand", 
+    "handleShortcutChatCommand", 
+    "invalidateVehicleState", 
+    "invitations", 
+    "isReplayPlaying", 
+    "movingToRespawnBase", 
+    "onBattleSessionStart", 
+    "onBattleSessionStop", 
+    "onUpdateObservedVehicleData", 
+    "registerViewComponents", 
+    "registerViewComponentsCtrl", 
+    "removeArenaCtrl", 
+    "removeViewComponent", 
+    "repairPointAction", 
+    "sendRequest", 
+    "setPlayerVehicle", 
+    "setVehicleHealth", 
+    "shared", 
+    "start", 
+    "startVehicleVisual", 
+    "stop", 
+    "stopVehicleVisual", 
+    "switchToPostmortem", 
+    "switchVehicle", 
+    "updateAvatarPrivateStats", 
+    "updateObservedVehicleData", 
+    "updateVehicleEffects", 
+    "updateVehicleQuickShellChanger"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.addArenaCtrl
+
+- Kind: method
+- Signature: (self, controller)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.addHitDirection
+
+- Kind: method
+- Signature: (self, hitDirYaw, attackerID, damage, isBlocked, critFlags, isHighExplosive, damagedID, attackReasonID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.addViewComponent
+
+- Kind: method
+- Signature: (self, componentID, component, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.arenaVisitor
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.battleCache
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.dynamic
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.exit
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.getArenaDP
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.getCtx
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.getExitResult
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.handleContexChatCommand
+
+- Kind: method
+- Signature: (self, key)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.handleShortcutChatCommand
+
+- Kind: method
+- Signature: (self, key)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.invalidateVehicleState
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.invitations
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.isReplayPlaying
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.movingToRespawnBase
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.registerViewComponents
+
+- Kind: method
+- Signature: (self, *data)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.registerViewComponentsCtrl
+
+- Kind: method
+- Signature: (self, controller)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.removeArenaCtrl
+
+- Kind: method
+- Signature: (self, controller)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.removeViewComponent
+
+- Kind: method
+- Signature: (self, componentID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.repairPointAction
+
+- Kind: method
+- Signature: (self, repairPointIndex, action, nextActionTime)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.sendRequest
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.setPlayerVehicle
+
+- Kind: method
+- Signature: (self, vID, vDesc)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.setVehicleHealth
+
+- Kind: method
+- Signature: (self, isPlayerVehicle, vehicleID, newHealth, attackerID, attackReasonID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.shared
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.start
+
+- Kind: method
+- Signature: (self, setup)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.startVehicleVisual
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.stop
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.stopVehicleVisual
+
+- Kind: method
+- Signature: (self, vehicleID, isPlayerVehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.switchToPostmortem
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.switchVehicle
+
+- Kind: method
+- Signature: (self, vehicleID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.updateAvatarPrivateStats
+
+- Kind: method
+- Signature: (self, stats)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.updateObservedVehicleData
+
+- Kind: method
+- Signature: (self, vID, extraData)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.updateVehicleEffects
+
+- Kind: method
+- Signature: (self, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.updateVehicleQuickShellChanger
+
+- Kind: method
+- Signature: (self, isActive)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider"
+}
+
+### frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.getSoundNotifications
+
+- Kind: function
+- Signature: (avatar=)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.EPIC_SOUND — INHERITS → __builtin__.object (Runtime class __bases__)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta.as_setPlayerLivesS (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta.as_setTimeS (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta.as_setTimestampS (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanelMeta — INHERITS → gui.Scaleform.framework.entities.BaseDAAPIComponent.BaseDAAPIComponent (Runtime class __bases__)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__onPeriodChange (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__onReinforcementTimerUpdated (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__onRespawnLivesUpdated (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__onRespawnVisibilityChanged (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__onTeamRespawnLivesRestored (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__playSound (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__sendTimestamp (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._FrontlineReinforcementPanel__tick (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._dispose (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel._populate (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel.invalidatePeriodInfo (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel.setPeriodInfo (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — INHERITS → frontline.gui.Scaleform.daapi.view.meta.FrontlineReinforcementPanelMeta.FrontlineReinforcementPanelMeta (Runtime class __bases__)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.FrontlineReinforcementPanel — INHERITS → gui.battle_control.arena_info.interfaces.IArenaPeriodController (Runtime class __bases__)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController.getCtrlScope (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController.invalidatePeriodInfo (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController.setPeriodInfo (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IArenaPeriodController — INHERITS → gui.battle_control.arena_info.interfaces.IArenaController (Runtime class __bases__)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.addArenaCtrl (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.addHitDirection (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.addViewComponent (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.exit (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.getArenaDP (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.getCtx (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.getExitResult (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.handleContexChatCommand (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.handleShortcutChatCommand (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.invalidateVehicleState (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.movingToRespawnBase (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.registerViewComponents (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.registerViewComponentsCtrl (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.removeArenaCtrl (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.removeViewComponent (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.repairPointAction (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.sendRequest (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.setPlayerVehicle (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.setVehicleHealth (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.start (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.startVehicleVisual (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.stop (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.stopVehicleVisual (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.switchToPostmortem (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.switchVehicle (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.updateAvatarPrivateStats (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.updateObservedVehicleData (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.updateVehicleEffects (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_METHOD → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.updateVehicleQuickShellChanger (Runtime class dictionary)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_PROPERTY → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.arenaVisitor (Runtime property descriptor)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_PROPERTY → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.battleCache (Runtime property descriptor)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_PROPERTY → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.dynamic (Runtime property descriptor)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_PROPERTY → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.invitations (Runtime property descriptor)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_PROPERTY → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.isReplayPlaying (Runtime property descriptor)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — DECLARES_PROPERTY → frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider.shared (Runtime property descriptor)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel.IBattleSessionProvider — INHERITS → __builtin__.object (Runtime class __bases__)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel — IMPORTS → BigWorld (Runtime module namespace reference)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel — IMPORTS → helpers.dependency (Runtime module namespace reference)
+- frontline.gui.Scaleform.daapi.view.battle.frontline_reinforcement_panel — IMPORTS → helpers.time_utils (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:40:56Z | runtime_introspection | Read-only REPL inventory: 61 symbols and 62 relationships.

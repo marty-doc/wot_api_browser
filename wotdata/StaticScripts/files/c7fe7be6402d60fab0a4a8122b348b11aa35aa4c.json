@@ -1,0 +1,213 @@
+{
+  "analyzed_source_sha1": "f5da41269b75994d994dce3f9ceb6249af57c678", 
+  "attribute_accesses": [
+    {
+      "attribute": "ROLE_SKILL_LEVEL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Comp7CoreKeys.ROLE_SKILL_LEVEL", 
+      "line_number": 12, 
+      "scope": "Comp7LightKeys.getKeys"
+    }, 
+    {
+      "attribute": "VOIP_CONNECTED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Comp7CoreKeys.VOIP_CONNECTED", 
+      "line_number": 12, 
+      "scope": "Comp7LightKeys.getKeys"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "Comp7LightKeys.getKeys", 
+      "test": "Name(id='static', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "Comp7LightKeys.getKeys", 
+      "value_expression": "List(elts=[Tuple(elts=[Attribute(value=Name(id='Comp7CoreKeys', ctx=Load()), attr='ROLE_SKILL_LEVEL', ctx=Load()), Name(id='_DEFAULT_ROLE_SKILL_LEVEL', ctx=Load())], ctx=Load()), Tuple(elts=[Attribute(value=Name(id='Comp7CoreKeys', ctx=Load()), attr='VOIP_CONNECTED', ctx=Load()), Name(id='False', ctx=Load())], ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "Comp7LightKeys.getKeys", 
+      "value_expression": "List(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "Comp7LightKeys.getSortingKeys", 
+      "value_expression": "List(elts=[], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "arena_vos", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "static", 
+      "scope": "Comp7LightKeys.getKeys"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "Comp7CoreKeys", 
+      "scope": "Comp7LightKeys.getKeys"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "_DEFAULT_ROLE_SKILL_LEVEL", 
+      "scope": "Comp7LightKeys.getKeys"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "Comp7CoreKeys", 
+      "scope": "Comp7LightKeys.getKeys"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "False", 
+      "scope": "Comp7LightKeys.getKeys"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_vos", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enum"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_vos", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Comp7CoreKeys"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_vos", 
+      "target_name": "comp7_core.gui.battle_control.arena_info.arena_vos"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "arena_vos.Comp7LightKeys", 
+      "target_name": "Enum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f5da41269b75994d994dce3f9ceb6249af57c678", 
+  "size_bytes": 600, 
+  "source_path": "scripts/client/comp7_light/gui/battle_control/arena_info/arena_vos.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_DEFAULT_ROLE_SKILL_LEVEL|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "_DEFAULT_ROLE_SKILL_LEVEL", 
+      "qualified_name": "_DEFAULT_ROLE_SKILL_LEVEL", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightKeys|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "Comp7LightKeys", 
+      "qualified_name": "Comp7LightKeys", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "static"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='True', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightKeys.getKeys|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "getKeys", 
+      "qualified_name": "Comp7LightKeys.getKeys", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "static"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='True', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightKeys.getSortingKeys|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getSortingKeys", 
+      "qualified_name": "Comp7LightKeys.getSortingKeys", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

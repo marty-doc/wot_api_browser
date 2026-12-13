@@ -1,0 +1,385 @@
+{
+  "analyzed_source_sha1": "1e07151ecbe8cb5b2afb326676c24c18009f02ed", 
+  "attribute_accesses": [
+    {
+      "attribute": "OPT_DEVICE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleBoosterTabs.OPT_DEVICE", 
+      "line_number": 16, 
+      "scope": "BattleBoostersTabsController.getDefaultTab"
+    }, 
+    {
+      "attribute": "index", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleBoosterTabs.ALL.index", 
+      "line_number": 27, 
+      "scope": "BattleBoostersTabsController.tabOrderKey"
+    }, 
+    {
+      "attribute": "ALL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleBoosterTabs.ALL", 
+      "line_number": 27, 
+      "scope": "BattleBoostersTabsController.tabOrderKey"
+    }, 
+    {
+      "attribute": "OPT_DEVICE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleBoosterTabs.OPT_DEVICE", 
+      "line_number": 30, 
+      "scope": "BattleBoostersTabsController._getAllProviders"
+    }, 
+    {
+      "attribute": "CREW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleBoosterTabs.CREW", 
+      "line_number": 31, 
+      "scope": "BattleBoostersTabsController._getAllProviders"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleBoostersTabsController.tabOrderKey", 
+      "target_name": "BattleBoosterTabs.ALL.index"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "BattleBoostersTabsController.getDefaultTab", 
+      "value_expression": "Attribute(value=Name(id='BattleBoosterTabs', ctx=Load()), attr='OPT_DEVICE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "BattleBoostersTabsController.tabOrderKey", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='BattleBoosterTabs', ctx=Load()), attr='ALL', ctx=Load()), attr='index', ctx=Load()), args=[Name(id='tabName', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "BattleBoostersTabsController._getAllProviders", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='BattleBoosterTabs', ctx=Load()), attr='OPT_DEVICE', ctx=Load()), Attribute(value=Name(id='BattleBoosterTabs', ctx=Load()), attr='CREW', ctx=Load())], values=[Name(id='OptDeviceBattleBoosterProvider', ctx=Load()), Name(id='CrewBattleBoosterProvider', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "battle_booster", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "OPT_DEVICE", 
+      "scope": "BattleBoosterTabs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "CREW", 
+      "scope": "BattleBoosterTabs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "BattleBoosterTabs", 
+      "scope": "BattleBoostersTabsController.getDefaultTab"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "BattleBoosterTabs", 
+      "scope": "BattleBoostersTabsController.tabOrderKey"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "tabName", 
+      "scope": "BattleBoostersTabsController.tabOrderKey"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "BattleBoosterTabs", 
+      "scope": "BattleBoostersTabsController._getAllProviders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "BattleBoosterTabs", 
+      "scope": "BattleBoostersTabsController._getAllProviders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "OptDeviceBattleBoosterProvider", 
+      "scope": "BattleBoostersTabsController._getAllProviders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "CrewBattleBoosterProvider", 
+      "scope": "BattleBoostersTabsController._getAllProviders"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "tabUpdateFunc"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_booster", 
+      "target_name": "gui.impl.common.tabs_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "OptDeviceBattleBoosterProvider"
+        }, 
+        {
+          "alias": "", 
+          "name": "CrewBattleBoosterProvider"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_booster", 
+      "target_name": "gui.impl.lobby.tank_setup.array_providers.battle_booster"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseTankSetupTabsController"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_booster", 
+      "target_name": "gui.impl.lobby.tank_setup.configurations.base"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "battle_booster.BattleBoosterTabs", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "battle_booster.BattleBoostersTabsController", 
+      "target_name": "BaseTankSetupTabsController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1e07151ecbe8cb5b2afb326676c24c18009f02ed", 
+  "size_bytes": 1161, 
+  "source_path": "scripts/client/gui/impl/lobby/tank_setup/configurations/battle_booster.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoosterTabs|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "BattleBoosterTabs", 
+      "qualified_name": "BattleBoosterTabs", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoosterTabs.OPT_DEVICE|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "OPT_DEVICE", 
+      "qualified_name": "BattleBoosterTabs.OPT_DEVICE", 
+      "value_expression": "Str(s='optDevice')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoosterTabs.CREW|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "CREW", 
+      "qualified_name": "BattleBoosterTabs.CREW", 
+      "value_expression": "Str(s='crew')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoosterTabs.ALL|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "ALL", 
+      "qualified_name": "BattleBoosterTabs.ALL", 
+      "value_expression": "Tuple(elts=[Name(id='OPT_DEVICE', ctx=Load()), Name(id='CREW', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='BaseTankSetupTabsController', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseTankSetupTabsController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoostersTabsController|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "BattleBoostersTabsController", 
+      "qualified_name": "BattleBoostersTabsController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoostersTabsController.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "__slots__", 
+      "qualified_name": "BattleBoostersTabsController.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoostersTabsController.getDefaultTab|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getDefaultTab", 
+      "qualified_name": "BattleBoostersTabsController.getDefaultTab", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "viewModel", 
+        "isFirst"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='tabUpdateFunc', ctx=Load()), args=[Attribute(value=Name(id='BattleBoosterTabs', ctx=Load()), attr='OPT_DEVICE', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoostersTabsController._updateOptDevice|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "_updateOptDevice", 
+      "qualified_name": "BattleBoostersTabsController._updateOptDevice", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "viewModel", 
+        "isFirst"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='tabUpdateFunc', ctx=Load()), args=[Attribute(value=Name(id='BattleBoosterTabs', ctx=Load()), attr='CREW', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoostersTabsController._updateCrew|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "_updateCrew", 
+      "qualified_name": "BattleBoostersTabsController._updateCrew", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "tabName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoostersTabsController.tabOrderKey|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "tabOrderKey", 
+      "qualified_name": "BattleBoostersTabsController.tabOrderKey", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleBoostersTabsController._getAllProviders|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "_getAllProviders", 
+      "qualified_name": "BattleBoostersTabsController._getAllProviders", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

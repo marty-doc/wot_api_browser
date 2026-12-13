@@ -1,0 +1,536 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "8530157121935839ba5bc4aec468dbec9b16a41a", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 11, 
+      "scope": "fade_in_out"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 14, 
+      "scope": "UseStoryModeFading"
+    }, 
+    {
+      "attribute": "start", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "confirmationHelper.start", 
+      "line_number": 30, 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }, 
+    {
+      "attribute": "stop", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "confirmationHelper.stop", 
+      "line_number": 32, 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }
+  ], 
+  "bytecode_size_bytes": 2007, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "fade_in_out", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "UseStoryModeFading", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "UseHeaderNavigationImpossible.__call__.wrapper.confirmation", 
+      "target_name": "AsyncReturn"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "UseHeaderNavigationImpossible.__call__.wrapper", 
+      "target_name": "CloseConfirmatorsHelper"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "UseHeaderNavigationImpossible.__call__.wrapper", 
+      "target_name": "confirmationHelper.start"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "UseHeaderNavigationImpossible.__call__.wrapper", 
+      "target_name": "wg_await"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "UseHeaderNavigationImpossible.__call__.wrapper", 
+      "target_name": "forwardAsFuture"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "UseHeaderNavigationImpossible.__call__.wrapper", 
+      "target_name": "func"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "UseHeaderNavigationImpossible.__call__.wrapper", 
+      "target_name": "confirmationHelper.stop"
+    }
+  ], 
+  "control_flow": [
+    {
+      "exception_expression": "Call(func=Name(id='AsyncReturn', ctx=Load()), args=[Name(id='False', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 27, 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper.confirmation"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 31, 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper", 
+      "value_expression": "Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Name(id='forwardAsFuture', ctx=Load()), args=[Call(func=Name(id='func', ctx=Load()), args=[], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "UseHeaderNavigationImpossible.__call__", 
+      "value_expression": "Name(id='wrapper', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_bnc307', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\ec6139f02c7c_fade_in_out.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1160, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2007, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:55:53 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:55:53 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "fade_in_out", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "logging", 
+      "scope": "fade_in_out"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "__name__", 
+      "scope": "fade_in_out"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "dependency", 
+      "scope": "UseStoryModeFading"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "IStoryModeFadingController", 
+      "scope": "UseStoryModeFading"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "AsyncReturn", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper.confirmation"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "False", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper.confirmation"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "CloseConfirmatorsHelper", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "confirmationHelper", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "confirmation", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "wg_await", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "forwardAsFuture", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "func", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "args", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "kwargs", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "confirmationHelper", 
+      "scope": "UseHeaderNavigationImpossible.__call__.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "wrapper", 
+      "scope": "UseHeaderNavigationImpossible.__call__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fade_in_out", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fade_in_out", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "wraps"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fade_in_out", 
+      "target_name": "functools"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AsyncReturn"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fade_in_out", 
+      "target_name": "BWUtil"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UseFading"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fade_in_out", 
+      "target_name": "gui.impl.common.fade_manager"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CloseConfirmatorsHelper"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fade_in_out", 
+      "target_name": "gui.shared.close_confiramtor_helper"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fade_in_out", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IStoryModeFadingController"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fade_in_out", 
+      "target_name": "story_mode.skeletons.story_mode_fading_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "wg_await"
+        }, 
+        {
+          "alias": "", 
+          "name": "wg_async"
+        }, 
+        {
+          "alias": "", 
+          "name": "forwardAsFuture"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fade_in_out", 
+      "target_name": "wg_async"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "fade_in_out.UseStoryModeFading", 
+      "target_name": "UseFading"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 17, 
+      "relation_type": "INHERITS", 
+      "source_name": "fade_in_out.UseHeaderNavigationImpossible", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "70dcb57606430cad225080a841aaebd8c335516c", 
+  "size_bytes": 1160, 
+  "source_path": "scripts/client/story_mode/gui/fade_in_out.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='UseFading', ctx=Load())"
+      ], 
+      "bases": [
+        "UseFading"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UseStoryModeFading|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "UseStoryModeFading", 
+      "qualified_name": "UseStoryModeFading", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UseStoryModeFading._fadeManager|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "_fadeManager", 
+      "qualified_name": "UseStoryModeFading._fadeManager", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IStoryModeFadingController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UseHeaderNavigationImpossible|class", 
+      "kind": "class", 
+      "line": 17, 
+      "name": "UseHeaderNavigationImpossible", 
+      "qualified_name": "UseHeaderNavigationImpossible", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "func"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UseHeaderNavigationImpossible.__call__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "__call__", 
+      "qualified_name": "UseHeaderNavigationImpossible.__call__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Call(func=Name(id='wraps', ctx=Load()), args=[Name(id='func', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+        "Name(id='wg_async', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UseHeaderNavigationImpossible.__call__.wrapper|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 21, 
+      "name": "wrapper", 
+      "qualified_name": "UseHeaderNavigationImpossible.__call__.wrapper", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='wg_async', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UseHeaderNavigationImpossible.__call__.wrapper.confirmation|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "confirmation", 
+      "qualified_name": "UseHeaderNavigationImpossible.__call__.wrapper.confirmation", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UseHeaderNavigationImpossible.__call__.wrapper.confirmationHelper|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "confirmationHelper", 
+      "qualified_name": "UseHeaderNavigationImpossible.__call__.wrapper.confirmationHelper", 
+      "value_expression": "Call(func=Name(id='CloseConfirmatorsHelper', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

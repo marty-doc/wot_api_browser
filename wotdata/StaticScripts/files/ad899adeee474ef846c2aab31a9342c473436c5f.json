@@ -1,0 +1,438 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "e8f90d722ec25b3783d3bfc36e89e1d90e3d64b2", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "statuses"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.data.get", 
+      "line_number": 14, 
+      "scope": "GeneralAccountCountryStatus.country"
+    }, 
+    {
+      "attribute": "data", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.data", 
+      "line_number": 14, 
+      "scope": "GeneralAccountCountryStatus.country"
+    }, 
+    {
+      "attribute": "UNDEFINED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "StatusTypes.UNDEFINED", 
+      "line_number": 18, 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "attribute": "isSuccess", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "response.isSuccess", 
+      "line_number": 19, 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "attribute": "getData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "response.getData", 
+      "line_number": 20, 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "attribute": "ADDED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "StatusTypes.ADDED", 
+      "line_number": 22, 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "attribute": "code", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "response.code", 
+      "line_number": 24, 
+      "scope": "createAccountCountryStatusFromResponse"
+    }
+  ], 
+  "bytecode_size_bytes": 1406, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GeneralAccountCountryStatus.country", 
+      "target_name": "self.data.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "createAccountCountryStatusFromResponse", 
+      "target_name": "response.isSuccess"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "createAccountCountryStatusFromResponse", 
+      "target_name": "response.getData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "createAccountCountryStatusFromResponse", 
+      "target_name": "Codes"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "statusType", 
+        "data"
+      ], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "createAccountCountryStatusFromResponse", 
+      "target_name": "GeneralAccountCountryStatus"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "statuses", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "GeneralAccountCountryStatus.country", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='data', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='country'), Str(s='')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "createAccountCountryStatusFromResponse", 
+      "test": "Call(func=Attribute(value=Name(id='response', ctx=Load()), attr='isSuccess', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "createAccountCountryStatusFromResponse", 
+      "test": "Name(id='data', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "createAccountCountryStatusFromResponse", 
+      "value_expression": "Call(func=Name(id='GeneralAccountCountryStatus', ctx=Load()), args=[], keywords=[keyword(arg='statusType', value=Name(id='statusType', ctx=Load())), keyword(arg='data', value=Name(id='data', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_daopzh', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\ad899adeee47_statuses.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 872, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1406, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:19:49 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:19:49 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "statuses", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "statuses"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "GeneralAccountCountryStatus.country"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "StatusTypes", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "None", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "response", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "response", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "data", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "StatusTypes", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "Codes", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "response", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "GeneralAccountCountryStatus", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "statusType", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "data", 
+      "scope": "createAccountCountryStatusFromResponse"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "statuses", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Codes"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "statuses", 
+      "target_name": "gui.platform.base.response"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StatusTypes"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "statuses", 
+      "target_name": "gui.platform.base.statuses.constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Status"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "statuses", 
+      "target_name": "gui.platform.base.statuses.status"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AccountCountryParams"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "statuses", 
+      "target_name": "gui.platform.wgnp.general.request"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "statuses.GeneralAccountCountryStatus", 
+      "target_name": "Status"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f43313c6ff4d876c395bb40bfdc7a343d103b1ea", 
+  "size_bytes": 872, 
+  "source_path": "scripts/client/gui/platform/wgnp/general/statuses.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Status', ctx=Load())"
+      ], 
+      "bases": [
+        "Status"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GeneralAccountCountryStatus|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "GeneralAccountCountryStatus", 
+      "qualified_name": "GeneralAccountCountryStatus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GeneralAccountCountryStatus.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__slots__", 
+      "qualified_name": "GeneralAccountCountryStatus.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GeneralAccountCountryStatus.country|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "country", 
+      "qualified_name": "GeneralAccountCountryStatus.country", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "response"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createAccountCountryStatusFromResponse|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "createAccountCountryStatusFromResponse", 
+      "qualified_name": "createAccountCountryStatusFromResponse", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createAccountCountryStatusFromResponse.data|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "data", 
+      "qualified_name": "createAccountCountryStatusFromResponse.data", 
+      "value_expression": "Call(func=Attribute(value=Name(id='response', ctx=Load()), attr='getData', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createAccountCountryStatusFromResponse.statusType|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "statusType", 
+      "qualified_name": "createAccountCountryStatusFromResponse.statusType", 
+      "value_expression": "Attribute(value=Name(id='StatusTypes', ctx=Load()), attr='ADDED', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createAccountCountryStatusFromResponse.data|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "data", 
+      "qualified_name": "createAccountCountryStatusFromResponse.data", 
+      "value_expression": "Dict(keys=[Str(s='error')], values=[Call(func=Name(id='Codes', ctx=Load()), args=[Attribute(value=Name(id='response', ctx=Load()), attr='code', ctx=Load())], keywords=[], starargs=None, kwargs=None)])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

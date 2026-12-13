@@ -1,0 +1,587 @@
+{
+  "analyzed_source_sha1": "a4f75de09d95e07def3af709b3af22d149c3a06f", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 7, 
+      "scope": "helpers"
+    }, 
+    {
+      "attribute": "exists", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "textRes.exists", 
+      "line_number": 10, 
+      "scope": "_createText"
+    }, 
+    {
+      "attribute": "text", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "backport.text", 
+      "line_number": 11, 
+      "scope": "_createText"
+    }, 
+    {
+      "attribute": "text", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "backport.text", 
+      "line_number": 12, 
+      "scope": "_createText"
+    }, 
+    {
+      "attribute": "DESCRIPTION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "FORMATTER_IDS.DESCRIPTION", 
+      "line_number": 16, 
+      "scope": "packDescriptionField"
+    }, 
+    {
+      "attribute": "SIMPLE_TITLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "FORMATTER_IDS.SIMPLE_TITLE", 
+      "line_number": 20, 
+      "scope": "packTitleField"
+    }, 
+    {
+      "attribute": "relationValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "condition.relationValue", 
+      "line_number": 24, 
+      "scope": "getRelationValue"
+    }, 
+    {
+      "attribute": "getNiceNumberFormat", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "backport.getNiceNumberFormat", 
+      "line_number": 25, 
+      "scope": "getRelationValue"
+    }, 
+    {
+      "attribute": "relationValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "condition.relationValue", 
+      "line_number": 25, 
+      "scope": "getRelationValue"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.error", 
+      "line_number": 27, 
+      "scope": "getRelationValue"
+    }, 
+    {
+      "attribute": "getData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "condition.getData", 
+      "line_number": 27, 
+      "scope": "getRelationValue"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "helpers", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_createText", 
+      "target_name": "textRes.exists"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_createText", 
+      "target_name": "backport.text"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_createText", 
+      "target_name": "defaultRes"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_createText", 
+      "target_name": "backport.text"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_createText", 
+      "target_name": "textRes"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "packDescriptionField", 
+      "target_name": "FormattableField"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "packDescriptionField", 
+      "target_name": "_createText"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "packTitleField", 
+      "target_name": "FormattableField"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "packTitleField", 
+      "target_name": "_createText"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getRelationValue", 
+      "target_name": "backport.getNiceNumberFormat"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getRelationValue", 
+      "target_name": "_logger.error"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getRelationValue", 
+      "target_name": "condition.getData"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "_createText", 
+      "test": "UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='textRes', ctx=Load()), attr='exists', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "_createText", 
+      "value_expression": "Call(func=Attribute(value=Name(id='backport', ctx=Load()), attr='text', ctx=Load()), args=[Call(func=Name(id='defaultRes', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "_createText", 
+      "value_expression": "Call(func=Attribute(value=Name(id='backport', ctx=Load()), attr='text', ctx=Load()), args=[Call(func=Name(id='textRes', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=Name(id='kwargs', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "packDescriptionField", 
+      "value_expression": "Call(func=Name(id='FormattableField', ctx=Load()), args=[Attribute(value=Name(id='FORMATTER_IDS', ctx=Load()), attr='DESCRIPTION', ctx=Load()), Tuple(elts=[Call(func=Name(id='_createText', ctx=Load()), args=[Name(id='textRes', ctx=Load()), Name(id='DEFAULT_CONDITION_TEXT_RES', ctx=Load())], keywords=[], starargs=None, kwargs=Name(id='kwargs', ctx=Load()))], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "packTitleField", 
+      "value_expression": "Call(func=Name(id='FormattableField', ctx=Load()), args=[Attribute(value=Name(id='FORMATTER_IDS', ctx=Load()), attr='SIMPLE_TITLE', ctx=Load()), Tuple(elts=[Call(func=Name(id='_createText', ctx=Load()), args=[Name(id='textRes', ctx=Load()), Name(id='DEFAULT_CONDITION_TITLE_TEXT_RES', ctx=Load())], keywords=[], starargs=None, kwargs=Name(id='kwargs', ctx=Load()))], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "getRelationValue", 
+      "test": "Compare(left=Attribute(value=Name(id='condition', ctx=Load()), attr='relationValue', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "getRelationValue", 
+      "value_expression": "Call(func=Attribute(value=Name(id='backport', ctx=Load()), attr='getNiceNumberFormat', ctx=Load()), args=[Attribute(value=Name(id='condition', ctx=Load()), attr='relationValue', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "getRelationValue", 
+      "value_expression": "Num(n=-1)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "helpers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "logging", 
+      "scope": "helpers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "__name__", 
+      "scope": "helpers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "textRes", 
+      "scope": "_createText"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "backport", 
+      "scope": "_createText"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "defaultRes", 
+      "scope": "_createText"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "backport", 
+      "scope": "_createText"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "textRes", 
+      "scope": "_createText"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "kwargs", 
+      "scope": "_createText"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "FormattableField", 
+      "scope": "packDescriptionField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "FORMATTER_IDS", 
+      "scope": "packDescriptionField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "_createText", 
+      "scope": "packDescriptionField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "textRes", 
+      "scope": "packDescriptionField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "DEFAULT_CONDITION_TEXT_RES", 
+      "scope": "packDescriptionField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "kwargs", 
+      "scope": "packDescriptionField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "FormattableField", 
+      "scope": "packTitleField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "FORMATTER_IDS", 
+      "scope": "packTitleField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "_createText", 
+      "scope": "packTitleField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "textRes", 
+      "scope": "packTitleField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "DEFAULT_CONDITION_TITLE_TEXT_RES", 
+      "scope": "packTitleField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "kwargs", 
+      "scope": "packTitleField"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "condition", 
+      "scope": "getRelationValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "None", 
+      "scope": "getRelationValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "backport", 
+      "scope": "getRelationValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "condition", 
+      "scope": "getRelationValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "_logger", 
+      "scope": "getRelationValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "condition", 
+      "scope": "getRelationValue"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "helpers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "helpers", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "backport"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "helpers", 
+      "target_name": "gui.impl"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FORMATTER_IDS"
+        }, 
+        {
+          "alias": "", 
+          "name": "FormattableField"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "helpers", 
+      "target_name": "gui.server_events.cond_formatters"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DEFAULT_CONDITION_TITLE_TEXT_RES"
+        }, 
+        {
+          "alias": "", 
+          "name": "DEFAULT_CONDITION_TEXT_RES"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "helpers", 
+      "target_name": "gui.server_events.cond_formatters.challenges.constants"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a4f75de09d95e07def3af709b3af22d149c3a06f", 
+  "size_bytes": 1210, 
+  "source_path": "scripts/client/gui/server_events/cond_formatters/challenges/helpers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "textRes", 
+        "defaultRes"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_createText|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 9, 
+      "name": "_createText", 
+      "qualified_name": "_createText", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "textRes"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packDescriptionField|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 15, 
+      "name": "packDescriptionField", 
+      "qualified_name": "packDescriptionField", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "textRes"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packTitleField|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 19, 
+      "name": "packTitleField", 
+      "qualified_name": "packTitleField", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "condition"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getRelationValue|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "getRelationValue", 
+      "qualified_name": "getRelationValue", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "analyzed_source_sha1": "294204fc023031befb74b446704d2a0503fbb306", 
+  "attribute_accesses": [
+    {
+      "attribute": "_updateSpawnList", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._updateSpawnList", 
+      "line_number": 11, 
+      "scope": "AppearanceCacheController.updateSpawnList"
+    }, 
+    {
+      "attribute": "debug", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.debug", 
+      "line_number": 12, 
+      "scope": "AppearanceCacheController.updateSpawnList"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "appearance_cache_controller", 
+      "target_name": "getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AppearanceCacheController.updateSpawnList", 
+      "target_name": "self._updateSpawnList"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AppearanceCacheController.updateSpawnList", 
+      "target_name": "_logger.debug"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "appearance_cache_controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "getLogger", 
+      "scope": "appearance_cache_controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "LOGGER_NAME", 
+      "scope": "appearance_cache_controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "AppearanceCacheController.updateSpawnList"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "spawnListData", 
+      "scope": "AppearanceCacheController.updateSpawnList"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "_logger", 
+      "scope": "AppearanceCacheController.updateSpawnList"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "spawnListData", 
+      "scope": "AppearanceCacheController.updateSpawnList"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "appearance_cache_controller", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getLogger"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "appearance_cache_controller", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EventAppearanceCacheController"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "appearance_cache_controller", 
+      "target_name": "gui.battle_control.controllers.appearance_cache_ctrls.event_appearance_cache_ctrl"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOGGER_NAME"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "appearance_cache_controller", 
+      "target_name": "story_mode_common.story_mode_constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "appearance_cache_controller.AppearanceCacheController", 
+      "target_name": "EventAppearanceCacheController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "294204fc023031befb74b446704d2a0503fbb306", 
+  "size_bytes": 672, 
+  "source_path": "scripts/client/story_mode/gui/battle_control/controllers/appearance_cache_controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Name(id='getLogger', ctx=Load()), args=[Name(id='LOGGER_NAME', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='EventAppearanceCacheController', ctx=Load())"
+      ], 
+      "bases": [
+        "EventAppearanceCacheController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AppearanceCacheController|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "AppearanceCacheController", 
+      "qualified_name": "AppearanceCacheController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "spawnListData"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AppearanceCacheController.updateSpawnList|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "updateSpawnList", 
+      "qualified_name": "AppearanceCacheController.updateSpawnList", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

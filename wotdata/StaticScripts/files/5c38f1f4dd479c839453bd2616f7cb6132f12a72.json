@@ -1,0 +1,255 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "bac9cdeac0f84afdd46e95b99a79ce44615569bd", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 7, 
+      "scope": "PreQueuePermissions.__init__"
+    }, 
+    {
+      "attribute": "__isInQueue", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__isInQueue", 
+      "line_number": 8, 
+      "scope": "PreQueuePermissions.__init__"
+    }, 
+    {
+      "attribute": "__isInQueue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__isInQueue", 
+      "line_number": 11, 
+      "scope": "PreQueuePermissions.canChangeVehicle"
+    }, 
+    {
+      "attribute": "__isInQueue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__isInQueue", 
+      "line_number": 14, 
+      "scope": "PreQueuePermissions.canCreateSquad"
+    }
+  ], 
+  "bytecode_size_bytes": 1126, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PreQueuePermissions.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PreQueuePermissions.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 8, 
+      "scope": "PreQueuePermissions.__init__", 
+      "target": "self.__isInQueue", 
+      "value_expression": "Name(id='isInQueue', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "PreQueuePermissions.canChangeVehicle", 
+      "value_expression": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='__isInQueue', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "PreQueuePermissions.canCreateSquad", 
+      "value_expression": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='__isInQueue', ctx=Load()))"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_k6euss', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\5c38f1f4dd47_permissions.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 480, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1126, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:20:48 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:20:48 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "permissions", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "super", 
+      "scope": "PreQueuePermissions.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "PreQueuePermissions", 
+      "scope": "PreQueuePermissions.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "PreQueuePermissions.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "PreQueuePermissions.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "isInQueue", 
+      "scope": "PreQueuePermissions.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "PreQueuePermissions.canChangeVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "PreQueuePermissions.canCreateSquad"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IPrbPermissions"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "permissions", 
+      "target_name": "gui.prb_control.entities.base.permissions"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "permissions.PreQueuePermissions", 
+      "target_name": "IPrbPermissions"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2f444e51f71fdedcd7f820ab86c4c2c6125a3bd6", 
+  "size_bytes": 480, 
+  "source_path": "scripts/client/gui/prb_control/entities/base/pre_queue/permissions.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IPrbPermissions', ctx=Load())"
+      ], 
+      "bases": [
+        "IPrbPermissions"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PreQueuePermissions|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "PreQueuePermissions", 
+      "qualified_name": "PreQueuePermissions", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isInQueue"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PreQueuePermissions.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "__init__", 
+      "qualified_name": "PreQueuePermissions.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PreQueuePermissions.canChangeVehicle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "canChangeVehicle", 
+      "qualified_name": "PreQueuePermissions.canChangeVehicle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PreQueuePermissions.canCreateSquad|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "canCreateSquad", 
+      "qualified_name": "PreQueuePermissions.canCreateSquad", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

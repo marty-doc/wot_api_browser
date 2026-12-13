@@ -1,0 +1,421 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "6a5eea7ec16a62b84e7e75a5f2097f21dbaee5d4", 
+  "attribute_accesses": [
+    {
+      "attribute": "compress", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "zlib.compress", 
+      "line_number": 8, 
+      "scope": "z_dumps"
+    }, 
+    {
+      "attribute": "dumps", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pickle.dumps", 
+      "line_number": 8, 
+      "scope": "z_dumps"
+    }, 
+    {
+      "attribute": "decompress", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "zlib.decompress", 
+      "line_number": 13, 
+      "scope": "z_loads"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "zlib.error", 
+      "line_number": 14, 
+      "scope": "z_loads"
+    }, 
+    {
+      "attribute": "loads", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pickle.loads", 
+      "line_number": 19, 
+      "scope": "z_loads"
+    }, 
+    {
+      "attribute": "PickleError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pickle.PickleError", 
+      "line_number": 20, 
+      "scope": "z_loads"
+    }
+  ], 
+  "bytecode_size_bytes": 1007, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "z_dumps", 
+      "target_name": "zlib.compress"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "z_dumps", 
+      "target_name": "pickle.dumps"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "z_loads", 
+      "target_name": "zlib.decompress"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "z_loads", 
+      "target_name": "LOG_ERROR"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "z_loads", 
+      "target_name": "pickle.loads"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "z_loads", 
+      "target_name": "LOG_ERROR"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "z_dumps", 
+      "value_expression": "Call(func=Attribute(value=Name(id='zlib', ctx=Load()), attr='compress', ctx=Load()), args=[Call(func=Attribute(value=Name(id='pickle', ctx=Load()), attr='dumps', ctx=Load()), args=[Name(id='obj', ctx=Load()), Name(id='protocol', ctx=Load())], keywords=[], starargs=None, kwargs=None), Name(id='level', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 12, 
+      "scope": "z_loads"
+    }, 
+    {
+      "exception_type": "Attribute(value=Name(id='zlib', ctx=Load()), attr='error', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 14, 
+      "scope": "z_loads", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "z_loads", 
+      "value_expression": ""
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 18, 
+      "scope": "z_loads"
+    }, 
+    {
+      "exception_type": "Attribute(value=Name(id='pickle', ctx=Load()), attr='PickleError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 20, 
+      "scope": "z_loads", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "z_loads", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_052ivj', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\0401f936f52d_transport.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 645, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1007, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:20:44 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:20:44 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "transport", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "zlib", 
+      "scope": "z_dumps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "pickle", 
+      "scope": "z_dumps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "obj", 
+      "scope": "z_dumps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "protocol", 
+      "scope": "z_dumps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "level", 
+      "scope": "z_dumps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "zlib", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "value", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "zlib", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "LOG_ERROR", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "value", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "pickle", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "result", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "pickle", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "LOG_ERROR", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "value", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "None", 
+      "scope": "z_loads"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "result", 
+      "scope": "z_loads"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "transport", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "transport", 
+      "target_name": "zlib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "pickle"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "transport", 
+      "target_name": "future.moves"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_ERROR"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "transport", 
+      "target_name": "debug_utils"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a8921be4caf3edfed87114fe8eadcdcc40fa6ba6", 
+  "size_bytes": 645, 
+  "source_path": "scripts/client/gui/shared/utils/transport.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "obj", 
+        "protocol", 
+        "level"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=-1)", 
+        "Num(n=1)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "z_dumps|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "z_dumps", 
+      "qualified_name": "z_dumps", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "z_loads|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "z_loads", 
+      "qualified_name": "z_loads", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "z_loads.result|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "result", 
+      "qualified_name": "z_loads.result", 
+      "value_expression": "Call(func=Attribute(value=Name(id='zlib', ctx=Load()), attr='decompress', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "z_loads.result|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "result", 
+      "qualified_name": "z_loads.result", 
+      "value_expression": "Call(func=Attribute(value=Name(id='pickle', ctx=Load()), attr='loads', ctx=Load()), args=[Name(id='result', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "z_loads.result|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "result", 
+      "qualified_name": "z_loads.result", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

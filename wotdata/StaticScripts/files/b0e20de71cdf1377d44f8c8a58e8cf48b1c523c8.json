@@ -1,0 +1,220 @@
+{
+  "analyzed_source_sha1": "d2912f8d1d37a94c41623b7d8216761630fe07dd", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "getViewByLayoutID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "uiLoader.windowsManager.getViewByLayoutID", 
+      "line_number": 11, 
+      "scope": "getPersonalFileView"
+    }, 
+    {
+      "attribute": "windowsManager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "uiLoader.windowsManager", 
+      "line_number": 11, 
+      "scope": "getPersonalFileView"
+    }, 
+    {
+      "attribute": "PersonalFileView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.lobby.crew.personal_case.PersonalFileView", 
+      "line_number": 11, 
+      "scope": "getPersonalFileView"
+    }, 
+    {
+      "attribute": "personal_case", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.lobby.crew.personal_case", 
+      "line_number": 11, 
+      "scope": "getPersonalFileView"
+    }, 
+    {
+      "attribute": "crew", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.lobby.crew", 
+      "line_number": 11, 
+      "scope": "getPersonalFileView"
+    }, 
+    {
+      "attribute": "lobby", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.lobby", 
+      "line_number": 11, 
+      "scope": "getPersonalFileView"
+    }, 
+    {
+      "attribute": "views", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views", 
+      "line_number": 11, 
+      "scope": "getPersonalFileView"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getPersonalFileView", 
+      "target_name": "uiLoader.windowsManager.getViewByLayoutID"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getPersonalFileView", 
+      "target_name": "R.views.lobby.crew.personal_case.PersonalFileView"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "__init__", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "getPersonalFileView", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='uiLoader', ctx=Load()), attr='windowsManager', ctx=Load()), attr='getViewByLayoutID', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='views', ctx=Load()), attr='lobby', ctx=Load()), attr='crew', ctx=Load()), attr='personal_case', ctx=Load()), attr='PersonalFileView', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "uiLoader", 
+      "scope": "getPersonalFileView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "R", 
+      "scope": "getPersonalFileView"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "replace_none_kwargs"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "helpers.dependency"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IGuiLoader"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "skeletons.gui.impl"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PersonalFileView"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.impl.lobby.crew.container_vews.personal_file.personal_file_view"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d2912f8d1d37a94c41623b7d8216761630fe07dd", 
+  "size_bytes": 558, 
+  "source_path": "scripts/client/gui/impl/lobby/crew/container_vews/personal_file/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "uiLoader"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='uiLoader', value=Name(id='IGuiLoader', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPersonalFileView|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "getPersonalFileView", 
+      "qualified_name": "getPersonalFileView", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

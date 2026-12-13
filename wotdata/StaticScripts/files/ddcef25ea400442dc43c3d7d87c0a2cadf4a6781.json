@@ -1,0 +1,323 @@
+{
+  "analyzed_source_sha1": "ea70ae863ba04ab9187e1e790199489250c130f7", 
+  "attribute_accesses": [
+    {
+      "attribute": "WOT_SHOP_GET_STOREFRONT_PRODUCTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.WOT_SHOP_GET_STOREFRONT_PRODUCTS", 
+      "line_number": 8, 
+      "scope": "WotShopRequestHandlers.get"
+    }, 
+    {
+      "attribute": "WOT_SHOP_BUY_STOREFRONT_PRODUCT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.WOT_SHOP_BUY_STOREFRONT_PRODUCT", 
+      "line_number": 9, 
+      "scope": "WotShopRequestHandlers.get"
+    }, 
+    {
+      "attribute": "__getStorefrontProducts", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__getStorefrontProducts", 
+      "line_number": 8, 
+      "scope": "WotShopRequestHandlers.get"
+    }, 
+    {
+      "attribute": "__buyStorefrontProduct", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__buyStorefrontProduct", 
+      "line_number": 9, 
+      "scope": "WotShopRequestHandlers.get"
+    }, 
+    {
+      "attribute": "doRequestEx", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester.doRequestEx", 
+      "line_number": 13, 
+      "scope": "WotShopRequestHandlers.__getStorefrontProducts"
+    }, 
+    {
+      "attribute": "_requester", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester", 
+      "line_number": 13, 
+      "scope": "WotShopRequestHandlers.__getStorefrontProducts"
+    }, 
+    {
+      "attribute": "doRequestEx", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester.doRequestEx", 
+      "line_number": 16, 
+      "scope": "WotShopRequestHandlers.__buyStorefrontProduct"
+    }, 
+    {
+      "attribute": "_requester", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester", 
+      "line_number": 16, 
+      "scope": "WotShopRequestHandlers.__buyStorefrontProduct"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopRequestHandlers.__getStorefrontProducts", 
+      "target_name": "self._requester.doRequestEx"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopRequestHandlers.__buyStorefrontProduct", 
+      "target_name": "self._requester.doRequestEx"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "WotShopRequestHandlers.get", 
+      "value_expression": "Name(id='handlers', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "WotShopRequestHandlers.__getStorefrontProducts", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_requester', ctx=Load()), attr='doRequestEx', ctx=Load()), args=[Name(id='ctx', ctx=Load()), Name(id='callback', ctx=Load()), Tuple(elts=[Str(s='wot_shop'), Str(s='get_storefront_products')], ctx=Load()), Name(id='ctx', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "WotShopRequestHandlers.__buyStorefrontProduct", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_requester', ctx=Load()), attr='doRequestEx', ctx=Load()), args=[Name(id='ctx', ctx=Load()), Name(id='callback', ctx=Load()), Tuple(elts=[Str(s='wot_shop'), Str(s='buy_storefront_product')], ctx=Load()), Name(id='ctx', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "handlers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "WebRequestDataType", 
+      "scope": "WotShopRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "WebRequestDataType", 
+      "scope": "WotShopRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "WotShopRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "WotShopRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "handlers", 
+      "scope": "WotShopRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "WotShopRequestHandlers.__getStorefrontProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ctx", 
+      "scope": "WotShopRequestHandlers.__getStorefrontProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "callback", 
+      "scope": "WotShopRequestHandlers.__getStorefrontProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ctx", 
+      "scope": "WotShopRequestHandlers.__getStorefrontProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "WotShopRequestHandlers.__buyStorefrontProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ctx", 
+      "scope": "WotShopRequestHandlers.__buyStorefrontProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "callback", 
+      "scope": "WotShopRequestHandlers.__buyStorefrontProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ctx", 
+      "scope": "WotShopRequestHandlers.__buyStorefrontProduct"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RequestHandlers"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "handlers", 
+      "target_name": "gui.wgcg.base.handlers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebRequestDataType"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "handlers", 
+      "target_name": "gui.wgcg.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "handlers.WotShopRequestHandlers", 
+      "target_name": "RequestHandlers"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ea70ae863ba04ab9187e1e790199489250c130f7", 
+  "size_bytes": 782, 
+  "source_path": "scripts/client/gui/wgcg/wot_shop/handlers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='RequestHandlers', ctx=Load())"
+      ], 
+      "bases": [
+        "RequestHandlers"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopRequestHandlers|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "WotShopRequestHandlers", 
+      "qualified_name": "WotShopRequestHandlers", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopRequestHandlers.get|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "get", 
+      "qualified_name": "WotShopRequestHandlers.get", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopRequestHandlers.get.handlers|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "handlers", 
+      "qualified_name": "WotShopRequestHandlers.get.handlers", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='WOT_SHOP_GET_STOREFRONT_PRODUCTS', ctx=Load()), Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='WOT_SHOP_BUY_STOREFRONT_PRODUCT', ctx=Load())], values=[Attribute(value=Name(id='self', ctx=Load()), attr='__getStorefrontProducts', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='__buyStorefrontProduct', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopRequestHandlers.__getStorefrontProducts|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "__getStorefrontProducts", 
+      "qualified_name": "WotShopRequestHandlers.__getStorefrontProducts", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopRequestHandlers.__buyStorefrontProduct|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "__buyStorefrontProduct", 
+      "qualified_name": "WotShopRequestHandlers.__buyStorefrontProduct", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

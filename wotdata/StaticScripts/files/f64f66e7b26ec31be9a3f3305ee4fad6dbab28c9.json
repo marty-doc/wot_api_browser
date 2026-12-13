@@ -1,0 +1,623 @@
+{
+  "analyzed_source_sha1": "921190a02e31ed2fd73c80dcddf706d20dd3760b", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 3, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "getDispatcher", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_prbLoader.getDispatcher", 
+      "line_number": 12, 
+      "scope": "prbDispatcherProperty.__get__"
+    }, 
+    {
+      "attribute": "getDispatcher", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_prbLoader.getDispatcher", 
+      "line_number": 19, 
+      "scope": "prbEntityProperty.__get__"
+    }, 
+    {
+      "attribute": "getEntity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dispatcher.getEntity", 
+      "line_number": 22, 
+      "scope": "prbEntityProperty.__get__"
+    }, 
+    {
+      "attribute": "getPeripheriesHandler", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_prbLoader.getPeripheriesHandler", 
+      "line_number": 30, 
+      "scope": "prbPeripheriesHandlerProperty.__get__"
+    }, 
+    {
+      "attribute": "getInvitesManager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_prbLoader.getInvitesManager", 
+      "line_number": 37, 
+      "scope": "prbInvitesProperty.__get__"
+    }, 
+    {
+      "attribute": "getAutoInvitesNotifier", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_prbLoader.getAutoInvitesNotifier", 
+      "line_number": 44, 
+      "scope": "prbAutoInvitesProperty.__get__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "prbDispatcherProperty.__get__", 
+      "target_name": "g_prbLoader.getDispatcher"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "prbEntityProperty.__get__", 
+      "target_name": "g_prbLoader.getDispatcher"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "prbEntityProperty.__get__", 
+      "target_name": "dispatcher.getEntity"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "prbPeripheriesHandlerProperty.__get__", 
+      "target_name": "g_prbLoader.getPeripheriesHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "prbInvitesProperty.__get__", 
+      "target_name": "g_prbLoader.getInvitesManager"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 44, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "prbAutoInvitesProperty.__get__", 
+      "target_name": "g_prbLoader.getAutoInvitesNotifier"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 3, 
+      "scope": "__init__", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "prbDispatcherProperty.__get__", 
+      "value_expression": "Call(func=Attribute(value=Name(id='g_prbLoader', ctx=Load()), attr='getDispatcher', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "prbEntityProperty.__get__", 
+      "test": "Compare(left=Name(id='dispatcher', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "prbEntityProperty.__get__", 
+      "value_expression": "Name(id='entity', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "prbPeripheriesHandlerProperty.__get__", 
+      "value_expression": "Call(func=Attribute(value=Name(id='g_prbLoader', ctx=Load()), attr='getPeripheriesHandler', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "prbInvitesProperty.__get__", 
+      "value_expression": "Call(func=Attribute(value=Name(id='g_prbLoader', ctx=Load()), attr='getInvitesManager', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 44, 
+      "scope": "prbAutoInvitesProperty.__get__", 
+      "value_expression": "Call(func=Attribute(value=Name(id='g_prbLoader', ctx=Load()), attr='getAutoInvitesNotifier', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "typing", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "g_prbLoader", 
+      "scope": "prbDispatcherProperty.__get__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "g_prbLoader", 
+      "scope": "prbEntityProperty.__get__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "prbEntityProperty.__get__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "dispatcher", 
+      "scope": "prbEntityProperty.__get__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "None", 
+      "scope": "prbEntityProperty.__get__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "dispatcher", 
+      "scope": "prbEntityProperty.__get__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "entity", 
+      "scope": "prbEntityProperty.__get__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "g_prbLoader", 
+      "scope": "prbPeripheriesHandlerProperty.__get__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "g_prbLoader", 
+      "scope": "prbInvitesProperty.__get__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "g_prbLoader", 
+      "scope": "prbAutoInvitesProperty.__get__"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Any"
+        }, 
+        {
+          "alias": "", 
+          "name": "Optional"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_PreBattleDispatcher"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.prb_control.dispatcher"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BasePrbEntity"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.prb_control.entities.base.entity"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.prbDispatcherProperty", 
+      "target_name": "property"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_prbLoader"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.prb_control.dispatcher"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.prbEntityProperty", 
+      "target_name": "property"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_prbLoader"
+        }
+      ], 
+      "line_number": 18, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.prb_control.dispatcher"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 26, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.prbPeripheriesHandlerProperty", 
+      "target_name": "property"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_prbLoader"
+        }
+      ], 
+      "line_number": 29, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.prb_control.dispatcher"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 33, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.prbInvitesProperty", 
+      "target_name": "property"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_prbLoader"
+        }
+      ], 
+      "line_number": 36, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.prb_control.dispatcher"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 40, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.prbAutoInvitesProperty", 
+      "target_name": "property"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_prbLoader"
+        }
+      ], 
+      "line_number": 43, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.prb_control.dispatcher"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "921190a02e31ed2fd73c80dcddf706d20dd3760b", 
+  "size_bytes": 1405, 
+  "source_path": "scripts/client/gui/prb_control/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "bases": [
+        "property"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbDispatcherProperty|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "prbDispatcherProperty", 
+      "qualified_name": "prbDispatcherProperty", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "obj", 
+        "objType"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbDispatcherProperty.__get__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__get__", 
+      "qualified_name": "prbDispatcherProperty.__get__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "bases": [
+        "property"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbEntityProperty|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "prbEntityProperty", 
+      "qualified_name": "prbEntityProperty", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "obj", 
+        "objType"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbEntityProperty.__get__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "__get__", 
+      "qualified_name": "prbEntityProperty.__get__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbEntityProperty.__get__.dispatcher|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "dispatcher", 
+      "qualified_name": "prbEntityProperty.__get__.dispatcher", 
+      "value_expression": "Call(func=Attribute(value=Name(id='g_prbLoader', ctx=Load()), attr='getDispatcher', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbEntityProperty.__get__.entity|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "entity", 
+      "qualified_name": "prbEntityProperty.__get__.entity", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbEntityProperty.__get__.entity|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "entity", 
+      "qualified_name": "prbEntityProperty.__get__.entity", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dispatcher', ctx=Load()), attr='getEntity', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "bases": [
+        "property"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbPeripheriesHandlerProperty|class", 
+      "kind": "class", 
+      "line": 26, 
+      "name": "prbPeripheriesHandlerProperty", 
+      "qualified_name": "prbPeripheriesHandlerProperty", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "obj", 
+        "objType"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbPeripheriesHandlerProperty.__get__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "__get__", 
+      "qualified_name": "prbPeripheriesHandlerProperty.__get__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "bases": [
+        "property"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbInvitesProperty|class", 
+      "kind": "class", 
+      "line": 33, 
+      "name": "prbInvitesProperty", 
+      "qualified_name": "prbInvitesProperty", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "obj", 
+        "objType"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbInvitesProperty.__get__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "__get__", 
+      "qualified_name": "prbInvitesProperty.__get__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "bases": [
+        "property"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbAutoInvitesProperty|class", 
+      "kind": "class", 
+      "line": 40, 
+      "name": "prbAutoInvitesProperty", 
+      "qualified_name": "prbAutoInvitesProperty", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "obj", 
+        "objType"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prbAutoInvitesProperty.__get__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 42, 
+      "name": "__get__", 
+      "qualified_name": "prbAutoInvitesProperty.__get__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

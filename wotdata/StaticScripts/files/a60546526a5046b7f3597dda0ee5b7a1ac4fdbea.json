@@ -1,0 +1,477 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "d25f32419c74d673c3c73f958529eab7a4eb2c0f", 
+  "attribute_accesses": [
+    {
+      "attribute": "playlist", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono.hangar.overlays.playlist", 
+      "line_number": 17, 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "attribute": "overlays", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono.hangar.overlays", 
+      "line_number": 17, 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "attribute": "hangar", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono.hangar", 
+      "line_number": 17, 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "attribute": "mono", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono", 
+      "line_number": 17, 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "attribute": "views", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views", 
+      "line_number": 17, 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "attribute": "SAVE_BEFORE_LEAVE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehPlaylistsDialogType.SAVE_BEFORE_LEAVE", 
+      "line_number": 23, 
+      "scope": "showSaveBeforeLeavePlaylistDialog"
+    }
+  ], 
+  "bytecode_size_bytes": 1549, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "showTypeParamPlaylistDialog", 
+      "target_name": "wg_await"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "layoutID", 
+        "dialogType", 
+        "dialogParams"
+      ], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "showTypeParamPlaylistDialog", 
+      "target_name": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "showTypeParamPlaylistDialog", 
+      "target_name": "R.views.mono.hangar.overlays.playlist"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "showTypeParamPlaylistDialog", 
+      "target_name": "AsyncReturn"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "showSaveBeforeLeavePlaylistDialog", 
+      "target_name": "wg_await"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "showSaveBeforeLeavePlaylistDialog", 
+      "target_name": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "showSaveBeforeLeavePlaylistDialog", 
+      "target_name": "AsyncReturn"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "YIELD", 
+      "line": 17, 
+      "scope": "showTypeParamPlaylistDialog", 
+      "value_expression": "Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Name(id='showTypeParamConfirmDialog', ctx=Load()), args=[], keywords=[keyword(arg='layoutID', value=Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='views', ctx=Load()), attr='mono', ctx=Load()), attr='hangar', ctx=Load()), attr='overlays', ctx=Load()), attr='playlist', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)), keyword(arg='dialogType', value=Name(id='dialogType', ctx=Load())), keyword(arg='dialogParams', value=Name(id='dialogParams', ctx=Load()))], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='AsyncReturn', ctx=Load()), args=[Name(id='result', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 18, 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 23, 
+      "scope": "showSaveBeforeLeavePlaylistDialog", 
+      "value_expression": "Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Name(id='showTypeParamPlaylistDialog', ctx=Load()), args=[Attribute(value=Name(id='VehPlaylistsDialogType', ctx=Load()), attr='SAVE_BEFORE_LEAVE', ctx=Load()), BoolOp(op=Or(), values=[Name(id='dialogParams', ctx=Load()), Name(id='EMPTY_DIALOG_PARAMS', ctx=Load())])], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='AsyncReturn', ctx=Load()), args=[Name(id='result', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 24, 
+      "scope": "showSaveBeforeLeavePlaylistDialog"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_sadqwp', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\a60546526a50_vehicle_playlists.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 952, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1549, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:07:14 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:07:14 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "vehicle_playlists", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "wg_await", 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "showTypeParamConfirmDialog", 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "R", 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "dialogType", 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "dialogParams", 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "AsyncReturn", 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "result", 
+      "scope": "showTypeParamPlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "wg_await", 
+      "scope": "showSaveBeforeLeavePlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "showTypeParamPlaylistDialog", 
+      "scope": "showSaveBeforeLeavePlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "VehPlaylistsDialogType", 
+      "scope": "showSaveBeforeLeavePlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "dialogParams", 
+      "scope": "showSaveBeforeLeavePlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "EMPTY_DIALOG_PARAMS", 
+      "scope": "showSaveBeforeLeavePlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "AsyncReturn", 
+      "scope": "showSaveBeforeLeavePlaylistDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "result", 
+      "scope": "showSaveBeforeLeavePlaylistDialog"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_playlists", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AsyncReturn"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_playlists", 
+      "target_name": "BWUtil"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_playlists", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "showTypeParamConfirmDialog"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_playlists", 
+      "target_name": "gui.impl.lobby.hangar.dialogs"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "wg_async"
+        }, 
+        {
+          "alias": "", 
+          "name": "wg_await"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_playlists", 
+      "target_name": "wg_async"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "vehicle_playlists.VehPlaylistsDialogType", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ccc62834ff4317b68f105547f4fe2eeb7c8f9f35", 
+  "size_bytes": 952, 
+  "source_path": "scripts/client/gui/impl/lobby/hangar/dialogs/vehicle_playlists.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EMPTY_DIALOG_PARAMS|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "EMPTY_DIALOG_PARAMS", 
+      "qualified_name": "EMPTY_DIALOG_PARAMS", 
+      "value_expression": "Str(s='{}')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehPlaylistsDialogType|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "VehPlaylistsDialogType", 
+      "qualified_name": "VehPlaylistsDialogType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehPlaylistsDialogType.IMPORT|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "IMPORT", 
+      "qualified_name": "VehPlaylistsDialogType.IMPORT", 
+      "value_expression": "Str(s='import')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehPlaylistsDialogType.DELETE|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "DELETE", 
+      "qualified_name": "VehPlaylistsDialogType.DELETE", 
+      "value_expression": "Str(s='delete')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehPlaylistsDialogType.SAVE_BEFORE_LEAVE|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "SAVE_BEFORE_LEAVE", 
+      "qualified_name": "VehPlaylistsDialogType.SAVE_BEFORE_LEAVE", 
+      "value_expression": "Str(s='save')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "dialogType", 
+        "dialogParams"
+      ], 
+      "decorators": [
+        "Name(id='wg_async', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showTypeParamPlaylistDialog|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "showTypeParamPlaylistDialog", 
+      "qualified_name": "showTypeParamPlaylistDialog", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showTypeParamPlaylistDialog.result|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "result", 
+      "qualified_name": "showTypeParamPlaylistDialog.result", 
+      "value_expression": "Yield(value=Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Name(id='showTypeParamConfirmDialog', ctx=Load()), args=[], keywords=[keyword(arg='layoutID', value=Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='views', ctx=Load()), attr='mono', ctx=Load()), attr='hangar', ctx=Load()), attr='overlays', ctx=Load()), attr='playlist', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)), keyword(arg='dialogType', value=Name(id='dialogType', ctx=Load())), keyword(arg='dialogParams', value=Name(id='dialogParams', ctx=Load()))], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "dialogParams"
+      ], 
+      "decorators": [
+        "Name(id='wg_async', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showSaveBeforeLeavePlaylistDialog|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "showSaveBeforeLeavePlaylistDialog", 
+      "qualified_name": "showSaveBeforeLeavePlaylistDialog", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showSaveBeforeLeavePlaylistDialog.result|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "result", 
+      "qualified_name": "showSaveBeforeLeavePlaylistDialog.result", 
+      "value_expression": "Yield(value=Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Name(id='showTypeParamPlaylistDialog', ctx=Load()), args=[Attribute(value=Name(id='VehPlaylistsDialogType', ctx=Load()), attr='SAVE_BEFORE_LEAVE', ctx=Load()), BoolOp(op=Or(), values=[Name(id='dialogParams', ctx=Load()), Name(id='EMPTY_DIALOG_PARAMS', ctx=Load())])], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

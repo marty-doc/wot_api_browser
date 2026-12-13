@@ -1,0 +1,324 @@
+{
+  "analyzed_source_sha1": "3d6725e6f4cdfa44f227097f38dec51693aeb4d6", 
+  "attribute_accesses": [
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "join", 
+      "line_number": 30, 
+      "scope": "FixTypes"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_TYPE_MAPPING.get", 
+      "line_number": 33, 
+      "scope": "FixTypes.transform"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "results.value", 
+      "line_number": 33, 
+      "scope": "FixTypes.transform"
+    }, 
+    {
+      "attribute": "prefix", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.prefix", 
+      "line_number": 35, 
+      "scope": "FixTypes.transform"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixTypes", 
+      "target_name": "join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixTypes.transform", 
+      "target_name": "unicode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixTypes.transform", 
+      "target_name": "_TYPE_MAPPING.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "prefix"
+      ], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixTypes.transform", 
+      "target_name": "Name"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 34, 
+      "scope": "FixTypes.transform", 
+      "test": "Name(id='new_value', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 35, 
+      "scope": "FixTypes.transform", 
+      "value_expression": "Call(func=Name(id='Name', ctx=Load()), args=[Name(id='new_value', ctx=Load())], keywords=[keyword(arg='prefix', value=Attribute(value=Name(id='node', ctx=Load()), attr='prefix', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "FixTypes.transform", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_types", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "t", 
+      "scope": "fix_types"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "_TYPE_MAPPING", 
+      "scope": "fix_types"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "True", 
+      "scope": "FixTypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "_pats", 
+      "scope": "FixTypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "unicode", 
+      "scope": "FixTypes.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "_TYPE_MAPPING", 
+      "scope": "FixTypes.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "results", 
+      "scope": "FixTypes.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "new_value", 
+      "scope": "FixTypes.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "Name", 
+      "scope": "FixTypes.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "new_value", 
+      "scope": "FixTypes.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "node", 
+      "scope": "FixTypes.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "None", 
+      "scope": "FixTypes.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "token"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_types", 
+      "target_name": "..pgen2"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_types", 
+      "target_name": ".."
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Name"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_types", 
+      "target_name": "..fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 28, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_types.FixTypes", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3d6725e6f4cdfa44f227097f38dec51693aeb4d6", 
+  "size_bytes": 1133, 
+  "source_path": "scripts/common/Lib/lib2to3/fixes/fix_types.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_TYPE_MAPPING|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "_TYPE_MAPPING", 
+      "qualified_name": "_TYPE_MAPPING", 
+      "value_expression": "Dict(keys=[Str(s='BooleanType'), Str(s='BufferType'), Str(s='ClassType'), Str(s='ComplexType'), Str(s='DictType'), Str(s='DictionaryType'), Str(s='EllipsisType'), Str(s='FloatType'), Str(s='IntType'), Str(s='ListType'), Str(s='LongType'), Str(s='ObjectType'), Str(s='NoneType'), Str(s='NotImplementedType'), Str(s='SliceType'), Str(s='StringType'), Str(s='StringTypes'), Str(s='TupleType'), Str(s='TypeType'), Str(s='UnicodeType'), Str(s='XRangeType')], values=[Str(s='bool'), Str(s='memoryview'), Str(s='type'), Str(s='complex'), Str(s='dict'), Str(s='dict'), Str(s='type(Ellipsis)'), Str(s='float'), Str(s='int'), Str(s='list'), Str(s='int'), Str(s='object'), Str(s='type(None)'), Str(s='type(NotImplemented)'), Str(s='slice'), Str(s='bytes'), Str(s='(str,)'), Str(s='tuple'), Str(s='type'), Str(s='str'), Str(s='range')])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_pats|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "_pats", 
+      "qualified_name": "_pats", 
+      "value_expression": "ListComp(elt=BinOp(left=Str(s=\"power< 'types' trailer< '.' name='%s' > >\"), op=Mod(), right=Name(id='t', ctx=Load())), generators=[comprehension(target=Name(id='t', ctx=Store()), iter=Name(id='_TYPE_MAPPING', ctx=Load()), ifs=[])])", 
+      "value_node_type": "ListComp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixTypes|class", 
+      "kind": "class", 
+      "line": 28, 
+      "name": "FixTypes", 
+      "qualified_name": "FixTypes", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixTypes.BM_compatible|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "BM_compatible", 
+      "qualified_name": "FixTypes.BM_compatible", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixTypes.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "PATTERN", 
+      "qualified_name": "FixTypes.PATTERN", 
+      "value_expression": "Call(func=Attribute(value=Str(s='|'), attr='join', ctx=Load()), args=[Name(id='_pats', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixTypes.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "transform", 
+      "qualified_name": "FixTypes.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixTypes.transform.new_value|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "new_value", 
+      "qualified_name": "FixTypes.transform.new_value", 
+      "value_expression": "Call(func=Name(id='unicode', ctx=Load()), args=[Call(func=Attribute(value=Name(id='_TYPE_MAPPING', ctx=Load()), attr='get', ctx=Load()), args=[Attribute(value=Subscript(value=Name(id='results', ctx=Load()), slice=Index(value=Str(s='name')), ctx=Load()), attr='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "analyzed_source_sha1": "37063bfde173ada7de432fc3ce9cbebb1eeab6b8", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 11, 
+      "scope": "StoryModeAccountComponent"
+    }, 
+    {
+      "attribute": "isPlayerEntityChanging", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_playerEvents.isPlayerEntityChanging", 
+      "line_number": 14, 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "doCmdIntArr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base.doCmdIntArr", 
+      "line_number": 15, 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "base", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base", 
+      "line_number": 15, 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "REQUEST_ID_NO_RESPONSE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.REQUEST_ID_NO_RESPONSE", 
+      "line_number": 15, 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "CMD_ENQUEUE_IN_BATTLE_QUEUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.CMD_ENQUEUE_IN_BATTLE_QUEUE", 
+      "line_number": 15, 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "STORY_MODE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "QUEUE_TYPE.STORY_MODE", 
+      "line_number": 15, 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "selectedMissionId", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._storyModeCtrl.selectedMissionId", 
+      "line_number": 15, 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "_storyModeCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._storyModeCtrl", 
+      "line_number": 15, 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "attribute": "isPlayerEntityChanging", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_playerEvents.isPlayerEntityChanging", 
+      "line_number": 18, 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }, 
+    {
+      "attribute": "doCmdInt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base.doCmdInt", 
+      "line_number": 19, 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }, 
+    {
+      "attribute": "base", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base", 
+      "line_number": 19, 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }, 
+    {
+      "attribute": "REQUEST_ID_NO_RESPONSE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.REQUEST_ID_NO_RESPONSE", 
+      "line_number": 19, 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }, 
+    {
+      "attribute": "CMD_DEQUEUE_FROM_BATTLE_QUEUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.CMD_DEQUEUE_FROM_BATTLE_QUEUE", 
+      "line_number": 19, 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }, 
+    {
+      "attribute": "STORY_MODE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "QUEUE_TYPE.STORY_MODE", 
+      "line_number": 19, 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeAccountComponent", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeAccountComponent.enqueueBattle", 
+      "target_name": "self.base.doCmdIntArr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeAccountComponent.dequeueBattle", 
+      "target_name": "self.base.doCmdInt"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "StoryModeAccountComponent.enqueueBattle", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='g_playerEvents', ctx=Load()), attr='isPlayerEntityChanging', ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "StoryModeAccountComponent.dequeueBattle", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='g_playerEvents', ctx=Load()), attr='isPlayerEntityChanging', ctx=Load()))"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "StoryModeAccountComponent", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "dependency", 
+      "scope": "StoryModeAccountComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "IStoryModeController", 
+      "scope": "StoryModeAccountComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "g_playerEvents", 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "AccountCommands", 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "AccountCommands", 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "QUEUE_TYPE", 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "StoryModeAccountComponent.enqueueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "g_playerEvents", 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "AccountCommands", 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "AccountCommands", 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "QUEUE_TYPE", 
+      "scope": "StoryModeAccountComponent.dequeueBattle"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StoryModeAccountComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StoryModeAccountComponent", 
+      "target_name": "AccountCommands"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseAccountExtensionComponent"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StoryModeAccountComponent", 
+      "target_name": "BaseAccountExtensionComponent"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_playerEvents"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StoryModeAccountComponent", 
+      "target_name": "PlayerEvents"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "QUEUE_TYPE"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StoryModeAccountComponent", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StoryModeAccountComponent", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IStoryModeController"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StoryModeAccountComponent", 
+      "target_name": "story_mode.skeletons.story_mode_controller"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "StoryModeAccountComponent.StoryModeAccountComponent", 
+      "target_name": "BaseAccountExtensionComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "37063bfde173ada7de432fc3ce9cbebb1eeab6b8", 
+  "size_bytes": 1030, 
+  "source_path": "scripts/client/StoryModeAccountComponent.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseAccountExtensionComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseAccountExtensionComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeAccountComponent|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "StoryModeAccountComponent", 
+      "qualified_name": "StoryModeAccountComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeAccountComponent._storyModeCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_storyModeCtrl", 
+      "qualified_name": "StoryModeAccountComponent._storyModeCtrl", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IStoryModeController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeAccountComponent.enqueueBattle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "enqueueBattle", 
+      "qualified_name": "StoryModeAccountComponent.enqueueBattle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeAccountComponent.dequeueBattle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "dequeueBattle", 
+      "qualified_name": "StoryModeAccountComponent.dequeueBattle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

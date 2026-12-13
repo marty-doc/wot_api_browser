@@ -1,0 +1,338 @@
+{
+  "analyzed_source_sha1": "33b19804f312057a49725bfdacdc38a949895df2", 
+  "attribute_accesses": [
+    {
+      "attribute": "getArena", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "avatar_getter.getArena", 
+      "line_number": 9, 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "attribute": "bonusType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "arena.bonusType", 
+      "line_number": 10, 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "attribute": "REGULAR", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_BONUS_TYPE.REGULAR", 
+      "line_number": 20, 
+      "scope": "utils"
+    }, 
+    {
+      "attribute": "RANDOM_NP2", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_BONUS_TYPE.RANDOM_NP2", 
+      "line_number": 21, 
+      "scope": "utils"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getPrebattleHighlightsWindow", 
+      "target_name": "avatar_getter.getArena"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getPrebattleHighlightsWindow", 
+      "target_name": "collectPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "utils", 
+      "target_name": "registerPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "utils", 
+      "target_name": "registerPrebattleHighlightsWindow"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "getPrebattleHighlightsWindow", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='bonusType', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "getPrebattleHighlightsWindow", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "getPrebattleHighlightsWindow", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='window', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "getPrebattleHighlightsWindow", 
+      "value_expression": "Name(id='PrebattleHighlightsWindow', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "getPrebattleHighlightsWindow", 
+      "value_expression": "Name(id='window', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "utils", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "avatar_getter", 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "arena", 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "arena", 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "bonusType", 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "collectPrebattleHighlightsWindow", 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "bonusType", 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "window", 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "PrebattleHighlightsWindow", 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "window", 
+      "scope": "getPrebattleHighlightsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "registerPrebattleHighlightsWindow", 
+      "scope": "utils"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "ARENA_BONUS_TYPE", 
+      "scope": "utils"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "PrebattleHighlightsWindow", 
+      "scope": "utils"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "registerPrebattleHighlightsWindow", 
+      "scope": "utils"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "ARENA_BONUS_TYPE", 
+      "scope": "utils"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "PrebattleHighlightsWindow", 
+      "scope": "utils"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ARENA_BONUS_TYPE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "avatar_getter"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "gui.battle_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PrebattleHighlightsWindow"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "gui.impl.battle.prebattle_highlights.prebattle_highlights_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "collectPrebattleHighlightsWindow"
+        }, 
+        {
+          "alias": "", 
+          "name": "registerPrebattleHighlightsWindow"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "gui.shared.system_factory"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "33b19804f312057a49725bfdacdc38a949895df2", 
+  "size_bytes": 938, 
+  "source_path": "scripts/client/gui/impl/battle/prebattle_highlights/utils.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPrebattleHighlightsWindow|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "getPrebattleHighlightsWindow", 
+      "qualified_name": "getPrebattleHighlightsWindow", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPrebattleHighlightsWindow.arena|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "arena", 
+      "qualified_name": "getPrebattleHighlightsWindow.arena", 
+      "value_expression": "Call(func=Attribute(value=Name(id='avatar_getter', ctx=Load()), attr='getArena', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPrebattleHighlightsWindow.bonusType|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "bonusType", 
+      "qualified_name": "getPrebattleHighlightsWindow.bonusType", 
+      "value_expression": "IfExp(test=UnaryOp(op=Not(), operand=Name(id='arena', ctx=Load())), body=Name(id='None', ctx=Load()), orelse=Attribute(value=Name(id='arena', ctx=Load()), attr='bonusType', ctx=Load()))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPrebattleHighlightsWindow.window|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "window", 
+      "qualified_name": "getPrebattleHighlightsWindow.window", 
+      "value_expression": "Call(func=Name(id='collectPrebattleHighlightsWindow', ctx=Load()), args=[Name(id='bonusType', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

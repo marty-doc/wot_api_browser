@@ -1,0 +1,314 @@
+{
+  "analyzed_source_sha1": "4da4898e60946a90762a27b869fcf98e9f634721", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 11, 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "attribute": "params", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.params", 
+      "line_number": 12, 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "attribute": "id", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.id", 
+      "line_number": 15, 
+      "scope": "ProgressCounterServerModel.__repr__"
+    }, 
+    {
+      "attribute": "type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.type", 
+      "line_number": 16, 
+      "scope": "ProgressCounterServerModel.__repr__"
+    }, 
+    {
+      "attribute": "state", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.state", 
+      "line_number": 17, 
+      "scope": "ProgressCounterServerModel.__repr__"
+    }, 
+    {
+      "attribute": "params", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.params", 
+      "line_number": 18, 
+      "scope": "ProgressCounterServerModel.__repr__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "ProgressCounterServerModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ProgressCounterServerModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ProgressCounterServerModel.__init__", 
+      "target_name": "ProgressCounterState"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "ProgressCounterServerModel.__init__", 
+      "target": "self.params", 
+      "value_expression": "Name(id='params', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "ProgressCounterServerModel.__repr__", 
+      "value_expression": "BinOp(left=Str(s='<ProgressCounterServerModel>: id=%s, type=%s, state=%s, params=%s'), op=Mod(), right=Tuple(elts=[Attribute(value=Name(id='self', ctx=Load()), attr='id', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='type', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='state', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='params', ctx=Load())], ctx=Load()))"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "settings_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "ProgressCounterServerModel", 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "id", 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "type", 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "ProgressCounterState", 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "state", 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "params", 
+      "scope": "ProgressCounterServerModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "ProgressCounterServerModel.__repr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "ProgressCounterServerModel.__repr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "ProgressCounterServerModel.__repr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "ProgressCounterServerModel.__repr__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings_model", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings_model", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseWidgetSettingsModel"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings_model", 
+      "target_name": "gui.Scaleform.daapi.view.battle.pve_base.base.settings_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ProgressCounterState"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings_model", 
+      "target_name": "pve_battle_hud"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "settings_model.ProgressCounterServerModel", 
+      "target_name": "BaseWidgetSettingsModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4da4898e60946a90762a27b869fcf98e9f634721", 
+  "size_bytes": 773, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/pve_base/progress_counter/settings_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseWidgetSettingsModel', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseWidgetSettingsModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressCounterServerModel|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "ProgressCounterServerModel", 
+      "qualified_name": "ProgressCounterServerModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressCounterServerModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__slots__", 
+      "qualified_name": "ProgressCounterServerModel.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='params')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "id", 
+        "type", 
+        "state", 
+        "params"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressCounterServerModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "ProgressCounterServerModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProgressCounterServerModel.__repr__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__repr__", 
+      "qualified_name": "ProgressCounterServerModel.__repr__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

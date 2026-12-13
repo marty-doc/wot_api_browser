@@ -1,0 +1,589 @@
+{
+  "analyzed_source_sha1": "4c04c335ad9843c3fd84bcd04f730b06c3144fd5", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "events", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SharedEvent"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events", 
+      "target_name": "gui.shared.event_bus"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HasCtxEvent"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events", 
+      "target_name": "gui.shared.events"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.HolidayOpsEvent", 
+      "target_name": "HasCtxEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.SackOwnerEvent", 
+      "target_name": "SharedEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 17, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.CelebrityAnimationEvent", 
+      "target_name": "HasCtxEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 22, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.CelebrityStoriesEvent", 
+      "target_name": "HasCtxEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 26, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.MarketPlaceRewardEvent", 
+      "target_name": "HasCtxEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 30, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.GladeVisibilityEvent", 
+      "target_name": "HasCtxEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 38, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.ResourcesConverterPopup", 
+      "target_name": "SharedEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 43, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.ResourcesEvent", 
+      "target_name": "HasCtxEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 48, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.LevelUpAnimation", 
+      "target_name": "HasCtxEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 54, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.InitialNotificationEvent", 
+      "target_name": "SharedEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 58, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.ObjectHoverEvent", 
+      "target_name": "HasCtxEvent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4c04c335ad9843c3fd84bcd04f730b06c3144fd5", 
+  "size_bytes": 1671, 
+  "source_path": "scripts/client/holiday_ops/gui/shared/events.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='HasCtxEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "HasCtxEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HolidayOpsEvent|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "HolidayOpsEvent", 
+      "qualified_name": "HolidayOpsEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HolidayOpsEvent.SWITCH_HOLIDAY_OPS_VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "SWITCH_HOLIDAY_OPS_VIEW", 
+      "qualified_name": "HolidayOpsEvent.SWITCH_HOLIDAY_OPS_VIEW", 
+      "value_expression": "Str(s='switchHolidayOpsView')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='SharedEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "SharedEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SackOwnerEvent|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "SackOwnerEvent", 
+      "qualified_name": "SackOwnerEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SackOwnerEvent.SACK_OWNER_PAGE_VISITED|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "SACK_OWNER_PAGE_VISITED", 
+      "qualified_name": "SackOwnerEvent.SACK_OWNER_PAGE_VISITED", 
+      "value_expression": "Str(s='sackOwnerPageVisited')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SackOwnerEvent.TO_HANGAR|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "TO_HANGAR", 
+      "qualified_name": "SackOwnerEvent.TO_HANGAR", 
+      "value_expression": "Str(s='toHangar')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SackOwnerEvent.START_PURCHASE|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "START_PURCHASE", 
+      "qualified_name": "SackOwnerEvent.START_PURCHASE", 
+      "value_expression": "Str(s='startPurchase')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SackOwnerEvent.END_PURCHASE|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "END_PURCHASE", 
+      "qualified_name": "SackOwnerEvent.END_PURCHASE", 
+      "value_expression": "Str(s='endPurchase')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='HasCtxEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "HasCtxEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CelebrityAnimationEvent|class", 
+      "kind": "class", 
+      "line": 17, 
+      "name": "CelebrityAnimationEvent", 
+      "qualified_name": "CelebrityAnimationEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CelebrityAnimationEvent.ANIMATION_VIEW_CLOSED|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "ANIMATION_VIEW_CLOSED", 
+      "qualified_name": "CelebrityAnimationEvent.ANIMATION_VIEW_CLOSED", 
+      "value_expression": "Str(s='animationViewClosed')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CelebrityAnimationEvent.CLOSE_ANIMATION_VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "CLOSE_ANIMATION_VIEW", 
+      "qualified_name": "CelebrityAnimationEvent.CLOSE_ANIMATION_VIEW", 
+      "value_expression": "Str(s='closeAnimationView')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='HasCtxEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "HasCtxEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CelebrityStoriesEvent|class", 
+      "kind": "class", 
+      "line": 22, 
+      "name": "CelebrityStoriesEvent", 
+      "qualified_name": "CelebrityStoriesEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CelebrityStoriesEvent.STORIES_VIEW_CLOSED|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "STORIES_VIEW_CLOSED", 
+      "qualified_name": "CelebrityStoriesEvent.STORIES_VIEW_CLOSED", 
+      "value_expression": "Str(s='storiesViewClosed')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='HasCtxEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "HasCtxEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MarketPlaceRewardEvent|class", 
+      "kind": "class", 
+      "line": 26, 
+      "name": "MarketPlaceRewardEvent", 
+      "qualified_name": "MarketPlaceRewardEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MarketPlaceRewardEvent.ON_VEHICLE_APPEARANCE_RESET|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "ON_VEHICLE_APPEARANCE_RESET", 
+      "qualified_name": "MarketPlaceRewardEvent.ON_VEHICLE_APPEARANCE_RESET", 
+      "value_expression": "Str(s='onVehicleAppearanceReset')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='HasCtxEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "HasCtxEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GladeVisibilityEvent|class", 
+      "kind": "class", 
+      "line": 30, 
+      "name": "GladeVisibilityEvent", 
+      "qualified_name": "GladeVisibilityEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GladeVisibilityEvent.START_FADE_IN|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "START_FADE_IN", 
+      "qualified_name": "GladeVisibilityEvent.START_FADE_IN", 
+      "value_expression": "Str(s='startFadeIn')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GladeVisibilityEvent.END_FADE_IN|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "END_FADE_IN", 
+      "qualified_name": "GladeVisibilityEvent.END_FADE_IN", 
+      "value_expression": "Str(s='endFadeIn')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GladeVisibilityEvent.START_FADE_OUT|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "START_FADE_OUT", 
+      "qualified_name": "GladeVisibilityEvent.START_FADE_OUT", 
+      "value_expression": "Str(s='startFadeOut')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GladeVisibilityEvent.END_FADE_OUT|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "END_FADE_OUT", 
+      "qualified_name": "GladeVisibilityEvent.END_FADE_OUT", 
+      "value_expression": "Str(s='endFadeOut')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GladeVisibilityEvent.GLADE_FINALIZE|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "GLADE_FINALIZE", 
+      "qualified_name": "GladeVisibilityEvent.GLADE_FINALIZE", 
+      "value_expression": "Str(s='gladeFinalize')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='SharedEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "SharedEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourcesConverterPopup|class", 
+      "kind": "class", 
+      "line": 38, 
+      "name": "ResourcesConverterPopup", 
+      "qualified_name": "ResourcesConverterPopup", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourcesConverterPopup.SHOW|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "SHOW", 
+      "qualified_name": "ResourcesConverterPopup.SHOW", 
+      "value_expression": "Str(s='ResourcesConverterPopup/show')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourcesConverterPopup.HIDE|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "HIDE", 
+      "qualified_name": "ResourcesConverterPopup.HIDE", 
+      "value_expression": "Str(s='ResourcesConverterPopup/hide')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='HasCtxEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "HasCtxEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourcesEvent|class", 
+      "kind": "class", 
+      "line": 43, 
+      "name": "ResourcesEvent", 
+      "qualified_name": "ResourcesEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourcesEvent.RESOURCE_COLLECTED|assignment", 
+      "kind": "assignment", 
+      "line": 44, 
+      "name": "RESOURCE_COLLECTED", 
+      "qualified_name": "ResourcesEvent.RESOURCE_COLLECTED", 
+      "value_expression": "Str(s='resourceCollected')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourcesEvent.FRIEND_RESOURCE_COLLECTED|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "FRIEND_RESOURCE_COLLECTED", 
+      "qualified_name": "ResourcesEvent.FRIEND_RESOURCE_COLLECTED", 
+      "value_expression": "Str(s='friendResourceCollected')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='HasCtxEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "HasCtxEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LevelUpAnimation|class", 
+      "kind": "class", 
+      "line": 48, 
+      "name": "LevelUpAnimation", 
+      "qualified_name": "LevelUpAnimation", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LevelUpAnimation.START|assignment", 
+      "kind": "assignment", 
+      "line": 49, 
+      "name": "START", 
+      "qualified_name": "LevelUpAnimation.START", 
+      "value_expression": "Str(s='start')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LevelUpAnimation.END|assignment", 
+      "kind": "assignment", 
+      "line": 50, 
+      "name": "END", 
+      "qualified_name": "LevelUpAnimation.END", 
+      "value_expression": "Str(s='end')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LevelUpAnimation.CHANGED_VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 51, 
+      "name": "CHANGED_VIEW", 
+      "qualified_name": "LevelUpAnimation.CHANGED_VIEW", 
+      "value_expression": "Str(s='changedView')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='SharedEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "SharedEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "InitialNotificationEvent|class", 
+      "kind": "class", 
+      "line": 54, 
+      "name": "InitialNotificationEvent", 
+      "qualified_name": "InitialNotificationEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "InitialNotificationEvent.INITIAL_NOTIFICATION_SHOWN|assignment", 
+      "kind": "assignment", 
+      "line": 55, 
+      "name": "INITIAL_NOTIFICATION_SHOWN", 
+      "qualified_name": "InitialNotificationEvent.INITIAL_NOTIFICATION_SHOWN", 
+      "value_expression": "Str(s='initialNotificationShown')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='HasCtxEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "HasCtxEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ObjectHoverEvent|class", 
+      "kind": "class", 
+      "line": 58, 
+      "name": "ObjectHoverEvent", 
+      "qualified_name": "ObjectHoverEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ObjectHoverEvent.HOVER_IN|assignment", 
+      "kind": "assignment", 
+      "line": 59, 
+      "name": "HOVER_IN", 
+      "qualified_name": "ObjectHoverEvent.HOVER_IN", 
+      "value_expression": "Str(s='hoverIn')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ObjectHoverEvent.HOVER_OUT|assignment", 
+      "kind": "assignment", 
+      "line": 60, 
+      "name": "HOVER_OUT", 
+      "qualified_name": "ObjectHoverEvent.HOVER_OUT", 
+      "value_expression": "Str(s='hoverOut')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

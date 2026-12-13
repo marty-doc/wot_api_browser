@@ -1,0 +1,458 @@
+{
+  "analyzed_source_sha1": "7cb11f6d73c97ac8b4b4fd457ca39682d73079b3", 
+  "attribute_accesses": [
+    {
+      "attribute": "utf_16_le_encode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.utf_16_le_encode", 
+      "line_number": 3, 
+      "scope": "utf_16_le"
+    }, 
+    {
+      "attribute": "utf_16_le_decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.utf_16_le_decode", 
+      "line_number": 6, 
+      "scope": "decode"
+    }, 
+    {
+      "attribute": "utf_16_le_encode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.utf_16_le_encode", 
+      "line_number": 12, 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "attribute": "errors", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.errors", 
+      "line_number": 12, 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "attribute": "utf_16_le_decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.utf_16_le_decode", 
+      "line_number": 16, 
+      "scope": "IncrementalDecoder"
+    }, 
+    {
+      "attribute": "utf_16_le_encode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.utf_16_le_encode", 
+      "line_number": 20, 
+      "scope": "StreamWriter"
+    }, 
+    {
+      "attribute": "utf_16_le_decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.utf_16_le_decode", 
+      "line_number": 24, 
+      "scope": "StreamReader"
+    }, 
+    {
+      "attribute": "CodecInfo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.CodecInfo", 
+      "line_number": 28, 
+      "scope": "getregentry"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "decode", 
+      "target_name": "codecs.utf_16_le_decode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "IncrementalEncoder.encode", 
+      "target_name": "codecs.utf_16_le_encode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "name", 
+        "encode", 
+        "decode", 
+        "incrementalencoder", 
+        "incrementaldecoder", 
+        "streamreader", 
+        "streamwriter"
+      ], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getregentry", 
+      "target_name": "codecs.CodecInfo"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 6, 
+      "scope": "decode", 
+      "value_expression": "Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='utf_16_le_decode', ctx=Load()), args=[Name(id='input', ctx=Load()), Name(id='errors', ctx=Load()), Name(id='True', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "IncrementalEncoder.encode", 
+      "value_expression": "Subscript(value=Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='utf_16_le_encode', ctx=Load()), args=[Name(id='input', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='errors', ctx=Load())], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=0)), ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "getregentry", 
+      "value_expression": "Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='CodecInfo', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='utf-16-le')), keyword(arg='encode', value=Name(id='encode', ctx=Load())), keyword(arg='decode', value=Name(id='decode', ctx=Load())), keyword(arg='incrementalencoder', value=Name(id='IncrementalEncoder', ctx=Load())), keyword(arg='incrementaldecoder', value=Name(id='IncrementalDecoder', ctx=Load())), keyword(arg='streamreader', value=Name(id='StreamReader', ctx=Load())), keyword(arg='streamwriter', value=Name(id='StreamWriter', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "utf_16_le", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "codecs", 
+      "scope": "utf_16_le"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "codecs", 
+      "scope": "decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "input", 
+      "scope": "decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "errors", 
+      "scope": "decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "True", 
+      "scope": "decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "codecs", 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "input", 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "codecs", 
+      "scope": "IncrementalDecoder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "codecs", 
+      "scope": "StreamWriter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "codecs", 
+      "scope": "StreamReader"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "codecs", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "encode", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "decode", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "IncrementalEncoder", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "IncrementalDecoder", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "StreamReader", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "StreamWriter", 
+      "scope": "getregentry"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utf_16_le", 
+      "target_name": "codecs"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "utf_16_le.IncrementalEncoder", 
+      "target_name": "codecs.IncrementalEncoder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "utf_16_le.IncrementalDecoder", 
+      "target_name": "codecs.BufferedIncrementalDecoder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 19, 
+      "relation_type": "INHERITS", 
+      "source_name": "utf_16_le.StreamWriter", 
+      "target_name": "codecs.StreamWriter"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 23, 
+      "relation_type": "INHERITS", 
+      "source_name": "utf_16_le.StreamReader", 
+      "target_name": "codecs.StreamReader"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7cb11f6d73c97ac8b4b4fd457ca39682d73079b3", 
+  "size_bytes": 891, 
+  "source_path": "scripts/common/Lib/encodings/utf_16_le.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "encode|assignment", 
+      "kind": "assignment", 
+      "line": 3, 
+      "name": "encode", 
+      "qualified_name": "encode", 
+      "value_expression": "Attribute(value=Name(id='codecs', ctx=Load()), attr='utf_16_le_encode', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "input", 
+        "errors"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='strict')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "decode|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "decode", 
+      "qualified_name": "decode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='IncrementalEncoder', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.IncrementalEncoder"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalEncoder|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "IncrementalEncoder", 
+      "qualified_name": "IncrementalEncoder", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "input", 
+        "final"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalEncoder.encode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "encode", 
+      "qualified_name": "IncrementalEncoder.encode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='BufferedIncrementalDecoder', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.BufferedIncrementalDecoder"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalDecoder|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "IncrementalDecoder", 
+      "qualified_name": "IncrementalDecoder", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalDecoder._buffer_decode|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "_buffer_decode", 
+      "qualified_name": "IncrementalDecoder._buffer_decode", 
+      "value_expression": "Attribute(value=Name(id='codecs', ctx=Load()), attr='utf_16_le_decode', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='StreamWriter', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.StreamWriter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamWriter|class", 
+      "kind": "class", 
+      "line": 19, 
+      "name": "StreamWriter", 
+      "qualified_name": "StreamWriter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamWriter.encode|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "encode", 
+      "qualified_name": "StreamWriter.encode", 
+      "value_expression": "Attribute(value=Name(id='codecs', ctx=Load()), attr='utf_16_le_encode', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='StreamReader', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.StreamReader"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamReader|class", 
+      "kind": "class", 
+      "line": 23, 
+      "name": "StreamReader", 
+      "qualified_name": "StreamReader", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamReader.decode|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "decode", 
+      "qualified_name": "StreamReader.decode", 
+      "value_expression": "Attribute(value=Name(id='codecs', ctx=Load()), attr='utf_16_le_decode', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getregentry|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "getregentry", 
+      "qualified_name": "getregentry", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

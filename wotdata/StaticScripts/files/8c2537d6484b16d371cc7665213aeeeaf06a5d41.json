@@ -1,0 +1,357 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "e70a3ac540b373bc1a52da93c90b0f6bb69de9f5", 
+  "attribute_accesses": [
+    {
+      "attribute": "MESSAGE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "NOTIFICATION_TYPE.MESSAGE", 
+      "line_number": 11, 
+      "scope": "OpenBundleReminderHandler.getNotType"
+    }, 
+    {
+      "attribute": "getNotification", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.getNotification", 
+      "line_number": 18, 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }, 
+    {
+      "attribute": "getNotType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getNotType", 
+      "line_number": 18, 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }, 
+    {
+      "attribute": "getSavedData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "notification.getSavedData", 
+      "line_number": 19, 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }
+  ], 
+  "bytecode_size_bytes": 1544, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "OpenBundleReminderHandler.doAction", 
+      "target_name": "model.getNotification"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "OpenBundleReminderHandler.doAction", 
+      "target_name": "self.getNotType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "OpenBundleReminderHandler.doAction", 
+      "target_name": "notification.getSavedData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "OpenBundleReminderHandler.doAction", 
+      "target_name": "showOpenBundleMainView"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "OpenBundleReminderHandler.getNotType", 
+      "value_expression": "Attribute(value=Name(id='NOTIFICATION_TYPE', ctx=Load()), attr='MESSAGE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "OpenBundleReminderHandler.getActions", 
+      "value_expression": "Tuple(elts=[Str(s='openBundle')], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "OpenBundleReminderHandler.doAction", 
+      "test": "BoolOp(op=And(), values=[Name(id='savedData', ctx=Load()), Compare(left=Str(s='bundleID'), ops=[In()], comparators=[Name(id='savedData', ctx=Load())]), Subscript(value=Name(id='savedData', ctx=Load()), slice=Index(value=Str(s='bundleID')), ctx=Load())])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_opvroi', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\8c2537d6484b_actions_handlers.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 884, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1544, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:49:33 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:49:33 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "actions_handlers", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "NOTIFICATION_TYPE", 
+      "scope": "OpenBundleReminderHandler.getNotType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "model", 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "entityID", 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "notification", 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "savedData", 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "savedData", 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "savedData", 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "showOpenBundleMainView", 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "savedData", 
+      "scope": "OpenBundleReminderHandler.doAction"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NavigationDisabledActionHandler"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "notification.actions_handlers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NOTIFICATION_TYPE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "notification.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "showOpenBundleMainView"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "open_bundle.gui.shared.event_dispatcher"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "actions_handlers.OpenBundleReminderHandler", 
+      "target_name": "NavigationDisabledActionHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "8198d36398a71886d860014c9e7c89ab744fd207", 
+  "size_bytes": 884, 
+  "source_path": "scripts/client/open_bundle/notification/actions_handlers.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='NavigationDisabledActionHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "NavigationDisabledActionHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleReminderHandler|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "OpenBundleReminderHandler", 
+      "qualified_name": "OpenBundleReminderHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleReminderHandler.getNotType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "getNotType", 
+      "qualified_name": "OpenBundleReminderHandler.getNotType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleReminderHandler.getActions|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "getActions", 
+      "qualified_name": "OpenBundleReminderHandler.getActions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model", 
+        "entityID", 
+        "action"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleReminderHandler.doAction|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "doAction", 
+      "qualified_name": "OpenBundleReminderHandler.doAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleReminderHandler.doAction.notification|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "notification", 
+      "qualified_name": "OpenBundleReminderHandler.doAction.notification", 
+      "value_expression": "Call(func=Attribute(value=Name(id='model', ctx=Load()), attr='getNotification', ctx=Load()), args=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getNotType', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Name(id='entityID', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleReminderHandler.doAction.savedData|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "savedData", 
+      "qualified_name": "OpenBundleReminderHandler.doAction.savedData", 
+      "value_expression": "Call(func=Attribute(value=Name(id='notification', ctx=Load()), attr='getSavedData', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

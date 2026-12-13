@@ -1,0 +1,320 @@
+{
+  "analyzed_source_sha1": "7eef6bfd8a6c4b83a3db9531fc1f8a26eac7d489", 
+  "attribute_accesses": [
+    {
+      "attribute": "_createInjectView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._createInjectView", 
+      "line_number": 10, 
+      "scope": "TabContent._onPopulate"
+    }, 
+    {
+      "attribute": "__view", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view", 
+      "line_number": 13, 
+      "scope": "TabContent._makeInjectView"
+    }, 
+    {
+      "attribute": "TabView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.battle.battle_page.TabView", 
+      "line_number": 13, 
+      "scope": "TabContent._makeInjectView"
+    }, 
+    {
+      "attribute": "battle_page", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.battle.battle_page", 
+      "line_number": 13, 
+      "scope": "TabContent._makeInjectView"
+    }, 
+    {
+      "attribute": "battle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.battle", 
+      "line_number": 13, 
+      "scope": "TabContent._makeInjectView"
+    }, 
+    {
+      "attribute": "views", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views", 
+      "line_number": 13, 
+      "scope": "TabContent._makeInjectView"
+    }, 
+    {
+      "attribute": "__view", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view", 
+      "line_number": 14, 
+      "scope": "TabContent._makeInjectView"
+    }, 
+    {
+      "attribute": "handleTabChange", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view.handleTabChange", 
+      "line_number": 17, 
+      "scope": "TabContent.onTabChanged"
+    }, 
+    {
+      "attribute": "__view", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view", 
+      "line_number": 17, 
+      "scope": "TabContent.onTabChanged"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TabContent._onPopulate", 
+      "target_name": "self._createInjectView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TabContent._makeInjectView", 
+      "target_name": "TabView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TabContent._makeInjectView", 
+      "target_name": "R.views.battle.battle_page.TabView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TabContent.onTabChanged", 
+      "target_name": "self.__view.handleTabChange"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "TabContent._makeInjectView", 
+      "target": "self.__view", 
+      "value_expression": "Call(func=Name(id='TabView', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='views', ctx=Load()), attr='battle', ctx=Load()), attr='battle_page', ctx=Load()), attr='TabView', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "TabContent._makeInjectView", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__view', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "tab_content", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "TabContent._onPopulate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "TabContent._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "TabView", 
+      "scope": "TabContent._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "R", 
+      "scope": "TabContent._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "TabContent._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "TabContent.onTabChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "tabAlias", 
+      "scope": "TabContent.onTabChanged"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tab_content", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TabContentMeta"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tab_content", 
+      "target_name": "gui.Scaleform.daapi.view.meta.TabContentMeta"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TabView"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tab_content", 
+      "target_name": "gui.impl.battle.battle_page.tab_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tab_content", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "tab_content.TabContent", 
+      "target_name": "TabContentMeta"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7eef6bfd8a6c4b83a3db9531fc1f8a26eac7d489", 
+  "size_bytes": 609, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/shared/tab_content.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='TabContentMeta', ctx=Load())"
+      ], 
+      "bases": [
+        "TabContentMeta"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TabContent|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "TabContent", 
+      "qualified_name": "TabContent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TabContent._onPopulate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "_onPopulate", 
+      "qualified_name": "TabContent._onPopulate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TabContent._makeInjectView|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_makeInjectView", 
+      "qualified_name": "TabContent._makeInjectView", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "tabAlias"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TabContent.onTabChanged|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "onTabChanged", 
+      "qualified_name": "TabContent.onTabChanged", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

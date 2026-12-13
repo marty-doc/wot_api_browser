@@ -1,0 +1,317 @@
+{
+  "analyzed_source_sha1": "0cb074ed053649a41efc2254add9013f4a50b950", 
+  "attribute_accesses": [
+    {
+      "attribute": "__next__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "iterator.__next__", 
+      "line_number": 8, 
+      "scope": "newnext"
+    }, 
+    {
+      "attribute": "next", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "iterator.next", 
+      "line_number": 11, 
+      "scope": "newnext"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 13, 
+      "scope": "newnext"
+    }, 
+    {
+      "attribute": "__name__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "iterator.__class__.__name__", 
+      "line_number": 13, 
+      "scope": "newnext"
+    }, 
+    {
+      "attribute": "__class__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "iterator.__class__", 
+      "line_number": 13, 
+      "scope": "newnext"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 3, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "newnext", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "newnext", 
+      "target_name": "iterator.__next__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "newnext", 
+      "target_name": "iterator.next"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newnext", 
+      "target_name": "TypeError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newnext", 
+      "target_name": "format"
+    }
+  ], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 6, 
+      "scope": "newnext"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 7, 
+      "scope": "newnext"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "newnext", 
+      "value_expression": "Call(func=Attribute(value=Name(id='iterator', ctx=Load()), attr='__next__', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_type": "Name(id='AttributeError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 9, 
+      "scope": "newnext", 
+      "target": ""
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 10, 
+      "scope": "newnext"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "newnext", 
+      "value_expression": "Call(func=Attribute(value=Name(id='iterator', ctx=Load()), attr='next', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_type": "Name(id='AttributeError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 12, 
+      "scope": "newnext", 
+      "target": ""
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='TypeError', ctx=Load()), args=[Call(func=Attribute(value=Str(s=\"'{0}' object is not an iterator\"), attr='format', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='iterator', ctx=Load()), attr='__class__', ctx=Load()), attr='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 13, 
+      "scope": "newnext"
+    }, 
+    {
+      "exception_type": "Name(id='StopIteration', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 15, 
+      "scope": "newnext", 
+      "target": "e"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "newnext", 
+      "test": "Compare(left=Name(id='default', ctx=Load()), ops=[Is()], comparators=[Name(id='_SENTINEL', ctx=Load())])"
+    }, 
+    {
+      "exception_expression": "Name(id='e', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 17, 
+      "scope": "newnext"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "newnext", 
+      "value_expression": "Name(id='default', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "newnext", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 2, 
+      "name": "next", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "object", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "iterator", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "AttributeError", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "iterator", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "AttributeError", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "TypeError", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "iterator", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "StopIteration", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "default", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "_SENTINEL", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "e", 
+      "scope": "newnext"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "default", 
+      "scope": "newnext"
+    }
+  ], 
+  "relationships": [], 
+  "schema_version": 2, 
+  "sha1": "0cb074ed053649a41efc2254add9013f4a50b950", 
+  "size_bytes": 634, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/future/builtins/newnext.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_builtin_next|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "_builtin_next", 
+      "qualified_name": "_builtin_next", 
+      "value_expression": "Name(id='next', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_SENTINEL|assignment", 
+      "kind": "assignment", 
+      "line": 3, 
+      "name": "_SENTINEL", 
+      "qualified_name": "_SENTINEL", 
+      "value_expression": "Call(func=Name(id='object', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "iterator", 
+        "default"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='_SENTINEL', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newnext|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "newnext", 
+      "qualified_name": "newnext", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='newnext')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

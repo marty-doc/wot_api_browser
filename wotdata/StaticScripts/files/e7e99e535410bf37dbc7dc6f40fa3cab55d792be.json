@@ -1,0 +1,330 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "0b84a38fb484c0fece63167867591babc5d06187", 
+  "attribute_accesses": [
+    {
+      "attribute": "ROLE_FULL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GRINCH_UNIT_RESTRICTION.ROLE_FULL", 
+      "line_number": 10, 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "attribute": "makeString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "i18n.makeString", 
+      "line_number": 10, 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "attribute": "text", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "backport.text", 
+      "line_number": 10, 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "attribute": "roleFull", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.grinch.restrictions.roleFull", 
+      "line_number": 10, 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "attribute": "restrictions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.grinch.restrictions", 
+      "line_number": 10, 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "attribute": "grinch", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon.grinch", 
+      "line_number": 10, 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "attribute": "platoon", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.platoon", 
+      "line_number": 10, 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "attribute": "strings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings", 
+      "line_number": 10, 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_EXT_INVALID_UNIT_MESSAGE_GETTERS.append", 
+      "line_number": 15, 
+      "scope": "registerGrinchUnitRestrictionMessages"
+    }
+  ], 
+  "bytecode_size_bytes": 1161, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_getGrinchRestrictions", 
+      "target_name": "i18n.makeString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_getGrinchRestrictions", 
+      "target_name": "backport.text"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_getGrinchRestrictions", 
+      "target_name": "R.strings.platoon.grinch.restrictions.roleFull"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerGrinchUnitRestrictionMessages", 
+      "target_name": "_EXT_INVALID_UNIT_MESSAGE_GETTERS.append"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "_getGrinchRestrictions", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='GRINCH_UNIT_RESTRICTION', ctx=Load()), attr='ROLE_FULL', ctx=Load())], values=[Tuple(elts=[Call(func=Attribute(value=Name(id='i18n', ctx=Load()), attr='makeString', ctx=Load()), args=[Call(func=Attribute(value=Name(id='backport', ctx=Load()), attr='text', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='strings', ctx=Load()), attr='platoon', ctx=Load()), attr='grinch', ctx=Load()), attr='restrictions', ctx=Load()), attr='roleFull', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None), Dict(keys=[], values=[])], ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "registerGrinchUnitRestrictionMessages", 
+      "test": "Compare(left=Name(id='_getGrinchRestrictions', ctx=Load()), ops=[NotIn()], comparators=[Name(id='_EXT_INVALID_UNIT_MESSAGE_GETTERS', ctx=Load())])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_wzr4zb', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\e7e99e535410___init__.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 744, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1161, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:20:31 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:20:32 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "GRINCH_UNIT_RESTRICTION", 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "i18n", 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "backport", 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "R", 
+      "scope": "_getGrinchRestrictions"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_getGrinchRestrictions", 
+      "scope": "registerGrinchUnitRestrictionMessages"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_EXT_INVALID_UNIT_MESSAGE_GETTERS", 
+      "scope": "registerGrinchUnitRestrictionMessages"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "_EXT_INVALID_UNIT_MESSAGE_GETTERS", 
+      "scope": "registerGrinchUnitRestrictionMessages"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "_getGrinchRestrictions", 
+      "scope": "registerGrinchUnitRestrictionMessages"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GRINCH_UNIT_RESTRICTION"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "grinch.gui.prb_control.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_EXT_INVALID_UNIT_MESSAGE_GETTERS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.rally.action_button_state_vo"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "backport"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.impl"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "i18n"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.impl.gen"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6b9181afb7aae15e7337d8e91e94008a65525606", 
+  "size_bytes": 744, 
+  "source_path": "scripts/client/grinch/gui/impl/lobby/__init__.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_getGrinchRestrictions|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "_getGrinchRestrictions", 
+      "qualified_name": "_getGrinchRestrictions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerGrinchUnitRestrictionMessages|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "registerGrinchUnitRestrictionMessages", 
+      "qualified_name": "registerGrinchUnitRestrictionMessages", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

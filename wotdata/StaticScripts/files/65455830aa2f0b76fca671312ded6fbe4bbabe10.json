@@ -1,0 +1,292 @@
+{
+  "analyzed_source_sha1": "55286d69009da96db84a9158ada331ae0fb55ed5", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 9, 
+      "scope": "EventBoardsAwardGroup.__init__"
+    }, 
+    {
+      "attribute": "onShowRewardCategory", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onShowRewardCategory", 
+      "line_number": 10, 
+      "scope": "EventBoardsAwardGroup.__init__"
+    }, 
+    {
+      "attribute": "Event", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Event.Event", 
+      "line_number": 10, 
+      "scope": "EventBoardsAwardGroup.__init__"
+    }, 
+    {
+      "attribute": "onShowRewardCategory", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onShowRewardCategory", 
+      "line_number": 13, 
+      "scope": "EventBoardsAwardGroup.showGroup"
+    }, 
+    {
+      "attribute": "as_setSelectedS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.as_setSelectedS", 
+      "line_number": 16, 
+      "scope": "EventBoardsAwardGroup.setActiveRewardGroup"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EventBoardsAwardGroup.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventBoardsAwardGroup.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EventBoardsAwardGroup.__init__", 
+      "target_name": "Event.Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventBoardsAwardGroup.showGroup", 
+      "target_name": "self.onShowRewardCategory"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventBoardsAwardGroup.setActiveRewardGroup", 
+      "target_name": "self.as_setSelectedS"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "EventBoardsAwardGroup.__init__", 
+      "target": "self.onShowRewardCategory", 
+      "value_expression": "Call(func=Attribute(value=Name(id='Event', ctx=Load()), attr='Event', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "event_boards_award_group", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "super", 
+      "scope": "EventBoardsAwardGroup.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "EventBoardsAwardGroup", 
+      "scope": "EventBoardsAwardGroup.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "EventBoardsAwardGroup.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "EventBoardsAwardGroup.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "Event", 
+      "scope": "EventBoardsAwardGroup.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "EventBoardsAwardGroup.showGroup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "groupId", 
+      "scope": "EventBoardsAwardGroup.showGroup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "EventBoardsAwardGroup.setActiveRewardGroup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "groupID", 
+      "scope": "EventBoardsAwardGroup.setActiveRewardGroup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "True", 
+      "scope": "EventBoardsAwardGroup.setActiveRewardGroup"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "event_boards_award_group", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AwardGroupsMeta"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "event_boards_award_group", 
+      "target_name": "gui.Scaleform.daapi.view.meta.AwardGroupsMeta"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "event_boards_award_group", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "event_boards_award_group.EventBoardsAwardGroup", 
+      "target_name": "AwardGroupsMeta"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "55286d69009da96db84a9158ada331ae0fb55ed5", 
+  "size_bytes": 597, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/event_boards/event_boards_award_group.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AwardGroupsMeta', ctx=Load())"
+      ], 
+      "bases": [
+        "AwardGroupsMeta"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBoardsAwardGroup|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "EventBoardsAwardGroup", 
+      "qualified_name": "EventBoardsAwardGroup", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBoardsAwardGroup.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "EventBoardsAwardGroup.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "groupId"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBoardsAwardGroup.showGroup|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "showGroup", 
+      "qualified_name": "EventBoardsAwardGroup.showGroup", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "groupID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBoardsAwardGroup.setActiveRewardGroup|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "setActiveRewardGroup", 
+      "qualified_name": "EventBoardsAwardGroup.setActiveRewardGroup", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

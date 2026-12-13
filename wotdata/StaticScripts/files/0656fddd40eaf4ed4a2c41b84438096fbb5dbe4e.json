@@ -1,0 +1,339 @@
+{
+  "analyzed_source_sha1": "2bf148a724321d3d1bf27554835484ee9462fb87", 
+  "attribute_accesses": [
+    {
+      "attribute": "isPlayerEntityChanging", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "events.isPlayerEntityChanging", 
+      "line_number": 11, 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "attribute": "doCmdIntArr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base.doCmdIntArr", 
+      "line_number": 12, 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "attribute": "base", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base", 
+      "line_number": 12, 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "attribute": "REQUEST_ID_NO_RESPONSE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.REQUEST_ID_NO_RESPONSE", 
+      "line_number": 12, 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "attribute": "CMD_ENQUEUE_IN_BATTLE_QUEUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.CMD_ENQUEUE_IN_BATTLE_QUEUE", 
+      "line_number": 12, 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "attribute": "COMP7_LIGHT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "QUEUE_TYPE.COMP7_LIGHT", 
+      "line_number": 12, 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "attribute": "isPlayerEntityChanging", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "events.isPlayerEntityChanging", 
+      "line_number": 15, 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }, 
+    {
+      "attribute": "doCmdInt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base.doCmdInt", 
+      "line_number": 16, 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }, 
+    {
+      "attribute": "base", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.base", 
+      "line_number": 16, 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }, 
+    {
+      "attribute": "REQUEST_ID_NO_RESPONSE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.REQUEST_ID_NO_RESPONSE", 
+      "line_number": 16, 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }, 
+    {
+      "attribute": "CMD_DEQUEUE_FROM_BATTLE_QUEUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.CMD_DEQUEUE_FROM_BATTLE_QUEUE", 
+      "line_number": 16, 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }, 
+    {
+      "attribute": "COMP7_LIGHT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "QUEUE_TYPE.COMP7_LIGHT", 
+      "line_number": 16, 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "AccountComp7LightComponent.enqueueComp7Light", 
+      "target_name": "self.base.doCmdIntArr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "AccountComp7LightComponent.dequeueComp7Light", 
+      "target_name": "self.base.doCmdInt"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='events', ctx=Load()), attr='isPlayerEntityChanging', ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='events', ctx=Load()), attr='isPlayerEntityChanging', ctx=Load()))"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "AccountComp7LightComponent", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "events", 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "AccountCommands", 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "AccountCommands", 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "QUEUE_TYPE", 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "vehInvID", 
+      "scope": "AccountComp7LightComponent.enqueueComp7Light"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "events", 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "AccountCommands", 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "AccountCommands", 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "QUEUE_TYPE", 
+      "scope": "AccountComp7LightComponent.dequeueComp7Light"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AccountComp7LightComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AccountComp7LightComponent", 
+      "target_name": "AccountCommands"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseAccountExtensionComponent"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AccountComp7LightComponent", 
+      "target_name": "BaseAccountExtensionComponent"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "events", 
+          "name": "g_playerEvents"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AccountComp7LightComponent", 
+      "target_name": "PlayerEvents"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "QUEUE_TYPE"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AccountComp7LightComponent", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "AccountComp7LightComponent.AccountComp7LightComponent", 
+      "target_name": "BaseAccountExtensionComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2bf148a724321d3d1bf27554835484ee9462fb87", 
+  "size_bytes": 843, 
+  "source_path": "scripts/client/AccountComp7LightComponent.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseAccountExtensionComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseAccountExtensionComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccountComp7LightComponent|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "AccountComp7LightComponent", 
+      "qualified_name": "AccountComp7LightComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehInvID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccountComp7LightComponent.enqueueComp7Light|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "enqueueComp7Light", 
+      "qualified_name": "AccountComp7LightComponent.enqueueComp7Light", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccountComp7LightComponent.dequeueComp7Light|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "dequeueComp7Light", 
+      "qualified_name": "AccountComp7LightComponent.dequeueComp7Light", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

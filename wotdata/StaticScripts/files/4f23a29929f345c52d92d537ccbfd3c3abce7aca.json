@@ -1,0 +1,285 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "741eee250439634b1b93e83d91a1830e5a6c19d3", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "EventBuffsPanelMeta.as_addBuffSlotS"
+    }, 
+    {
+      "attribute": "as_addBuffSlot", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_addBuffSlot", 
+      "line_number": 8, 
+      "scope": "EventBuffsPanelMeta.as_addBuffSlotS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "EventBuffsPanelMeta.as_addBuffSlotS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 11, 
+      "scope": "EventBuffsPanelMeta.as_removeBuffSlotS"
+    }, 
+    {
+      "attribute": "as_removeBuffSlot", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_removeBuffSlot", 
+      "line_number": 12, 
+      "scope": "EventBuffsPanelMeta.as_removeBuffSlotS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 12, 
+      "scope": "EventBuffsPanelMeta.as_removeBuffSlotS"
+    }
+  ], 
+  "bytecode_size_bytes": 1040, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EventBuffsPanelMeta.as_addBuffSlotS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "EventBuffsPanelMeta.as_addBuffSlotS", 
+      "target_name": "self.flashObject.as_addBuffSlot"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EventBuffsPanelMeta.as_removeBuffSlotS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventBuffsPanelMeta.as_removeBuffSlotS", 
+      "target_name": "self.flashObject.as_removeBuffSlot"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "EventBuffsPanelMeta.as_addBuffSlotS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "EventBuffsPanelMeta.as_addBuffSlotS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_addBuffSlot', ctx=Load()), args=[Name(id='idx', ctx=Load()), Name(id='imageName', ctx=Load()), Name(id='tooltipText', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "EventBuffsPanelMeta.as_removeBuffSlotS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "EventBuffsPanelMeta.as_removeBuffSlotS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_removeBuffSlot', ctx=Load()), args=[Name(id='idx', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_dbqgpa', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\4f23a29929f3_EventBuffsPanelMeta.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 539, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1040, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:47:25 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:47:26 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "EventBuffsPanelMeta", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "EventBuffsPanelMeta.as_addBuffSlotS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "EventBuffsPanelMeta.as_addBuffSlotS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "idx", 
+      "scope": "EventBuffsPanelMeta.as_addBuffSlotS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "imageName", 
+      "scope": "EventBuffsPanelMeta.as_addBuffSlotS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "tooltipText", 
+      "scope": "EventBuffsPanelMeta.as_addBuffSlotS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "EventBuffsPanelMeta.as_removeBuffSlotS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "EventBuffsPanelMeta.as_removeBuffSlotS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "idx", 
+      "scope": "EventBuffsPanelMeta.as_removeBuffSlotS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseDAAPIComponent"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "EventBuffsPanelMeta", 
+      "target_name": "gui.Scaleform.framework.entities.BaseDAAPIComponent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "EventBuffsPanelMeta.EventBuffsPanelMeta", 
+      "target_name": "BaseDAAPIComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9d07a1fa32f2f58c41372d5aeb94e4f93d9a641b", 
+  "size_bytes": 539, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/EventBuffsPanelMeta.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseDAAPIComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseDAAPIComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBuffsPanelMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "EventBuffsPanelMeta", 
+      "qualified_name": "EventBuffsPanelMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "idx", 
+        "imageName", 
+        "tooltipText"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBuffsPanelMeta.as_addBuffSlotS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_addBuffSlotS", 
+      "qualified_name": "EventBuffsPanelMeta.as_addBuffSlotS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "idx"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBuffsPanelMeta.as_removeBuffSlotS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "as_removeBuffSlotS", 
+      "qualified_name": "EventBuffsPanelMeta.as_removeBuffSlotS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

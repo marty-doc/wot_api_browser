@@ -1,0 +1,589 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "fd994b22eedc3835d79f7d1a4f2c8eb2870a94a6", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 6, 
+      "scope": "ContextBase"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.update", 
+      "line_number": 9, 
+      "scope": "ContextBase.__init__"
+    }, 
+    {
+      "attribute": "_tankmanID", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._tankmanID", 
+      "line_number": 19, 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "attribute": "_tankman", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._tankman", 
+      "line_number": 20, 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 21, 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "attribute": "_tankmanID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._tankmanID", 
+      "line_number": 26, 
+      "scope": "TankmanContext.tankmanID"
+    }, 
+    {
+      "attribute": "_tankman", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._tankman", 
+      "line_number": 30, 
+      "scope": "TankmanContext.tankman"
+    }, 
+    {
+      "attribute": "_tankmanID", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._tankmanID", 
+      "line_number": 33, 
+      "scope": "TankmanContext.update"
+    }, 
+    {
+      "attribute": "_tankman", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._tankman", 
+      "line_number": 34, 
+      "scope": "TankmanContext.update"
+    }, 
+    {
+      "attribute": "getTankman", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.itemsCache.items.getTankman", 
+      "line_number": 34, 
+      "scope": "TankmanContext.update"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.itemsCache.items", 
+      "line_number": 34, 
+      "scope": "TankmanContext.update"
+    }, 
+    {
+      "attribute": "itemsCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.itemsCache", 
+      "line_number": 34, 
+      "scope": "TankmanContext.update"
+    }, 
+    {
+      "attribute": "_tankmanID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._tankmanID", 
+      "line_number": 34, 
+      "scope": "TankmanContext.update"
+    }
+  ], 
+  "bytecode_size_bytes": 2139, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ContextBase", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ContextBase.__init__", 
+      "target_name": "self.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TankmanContext.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TankmanContext.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TankmanContext.update", 
+      "target_name": "self.itemsCache.items.getTankman"
+    }
+  ], 
+  "control_flow": [
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 12, 
+      "scope": "ContextBase.update"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 19, 
+      "scope": "TankmanContext.__init__", 
+      "target": "self._tankmanID", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 20, 
+      "scope": "TankmanContext.__init__", 
+      "target": "self._tankman", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "TankmanContext.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "TankmanContext.tankmanID", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_tankmanID', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "TankmanContext.tankman", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_tankman', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 33, 
+      "scope": "TankmanContext.update", 
+      "target": "self._tankmanID", 
+      "value_expression": "Name(id='tankmanID', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 34, 
+      "scope": "TankmanContext.update", 
+      "target": "self._tankman", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='itemsCache', ctx=Load()), attr='items', ctx=Load()), attr='getTankman', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='_tankmanID', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_8hckon', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\d5f13a6c6796_context.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1022, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2139, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:02:53 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:02:53 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "context", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "dependency", 
+      "scope": "ContextBase"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "IItemsCache", 
+      "scope": "ContextBase"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "ContextBase.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "args", 
+      "scope": "ContextBase.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "kwargs", 
+      "scope": "ContextBase.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "NotImplementedError", 
+      "scope": "ContextBase.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "None", 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "super", 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "TankmanContext", 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "tankmanID", 
+      "scope": "TankmanContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "TankmanContext.tankmanID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "TankmanContext.tankman"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "self", 
+      "scope": "TankmanContext.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "tankmanID", 
+      "scope": "TankmanContext.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "self", 
+      "scope": "TankmanContext.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "self", 
+      "scope": "TankmanContext.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "self", 
+      "scope": "TankmanContext.update"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "context", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IItemsCache"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "context", 
+      "target_name": "skeletons.gui.shared"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "context.ContextBase", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "context.TankmanContext", 
+      "target_name": "ContextBase"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ee8f9f3dd1268f5ff7266bf1226cec85b035799a", 
+  "size_bytes": 1022, 
+  "source_path": "scripts/client/gui/impl/lobby/container_views/base/context.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContextBase|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "ContextBase", 
+      "qualified_name": "ContextBase", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContextBase.itemsCache|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "itemsCache", 
+      "qualified_name": "ContextBase.itemsCache", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IItemsCache', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContextBase.__init__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "ContextBase.__init__", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContextBase.update|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 11, 
+      "name": "update", 
+      "qualified_name": "ContextBase.update", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ContextBase', ctx=Load())"
+      ], 
+      "bases": [
+        "ContextBase"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TankmanContext|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "TankmanContext", 
+      "qualified_name": "TankmanContext", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TankmanContext.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "__slots__", 
+      "qualified_name": "TankmanContext.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='_tankmanID'), Str(s='_tankman'), Str(s='_tankmanCurrentVehicle'), Str(s='_tankmanNativeVehicle')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "tankmanID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TankmanContext.__init__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 18, 
+      "name": "__init__", 
+      "qualified_name": "TankmanContext.__init__", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TankmanContext.tankmanID|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "tankmanID", 
+      "qualified_name": "TankmanContext.tankmanID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TankmanContext.tankman|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "tankman", 
+      "qualified_name": "TankmanContext.tankman", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "tankmanID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TankmanContext.update|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "update", 
+      "qualified_name": "TankmanContext.update", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

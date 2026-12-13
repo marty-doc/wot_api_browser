@@ -1,0 +1,203 @@
+{
+  "analyzed_source_sha1": "ee1290da95a3038ec348fa1badb1fa277efdb2fe", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isInHangar", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isInHangar", 
+      "line_number": 9, 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged"
+    }, 
+    {
+      "attribute": "state", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "routeInfo.state", 
+      "line_number": 9, 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged"
+    }, 
+    {
+      "attribute": "getStateByCls", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._lobbyStateMachine.getStateByCls", 
+      "line_number": 9, 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged"
+    }, 
+    {
+      "attribute": "_lobbyStateMachine", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._lobbyStateMachine", 
+      "line_number": 9, 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged"
+    }, 
+    {
+      "attribute": "_updateViewModelIfNeeded", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._updateViewModelIfNeeded", 
+      "line_number": 10, 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7OverlapCtrlMixin._onVisibleRouteChanged", 
+      "target_name": "self._lobbyStateMachine.getStateByCls"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7OverlapCtrlMixin._onVisibleRouteChanged", 
+      "target_name": "self._updateViewModelIfNeeded"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged", 
+      "target": "self._isInHangar", 
+      "value_expression": "Compare(left=Attribute(value=Name(id='routeInfo', ctx=Load()), attr='state', ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_lobbyStateMachine', ctx=Load()), attr='getStateByCls', ctx=Load()), args=[Name(id='Comp7RootHangarState', ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "overlap_ctrl", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "routeInfo", 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "Comp7RootHangarState", 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "Comp7OverlapCtrlMixin._onVisibleRouteChanged"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "overlap_ctrl", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Comp7RootHangarState"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "overlap_ctrl", 
+      "target_name": "comp7.gui.impl.lobby.hangar.states"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "OverlapCtrlMixin"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "overlap_ctrl", 
+      "target_name": "gui.impl.lobby.user_missions.hangar_widget.overlap_ctrl"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "overlap_ctrl.Comp7OverlapCtrlMixin", 
+      "target_name": "OverlapCtrlMixin"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ee1290da95a3038ec348fa1badb1fa277efdb2fe", 
+  "size_bytes": 552, 
+  "source_path": "scripts/client/comp7/gui/impl/lobby/user_missions/hangar_widget/overlap_ctrl.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='OverlapCtrlMixin', ctx=Load())"
+      ], 
+      "bases": [
+        "OverlapCtrlMixin"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7OverlapCtrlMixin|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "Comp7OverlapCtrlMixin", 
+      "qualified_name": "Comp7OverlapCtrlMixin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "routeInfo"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7OverlapCtrlMixin._onVisibleRouteChanged|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "_onVisibleRouteChanged", 
+      "qualified_name": "Comp7OverlapCtrlMixin._onVisibleRouteChanged", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

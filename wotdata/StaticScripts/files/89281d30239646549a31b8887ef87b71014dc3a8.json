@@ -1,0 +1,390 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "5b66b9c2e2606e290ff98148fd2699a2fb958d5f", 
+  "attribute_accesses": [
+    {
+      "attribute": "IBattleRoyaleController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_interface.IBattleRoyaleController", 
+      "line_number": 14, 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "attribute": "IBattleRoyaleTournamentController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_interface.IBattleRoyaleTournamentController", 
+      "line_number": 14, 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "attribute": "index", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SYS_MESSAGE_TYPE.BRProgressionNotification.index", 
+      "line_number": 19, 
+      "scope": "registerBRProgressionAwardControllers"
+    }, 
+    {
+      "attribute": "BRProgressionNotification", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SYS_MESSAGE_TYPE.BRProgressionNotification", 
+      "line_number": 19, 
+      "scope": "registerBRProgressionAwardControllers"
+    }
+  ], 
+  "bytecode_size_bytes": 1965, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerBRGameControllers", 
+      "target_name": "registerGameControllers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "registerBRProgressionAwardControllers", 
+      "target_name": "SYS_MESSAGE_TYPE.BRProgressionNotification.index"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerBRProgressionAwardControllers", 
+      "target_name": "SoftException"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerBRProgressionAwardControllers", 
+      "target_name": "registerAwardControllerHandler"
+    }
+  ], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 18, 
+      "scope": "registerBRProgressionAwardControllers"
+    }, 
+    {
+      "exception_type": "Name(id='AttributeError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 20, 
+      "scope": "registerBRProgressionAwardControllers", 
+      "target": ""
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='SoftException', ctx=Load()), args=[Str(s='No index for {attr} found. Use registerSystemMessagesTypes before')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 21, 
+      "scope": "registerBRProgressionAwardControllers"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_ewrmzg', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\89281d302396___init__.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1445, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1965, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 20:49:44 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 20:49:44 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "registerGameControllers", 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_interface", 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_BattleRoyale", 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "False", 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_interface", 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_BRTournament", 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "False", 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "IBRProgressionOnTokensController", 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "BRProgressionController", 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "False", 
+      "scope": "registerBRGameControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "SYS_MESSAGE_TYPE", 
+      "scope": "registerBRProgressionAwardControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "AttributeError", 
+      "scope": "registerBRProgressionAwardControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "SoftException", 
+      "scope": "registerBRProgressionAwardControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "registerAwardControllerHandler", 
+      "scope": "registerBRProgressionAwardControllers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "BRProgressionStageHandler", 
+      "scope": "registerBRProgressionAwardControllers"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BRProgressionStageHandler"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "battle_royale.gui.game_control.awards_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BRProgressionController"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "battle_royale.gui.game_control.progression_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "_BattleRoyale", 
+          "name": "BattleRoyaleController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "battle_royale.gui.game_control.battle_royale_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "_BRTournament", 
+          "name": "BattleRoyaleTournamentController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "battle_royale.gui.game_control.battle_royale_tournament_controller"
+    }, 
+    {
+      "alias": "_interface", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "registerAwardControllerHandler"
+        }, 
+        {
+          "alias": "", 
+          "name": "registerGameControllers"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.shared.system_factory"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SYS_MESSAGE_TYPE"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "chat_shared"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SoftException"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "soft_exception"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBRProgressionOnTokensController"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "battle_royale.skeletons.game_controller"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7a37b4789a16c4e20b0c798f30467cbef65aa808", 
+  "size_bytes": 1445, 
+  "source_path": "scripts/client/battle_royale/gui/game_control/__init__.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerBRGameControllers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "registerBRGameControllers", 
+      "qualified_name": "registerBRGameControllers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerBRProgressionAwardControllers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "registerBRProgressionAwardControllers", 
+      "qualified_name": "registerBRProgressionAwardControllers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

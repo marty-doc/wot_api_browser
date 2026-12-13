@@ -1,0 +1,407 @@
+# gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model runtime API
+
+- Module: gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:49:19Z
+- Symbols: 27
+- Resources: 0
+
+## Runtime symbols
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 8, 
+  "attribute_names": [
+    "ClanSupplyVehicleModel", 
+    "VehicleModel"
+  ]
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "_initialize", 
+    "getFullName", 
+    "setFullName"
+  ], 
+  "bases": [
+    "gui.impl.gen.view_models.views.lobby.common.vehicle_model.VehicleModel"
+  ]
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel.getFullName
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel.setFullName
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 47, 
+  "attribute_names": [
+    "AT_SPG", 
+    "CHINA", 
+    "COLLECTOR_VEHICLES_TAG", 
+    "CZECH", 
+    "EARN_CRYSTALS", 
+    "FRANCE", 
+    "GERMANY", 
+    "HEAVY_TANK", 
+    "ITALY", 
+    "JAPAN", 
+    "LIGHT_TANK", 
+    "MEDIUM_TANK", 
+    "POLAND", 
+    "PREMIUM_IGR_TAG", 
+    "PREMIUM_TAG", 
+    "SPECIAL", 
+    "SPG", 
+    "SWEDEN", 
+    "UK", 
+    "USA", 
+    "USSR", 
+    "WOT_PLUS_TAG", 
+    "_initialize", 
+    "getIsPremium", 
+    "getLongName", 
+    "getName", 
+    "getNation", 
+    "getRoleKey", 
+    "getTags", 
+    "getTechName", 
+    "getTier", 
+    "getType", 
+    "getVehicleCD", 
+    "setIsPremium", 
+    "setLongName", 
+    "setName", 
+    "setNation", 
+    "setRoleKey", 
+    "setTags", 
+    "setTechName", 
+    "setTier", 
+    "setType", 
+    "setVehicleCD"
+  ], 
+  "bases": [
+    "frameworks.wulf.view.view_model.ViewModel"
+  ]
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getIsPremium
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getLongName
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getName
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getNation
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getRoleKey
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getTags
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getTechName
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getTier
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getType
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getVehicleCD
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setIsPremium
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setLongName
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setName
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setNation
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setRoleKey
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setTags
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setTechName
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setTier
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setType
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setVehicleCD
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel"
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel._initialize (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel.getFullName (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel.setFullName (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.ClanSupplyVehicleModel — INHERITS → gui.impl.gen.view_models.views.lobby.common.vehicle_model.VehicleModel (Runtime class __bases__)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel._initialize (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getIsPremium (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getLongName (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getName (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getNation (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getRoleKey (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getTags (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getTechName (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getTier (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getType (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.getVehicleCD (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setIsPremium (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setLongName (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setName (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setNation (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setRoleKey (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setTags (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setTechName (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setTier (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setType (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel.setVehicleCD (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_vehicle_model.VehicleModel — INHERITS → frameworks.wulf.view.view_model.ViewModel (Runtime class __bases__)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:49:19Z | runtime_introspection | Read-only REPL inventory: 27 symbols and 26 relationships.

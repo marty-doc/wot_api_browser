@@ -1,0 +1,204 @@
+{
+  "analyzed_source_sha1": "9706d093dcf0fefe12cde697dd0e6d14069b9777", 
+  "attribute_accesses": [
+    {
+      "attribute": "MESSAGE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "NOTIFICATION_TYPE.MESSAGE", 
+      "line_number": 14, 
+      "scope": "ShowComp7LightProgressionActionHandler.getNotType"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ShowComp7LightProgressionActionHandler.doAction", 
+      "target_name": "showComp7LightProgressionView"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "ShowComp7LightProgressionActionHandler.getNotType", 
+      "value_expression": "Attribute(value=Name(id='NOTIFICATION_TYPE', ctx=Load()), attr='MESSAGE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "ShowComp7LightProgressionActionHandler.getActions", 
+      "value_expression": "Tuple(elts=[Str(s='showComp7LightProgression')], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "action_handlers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "showComp7LightProgressionView", 
+      "scope": "ShowComp7LightProgressionActionHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "NOTIFICATION_TYPE", 
+      "scope": "ShowComp7LightProgressionActionHandler.getNotType"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handlers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "showComp7LightProgressionView"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handlers", 
+      "target_name": "comp7_light.gui.shared.event_dispatcher"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NavigationDisabledActionHandler"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handlers", 
+      "target_name": "notification.actions_handlers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NOTIFICATION_TYPE"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handlers", 
+      "target_name": "notification.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "action_handlers.ShowComp7LightProgressionActionHandler", 
+      "target_name": "NavigationDisabledActionHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9706d093dcf0fefe12cde697dd0e6d14069b9777", 
+  "size_bytes": 699, 
+  "source_path": "scripts/client/comp7_light/notification/action_handlers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='NavigationDisabledActionHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "NavigationDisabledActionHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowComp7LightProgressionActionHandler|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "ShowComp7LightProgressionActionHandler", 
+      "qualified_name": "ShowComp7LightProgressionActionHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model", 
+        "entityID", 
+        "action"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowComp7LightProgressionActionHandler.doAction|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "doAction", 
+      "qualified_name": "ShowComp7LightProgressionActionHandler.doAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowComp7LightProgressionActionHandler.getNotType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getNotType", 
+      "qualified_name": "ShowComp7LightProgressionActionHandler.getNotType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowComp7LightProgressionActionHandler.getActions|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getActions", 
+      "qualified_name": "ShowComp7LightProgressionActionHandler.getActions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

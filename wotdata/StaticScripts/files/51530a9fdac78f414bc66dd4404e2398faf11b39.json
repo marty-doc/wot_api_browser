@@ -1,0 +1,1846 @@
+{
+  "analyzed_source_sha1": "ca37a92c344b50b35fd61265e859ccd5e3275229", 
+  "attribute_accesses": [
+    {
+      "attribute": "isEventHandler", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "func.isEventHandler", 
+      "line_number": 11, 
+      "scope": "eventHandler"
+    }, 
+    {
+      "attribute": "events", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "func.events", 
+      "line_number": 18, 
+      "scope": "eventHandlerFor.eventHandlerWrapper"
+    }, 
+    {
+      "attribute": "__eventHandlers__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "handler.__eventHandlers__", 
+      "line_number": 38, 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "attribute": "__get__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "method.__get__", 
+      "line_number": 42, 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "attribute": "events", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "method.events", 
+      "line_number": 52, 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "attribute": "events", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "method.events", 
+      "line_number": 64, 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "attribute": "_subscribeToEvents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._subscribeToEvents", 
+      "line_number": 78, 
+      "scope": "EventsHandler.subscribeTo"
+    }, 
+    {
+      "attribute": "_unsubscribeFromEvents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._unsubscribeFromEvents", 
+      "line_number": 81, 
+      "scope": "EventsHandler.unsubscribeFrom"
+    }, 
+    {
+      "attribute": "_unsubscribeFromEvents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._unsubscribeFromEvents", 
+      "line_number": 85, 
+      "scope": "EventsHandler.onEventsContainerDestroy"
+    }, 
+    {
+      "attribute": "__eventHandlers__", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.__eventHandlers__", 
+      "line_number": 89, 
+      "scope": "EventsHandler.__init_subclass__"
+    }, 
+    {
+      "attribute": "EVENTS_PROPERTY_NAME", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.EVENTS_PROPERTY_NAME", 
+      "line_number": 103, 
+      "scope": "EventsQuery.__init_subclass__"
+    }, 
+    {
+      "attribute": "__eventsQuery__", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.__eventsQuery__", 
+      "line_number": 104, 
+      "scope": "EventsQuery.__init_subclass__"
+    }, 
+    {
+      "attribute": "EVENTS_PROPERTY_NAME", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.EVENTS_PROPERTY_NAME", 
+      "line_number": 104, 
+      "scope": "EventsQuery.__init_subclass__"
+    }, 
+    {
+      "attribute": "__eventsQuery__", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.__eventsQuery__", 
+      "line_number": 106, 
+      "scope": "EventsQuery.__init_subclass__"
+    }, 
+    {
+      "attribute": "__eventsQuery__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventsQuery__", 
+      "line_number": 110, 
+      "scope": "EventsQuery._getEvents"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "eventHandlerFor.eventHandlerWrapper", 
+      "target_name": "eventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "_isEventHandler", 
+      "target_name": "getattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_isMethodEventHandler", 
+      "target_name": "ismethod"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_isMethodEventHandler", 
+      "target_name": "_isEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_isFunctionEventHandler", 
+      "target_name": "isfunction"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_isFunctionEventHandler", 
+      "target_name": "_isEventHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_getEventHandlers", 
+      "target_name": "getmembers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_getEventHandlers", 
+      "target_name": "type"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_getEventHandlers", 
+      "target_name": "method.__get__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "subscribeToEvents", 
+      "target_name": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 49, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "subscribeToEvents", 
+      "target_name": "getattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 49, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "subscribeToEvents", 
+      "target_name": "getattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 50, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "subscribeToEvents", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "subscribeToEvents", 
+      "target_name": "hasattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "subscribeToEvents", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 63, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "unsubscribeFromEvents", 
+      "target_name": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 64, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "unsubscribeFromEvents", 
+      "target_name": "hasattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 64, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "unsubscribeFromEvents", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 66, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "unsubscribeFromEvents", 
+      "target_name": "getattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 67, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "unsubscribeFromEvents", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "raiseException"
+      ], 
+      "line_number": 78, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsHandler.subscribeTo", 
+      "target_name": "self._subscribeToEvents"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 81, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsHandler.unsubscribeFrom", 
+      "target_name": "self._unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 85, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsHandler.onEventsContainerDestroy", 
+      "target_name": "self._unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 89, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsHandler.__init_subclass__", 
+      "target_name": "getmembers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "raiseException"
+      ], 
+      "line_number": 92, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsHandler._subscribeToEvents", 
+      "target_name": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 95, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsHandler._unsubscribeFromEvents", 
+      "target_name": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 104, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsQuery.__init_subclass__", 
+      "target_name": "attrgetter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 110, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsQuery._getEvents", 
+      "target_name": "self.__eventsQuery__"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "eventHandler", 
+      "target": "func.isEventHandler", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "eventHandler", 
+      "value_expression": "Name(id='func', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "eventHandlerFor.eventHandlerWrapper", 
+      "target": "func.events", 
+      "value_expression": "Name(id='events', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "eventHandlerFor.eventHandlerWrapper", 
+      "value_expression": "Call(func=Name(id='eventHandler', ctx=Load()), args=[Name(id='func', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "eventHandlerFor", 
+      "value_expression": "Name(id='eventHandlerWrapper', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "_isEventHandler", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='func', ctx=Load()), Str(s='isEventHandler'), Name(id='False', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "_isMethodEventHandler", 
+      "value_expression": "BoolOp(op=And(), values=[Call(func=Name(id='ismethod', ctx=Load()), args=[Name(id='method', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='_isEventHandler', ctx=Load()), args=[Name(id='method', ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "_isFunctionEventHandler", 
+      "value_expression": "BoolOp(op=And(), values=[Call(func=Name(id='isfunction', ctx=Load()), args=[Name(id='function', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='_isEventHandler', ctx=Load()), args=[Name(id='function', ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 37, 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "exception_type": "Name(id='AttributeError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 39, 
+      "scope": "_getEventHandlers", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 42, 
+      "scope": "_getEventHandlers", 
+      "value_expression": "ListComp(elt=Tuple(elts=[Name(id='name', ctx=Load()), Call(func=Attribute(value=Name(id='method', ctx=Load()), attr='__get__', ctx=Load()), args=[Name(id='handler', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load()), generators=[comprehension(target=Tuple(elts=[Name(id='name', ctx=Store()), Name(id='method', ctx=Store())], ctx=Store()), iter=Name(id='eventHandlers', ctx=Load()), ifs=[])])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 47, 
+      "scope": "subscribeToEvents", 
+      "test": "Compare(left=Name(id='events', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='_getEventHandlers', ctx=Load()), args=[Name(id='handler', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 48, 
+      "scope": "subscribeToEvents", 
+      "target": "Tuple(elts=[Name(id='name', ctx=Store()), Name(id='method', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 50, 
+      "scope": "subscribeToEvents", 
+      "test": "BoolOp(op=Or(), values=[Compare(left=Name(id='event', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())]), UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='event', ctx=Load()), Name(id='Event', ctx=Load())], keywords=[], starargs=None, kwargs=None))])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 52, 
+      "scope": "subscribeToEvents", 
+      "test": "BoolOp(op=And(), values=[Call(func=Name(id='hasattr', ctx=Load()), args=[Name(id='method', ctx=Load()), Str(s='events')], keywords=[], starargs=None, kwargs=None), UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='events', ctx=Load()), Attribute(value=Name(id='method', ctx=Load()), attr='events', ctx=Load())], keywords=[], starargs=None, kwargs=None))])"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 54, 
+      "operator": "Add", 
+      "scope": "subscribeToEvents", 
+      "target": "event", 
+      "value_expression": "Name(id='method', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 57, 
+      "scope": "subscribeToEvents", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 62, 
+      "scope": "unsubscribeFromEvents", 
+      "test": "Compare(left=Name(id='events', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='_getEventHandlers', ctx=Load()), args=[Name(id='handler', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 63, 
+      "scope": "unsubscribeFromEvents", 
+      "target": "Tuple(elts=[Name(id='name', ctx=Store()), Name(id='method', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 64, 
+      "scope": "unsubscribeFromEvents", 
+      "test": "BoolOp(op=And(), values=[Call(func=Name(id='hasattr', ctx=Load()), args=[Name(id='method', ctx=Load()), Str(s='events')], keywords=[], starargs=None, kwargs=None), UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='events', ctx=Load()), Attribute(value=Name(id='method', ctx=Load()), attr='events', ctx=Load())], keywords=[], starargs=None, kwargs=None))])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 67, 
+      "scope": "unsubscribeFromEvents", 
+      "test": "BoolOp(op=Or(), values=[Compare(left=Name(id='event', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())]), UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='event', ctx=Load()), Name(id='Event', ctx=Load())], keywords=[], starargs=None, kwargs=None))])"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 69, 
+      "operator": "Sub", 
+      "scope": "unsubscribeFromEvents", 
+      "target": "event", 
+      "value_expression": "Name(id='method', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 72, 
+      "scope": "unsubscribeFromEvents", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 89, 
+      "scope": "EventsHandler.__init_subclass__", 
+      "target": "cls.__eventHandlers__", 
+      "value_expression": "Call(func=Name(id='getmembers', ctx=Load()), args=[Name(id='cls', ctx=Load()), Name(id='_isMethodEventHandler', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 92, 
+      "scope": "EventsHandler._subscribeToEvents", 
+      "value_expression": "Call(func=Name(id='subscribeToEvents', ctx=Load()), args=[Name(id='self', ctx=Load()), Name(id='events', ctx=Load())], keywords=[keyword(arg='raiseException', value=Name(id='raiseException', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 95, 
+      "scope": "EventsHandler._unsubscribeFromEvents", 
+      "value_expression": "Call(func=Name(id='unsubscribeFromEvents', ctx=Load()), args=[Name(id='self', ctx=Load()), Name(id='events', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 103, 
+      "scope": "EventsQuery.__init_subclass__", 
+      "test": "Attribute(value=Name(id='cls', ctx=Load()), attr='EVENTS_PROPERTY_NAME', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 104, 
+      "scope": "EventsQuery.__init_subclass__", 
+      "target": "cls.__eventsQuery__", 
+      "value_expression": "Call(func=Name(id='attrgetter', ctx=Load()), args=[Attribute(value=Name(id='cls', ctx=Load()), attr='EVENTS_PROPERTY_NAME', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 106, 
+      "scope": "EventsQuery.__init_subclass__", 
+      "target": "cls.__eventsQuery__", 
+      "value_expression": "Lambda(args=arguments(args=[], vararg='args', kwarg=None, defaults=[]), body=Name(id='None', ctx=Load()))"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 109, 
+      "scope": "EventsQuery._getEvents"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 110, 
+      "scope": "EventsQuery._getEvents", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='__eventsQuery__', ctx=Load()), args=[Name(id='object', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_type": "Name(id='AttributeError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 111, 
+      "scope": "EventsQuery._getEvents", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 112, 
+      "scope": "EventsQuery._getEvents", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 114, 
+      "scope": "EventsQuery._getEvents", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "events_handler", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "func", 
+      "scope": "eventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "True", 
+      "scope": "eventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "func", 
+      "scope": "eventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "func", 
+      "scope": "eventHandlerFor.eventHandlerWrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "events", 
+      "scope": "eventHandlerFor.eventHandlerWrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "eventHandler", 
+      "scope": "eventHandlerFor.eventHandlerWrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "func", 
+      "scope": "eventHandlerFor.eventHandlerWrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "eventHandlerWrapper", 
+      "scope": "eventHandlerFor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "getattr", 
+      "scope": "_isEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "func", 
+      "scope": "_isEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "False", 
+      "scope": "_isEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "ismethod", 
+      "scope": "_isMethodEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "method", 
+      "scope": "_isMethodEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "_isEventHandler", 
+      "scope": "_isMethodEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "method", 
+      "scope": "_isMethodEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "isfunction", 
+      "scope": "_isFunctionEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "function", 
+      "scope": "_isFunctionEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "_isEventHandler", 
+      "scope": "_isFunctionEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "function", 
+      "scope": "_isFunctionEventHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "handler", 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "AttributeError", 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "getmembers", 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "type", 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "handler", 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "_isMethodEventHandler", 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "name", 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "method", 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "handler", 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "eventHandlers", 
+      "scope": "_getEventHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "False", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "events", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "None", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "_getEventHandlers", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "handler", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "raiseException", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "getattr", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "events", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "name", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "getattr", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "events", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "name", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "None", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "event", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "None", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "isinstance", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "event", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "Event", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "hasattr", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "method", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "isinstance", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "events", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "method", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "method", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "True", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "result", 
+      "scope": "subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 61, 
+      "name": "False", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "events", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "None", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 63, 
+      "name": "_getEventHandlers", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 63, 
+      "name": "handler", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "hasattr", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "method", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "isinstance", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "events", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "method", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 66, 
+      "name": "getattr", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 66, 
+      "name": "events", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 66, 
+      "name": "name", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 66, 
+      "name": "None", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "event", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "None", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "isinstance", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "event", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "Event", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 69, 
+      "name": "method", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "True", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 72, 
+      "name": "result", 
+      "scope": "unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 78, 
+      "name": "self", 
+      "scope": "EventsHandler.subscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 78, 
+      "name": "events", 
+      "scope": "EventsHandler.subscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 78, 
+      "name": "raiseException", 
+      "scope": "EventsHandler.subscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 81, 
+      "name": "self", 
+      "scope": "EventsHandler.unsubscribeFrom"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 81, 
+      "name": "events", 
+      "scope": "EventsHandler.unsubscribeFrom"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 85, 
+      "name": "self", 
+      "scope": "EventsHandler.onEventsContainerDestroy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 85, 
+      "name": "events", 
+      "scope": "EventsHandler.onEventsContainerDestroy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 89, 
+      "name": "cls", 
+      "scope": "EventsHandler.__init_subclass__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 89, 
+      "name": "getmembers", 
+      "scope": "EventsHandler.__init_subclass__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 89, 
+      "name": "cls", 
+      "scope": "EventsHandler.__init_subclass__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 89, 
+      "name": "_isMethodEventHandler", 
+      "scope": "EventsHandler.__init_subclass__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 92, 
+      "name": "subscribeToEvents", 
+      "scope": "EventsHandler._subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 92, 
+      "name": "self", 
+      "scope": "EventsHandler._subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 92, 
+      "name": "events", 
+      "scope": "EventsHandler._subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 92, 
+      "name": "raiseException", 
+      "scope": "EventsHandler._subscribeToEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 95, 
+      "name": "unsubscribeFromEvents", 
+      "scope": "EventsHandler._unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 95, 
+      "name": "self", 
+      "scope": "EventsHandler._unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 95, 
+      "name": "events", 
+      "scope": "EventsHandler._unsubscribeFromEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 99, 
+      "name": "None", 
+      "scope": "EventsQuery"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 103, 
+      "name": "cls", 
+      "scope": "EventsQuery.__init_subclass__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 104, 
+      "name": "cls", 
+      "scope": "EventsQuery.__init_subclass__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 104, 
+      "name": "attrgetter", 
+      "scope": "EventsQuery.__init_subclass__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 104, 
+      "name": "cls", 
+      "scope": "EventsQuery.__init_subclass__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 106, 
+      "name": "cls", 
+      "scope": "EventsQuery.__init_subclass__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 106, 
+      "name": "None", 
+      "scope": "EventsQuery.__init_subclass__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 110, 
+      "name": "self", 
+      "scope": "EventsQuery._getEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 110, 
+      "name": "object", 
+      "scope": "EventsQuery._getEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 111, 
+      "name": "AttributeError", 
+      "scope": "EventsQuery._getEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 112, 
+      "name": "None", 
+      "scope": "EventsQuery._getEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 114, 
+      "name": "None", 
+      "scope": "EventsQuery._getEvents"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events_handler", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "isfunction"
+        }, 
+        {
+          "alias": "", 
+          "name": "ismethod"
+        }, 
+        {
+          "alias": "", 
+          "name": "getmembers"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events_handler", 
+      "target_name": "inspect"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "attrgetter"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events_handler", 
+      "target_name": "operator"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Callable"
+        }, 
+        {
+          "alias": "", 
+          "name": "Type"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events_handler", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Event"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events_handler", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Metaclass"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events_handler", 
+      "target_name": "metaclass"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "with_metaclass"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events_handler", 
+      "target_name": "py2to3.patched_future"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 75, 
+      "relation_type": "INHERITS", 
+      "source_name": "events_handler.EventsHandler", 
+      "target_name": "with_metaclass()"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 98, 
+      "relation_type": "INHERITS", 
+      "source_name": "events_handler.EventsQuery", 
+      "target_name": "with_metaclass()"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ca37a92c344b50b35fd61265e859ccd5e3275229", 
+  "size_bytes": 3483, 
+  "source_path": "scripts/common/events_handler.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "func"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "eventHandler|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "eventHandler", 
+      "qualified_name": "eventHandler", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "events"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "eventHandlerFor|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "eventHandlerFor", 
+      "qualified_name": "eventHandlerFor", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "func"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "eventHandlerFor.eventHandlerWrapper|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "eventHandlerWrapper", 
+      "qualified_name": "eventHandlerFor.eventHandlerWrapper", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "func"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_isEventHandler|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "_isEventHandler", 
+      "qualified_name": "_isEventHandler", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "method"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_isMethodEventHandler|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "_isMethodEventHandler", 
+      "qualified_name": "_isMethodEventHandler", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "function"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_isFunctionEventHandler|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "_isFunctionEventHandler", 
+      "qualified_name": "_isFunctionEventHandler", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "handler"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_getEventHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "_getEventHandlers", 
+      "qualified_name": "_getEventHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_getEventHandlers.eventHandlers|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "eventHandlers", 
+      "qualified_name": "_getEventHandlers.eventHandlers", 
+      "value_expression": "Attribute(value=Name(id='handler', ctx=Load()), attr='__eventHandlers__', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_getEventHandlers.eventHandlers|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "eventHandlers", 
+      "qualified_name": "_getEventHandlers.eventHandlers", 
+      "value_expression": "Call(func=Name(id='getmembers', ctx=Load()), args=[Call(func=Name(id='type', ctx=Load()), args=[Name(id='handler', ctx=Load())], keywords=[], starargs=None, kwargs=None), Name(id='_isMethodEventHandler', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "handler", 
+        "events", 
+        "raiseException"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='True', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "subscribeToEvents|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 45, 
+      "name": "subscribeToEvents", 
+      "qualified_name": "subscribeToEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "subscribeToEvents.result|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "result", 
+      "qualified_name": "subscribeToEvents.result", 
+      "value_expression": "Name(id='False', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "subscribeToEvents.event|assignment", 
+      "kind": "assignment", 
+      "line": 49, 
+      "name": "event", 
+      "qualified_name": "subscribeToEvents.event", 
+      "value_expression": "IfExp(test=Name(id='raiseException', ctx=Load()), body=Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='events', ctx=Load()), Name(id='name', ctx=Load())], keywords=[], starargs=None, kwargs=None), orelse=Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='events', ctx=Load()), Name(id='name', ctx=Load()), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "subscribeToEvents.result|assignment", 
+      "kind": "assignment", 
+      "line": 55, 
+      "name": "result", 
+      "qualified_name": "subscribeToEvents.result", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "handler", 
+        "events"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unsubscribeFromEvents|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 60, 
+      "name": "unsubscribeFromEvents", 
+      "qualified_name": "unsubscribeFromEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unsubscribeFromEvents.result|assignment", 
+      "kind": "assignment", 
+      "line": 61, 
+      "name": "result", 
+      "qualified_name": "unsubscribeFromEvents.result", 
+      "value_expression": "Name(id='False', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unsubscribeFromEvents.event|assignment", 
+      "kind": "assignment", 
+      "line": 66, 
+      "name": "event", 
+      "qualified_name": "unsubscribeFromEvents.event", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='events', ctx=Load()), Name(id='name', ctx=Load()), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unsubscribeFromEvents.result|assignment", 
+      "kind": "assignment", 
+      "line": 70, 
+      "name": "result", 
+      "qualified_name": "unsubscribeFromEvents.result", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Call(func=Name(id='with_metaclass', ctx=Load()), args=[Name(id='Metaclass', ctx=Load()), Name(id='object', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "bases": [
+        "with_metaclass()"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsHandler|class", 
+      "kind": "class", 
+      "line": 75, 
+      "name": "EventsHandler", 
+      "qualified_name": "EventsHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "events", 
+        "raiseException"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='True', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsHandler.subscribeTo|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 77, 
+      "name": "subscribeTo", 
+      "qualified_name": "EventsHandler.subscribeTo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "events"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsHandler.unsubscribeFrom|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 80, 
+      "name": "unsubscribeFrom", 
+      "qualified_name": "EventsHandler.unsubscribeFrom", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "events"
+      ], 
+      "decorators": [
+        "Name(id='eventHandler', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsHandler.onEventsContainerDestroy|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 83, 
+      "name": "onEventsContainerDestroy", 
+      "qualified_name": "EventsHandler.onEventsContainerDestroy", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "_", 
+        "bases", 
+        "attributes"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsHandler.__init_subclass__|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 87, 
+      "name": "__init_subclass__", 
+      "qualified_name": "EventsHandler.__init_subclass__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "events", 
+        "raiseException"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='True', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsHandler._subscribeToEvents|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 91, 
+      "name": "_subscribeToEvents", 
+      "qualified_name": "EventsHandler._subscribeToEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "events"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsHandler._unsubscribeFromEvents|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 94, 
+      "name": "_unsubscribeFromEvents", 
+      "qualified_name": "EventsHandler._unsubscribeFromEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Call(func=Name(id='with_metaclass', ctx=Load()), args=[Name(id='Metaclass', ctx=Load()), Name(id='object', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "bases": [
+        "with_metaclass()"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsQuery|class", 
+      "kind": "class", 
+      "line": 98, 
+      "name": "EventsQuery", 
+      "qualified_name": "EventsQuery", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsQuery.EVENTS_PROPERTY_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 99, 
+      "name": "EVENTS_PROPERTY_NAME", 
+      "qualified_name": "EventsQuery.EVENTS_PROPERTY_NAME", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "_", 
+        "bases", 
+        "attributes"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsQuery.__init_subclass__|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 101, 
+      "name": "__init_subclass__", 
+      "qualified_name": "EventsQuery.__init_subclass__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "object"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsQuery._getEvents|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 108, 
+      "name": "_getEvents", 
+      "qualified_name": "EventsQuery._getEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

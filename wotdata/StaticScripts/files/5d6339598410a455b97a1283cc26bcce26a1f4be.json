@@ -1,0 +1,465 @@
+{
+  "analyzed_source_sha1": "54d2e9b01acba13b7a20737ba9e56941fa481a89", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 9, 
+      "scope": "CharacterWidgetViewModel.__init__"
+    }, 
+    {
+      "attribute": "_getViewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getViewModel", 
+      "line_number": 13, 
+      "scope": "CharacterWidgetViewModel.free"
+    }, 
+    {
+      "attribute": "_getViewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getViewModel", 
+      "line_number": 21, 
+      "scope": "CharacterWidgetViewModel.paid"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 28, 
+      "scope": "CharacterWidgetViewModel._initialize"
+    }, 
+    {
+      "attribute": "_addViewModelProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addViewModelProperty", 
+      "line_number": 29, 
+      "scope": "CharacterWidgetViewModel._initialize"
+    }, 
+    {
+      "attribute": "_addViewModelProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addViewModelProperty", 
+      "line_number": 30, 
+      "scope": "CharacterWidgetViewModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CharacterWidgetViewModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CharacterWidgetViewModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CharacterWidgetViewModel.free", 
+      "target_name": "self._getViewModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CharacterWidgetViewModel.paid", 
+      "target_name": "self._getViewModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CharacterWidgetViewModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CharacterWidgetViewModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CharacterWidgetViewModel._initialize", 
+      "target_name": "self._addViewModelProperty"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CharacterWidgetViewModel._initialize", 
+      "target_name": "CharacterModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CharacterWidgetViewModel._initialize", 
+      "target_name": "self._addViewModelProperty"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CharacterWidgetViewModel._initialize", 
+      "target_name": "CharacterModel"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "CharacterWidgetViewModel.free", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getViewModel', ctx=Load()), args=[Num(n=0)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "CharacterWidgetViewModel.getFreeType", 
+      "value_expression": "Name(id='CharacterModel', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "CharacterWidgetViewModel.paid", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getViewModel', ctx=Load()), args=[Num(n=1)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "CharacterWidgetViewModel.getPaidType", 
+      "value_expression": "Name(id='CharacterModel', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "character_widget_view_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "super", 
+      "scope": "CharacterWidgetViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "CharacterWidgetViewModel", 
+      "scope": "CharacterWidgetViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "CharacterWidgetViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "properties", 
+      "scope": "CharacterWidgetViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "commands", 
+      "scope": "CharacterWidgetViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "CharacterWidgetViewModel.free"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "CharacterModel", 
+      "scope": "CharacterWidgetViewModel.getFreeType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "CharacterWidgetViewModel.paid"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "CharacterModel", 
+      "scope": "CharacterWidgetViewModel.getPaidType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "super", 
+      "scope": "CharacterWidgetViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "CharacterWidgetViewModel", 
+      "scope": "CharacterWidgetViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "CharacterWidgetViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "CharacterWidgetViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "CharacterModel", 
+      "scope": "CharacterWidgetViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "CharacterWidgetViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "CharacterModel", 
+      "scope": "CharacterWidgetViewModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "character_widget_view_model", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CharacterModel"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "character_widget_view_model", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.battle_pass.character_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "character_widget_view_model.CharacterWidgetViewModel", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "54d2e9b01acba13b7a20737ba9e56941fa481a89", 
+  "size_bytes": 988, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/views/lobby/battle_pass/character_widget_view_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CharacterWidgetViewModel|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "CharacterWidgetViewModel", 
+      "qualified_name": "CharacterWidgetViewModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CharacterWidgetViewModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "__slots__", 
+      "qualified_name": "CharacterWidgetViewModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=2)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CharacterWidgetViewModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "CharacterWidgetViewModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CharacterWidgetViewModel.free|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "free", 
+      "qualified_name": "CharacterWidgetViewModel.free", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CharacterWidgetViewModel.getFreeType|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getFreeType", 
+      "qualified_name": "CharacterWidgetViewModel.getFreeType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CharacterWidgetViewModel.paid|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "paid", 
+      "qualified_name": "CharacterWidgetViewModel.paid", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CharacterWidgetViewModel.getPaidType|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "getPaidType", 
+      "qualified_name": "CharacterWidgetViewModel.getPaidType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CharacterWidgetViewModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "_initialize", 
+      "qualified_name": "CharacterWidgetViewModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

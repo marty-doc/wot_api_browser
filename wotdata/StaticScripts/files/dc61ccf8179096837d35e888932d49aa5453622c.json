@@ -1,0 +1,196 @@
+{
+  "analyzed_source_sha1": "61b879575ba4b33affd57bf5767d39f930e5c7b4", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "RankedBattlesRewardsLeaguesMeta.onStyleClick"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS"
+    }, 
+    {
+      "attribute": "as_setRewards", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setRewards", 
+      "line_number": 11, 
+      "scope": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "RankedBattlesRewardsLeaguesMeta.onStyleClick", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS", 
+      "target_name": "self.flashObject.as_setRewards"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setRewards', ctx=Load()), args=[Name(id='rewards', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "RankedBattlesRewardsLeaguesMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "RankedBattlesRewardsLeaguesMeta.onStyleClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "rewards", 
+      "scope": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseDAAPIComponent"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "RankedBattlesRewardsLeaguesMeta", 
+      "target_name": "gui.Scaleform.framework.entities.BaseDAAPIComponent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "RankedBattlesRewardsLeaguesMeta.RankedBattlesRewardsLeaguesMeta", 
+      "target_name": "BaseDAAPIComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "61b879575ba4b33affd57bf5767d39f930e5c7b4", 
+  "size_bytes": 474, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/RankedBattlesRewardsLeaguesMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseDAAPIComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseDAAPIComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankedBattlesRewardsLeaguesMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "RankedBattlesRewardsLeaguesMeta", 
+      "qualified_name": "RankedBattlesRewardsLeaguesMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "styleID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankedBattlesRewardsLeaguesMeta.onStyleClick|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "onStyleClick", 
+      "qualified_name": "RankedBattlesRewardsLeaguesMeta.onStyleClick", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "rewards"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_setRewardsS", 
+      "qualified_name": "RankedBattlesRewardsLeaguesMeta.as_setRewardsS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

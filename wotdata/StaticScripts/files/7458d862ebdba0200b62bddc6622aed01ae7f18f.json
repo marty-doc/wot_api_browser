@@ -1,0 +1,298 @@
+{
+  "analyzed_source_sha1": "a85b414b22866e0f01fbfb216e6f426933088162", 
+  "attribute_accesses": [
+    {
+      "attribute": "clone", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "results.clone", 
+      "line_number": 10, 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "attribute": "type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "expr.type", 
+      "line_number": 11, 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "attribute": "testlist1", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.syms.testlist1", 
+      "line_number": 11, 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "attribute": "syms", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.syms", 
+      "line_number": 11, 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "attribute": "prefix", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.prefix", 
+      "line_number": 13, 
+      "scope": "FixRepr.transform"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FixRepr.transform", 
+      "target_name": "results.clone"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixRepr.transform", 
+      "target_name": "parenthesize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "prefix"
+      ], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixRepr.transform", 
+      "target_name": "Call"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixRepr.transform", 
+      "target_name": "Name"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "FixRepr.transform", 
+      "test": "Compare(left=Attribute(value=Name(id='expr', ctx=Load()), attr='type', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='syms', ctx=Load()), attr='testlist1', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "FixRepr.transform", 
+      "value_expression": "Call(func=Name(id='Call', ctx=Load()), args=[Call(func=Name(id='Name', ctx=Load()), args=[Str(s=u'repr')], keywords=[], starargs=None, kwargs=None), List(elts=[Name(id='expr', ctx=Load())], ctx=Load())], keywords=[keyword(arg='prefix', value=Attribute(value=Name(id='node', ctx=Load()), attr='prefix', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_repr", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "True", 
+      "scope": "FixRepr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "results", 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "expr", 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "parenthesize", 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "expr", 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "Call", 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "Name", 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "expr", 
+      "scope": "FixRepr.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "node", 
+      "scope": "FixRepr.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_repr", 
+      "target_name": ".."
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Call"
+        }, 
+        {
+          "alias": "", 
+          "name": "Name"
+        }, 
+        {
+          "alias": "", 
+          "name": "parenthesize"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_repr", 
+      "target_name": "..fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_repr.FixRepr", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a85b414b22866e0f01fbfb216e6f426933088162", 
+  "size_bytes": 515, 
+  "source_path": "scripts/common/Lib/lib2to3/fixes/fix_repr.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixRepr|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FixRepr", 
+      "qualified_name": "FixRepr", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixRepr.BM_compatible|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "BM_compatible", 
+      "qualified_name": "FixRepr.BM_compatible", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixRepr.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "PATTERN", 
+      "qualified_name": "FixRepr.PATTERN", 
+      "value_expression": "Str(s=\"\\n              atom < '`' expr=any '`' >\\n              \")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixRepr.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "transform", 
+      "qualified_name": "FixRepr.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixRepr.transform.expr|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "expr", 
+      "qualified_name": "FixRepr.transform.expr", 
+      "value_expression": "Call(func=Attribute(value=Subscript(value=Name(id='results', ctx=Load()), slice=Index(value=Str(s='expr')), ctx=Load()), attr='clone', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixRepr.transform.expr|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "expr", 
+      "qualified_name": "FixRepr.transform.expr", 
+      "value_expression": "Call(func=Name(id='parenthesize', ctx=Load()), args=[Name(id='expr', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

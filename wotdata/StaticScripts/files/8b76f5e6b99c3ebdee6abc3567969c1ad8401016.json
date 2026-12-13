@@ -1,0 +1,348 @@
+{
+  "analyzed_source_sha1": "23196d85bf167bd3365f188487c45f07ab4ceb6c", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 9, 
+      "scope": "RespawnAmmunitionPanelViewModel.__init__"
+    }, 
+    {
+      "attribute": "_getViewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getViewModel", 
+      "line_number": 13, 
+      "scope": "RespawnAmmunitionPanelViewModel.vehicleInfo"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 20, 
+      "scope": "RespawnAmmunitionPanelViewModel._initialize"
+    }, 
+    {
+      "attribute": "_addViewModelProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addViewModelProperty", 
+      "line_number": 21, 
+      "scope": "RespawnAmmunitionPanelViewModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "RespawnAmmunitionPanelViewModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "RespawnAmmunitionPanelViewModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "RespawnAmmunitionPanelViewModel.vehicleInfo", 
+      "target_name": "self._getViewModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "RespawnAmmunitionPanelViewModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "RespawnAmmunitionPanelViewModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "RespawnAmmunitionPanelViewModel._initialize", 
+      "target_name": "self._addViewModelProperty"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "RespawnAmmunitionPanelViewModel._initialize", 
+      "target_name": "VehicleInfoModel"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "RespawnAmmunitionPanelViewModel.vehicleInfo", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getViewModel', ctx=Load()), args=[Num(n=7)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "RespawnAmmunitionPanelViewModel.getVehicleInfoType", 
+      "value_expression": "Name(id='VehicleInfoModel', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "respawn_ammunition_panel_view_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "super", 
+      "scope": "RespawnAmmunitionPanelViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "RespawnAmmunitionPanelViewModel", 
+      "scope": "RespawnAmmunitionPanelViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "RespawnAmmunitionPanelViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "properties", 
+      "scope": "RespawnAmmunitionPanelViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "commands", 
+      "scope": "RespawnAmmunitionPanelViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "RespawnAmmunitionPanelViewModel.vehicleInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "VehicleInfoModel", 
+      "scope": "RespawnAmmunitionPanelViewModel.getVehicleInfoType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "super", 
+      "scope": "RespawnAmmunitionPanelViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "RespawnAmmunitionPanelViewModel", 
+      "scope": "RespawnAmmunitionPanelViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "RespawnAmmunitionPanelViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "RespawnAmmunitionPanelViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "VehicleInfoModel", 
+      "scope": "RespawnAmmunitionPanelViewModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleInfoModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "respawn_ammunition_panel_view_model", 
+      "target_name": "gui.impl.gen.view_models.common.vehicle_info_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AmmunitionPanelViewModel"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "respawn_ammunition_panel_view_model", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.tank_setup.ammunition_panel_view_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "respawn_ammunition_panel_view_model.RespawnAmmunitionPanelViewModel", 
+      "target_name": "AmmunitionPanelViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "23196d85bf167bd3365f188487c45f07ab4ceb6c", 
+  "size_bytes": 907, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/views/battle/battle_page/respawn_ammunition_panel_view_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AmmunitionPanelViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "AmmunitionPanelViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RespawnAmmunitionPanelViewModel|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "RespawnAmmunitionPanelViewModel", 
+      "qualified_name": "RespawnAmmunitionPanelViewModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RespawnAmmunitionPanelViewModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "__slots__", 
+      "qualified_name": "RespawnAmmunitionPanelViewModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=8)", 
+        "Num(n=1)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RespawnAmmunitionPanelViewModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "RespawnAmmunitionPanelViewModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RespawnAmmunitionPanelViewModel.vehicleInfo|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "vehicleInfo", 
+      "qualified_name": "RespawnAmmunitionPanelViewModel.vehicleInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RespawnAmmunitionPanelViewModel.getVehicleInfoType|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getVehicleInfoType", 
+      "qualified_name": "RespawnAmmunitionPanelViewModel.getVehicleInfoType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RespawnAmmunitionPanelViewModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "_initialize", 
+      "qualified_name": "RespawnAmmunitionPanelViewModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

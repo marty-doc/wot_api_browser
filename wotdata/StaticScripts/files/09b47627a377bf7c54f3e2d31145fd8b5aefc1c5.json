@@ -1,0 +1,318 @@
+{
+  "analyzed_source_sha1": "e4bd36da354f4a27ef54c9227a5d062ae4e99903", 
+  "attribute_accesses": [
+    {
+      "attribute": "gameObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.appearance.gameObject", 
+      "line_number": 7, 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "attribute": "appearance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.appearance", 
+      "line_number": 7, 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "attribute": "findWrite", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "gameObject.findWrite", 
+      "line_number": 8, 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "attribute": "CommandQueue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.CommandQueue", 
+      "line_number": 10, 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "attribute": "spaceID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "gameObject.spaceID", 
+      "line_number": 10, 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "attribute": "createComponent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "queue.createComponent", 
+      "line_number": 11, 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "attribute": "addNextDone", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "instantStatus.addNextDone", 
+      "line_number": 13, 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "attribute": "ShotsDoneComponent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "InstantStatuses.ShotsDoneComponent", 
+      "line_number": 17, 
+      "scope": "invokeShotsDoneStatus"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "invokeInstantStatusForVehicle", 
+      "target_name": "gameObject.findWrite"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "invokeInstantStatusForVehicle", 
+      "target_name": "CGF.CommandQueue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "invokeInstantStatusForVehicle", 
+      "target_name": "queue.createComponent"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "invokeInstantStatusForVehicle", 
+      "target_name": "instantStatus.addNextDone"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "invokeShotsDoneStatus", 
+      "target_name": "invokeInstantStatusForVehicle"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "invokeInstantStatusForVehicle", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='instantStatus', ctx=Load()))"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "instant_status_helpers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "vehicle", 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "gameObject", 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "instantStatusType", 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "instantStatus", 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "CGF", 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "gameObject", 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "queue", 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "gameObject", 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "instantStatusType", 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "instantStatus", 
+      "scope": "invokeInstantStatusForVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "invokeInstantStatusForVehicle", 
+      "scope": "invokeShotsDoneStatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "vehicle", 
+      "scope": "invokeShotsDoneStatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "InstantStatuses", 
+      "scope": "invokeShotsDoneStatus"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "instant_status_helpers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "instant_status_helpers", 
+      "target_name": "CGF"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "instant_status_helpers", 
+      "target_name": "InstantStatuses"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e4bd36da354f4a27ef54c9227a5d062ae4e99903", 
+  "size_bytes": 641, 
+  "source_path": "scripts/client/vehicle_systems/instant_status_helpers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "vehicle", 
+        "instantStatusType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "invokeInstantStatusForVehicle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "invokeInstantStatusForVehicle", 
+      "qualified_name": "invokeInstantStatusForVehicle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "invokeInstantStatusForVehicle.gameObject|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "gameObject", 
+      "qualified_name": "invokeInstantStatusForVehicle.gameObject", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='vehicle', ctx=Load()), attr='appearance', ctx=Load()), attr='gameObject', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "invokeInstantStatusForVehicle.instantStatus|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "instantStatus", 
+      "qualified_name": "invokeInstantStatusForVehicle.instantStatus", 
+      "value_expression": "Call(func=Attribute(value=Name(id='gameObject', ctx=Load()), attr='findWrite', ctx=Load()), args=[Name(id='instantStatusType', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "invokeInstantStatusForVehicle.queue|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "queue", 
+      "qualified_name": "invokeInstantStatusForVehicle.queue", 
+      "value_expression": "Call(func=Attribute(value=Name(id='CGF', ctx=Load()), attr='CommandQueue', ctx=Load()), args=[Attribute(value=Name(id='gameObject', ctx=Load()), attr='spaceID', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehicle"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "invokeShotsDoneStatus|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "invokeShotsDoneStatus", 
+      "qualified_name": "invokeShotsDoneStatus", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "analyzed_source_sha1": "e93d7d91fdfbccb29d11de315573691d87c1ffd9", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 10, 
+      "scope": "comp7_bans_widget"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 13, 
+      "scope": "Comp7BansWidget"
+    }, 
+    {
+      "attribute": "getControllerByID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sessionProvider.dynamic.getControllerByID", 
+      "line_number": 16, 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "attribute": "dynamic", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sessionProvider.dynamic", 
+      "line_number": 16, 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "attribute": "__sessionProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sessionProvider", 
+      "line_number": 16, 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "attribute": "COMP7_VEHICLE_BAN_CTRL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BATTLE_CTRL_ID.COMP7_VEHICLE_BAN_CTRL", 
+      "line_number": 16, 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "attribute": "isVehicleBanEnabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicleBanCtrl.isVehicleBanEnabled", 
+      "line_number": 17, 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "attribute": "getArenaPeriod", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sessionProvider.arenaVisitor.getArenaPeriod", 
+      "line_number": 19, 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "attribute": "arenaVisitor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sessionProvider.arenaVisitor", 
+      "line_number": 19, 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "attribute": "__sessionProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sessionProvider", 
+      "line_number": 19, 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "attribute": "BATTLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_PERIOD.BATTLE", 
+      "line_number": 19, 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "attribute": "_createInjectView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._createInjectView", 
+      "line_number": 22, 
+      "scope": "Comp7BansWidget._onPopulate"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "comp7_bans_widget", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BansWidget", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BansWidget._onPopulate", 
+      "target_name": "self.__sessionProvider.dynamic.getControllerByID"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BansWidget._onPopulate", 
+      "target_name": "self.__sessionProvider.arenaVisitor.getArenaPeriod"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BansWidget._onPopulate", 
+      "target_name": "self._createInjectView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BansWidget._makeInjectView", 
+      "target_name": "BanWidgetView"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "Comp7BansWidget._onPopulate", 
+      "test": "BoolOp(op=Or(), values=[Compare(left=Name(id='vehicleBanCtrl', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())]), UnaryOp(op=Not(), operand=Attribute(value=Name(id='vehicleBanCtrl', ctx=Load()), attr='isVehicleBanEnabled', ctx=Load()))])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "Comp7BansWidget._onPopulate", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "Comp7BansWidget._onPopulate", 
+      "test": "Compare(left=Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__sessionProvider', ctx=Load()), attr='arenaVisitor', ctx=Load()), attr='getArenaPeriod', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Attribute(value=Name(id='ARENA_PERIOD', ctx=Load()), attr='BATTLE', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "Comp7BansWidget._onPopulate", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "Comp7BansWidget._onPopulate", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "Comp7BansWidget._makeInjectView", 
+      "value_expression": "Call(func=Name(id='BanWidgetView', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "comp7_bans_widget", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "logging", 
+      "scope": "comp7_bans_widget"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "__name__", 
+      "scope": "comp7_bans_widget"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "dependency", 
+      "scope": "Comp7BansWidget"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "IBattleSessionProvider", 
+      "scope": "Comp7BansWidget"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "BATTLE_CTRL_ID", 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "vehicleBanCtrl", 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "None", 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "vehicleBanCtrl", 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ARENA_PERIOD", 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "Comp7BansWidget._onPopulate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "BanWidgetView", 
+      "scope": "Comp7BansWidget._makeInjectView"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_bans_widget", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_bans_widget", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BATTLE_CTRL_ID"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_bans_widget", 
+      "target_name": "comp7_core.gui.comp7_core_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BanWidgetView"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_bans_widget", 
+      "target_name": "comp7.gui.impl.battle.vehicle_ban.ban_widget"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ARENA_PERIOD"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_bans_widget", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "InjectComponentAdaptor"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_bans_widget", 
+      "target_name": "gui.Scaleform.framework.entities.inject_component_adaptor"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_bans_widget", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleSessionProvider"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_bans_widget", 
+      "target_name": "skeletons.gui.battle_session"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "comp7_bans_widget.Comp7BansWidget", 
+      "target_name": "InjectComponentAdaptor"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e93d7d91fdfbccb29d11de315573691d87c1ffd9", 
+  "size_bytes": 1172, 
+  "source_path": "scripts/client/comp7/gui/Scaleform/daapi/view/battle/comp7_bans_widget.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='InjectComponentAdaptor', ctx=Load())"
+      ], 
+      "bases": [
+        "InjectComponentAdaptor"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BansWidget|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "Comp7BansWidget", 
+      "qualified_name": "Comp7BansWidget", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BansWidget.__sessionProvider|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "__sessionProvider", 
+      "qualified_name": "Comp7BansWidget.__sessionProvider", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IBattleSessionProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BansWidget._onPopulate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "_onPopulate", 
+      "qualified_name": "Comp7BansWidget._onPopulate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BansWidget._onPopulate.vehicleBanCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "vehicleBanCtrl", 
+      "qualified_name": "Comp7BansWidget._onPopulate.vehicleBanCtrl", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__sessionProvider', ctx=Load()), attr='dynamic', ctx=Load()), attr='getControllerByID', ctx=Load()), args=[Attribute(value=Name(id='BATTLE_CTRL_ID', ctx=Load()), attr='COMP7_VEHICLE_BAN_CTRL', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BansWidget._makeInjectView|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "_makeInjectView", 
+      "qualified_name": "Comp7BansWidget._makeInjectView", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

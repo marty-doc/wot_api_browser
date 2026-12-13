@@ -1,0 +1,254 @@
+{
+  "analyzed_source_sha1": "b1ed08571491b9fe2f79ba8357960cc69c4ebe1f", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getDefaultComponents", 
+      "target_name": "collectAdvancedChatComponent"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "getPlayerTypeSpecificComponentsForEpicRandom", 
+      "value_expression": "Dict(keys=[Str(s='playerDataComponent')], values=[Name(id='PlayerDataComponent', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "getPlayerTypeSpecificComponentsForEpicBattle", 
+      "value_expression": "Dict(keys=[Str(s='playerDataComponent'), Str(s='sectorWarningComponent'), Str(s='overtimeComponent')], values=[Name(id='EpicBattlePlayerDataComponent', ctx=Load()), Name(id='EpicSectorWarningComponent', ctx=Load()), Name(id='OvertimeComponent', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "getDefaultComponents", 
+      "value_expression": "Dict(keys=[Str(s='arenaEquipmentComponent'), Str(s='advancedChatComponent')], values=[Name(id='ArenaEquipmentComponent', ctx=Load()), BoolOp(op=Or(), values=[Call(func=Name(id='collectAdvancedChatComponent', ctx=Load()), args=[Name(id='bonusType', ctx=Load())], keywords=[], starargs=None, kwargs=None), Name(id='AdvancedChatComponent', ctx=Load())])])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "player_type_specific_components", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "PlayerDataComponent", 
+      "scope": "getPlayerTypeSpecificComponentsForEpicRandom"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "EpicBattlePlayerDataComponent", 
+      "scope": "getPlayerTypeSpecificComponentsForEpicBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "EpicSectorWarningComponent", 
+      "scope": "getPlayerTypeSpecificComponentsForEpicBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "OvertimeComponent", 
+      "scope": "getPlayerTypeSpecificComponentsForEpicBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "ArenaEquipmentComponent", 
+      "scope": "getDefaultComponents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "collectAdvancedChatComponent", 
+      "scope": "getDefaultComponents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "bonusType", 
+      "scope": "getDefaultComponents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "AdvancedChatComponent", 
+      "scope": "getDefaultComponents"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_type_specific_components", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EpicBattlePlayerDataComponent"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_type_specific_components", 
+      "target_name": "arena_components.epic_battle_player_data_component"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PlayerDataComponent"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_type_specific_components", 
+      "target_name": "arena_components.player_data_component"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AdvancedChatComponent"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_type_specific_components", 
+      "target_name": "arena_components.advanced_chat_component"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EpicSectorWarningComponent"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_type_specific_components", 
+      "target_name": "arena_component_system.epic_sector_warning_component"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ArenaEquipmentComponent"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_type_specific_components", 
+      "target_name": "arena_component_system.arena_equipment_component"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "OvertimeComponent"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_type_specific_components", 
+      "target_name": "arena_component_system.overtime_component"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "collectAdvancedChatComponent"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "player_type_specific_components", 
+      "target_name": "gui.shared.system_factory"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b1ed08571491b9fe2f79ba8357960cc69c4ebe1f", 
+  "size_bytes": 1236, 
+  "source_path": "scripts/client/arena_components/player_type_specific_components.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPlayerTypeSpecificComponentsForEpicRandom|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "getPlayerTypeSpecificComponentsForEpicRandom", 
+      "qualified_name": "getPlayerTypeSpecificComponentsForEpicRandom", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPlayerTypeSpecificComponentsForEpicBattle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getPlayerTypeSpecificComponentsForEpicBattle", 
+      "qualified_name": "getPlayerTypeSpecificComponentsForEpicBattle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "bonusType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getDefaultComponents|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "getDefaultComponents", 
+      "qualified_name": "getDefaultComponents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "analyzed_source_sha1": "1a9df6ec1bc398d6a3b6339208fbd82520b22a2d", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 10, 
+      "scope": "tournament_helpers"
+    }, 
+    {
+      "attribute": "tournament", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "lobbyCtx.getServerSettings().tournament", 
+      "line_number": 17, 
+      "scope": "getTournamentsConfig"
+    }, 
+    {
+      "attribute": "getServerSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "lobbyCtx.getServerSettings", 
+      "line_number": 17, 
+      "scope": "getTournamentsConfig"
+    }, 
+    {
+      "attribute": "isTournamentEnabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "getTournamentsConfig().isTournamentEnabled", 
+      "line_number": 21, 
+      "scope": "isTournamentEnabled"
+    }, 
+    {
+      "attribute": "LOBBY_TOURNAMENTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.LOBBY_TOURNAMENTS", 
+      "line_number": 26, 
+      "scope": "showTournaments"
+    }, 
+    {
+      "attribute": "handleEvent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_eventBus.handleEvent", 
+      "line_number": 27, 
+      "scope": "showTournaments"
+    }, 
+    {
+      "attribute": "LoadViewEvent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "events.LoadViewEvent", 
+      "line_number": 27, 
+      "scope": "showTournaments"
+    }, 
+    {
+      "attribute": "LOBBY_HANGAR", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.LOBBY_HANGAR", 
+      "line_number": 29, 
+      "scope": "showTournaments"
+    }, 
+    {
+      "attribute": "LOBBY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EVENT_BUS_SCOPE.LOBBY", 
+      "line_number": 30, 
+      "scope": "showTournaments"
+    }, 
+    {
+      "attribute": "isTournamentEnabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "getTournamentsConfig().isTournamentEnabled", 
+      "line_number": 36, 
+      "scope": "_serverSettingChanged"
+    }, 
+    {
+      "attribute": "onCloseView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "browser.onCloseView", 
+      "line_number": 37, 
+      "scope": "_serverSettingChanged"
+    }, 
+    {
+      "attribute": "igbHostUrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "getTournamentsConfig().igbHostUrl", 
+      "line_number": 41, 
+      "scope": "getIgbHost"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getTournamentsConfig", 
+      "target_name": "lobbyCtx.getServerSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "isTournamentEnabled", 
+      "target_name": "getTournamentsConfig"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "showTournaments", 
+      "target_name": "g_eventBus.handleEvent"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "ctx"
+      ], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "showTournaments", 
+      "target_name": "events.LoadViewEvent"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "showTournaments", 
+      "target_name": "SFViewLoadParams"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "showTournaments", 
+      "target_name": "getUniqueViewName"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "showTournaments", 
+      "target_name": "getIgbHost"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "showTournaments", 
+      "target_name": "createStrongholdsWebHandlers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_serverSettingChanged", 
+      "target_name": "getTournamentsConfig"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_serverSettingChanged", 
+      "target_name": "browser.onCloseView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getIgbHost", 
+      "target_name": "getTournamentsConfig"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "tournament_helpers", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "getTournamentsConfig", 
+      "value_expression": "Attribute(value=Call(func=Attribute(value=Name(id='lobbyCtx', ctx=Load()), attr='getServerSettings', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='tournament', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "isTournamentEnabled", 
+      "value_expression": "Attribute(value=Call(func=Name(id='getTournamentsConfig', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='isTournamentEnabled', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 34, 
+      "scope": "_serverSettingChanged", 
+      "test": "Compare(left=Name(id='TOURNAMENT_CONFIG', ctx=Load()), ops=[NotIn()], comparators=[Name(id='diff', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 35, 
+      "scope": "_serverSettingChanged", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 36, 
+      "scope": "_serverSettingChanged", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Call(func=Name(id='getTournamentsConfig', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='isTournamentEnabled', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 41, 
+      "scope": "getIgbHost", 
+      "value_expression": "Attribute(value=Call(func=Name(id='getTournamentsConfig', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='igbHostUrl', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "tournament_helpers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "typing", 
+      "scope": "tournament_helpers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "lobbyCtx", 
+      "scope": "getTournamentsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "getTournamentsConfig", 
+      "scope": "isTournamentEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "VIEW_ALIAS", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "g_eventBus", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "events", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "SFViewLoadParams", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "alias", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "getUniqueViewName", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "alias", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "url", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "getIgbHost", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "createStrongholdsWebHandlers", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "VIEW_ALIAS", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "_serverSettingChanged", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "EVENT_BUS_SCOPE", 
+      "scope": "showTournaments"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "TOURNAMENT_CONFIG", 
+      "scope": "_serverSettingChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "diff", 
+      "scope": "_serverSettingChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "getTournamentsConfig", 
+      "scope": "_serverSettingChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "browser", 
+      "scope": "_serverSettingChanged"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "getTournamentsConfig", 
+      "scope": "getIgbHost"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TOURNAMENT_CONFIG"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VIEW_ALIAS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "gui.Scaleform.daapi.settings.views"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SFViewLoadParams"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "gui.Scaleform.framework.managers.loaders"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_eventBus"
+        }, 
+        {
+          "alias": "", 
+          "name": "events"
+        }, 
+        {
+          "alias": "", 
+          "name": "EVENT_BUS_SCOPE"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "gui.shared"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getUniqueViewName"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "gui.shared.utils.functions"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ILobbyContext"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "skeletons.gui.lobby_context"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Optional"
+        }, 
+        {
+          "alias": "", 
+          "name": "Dict"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_TournamentSettings"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "helpers.server_settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BrowserView"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "gui.Scaleform.daapi.view.lobby"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "createStrongholdsWebHandlers"
+        }
+      ], 
+      "line_number": 25, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_helpers", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.strongholds.web_handlers"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1a9df6ec1bc398d6a3b6339208fbd82520b22a2d", 
+  "size_bytes": 1644, 
+  "source_path": "scripts/client/gui/tournament/tournament_helpers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "lobbyCtx"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='lobbyCtx', value=Name(id='ILobbyContext', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getTournamentsConfig|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getTournamentsConfig", 
+      "qualified_name": "getTournamentsConfig", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isTournamentEnabled|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "isTournamentEnabled", 
+      "qualified_name": "isTournamentEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "url"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showTournaments|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "showTournaments", 
+      "qualified_name": "showTournaments", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showTournaments.alias|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "alias", 
+      "qualified_name": "showTournaments.alias", 
+      "value_expression": "Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='LOBBY_TOURNAMENTS', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "browser", 
+        "diff"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_serverSettingChanged|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "_serverSettingChanged", 
+      "qualified_name": "_serverSettingChanged", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getIgbHost|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "getIgbHost", 
+      "qualified_name": "getIgbHost", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

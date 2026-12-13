@@ -1,0 +1,259 @@
+{
+  "analyzed_source_sha1": "4dc12d18bf34cf3ae9505f273cf7ad767032738c", 
+  "attribute_accesses": [
+    {
+      "attribute": "aimSounds", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AimSound.aimSounds", 
+      "line_number": 13, 
+      "scope": "AimSound.play"
+    }, 
+    {
+      "attribute": "playSound2D", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SoundGroups.g_instance.playSound2D", 
+      "line_number": 14, 
+      "scope": "AimSound.play"
+    }, 
+    {
+      "attribute": "g_instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SoundGroups.g_instance", 
+      "line_number": 14, 
+      "scope": "AimSound.play"
+    }, 
+    {
+      "attribute": "play", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "playerNotifications.play", 
+      "line_number": 16, 
+      "scope": "AimSound.play"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AimSound.play", 
+      "target_name": "SoundGroups.g_instance.playSound2D"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AimSound.play", 
+      "target_name": "playerNotifications.play"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "AimSound.play", 
+      "test": "Compare(left=Name(id='playerNotifications', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "AimSound.play", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "AimSound", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "AimSound", 
+      "scope": "AimSound.play"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "state", 
+      "scope": "AimSound.play"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "SoundGroups", 
+      "scope": "AimSound.play"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "sounds", 
+      "scope": "AimSound.play"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "playerNotifications", 
+      "scope": "AimSound.play"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "AimSound.play"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "playerNotifications", 
+      "scope": "AimSound.play"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "sounds", 
+      "scope": "AimSound.play"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AimSound", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AimSound", 
+      "target_name": "SoundGroups"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "AimSound.AimSound", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4dc12d18bf34cf3ae9505f273cf7ad767032738c", 
+  "size_bytes": 621, 
+  "source_path": "scripts/client/AimSound.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AimSound|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "AimSound", 
+      "qualified_name": "AimSound", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AimSound.TARGET_UNLOCKED|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "TARGET_UNLOCKED", 
+      "qualified_name": "AimSound.TARGET_UNLOCKED", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AimSound.TARGET_LOCKED|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "TARGET_LOCKED", 
+      "qualified_name": "AimSound.TARGET_LOCKED", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AimSound.TARGET_LOST|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "TARGET_LOST", 
+      "qualified_name": "AimSound.TARGET_LOST", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AimSound.aimSounds|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "aimSounds", 
+      "qualified_name": "AimSound.aimSounds", 
+      "value_expression": "Tuple(elts=[Tuple(elts=[Str(s='ui_target_unlocked'), Str(s='target_unlocked')], ctx=Load()), Tuple(elts=[Str(s='ui_target_locked'), Str(s='target_captured')], ctx=Load()), Tuple(elts=[Str(s='ui_target_lost'), Str(s='target_lost')], ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "state", 
+        "playerNotifications"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AimSound.play|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "play", 
+      "qualified_name": "AimSound.play", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AimSound.play.sounds|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "sounds", 
+      "qualified_name": "AimSound.play.sounds", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='AimSound', ctx=Load()), attr='aimSounds', ctx=Load()), slice=Index(value=Name(id='state', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,575 @@
+{
+  "analyzed_source_sha1": "6db819595bb13ad4666e874b3f59f87348027e22", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 9, 
+      "scope": "proxy"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 12, 
+      "scope": "GiftSystemMessagesProxy"
+    }, 
+    {
+      "attribute": "data", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "message.data", 
+      "line_number": 15, 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.error", 
+      "line_number": 17, 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "messageData.get", 
+      "line_number": 20, 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "attribute": "UNKNOWN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GiftEventID.UNKNOWN", 
+      "line_number": 20, 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "attribute": "getEventHub", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__giftSystemCtrl.getEventHub", 
+      "line_number": 21, 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "attribute": "__giftSystemCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__giftSystemCtrl", 
+      "line_number": 21, 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "attribute": "processMessage", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "eventHub.processMessage", 
+      "line_number": 24, 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "attribute": "exception", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.exception", 
+      "line_number": 26, 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "attribute": "warning", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.warning", 
+      "line_number": 29, 
+      "scope": "GiftSystemMessagesProxy.format"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "proxy", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GiftSystemMessagesProxy", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GiftSystemMessagesProxy.format", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GiftSystemMessagesProxy.format", 
+      "target_name": "_logger.error"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GiftSystemMessagesProxy.format", 
+      "target_name": "messageData.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GiftSystemMessagesProxy.format", 
+      "target_name": "self.__giftSystemCtrl.getEventHub"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GiftSystemMessagesProxy.format", 
+      "target_name": "eventHub.processMessage"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GiftSystemMessagesProxy.format", 
+      "target_name": "makeTupleByDict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GiftSystemMessagesProxy.format", 
+      "target_name": "_logger.exception"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GiftSystemMessagesProxy.format", 
+      "target_name": "_logger.warning"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "GiftSystemMessagesProxy.format", 
+      "test": "BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Name(id='messageData', ctx=Load())), UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='messageData', ctx=Load()), Name(id='dict', ctx=Load())], keywords=[], starargs=None, kwargs=None))])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "GiftSystemMessagesProxy.format", 
+      "value_expression": "List(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 22, 
+      "scope": "GiftSystemMessagesProxy.format", 
+      "test": "Compare(left=Name(id='eventHub', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 23, 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "exception_type": "Name(id='TypeError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 25, 
+      "scope": "GiftSystemMessagesProxy.format", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "GiftSystemMessagesProxy.format", 
+      "value_expression": "List(elts=[], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "proxy", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "logging", 
+      "scope": "proxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "__name__", 
+      "scope": "proxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "dependency", 
+      "scope": "GiftSystemMessagesProxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "IGiftSystemController", 
+      "scope": "GiftSystemMessagesProxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "message", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "messageData", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "isinstance", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "messageData", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "dict", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "_logger", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "messageData", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "messageData", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "GiftEventID", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "eventID", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "eventHub", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "None", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "eventHub", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "makeTupleByDict", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "IncomeSysMessage", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "messageData", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "TypeError", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "_logger", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "_logger", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "eventID", 
+      "scope": "GiftSystemMessagesProxy.format"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "proxy", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GiftEventID"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "proxy", 
+      "target_name": "gifts.gifts_common"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IncomeSysMessage"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "proxy", 
+      "target_name": "gui.gift_system.wrappers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "proxy", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ServiceChannelFormatter"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "proxy", 
+      "target_name": "messenger.formatters.service_channel"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "makeTupleByDict"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "proxy", 
+      "target_name": "shared_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IGiftSystemController"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "proxy", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "proxy.GiftSystemMessagesProxy", 
+      "target_name": "ServiceChannelFormatter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6db819595bb13ad4666e874b3f59f87348027e22", 
+  "size_bytes": 1447, 
+  "source_path": "scripts/client/gui/gift_system/proxy.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ServiceChannelFormatter', ctx=Load())"
+      ], 
+      "bases": [
+        "ServiceChannelFormatter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GiftSystemMessagesProxy|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "GiftSystemMessagesProxy", 
+      "qualified_name": "GiftSystemMessagesProxy", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GiftSystemMessagesProxy.__giftSystemCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "__giftSystemCtrl", 
+      "qualified_name": "GiftSystemMessagesProxy.__giftSystemCtrl", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IGiftSystemController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "message"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GiftSystemMessagesProxy.format|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "format", 
+      "qualified_name": "GiftSystemMessagesProxy.format", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GiftSystemMessagesProxy.format.messageData|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "messageData", 
+      "qualified_name": "GiftSystemMessagesProxy.format.messageData", 
+      "value_expression": "Attribute(value=Name(id='message', ctx=Load()), attr='data', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GiftSystemMessagesProxy.format.eventID|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "eventID", 
+      "qualified_name": "GiftSystemMessagesProxy.format.eventID", 
+      "value_expression": "Call(func=Attribute(value=Name(id='messageData', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='eventID'), Attribute(value=Name(id='GiftEventID', ctx=Load()), attr='UNKNOWN', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GiftSystemMessagesProxy.format.eventHub|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "eventHub", 
+      "qualified_name": "GiftSystemMessagesProxy.format.eventHub", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__giftSystemCtrl', ctx=Load()), attr='getEventHub', ctx=Load()), args=[Name(id='eventID', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

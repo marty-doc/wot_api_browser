@@ -1,0 +1,182 @@
+{
+  "analyzed_source_sha1": "628bb0a400ce97a5ec58ab9e01554a4b01f43f4e", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 8, 
+      "scope": "Comp7LightPrebattleAmmunitionPanelView"
+    }, 
+    {
+      "attribute": "__comp7LightController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__comp7LightController", 
+      "line_number": 12, 
+      "scope": "Comp7LightPrebattleAmmunitionPanelView._modeController"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightPrebattleAmmunitionPanelView", 
+      "target_name": "dependency.descriptor"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "Comp7LightPrebattleAmmunitionPanelView._modeController", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__comp7LightController', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "prebattle_ammunition_panel_view", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "dependency", 
+      "scope": "Comp7LightPrebattleAmmunitionPanelView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "IComp7LightController", 
+      "scope": "Comp7LightPrebattleAmmunitionPanelView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "Comp7LightPrebattleAmmunitionPanelView._modeController"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "prebattle_ammunition_panel_view", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Comp7CorePrebattleAmmunitionPanelView"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "prebattle_ammunition_panel_view", 
+      "target_name": "comp7_core.gui.impl.battle.ammunition_panel.prebattle_ammunition_panel_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "prebattle_ammunition_panel_view", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IComp7LightController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "prebattle_ammunition_panel_view", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "prebattle_ammunition_panel_view.Comp7LightPrebattleAmmunitionPanelView", 
+      "target_name": "Comp7CorePrebattleAmmunitionPanelView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "628bb0a400ce97a5ec58ab9e01554a4b01f43f4e", 
+  "size_bytes": 645, 
+  "source_path": "scripts/client/comp7_light/gui/impl/battle/ammunition_panel/prebattle_ammunition_panel_view.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Comp7CorePrebattleAmmunitionPanelView', ctx=Load())"
+      ], 
+      "bases": [
+        "Comp7CorePrebattleAmmunitionPanelView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightPrebattleAmmunitionPanelView|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "Comp7LightPrebattleAmmunitionPanelView", 
+      "qualified_name": "Comp7LightPrebattleAmmunitionPanelView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightPrebattleAmmunitionPanelView.__comp7LightController|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__comp7LightController", 
+      "qualified_name": "Comp7LightPrebattleAmmunitionPanelView.__comp7LightController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IComp7LightController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightPrebattleAmmunitionPanelView._modeController|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_modeController", 
+      "qualified_name": "Comp7LightPrebattleAmmunitionPanelView._modeController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

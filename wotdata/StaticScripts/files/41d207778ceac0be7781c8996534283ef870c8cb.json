@@ -1,0 +1,561 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "d63ebd4e461cf7037de85bb1cbc531c7bf90527d", 
+  "attribute_accesses": [
+    {
+      "attribute": "__gunPitch", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__gunPitch", 
+      "line_number": 9, 
+      "scope": "TurretAndGunAngles.__init__"
+    }, 
+    {
+      "attribute": "__turretYaw", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__turretYaw", 
+      "line_number": 10, 
+      "scope": "TurretAndGunAngles.__init__"
+    }, 
+    {
+      "attribute": "reset", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.reset", 
+      "line_number": 13, 
+      "scope": "TurretAndGunAngles.init"
+    }, 
+    {
+      "attribute": "__gunPitch", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__gunPitch", 
+      "line_number": 17, 
+      "scope": "TurretAndGunAngles.reset"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cfg.get", 
+      "line_number": 17, 
+      "scope": "TurretAndGunAngles.reset"
+    }, 
+    {
+      "attribute": "__turretYaw", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__turretYaw", 
+      "line_number": 18, 
+      "scope": "TurretAndGunAngles.reset"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cfg.get", 
+      "line_number": 18, 
+      "scope": "TurretAndGunAngles.reset"
+    }, 
+    {
+      "attribute": "__gunPitch", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__gunPitch", 
+      "line_number": 21, 
+      "scope": "TurretAndGunAngles.destroy"
+    }, 
+    {
+      "attribute": "__turretYaw", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__turretYaw", 
+      "line_number": 22, 
+      "scope": "TurretAndGunAngles.destroy"
+    }, 
+    {
+      "attribute": "__gunPitch", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__gunPitch", 
+      "line_number": 25, 
+      "scope": "TurretAndGunAngles.set"
+    }, 
+    {
+      "attribute": "__turretYaw", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__turretYaw", 
+      "line_number": 26, 
+      "scope": "TurretAndGunAngles.set"
+    }, 
+    {
+      "attribute": "__turretYaw", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__turretYaw", 
+      "line_number": 29, 
+      "scope": "TurretAndGunAngles.getTurretYaw"
+    }, 
+    {
+      "attribute": "__gunPitch", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__gunPitch", 
+      "line_number": 32, 
+      "scope": "TurretAndGunAngles.getGunPitch"
+    }
+  ], 
+  "bytecode_size_bytes": 1906, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TurretAndGunAngles.init", 
+      "target_name": "self.reset"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TurretAndGunAngles.reset", 
+      "target_name": "hangarCFG"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TurretAndGunAngles.reset", 
+      "target_name": "cfg.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TurretAndGunAngles.reset", 
+      "target_name": "cfg.get"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "TurretAndGunAngles.__init__", 
+      "target": "self.__gunPitch", 
+      "value_expression": "Num(n=0.0)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "TurretAndGunAngles.__init__", 
+      "target": "self.__turretYaw", 
+      "value_expression": "Num(n=0.0)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "TurretAndGunAngles.reset", 
+      "target": "self.__gunPitch", 
+      "value_expression": "Call(func=Attribute(value=Name(id='cfg', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='vehicle_gun_pitch'), Num(n=0.0)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "TurretAndGunAngles.reset", 
+      "target": "self.__turretYaw", 
+      "value_expression": "Call(func=Attribute(value=Name(id='cfg', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='vehicle_turret_yaw'), Num(n=0.0)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 21, 
+      "scope": "TurretAndGunAngles.destroy", 
+      "target": "self.__gunPitch", 
+      "value_expression": "Num(n=0.0)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 22, 
+      "scope": "TurretAndGunAngles.destroy", 
+      "target": "self.__turretYaw", 
+      "value_expression": "Num(n=0.0)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 25, 
+      "scope": "TurretAndGunAngles.set", 
+      "target": "self.__gunPitch", 
+      "value_expression": "Name(id='gunPitch', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 26, 
+      "scope": "TurretAndGunAngles.set", 
+      "target": "self.__turretYaw", 
+      "value_expression": "Name(id='turretYaw', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "TurretAndGunAngles.getTurretYaw", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__turretYaw', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "TurretAndGunAngles.getGunPitch", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__gunPitch', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_ir9okn', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\41d207778cea_turret_gun_angles.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 915, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1906, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:21:23 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:21:23 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "turret_gun_angles", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "hangarCFG", 
+      "scope": "TurretAndGunAngles.reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "cfg", 
+      "scope": "TurretAndGunAngles.reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "cfg", 
+      "scope": "TurretAndGunAngles.reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.destroy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.destroy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.set"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "gunPitch", 
+      "scope": "TurretAndGunAngles.set"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.set"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "turretYaw", 
+      "scope": "TurretAndGunAngles.set"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.getTurretYaw"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "self", 
+      "scope": "TurretAndGunAngles.getGunPitch"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "turret_gun_angles", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "hangarCFG"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "turret_gun_angles", 
+      "target_name": "gui.ClientHangarSpace"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ITurretAndGunAngles"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "turret_gun_angles", 
+      "target_name": "skeletons.gui.turret_gun_angles"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "turret_gun_angles.TurretAndGunAngles", 
+      "target_name": "ITurretAndGunAngles"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f02d4c745dc529e1f215c739f55724390c1cc1e5", 
+  "size_bytes": 915, 
+  "source_path": "scripts/client/gui/turret_gun_angles.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ITurretAndGunAngles', ctx=Load())"
+      ], 
+      "bases": [
+        "ITurretAndGunAngles"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TurretAndGunAngles|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "TurretAndGunAngles", 
+      "qualified_name": "TurretAndGunAngles", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TurretAndGunAngles.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "TurretAndGunAngles.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TurretAndGunAngles.init|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "init", 
+      "qualified_name": "TurretAndGunAngles.init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TurretAndGunAngles.reset|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "reset", 
+      "qualified_name": "TurretAndGunAngles.reset", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TurretAndGunAngles.reset.cfg|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "cfg", 
+      "qualified_name": "TurretAndGunAngles.reset.cfg", 
+      "value_expression": "Call(func=Name(id='hangarCFG', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TurretAndGunAngles.destroy|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "destroy", 
+      "qualified_name": "TurretAndGunAngles.destroy", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "gunPitch", 
+        "turretYaw"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0.0)", 
+        "Num(n=0.0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TurretAndGunAngles.set|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "set", 
+      "qualified_name": "TurretAndGunAngles.set", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TurretAndGunAngles.getTurretYaw|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "getTurretYaw", 
+      "qualified_name": "TurretAndGunAngles.getTurretYaw", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TurretAndGunAngles.getGunPitch|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "getGunPitch", 
+      "qualified_name": "TurretAndGunAngles.getGunPitch", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

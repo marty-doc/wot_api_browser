@@ -1,0 +1,230 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "fec4f9661d301cd8e52967258e43e494bacb11d8", 
+  "attribute_accesses": [
+    {
+      "attribute": "MESSAGE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "NOTIFICATION_TYPE.MESSAGE", 
+      "line_number": 14, 
+      "scope": "ShowBRProgressionActionHandler.getNotType"
+    }
+  ], 
+  "bytecode_size_bytes": 1419, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ShowBRProgressionActionHandler.doAction", 
+      "target_name": "showProgressionView"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "ShowBRProgressionActionHandler.getNotType", 
+      "value_expression": "Attribute(value=Name(id='NOTIFICATION_TYPE', ctx=Load()), attr='MESSAGE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "ShowBRProgressionActionHandler.getActions", 
+      "value_expression": "Tuple(elts=[Str(s='showBattleRoyaleProgression')], ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_0zl7iz', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\ce48d5e2dff2_actions_handlers.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 680, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1419, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 20:54:28 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 20:54:29 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "actions_handlers", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "showProgressionView", 
+      "scope": "ShowBRProgressionActionHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "NOTIFICATION_TYPE", 
+      "scope": "ShowBRProgressionActionHandler.getNotType"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "showProgressionView"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "battle_royale.gui.shared.event_dispatcher"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NavigationDisabledActionHandler"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "notification.actions_handlers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NOTIFICATION_TYPE"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "notification.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "actions_handlers.ShowBRProgressionActionHandler", 
+      "target_name": "NavigationDisabledActionHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6fbf9e501cd7773c5023b6761ce0d3d1aabf7448", 
+  "size_bytes": 680, 
+  "source_path": "scripts/client/battle_royale/notification/actions_handlers.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='NavigationDisabledActionHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "NavigationDisabledActionHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowBRProgressionActionHandler|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "ShowBRProgressionActionHandler", 
+      "qualified_name": "ShowBRProgressionActionHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model", 
+        "entityID", 
+        "action"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowBRProgressionActionHandler.doAction|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "doAction", 
+      "qualified_name": "ShowBRProgressionActionHandler.doAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowBRProgressionActionHandler.getNotType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getNotType", 
+      "qualified_name": "ShowBRProgressionActionHandler.getNotType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowBRProgressionActionHandler.getActions|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getActions", 
+      "qualified_name": "ShowBRProgressionActionHandler.getActions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

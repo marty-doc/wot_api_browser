@@ -1,0 +1,660 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "9a652fe8ce6d9ea67257b70147e306fbf6dd5e06", 
+  "attribute_accesses": [
+    {
+      "attribute": "version_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.version_info", 
+      "line_number": 3, 
+      "scope": "total_ordering"
+    }, 
+    {
+      "attribute": "__name__", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "opfunc.__name__", 
+      "line_number": 18, 
+      "scope": "total_ordering"
+    }, 
+    {
+      "attribute": "__doc__", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "opfunc.__doc__", 
+      "line_number": 19, 
+      "scope": "total_ordering"
+    }, 
+    {
+      "attribute": "__doc__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "getattr().__doc__", 
+      "line_number": 19, 
+      "scope": "total_ordering"
+    }
+  ], 
+  "bytecode_size_bytes": 3186, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "total_ordering", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "total_ordering", 
+      "target_name": "dir"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "total_ordering", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "total_ordering", 
+      "target_name": "ValueError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "total_ordering", 
+      "target_name": "max"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "total_ordering", 
+      "target_name": "getattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "total_ordering", 
+      "target_name": "setattr"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 3, 
+      "scope": "total_ordering", 
+      "test": "Compare(left=Attribute(value=Name(id='sys', ctx=Load()), attr='version_info', ctx=Load()), ops=[GtE()], comparators=[Tuple(elts=[Num(n=2), Num(n=7), Num(n=2)], ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "total_ordering", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='roots', ctx=Load()))"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ValueError', ctx=Load()), args=[Str(s='must define at least one ordering operation: < > <= >=')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 14, 
+      "scope": "total_ordering"
+    }, 
+    {
+      "iterator": "Subscript(value=Name(id='convert', ctx=Load()), slice=Index(value=Name(id='root', ctx=Load())), ctx=Load())", 
+      "kind": "FOR", 
+      "line": 16, 
+      "scope": "total_ordering", 
+      "target": "Tuple(elts=[Name(id='opname', ctx=Store()), Name(id='opfunc', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "total_ordering", 
+      "test": "Compare(left=Name(id='opname', ctx=Load()), ops=[NotIn()], comparators=[Name(id='roots', ctx=Load())])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "total_ordering", 
+      "target": "opfunc.__name__", 
+      "value_expression": "Name(id='opname', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 19, 
+      "scope": "total_ordering", 
+      "target": "opfunc.__doc__", 
+      "value_expression": "Attribute(value=Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='int', ctx=Load()), Name(id='opname', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='__doc__', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "total_ordering", 
+      "value_expression": "Name(id='cls', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_obq5w1', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\d2fdb5c154aa_total_ordering.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1504, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 3186, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:34:27 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:34:27 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "total_ordering", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "sys", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "other", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "set", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "dir", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "cls", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "set", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "convert", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "roots", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ValueError", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "max", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "roots", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "convert", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "root", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "opname", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "roots", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "opfunc", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "opname", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "opfunc", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "getattr", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "int", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "opname", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "setattr", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "cls", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "opname", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "opfunc", 
+      "scope": "total_ordering"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "cls", 
+      "scope": "total_ordering"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "total_ordering", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "total_ordering"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "total_ordering", 
+      "target_name": "functools"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4a742238741d9a9d395b7914ae6dfb935531202a", 
+  "size_bytes": 1504, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/future/backports/total_ordering.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "total_ordering|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "total_ordering", 
+      "qualified_name": "total_ordering", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "total_ordering.convert|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "convert", 
+      "qualified_name": "total_ordering.convert", 
+      "value_expression": "Dict(keys=[Str(s='__lt__'), Str(s='__le__'), Str(s='__gt__'), Str(s='__ge__')], values=[List(elts=[Tuple(elts=[Str(s='__gt__'), Lambda(args=arguments(args=[Name(id='self', ctx=Param()), Name(id='other', ctx=Param())], vararg=None, kwarg=None, defaults=[]), body=UnaryOp(op=Not(), operand=BoolOp(op=Or(), values=[Compare(left=Name(id='self', ctx=Load()), ops=[Lt()], comparators=[Name(id='other', ctx=Load())]), Compare(left=Name(id='self', ctx=Load()), ops=[Eq()], comparators=[Name(id='other', ctx=Load())])])))], ctx=Load()), Tuple(elts=[Str(s='__le__'), Lambda(args=arguments(args=[Name(id='self', ctx=Param()), Name(id='other', ctx=Param())], vararg=None, kwarg=None, defaults=[]), body=BoolOp(op=Or(), values=[Compare(left=Name(id='self', ctx=Load()), ops=[Lt()], comparators=[Name(id='other', ctx=Load())]), Compare(left=Name(id='self', ctx=Load()), ops=[Eq()], comparators=[Name(id='other', ctx=Load())])]))], ctx=Load()), Tuple(elts=[Str(s='__ge__'), Lambda(args=arguments(args=[Name(id='self', ctx=Param()), Name(id='other', ctx=Param())], vararg=None, kwarg=None, defaults=[]), body=UnaryOp(op=Not(), operand=Compare(left=Name(id='self', ctx=Load()), ops=[Lt()], comparators=[Name(id='other', ctx=Load())])))], ctx=Load())], ctx=Load()), List(elts=[Tuple(elts=[Str(s='__ge__'), Lambda(args=arguments(args=[Name(id='self', ctx=Param()), Name(id='other', ctx=Param())], vararg=None, kwarg=None, defaults=[]), body=BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Compare(left=Name(id='self', ctx=Load()), ops=[LtE()], comparators=[Name(id='other', ctx=Load())])), Compare(left=Name(id='self'", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "total_ordering.roots|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "roots", 
+      "qualified_name": "total_ordering.roots", 
+      "value_expression": "BinOp(left=Call(func=Name(id='set', ctx=Load()), args=[Call(func=Name(id='dir', ctx=Load()), args=[Name(id='cls', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None), op=BitAnd(), right=Call(func=Name(id='set', ctx=Load()), args=[Name(id='convert', ctx=Load())], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "total_ordering.root|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "root", 
+      "qualified_name": "total_ordering.root", 
+      "value_expression": "Call(func=Name(id='max', ctx=Load()), args=[Name(id='roots', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

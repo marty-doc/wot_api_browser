@@ -1,0 +1,343 @@
+# Static script analysis
+
+- Source: scripts/client/gui/game_control/extension_stubs/fun_random_controller.py
+- Source type: loose
+- Package: 
+- SHA-1: 977df221affc80eff64544db41e97d3f31646186
+- Status: **SOURCE_PARSED**
+- Module: fun_random_controller
+
+Static evidence does not prove runtime loading, reachability or safety.
+
+## Module
+
+(No module docstring recorded.)
+
+## Classes, functions, methods and assignments
+
+- _FunRandomConfig — assignment (line 5)
+- _FunRandomProgressConfig — assignment (line 6)
+- _FunRandomStatus — assignment (line 7)
+- _FUN_PROGRESS_CONFIG_STUB — assignment (line 8)
+- _FUN_CONFIG_STUB — assignment (line 9)
+- _FUN_STATUS_STUB — assignment (line 10)
+- _FunHiddenVehicles — class (line 12)
+  - Bases: IFunRandomController.IFunHiddenVehicles
+- _FunHiddenVehicles.startVehiclesListening — method (line 14)
+  - Arguments: self
+- _FunHiddenVehicles.stopVehiclesListening — method (line 17)
+  - Arguments: self
+- _FunHiddenVehicles.updateCurrentVehicle — method (line 20)
+  - Arguments: self; desiredSubMode
+- _FunNotifications — class (line 24)
+  - Bases: IFunRandomController.IFunNotifications
+- _FunNotifications.isNotificationsAllowed — method (line 26)
+  - Arguments: self
+- _FunNotifications.isNotificationsEnabled — method (line 29)
+  - Arguments: self
+- _FunNotifications.addToQueue — method (line 32)
+  - Arguments: self; notification
+- _FunNotifications.markSeenAsFrozen — method (line 35)
+  - Arguments: self; subModesIDs
+- _FunNotifications.pushNotification — method (line 38)
+  - Arguments: self; notification
+- _FunNotifications.startNotificationPushing — method (line 41)
+  - Arguments: self
+- _FunNotifications.stopNotificationPushing — method (line 44)
+  - Arguments: self
+- _FunNotifications.updateSettings — method (line 47)
+  - Arguments: self; settings
+- _FunProgressions — class (line 51)
+  - Bases: IFunRandomController.IFunProgressions
+- _FunProgressions.isProgressionExecutor — method (line 53)
+  - Arguments: self; questID
+- _FunProgressions.getActiveProgression — method (line 56)
+  - Arguments: self
+- _FunProgressions.getProgressionTimer — method (line 59)
+  - Arguments: self
+- _FunProgressions.getSettings — method (line 62)
+  - Arguments: self
+- _FunProgressions.startProgressListening — method (line 65)
+  - Arguments: self
+- _FunProgressions.stopProgressListening — method (line 68)
+  - Arguments: self
+- _FunProgressions.updateSettings — method (line 71)
+  - Arguments: self; progressionSettings
+- _FunSubscription — class (line 75)
+  - Bases: IFunRandomController.IFunSubscription
+- _FunSubscription.resume — method (line 77)
+  - Arguments: self
+- _FunSubscription.suspend — method (line 80)
+  - Arguments: self
+- _FunSubscription.addListener — method (line 83)
+  - Arguments: self; eventType; handler; scope
+  - Defaults: Name(id='None', ctx=Load())
+- _FunSubscription.removeListener — method (line 86)
+  - Arguments: self; eventType; handler; scope
+  - Defaults: Name(id='None', ctx=Load())
+- _FunSubscription.handleEvent — method (line 89)
+  - Arguments: self; event; scope
+  - Defaults: Name(id='None', ctx=Load())
+- _FunSubscription.startCoreNotifications — method (line 92)
+  - Arguments: self
+- _FunSubModesHolder — class (line 96)
+  - Bases: IFunRandomController.IFunSubModesHolder
+- _FunSubModesHolder.getBattleSubMode — method (line 98)
+  - Arguments: self; arenaVisitor
+  - Defaults: Name(id='None', ctx=Load())
+- _FunSubModesHolder.getBattleSubModeID — method (line 101)
+  - Arguments: self; arenaVisitor
+  - Defaults: Name(id='None', ctx=Load())
+- _FunSubModesHolder.getDesiredSubMode — method (line 104)
+  - Arguments: self
+- _FunSubModesHolder.getDesiredSubModeID — method (line 107)
+  - Arguments: self
+- _FunSubModesHolder.getSubMode — method (line 110)
+  - Arguments: self; subModeID
+- _FunSubModesHolder.getSubModes — method (line 113)
+  - Arguments: self; subModesIDs; isOrdered
+  - Defaults: Name(id='None', ctx=Load()); Name(id='False', ctx=Load())
+- _FunSubModesHolder.getSubModesIDs — method (line 116)
+  - Arguments: self
+- _FunSubModesHolder.setDesiredSubModeID — method (line 119)
+  - Arguments: self; subModeID; trustedSource
+  - Defaults: Name(id='False', ctx=Load())
+- _FunSubModesHolder.startNotification — method (line 122)
+  - Arguments: self
+- _FunSubModesHolder.stopNotification — method (line 125)
+  - Arguments: self
+- _FunSubModesHolder.updateSettings — method (line 128)
+  - Arguments: self; prevSettings; newSettings
+- _FunSubModesInfo — class (line 132)
+  - Bases: IFunRandomController.IFunSubModesInfo
+- _FunSubModesInfo.isAvailable — method (line 134)
+  - Arguments: self
+- _FunSubModesInfo.isEntryPointAvailable — method (line 137)
+  - Arguments: self
+- _FunSubModesInfo.getEventEndDate — method (line 140)
+  - Arguments: self; now; subModesIDs
+  - Defaults: Name(id='None', ctx=Load()); Name(id='None', ctx=Load())
+- _FunSubModesInfo.getLeftTimeToPrimeTimesEnd — method (line 143)
+  - Arguments: self; now; subModes
+  - Defaults: Name(id='None', ctx=Load()); Name(id='None', ctx=Load())
+- _FunSubModesInfo.getPrimeTimesForDay — method (line 146)
+  - Arguments: self; selectedTime; groupIdentical
+  - Defaults: Name(id='False', ctx=Load())
+- _FunSubModesInfo.getSubModesStatus — method (line 149)
+  - Arguments: self; subModesIDs
+  - Defaults: Name(id='None', ctx=Load())
+- _FunSubModesInfo.getPerformanceAlertGroup — method (line 152)
+  - Arguments: self; subModesIDs
+  - Defaults: Name(id='None', ctx=Load())
+- FunRandomController — class (line 156)
+  - Bases: IFunRandomController
+- FunRandomController.__init__ — method (line 158)
+  - Arguments: self
+- FunRandomController.fini — method (line 167)
+  - Arguments: self
+- FunRandomController.hiddenVehicles — property (line 176)
+  - Arguments: self
+  - Decorators: Name(id='property', ctx=Load())
+- FunRandomController.notifications — property (line 180)
+  - Arguments: self
+  - Decorators: Name(id='property', ctx=Load())
+- FunRandomController.progressions — property (line 184)
+  - Arguments: self
+  - Decorators: Name(id='property', ctx=Load())
+- FunRandomController.subscription — property (line 188)
+  - Arguments: self
+  - Decorators: Name(id='property', ctx=Load())
+- FunRandomController.subModesHolder — property (line 192)
+  - Arguments: self
+  - Decorators: Name(id='property', ctx=Load())
+- FunRandomController.subModesInfo — property (line 196)
+  - Arguments: self
+  - Decorators: Name(id='property', ctx=Load())
+- FunRandomController.isEnabled — method (line 200)
+  - Arguments: self
+- FunRandomController.isFunRandomPrbActive — method (line 203)
+  - Arguments: self
+- FunRandomController.isOnlyFunRandomVehicle — method (line 206)
+  - Arguments: self; vehicle
+- FunRandomController.getConfigurationModel — method (line 209)
+  - Arguments: self
+- FunRandomController.getSettings — method (line 212)
+  - Arguments: self
+- FunRandomController.setDesiredSubModeID — method (line 215)
+  - Arguments: self; subModeID; trustedSource
+  - Defaults: Name(id='False', ctx=Load())
+- FunRandomController.setSubModesHolder — method (line 218)
+  - Arguments: self; subModesHolder
+- FunRandomController.selectFunRandomBattle — method (line 221)
+  - Arguments: self; desiredSubModeID; callback
+  - Defaults: Name(id='None', ctx=Load())
+
+## Imports and inheritance
+
+- fun_random_controller -> __future__ (IMPORTS, line 2)
+- fun_random_controller -> collections (IMPORTS, line 3)
+- fun_random_controller -> skeletons.gui.game_control (IMPORTS, line 4)
+- fun_random_controller._FunHiddenVehicles -> IFunRandomController.IFunHiddenVehicles (INHERITS, line 12)
+- fun_random_controller._FunNotifications -> IFunRandomController.IFunNotifications (INHERITS, line 24)
+- fun_random_controller._FunProgressions -> IFunRandomController.IFunProgressions (INHERITS, line 51)
+- fun_random_controller._FunSubscription -> IFunRandomController.IFunSubscription (INHERITS, line 75)
+- fun_random_controller._FunSubModesHolder -> IFunRandomController.IFunSubModesHolder (INHERITS, line 96)
+- fun_random_controller._FunSubModesInfo -> IFunRandomController.IFunSubModesInfo (INHERITS, line 132)
+- fun_random_controller.FunRandomController -> IFunRandomController (INHERITS, line 156)
+
+## Function and method calls
+
+- fun_random_controller -> namedtuple (line 5)
+- fun_random_controller -> namedtuple (line 6)
+- fun_random_controller -> namedtuple (line 7)
+- fun_random_controller -> _FunRandomProgressConfig (line 8)
+- fun_random_controller -> _FunRandomConfig (line 9)
+- fun_random_controller -> _FunRandomStatus (line 10)
+- FunRandomController.__init__ -> super().__init__ (line 159)
+- FunRandomController.__init__ -> super (line 159)
+- FunRandomController.__init__ -> _FunProgressions (line 160)
+- FunRandomController.__init__ -> _FunNotifications (line 161)
+- FunRandomController.__init__ -> _FunSubscription (line 162)
+- FunRandomController.__init__ -> _FunSubModesHolder (line 163)
+- FunRandomController.__init__ -> _FunSubModesInfo (line 164)
+- FunRandomController.__init__ -> _FunHiddenVehicles (line 165)
+- FunRandomController.fini -> self.__hiddenVehicles.fini (line 168)
+- FunRandomController.fini -> self.__subModesInfo.fini (line 169)
+- FunRandomController.fini -> self.__subModesHolder.fini (line 170)
+- FunRandomController.fini -> self.__progressions.fini (line 171)
+- FunRandomController.fini -> self.__subscription.fini (line 172)
+- FunRandomController.fini -> self.__notifications.fini (line 173)
+- FunRandomController.fini -> super().fini (line 174)
+- FunRandomController.fini -> super (line 174)
+
+## Attribute access
+
+- super().__init__ [LOAD] (line 159)
+- self.__progressions [STORE] (line 160)
+- self.__notifications [STORE] (line 161)
+- self.__subscription [STORE] (line 162)
+- self.__subModesHolder [STORE] (line 163)
+- self.__subModesInfo [STORE] (line 164)
+- self.__hiddenVehicles [STORE] (line 165)
+- self.__hiddenVehicles.fini [LOAD] (line 168)
+- self.__hiddenVehicles [LOAD] (line 168)
+- self.__subModesInfo.fini [LOAD] (line 169)
+- self.__subModesInfo [LOAD] (line 169)
+- self.__subModesHolder.fini [LOAD] (line 170)
+- self.__subModesHolder [LOAD] (line 170)
+- self.__progressions.fini [LOAD] (line 171)
+- self.__progressions [LOAD] (line 171)
+- self.__subscription.fini [LOAD] (line 172)
+- self.__subscription [LOAD] (line 172)
+- self.__notifications.fini [LOAD] (line 173)
+- self.__notifications [LOAD] (line 173)
+- super().fini [LOAD] (line 174)
+- self.__hiddenVehicles [LOAD] (line 178)
+- self.__notifications [LOAD] (line 182)
+- self.__progressions [LOAD] (line 186)
+- self.__subscription [LOAD] (line 190)
+- self.__subModesHolder [LOAD] (line 194)
+- self.__subModesInfo [LOAD] (line 198)
+- vehicle.tags [LOAD] (line 207)
+- self.__subModesHolder [STORE] (line 219)
+
+## Control flow and exception handling
+
+- RETURN in _FunNotifications.isNotificationsAllowed (line 27)
+- RETURN in _FunNotifications.isNotificationsEnabled (line 30)
+- RETURN in _FunProgressions.isProgressionExecutor (line 54)
+- RETURN in _FunProgressions.getActiveProgression (line 57)
+- RETURN in _FunProgressions.getProgressionTimer (line 60)
+- RETURN in _FunProgressions.getSettings (line 63)
+- RETURN in _FunSubModesHolder.getBattleSubMode (line 99)
+- RETURN in _FunSubModesHolder.getBattleSubModeID (line 102)
+- RETURN in _FunSubModesHolder.getDesiredSubMode (line 105)
+- RETURN in _FunSubModesHolder.getDesiredSubModeID (line 108)
+- RETURN in _FunSubModesHolder.getSubMode (line 111)
+- RETURN in _FunSubModesHolder.getSubModes (line 114)
+- RETURN in _FunSubModesHolder.getSubModesIDs (line 117)
+- RETURN in _FunSubModesInfo.isAvailable (line 135)
+- RETURN in _FunSubModesInfo.isEntryPointAvailable (line 138)
+- RETURN in _FunSubModesInfo.getEventEndDate (line 141)
+- RETURN in _FunSubModesInfo.getLeftTimeToPrimeTimesEnd (line 144)
+- RETURN in _FunSubModesInfo.getPrimeTimesForDay (line 147)
+- RETURN in _FunSubModesInfo.getSubModesStatus (line 150)
+- RETURN in _FunSubModesInfo.getPerformanceAlertGroup (line 153)
+- ATTRIBUTE_ASSIGNMENT in FunRandomController.__init__ (line 160)
+- ATTRIBUTE_ASSIGNMENT in FunRandomController.__init__ (line 161)
+- ATTRIBUTE_ASSIGNMENT in FunRandomController.__init__ (line 162)
+- ATTRIBUTE_ASSIGNMENT in FunRandomController.__init__ (line 163)
+- ATTRIBUTE_ASSIGNMENT in FunRandomController.__init__ (line 164)
+- ATTRIBUTE_ASSIGNMENT in FunRandomController.__init__ (line 165)
+- RETURN in FunRandomController.hiddenVehicles (line 178)
+- RETURN in FunRandomController.notifications (line 182)
+- RETURN in FunRandomController.progressions (line 186)
+- RETURN in FunRandomController.subscription (line 190)
+- RETURN in FunRandomController.subModesHolder (line 194)
+- RETURN in FunRandomController.subModesInfo (line 198)
+- RETURN in FunRandomController.isEnabled (line 201)
+- RETURN in FunRandomController.isFunRandomPrbActive (line 204)
+- RETURN in FunRandomController.isOnlyFunRandomVehicle (line 207)
+- RETURN in FunRandomController.getConfigurationModel (line 210)
+- RETURN in FunRandomController.getSettings (line 213)
+- ATTRIBUTE_ASSIGNMENT in FunRandomController.setSubModesHolder (line 219)
+
+## Name references
+
+- namedtuple in fun_random_controller (line 5)
+- namedtuple in fun_random_controller (line 6)
+- namedtuple in fun_random_controller (line 7)
+- _FunRandomProgressConfig in fun_random_controller (line 8)
+- False in fun_random_controller (line 8)
+- _FunRandomConfig in fun_random_controller (line 9)
+- False in fun_random_controller (line 9)
+- _FUN_PROGRESS_CONFIG_STUB in fun_random_controller (line 9)
+- _FunRandomStatus in fun_random_controller (line 10)
+- False in _FunNotifications.isNotificationsAllowed (line 27)
+- False in _FunNotifications.isNotificationsEnabled (line 30)
+- False in _FunProgressions.isProgressionExecutor (line 54)
+- None in _FunProgressions.getActiveProgression (line 57)
+- _FUN_PROGRESS_CONFIG_STUB in _FunProgressions.getSettings (line 63)
+- None in _FunSubModesHolder.getBattleSubMode (line 99)
+- None in _FunSubModesHolder.getDesiredSubMode (line 105)
+- None in _FunSubModesHolder.getSubMode (line 111)
+- False in _FunSubModesInfo.isAvailable (line 135)
+- False in _FunSubModesInfo.isEntryPointAvailable (line 138)
+- _FUN_STATUS_STUB in _FunSubModesInfo.getSubModesStatus (line 150)
+- super in FunRandomController.__init__ (line 159)
+- FunRandomController in FunRandomController.__init__ (line 159)
+- self in FunRandomController.__init__ (line 159)
+- self in FunRandomController.__init__ (line 160)
+- _FunProgressions in FunRandomController.__init__ (line 160)
+- self in FunRandomController.__init__ (line 161)
+- _FunNotifications in FunRandomController.__init__ (line 161)
+- self in FunRandomController.__init__ (line 162)
+- _FunSubscription in FunRandomController.__init__ (line 162)
+- self in FunRandomController.__init__ (line 163)
+- _FunSubModesHolder in FunRandomController.__init__ (line 163)
+- self in FunRandomController.__init__ (line 164)
+- _FunSubModesInfo in FunRandomController.__init__ (line 164)
+- self in FunRandomController.__init__ (line 165)
+- _FunHiddenVehicles in FunRandomController.__init__ (line 165)
+- self in FunRandomController.fini (line 168)
+- self in FunRandomController.fini (line 169)
+- self in FunRandomController.fini (line 170)
+- self in FunRandomController.fini (line 171)
+- self in FunRandomController.fini (line 172)
+- self in FunRandomController.fini (line 173)
+- super in FunRandomController.fini (line 174)
+- FunRandomController in FunRandomController.fini (line 174)
+- self in FunRandomController.fini (line 174)
+- self in FunRandomController.hiddenVehicles (line 178)
+- self in FunRandomController.notifications (line 182)
+- self in FunRandomController.progressions (line 186)
+- self in FunRandomController.subscription (line 190)
+- self in FunRandomController.subModesHolder (line 194)
+- self in FunRandomController.subModesInfo (line 198)
+- False in FunRandomController.isEnabled (line 201)
+- False in FunRandomController.isFunRandomPrbActive (line 204)
+- vehicle in FunRandomController.isOnlyFunRandomVehicle (line 207)
+- None in FunRandomController.getConfigurationModel (line 210)
+- _FUN_CONFIG_STUB in FunRandomController.getSettings (line 213)
+- self in FunRandomController.setSubModesHolder (line 219)
+- subModesHolder in FunRandomController.setSubModesHolder (line 219)

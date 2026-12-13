@@ -1,0 +1,612 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "55f6971139b3c75a5808e652d5956a9523824e2a", 
+  "attribute_accesses": [
+    {
+      "attribute": "PATTERN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "features.PATTERN", 
+      "line_number": 17, 
+      "scope": "FixFeatures"
+    }, 
+    {
+      "attribute": "match", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().match", 
+      "line_number": 20, 
+      "scope": "FixFeatures.match"
+    }, 
+    {
+      "attribute": "features_warned", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.features_warned", 
+      "line_number": 30, 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "attribute": "features", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.features", 
+      "line_number": 33, 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "attribute": "version", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "curr_feature.version", 
+      "line_number": 34, 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "attribute": "cannot_convert", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.cannot_convert", 
+      "line_number": 35, 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "attribute": "warning", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.warning", 
+      "line_number": 37, 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "attribute": "message_text", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "curr_feature.message_text", 
+      "line_number": 38, 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "attribute": "add", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.features_warned.add", 
+      "line_number": 39, 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "attribute": "features_warned", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.features_warned", 
+      "line_number": 39, 
+      "scope": "FixFeatures.transform"
+    }
+  ], 
+  "bytecode_size_bytes": 3199, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FixFeatures", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixFeatures", 
+      "target_name": "Features"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "FixFeatures", 
+      "target_name": "Feature"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixFeatures.match", 
+      "target_name": "super().match"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixFeatures.match", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "reason"
+      ], 
+      "line_number": 38, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixFeatures.transform", 
+      "target_name": "fail"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FixFeatures.transform", 
+      "target_name": "curr_feature.message_text"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixFeatures.transform", 
+      "target_name": "self.features_warned.add"
+    }
+  ], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 21, 
+      "scope": "FixFeatures.match"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 22, 
+      "scope": "FixFeatures.match", 
+      "targets": [
+        "Subscript(value=Name(id='to_ret', ctx=Load()), slice=Index(value=Str(s=u'node')), ctx=Del())"
+      ]
+    }, 
+    {
+      "exception_type": "Name(id='Exception', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 23, 
+      "scope": "FixFeatures.match", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "FixFeatures.match", 
+      "value_expression": "Name(id='to_ret', ctx=Load())"
+    }, 
+    {
+      "iterator": "Name(id='results', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 29, 
+      "scope": "FixFeatures.transform", 
+      "target": "Name(id='feature_name', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 30, 
+      "scope": "FixFeatures.transform", 
+      "test": "Compare(left=Name(id='feature_name', ctx=Load()), ops=[In()], comparators=[Attribute(value=Name(id='self', ctx=Load()), attr='features_warned', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 34, 
+      "scope": "FixFeatures.transform", 
+      "test": "Compare(left=Attribute(value=Name(id='curr_feature', ctx=Load()), attr='version', ctx=Load()), ops=[GtE()], comparators=[Str(s=u'3')])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_ciyj6h', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\06ea669f9f14_fix_features.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1958, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 3199, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:35:21 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:35:22 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "fix_features", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "set", 
+      "scope": "FixFeatures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "Features", 
+      "scope": "FixFeatures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "Feature", 
+      "scope": "FixFeatures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "name", 
+      "scope": "FixFeatures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "pattern", 
+      "scope": "FixFeatures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "version", 
+      "scope": "FixFeatures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "FEATURES", 
+      "scope": "FixFeatures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "features", 
+      "scope": "FixFeatures"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "super", 
+      "scope": "FixFeatures.match"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "FixFeatures", 
+      "scope": "FixFeatures.match"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "FixFeatures.match"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "node", 
+      "scope": "FixFeatures.match"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "to_ret", 
+      "scope": "FixFeatures.match"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "Exception", 
+      "scope": "FixFeatures.match"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "to_ret", 
+      "scope": "FixFeatures.match"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "results", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "feature_name", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "self", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "feature_name", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "curr_feature", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "self", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "self", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "fail", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "node", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "curr_feature", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "self", 
+      "scope": "FixFeatures.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "feature_name", 
+      "scope": "FixFeatures.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Feature"
+        }, 
+        {
+          "alias": "", 
+          "name": "Features"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_features", 
+      "target_name": ".feature_base"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_features", 
+      "target_name": "lib2to3"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_features.FixFeatures", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9e2dba04ce683452ef428cf39c076454555a0977", 
+  "size_bytes": 1958, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/libpasteurize/fixes/fix_features.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FEATURES|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "FEATURES", 
+      "qualified_name": "FEATURES", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s=u'memoryview'), Str(s=u\"power < 'memoryview' trailer < '(' any* ')' > any* >\"), Str(s=u'2.7')], ctx=Load()), Tuple(elts=[Str(s=u'numbers'), Str(s=u\"import_from< 'from' 'numbers' 'import' any* > |\\n           import_name< 'import' ('numbers' dotted_as_names< any* 'numbers' any* >) >\"), Str(s=u'2.6')], ctx=Load()), Tuple(elts=[Str(s=u'abc'), Str(s=u\"import_name< 'import' ('abc' dotted_as_names< any* 'abc' any* >) > |\\n           import_from< 'from' 'abc' 'import' any* >\"), Str(s=u'2.6')], ctx=Load()), Tuple(elts=[Str(s=u'io'), Str(s=u\"import_name< 'import' ('io' dotted_as_names< any* 'io' any* >) > |\\n           import_from< 'from' 'io' 'import' any* >\"), Str(s=u'2.6')], ctx=Load()), Tuple(elts=[Str(s=u'bin'), Str(s=u\"power< 'bin' trailer< '(' any* ')' > any* >\"), Str(s=u'2.6')], ctx=Load()), Tuple(elts=[Str(s=u'formatting'), Str(s=u\"power< any trailer< '.' 'format' > trailer< '(' any* ')' > >\"), Str(s=u'2.6')], ctx=Load()), Tuple(elts=[Str(s=u'nonlocal'), Str(s=u\"global_stmt< 'nonlocal' any* >\"), Str(s=u'3.0')], ctx=Load()), Tuple(elts=[Str(s=u'with_traceback'), Str(s=u\"trailer< '.' 'with_traceback' >\"), Str(s=u'3.0')], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "FixFeatures", 
+      "qualified_name": "FixFeatures", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures.run_order|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "run_order", 
+      "qualified_name": "FixFeatures.run_order", 
+      "value_expression": "Num(n=9)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures.features_warned|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "features_warned", 
+      "qualified_name": "FixFeatures.features_warned", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures.features|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "features", 
+      "qualified_name": "FixFeatures.features", 
+      "value_expression": "Call(func=Name(id='Features', ctx=Load()), args=[ListComp(elt=Call(func=Name(id='Feature', ctx=Load()), args=[Name(id='name', ctx=Load()), Name(id='pattern', ctx=Load()), Name(id='version', ctx=Load())], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Tuple(elts=[Name(id='name', ctx=Store()), Name(id='pattern', ctx=Store()), Name(id='version', ctx=Store())], ctx=Store()), iter=Name(id='FEATURES', ctx=Load()), ifs=[])])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "PATTERN", 
+      "qualified_name": "FixFeatures.PATTERN", 
+      "value_expression": "Attribute(value=Name(id='features', ctx=Load()), attr='PATTERN', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures.match|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "match", 
+      "qualified_name": "FixFeatures.match", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures.match.to_ret|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "to_ret", 
+      "qualified_name": "FixFeatures.match.to_ret", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='FixFeatures', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='match', ctx=Load()), args=[Name(id='node', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "transform", 
+      "qualified_name": "FixFeatures.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures.transform.curr_feature|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "curr_feature", 
+      "qualified_name": "FixFeatures.transform.curr_feature", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='self', ctx=Load()), attr='features', ctx=Load()), slice=Index(value=Name(id='feature_name', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures.transform.fail|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "fail", 
+      "qualified_name": "FixFeatures.transform.fail", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='cannot_convert', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixFeatures.transform.fail|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "fail", 
+      "qualified_name": "FixFeatures.transform.fail", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='warning', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

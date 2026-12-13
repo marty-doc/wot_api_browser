@@ -1,0 +1,262 @@
+{
+  "analyzed_source_sha1": "023fceb92bc12a831a58226bfb30a7f0f9cf1cf9", 
+  "attribute_accesses": [
+    {
+      "attribute": "parseIntCompactDescr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.parseIntCompactDescr", 
+      "line_number": 6, 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "attribute": "equipment", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ITEM_TYPES.equipment", 
+      "line_number": 7, 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.g_cache.equipments().get", 
+      "line_number": 8, 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "attribute": "equipments", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.g_cache.equipments", 
+      "line_number": 8, 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "attribute": "g_cache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.g_cache", 
+      "line_number": 8, 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "attribute": "equipmentType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "equipment.equipmentType", 
+      "line_number": 9, 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "attribute": "battleBoosters", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EQUIPMENT_TYPES.battleBoosters", 
+      "line_number": 9, 
+      "scope": "isBattleBooster"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isBattleBooster", 
+      "target_name": "vehicles.parseIntCompactDescr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isBattleBooster", 
+      "target_name": "vehicles.g_cache.equipments().get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "isBattleBooster", 
+      "target_name": "vehicles.g_cache.equipments"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "isBattleBooster", 
+      "test": "Compare(left=Name(id='itemTypeIdx', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='ITEM_TYPES', ctx=Load()), attr='equipment', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "isBattleBooster", 
+      "test": "BoolOp(op=And(), values=[Name(id='equipment', ctx=Load()), Compare(left=Attribute(value=Name(id='equipment', ctx=Load()), attr='equipmentType', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='EQUIPMENT_TYPES', ctx=Load()), attr='battleBoosters', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "isBattleBooster", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "isBattleBooster", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "validators", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "vehicles", 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "compDescr", 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "itemTypeIdx", 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "ITEM_TYPES", 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "vehicles", 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "eqID", 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "equipment", 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "equipment", 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "EQUIPMENT_TYPES", 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "True", 
+      "scope": "isBattleBooster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "False", 
+      "scope": "isBattleBooster"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "validators", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ITEM_TYPES"
+        }, 
+        {
+          "alias": "", 
+          "name": "EQUIPMENT_TYPES"
+        }, 
+        {
+          "alias": "", 
+          "name": "vehicles"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "validators", 
+      "target_name": "items"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "023fceb92bc12a831a58226bfb30a7f0f9cf1cf9", 
+  "size_bytes": 491, 
+  "source_path": "scripts/common/items/validators.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "compDescr"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isBattleBooster|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "isBattleBooster", 
+      "qualified_name": "isBattleBooster", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isBattleBooster.equipment|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "equipment", 
+      "qualified_name": "isBattleBooster.equipment", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Attribute(value=Name(id='vehicles', ctx=Load()), attr='g_cache', ctx=Load()), attr='equipments', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='get', ctx=Load()), args=[Name(id='eqID', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

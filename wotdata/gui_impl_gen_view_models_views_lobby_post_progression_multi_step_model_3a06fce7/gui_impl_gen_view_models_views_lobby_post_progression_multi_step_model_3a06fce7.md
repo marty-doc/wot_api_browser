@@ -1,0 +1,728 @@
+# gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model runtime API
+
+- Module: gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:51:32Z
+- Symbols: 52
+- Resources: 0
+
+## Runtime symbols
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 10, 
+  "attribute_names": [
+    "Array", 
+    "ModificationModel", 
+    "MultiStepModel", 
+    "StepModel"
+  ]
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 47, 
+  "attribute_names": [
+    "_abc_cache", 
+    "_abc_generic_negative_cache", 
+    "_abc_generic_negative_cache_version", 
+    "_abc_registry", 
+    "_gorg", 
+    "addArray", 
+    "addBool", 
+    "addMap", 
+    "addNumber", 
+    "addReal", 
+    "addResource", 
+    "addString", 
+    "addViewModel", 
+    "clear", 
+    "getValue", 
+    "invalidate", 
+    "remove", 
+    "removeValues", 
+    "reserve", 
+    "setArray", 
+    "setBool", 
+    "setMap", 
+    "setNumber", 
+    "setReal", 
+    "setResource", 
+    "setString", 
+    "setViewModel", 
+    "slots", 
+    "transaction"
+  ], 
+  "bases": [
+    "typing.Iterable"
+  ]
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addArray
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addBool
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addMap
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addNumber
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addReal
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addResource
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addString
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addViewModel
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.clear
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.getValue
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.invalidate
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.remove
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.removeValues
+
+- Kind: method
+- Signature: (self, indexes)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.reserve
+
+- Kind: method
+- Signature: (self, capacity)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setArray
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setBool
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setMap
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setNumber
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setReal
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setResource
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setString
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setViewModel
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.transaction
+
+- Kind: method
+- Signature: (*args, **kwds)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 9, 
+  "attribute_names": [
+    "_initialize", 
+    "getPriceType", 
+    "getRoleCategory", 
+    "price", 
+    "setRoleCategory"
+  ], 
+  "bases": [
+    "gui.impl.gen.view_models.views.lobby.post_progression.base_modification_model.BaseModificationModel"
+  ]
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel.getPriceType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel.getRoleCategory
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel.price
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel.setRoleCategory
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 14, 
+  "attribute_names": [
+    "_initialize", 
+    "getModifications", 
+    "getModificationsType", 
+    "getParentId", 
+    "getReceivedIdx", 
+    "getSelectedIdx", 
+    "setModifications", 
+    "setParentId", 
+    "setReceivedIdx", 
+    "setSelectedIdx"
+  ], 
+  "bases": [
+    "gui.impl.gen.view_models.views.lobby.post_progression.step_model.StepModel"
+  ]
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.getModifications
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.getModificationsType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.getParentId
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.getReceivedIdx
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.getSelectedIdx
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.setModifications
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.setParentId
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.setReceivedIdx
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.setSelectedIdx
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 13, 
+  "attribute_names": [
+    "_initialize", 
+    "getActionState", 
+    "getIsDisabled", 
+    "getRestrictionsType", 
+    "getStepState", 
+    "restrictions", 
+    "setActionState", 
+    "setIsDisabled", 
+    "setStepState"
+  ], 
+  "bases": [
+    "gui.impl.gen.view_models.views.lobby.post_progression.base_step_model.BaseStepModel"
+  ]
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.getActionState
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.getIsDisabled
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.getRestrictionsType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.getStepState
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.restrictions
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.setActionState
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.setIsDisabled
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel"
+}
+
+### gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.setStepState
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel"
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addArray (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addBool (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addMap (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addNumber (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addReal (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addResource (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addString (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.addViewModel (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.clear (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.getValue (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.invalidate (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.remove (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.removeValues (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.reserve (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setArray (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setBool (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setMap (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setNumber (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setReal (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setResource (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setString (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.setViewModel (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array.transaction (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.Array — INHERITS → typing.Iterable (Runtime class __bases__)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel._initialize (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel.getPriceType (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel.getRoleCategory (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel.setRoleCategory (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel — DECLARES_PROPERTY → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel.price (Runtime property descriptor)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.ModificationModel — INHERITS → gui.impl.gen.view_models.views.lobby.post_progression.base_modification_model.BaseModificationModel (Runtime class __bases__)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel._initialize (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.getModifications (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.getModificationsType (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.getParentId (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.getReceivedIdx (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.getSelectedIdx (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.setModifications (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.setParentId (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.setReceivedIdx (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel.setSelectedIdx (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.MultiStepModel — INHERITS → gui.impl.gen.view_models.views.lobby.post_progression.step_model.StepModel (Runtime class __bases__)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel._initialize (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.getActionState (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.getIsDisabled (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.getRestrictionsType (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.getStepState (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.setActionState (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.setIsDisabled (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel — DECLARES_METHOD → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.setStepState (Runtime class dictionary)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel — DECLARES_PROPERTY → gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel.restrictions (Runtime property descriptor)
+- gui.impl.gen.view_models.views.lobby.post_progression.multi_step_model.StepModel — INHERITS → gui.impl.gen.view_models.views.lobby.post_progression.base_step_model.BaseStepModel (Runtime class __bases__)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:51:32Z | runtime_introspection | Read-only REPL inventory: 52 symbols and 51 relationships.

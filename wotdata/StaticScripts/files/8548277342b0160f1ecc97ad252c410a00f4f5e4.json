@@ -1,0 +1,325 @@
+{
+  "analyzed_source_sha1": "4ad9427ad773cd95c8c4aae21aaa8bb13afcec1f", 
+  "attribute_accesses": [
+    {
+      "attribute": "_setupPlugins", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._setupPlugins", 
+      "line_number": 10, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "attribute": "BattleRoyaleVehicleMarkerPlugin", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "plugins.BattleRoyaleVehicleMarkerPlugin", 
+      "line_number": 11, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "attribute": "BRVehicleMarkerTargetPlugin", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "plugins.BRVehicleMarkerTargetPlugin", 
+      "line_number": 12, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "attribute": "isPlaying", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleReplay.g_replayCtrl.isPlaying", 
+      "line_number": 13, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "attribute": "g_replayCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleReplay.g_replayCtrl", 
+      "line_number": 13, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "attribute": "BRVehicleMarkerTargetPluginReplayPlaying", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "plugins.BRVehicleMarkerTargetPluginReplayPlaying", 
+      "line_number": 14, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "attribute": "isRecording", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleReplay.g_replayCtrl.isRecording", 
+      "line_number": 15, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "attribute": "g_replayCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleReplay.g_replayCtrl", 
+      "line_number": 15, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "attribute": "BRVehicleMarkerTargetPluginReplayRecording", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "plugins.BRVehicleMarkerTargetPluginReplayRecording", 
+      "line_number": 16, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleMarkersManager._setupPlugins", 
+      "target_name": "super()._setupPlugins"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleMarkersManager._setupPlugins", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins", 
+      "test": "Attribute(value=Attribute(value=Name(id='BattleReplay', ctx=Load()), attr='g_replayCtrl', ctx=Load()), attr='isPlaying', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins", 
+      "test": "Attribute(value=Attribute(value=Name(id='BattleReplay', ctx=Load()), attr='g_replayCtrl', ctx=Load()), attr='isRecording', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins", 
+      "value_expression": "Name(id='setup', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "manager", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "BattleRoyaleMarkersManager", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "arenaVisitor", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "setup", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "plugins", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "setup", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "plugins", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "BattleReplay", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "setup", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "plugins", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "BattleReplay", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "setup", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "plugins", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "setup", 
+      "scope": "BattleRoyaleMarkersManager._setupPlugins"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "manager", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "manager", 
+      "target_name": "BattleReplay"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "plugins"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "manager", 
+      "target_name": "battle_royale.gui.Scaleform.daapi.view.battle.markers2d"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MarkersManager"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "manager", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.markers2d.manager"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "manager.BattleRoyaleMarkersManager", 
+      "target_name": "MarkersManager"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4ad9427ad773cd95c8c4aae21aaa8bb13afcec1f", 
+  "size_bytes": 967, 
+  "source_path": "scripts/client/battle_royale/gui/Scaleform/daapi/view/battle/markers2d/manager.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='MarkersManager', ctx=Load())"
+      ], 
+      "bases": [
+        "MarkersManager"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleMarkersManager|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "BattleRoyaleMarkersManager", 
+      "qualified_name": "BattleRoyaleMarkersManager", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "arenaVisitor"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleMarkersManager._setupPlugins|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "_setupPlugins", 
+      "qualified_name": "BattleRoyaleMarkersManager._setupPlugins", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleMarkersManager._setupPlugins.setup|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "setup", 
+      "qualified_name": "BattleRoyaleMarkersManager._setupPlugins.setup", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='BattleRoyaleMarkersManager', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_setupPlugins', ctx=Load()), args=[Name(id='arenaVisitor', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

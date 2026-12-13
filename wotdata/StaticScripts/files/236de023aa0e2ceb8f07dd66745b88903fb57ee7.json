@@ -1,0 +1,461 @@
+{
+  "analyzed_source_sha1": "42387d7ef8dd4bbdc116101fc256657a3b4c6fa1", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "tutorial"
+    }, 
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 8, 
+      "scope": "tutorial"
+    }, 
+    {
+      "attribute": "bind", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "manager.bind", 
+      "line_number": 16, 
+      "scope": "Tutorial.create"
+    }, 
+    {
+      "attribute": "setModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "proxy.setModel", 
+      "line_number": 17, 
+      "scope": "Tutorial.create"
+    }, 
+    {
+      "attribute": "proxy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.proxy", 
+      "line_number": 17, 
+      "scope": "Tutorial.create"
+    }, 
+    {
+      "attribute": "getModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.proxy.getModel", 
+      "line_number": 21, 
+      "scope": "Tutorial.getModel"
+    }, 
+    {
+      "attribute": "proxy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.proxy", 
+      "line_number": 21, 
+      "scope": "Tutorial.getModel"
+    }, 
+    {
+      "attribute": "proxy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.proxy", 
+      "line_number": 24, 
+      "scope": "Tutorial.destroy"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.proxy.clear", 
+      "line_number": 25, 
+      "scope": "Tutorial.destroy"
+    }, 
+    {
+      "attribute": "proxy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.proxy", 
+      "line_number": 25, 
+      "scope": "Tutorial.destroy"
+    }, 
+    {
+      "attribute": "unbind", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.unbind", 
+      "line_number": 26, 
+      "scope": "Tutorial.destroy"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "tutorial", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Tutorial.create", 
+      "target_name": "Tutorial"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Tutorial.create", 
+      "target_name": "manager.bind"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Tutorial.create", 
+      "target_name": "proxy.setModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Tutorial.getModel", 
+      "target_name": "self.proxy.getModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Tutorial.destroy", 
+      "target_name": "self.proxy.clear"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Tutorial.destroy", 
+      "target_name": "self.unbind"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "tutorial", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "Tutorial.create", 
+      "value_expression": "Name(id='manager', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "Tutorial.getModel", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='proxy', ctx=Load()), attr='getModel', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "Tutorial.destroy", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='proxy', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "Tutorial.destroy", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "tutorial", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "tutorial"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "logging", 
+      "scope": "tutorial"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "__name__", 
+      "scope": "tutorial"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "Tutorial", 
+      "scope": "Tutorial.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "manager", 
+      "scope": "Tutorial.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "proxy", 
+      "scope": "Tutorial.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "proxy", 
+      "scope": "Tutorial.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "model", 
+      "scope": "Tutorial.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "manager", 
+      "scope": "Tutorial.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "Tutorial.getModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "Tutorial.destroy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "None", 
+      "scope": "Tutorial.destroy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "Tutorial.destroy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "Tutorial.destroy"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tutorial", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tutorial", 
+      "target_name": "logging"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tutorial", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PyObjectEntity"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tutorial", 
+      "target_name": ".py_object_binder"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tutorial", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "tutorial.Tutorial", 
+      "target_name": "PyObjectEntity"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "42387d7ef8dd4bbdc116101fc256657a3b4c6fa1", 
+  "size_bytes": 718, 
+  "source_path": "scripts/client/frameworks/wulf/tutorial.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='PyObjectEntity', ctx=Load())"
+      ], 
+      "bases": [
+        "PyObjectEntity"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Tutorial|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "Tutorial", 
+      "qualified_name": "Tutorial", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Tutorial.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "__slots__", 
+      "qualified_name": "Tutorial.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "proxy", 
+        "model"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Tutorial.create|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "create", 
+      "qualified_name": "Tutorial.create", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Tutorial.create.manager|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "manager", 
+      "qualified_name": "Tutorial.create.manager", 
+      "value_expression": "Call(func=Name(id='Tutorial', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Tutorial.getModel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "getModel", 
+      "qualified_name": "Tutorial.getModel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Tutorial.destroy|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "destroy", 
+      "qualified_name": "Tutorial.destroy", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "analyzed_source_sha1": "95207f9e9018745fb3aa06fb0561ef24cb75606b", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "ModuleInfoMeta.onCancelClick"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "ModuleInfoMeta.as_setModuleInfoS"
+    }, 
+    {
+      "attribute": "as_setModuleInfo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setModuleInfo", 
+      "line_number": 11, 
+      "scope": "ModuleInfoMeta.as_setModuleInfoS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "ModuleInfoMeta.as_setModuleInfoS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ModuleInfoMeta.onCancelClick", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ModuleInfoMeta.as_setModuleInfoS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ModuleInfoMeta.as_setModuleInfoS", 
+      "target_name": "self.flashObject.as_setModuleInfo"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "ModuleInfoMeta.as_setModuleInfoS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "ModuleInfoMeta.as_setModuleInfoS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setModuleInfo', ctx=Load()), args=[Name(id='moduleInfo', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ModuleInfoMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "ModuleInfoMeta.onCancelClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "ModuleInfoMeta.as_setModuleInfoS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "ModuleInfoMeta.as_setModuleInfoS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "moduleInfo", 
+      "scope": "ModuleInfoMeta.as_setModuleInfoS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AbstractWindowView"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ModuleInfoMeta", 
+      "target_name": "gui.Scaleform.framework.entities.abstract.AbstractWindowView"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ModuleInfoMeta.ModuleInfoMeta", 
+      "target_name": "AbstractWindowView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "95207f9e9018745fb3aa06fb0561ef24cb75606b", 
+  "size_bytes": 454, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/ModuleInfoMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AbstractWindowView', ctx=Load())"
+      ], 
+      "bases": [
+        "AbstractWindowView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ModuleInfoMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ModuleInfoMeta", 
+      "qualified_name": "ModuleInfoMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ModuleInfoMeta.onCancelClick|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "onCancelClick", 
+      "qualified_name": "ModuleInfoMeta.onCancelClick", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "moduleInfo"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ModuleInfoMeta.as_setModuleInfoS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_setModuleInfoS", 
+      "qualified_name": "ModuleInfoMeta.as_setModuleInfoS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

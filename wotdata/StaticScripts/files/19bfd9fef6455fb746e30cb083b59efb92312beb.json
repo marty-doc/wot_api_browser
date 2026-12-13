@@ -1,0 +1,308 @@
+{
+  "analyzed_source_sha1": "57cc3e9e9b2a1aa39c9611f7033a705fdf7c86d5", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "listener", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IPrbListener"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "listener", 
+      "target_name": "gui.prb_control.entities.base.listener"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "listener.ILegacyIntroListener", 
+      "target_name": "IPrbListener"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "listener.ILegacyListener", 
+      "target_name": "ILegacyIntroListener"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "57cc3e9e9b2a1aa39c9611f7033a705fdf7c86d5", 
+  "size_bytes": 1089, 
+  "source_path": "scripts/client/gui/prb_control/entities/base/legacy/listener.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IPrbListener', ctx=Load())"
+      ], 
+      "bases": [
+        "IPrbListener"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyIntroListener|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ILegacyIntroListener", 
+      "qualified_name": "ILegacyIntroListener", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "prebattles"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyIntroListener.onLegacyListReceived|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "onLegacyListReceived", 
+      "qualified_name": "ILegacyIntroListener.onLegacyListReceived", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "prebattleID", 
+        "iterator"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyIntroListener.onLegacyRosterReceived|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "onLegacyRosterReceived", 
+      "qualified_name": "ILegacyIntroListener.onLegacyRosterReceived", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ILegacyIntroListener', ctx=Load())"
+      ], 
+      "bases": [
+        "ILegacyIntroListener"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyListener|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "ILegacyListener", 
+      "qualified_name": "ILegacyListener", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity", 
+        "settingName", 
+        "settingValue"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyListener.onSettingUpdated|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "onSettingUpdated", 
+      "qualified_name": "ILegacyListener.onSettingUpdated", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity", 
+        "propertyName", 
+        "propertyValue"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyListener.onPropertyUpdated|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "onPropertyUpdated", 
+      "qualified_name": "ILegacyListener.onPropertyUpdated", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity", 
+        "team1State", 
+        "team2State"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyListener.onTeamStatesReceived|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "onTeamStatesReceived", 
+      "qualified_name": "ILegacyListener.onTeamStatesReceived", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity", 
+        "playerInfo"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyListener.onPlayerAdded|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "onPlayerAdded", 
+      "qualified_name": "ILegacyListener.onPlayerAdded", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity", 
+        "playerInfo"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyListener.onPlayerRemoved|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "onPlayerRemoved", 
+      "qualified_name": "ILegacyListener.onPlayerRemoved", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity", 
+        "rosters", 
+        "full"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyListener.onRostersChanged|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "onRostersChanged", 
+      "qualified_name": "ILegacyListener.onRostersChanged", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity", 
+        "team"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyListener.onPlayerTeamNumberChanged|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "onPlayerTeamNumberChanged", 
+      "qualified_name": "ILegacyListener.onPlayerTeamNumberChanged", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity", 
+        "actorInfo", 
+        "playerInfo"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyListener.onPlayerRosterChanged|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "onPlayerRosterChanged", 
+      "qualified_name": "ILegacyListener.onPlayerRosterChanged", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entity", 
+        "roster", 
+        "accountInfo"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILegacyListener.onPlayerStateChanged|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "onPlayerStateChanged", 
+      "qualified_name": "ILegacyListener.onPlayerStateChanged", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

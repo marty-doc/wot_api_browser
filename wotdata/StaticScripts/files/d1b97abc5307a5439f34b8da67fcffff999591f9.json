@@ -1,0 +1,664 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "935473c02717c4ed14a124f3dcb7312b90728982", 
+  "attribute_accesses": [
+    {
+      "attribute": "charmap_encode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.charmap_encode", 
+      "line_number": 7, 
+      "scope": "Codec.encode"
+    }, 
+    {
+      "attribute": "charmap_decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.charmap_decode", 
+      "line_number": 10, 
+      "scope": "Codec.decode"
+    }, 
+    {
+      "attribute": "charmap_encode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.charmap_encode", 
+      "line_number": 16, 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "attribute": "errors", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.errors", 
+      "line_number": 16, 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "attribute": "charmap_decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.charmap_decode", 
+      "line_number": 22, 
+      "scope": "IncrementalDecoder.decode"
+    }, 
+    {
+      "attribute": "errors", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.errors", 
+      "line_number": 22, 
+      "scope": "IncrementalDecoder.decode"
+    }, 
+    {
+      "attribute": "CodecInfo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.CodecInfo", 
+      "line_number": 34, 
+      "scope": "getregentry"
+    }, 
+    {
+      "attribute": "encode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Codec().encode", 
+      "line_number": 34, 
+      "scope": "getregentry"
+    }, 
+    {
+      "attribute": "decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Codec().decode", 
+      "line_number": 34, 
+      "scope": "getregentry"
+    }, 
+    {
+      "attribute": "charmap_build", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.charmap_build", 
+      "line_number": 38, 
+      "scope": "iso8859_2"
+    }
+  ], 
+  "bytecode_size_bytes": 2745, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "Codec.encode", 
+      "target_name": "codecs.charmap_encode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "Codec.decode", 
+      "target_name": "codecs.charmap_decode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "IncrementalEncoder.encode", 
+      "target_name": "codecs.charmap_encode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "IncrementalDecoder.decode", 
+      "target_name": "codecs.charmap_decode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "name", 
+        "encode", 
+        "decode", 
+        "incrementalencoder", 
+        "incrementaldecoder", 
+        "streamreader", 
+        "streamwriter"
+      ], 
+      "line_number": 34, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getregentry", 
+      "target_name": "codecs.CodecInfo"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getregentry", 
+      "target_name": "Codec"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getregentry", 
+      "target_name": "Codec"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "iso8859_2", 
+      "target_name": "codecs.charmap_build"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "Codec.encode", 
+      "value_expression": "Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='charmap_encode', ctx=Load()), args=[Name(id='input', ctx=Load()), Name(id='errors', ctx=Load()), Name(id='encoding_table', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "Codec.decode", 
+      "value_expression": "Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='charmap_decode', ctx=Load()), args=[Name(id='input', ctx=Load()), Name(id='errors', ctx=Load()), Name(id='decoding_table', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "IncrementalEncoder.encode", 
+      "value_expression": "Subscript(value=Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='charmap_encode', ctx=Load()), args=[Name(id='input', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='errors', ctx=Load()), Name(id='encoding_table', ctx=Load())], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=0)), ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "IncrementalDecoder.decode", 
+      "value_expression": "Subscript(value=Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='charmap_decode', ctx=Load()), args=[Name(id='input', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='errors', ctx=Load()), Name(id='decoding_table', ctx=Load())], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=0)), ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "getregentry", 
+      "value_expression": "Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='CodecInfo', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='iso8859-2')), keyword(arg='encode', value=Attribute(value=Call(func=Name(id='Codec', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='encode', ctx=Load())), keyword(arg='decode', value=Attribute(value=Call(func=Name(id='Codec', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='decode', ctx=Load())), keyword(arg='incrementalencoder', value=Name(id='IncrementalEncoder', ctx=Load())), keyword(arg='incrementaldecoder', value=Name(id='IncrementalDecoder', ctx=Load())), keyword(arg='streamreader', value=Name(id='StreamReader', ctx=Load())), keyword(arg='streamwriter', value=Name(id='StreamWriter', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_ealiew', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\d1b97abc5307_iso8859_2.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 2017, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2745, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:27:04 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:27:04 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "iso8859_2", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "codecs", 
+      "scope": "Codec.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "input", 
+      "scope": "Codec.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "errors", 
+      "scope": "Codec.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "encoding_table", 
+      "scope": "Codec.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "codecs", 
+      "scope": "Codec.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "input", 
+      "scope": "Codec.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "errors", 
+      "scope": "Codec.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "decoding_table", 
+      "scope": "Codec.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "codecs", 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "input", 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "encoding_table", 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "codecs", 
+      "scope": "IncrementalDecoder.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "input", 
+      "scope": "IncrementalDecoder.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "IncrementalDecoder.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "decoding_table", 
+      "scope": "IncrementalDecoder.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "codecs", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "Codec", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "Codec", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "IncrementalEncoder", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "IncrementalDecoder", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "StreamReader", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "StreamWriter", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "codecs", 
+      "scope": "iso8859_2"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "decoding_table", 
+      "scope": "iso8859_2"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "iso8859_2", 
+      "target_name": "codecs"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "iso8859_2.Codec", 
+      "target_name": "codecs.Codec"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "iso8859_2.IncrementalEncoder", 
+      "target_name": "codecs.IncrementalEncoder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 19, 
+      "relation_type": "INHERITS", 
+      "source_name": "iso8859_2.IncrementalDecoder", 
+      "target_name": "codecs.IncrementalDecoder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 25, 
+      "relation_type": "INHERITS", 
+      "source_name": "iso8859_2.StreamWriter", 
+      "target_name": "Codec"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 25, 
+      "relation_type": "INHERITS", 
+      "source_name": "iso8859_2.StreamWriter", 
+      "target_name": "codecs.StreamWriter"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 29, 
+      "relation_type": "INHERITS", 
+      "source_name": "iso8859_2.StreamReader", 
+      "target_name": "Codec"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 29, 
+      "relation_type": "INHERITS", 
+      "source_name": "iso8859_2.StreamReader", 
+      "target_name": "codecs.StreamReader"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "167009da0b5e753cdc5cd98e758c6e7786121716", 
+  "size_bytes": 2017, 
+  "source_path": "scripts/common/Lib/encodings/iso8859_2.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='Codec', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.Codec"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Codec|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "Codec", 
+      "qualified_name": "Codec", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "input", 
+        "errors"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='strict')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Codec.encode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "encode", 
+      "qualified_name": "Codec.encode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "input", 
+        "errors"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='strict')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Codec.decode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "decode", 
+      "qualified_name": "Codec.decode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='IncrementalEncoder', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.IncrementalEncoder"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalEncoder|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "IncrementalEncoder", 
+      "qualified_name": "IncrementalEncoder", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "input", 
+        "final"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalEncoder.encode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "encode", 
+      "qualified_name": "IncrementalEncoder.encode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='IncrementalDecoder', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.IncrementalDecoder"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalDecoder|class", 
+      "kind": "class", 
+      "line": 19, 
+      "name": "IncrementalDecoder", 
+      "qualified_name": "IncrementalDecoder", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "input", 
+        "final"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalDecoder.decode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "decode", 
+      "qualified_name": "IncrementalDecoder.decode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Codec', ctx=Load())", 
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='StreamWriter', ctx=Load())"
+      ], 
+      "bases": [
+        "Codec", 
+        "codecs.StreamWriter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamWriter|class", 
+      "kind": "class", 
+      "line": 25, 
+      "name": "StreamWriter", 
+      "qualified_name": "StreamWriter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Codec', ctx=Load())", 
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='StreamReader', ctx=Load())"
+      ], 
+      "bases": [
+        "Codec", 
+        "codecs.StreamReader"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamReader|class", 
+      "kind": "class", 
+      "line": 29, 
+      "name": "StreamReader", 
+      "qualified_name": "StreamReader", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getregentry|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "getregentry", 
+      "qualified_name": "getregentry", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "decoding_table|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "decoding_table", 
+      "qualified_name": "decoding_table", 
+      "value_expression": "Str(s=u'\\x00\\x01\\x02\\x03\\x04\\x05\\x06\\x07\\x08\\t\\n\\x0b\\x0c\\r\\x0e\\x0f\\x10\\x11\\x12\\x13\\x14\\x15\\x16\\x17\\x18\\x19\\x1a\\x1b\\x1c\\x1d\\x1e\\x1f !\"#$%&\\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\\x7f\\x80\\x81\\x82\\x83\\x84\\x85\\x86\\x87\\x88\\x89\\x8a\\x8b\\x8c\\x8d\\x8e\\x8f\\x90\\x91\\x92\\x93\\x94\\x95\\x96\\x97\\x98\\x99\\x9a\\x9b\\x9c\\x9d\\x9e\\x9f\\xa0\\u0104\\u02d8\\u0141\\xa4\\u013d\\u015a\\xa7\\xa8\\u0160\\u015e\\u0164\\u0179\\xad\\u017d\\u017b\\xb0\\u0105\\u02db\\u0142\\xb4\\u013e\\u015b\\u02c7\\xb8\\u0161\\u015f\\u0165\\u017a\\u02dd\\u017e\\u017c\\u0154\\xc1\\xc2\\u0102\\xc4\\u0139\\u0106\\xc7\\u010c\\xc9\\u0118\\xcb\\u011a\\xcd\\xce\\u010e\\u0110\\u0143\\u0147\\xd3\\xd4\\u0150\\xd6\\xd7\\u0158\\u016e\\xda\\u0170\\xdc\\xdd\\u0162\\xdf\\u0155\\xe1\\xe2\\u0103\\xe4\\u013a\\u0107\\xe7\\u010d\\xe9\\u0119\\xeb\\u011b\\xed\\xee\\u010f\\u0111\\u0144\\u0148\\xf3\\xf4\\u0151\\xf6\\xf7\\u0159\\u016f\\xfa\\u0171\\xfc\\xfd\\u0163\\u02d9')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "encoding_table|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "encoding_table", 
+      "qualified_name": "encoding_table", 
+      "value_expression": "Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='charmap_build', ctx=Load()), args=[Name(id='decoding_table', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

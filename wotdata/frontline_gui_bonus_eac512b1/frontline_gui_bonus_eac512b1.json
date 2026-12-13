@@ -1,0 +1,278 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "frontline.gui.bonus.FrontlineSkillBonus|INHERITS|gui.server_events.bonuses.IntegralBonus", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/frontline.gui.bonus", 
+      "source_name": "frontline.gui.bonus.FrontlineSkillBonus", 
+      "target_name": "gui.server_events.bonuses.IntegralBonus"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "frontline.gui.bonus.IntegralBonus|DECLARES_METHOD|frontline.gui.bonus.IntegralBonus.formatValue", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/frontline.gui.bonus", 
+      "source_name": "frontline.gui.bonus.IntegralBonus", 
+      "target_name": "frontline.gui.bonus.IntegralBonus.formatValue"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "frontline.gui.bonus.IntegralBonus|DECLARES_METHOD|frontline.gui.bonus.IntegralBonus.getCount", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/frontline.gui.bonus", 
+      "source_name": "frontline.gui.bonus.IntegralBonus", 
+      "target_name": "frontline.gui.bonus.IntegralBonus.getCount"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "frontline.gui.bonus.IntegralBonus|INHERITS|gui.server_events.bonuses.SimpleBonus", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/frontline.gui.bonus", 
+      "source_name": "frontline.gui.bonus.IntegralBonus", 
+      "target_name": "gui.server_events.bonuses.SimpleBonus"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "frontline.gui.bonus|IMPORTS|typing", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/frontline.gui.bonus", 
+      "source_name": "frontline.gui.bonus", 
+      "target_name": "typing"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "bd0384ecf235ee932bb48563fee883a21f303a0b", 
+      "source": {
+        "path": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 9 symbols and 5 relationships.", 
+      "timestamp_utc": "2026-12-12T22:40:36Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:40:36Z", 
+  "module": "frontline.gui.bonus", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 9 runtime symbols and 5 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 14, 
+        "attribute_names": [
+          "EPIC_SELECT_BONUS_NAME", 
+          "EPIC_SKILL_TOKEN_NAME", 
+          "FrontlineSkillBonus", 
+          "IntegralBonus", 
+          "absolute_import", 
+          "isBonusesEqual", 
+          "mergeSelectable", 
+          "typing"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frontline.gui.bonus", 
+      "kind": "module", 
+      "module": "frontline.gui.bonus", 
+      "name": "frontline.gui.bonus", 
+      "qualified_name": "frontline.gui.bonus", 
+      "representation": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "frontline.gui.bonus", 
+        "path": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frontline.gui.bonus.EPIC_SELECT_BONUS_NAME", 
+      "kind": "constant", 
+      "module": "frontline.gui.bonus", 
+      "name": "EPIC_SELECT_BONUS_NAME", 
+      "qualified_name": "frontline.gui.bonus.EPIC_SELECT_BONUS_NAME", 
+      "representation": "epicSelectToken", 
+      "signature": "", 
+      "source": {
+        "module": "frontline.gui.bonus", 
+        "path": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_collected": false, 
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frontline.gui.bonus.EPIC_SKILL_TOKEN_NAME", 
+      "kind": "redacted_sensitive", 
+      "module": "frontline.gui.bonus", 
+      "name": "EPIC_SKILL_TOKEN_NAME", 
+      "qualified_name": "frontline.gui.bonus.EPIC_SKILL_TOKEN_NAME", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "frontline.gui.bonus", 
+        "path": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 3, 
+        "attribute_names": [], 
+        "bases": [
+          "gui.server_events.bonuses.IntegralBonus"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frontline.gui.bonus.FrontlineSkillBonus", 
+      "kind": "class", 
+      "module": "frontline.gui.bonus", 
+      "name": "FrontlineSkillBonus", 
+      "qualified_name": "frontline.gui.bonus.FrontlineSkillBonus", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "frontline.gui.bonus", 
+        "path": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 4, 
+        "attribute_names": [
+          "formatValue", 
+          "getCount"
+        ], 
+        "bases": [
+          "gui.server_events.bonuses.SimpleBonus"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frontline.gui.bonus.IntegralBonus", 
+      "kind": "class", 
+      "module": "frontline.gui.bonus", 
+      "name": "IntegralBonus", 
+      "qualified_name": "frontline.gui.bonus.IntegralBonus", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "frontline.gui.bonus", 
+        "path": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "frontline.gui.bonus.IntegralBonus"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frontline.gui.bonus.IntegralBonus.formatValue", 
+      "kind": "method", 
+      "module": "frontline.gui.bonus", 
+      "name": "formatValue", 
+      "qualified_name": "frontline.gui.bonus.IntegralBonus.formatValue", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "frontline.gui.bonus", 
+        "path": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "frontline.gui.bonus.IntegralBonus"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frontline.gui.bonus.IntegralBonus.getCount", 
+      "kind": "method", 
+      "module": "frontline.gui.bonus", 
+      "name": "getCount", 
+      "qualified_name": "frontline.gui.bonus.IntegralBonus.getCount", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "frontline.gui.bonus", 
+        "path": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frontline.gui.bonus.isBonusesEqual", 
+      "kind": "function", 
+      "module": "frontline.gui.bonus", 
+      "name": "isBonusesEqual", 
+      "qualified_name": "frontline.gui.bonus.isBonusesEqual", 
+      "representation": "", 
+      "signature": "(lhv, rhv)", 
+      "source": {
+        "module": "frontline.gui.bonus", 
+        "path": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frontline.gui.bonus.mergeSelectable", 
+      "kind": "function", 
+      "module": "frontline.gui.bonus", 
+      "name": "mergeSelectable", 
+      "qualified_name": "frontline.gui.bonus.mergeSelectable", 
+      "representation": "", 
+      "signature": "(frontlineLevel, startLvl, endLvl, bonuses, bonusesByLvl)", 
+      "source": {
+        "module": "frontline.gui.bonus", 
+        "path": "frontline/scripts/client/frontline/gui/bonus.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "frontline.gui.bonus runtime API", 
+  "unknowns": []
+}

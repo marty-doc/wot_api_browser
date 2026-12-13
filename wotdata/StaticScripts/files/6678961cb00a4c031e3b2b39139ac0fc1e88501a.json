@@ -1,0 +1,83 @@
+{
+  "analyzed_source_sha1": "d35ae763a7c926966f1a153fafe2205150d04dbb", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "errors", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SoftException"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "errors", 
+      "target_name": "soft_exception"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "errors.ParseError", 
+      "target_name": "SoftException"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "errors.ValidationError", 
+      "target_name": "SoftException"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d35ae763a7c926966f1a153fafe2205150d04dbb", 
+  "size_bytes": 196, 
+  "source_path": "scripts/client/gui/wgnc/errors.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SoftException', ctx=Load())"
+      ], 
+      "bases": [
+        "SoftException"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ParseError|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ParseError", 
+      "qualified_name": "ParseError", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='SoftException', ctx=Load())"
+      ], 
+      "bases": [
+        "SoftException"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ValidationError|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "ValidationError", 
+      "qualified_name": "ValidationError", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "analyzed_source_sha1": "58938b6d2e341b58661b9f30f96513835bd95e44", 
+  "attribute_accesses": [
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_hintsLayout.get", 
+      "line_number": 10, 
+      "scope": "getLayout"
+    }, 
+    {
+      "attribute": "tutorial", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "text_styles.tutorial", 
+      "line_number": 16, 
+      "scope": "_convertHints"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "hint.get", 
+      "line_number": 16, 
+      "scope": "_convertHints"
+    }, 
+    {
+      "attribute": "getRoot", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "resource_helper.getRoot", 
+      "line_number": 21, 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "attribute": "getIterator", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "resource_helper.getIterator", 
+      "line_number": 22, 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "attribute": "readItem", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "resource_helper.readItem", 
+      "line_number": 23, 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.name", 
+      "line_number": 24, 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.value", 
+      "line_number": 25, 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.value", 
+      "line_number": 27, 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.name", 
+      "line_number": 28, 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.name", 
+      "line_number": 29, 
+      "scope": "_readHintsLayouts"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getLayout", 
+      "target_name": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getLayout", 
+      "target_name": "_hintsLayout.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "_convertHints", 
+      "target_name": "setattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_convertHints", 
+      "target_name": "text_styles.tutorial"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_convertHints", 
+      "target_name": "hint.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_readHintsLayouts", 
+      "target_name": "resource_helper.getRoot"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_readHintsLayouts", 
+      "target_name": "resource_helper.getIterator"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "name"
+      ], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_readHintsLayouts", 
+      "target_name": "resource_helper.readItem"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_readHintsLayouts", 
+      "target_name": "_convertHints"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "GLOBAL", 
+      "line": 7, 
+      "names": [
+        "_hintsLayout"
+      ], 
+      "scope": "getLayout"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "getLayout", 
+      "test": "Compare(left=Name(id='_hintsLayout', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "getLayout", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_hintsLayout', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='layoutName', ctx=Load()), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "_convertHints", 
+      "value_expression": "ListComp(elt=Call(func=Name(id='setattr', ctx=Load()), args=[Name(id='hint', ctx=Load()), Str(s='hintText'), Call(func=Attribute(value=Name(id='text_styles', ctx=Load()), attr='tutorial', ctx=Load()), args=[Call(func=Attribute(value=Name(id='hint', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='hintText'), Str(s='')], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Name(id='hint', ctx=Store()), iter=Name(id='hintsList', ctx=Load()), ifs=[])])"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='resource_helper', ctx=Load()), attr='getIterator', ctx=Load()), args=[Name(id='ctx', ctx=Load()), Name(id='section', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 22, 
+      "scope": "_readHintsLayouts", 
+      "target": "Tuple(elts=[Name(id='ctx_', ctx=Store()), Name(id='subSection', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "_readHintsLayouts", 
+      "test": "Compare(left=Attribute(value=Name(id='item', ctx=Load()), attr='name', ctx=Load()), ops=[Eq()], comparators=[Str(s='hints')])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "_readHintsLayouts", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "hints_layout", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "_hintsLayout", 
+      "scope": "getLayout"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "None", 
+      "scope": "getLayout"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "_readHintsLayouts", 
+      "scope": "getLayout"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "_hintsLayout", 
+      "scope": "getLayout"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "layoutName", 
+      "scope": "getLayout"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "getLayout"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "setattr", 
+      "scope": "_convertHints"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "hint", 
+      "scope": "_convertHints"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "text_styles", 
+      "scope": "_convertHints"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "hint", 
+      "scope": "_convertHints"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "hintsList", 
+      "scope": "_convertHints"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "resource_helper", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "_HINTS_LAYOUT_FILE_PATH", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "resource_helper", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "ctx", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "section", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "resource_helper", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "ctx_", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "subSection", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "item", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "_convertHints", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "item", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "item", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "value", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "item", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "result", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "item", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "value", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "result", 
+      "scope": "_readHintsLayouts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "None", 
+      "scope": "hints_layout"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hints_layout", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hints_layout", 
+      "target_name": "resource_helper"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "text_styles"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hints_layout", 
+      "target_name": "gui.shared.formatters"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "58938b6d2e341b58661b9f30f96513835bd95e44", 
+  "size_bytes": 1062, 
+  "source_path": "scripts/client/gui/doc_loaders/hints_layout.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "layoutName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getLayout|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "getLayout", 
+      "qualified_name": "getLayout", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getLayout._hintsLayout|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_hintsLayout", 
+      "qualified_name": "getLayout._hintsLayout", 
+      "value_expression": "Call(func=Name(id='_readHintsLayouts', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_HINTS_LAYOUT_FILE_PATH|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "_HINTS_LAYOUT_FILE_PATH", 
+      "qualified_name": "_HINTS_LAYOUT_FILE_PATH", 
+      "value_expression": "Str(s='gui/hints_layout.xml')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "hintsList"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_convertHints|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "_convertHints", 
+      "qualified_name": "_convertHints", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readHintsLayouts|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "_readHintsLayouts", 
+      "qualified_name": "_readHintsLayouts", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readHintsLayouts.result|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "result", 
+      "qualified_name": "_readHintsLayouts.result", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readHintsLayouts.item|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "item", 
+      "qualified_name": "_readHintsLayouts.item", 
+      "value_expression": "Call(func=Attribute(value=Name(id='resource_helper', ctx=Load()), attr='readItem', ctx=Load()), args=[Name(id='ctx_', ctx=Load()), Name(id='subSection', ctx=Load())], keywords=[keyword(arg='name', value=Str(s='layout'))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readHintsLayouts.value|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "value", 
+      "qualified_name": "_readHintsLayouts.value", 
+      "value_expression": "Call(func=Name(id='_convertHints', ctx=Load()), args=[Attribute(value=Name(id='item', ctx=Load()), attr='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_readHintsLayouts.value|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "value", 
+      "qualified_name": "_readHintsLayouts.value", 
+      "value_expression": "Attribute(value=Name(id='item', ctx=Load()), attr='value', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_hintsLayout|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "_hintsLayout", 
+      "qualified_name": "_hintsLayout", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

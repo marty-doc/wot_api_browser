@@ -1,0 +1,147 @@
+{
+  "analyzed_source_sha1": "eed3207ad77ccd7ac82028f6717b2bde1a69900f", 
+  "attribute_accesses": [
+    {
+      "attribute": "SinglePrice", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.dialogs.widgets.SinglePrice", 
+      "line_number": 8, 
+      "scope": "SinglePriceWidget"
+    }, 
+    {
+      "attribute": "widgets", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.dialogs.widgets", 
+      "line_number": 8, 
+      "scope": "SinglePriceWidget"
+    }, 
+    {
+      "attribute": "dialogs", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.dialogs", 
+      "line_number": 8, 
+      "scope": "SinglePriceWidget"
+    }, 
+    {
+      "attribute": "views", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views", 
+      "line_number": 8, 
+      "scope": "SinglePriceWidget"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "single_price", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "R", 
+      "scope": "SinglePriceWidget"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "single_price", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SinglePrice"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "single_price", 
+      "target_name": "gui.impl.dialogs.sub_views.common.single_price"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "single_price", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "single_price.SinglePriceWidget", 
+      "target_name": "SinglePrice"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "eed3207ad77ccd7ac82028f6717b2bde1a69900f", 
+  "size_bytes": 341, 
+  "source_path": "scripts/client/gui/impl/dialogs/widgets/single_price.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SinglePrice', ctx=Load())"
+      ], 
+      "bases": [
+        "SinglePrice"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SinglePriceWidget|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "SinglePriceWidget", 
+      "qualified_name": "SinglePriceWidget", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SinglePriceWidget.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "SinglePriceWidget.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SinglePriceWidget.LAYOUT_DYN_ACCESSOR|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "LAYOUT_DYN_ACCESSOR", 
+      "qualified_name": "SinglePriceWidget.LAYOUT_DYN_ACCESSOR", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='views', ctx=Load()), attr='dialogs', ctx=Load()), attr='widgets', ctx=Load()), attr='SinglePrice', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

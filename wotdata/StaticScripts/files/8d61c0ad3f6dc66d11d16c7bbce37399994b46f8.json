@@ -1,0 +1,898 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "af4eb7e2aebe53c7d63c2924c75620d1d54d109b", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 7, 
+      "scope": "base"
+    }, 
+    {
+      "attribute": "debug", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.debug", 
+      "line_number": 11, 
+      "scope": "_defaultLogger"
+    }, 
+    {
+      "attribute": "getCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().festivities.getCache", 
+      "line_number": 25, 
+      "scope": "BaseFestivityRequester._requestCache"
+    }, 
+    {
+      "attribute": "festivities", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().festivities", 
+      "line_number": 25, 
+      "scope": "BaseFestivityRequester._requestCache"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 25, 
+      "scope": "BaseFestivityRequester._requestCache"
+    }, 
+    {
+      "attribute": "_response", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._response", 
+      "line_number": 25, 
+      "scope": "BaseFestivityRequester._requestCache"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "data.get", 
+      "line_number": 28, 
+      "scope": "BaseFestivityRequester._preprocessValidData"
+    }, 
+    {
+      "attribute": "dataKey", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.dataKey", 
+      "line_number": 28, 
+      "scope": "BaseFestivityRequester._preprocessValidData"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 35, 
+      "scope": "BaseFestivityProcessor.__init__"
+    }, 
+    {
+      "attribute": "__commandProxy", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__commandProxy", 
+      "line_number": 36, 
+      "scope": "BaseFestivityProcessor.__init__"
+    }, 
+    {
+      "attribute": "__commandProxy", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__commandProxy", 
+      "line_number": 40, 
+      "scope": "BaseFestivityProcessor.setCommandProxy"
+    }, 
+    {
+      "attribute": "__commandProxy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__commandProxy", 
+      "line_number": 43, 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "attribute": "perform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__commandProxy.perform", 
+      "line_number": 45, 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "attribute": "__commandProxy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__commandProxy", 
+      "line_number": 45, 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "attribute": "info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.info", 
+      "line_number": 47, 
+      "scope": "BaseFestivityProcessor._perform"
+    }
+  ], 
+  "bytecode_size_bytes": 2875, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "base", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_defaultLogger", 
+      "target_name": "pformat"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_defaultLogger", 
+      "target_name": "_logger.debug"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "_getProxy", 
+      "target_name": "callback"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseFestivityRequester._requestCache", 
+      "target_name": "BigWorld.player().festivities.getCache"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseFestivityRequester._requestCache", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseFestivityRequester._requestCache", 
+      "target_name": "self._response"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseFestivityRequester._preprocessValidData", 
+      "target_name": "data.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseFestivityRequester._preprocessValidData", 
+      "target_name": "dict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseFestivityProcessor.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseFestivityProcessor.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 44, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseFestivityProcessor._perform", 
+      "target_name": "_getProxy"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 45, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseFestivityProcessor._perform", 
+      "target_name": "self.__commandProxy.perform"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseFestivityProcessor._perform", 
+      "target_name": "_logger.info"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "_getProxy", 
+      "test": "Compare(left=Name(id='callback', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "_getProxy", 
+      "value_expression": "Lambda(args=arguments(args=[Name(id='requestID', ctx=Param()), Name(id='resultID', ctx=Param()), Name(id='errorStr', ctx=Param()), Name(id='ext', ctx=Param())], vararg=None, kwarg=None, defaults=[Dict(keys=[], values=[])]), body=Call(func=Name(id='callback', ctx=Load()), args=[Name(id='resultID', ctx=Load()), Name(id='errorStr', ctx=Load()), Name(id='ext', ctx=Load())], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "_getProxy", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "BaseFestivityRequester._preprocessValidData", 
+      "value_expression": "Call(func=Name(id='dict', ctx=Load()), args=[Name(id='festivityData', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 36, 
+      "scope": "BaseFestivityProcessor.__init__", 
+      "target": "self.__commandProxy", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "BaseFestivityProcessor.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 40, 
+      "scope": "BaseFestivityProcessor.setCommandProxy", 
+      "target": "self.__commandProxy", 
+      "value_expression": "Name(id='account', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 43, 
+      "scope": "BaseFestivityProcessor._perform", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='__commandProxy', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 48, 
+      "scope": "BaseFestivityProcessor._perform", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_2zyc39', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\8d61c0ad3f6d_base.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1617, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2875, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:10:17 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:10:17 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "base", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "logging", 
+      "scope": "base"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "__name__", 
+      "scope": "base"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "pformat", 
+      "scope": "_defaultLogger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "args", 
+      "scope": "_defaultLogger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "_logger", 
+      "scope": "_defaultLogger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "msg", 
+      "scope": "_defaultLogger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "callback", 
+      "scope": "_getProxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "_getProxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "callback", 
+      "scope": "_getProxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "resultID", 
+      "scope": "_getProxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "errorStr", 
+      "scope": "_getProxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ext", 
+      "scope": "_getProxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "None", 
+      "scope": "BaseFestivityRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "BigWorld", 
+      "scope": "BaseFestivityRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "BaseFestivityRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "resID", 
+      "scope": "BaseFestivityRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "value", 
+      "scope": "BaseFestivityRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "callback", 
+      "scope": "BaseFestivityRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "data", 
+      "scope": "BaseFestivityRequester._preprocessValidData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "BaseFestivityRequester._preprocessValidData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "dict", 
+      "scope": "BaseFestivityRequester._preprocessValidData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "festivityData", 
+      "scope": "BaseFestivityRequester._preprocessValidData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "super", 
+      "scope": "BaseFestivityProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "BaseFestivityProcessor", 
+      "scope": "BaseFestivityProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "self", 
+      "scope": "BaseFestivityProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "self", 
+      "scope": "BaseFestivityProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "None", 
+      "scope": "BaseFestivityProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "self", 
+      "scope": "BaseFestivityProcessor.setCommandProxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "account", 
+      "scope": "BaseFestivityProcessor.setCommandProxy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "self", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "None", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "argsList", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "callback", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "_getProxy", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "callback", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "_defaultLogger", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "self", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "command", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "cmdArgs", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "_logger", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "command", 
+      "scope": "BaseFestivityProcessor._perform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "argsList", 
+      "scope": "BaseFestivityProcessor._perform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "pformat"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "pprint"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AbstractSyncDataRequester"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "gui.shared.utils.requesters.abstract"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 21, 
+      "relation_type": "INHERITS", 
+      "source_name": "base.BaseFestivityRequester", 
+      "target_name": "AbstractSyncDataRequester"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 32, 
+      "relation_type": "INHERITS", 
+      "source_name": "base.BaseFestivityProcessor", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4fdbac5941c921024d74f8e319458252d1a67c9b", 
+  "size_bytes": 1617, 
+  "source_path": "scripts/client/festivity/base.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_defaultLogger|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "_defaultLogger", 
+      "qualified_name": "_defaultLogger", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_defaultLogger.msg|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "msg", 
+      "qualified_name": "_defaultLogger.msg", 
+      "value_expression": "Call(func=Name(id='pformat', ctx=Load()), args=[Name(id='args', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_getProxy|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "_getProxy", 
+      "qualified_name": "_getProxy", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='AbstractSyncDataRequester', ctx=Load())"
+      ], 
+      "bases": [
+        "AbstractSyncDataRequester"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseFestivityRequester|class", 
+      "kind": "class", 
+      "line": 21, 
+      "name": "BaseFestivityRequester", 
+      "qualified_name": "BaseFestivityRequester", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseFestivityRequester.dataKey|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "dataKey", 
+      "qualified_name": "BaseFestivityRequester.dataKey", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseFestivityRequester._requestCache|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "_requestCache", 
+      "qualified_name": "BaseFestivityRequester._requestCache", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseFestivityRequester._preprocessValidData|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "_preprocessValidData", 
+      "qualified_name": "BaseFestivityRequester._preprocessValidData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseFestivityRequester._preprocessValidData.festivityData|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "festivityData", 
+      "qualified_name": "BaseFestivityRequester._preprocessValidData.festivityData", 
+      "value_expression": "Call(func=Attribute(value=Name(id='data', ctx=Load()), attr='get', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='dataKey', ctx=Load()), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseFestivityProcessor|class", 
+      "kind": "class", 
+      "line": 32, 
+      "name": "BaseFestivityProcessor", 
+      "qualified_name": "BaseFestivityProcessor", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseFestivityProcessor.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "__init__", 
+      "qualified_name": "BaseFestivityProcessor.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "account"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseFestivityProcessor.setCommandProxy|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "setCommandProxy", 
+      "qualified_name": "BaseFestivityProcessor.setCommandProxy", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "command", 
+        "argsList", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseFestivityProcessor._perform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 42, 
+      "name": "_perform", 
+      "qualified_name": "BaseFestivityProcessor._perform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseFestivityProcessor._perform.cmdArgs|assignment", 
+      "kind": "assignment", 
+      "line": 44, 
+      "name": "cmdArgs", 
+      "qualified_name": "BaseFestivityProcessor._perform.cmdArgs", 
+      "value_expression": "BinOp(left=Name(id='argsList', ctx=Load()), op=Add(), right=Tuple(elts=[IfExp(test=Name(id='callback', ctx=Load()), body=Call(func=Name(id='_getProxy', ctx=Load()), args=[Name(id='callback', ctx=Load())], keywords=[], starargs=None, kwargs=None), orelse=Name(id='_defaultLogger', ctx=Load()))], ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

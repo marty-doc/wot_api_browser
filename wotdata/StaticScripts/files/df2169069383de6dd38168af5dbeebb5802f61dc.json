@@ -1,0 +1,330 @@
+{
+  "analyzed_source_sha1": "cb9ccaad64852d0cc976f6aeb14160143de5c7c3", 
+  "attribute_accesses": [
+    {
+      "attribute": "version_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.version_info", 
+      "line_number": 6, 
+      "scope": "basestring"
+    }, 
+    {
+      "attribute": "__subclasscheck__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__subclasscheck__", 
+      "line_number": 14, 
+      "scope": "BaseBaseString.__subclasscheck__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseBaseString.__instancecheck__", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseBaseString.__subclasscheck__", 
+      "target_name": "super().__subclasscheck__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseBaseString.__subclasscheck__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseBaseString.__subclasscheck__", 
+      "target_name": "issubclass"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "basestring", 
+      "test": "Name(id='PY2', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "BaseBaseString.__instancecheck__", 
+      "value_expression": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='instance', ctx=Load()), Tuple(elts=[Name(id='bytes', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "BaseBaseString.__subclasscheck__", 
+      "value_expression": "BoolOp(op=Or(), values=[Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='BaseBaseString', ctx=Load()), Name(id='cls', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='__subclasscheck__', ctx=Load()), args=[Name(id='subclass', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='issubclass', ctx=Load()), args=[Name(id='subclass', ctx=Load()), Tuple(elts=[Name(id='bytes', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "basestring", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "PY2", 
+      "scope": "basestring"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "unicode", 
+      "scope": "basestring"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "sys", 
+      "scope": "basestring"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "isinstance", 
+      "scope": "BaseBaseString.__instancecheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "instance", 
+      "scope": "BaseBaseString.__instancecheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "bytes", 
+      "scope": "BaseBaseString.__instancecheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "str", 
+      "scope": "BaseBaseString.__instancecheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "super", 
+      "scope": "BaseBaseString.__subclasscheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "BaseBaseString", 
+      "scope": "BaseBaseString.__subclasscheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "cls", 
+      "scope": "BaseBaseString.__subclasscheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "subclass", 
+      "scope": "BaseBaseString.__subclasscheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "issubclass", 
+      "scope": "BaseBaseString.__subclasscheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "subclass", 
+      "scope": "BaseBaseString.__subclasscheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "bytes", 
+      "scope": "BaseBaseString.__subclasscheck__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "str", 
+      "scope": "BaseBaseString.__subclasscheck__"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "basestring", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "with_metaclass"
+        }, 
+        {
+          "alias": "", 
+          "name": "PY2"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "basestring", 
+      "target_name": "past.utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "basestring.BaseBaseString", 
+      "target_name": "type"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 17, 
+      "relation_type": "INHERITS", 
+      "source_name": "basestring.basestring", 
+      "target_name": "with_metaclass()"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "cb9ccaad64852d0cc976f6aeb14160143de5c7c3", 
+  "size_bytes": 576, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/past/types/basestring.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "str|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "str", 
+      "qualified_name": "str", 
+      "value_expression": "Name(id='unicode', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ver|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "ver", 
+      "qualified_name": "ver", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='sys', ctx=Load()), attr='version_info', ctx=Load()), slice=Slice(lower=None, upper=Num(n=2), step=None), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='type', ctx=Load())"
+      ], 
+      "bases": [
+        "type"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseBaseString|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "BaseBaseString", 
+      "qualified_name": "BaseBaseString", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "instance"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseBaseString.__instancecheck__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__instancecheck__", 
+      "qualified_name": "BaseBaseString.__instancecheck__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "subclass"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseBaseString.__subclasscheck__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "__subclasscheck__", 
+      "qualified_name": "BaseBaseString.__subclasscheck__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Call(func=Name(id='with_metaclass', ctx=Load()), args=[Name(id='BaseBaseString', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "bases": [
+        "with_metaclass()"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "basestring|class", 
+      "kind": "class", 
+      "line": 17, 
+      "name": "basestring", 
+      "qualified_name": "basestring", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='basestring')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

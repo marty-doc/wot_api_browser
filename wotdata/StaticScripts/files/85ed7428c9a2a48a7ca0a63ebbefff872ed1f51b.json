@@ -1,0 +1,2355 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "c9f1e7b5b6c54d5176eb2115120303a3499ca04d", 
+  "attribute_accesses": [
+    {
+      "attribute": "register", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Complex.register", 
+      "line_number": 104, 
+      "scope": "numbers"
+    }, 
+    {
+      "attribute": "register", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Real.register", 
+      "line_number": 162, 
+      "scope": "numbers"
+    }, 
+    {
+      "attribute": "numerator", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.numerator", 
+      "line_number": 176, 
+      "scope": "Rational.__float__"
+    }, 
+    {
+      "attribute": "denominator", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.denominator", 
+      "line_number": 176, 
+      "scope": "Rational.__float__"
+    }, 
+    {
+      "attribute": "register", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Integral.register", 
+      "line_number": 249, 
+      "scope": "numbers"
+    }, 
+    {
+      "attribute": "register", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Integral.register", 
+      "line_number": 250, 
+      "scope": "numbers"
+    }
+  ], 
+  "bytecode_size_bytes": 9794, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 104, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "numbers", 
+      "target_name": "Complex.register"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 148, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Real.__complex__", 
+      "target_name": "complex"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 148, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Real.__complex__", 
+      "target_name": "float"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 162, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "numbers", 
+      "target_name": "Real.register"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 187, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Integral.__index__", 
+      "target_name": "long"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 238, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Integral.__float__", 
+      "target_name": "float"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 238, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Integral.__float__", 
+      "target_name": "long"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 249, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "numbers", 
+      "target_name": "Integral.register"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 250, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "numbers", 
+      "target_name": "Integral.register"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "Complex.__nonzero__", 
+      "value_expression": "Compare(left=Name(id='self', ctx=Load()), ops=[NotEq()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 28, 
+      "scope": "Complex.real"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 32, 
+      "scope": "Complex.imag"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 36, 
+      "scope": "Complex.__add__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 40, 
+      "scope": "Complex.__radd__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 44, 
+      "scope": "Complex.__neg__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 48, 
+      "scope": "Complex.__pos__"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 51, 
+      "scope": "Complex.__sub__", 
+      "value_expression": "BinOp(left=Name(id='self', ctx=Load()), op=Add(), right=UnaryOp(op=USub(), operand=Name(id='other', ctx=Load())))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 54, 
+      "scope": "Complex.__rsub__", 
+      "value_expression": "BinOp(left=UnaryOp(op=USub(), operand=Name(id='self', ctx=Load())), op=Add(), right=Name(id='other', ctx=Load()))"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 58, 
+      "scope": "Complex.__mul__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 62, 
+      "scope": "Complex.__rmul__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 66, 
+      "scope": "Complex.__div__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 70, 
+      "scope": "Complex.__rdiv__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 74, 
+      "scope": "Complex.__truediv__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 78, 
+      "scope": "Complex.__rtruediv__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 82, 
+      "scope": "Complex.__pow__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 86, 
+      "scope": "Complex.__rpow__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 90, 
+      "scope": "Complex.__abs__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 94, 
+      "scope": "Complex.conjugate"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 98, 
+      "scope": "Complex.__eq__"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 101, 
+      "scope": "Complex.__ne__", 
+      "value_expression": "UnaryOp(op=Not(), operand=Compare(left=Name(id='self', ctx=Load()), ops=[Eq()], comparators=[Name(id='other', ctx=Load())]))"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 111, 
+      "scope": "Real.__float__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 115, 
+      "scope": "Real.__trunc__"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 118, 
+      "scope": "Real.__divmod__", 
+      "value_expression": "Tuple(elts=[BinOp(left=Name(id='self', ctx=Load()), op=FloorDiv(), right=Name(id='other', ctx=Load())), BinOp(left=Name(id='self', ctx=Load()), op=Mod(), right=Name(id='other', ctx=Load()))], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 121, 
+      "scope": "Real.__rdivmod__", 
+      "value_expression": "Tuple(elts=[BinOp(left=Name(id='other', ctx=Load()), op=FloorDiv(), right=Name(id='self', ctx=Load())), BinOp(left=Name(id='other', ctx=Load()), op=Mod(), right=Name(id='self', ctx=Load()))], ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 125, 
+      "scope": "Real.__floordiv__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 129, 
+      "scope": "Real.__rfloordiv__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 133, 
+      "scope": "Real.__mod__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 137, 
+      "scope": "Real.__rmod__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 141, 
+      "scope": "Real.__lt__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 145, 
+      "scope": "Real.__le__"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 148, 
+      "scope": "Real.__complex__", 
+      "value_expression": "Call(func=Name(id='complex', ctx=Load()), args=[Call(func=Name(id='float', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 152, 
+      "scope": "Real.real", 
+      "value_expression": "UnaryOp(op=UAdd(), operand=Name(id='self', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 156, 
+      "scope": "Real.imag", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 159, 
+      "scope": "Real.conjugate", 
+      "value_expression": "UnaryOp(op=UAdd(), operand=Name(id='self', ctx=Load()))"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 169, 
+      "scope": "Rational.numerator"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 173, 
+      "scope": "Rational.denominator"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 176, 
+      "scope": "Rational.__float__", 
+      "value_expression": "BinOp(left=Attribute(value=Name(id='self', ctx=Load()), attr='numerator', ctx=Load()), op=Div(), right=Attribute(value=Name(id='self', ctx=Load()), attr='denominator', ctx=Load()))"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 184, 
+      "scope": "Integral.__long__"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 187, 
+      "scope": "Integral.__index__", 
+      "value_expression": "Call(func=Name(id='long', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 191, 
+      "scope": "Integral.__pow__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 195, 
+      "scope": "Integral.__lshift__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 199, 
+      "scope": "Integral.__rlshift__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 203, 
+      "scope": "Integral.__rshift__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 207, 
+      "scope": "Integral.__rrshift__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 211, 
+      "scope": "Integral.__and__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 215, 
+      "scope": "Integral.__rand__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 219, 
+      "scope": "Integral.__xor__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 223, 
+      "scope": "Integral.__rxor__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 227, 
+      "scope": "Integral.__or__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 231, 
+      "scope": "Integral.__ror__"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 235, 
+      "scope": "Integral.__invert__"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 238, 
+      "scope": "Integral.__float__", 
+      "value_expression": "Call(func=Name(id='float', ctx=Load()), args=[Call(func=Name(id='long', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 242, 
+      "scope": "Integral.numerator", 
+      "value_expression": "UnaryOp(op=UAdd(), operand=Name(id='self', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 246, 
+      "scope": "Integral.denominator", 
+      "value_expression": "Num(n=1)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_nrwxzw', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\85ed7428c9a2_numbers.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 5196, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 9794, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:30:19 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:30:19 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "numbers", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "ABCMeta", 
+      "scope": "Number"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "None", 
+      "scope": "Number"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "Complex.__nonzero__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.real"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.imag"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__add__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__radd__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__neg__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__pos__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "self", 
+      "scope": "Complex.__sub__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "other", 
+      "scope": "Complex.__sub__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "self", 
+      "scope": "Complex.__rsub__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "other", 
+      "scope": "Complex.__rsub__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__mul__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__rmul__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 66, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__div__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__rdiv__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 74, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__truediv__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 78, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__rtruediv__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 82, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__pow__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 86, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__rpow__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 90, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__abs__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 94, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.conjugate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 98, 
+      "name": "NotImplementedError", 
+      "scope": "Complex.__eq__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 101, 
+      "name": "self", 
+      "scope": "Complex.__ne__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 101, 
+      "name": "other", 
+      "scope": "Complex.__ne__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 104, 
+      "name": "Complex", 
+      "scope": "numbers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 104, 
+      "name": "complex", 
+      "scope": "numbers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 111, 
+      "name": "NotImplementedError", 
+      "scope": "Real.__float__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 115, 
+      "name": "NotImplementedError", 
+      "scope": "Real.__trunc__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 118, 
+      "name": "self", 
+      "scope": "Real.__divmod__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 118, 
+      "name": "other", 
+      "scope": "Real.__divmod__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 118, 
+      "name": "self", 
+      "scope": "Real.__divmod__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 118, 
+      "name": "other", 
+      "scope": "Real.__divmod__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 121, 
+      "name": "other", 
+      "scope": "Real.__rdivmod__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 121, 
+      "name": "self", 
+      "scope": "Real.__rdivmod__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 121, 
+      "name": "other", 
+      "scope": "Real.__rdivmod__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 121, 
+      "name": "self", 
+      "scope": "Real.__rdivmod__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 125, 
+      "name": "NotImplementedError", 
+      "scope": "Real.__floordiv__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 129, 
+      "name": "NotImplementedError", 
+      "scope": "Real.__rfloordiv__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 133, 
+      "name": "NotImplementedError", 
+      "scope": "Real.__mod__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 137, 
+      "name": "NotImplementedError", 
+      "scope": "Real.__rmod__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 141, 
+      "name": "NotImplementedError", 
+      "scope": "Real.__lt__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 145, 
+      "name": "NotImplementedError", 
+      "scope": "Real.__le__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 148, 
+      "name": "complex", 
+      "scope": "Real.__complex__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 148, 
+      "name": "float", 
+      "scope": "Real.__complex__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 148, 
+      "name": "self", 
+      "scope": "Real.__complex__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 152, 
+      "name": "self", 
+      "scope": "Real.real"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 159, 
+      "name": "self", 
+      "scope": "Real.conjugate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 162, 
+      "name": "Real", 
+      "scope": "numbers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 162, 
+      "name": "float", 
+      "scope": "numbers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 169, 
+      "name": "NotImplementedError", 
+      "scope": "Rational.numerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 173, 
+      "name": "NotImplementedError", 
+      "scope": "Rational.denominator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 176, 
+      "name": "self", 
+      "scope": "Rational.__float__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 176, 
+      "name": "self", 
+      "scope": "Rational.__float__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 184, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__long__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 187, 
+      "name": "long", 
+      "scope": "Integral.__index__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 187, 
+      "name": "self", 
+      "scope": "Integral.__index__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 191, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__pow__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 195, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__lshift__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 199, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__rlshift__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 203, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__rshift__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 207, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__rrshift__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 211, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__and__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 215, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__rand__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 219, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__xor__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 223, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__rxor__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 227, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__or__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 231, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__ror__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 235, 
+      "name": "NotImplementedError", 
+      "scope": "Integral.__invert__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 238, 
+      "name": "float", 
+      "scope": "Integral.__float__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 238, 
+      "name": "long", 
+      "scope": "Integral.__float__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 238, 
+      "name": "self", 
+      "scope": "Integral.__float__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 242, 
+      "name": "self", 
+      "scope": "Integral.numerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 249, 
+      "name": "Integral", 
+      "scope": "numbers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 249, 
+      "name": "int", 
+      "scope": "numbers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 250, 
+      "name": "Integral", 
+      "scope": "numbers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 250, 
+      "name": "long", 
+      "scope": "numbers"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "division"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "numbers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ABCMeta"
+        }, 
+        {
+          "alias": "", 
+          "name": "abstractmethod"
+        }, 
+        {
+          "alias": "", 
+          "name": "abstractproperty"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "numbers", 
+      "target_name": "abc"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "numbers.Number", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "numbers.Complex", 
+      "target_name": "Number"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 106, 
+      "relation_type": "INHERITS", 
+      "source_name": "numbers.Real", 
+      "target_name": "Complex"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 164, 
+      "relation_type": "INHERITS", 
+      "source_name": "numbers.Rational", 
+      "target_name": "Real"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 179, 
+      "relation_type": "INHERITS", 
+      "source_name": "numbers.Integral", 
+      "target_name": "Rational"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "20c65c5b6fcb2aec95261fc1ea14f19b634c810d", 
+  "size_bytes": 5196, 
+  "source_path": "scripts/common/Lib/numbers.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='Number'), Str(s='Complex'), Str(s='Real'), Str(s='Rational'), Str(s='Integral')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Number|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "Number", 
+      "qualified_name": "Number", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Number.__metaclass__|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "__metaclass__", 
+      "qualified_name": "Number.__metaclass__", 
+      "value_expression": "Name(id='ABCMeta', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Number.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "__slots__", 
+      "qualified_name": "Number.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Number.__hash__|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "__hash__", 
+      "qualified_name": "Number.__hash__", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Number', ctx=Load())"
+      ], 
+      "bases": [
+        "Number"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "Complex", 
+      "qualified_name": "Complex", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "__slots__", 
+      "qualified_name": "Complex.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__complex__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "__complex__", 
+      "qualified_name": "Complex.__complex__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__nonzero__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "__nonzero__", 
+      "qualified_name": "Complex.__nonzero__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractproperty', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.real|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "real", 
+      "qualified_name": "Complex.real", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractproperty', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.imag|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "imag", 
+      "qualified_name": "Complex.imag", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__add__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "__add__", 
+      "qualified_name": "Complex.__add__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__radd__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 38, 
+      "name": "__radd__", 
+      "qualified_name": "Complex.__radd__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__neg__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 42, 
+      "name": "__neg__", 
+      "qualified_name": "Complex.__neg__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__pos__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 46, 
+      "name": "__pos__", 
+      "qualified_name": "Complex.__pos__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__sub__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 50, 
+      "name": "__sub__", 
+      "qualified_name": "Complex.__sub__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__rsub__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 53, 
+      "name": "__rsub__", 
+      "qualified_name": "Complex.__rsub__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__mul__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 56, 
+      "name": "__mul__", 
+      "qualified_name": "Complex.__mul__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__rmul__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 60, 
+      "name": "__rmul__", 
+      "qualified_name": "Complex.__rmul__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__div__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 64, 
+      "name": "__div__", 
+      "qualified_name": "Complex.__div__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__rdiv__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 68, 
+      "name": "__rdiv__", 
+      "qualified_name": "Complex.__rdiv__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__truediv__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 72, 
+      "name": "__truediv__", 
+      "qualified_name": "Complex.__truediv__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__rtruediv__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 76, 
+      "name": "__rtruediv__", 
+      "qualified_name": "Complex.__rtruediv__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "exponent"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__pow__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 80, 
+      "name": "__pow__", 
+      "qualified_name": "Complex.__pow__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "base"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__rpow__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 84, 
+      "name": "__rpow__", 
+      "qualified_name": "Complex.__rpow__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__abs__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 88, 
+      "name": "__abs__", 
+      "qualified_name": "Complex.__abs__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.conjugate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 92, 
+      "name": "conjugate", 
+      "qualified_name": "Complex.conjugate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__eq__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 96, 
+      "name": "__eq__", 
+      "qualified_name": "Complex.__eq__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Complex.__ne__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 100, 
+      "name": "__ne__", 
+      "qualified_name": "Complex.__ne__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Complex', ctx=Load())"
+      ], 
+      "bases": [
+        "Complex"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real|class", 
+      "kind": "class", 
+      "line": 106, 
+      "name": "Real", 
+      "qualified_name": "Real", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 107, 
+      "name": "__slots__", 
+      "qualified_name": "Real.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__float__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 109, 
+      "name": "__float__", 
+      "qualified_name": "Real.__float__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__trunc__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 113, 
+      "name": "__trunc__", 
+      "qualified_name": "Real.__trunc__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__divmod__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 117, 
+      "name": "__divmod__", 
+      "qualified_name": "Real.__divmod__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__rdivmod__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 120, 
+      "name": "__rdivmod__", 
+      "qualified_name": "Real.__rdivmod__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__floordiv__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 123, 
+      "name": "__floordiv__", 
+      "qualified_name": "Real.__floordiv__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__rfloordiv__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 127, 
+      "name": "__rfloordiv__", 
+      "qualified_name": "Real.__rfloordiv__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__mod__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 131, 
+      "name": "__mod__", 
+      "qualified_name": "Real.__mod__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__rmod__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 135, 
+      "name": "__rmod__", 
+      "qualified_name": "Real.__rmod__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__lt__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 139, 
+      "name": "__lt__", 
+      "qualified_name": "Real.__lt__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__le__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 143, 
+      "name": "__le__", 
+      "qualified_name": "Real.__le__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.__complex__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 147, 
+      "name": "__complex__", 
+      "qualified_name": "Real.__complex__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.real|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 150, 
+      "name": "real", 
+      "qualified_name": "Real.real", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.imag|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 154, 
+      "name": "imag", 
+      "qualified_name": "Real.imag", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Real.conjugate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 158, 
+      "name": "conjugate", 
+      "qualified_name": "Real.conjugate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Real', ctx=Load())"
+      ], 
+      "bases": [
+        "Real"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Rational|class", 
+      "kind": "class", 
+      "line": 164, 
+      "name": "Rational", 
+      "qualified_name": "Rational", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Rational.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 165, 
+      "name": "__slots__", 
+      "qualified_name": "Rational.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractproperty', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Rational.numerator|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 167, 
+      "name": "numerator", 
+      "qualified_name": "Rational.numerator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractproperty', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Rational.denominator|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 171, 
+      "name": "denominator", 
+      "qualified_name": "Rational.denominator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Rational.__float__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 175, 
+      "name": "__float__", 
+      "qualified_name": "Rational.__float__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Rational', ctx=Load())"
+      ], 
+      "bases": [
+        "Rational"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral|class", 
+      "kind": "class", 
+      "line": 179, 
+      "name": "Integral", 
+      "qualified_name": "Integral", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 180, 
+      "name": "__slots__", 
+      "qualified_name": "Integral.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__long__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 182, 
+      "name": "__long__", 
+      "qualified_name": "Integral.__long__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__index__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 186, 
+      "name": "__index__", 
+      "qualified_name": "Integral.__index__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "exponent", 
+        "modulus"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__pow__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 189, 
+      "name": "__pow__", 
+      "qualified_name": "Integral.__pow__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__lshift__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 193, 
+      "name": "__lshift__", 
+      "qualified_name": "Integral.__lshift__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__rlshift__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 197, 
+      "name": "__rlshift__", 
+      "qualified_name": "Integral.__rlshift__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__rshift__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 201, 
+      "name": "__rshift__", 
+      "qualified_name": "Integral.__rshift__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__rrshift__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 205, 
+      "name": "__rrshift__", 
+      "qualified_name": "Integral.__rrshift__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__and__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 209, 
+      "name": "__and__", 
+      "qualified_name": "Integral.__and__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__rand__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 213, 
+      "name": "__rand__", 
+      "qualified_name": "Integral.__rand__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__xor__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 217, 
+      "name": "__xor__", 
+      "qualified_name": "Integral.__xor__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__rxor__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 221, 
+      "name": "__rxor__", 
+      "qualified_name": "Integral.__rxor__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__or__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 225, 
+      "name": "__or__", 
+      "qualified_name": "Integral.__or__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__ror__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 229, 
+      "name": "__ror__", 
+      "qualified_name": "Integral.__ror__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__invert__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 233, 
+      "name": "__invert__", 
+      "qualified_name": "Integral.__invert__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.__float__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 237, 
+      "name": "__float__", 
+      "qualified_name": "Integral.__float__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.numerator|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 240, 
+      "name": "numerator", 
+      "qualified_name": "Integral.numerator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Integral.denominator|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 244, 
+      "name": "denominator", 
+      "qualified_name": "Integral.denominator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

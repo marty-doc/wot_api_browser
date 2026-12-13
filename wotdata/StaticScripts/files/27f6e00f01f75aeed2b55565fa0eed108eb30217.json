@@ -1,0 +1,455 @@
+{
+  "analyzed_source_sha1": "e3948c4b845d892b9e65371fbbd75600d6c3a4fe", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "personal_discounts_constants", 
+      "target_name": "namedtuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "personal_discounts_constants", 
+      "target_name": "namedtuple"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "personal_discounts_constants", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "EXCHANGE_RATE_GOLD_NAME", 
+      "scope": "personal_discounts_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "EXCHANGE_RATE_FREE_XP_NAME", 
+      "scope": "personal_discounts_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "EXCHANGE_RATE_GOLD_NAME", 
+      "scope": "personal_discounts_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "EXCHANGE_RATE_FREE_XP_NAME", 
+      "scope": "personal_discounts_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "namedtuple", 
+      "scope": "personal_discounts_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "namedtuple", 
+      "scope": "personal_discounts_constants"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "personal_discounts_constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "personal_discounts_constants", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enum"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "personal_discounts_constants", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "personal_discounts_constants.ExchangeDiscountType", 
+      "target_name": "Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 21, 
+      "relation_type": "INHERITS", 
+      "source_name": "personal_discounts_constants.ExchangeRateShowFormat", 
+      "target_name": "Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 28, 
+      "relation_type": "INHERITS", 
+      "source_name": "personal_discounts_constants.ExchangeRateCoefficientType", 
+      "target_name": "Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 35, 
+      "relation_type": "INHERITS", 
+      "source_name": "personal_discounts_constants.ExchangeRateDiscountToken", 
+      "target_name": "Enum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e3948c4b845d892b9e65371fbbd75600d6c3a4fe", 
+  "size_bytes": 1434, 
+  "source_path": "scripts/common/exchange/personal_discounts_constants.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EXCHANGE_RATE_GOLD_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "EXCHANGE_RATE_GOLD_NAME", 
+      "qualified_name": "EXCHANGE_RATE_GOLD_NAME", 
+      "value_expression": "Str(s='gold_exchange')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EXCHANGE_RATE_FREE_XP_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "EXCHANGE_RATE_FREE_XP_NAME", 
+      "qualified_name": "EXCHANGE_RATE_FREE_XP_NAME", 
+      "value_expression": "Str(s='experience_translation')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EXCHANGE_RATE_TYPES|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "EXCHANGE_RATE_TYPES", 
+      "qualified_name": "EXCHANGE_RATE_TYPES", 
+      "value_expression": "Tuple(elts=[Name(id='EXCHANGE_RATE_GOLD_NAME', ctx=Load()), Name(id='EXCHANGE_RATE_FREE_XP_NAME', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MAX_DISCOUNT_VALUE|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "MAX_DISCOUNT_VALUE", 
+      "qualified_name": "MAX_DISCOUNT_VALUE", 
+      "value_expression": "Num(n=2147483647L)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MAX_TIMESTAMP_VALUE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "MAX_TIMESTAMP_VALUE", 
+      "qualified_name": "MAX_TIMESTAMP_VALUE", 
+      "value_expression": "Num(n=9007199254740991L)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MAX_DISCOUNT_COEFFICIENT|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "MAX_DISCOUNT_COEFFICIENT", 
+      "qualified_name": "MAX_DISCOUNT_COEFFICIENT", 
+      "value_expression": "Num(n=10)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DIGITAL_TEMPLATE|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "DIGITAL_TEMPLATE", 
+      "qualified_name": "DIGITAL_TEMPLATE", 
+      "value_expression": "Str(s='([1-9]\\\\d*((_|\\\\.)\\\\d+)?)')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EXCHANGE_NAME_TO_GAME_PARAM_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "EXCHANGE_NAME_TO_GAME_PARAM_NAME", 
+      "qualified_name": "EXCHANGE_NAME_TO_GAME_PARAM_NAME", 
+      "value_expression": "Dict(keys=[Name(id='EXCHANGE_RATE_GOLD_NAME', ctx=Load()), Name(id='EXCHANGE_RATE_FREE_XP_NAME', ctx=Load())], values=[Str(s='exchangeRate'), Str(s='freeXPConversion')])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRate|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "ExchangeRate", 
+      "qualified_name": "ExchangeRate", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='ExchangeRate'), List(elts=[Str(s='goldRateValue'), Str(s='resourceRateValue')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeDiscountType|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "ExchangeDiscountType", 
+      "qualified_name": "ExchangeDiscountType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeDiscountType.LIMITED|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "LIMITED", 
+      "qualified_name": "ExchangeDiscountType.LIMITED", 
+      "value_expression": "Str(s='limited')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeDiscountType.UNLIMITED|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "UNLIMITED", 
+      "qualified_name": "ExchangeDiscountType.UNLIMITED", 
+      "value_expression": "Str(s='unlimited')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateShowFormat|class", 
+      "kind": "class", 
+      "line": 21, 
+      "name": "ExchangeRateShowFormat", 
+      "qualified_name": "ExchangeRateShowFormat", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateShowFormat.COEFFICIENT|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "COEFFICIENT", 
+      "qualified_name": "ExchangeRateShowFormat.COEFFICIENT", 
+      "value_expression": "Str(s='coefficient')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateShowFormat.INTEGER|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "INTEGER", 
+      "qualified_name": "ExchangeRateShowFormat.INTEGER", 
+      "value_expression": "Str(s='integer')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateShowFormat.TEMPORARY|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "TEMPORARY", 
+      "qualified_name": "ExchangeRateShowFormat.TEMPORARY", 
+      "value_expression": "Str(s='temporary')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateShowFormat.LIMITED|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "LIMITED", 
+      "qualified_name": "ExchangeRateShowFormat.LIMITED", 
+      "value_expression": "Str(s='limited')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateCoefficientType|class", 
+      "kind": "class", 
+      "line": 28, 
+      "name": "ExchangeRateCoefficientType", 
+      "qualified_name": "ExchangeRateCoefficientType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateCoefficientType.AMOUNT|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "AMOUNT", 
+      "qualified_name": "ExchangeRateCoefficientType.AMOUNT", 
+      "value_expression": "Str(s='increase')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateCoefficientType.MULTIPLY|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "MULTIPLY", 
+      "qualified_name": "ExchangeRateCoefficientType.MULTIPLY", 
+      "value_expression": "Str(s='mul')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeDiscountInfo|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "ExchangeDiscountInfo", 
+      "qualified_name": "ExchangeDiscountInfo", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='ExchangeDiscountInfo'), Tuple(elts=[Str(s='isPersonal'), Str(s='exchangeType'), Str(s='discountType'), Str(s='goldRateValue'), Str(s='resourceRateValue'), Str(s='showFormat'), Str(s='amountOfDiscount'), Str(s='discountLifetime'), Str(s='tokenName')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateDiscountToken|class", 
+      "kind": "class", 
+      "line": 35, 
+      "name": "ExchangeRateDiscountToken", 
+      "qualified_name": "ExchangeRateDiscountToken", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateDiscountToken.LIMIT_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "LIMIT_TYPE", 
+      "qualified_name": "ExchangeRateDiscountToken.LIMIT_TYPE", 
+      "value_expression": "Str(s='limit_type')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateDiscountToken.SHOW_FORMAT|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "SHOW_FORMAT", 
+      "qualified_name": "ExchangeRateDiscountToken.SHOW_FORMAT", 
+      "value_expression": "Str(s='show_format')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateDiscountToken.RATE_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "RATE_TYPE", 
+      "qualified_name": "ExchangeRateDiscountToken.RATE_TYPE", 
+      "value_expression": "Str(s='rate_type')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeRateDiscountToken.RATE_VALUE|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "RATE_VALUE", 
+      "qualified_name": "ExchangeRateDiscountToken.RATE_VALUE", 
+      "value_expression": "Str(s='change_on')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

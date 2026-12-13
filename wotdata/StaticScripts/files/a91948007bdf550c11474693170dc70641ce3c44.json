@@ -1,0 +1,499 @@
+{
+  "analyzed_source_sha1": "25a48e6c7abbe281936f5498de40eda9ddb48e5d", 
+  "attribute_accesses": [
+    {
+      "attribute": "getcodec", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_codecs_jp.getcodec", 
+      "line_number": 4, 
+      "scope": "euc_jisx0213"
+    }, 
+    {
+      "attribute": "encode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codec.encode", 
+      "line_number": 7, 
+      "scope": "Codec"
+    }, 
+    {
+      "attribute": "decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codec.decode", 
+      "line_number": 8, 
+      "scope": "Codec"
+    }, 
+    {
+      "attribute": "CodecInfo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.CodecInfo", 
+      "line_number": 28, 
+      "scope": "getregentry"
+    }, 
+    {
+      "attribute": "encode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Codec().encode", 
+      "line_number": 28, 
+      "scope": "getregentry"
+    }, 
+    {
+      "attribute": "decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Codec().decode", 
+      "line_number": 28, 
+      "scope": "getregentry"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 4, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "euc_jisx0213", 
+      "target_name": "_codecs_jp.getcodec"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "name", 
+        "encode", 
+        "decode", 
+        "incrementalencoder", 
+        "incrementaldecoder", 
+        "streamreader", 
+        "streamwriter"
+      ], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getregentry", 
+      "target_name": "codecs.CodecInfo"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getregentry", 
+      "target_name": "Codec"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getregentry", 
+      "target_name": "Codec"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "getregentry", 
+      "value_expression": "Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='CodecInfo', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='euc_jisx0213')), keyword(arg='encode', value=Attribute(value=Call(func=Name(id='Codec', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='encode', ctx=Load())), keyword(arg='decode', value=Attribute(value=Call(func=Name(id='Codec', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='decode', ctx=Load())), keyword(arg='incrementalencoder', value=Name(id='IncrementalEncoder', ctx=Load())), keyword(arg='incrementaldecoder', value=Name(id='IncrementalDecoder', ctx=Load())), keyword(arg='streamreader', value=Name(id='StreamReader', ctx=Load())), keyword(arg='streamwriter', value=Name(id='StreamWriter', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "euc_jisx0213", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "_codecs_jp", 
+      "scope": "euc_jisx0213"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "codec", 
+      "scope": "Codec"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "codec", 
+      "scope": "Codec"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "codec", 
+      "scope": "IncrementalEncoder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "codec", 
+      "scope": "IncrementalDecoder"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "codec", 
+      "scope": "StreamReader"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "codec", 
+      "scope": "StreamWriter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "codecs", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "Codec", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "Codec", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "IncrementalEncoder", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "IncrementalDecoder", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "StreamReader", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "StreamWriter", 
+      "scope": "getregentry"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "euc_jisx0213", 
+      "target_name": "_codecs_jp"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "euc_jisx0213", 
+      "target_name": "codecs"
+    }, 
+    {
+      "alias": "mbc", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "euc_jisx0213", 
+      "target_name": "_multibytecodec"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.Codec", 
+      "target_name": "codecs.Codec"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.IncrementalEncoder", 
+      "target_name": "mbc.MultibyteIncrementalEncoder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.IncrementalEncoder", 
+      "target_name": "codecs.IncrementalEncoder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.IncrementalDecoder", 
+      "target_name": "mbc.MultibyteIncrementalDecoder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.IncrementalDecoder", 
+      "target_name": "codecs.IncrementalDecoder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 19, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.StreamReader", 
+      "target_name": "Codec"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 19, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.StreamReader", 
+      "target_name": "mbc.MultibyteStreamReader"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 19, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.StreamReader", 
+      "target_name": "codecs.StreamReader"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 23, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.StreamWriter", 
+      "target_name": "Codec"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 23, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.StreamWriter", 
+      "target_name": "mbc.MultibyteStreamWriter"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 23, 
+      "relation_type": "INHERITS", 
+      "source_name": "euc_jisx0213.StreamWriter", 
+      "target_name": "codecs.StreamWriter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "25a48e6c7abbe281936f5498de40eda9ddb48e5d", 
+  "size_bytes": 923, 
+  "source_path": "scripts/common/Lib/encodings/euc_jisx0213.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "codec|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "codec", 
+      "qualified_name": "codec", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_codecs_jp', ctx=Load()), attr='getcodec', ctx=Load()), args=[Str(s='euc_jisx0213')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='Codec', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.Codec"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Codec|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "Codec", 
+      "qualified_name": "Codec", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Codec.encode|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "encode", 
+      "qualified_name": "Codec.encode", 
+      "value_expression": "Attribute(value=Name(id='codec', ctx=Load()), attr='encode', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Codec.decode|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "decode", 
+      "qualified_name": "Codec.decode", 
+      "value_expression": "Attribute(value=Name(id='codec', ctx=Load()), attr='decode', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='mbc', ctx=Load()), attr='MultibyteIncrementalEncoder', ctx=Load())", 
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='IncrementalEncoder', ctx=Load())"
+      ], 
+      "bases": [
+        "mbc.MultibyteIncrementalEncoder", 
+        "codecs.IncrementalEncoder"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalEncoder|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "IncrementalEncoder", 
+      "qualified_name": "IncrementalEncoder", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalEncoder.codec|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "codec", 
+      "qualified_name": "IncrementalEncoder.codec", 
+      "value_expression": "Name(id='codec', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='mbc', ctx=Load()), attr='MultibyteIncrementalDecoder', ctx=Load())", 
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='IncrementalDecoder', ctx=Load())"
+      ], 
+      "bases": [
+        "mbc.MultibyteIncrementalDecoder", 
+        "codecs.IncrementalDecoder"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalDecoder|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "IncrementalDecoder", 
+      "qualified_name": "IncrementalDecoder", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalDecoder.codec|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "codec", 
+      "qualified_name": "IncrementalDecoder.codec", 
+      "value_expression": "Name(id='codec', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Codec', ctx=Load())", 
+        "Attribute(value=Name(id='mbc', ctx=Load()), attr='MultibyteStreamReader', ctx=Load())", 
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='StreamReader', ctx=Load())"
+      ], 
+      "bases": [
+        "Codec", 
+        "mbc.MultibyteStreamReader", 
+        "codecs.StreamReader"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamReader|class", 
+      "kind": "class", 
+      "line": 19, 
+      "name": "StreamReader", 
+      "qualified_name": "StreamReader", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamReader.codec|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "codec", 
+      "qualified_name": "StreamReader.codec", 
+      "value_expression": "Name(id='codec', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Codec', ctx=Load())", 
+        "Attribute(value=Name(id='mbc', ctx=Load()), attr='MultibyteStreamWriter', ctx=Load())", 
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='StreamWriter', ctx=Load())"
+      ], 
+      "bases": [
+        "Codec", 
+        "mbc.MultibyteStreamWriter", 
+        "codecs.StreamWriter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamWriter|class", 
+      "kind": "class", 
+      "line": 23, 
+      "name": "StreamWriter", 
+      "qualified_name": "StreamWriter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamWriter.codec|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "codec", 
+      "qualified_name": "StreamWriter.codec", 
+      "value_expression": "Name(id='codec', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getregentry|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "getregentry", 
+      "qualified_name": "getregentry", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

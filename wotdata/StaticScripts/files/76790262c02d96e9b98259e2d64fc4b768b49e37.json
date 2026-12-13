@@ -1,0 +1,429 @@
+{
+  "analyzed_source_sha1": "4561a4b307020e2188582d87bf7ab7927214efb6", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 10, 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "attribute": "__eventMgr", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventMgr", 
+      "line_number": 11, 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "attribute": "onPayment", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onPayment", 
+      "line_number": 12, 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "attribute": "__eventMgr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventMgr", 
+      "line_number": 12, 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "attribute": "onOverlay", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onOverlay", 
+      "line_number": 13, 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "attribute": "__eventMgr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventMgr", 
+      "line_number": 13, 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventMgr.clear", 
+      "line_number": 19, 
+      "scope": "BasePublishPlatform.fini"
+    }, 
+    {
+      "attribute": "__eventMgr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventMgr", 
+      "line_number": 19, 
+      "scope": "BasePublishPlatform.fini"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BasePublishPlatform.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BasePublishPlatform.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BasePublishPlatform.__init__", 
+      "target_name": "EventManager"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BasePublishPlatform.__init__", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BasePublishPlatform.__init__", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BasePublishPlatform.fini", 
+      "target_name": "self.__eventMgr.clear"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "BasePublishPlatform.__init__", 
+      "target": "self.__eventMgr", 
+      "value_expression": "Call(func=Name(id='EventManager', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "BasePublishPlatform.__init__", 
+      "target": "self.onPayment", 
+      "value_expression": "Call(func=Name(id='Event', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='__eventMgr', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "BasePublishPlatform.__init__", 
+      "target": "self.onOverlay", 
+      "value_expression": "Call(func=Name(id='Event', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='__eventMgr', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "BasePublishPlatform.isInited", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "BasePublishPlatform.isConnected", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "base", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "BasePublishPlatform", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "EventManager", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "Event", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "Event", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "BasePublishPlatform.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "BasePublishPlatform.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "False", 
+      "scope": "BasePublishPlatform.isInited"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "False", 
+      "scope": "BasePublishPlatform.isConnected"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EventManager"
+        }, 
+        {
+          "alias": "", 
+          "name": "Event"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IPublishPlatform"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "skeletons.helpers.platform"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "base.BasePublishPlatform", 
+      "target_name": "IPublishPlatform"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4561a4b307020e2188582d87bf7ab7927214efb6", 
+  "size_bytes": 717, 
+  "source_path": "scripts/client/helpers/platform/base.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IPublishPlatform', ctx=Load())"
+      ], 
+      "bases": [
+        "IPublishPlatform"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePublishPlatform|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "BasePublishPlatform", 
+      "qualified_name": "BasePublishPlatform", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePublishPlatform.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "BasePublishPlatform.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='__eventMgr'), Str(s='onPayment'), Str(s='onOverlay')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePublishPlatform.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "BasePublishPlatform.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePublishPlatform.init|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "init", 
+      "qualified_name": "BasePublishPlatform.init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePublishPlatform.fini|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "fini", 
+      "qualified_name": "BasePublishPlatform.fini", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePublishPlatform.isInited|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "isInited", 
+      "qualified_name": "BasePublishPlatform.isInited", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePublishPlatform.isConnected|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "isConnected", 
+      "qualified_name": "BasePublishPlatform.isConnected", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

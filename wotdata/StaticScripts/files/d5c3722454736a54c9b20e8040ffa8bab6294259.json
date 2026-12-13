@@ -1,0 +1,479 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "e68e54dc9038af05aade92bdf4aa1fd08f19d923", 
+  "attribute_accesses": [
+    {
+      "attribute": "itemTypeID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "optDevice.itemTypeID", 
+      "line_number": 9, 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "attribute": "OPTIONALDEVICE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GUI_ITEM_TYPE.OPTIONALDEVICE", 
+      "line_number": 9, 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "attribute": "isRemovable", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "optDevice.isRemovable", 
+      "line_number": 9, 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "attribute": "canUseDemountKit", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "optDevice.canUseDemountKit", 
+      "line_number": 9, 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "attribute": "enabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "demountKit.enabled", 
+      "line_number": 11, 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 16, 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 17, 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "attribute": "getCurrency", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "optDevice.getRemovalPrice().getCurrency", 
+      "line_number": 18, 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "attribute": "getRemovalPrice", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "optDevice.getRemovalPrice", 
+      "line_number": 18, 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itemsCache.items", 
+      "line_number": 18, 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "attribute": "getDemountKit", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "goodiesCache.getDemountKit", 
+      "line_number": 19, 
+      "scope": "getDemountKitForOptDevice"
+    }
+  ], 
+  "bytecode_size_bytes": 1231, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isDemountKitApplicableTo", 
+      "target_name": "getDemountKitForOptDevice"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getDemountKitForOptDevice", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getDemountKitForOptDevice", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getDemountKitForOptDevice", 
+      "target_name": "optDevice.getRemovalPrice().getCurrency"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getDemountKitForOptDevice", 
+      "target_name": "optDevice.getRemovalPrice"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "currency"
+      ], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getDemountKitForOptDevice", 
+      "target_name": "goodiesCache.getDemountKit"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "isDemountKitApplicableTo", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='optDevice', ctx=Load()), attr='itemTypeID', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='GUI_ITEM_TYPE', ctx=Load()), attr='OPTIONALDEVICE', ctx=Load())]), UnaryOp(op=Not(), operand=Attribute(value=Name(id='optDevice', ctx=Load()), attr='isRemovable', ctx=Load())), Attribute(value=Name(id='optDevice', ctx=Load()), attr='canUseDemountKit', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "isDemountKitApplicableTo", 
+      "value_expression": "BoolOp(op=And(), values=[Name(id='demountKit', ctx=Load()), Attribute(value=Name(id='demountKit', ctx=Load()), attr='enabled', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "isDemountKitApplicableTo", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "getDemountKitForOptDevice", 
+      "value_expression": "Tuple(elts=[Name(id='demountKit', ctx=Load()), Name(id='currency', ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_ngwvgb', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\d5c372245473_demount_kit.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 910, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1231, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:36:31 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:36:31 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "demount_kit", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "optDevice", 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "GUI_ITEM_TYPE", 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "optDevice", 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "optDevice", 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "getDemountKitForOptDevice", 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "optDevice", 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "demountKit", 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "demountKit", 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "False", 
+      "scope": "isDemountKitApplicableTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "dependency", 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "IItemsCache", 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "dependency", 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "IGoodiesCache", 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "optDevice", 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "itemsCache", 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "goodiesCache", 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "currency", 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "demountKit", 
+      "scope": "getDemountKitForOptDevice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "currency", 
+      "scope": "getDemountKitForOptDevice"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DemountKit"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "demount_kit", 
+      "target_name": "gui.goodies.goodie_items"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GUI_ITEM_TYPE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "demount_kit", 
+      "target_name": "gui.shared.gui_items"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "demount_kit", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IGoodiesCache"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "demount_kit", 
+      "target_name": "skeletons.gui.goodies"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IItemsCache"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "demount_kit", 
+      "target_name": "skeletons.gui.shared"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5c465d1528d01c861bf163d3481e401b2650b7f0", 
+  "size_bytes": 910, 
+  "source_path": "scripts/client/gui/goodies/demount_kit.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "optDevice"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isDemountKitApplicableTo|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "isDemountKitApplicableTo", 
+      "qualified_name": "isDemountKitApplicableTo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "optDevice"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getDemountKitForOptDevice|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getDemountKitForOptDevice", 
+      "qualified_name": "getDemountKitForOptDevice", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getDemountKitForOptDevice.itemsCache|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "itemsCache", 
+      "qualified_name": "getDemountKitForOptDevice.itemsCache", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IItemsCache', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getDemountKitForOptDevice.goodiesCache|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "goodiesCache", 
+      "qualified_name": "getDemountKitForOptDevice.goodiesCache", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IGoodiesCache', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getDemountKitForOptDevice.currency|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "currency", 
+      "qualified_name": "getDemountKitForOptDevice.currency", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='optDevice', ctx=Load()), attr='getRemovalPrice', ctx=Load()), args=[Attribute(value=Name(id='itemsCache', ctx=Load()), attr='items', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='getCurrency', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getDemountKitForOptDevice.demountKit|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "demountKit", 
+      "qualified_name": "getDemountKitForOptDevice.demountKit", 
+      "value_expression": "Call(func=Attribute(value=Name(id='goodiesCache', ctx=Load()), attr='getDemountKit', ctx=Load()), args=[], keywords=[keyword(arg='currency', value=Name(id='currency', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

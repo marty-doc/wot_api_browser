@@ -1,0 +1,600 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "blueprints.BlueprintsException|INHERITS|soft_exception.SoftException", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/blueprints", 
+      "source_name": "blueprints.BlueprintsException", 
+      "target_name": "soft_exception.SoftException"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "blueprints.SoftException|INHERITS|exceptions.Exception", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/blueprints", 
+      "source_name": "blueprints.SoftException", 
+      "target_name": "exceptions.Exception"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "blueprints.xrange|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/blueprints", 
+      "source_name": "blueprints.xrange", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Instance found in module global namespace", 
+      "id": "blueprints|EXPOSES_RUNTIME_INSTANCE|blueprints.g_cache", 
+      "line_number": 0, 
+      "relation_type": "EXPOSES_RUNTIME_INSTANCE", 
+      "source_file": "REPL://module/blueprints", 
+      "source_name": "blueprints", 
+      "target_name": "blueprints.g_cache"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "blueprints|IMPORTS|blueprints.BlueprintTypes", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/blueprints", 
+      "source_name": "blueprints", 
+      "target_name": "blueprints.BlueprintTypes"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "blueprints|IMPORTS|blueprints.FragmentLayouts", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/blueprints", 
+      "source_name": "blueprints", 
+      "target_name": "blueprints.FragmentLayouts"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "blueprints|IMPORTS|blueprints.FragmentTypes", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/blueprints", 
+      "source_name": "blueprints", 
+      "target_name": "blueprints.FragmentTypes"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "blueprints|IMPORTS|nations", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/blueprints", 
+      "source_name": "blueprints", 
+      "target_name": "nations"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "blueprints|IMPORTS|typing", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/blueprints", 
+      "source_name": "blueprints", 
+      "target_name": "typing"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "b6090969f261c325b07e14c53d04a4a5bc477fd8", 
+      "source": {
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 22 symbols and 9 relationships.", 
+      "timestamp_utc": "2026-12-12T22:38:18Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:38:18Z", 
+  "module": "blueprints", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 22 runtime symbols and 9 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 34, 
+        "attribute_names": [
+          "BlueprintTypes", 
+          "BlueprintsException", 
+          "FragmentLayouts", 
+          "FragmentTypes", 
+          "IS_CLIENT", 
+          "LOG_CURRENT_EXCEPTION", 
+          "MAX_VEHICLE_LEVEL", 
+          "MIN_VEHICLE_LEVEL", 
+          "SoftException", 
+          "_CONFIG_FILE", 
+          "_getAllDisabledVehicles", 
+          "_readBlueprints", 
+          "_readConversionCoefs", 
+          "absolute_import", 
+          "g_cache", 
+          "getAllResearchableVehicles", 
+          "getAllowedVehiclesForBlueprints", 
+          "getHelperCache", 
+          "init", 
+          "isNationResearchedForBlueprints", 
+          "makeDefaults", 
+          "nations", 
+          "readConfig", 
+          "singleton", 
+          "typing", 
+          "wipe", 
+          "xrange"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints", 
+      "kind": "module", 
+      "module": "blueprints", 
+      "name": "blueprints", 
+      "qualified_name": "blueprints", 
+      "representation": "scripts/common/blueprints/__init__.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 2, 
+        "attribute_names": [], 
+        "bases": [
+          "soft_exception.SoftException"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.BlueprintsException", 
+      "kind": "class", 
+      "module": "blueprints", 
+      "name": "BlueprintsException", 
+      "qualified_name": "blueprints.BlueprintsException", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.IS_CLIENT", 
+      "kind": "constant", 
+      "module": "blueprints", 
+      "name": "IS_CLIENT", 
+      "qualified_name": "blueprints.IS_CLIENT", 
+      "representation": "True", 
+      "signature": "", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.LOG_CURRENT_EXCEPTION", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "LOG_CURRENT_EXCEPTION", 
+      "qualified_name": "blueprints.LOG_CURRENT_EXCEPTION", 
+      "representation": "", 
+      "signature": "(tags=())", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.MAX_VEHICLE_LEVEL", 
+      "kind": "constant", 
+      "module": "blueprints", 
+      "name": "MAX_VEHICLE_LEVEL", 
+      "qualified_name": "blueprints.MAX_VEHICLE_LEVEL", 
+      "representation": "11", 
+      "signature": "", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.MIN_VEHICLE_LEVEL", 
+      "kind": "constant", 
+      "module": "blueprints", 
+      "name": "MIN_VEHICLE_LEVEL", 
+      "qualified_name": "blueprints.MIN_VEHICLE_LEVEL", 
+      "representation": "1", 
+      "signature": "", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 3, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.Exception"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.SoftException", 
+      "kind": "class", 
+      "module": "blueprints", 
+      "name": "SoftException", 
+      "qualified_name": "blueprints.SoftException", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints._CONFIG_FILE", 
+      "kind": "constant", 
+      "module": "blueprints", 
+      "name": "_CONFIG_FILE", 
+      "qualified_name": "blueprints._CONFIG_FILE", 
+      "representation": "scripts/server_xml/blueprints.xml", 
+      "signature": "", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints._getAllDisabledVehicles", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "_getAllDisabledVehicles", 
+      "qualified_name": "blueprints._getAllDisabledVehicles", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints._readBlueprints", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "_readBlueprints", 
+      "qualified_name": "blueprints._readBlueprints", 
+      "representation": "", 
+      "signature": "(reader, subsectionName)", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints._readConversionCoefs", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "_readConversionCoefs", 
+      "qualified_name": "blueprints._readConversionCoefs", 
+      "representation": "", 
+      "signature": "(section, subsectionName)", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          {
+            "name": "_g_cache__cfg", 
+            "type": "__builtin__.dict"
+          }
+        ], 
+        "class": "blueprints.g_cache"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.g_cache", 
+      "kind": "runtime_instance", 
+      "module": "blueprints", 
+      "name": "g_cache", 
+      "qualified_name": "blueprints.g_cache", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.getAllResearchableVehicles", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "getAllResearchableVehicles", 
+      "qualified_name": "blueprints.getAllResearchableVehicles", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.getAllowedVehiclesForBlueprints", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "getAllowedVehiclesForBlueprints", 
+      "qualified_name": "blueprints.getAllowedVehiclesForBlueprints", 
+      "representation": "", 
+      "signature": "(unlocks, initialUnlocks)", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.getHelperCache", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "getHelperCache", 
+      "qualified_name": "blueprints.getHelperCache", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.init", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "init", 
+      "qualified_name": "blueprints.init", 
+      "representation": "", 
+      "signature": "(gameParams=, nofail=True)", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.isNationResearchedForBlueprints", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "isNationResearchedForBlueprints", 
+      "qualified_name": "blueprints.isNationResearchedForBlueprints", 
+      "representation": "", 
+      "signature": "(nationID, defaultUnlocks, unlocks)", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.makeDefaults", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "makeDefaults", 
+      "qualified_name": "blueprints.makeDefaults", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.readConfig", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "readConfig", 
+      "qualified_name": "blueprints.readConfig", 
+      "representation": "", 
+      "signature": "(verbose, **overrides)", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.singleton", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "singleton", 
+      "qualified_name": "blueprints.singleton", 
+      "representation": "", 
+      "signature": "(cls)", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.wipe", 
+      "kind": "function", 
+      "module": "blueprints", 
+      "name": "wipe", 
+      "qualified_name": "blueprints.wipe", 
+      "representation": "", 
+      "signature": "(blueprints_cfg, pdata, leaveGold)", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 9, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "xrange(stop) -> xrange object\nxrange(start, stop[, step]) -> xrange object\n\nLike range(), but instead of returning a list, returns an object that\ngenerates the numbers in the range on demand.  For looping, this is \nslightly faster than range() and more memory efficient.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "blueprints.xrange", 
+      "kind": "class", 
+      "module": "blueprints", 
+      "name": "xrange", 
+      "qualified_name": "blueprints.xrange", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "blueprints", 
+        "path": "scripts/common/blueprints/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "blueprints runtime API", 
+  "unknowns": []
+}

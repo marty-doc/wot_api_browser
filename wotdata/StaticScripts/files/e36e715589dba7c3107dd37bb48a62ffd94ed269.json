@@ -1,0 +1,582 @@
+{
+  "analyzed_source_sha1": "35bc7625587a806b90594fd919e840d62bfb6e36", 
+  "attribute_accesses": [
+    {
+      "attribute": "QUEST_USE_FOR_C11N_PROGRESS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EVENT_TYPE.QUEST_USE_FOR_C11N_PROGRESS", 
+      "line_number": 16, 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "attribute": "from_iterable", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itertools.chain.from_iterable", 
+      "line_number": 25, 
+      "scope": "_createCache"
+    }, 
+    {
+      "attribute": "chain", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itertools.chain", 
+      "line_number": 25, 
+      "scope": "_createCache"
+    }, 
+    {
+      "attribute": "load", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pdc.load", 
+      "line_number": 33, 
+      "scope": "init"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "customization_quests", 
+      "target_name": "namedtuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "customizationQuestsFromFile", 
+      "target_name": "readQuestsFromFile"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "customizationQuestsFromFile", 
+      "target_name": "CustomizationQuest"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_createCache", 
+      "target_name": "list"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_createCache", 
+      "target_name": "itertools.chain.from_iterable"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_createCache", 
+      "target_name": "collectSections"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_createCache", 
+      "target_name": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "init", 
+      "target_name": "pdc.load"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "init", 
+      "target_name": "QuestValidationSerializer"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Name(id='pathToFiles', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 15, 
+      "scope": "customizationQuestsFromFile", 
+      "target": "Name(id='pathToFile', ctx=Store())"
+    }, 
+    {
+      "iterator": "Attribute(value=Name(id='EVENT_TYPE', ctx=Load()), attr='QUEST_USE_FOR_C11N_PROGRESS', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 16, 
+      "scope": "customizationQuestsFromFile", 
+      "target": "Name(id='et', ctx=Store())"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='readQuestsFromFile', ctx=Load()), args=[Name(id='pathToFile', ctx=Load()), Name(id='et', ctx=Load()), Name(id='auxData', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 17, 
+      "scope": "customizationQuestsFromFile", 
+      "target": "Name(id='quest', ctx=Store())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "customizationQuestsFromFile", 
+      "value_expression": "Name(id='quests', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "_createCache", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='customizationQuestsFromFile', ctx=Load()), args=[Name(id='customizationQuestSectionList', ctx=Load()), Name(id='auxData', ctx=Load())], keywords=[], starargs=None, kwargs=None), Name(id='auxData', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 31, 
+      "names": [
+        "g_cust_cache"
+      ], 
+      "scope": "init"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "init", 
+      "test": "Compare(left=Name(id='g_cust_cache', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "init", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "customization_quests", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "namedtuple", 
+      "scope": "customization_quests"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "None", 
+      "scope": "customization_quests"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "pathToFiles", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "EVENT_TYPE", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "readQuestsFromFile", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "pathToFile", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "et", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "auxData", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "quest", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "quests", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "questID", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "CustomizationQuest", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "questID", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "questName", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "questDescr", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "questClientData", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "quests", 
+      "scope": "customizationQuestsFromFile"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "list", 
+      "scope": "_createCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "itertools", 
+      "scope": "_createCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "collectSections", 
+      "scope": "_createCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "path", 
+      "scope": "_createCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "C11N_QUESTS_PROGRESSION_SOURCE_PATH", 
+      "scope": "_createCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "customizationQuestsFromFile", 
+      "scope": "_createCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "customizationQuestSectionList", 
+      "scope": "_createCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "auxData", 
+      "scope": "_createCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "auxData", 
+      "scope": "_createCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "g_cust_cache", 
+      "scope": "init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "None", 
+      "scope": "init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "pdc", 
+      "scope": "init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "_createCache", 
+      "scope": "init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "QuestValidationSerializer", 
+      "scope": "init"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "customization_quests", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "customization_quests", 
+      "target_name": "itertools"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "customization_quests", 
+      "target_name": "collections"
+    }, 
+    {
+      "alias": "pdc", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "customization_quests", 
+      "target_name": "persistent_data_cache_common"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "readQuestsFromFile"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "customization_quests", 
+      "target_name": "quest_cache_helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "collectSections"
+        }, 
+        {
+          "alias": "", 
+          "name": "QuestValidationSerializer"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "customization_quests", 
+      "target_name": "quest_xml_source"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EVENT_TYPE"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "customization_quests", 
+      "target_name": "constants"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "35bc7625587a806b90594fd919e840d62bfb6e36", 
+  "size_bytes": 1507, 
+  "source_path": "scripts/common/customization_quests.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "C11N_QUESTS_PROGRESSION_SOURCE_PATH|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "C11N_QUESTS_PROGRESSION_SOURCE_PATH", 
+      "qualified_name": "C11N_QUESTS_PROGRESSION_SOURCE_PATH", 
+      "value_expression": "List(elts=[Str(s='scripts/item_defs/customization/progression/quests')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CustomizationQuest|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "CustomizationQuest", 
+      "qualified_name": "CustomizationQuest", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='CustomizationQuest'), Tuple(elts=[Str(s='questID'), Str(s='questName'), Str(s='questDescr'), Str(s='questClientData')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "g_cust_cache|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "g_cust_cache", 
+      "qualified_name": "g_cust_cache", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "pathToFiles", 
+        "auxData"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "customizationQuestsFromFile|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "customizationQuestsFromFile", 
+      "qualified_name": "customizationQuestsFromFile", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "customizationQuestsFromFile.quests|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "quests", 
+      "qualified_name": "customizationQuestsFromFile.quests", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_createCache|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "_createCache", 
+      "qualified_name": "_createCache", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_createCache.customizationQuestSectionList|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "customizationQuestSectionList", 
+      "qualified_name": "_createCache.customizationQuestSectionList", 
+      "value_expression": "Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='itertools', ctx=Load()), attr='chain', ctx=Load()), attr='from_iterable', ctx=Load()), args=[GeneratorExp(elt=Call(func=Name(id='collectSections', ctx=Load()), args=[Name(id='path', ctx=Load())], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Name(id='path', ctx=Store()), iter=Name(id='C11N_QUESTS_PROGRESSION_SOURCE_PATH', ctx=Load()), ifs=[])])], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_createCache.auxData|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "auxData", 
+      "qualified_name": "_createCache.auxData", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "init|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "init", 
+      "qualified_name": "init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

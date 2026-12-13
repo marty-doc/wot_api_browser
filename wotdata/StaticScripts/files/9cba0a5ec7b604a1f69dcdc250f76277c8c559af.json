@@ -1,0 +1,1274 @@
+{
+  "analyzed_source_sha1": "e7c09863bad5342ffd8a253451f9cd8458cb5bf3", 
+  "attribute_accesses": [
+    {
+      "attribute": "__eventsManager", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventsManager", 
+      "line_number": 15, 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "attribute": "onEventUpdated", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onEventUpdated", 
+      "line_number": 16, 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "attribute": "__eventsManager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventsManager", 
+      "line_number": 16, 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "attribute": "onSettingsChanged", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onSettingsChanged", 
+      "line_number": 17, 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "attribute": "__eventsManager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventsManager", 
+      "line_number": 17, 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "attribute": "onNumberRequesterUpdated", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onNumberRequesterUpdated", 
+      "line_number": 18, 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "attribute": "__eventsManager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventsManager", 
+      "line_number": 18, 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventsManager.clear", 
+      "line_number": 106, 
+      "scope": "ResourceWellController.fini"
+    }, 
+    {
+      "attribute": "__eventsManager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eventsManager", 
+      "line_number": 106, 
+      "scope": "ResourceWellController.fini"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "resource_well_controller", 
+      "target_name": "namedtuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "isEnabled", 
+        "season", 
+        "finishTime", 
+        "remindTime", 
+        "rewards", 
+        "startTime", 
+        "infoPageUrl"
+      ], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "resource_well_controller", 
+      "target_name": "_ResourceWellConfig"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ResourceWellController.__init__", 
+      "target_name": "EventManager"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ResourceWellController.__init__", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ResourceWellController.__init__", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ResourceWellController.__init__", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 55, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ResourceWellController.getReceivedRewardIDs", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 106, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ResourceWellController.fini", 
+      "target_name": "self.__eventsManager.clear"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "resource_well_controller", 
+      "test": "Name(id='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 15, 
+      "scope": "ResourceWellController.__init__", 
+      "target": "self.__eventsManager", 
+      "value_expression": "Call(func=Name(id='EventManager', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "ResourceWellController.__init__", 
+      "target": "self.onEventUpdated", 
+      "value_expression": "Call(func=Name(id='Event', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='__eventsManager', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "ResourceWellController.__init__", 
+      "target": "self.onSettingsChanged", 
+      "value_expression": "Call(func=Name(id='Event', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='__eventsManager', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "ResourceWellController.__init__", 
+      "target": "self.onNumberRequesterUpdated", 
+      "value_expression": "Call(func=Name(id='Event', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='__eventsManager', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "ResourceWellController.config", 
+      "value_expression": "Name(id='_RESOURCE_WELL_CONFIG_STUB', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "ResourceWellController.isEnabled", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "ResourceWellController.isActive", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "ResourceWellController.isStarted", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "ResourceWellController.isFinished", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "ResourceWellController.isNotStarted", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 40, 
+      "scope": "ResourceWellController.isPaused", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 43, 
+      "scope": "ResourceWellController.isForbiddenAccount", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 46, 
+      "scope": "ResourceWellController.isSeasonNumberDefault", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 49, 
+      "scope": "ResourceWellController.getRewardLimit", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 52, 
+      "scope": "ResourceWellController.getCurrentPoints", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 55, 
+      "scope": "ResourceWellController.getReceivedRewardIDs", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 58, 
+      "scope": "ResourceWellController.isRewardReceived", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 61, 
+      "scope": "ResourceWellController.getBalance", 
+      "value_expression": "Dict(keys=[], values=[])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 64, 
+      "scope": "ResourceWellController.getPurchaseMode", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 67, 
+      "scope": "ResourceWellController.getRewardVehicle", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 70, 
+      "scope": "ResourceWellController.getRewardStyleID", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 73, 
+      "scope": "ResourceWellController.getRewardSequence", 
+      "value_expression": "Str(s='')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 76, 
+      "scope": "ResourceWellController.getRewardLeftCount", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 79, 
+      "scope": "ResourceWellController.isParentRewardAvailable", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 82, 
+      "scope": "ResourceWellController.isRewardAvailable", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 85, 
+      "scope": "ResourceWellController.getCurrentRewardID", 
+      "value_expression": "Str(s='')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 88, 
+      "scope": "ResourceWellController.isRewardCountAvailable", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 91, 
+      "scope": "ResourceWellController.getAvailableRewards", 
+      "value_expression": "List(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 94, 
+      "scope": "ResourceWellController.isRewardsOver", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 97, 
+      "scope": "ResourceWellController.isRewardVehicle", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "resource_well_controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "TYPE_CHECKING", 
+      "scope": "resource_well_controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "namedtuple", 
+      "scope": "resource_well_controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "_ResourceWellConfig", 
+      "scope": "resource_well_controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "False", 
+      "scope": "resource_well_controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "EventManager", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "Event", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "Event", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "Event", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "ResourceWellController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "_RESOURCE_WELL_CONFIG_STUB", 
+      "scope": "ResourceWellController.config"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "False", 
+      "scope": "ResourceWellController.isEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "False", 
+      "scope": "ResourceWellController.isActive"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "False", 
+      "scope": "ResourceWellController.isStarted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "False", 
+      "scope": "ResourceWellController.isFinished"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "False", 
+      "scope": "ResourceWellController.isNotStarted"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "False", 
+      "scope": "ResourceWellController.isPaused"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "False", 
+      "scope": "ResourceWellController.isForbiddenAccount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "False", 
+      "scope": "ResourceWellController.isSeasonNumberDefault"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "set", 
+      "scope": "ResourceWellController.getReceivedRewardIDs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "False", 
+      "scope": "ResourceWellController.isRewardReceived"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 64, 
+      "name": "None", 
+      "scope": "ResourceWellController.getPurchaseMode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "None", 
+      "scope": "ResourceWellController.getRewardVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "None", 
+      "scope": "ResourceWellController.getRewardStyleID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 79, 
+      "name": "False", 
+      "scope": "ResourceWellController.isParentRewardAvailable"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 82, 
+      "name": "False", 
+      "scope": "ResourceWellController.isRewardAvailable"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 88, 
+      "name": "False", 
+      "scope": "ResourceWellController.isRewardCountAvailable"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 94, 
+      "name": "False", 
+      "scope": "ResourceWellController.isRewardsOver"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 97, 
+      "name": "False", 
+      "scope": "ResourceWellController.isRewardVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 106, 
+      "name": "self", 
+      "scope": "ResourceWellController.fini"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resource_well_controller", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resource_well_controller", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Dict"
+        }, 
+        {
+          "alias": "", 
+          "name": "Optional"
+        }, 
+        {
+          "alias": "", 
+          "name": "Set"
+        }, 
+        {
+          "alias": "", 
+          "name": "TYPE_CHECKING"
+        }, 
+        {
+          "alias": "", 
+          "name": "List"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resource_well_controller", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EventManager"
+        }, 
+        {
+          "alias": "", 
+          "name": "Event"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resource_well_controller", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IResourceWellController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resource_well_controller", 
+      "target_name": "skeletons.gui.resource_well"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Vehicle"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resource_well_controller", 
+      "target_name": "gui.shared.gui_items.Vehicle"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "resource_well_controller.ResourceWellController", 
+      "target_name": "IResourceWellController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e7c09863bad5342ffd8a253451f9cd8458cb5bf3", 
+  "size_bytes": 2758, 
+  "source_path": "scripts/client/gui/game_control/extension_stubs/resource_well_controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_ResourceWellConfig|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_ResourceWellConfig", 
+      "qualified_name": "_ResourceWellConfig", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='_ResourceWellConfig'), Tuple(elts=[Str(s='isEnabled'), Str(s='season'), Str(s='finishTime'), Str(s='remindTime'), Str(s='rewards'), Str(s='startTime'), Str(s='infoPageUrl')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_RESOURCE_WELL_CONFIG_STUB|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "_RESOURCE_WELL_CONFIG_STUB", 
+      "qualified_name": "_RESOURCE_WELL_CONFIG_STUB", 
+      "value_expression": "Call(func=Name(id='_ResourceWellConfig', ctx=Load()), args=[], keywords=[keyword(arg='isEnabled', value=Name(id='False', ctx=Load())), keyword(arg='season', value=Num(n=0)), keyword(arg='finishTime', value=Num(n=0)), keyword(arg='remindTime', value=Num(n=0)), keyword(arg='rewards', value=Dict(keys=[], values=[])), keyword(arg='startTime', value=Num(n=0)), keyword(arg='infoPageUrl', value=Str(s=''))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IResourceWellController', ctx=Load())"
+      ], 
+      "bases": [
+        "IResourceWellController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "ResourceWellController", 
+      "qualified_name": "ResourceWellController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__init__", 
+      "qualified_name": "ResourceWellController.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.config|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "config", 
+      "qualified_name": "ResourceWellController.config", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "isEnabled", 
+      "qualified_name": "ResourceWellController.isEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isActive|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "isActive", 
+      "qualified_name": "ResourceWellController.isActive", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isStarted|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "isStarted", 
+      "qualified_name": "ResourceWellController.isStarted", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isFinished|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "isFinished", 
+      "qualified_name": "ResourceWellController.isFinished", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isNotStarted|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "isNotStarted", 
+      "qualified_name": "ResourceWellController.isNotStarted", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isPaused|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "isPaused", 
+      "qualified_name": "ResourceWellController.isPaused", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isForbiddenAccount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 42, 
+      "name": "isForbiddenAccount", 
+      "qualified_name": "ResourceWellController.isForbiddenAccount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isSeasonNumberDefault|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 45, 
+      "name": "isSeasonNumberDefault", 
+      "qualified_name": "ResourceWellController.isSeasonNumberDefault", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "rewardID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getRewardLimit|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 48, 
+      "name": "getRewardLimit", 
+      "qualified_name": "ResourceWellController.getRewardLimit", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getCurrentPoints|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 51, 
+      "name": "getCurrentPoints", 
+      "qualified_name": "ResourceWellController.getCurrentPoints", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getReceivedRewardIDs|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 54, 
+      "name": "getReceivedRewardIDs", 
+      "qualified_name": "ResourceWellController.getReceivedRewardIDs", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "rewardID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isRewardReceived|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 57, 
+      "name": "isRewardReceived", 
+      "qualified_name": "ResourceWellController.isRewardReceived", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getBalance|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 60, 
+      "name": "getBalance", 
+      "qualified_name": "ResourceWellController.getBalance", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getPurchaseMode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 63, 
+      "name": "getPurchaseMode", 
+      "qualified_name": "ResourceWellController.getPurchaseMode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "rewardID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getRewardVehicle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 66, 
+      "name": "getRewardVehicle", 
+      "qualified_name": "ResourceWellController.getRewardVehicle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "rewardID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getRewardStyleID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 69, 
+      "name": "getRewardStyleID", 
+      "qualified_name": "ResourceWellController.getRewardStyleID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "rewardID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getRewardSequence|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 72, 
+      "name": "getRewardSequence", 
+      "qualified_name": "ResourceWellController.getRewardSequence", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "rewardID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getRewardLeftCount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 75, 
+      "name": "getRewardLeftCount", 
+      "qualified_name": "ResourceWellController.getRewardLeftCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "rewardID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isParentRewardAvailable|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 78, 
+      "name": "isParentRewardAvailable", 
+      "qualified_name": "ResourceWellController.isParentRewardAvailable", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "rewardID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isRewardAvailable|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 81, 
+      "name": "isRewardAvailable", 
+      "qualified_name": "ResourceWellController.isRewardAvailable", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getCurrentRewardID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 84, 
+      "name": "getCurrentRewardID", 
+      "qualified_name": "ResourceWellController.getCurrentRewardID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "rewardID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isRewardCountAvailable|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 87, 
+      "name": "isRewardCountAvailable", 
+      "qualified_name": "ResourceWellController.isRewardCountAvailable", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.getAvailableRewards|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 90, 
+      "name": "getAvailableRewards", 
+      "qualified_name": "ResourceWellController.getAvailableRewards", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isRewardsOver|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 93, 
+      "name": "isRewardsOver", 
+      "qualified_name": "ResourceWellController.isRewardsOver", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehicleCD"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.isRewardVehicle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 96, 
+      "name": "isRewardVehicle", 
+      "qualified_name": "ResourceWellController.isRewardVehicle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.startNumberRequesters|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 99, 
+      "name": "startNumberRequesters", 
+      "qualified_name": "ResourceWellController.startNumberRequesters", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.stopNumberRequesters|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 102, 
+      "name": "stopNumberRequesters", 
+      "qualified_name": "ResourceWellController.stopNumberRequesters", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ResourceWellController.fini|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 105, 
+      "name": "fini", 
+      "qualified_name": "ResourceWellController.fini", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

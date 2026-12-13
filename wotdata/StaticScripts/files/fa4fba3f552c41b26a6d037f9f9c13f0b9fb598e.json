@@ -1,0 +1,293 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "db8b519a182df2dc5012ae439abe6a9b38a12c65", 
+  "attribute_accesses": [
+    {
+      "attribute": "contentID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "event.contentID", 
+      "line_number": 8, 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "attribute": "SkillOrderTooltip", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.frontline.lobby.tooltips.SkillOrderTooltip", 
+      "line_number": 8, 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "attribute": "tooltips", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.frontline.lobby.tooltips", 
+      "line_number": 8, 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "attribute": "lobby", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.frontline.lobby", 
+      "line_number": 8, 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "attribute": "frontline", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.frontline", 
+      "line_number": 8, 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "attribute": "views", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views", 
+      "line_number": 8, 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "attribute": "createToolTipContent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().createToolTipContent", 
+      "line_number": 11, 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }
+  ], 
+  "bytecode_size_bytes": 1034, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineAmmunitionPanelView.createToolTipContent", 
+      "target_name": "R.views.frontline.lobby.tooltips.SkillOrderTooltip"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineAmmunitionPanelView.createToolTipContent", 
+      "target_name": "SkillOrderTooltip"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineAmmunitionPanelView.createToolTipContent", 
+      "target_name": "super().createToolTipContent"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineAmmunitionPanelView.createToolTipContent", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent", 
+      "test": "Compare(left=Attribute(value=Name(id='event', ctx=Load()), attr='contentID', ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='views', ctx=Load()), attr='frontline', ctx=Load()), attr='lobby', ctx=Load()), attr='tooltips', ctx=Load()), attr='SkillOrderTooltip', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent", 
+      "value_expression": "Call(func=Name(id='SkillOrderTooltip', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='FrontlineAmmunitionPanelView', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='createToolTipContent', ctx=Load()), args=[Name(id='event', ctx=Load()), Name(id='contentID', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_nwmcgq', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\fa4fba3f552c_ammunition_panel.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 656, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1034, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:12:01 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:12:01 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "ammunition_panel", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "event", 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "R", 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "SkillOrderTooltip", 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "FrontlineAmmunitionPanelView", 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "event", 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "contentID", 
+      "scope": "FrontlineAmmunitionPanelView.createToolTipContent"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ammunition_panel", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HangarAmmunitionPanelView"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ammunition_panel", 
+      "target_name": "gui.impl.lobby.tank_setup.ammunition_panel.hangar_view"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "ammunition_panel.FrontlineAmmunitionPanelView", 
+      "target_name": "HangarAmmunitionPanelView"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SkillOrderTooltip"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ammunition_panel", 
+      "target_name": "frontline.gui.impl.lobby.tooltips.skill_order_tooltip"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ce29fe206b32afaf01bf384a8de6790207f3278d", 
+  "size_bytes": 656, 
+  "source_path": "scripts/client/gui/impl/lobby/tank_setup/frontline/ammunition_panel.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='HangarAmmunitionPanelView', ctx=Load())"
+      ], 
+      "bases": [
+        "HangarAmmunitionPanelView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlineAmmunitionPanelView|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FrontlineAmmunitionPanelView", 
+      "qualified_name": "FrontlineAmmunitionPanelView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "event", 
+        "contentID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlineAmmunitionPanelView.createToolTipContent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "createToolTipContent", 
+      "qualified_name": "FrontlineAmmunitionPanelView.createToolTipContent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

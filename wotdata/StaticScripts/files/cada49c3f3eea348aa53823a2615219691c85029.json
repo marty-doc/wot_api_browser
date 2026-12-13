@@ -1,0 +1,154 @@
+{
+  "analyzed_source_sha1": "ac4c550dbc248f9449c79421323157dd8796a16b", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS"
+    }, 
+    {
+      "attribute": "as_setParamsType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setParamsType", 
+      "line_number": 8, 
+      "scope": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS", 
+      "target_name": "self.flashObject.as_setParamsType"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setParamsType', ctx=Load()), args=[Name(id='type', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ShellParamsSwitcherWidgetMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "type", 
+      "scope": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicWidget"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ShellParamsSwitcherWidgetMeta", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.vehicle_mechanics.mechanic_widgets.vehicle_mechanic_widget"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ShellParamsSwitcherWidgetMeta.ShellParamsSwitcherWidgetMeta", 
+      "target_name": "VehicleMechanicWidget"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ac4c550dbc248f9449c79421323157dd8796a16b", 
+  "size_bytes": 432, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/ShellParamsSwitcherWidgetMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleMechanicWidget', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleMechanicWidget"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellParamsSwitcherWidgetMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ShellParamsSwitcherWidgetMeta", 
+      "qualified_name": "ShellParamsSwitcherWidgetMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "type"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_setParamsTypeS", 
+      "qualified_name": "ShellParamsSwitcherWidgetMeta.as_setParamsTypeS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

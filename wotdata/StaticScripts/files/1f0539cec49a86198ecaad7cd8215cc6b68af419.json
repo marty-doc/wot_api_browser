@@ -1,0 +1,191 @@
+{
+  "analyzed_source_sha1": "fd9e6db3432d756cb5a974e347e70f3697f98624", 
+  "attribute_accesses": [
+    {
+      "attribute": "pack", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "RosterSlot10().pack", 
+      "line_number": 10, 
+      "scope": "LastStandRoster"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LastStandRoster", 
+      "target_name": "RosterSlot10().pack"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LastStandRoster", 
+      "target_name": "RosterSlot10"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "last_stand_roster_config", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "RosterSlot10", 
+      "scope": "LastStandRoster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "RosterSlot10", 
+      "scope": "LastStandRoster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "BaseUnitRosterLimits", 
+      "scope": "LastStandRoster"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "last_stand_roster_config", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseUnitRoster"
+        }, 
+        {
+          "alias": "", 
+          "name": "BaseUnitRosterLimits"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "last_stand_roster_config", 
+      "target_name": "UnitRoster"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RosterSlot10"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "last_stand_roster_config", 
+      "target_name": "unit_roster_config"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "last_stand_roster_config.LastStandRoster", 
+      "target_name": "BaseUnitRoster"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fd9e6db3432d756cb5a974e347e70f3697f98624", 
+  "size_bytes": 442, 
+  "source_path": "scripts/common/last_stand_common/last_stand_roster_config.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseUnitRoster', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseUnitRoster"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LastStandRoster|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "LastStandRoster", 
+      "qualified_name": "LastStandRoster", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LastStandRoster.MAX_SLOTS|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "MAX_SLOTS", 
+      "qualified_name": "LastStandRoster.MAX_SLOTS", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LastStandRoster.MAX_EMPTY_SLOTS|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "MAX_EMPTY_SLOTS", 
+      "qualified_name": "LastStandRoster.MAX_EMPTY_SLOTS", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LastStandRoster.SLOT_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "SLOT_TYPE", 
+      "qualified_name": "LastStandRoster.SLOT_TYPE", 
+      "value_expression": "Name(id='RosterSlot10', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LastStandRoster.DEFAULT_SLOT_PACK|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "DEFAULT_SLOT_PACK", 
+      "qualified_name": "LastStandRoster.DEFAULT_SLOT_PACK", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='RosterSlot10', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='pack', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LastStandRoster.LIMITS_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "LIMITS_TYPE", 
+      "qualified_name": "LastStandRoster.LIMITS_TYPE", 
+      "value_expression": "Name(id='BaseUnitRosterLimits', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "0e8571d6cb63ceb31b2e0cfc86bd1fb7390eec54", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 8, 
+      "scope": "login_screen"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 15, 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GameLoadingStates.LOGIN_SCREEN.value", 
+      "line_number": 15, 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "attribute": "LOGIN_SCREEN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GameLoadingStates.LOGIN_SCREEN", 
+      "line_number": 15, 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "attribute": "UNDEFINED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "StateFlags.UNDEFINED", 
+      "line_number": 15, 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "attribute": "_nextSlideDuration", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._nextSlideDuration", 
+      "line_number": 16, 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "attribute": "_nextSlideDuration", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._nextSlideDuration", 
+      "line_number": 20, 
+      "scope": "LoginScreenState.nextSlideDuration"
+    }, 
+    {
+      "attribute": "_onEntered", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._onEntered", 
+      "line_number": 23, 
+      "scope": "LoginScreenState._onEntered"
+    }, 
+    {
+      "attribute": "bringLoadingViewToBottom", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "game_loading_bindings.bringLoadingViewToBottom", 
+      "line_number": 24, 
+      "scope": "LoginScreenState._onEntered"
+    }
+  ], 
+  "bytecode_size_bytes": 1861, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "stateID", 
+        "flags", 
+        "images", 
+        "imageViewSettings"
+      ], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LoginScreenState.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LoginScreenState.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "LoginScreenState._onEntered", 
+      "target_name": "super()._onEntered"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LoginScreenState._onEntered", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LoginScreenState._onEntered", 
+      "target_name": "game_loading_bindings.bringLoadingViewToBottom"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "login_screen", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "LoginScreenState.__init__", 
+      "target": "self._nextSlideDuration", 
+      "value_expression": "Name(id='nextSlideDuration', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "LoginScreenState.nextSlideDuration", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_nextSlideDuration', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_keyad1', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\6d30d2ad5455_login_screen.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1125, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1861, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:36:06 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:36:06 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "login_screen", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "typing", 
+      "scope": "login_screen"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "super", 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "LoginScreenState", 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "GameLoadingStates", 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "StateFlags", 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "images", 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "viewSettings", 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "nextSlideDuration", 
+      "scope": "LoginScreenState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "LoginScreenState.nextSlideDuration"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "super", 
+      "scope": "LoginScreenState._onEntered"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "LoginScreenState", 
+      "scope": "LoginScreenState._onEntered"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "LoginScreenState._onEntered"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "event", 
+      "scope": "LoginScreenState._onEntered"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "game_loading_bindings", 
+      "scope": "LoginScreenState._onEntered"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "login_screen", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "login_screen", 
+      "target_name": "game_loading_bindings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StateFlags"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "login_screen", 
+      "target_name": "frameworks_common.state_machine"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GameLoadingStates"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "login_screen", 
+      "target_name": "gui.game_loading.state_machine.const"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ImageViewSettingsModel"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "login_screen", 
+      "target_name": "gui.game_loading.state_machine.models"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StaticSlideState"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "login_screen", 
+      "target_name": "gui.game_loading.state_machine.states.slide"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CdnImagesResources"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "login_screen", 
+      "target_name": "gui.game_loading.resources.cdn.images"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "login_screen.LoginScreenState", 
+      "target_name": "StaticSlideState"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "05cfb0e117f64a9ea3d1b549d71f91638f04fb5d", 
+  "size_bytes": 1125, 
+  "source_path": "scripts/client/gui/game_loading/state_machine/states/login_screen.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='StaticSlideState', ctx=Load())"
+      ], 
+      "bases": [
+        "StaticSlideState"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoginScreenState|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "LoginScreenState", 
+      "qualified_name": "LoginScreenState", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoginScreenState.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "__slots__", 
+      "qualified_name": "LoginScreenState.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='_nextSlideDuration')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "images", 
+        "nextSlideDuration", 
+        "viewSettings"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoginScreenState.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__init__", 
+      "qualified_name": "LoginScreenState.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoginScreenState.nextSlideDuration|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "nextSlideDuration", 
+      "qualified_name": "LoginScreenState.nextSlideDuration", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "event"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoginScreenState._onEntered|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "_onEntered", 
+      "qualified_name": "LoginScreenState._onEntered", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

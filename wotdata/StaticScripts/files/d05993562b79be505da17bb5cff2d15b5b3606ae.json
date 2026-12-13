@@ -1,0 +1,92 @@
+{
+  "analyzed_source_sha1": "69b12909c7823159b29774e731b14722c398d487", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "settings", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "SF_LOBBY", 
+      "scope": "APP_NAME_SPACE"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "SF_BATTLE", 
+      "scope": "APP_NAME_SPACE"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "settings.APP_NAME_SPACE", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "69b12909c7823159b29774e731b14722c398d487", 
+  "size_bytes": 203, 
+  "source_path": "scripts/client/gui/app_loader/settings.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "APP_NAME_SPACE|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "APP_NAME_SPACE", 
+      "qualified_name": "APP_NAME_SPACE", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "APP_NAME_SPACE.SF_LOBBY|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "SF_LOBBY", 
+      "qualified_name": "APP_NAME_SPACE.SF_LOBBY", 
+      "value_expression": "Str(s='scaleform/lobby')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "APP_NAME_SPACE.SF_BATTLE|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "SF_BATTLE", 
+      "qualified_name": "APP_NAME_SPACE.SF_BATTLE", 
+      "value_expression": "Str(s='scaleform/battle')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "APP_NAME_SPACE.RANGE|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "RANGE", 
+      "qualified_name": "APP_NAME_SPACE.RANGE", 
+      "value_expression": "Tuple(elts=[Name(id='SF_LOBBY', ctx=Load()), Name(id='SF_BATTLE', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

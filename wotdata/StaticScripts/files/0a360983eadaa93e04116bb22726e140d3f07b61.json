@@ -1,0 +1,139 @@
+{
+  "analyzed_source_sha1": "5cc9f9d36da2071bdee742268a5ece59daa63add", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 3, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "mod_generics_cache", 
+      "target_name": "TypeVar"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "mod_generics_cache", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "TypeVar", 
+      "scope": "mod_generics_cache"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TypeVar"
+        }, 
+        {
+          "alias": "", 
+          "name": "Generic"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mod_generics_cache", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "mod_generics_cache.A", 
+      "target_name": "Generic"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "mod_generics_cache.B", 
+      "target_name": "Generic"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "mod_generics_cache.B.A", 
+      "target_name": "Generic"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5cc9f9d36da2071bdee742268a5ece59daa63add", 
+  "size_bytes": 245, 
+  "source_path": "scripts/common/site-packages/typing-3.10.0.0/mod_generics_cache.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "T|assignment", 
+      "kind": "assignment", 
+      "line": 3, 
+      "name": "T", 
+      "qualified_name": "T", 
+      "value_expression": "Call(func=Name(id='TypeVar', ctx=Load()), args=[Str(s='T')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Subscript(value=Name(id='Generic', ctx=Load()), slice=Index(value=Name(id='T', ctx=Load())), ctx=Load())"
+      ], 
+      "bases": [
+        "Generic"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "A|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "A", 
+      "qualified_name": "A", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Subscript(value=Name(id='Generic', ctx=Load()), slice=Index(value=Name(id='T', ctx=Load())), ctx=Load())"
+      ], 
+      "bases": [
+        "Generic"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "B|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "B", 
+      "qualified_name": "B", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Subscript(value=Name(id='Generic', ctx=Load()), slice=Index(value=Name(id='T', ctx=Load())), ctx=Load())"
+      ], 
+      "bases": [
+        "Generic"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "B.A|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "A", 
+      "qualified_name": "B.A", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

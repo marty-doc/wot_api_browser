@@ -1,0 +1,556 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "aabd844aaf02f30834a22f56f7f1cba4ec1aa7e4", 
+  "attribute_accesses": [
+    {
+      "attribute": "__currencies", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__currencies", 
+      "line_number": 9, 
+      "scope": "DynamicCurrenciesData.__init__"
+    }, 
+    {
+      "attribute": "__loaded", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__loaded", 
+      "line_number": 10, 
+      "scope": "DynamicCurrenciesData.__init__"
+    }, 
+    {
+      "attribute": "__currencies", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__currencies", 
+      "line_number": 13, 
+      "scope": "DynamicCurrenciesData.getData"
+    }, 
+    {
+      "attribute": "__currencies", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__currencies", 
+      "line_number": 16, 
+      "scope": "DynamicCurrenciesData.setData"
+    }, 
+    {
+      "attribute": "__loaded", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__loaded", 
+      "line_number": 17, 
+      "scope": "DynamicCurrenciesData.setData"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__currencies.update", 
+      "line_number": 20, 
+      "scope": "DynamicCurrenciesData.replaceData"
+    }, 
+    {
+      "attribute": "__currencies", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__currencies", 
+      "line_number": 20, 
+      "scope": "DynamicCurrenciesData.replaceData"
+    }, 
+    {
+      "attribute": "__loaded", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__loaded", 
+      "line_number": 24, 
+      "scope": "DynamicCurrenciesData.loaded"
+    }, 
+    {
+      "attribute": "__loaded", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__loaded", 
+      "line_number": 27, 
+      "scope": "DynamicCurrenciesData.isCurrencyCodeCorrect"
+    }, 
+    {
+      "attribute": "__currencies", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__currencies", 
+      "line_number": 27, 
+      "scope": "DynamicCurrenciesData.isCurrencyCodeCorrect"
+    }, 
+    {
+      "attribute": "hexdigest", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "md5().hexdigest", 
+      "line_number": 31, 
+      "scope": "getCurrencyCD"
+    }
+  ], 
+  "bytecode_size_bytes": 1857, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "DynamicCurrenciesData.replaceData", 
+      "target_name": "self.__currencies.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getCurrencyCD", 
+      "target_name": "md5().hexdigest"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getCurrencyCD", 
+      "target_name": "md5"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getCurrencyCD", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "dynamic_currencies", 
+      "target_name": "DynamicCurrenciesData"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "DynamicCurrenciesData.__init__", 
+      "target": "self.__currencies", 
+      "value_expression": "Dict(keys=[], values=[])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "DynamicCurrenciesData.__init__", 
+      "target": "self.__loaded", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "DynamicCurrenciesData.getData", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__currencies', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "DynamicCurrenciesData.setData", 
+      "target": "self.__currencies", 
+      "value_expression": "Name(id='data', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "DynamicCurrenciesData.setData", 
+      "target": "self.__loaded", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "DynamicCurrenciesData.loaded", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__loaded', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "DynamicCurrenciesData.isCurrencyCodeCorrect", 
+      "value_expression": "BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='__loaded', ctx=Load())), Compare(left=Name(id='currencyCode', ctx=Load()), ops=[In()], comparators=[Attribute(value=Name(id='self', ctx=Load()), attr='__currencies', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "getCurrencyCD", 
+      "value_expression": "Call(func=Name(id='int', ctx=Load()), args=[Name(id='cd_hex', ctx=Load()), Num(n=16)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_byvpte', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\a7fdff9347e5_dynamic_currencies.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 866, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1857, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:18:24 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:18:24 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "dynamic_currencies", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "DynamicCurrenciesData.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "DynamicCurrenciesData.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "False", 
+      "scope": "DynamicCurrenciesData.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "DynamicCurrenciesData.getData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "DynamicCurrenciesData.setData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "data", 
+      "scope": "DynamicCurrenciesData.setData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "DynamicCurrenciesData.setData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "True", 
+      "scope": "DynamicCurrenciesData.setData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "DynamicCurrenciesData.replaceData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "data", 
+      "scope": "DynamicCurrenciesData.replaceData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "DynamicCurrenciesData.loaded"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "DynamicCurrenciesData.isCurrencyCodeCorrect"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "currencyCode", 
+      "scope": "DynamicCurrenciesData.isCurrencyCodeCorrect"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "DynamicCurrenciesData.isCurrencyCodeCorrect"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "md5", 
+      "scope": "getCurrencyCD"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "currencyCode", 
+      "scope": "getCurrencyCD"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "int", 
+      "scope": "getCurrencyCD"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "cd_hex", 
+      "scope": "getCurrencyCD"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "DynamicCurrenciesData", 
+      "scope": "dynamic_currencies"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dynamic_currencies", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "md5"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dynamic_currencies", 
+      "target_name": "hashlib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Dict"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dynamic_currencies", 
+      "target_name": "typing"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f76b095af623502bafbd014b4a046dca29284475", 
+  "size_bytes": 866, 
+  "source_path": "scripts/common/dynamic_currencies.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DynamicCurrenciesData|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "DynamicCurrenciesData", 
+      "qualified_name": "DynamicCurrenciesData", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DynamicCurrenciesData.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "DynamicCurrenciesData.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DynamicCurrenciesData.getData|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getData", 
+      "qualified_name": "DynamicCurrenciesData.getData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DynamicCurrenciesData.setData|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "setData", 
+      "qualified_name": "DynamicCurrenciesData.setData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DynamicCurrenciesData.replaceData|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "replaceData", 
+      "qualified_name": "DynamicCurrenciesData.replaceData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DynamicCurrenciesData.loaded|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "loaded", 
+      "qualified_name": "DynamicCurrenciesData.loaded", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "currencyCode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DynamicCurrenciesData.isCurrencyCodeCorrect|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "isCurrencyCodeCorrect", 
+      "qualified_name": "DynamicCurrenciesData.isCurrencyCodeCorrect", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "currencyCode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCurrencyCD|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "getCurrencyCD", 
+      "qualified_name": "getCurrencyCD", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCurrencyCD.cd_hex|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "cd_hex", 
+      "qualified_name": "getCurrencyCD.cd_hex", 
+      "value_expression": "Subscript(value=Call(func=Attribute(value=Call(func=Name(id='md5', ctx=Load()), args=[Name(id='currencyCode', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='hexdigest', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), slice=Slice(lower=None, upper=Num(n=7), step=None), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "g_dynamicCurrenciesData|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "g_dynamicCurrenciesData", 
+      "qualified_name": "g_dynamicCurrenciesData", 
+      "value_expression": "Call(func=Name(id='DynamicCurrenciesData', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

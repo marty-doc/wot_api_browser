@@ -1,0 +1,656 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "9ce696ff1ee4a64572a4ea9b626fc47959c2cb6e", 
+  "attribute_accesses": [
+    {
+      "attribute": "REMOVE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BonusCapsConst.REMOVE", 
+      "line_number": 14, 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "attribute": "ADD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BonusCapsConst.ADD", 
+      "line_number": 15, 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "attribute": "OVERRIDE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BonusCapsConst.OVERRIDE", 
+      "line_number": 16, 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "attribute": "__config", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__config", 
+      "line_number": 21, 
+      "scope": "BonusCapsConfig.__init__"
+    }, 
+    {
+      "attribute": "__config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__config", 
+      "line_number": 24, 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "attribute": "__OPERATIONS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__OPERATIONS", 
+      "line_number": 27, 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__config.get", 
+      "line_number": 32, 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }, 
+    {
+      "attribute": "__config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__config", 
+      "line_number": 32, 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }, 
+    {
+      "attribute": "__performOperations", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__performOperations", 
+      "line_number": 35, 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }
+  ], 
+  "bytecode_size_bytes": 2091, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BonusCapsConfig.__performOperations", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BonusCapsConfig.__performOperations", 
+      "target_name": "self.__OPERATIONS"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BonusCapsConfig.getModifiedBonusCaps", 
+      "target_name": "self.__config.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BonusCapsConfig.getModifiedBonusCaps", 
+      "target_name": "frozenset"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BonusCapsConfig.getModifiedBonusCaps", 
+      "target_name": "self.__performOperations"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "BonusCapsConfig.__init__", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='config', ctx=Load()))"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 21, 
+      "scope": "BonusCapsConfig.__init__", 
+      "target": "self.__config", 
+      "value_expression": "Name(id='config', ctx=Load())"
+    }, 
+    {
+      "iterator": "Name(id='configBonusCaps', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 26, 
+      "scope": "BonusCapsConfig.__performOperations", 
+      "target": "Name(id='operation', ctx=Store())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "BonusCapsConfig.__performOperations", 
+      "value_expression": "Name(id='resultBonusCaps', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps", 
+      "test": "Compare(left=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__config', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='arenaBonusType', ctx=Load()), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps", 
+      "value_expression": "Name(id='defaultBonusCaps', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 35, 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps", 
+      "value_expression": "Call(func=Name(id='frozenset', ctx=Load()), args=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='__performOperations', ctx=Load()), args=[Name(id='arenaBonusType', ctx=Load()), Name(id='defaultBonusCaps', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_w3vdwg', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\2d5febbd44f6_BonusCaps.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1270, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2091, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:09:29 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:09:29 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "BonusCaps", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "BonusCapsConst", 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "BonusCapsConst", 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "BonusCapsConst", 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "x", 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "y", 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "x", 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "y", 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "y", 
+      "scope": "BonusCapsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "config", 
+      "scope": "BonusCapsConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "BonusCapsConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "config", 
+      "scope": "BonusCapsConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "arenaBonusType", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "set", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "defaultBonusCaps", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "configBonusCaps", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "operation", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "resultBonusCaps", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "configBonusCaps", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "operation", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "resultBonusCaps", 
+      "scope": "BonusCapsConfig.__performOperations"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "self", 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "arenaBonusType", 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "None", 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "None", 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "defaultBonusCaps", 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "frozenset", 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "self", 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "arenaBonusType", 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "defaultBonusCaps", 
+      "scope": "BonusCapsConfig.getModifiedBonusCaps"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BonusCaps", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Dict"
+        }, 
+        {
+          "alias": "", 
+          "name": "Optional"
+        }, 
+        {
+          "alias": "", 
+          "name": "Set"
+        }, 
+        {
+          "alias": "", 
+          "name": "FrozenSet"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BonusCaps", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "BonusCaps.BonusCapsConst", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "BonusCaps.BonusCapsConfig", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a385a262f3bc79138122988960c118b3018cd43c", 
+  "size_bytes": 1270, 
+  "source_path": "scripts/common/BonusCaps.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConst|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "BonusCapsConst", 
+      "qualified_name": "BonusCapsConst", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConst.CONFIG_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "CONFIG_NAME", 
+      "qualified_name": "BonusCapsConst.CONFIG_NAME", 
+      "value_expression": "Str(s='bonus_caps_override_config')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConst.REMOVE|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "REMOVE", 
+      "qualified_name": "BonusCapsConst.REMOVE", 
+      "value_expression": "Str(s='remove')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConst.ADD|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "ADD", 
+      "qualified_name": "BonusCapsConst.ADD", 
+      "value_expression": "Str(s='add')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConst.OVERRIDE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "OVERRIDE", 
+      "qualified_name": "BonusCapsConst.OVERRIDE", 
+      "value_expression": "Str(s='override')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConfig|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "BonusCapsConfig", 
+      "qualified_name": "BonusCapsConfig", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConfig.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "__slots__", 
+      "qualified_name": "BonusCapsConfig.__slots__", 
+      "value_expression": "Set(elts=[Str(s='__config')])", 
+      "value_node_type": "Set", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConfig.__OPERATIONS|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "__OPERATIONS", 
+      "qualified_name": "BonusCapsConfig.__OPERATIONS", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='BonusCapsConst', ctx=Load()), attr='REMOVE', ctx=Load()), Attribute(value=Name(id='BonusCapsConst', ctx=Load()), attr='ADD', ctx=Load()), Attribute(value=Name(id='BonusCapsConst', ctx=Load()), attr='OVERRIDE', ctx=Load())], values=[Lambda(args=arguments(args=[Name(id='x', ctx=Param()), Name(id='y', ctx=Param())], vararg=None, kwarg=None, defaults=[]), body=BinOp(left=Name(id='x', ctx=Load()), op=Sub(), right=Name(id='y', ctx=Load()))), Lambda(args=arguments(args=[Name(id='x', ctx=Param()), Name(id='y', ctx=Param())], vararg=None, kwarg=None, defaults=[]), body=BinOp(left=Name(id='x', ctx=Load()), op=BitOr(), right=Name(id='y', ctx=Load()))), Lambda(args=arguments(args=[Name(id='x', ctx=Param()), Name(id='y', ctx=Param())], vararg=None, kwarg=None, defaults=[]), body=Name(id='y', ctx=Load()))])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "config"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConfig.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "__init__", 
+      "qualified_name": "BonusCapsConfig.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConfig.__init__.config|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "config", 
+      "qualified_name": "BonusCapsConfig.__init__.config", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "arenaBonusType", 
+        "defaultBonusCaps"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConfig.__performOperations|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "__performOperations", 
+      "qualified_name": "BonusCapsConfig.__performOperations", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConfig.__performOperations.configBonusCaps|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "configBonusCaps", 
+      "qualified_name": "BonusCapsConfig.__performOperations.configBonusCaps", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='self', ctx=Load()), attr='__config', ctx=Load()), slice=Index(value=Name(id='arenaBonusType', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConfig.__performOperations.resultBonusCaps|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "resultBonusCaps", 
+      "qualified_name": "BonusCapsConfig.__performOperations.resultBonusCaps", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[Name(id='defaultBonusCaps', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConfig.__performOperations.resultBonusCaps|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "resultBonusCaps", 
+      "qualified_name": "BonusCapsConfig.__performOperations.resultBonusCaps", 
+      "value_expression": "Call(func=Subscript(value=Attribute(value=Name(id='self', ctx=Load()), attr='__OPERATIONS', ctx=Load()), slice=Index(value=Name(id='operation', ctx=Load())), ctx=Load()), args=[Name(id='resultBonusCaps', ctx=Load()), Subscript(value=Name(id='configBonusCaps', ctx=Load()), slice=Index(value=Name(id='operation', ctx=Load())), ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "arenaBonusType", 
+        "defaultBonusCaps"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BonusCapsConfig.getModifiedBonusCaps|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "getModifiedBonusCaps", 
+      "qualified_name": "BonusCapsConfig.getModifiedBonusCaps", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

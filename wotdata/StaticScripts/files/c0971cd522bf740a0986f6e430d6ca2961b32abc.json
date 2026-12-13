@@ -1,0 +1,253 @@
+{
+  "analyzed_source_sha1": "0d95d86874b275b25d2eb1e01787c31295a82373", 
+  "attribute_accesses": [
+    {
+      "attribute": "getControllingVehicle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__session.shared.vehicleState.getControllingVehicle", 
+      "line_number": 11, 
+      "scope": "StoryModeSixthSenseIndicator._isSixthSenseEnabled"
+    }, 
+    {
+      "attribute": "vehicleState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__session.shared.vehicleState", 
+      "line_number": 11, 
+      "scope": "StoryModeSixthSenseIndicator._isSixthSenseEnabled"
+    }, 
+    {
+      "attribute": "shared", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__session.shared", 
+      "line_number": 11, 
+      "scope": "StoryModeSixthSenseIndicator._isSixthSenseEnabled"
+    }, 
+    {
+      "attribute": "__session", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__session", 
+      "line_number": 11, 
+      "scope": "StoryModeSixthSenseIndicator._isSixthSenseEnabled"
+    }, 
+    {
+      "attribute": "dynamicComponents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.dynamicComponents", 
+      "line_number": 12, 
+      "scope": "StoryModeSixthSenseIndicator._isSixthSenseEnabled"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeSixthSenseIndicator", 
+      "target_name": "descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StoryModeSixthSenseIndicator._isSixthSenseEnabled", 
+      "target_name": "self.__session.shared.vehicleState.getControllingVehicle"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "StoryModeSixthSenseIndicator._isSixthSenseEnabled", 
+      "value_expression": "Name(id='enabled', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "sixth_sence_indicator", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "descriptor", 
+      "scope": "StoryModeSixthSenseIndicator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "IBattleSessionProvider", 
+      "scope": "StoryModeSixthSenseIndicator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "StoryModeSixthSenseIndicator._isSixthSenseEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "vehicle", 
+      "scope": "StoryModeSixthSenseIndicator._isSixthSenseEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "vehicle", 
+      "scope": "StoryModeSixthSenseIndicator._isSixthSenseEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "enabled", 
+      "scope": "StoryModeSixthSenseIndicator._isSixthSenseEnabled"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sixth_sence_indicator", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SixthSenseIndicator"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sixth_sence_indicator", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.indicators"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "descriptor"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sixth_sence_indicator", 
+      "target_name": "helpers.dependency"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleSessionProvider"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sixth_sence_indicator", 
+      "target_name": "skeletons.gui.battle_session"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "sixth_sence_indicator.StoryModeSixthSenseIndicator", 
+      "target_name": "SixthSenseIndicator"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0d95d86874b275b25d2eb1e01787c31295a82373", 
+  "size_bytes": 701, 
+  "source_path": "scripts/client/story_mode/gui/scaleform/daapi/view/battle/sixth_sence_indicator.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SixthSenseIndicator', ctx=Load())"
+      ], 
+      "bases": [
+        "SixthSenseIndicator"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeSixthSenseIndicator|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "StoryModeSixthSenseIndicator", 
+      "qualified_name": "StoryModeSixthSenseIndicator", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeSixthSenseIndicator.__session|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__session", 
+      "qualified_name": "StoryModeSixthSenseIndicator.__session", 
+      "value_expression": "Call(func=Name(id='descriptor', ctx=Load()), args=[Name(id='IBattleSessionProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeSixthSenseIndicator._isSixthSenseEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_isSixthSenseEnabled", 
+      "qualified_name": "StoryModeSixthSenseIndicator._isSixthSenseEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeSixthSenseIndicator._isSixthSenseEnabled.vehicle|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "vehicle", 
+      "qualified_name": "StoryModeSixthSenseIndicator._isSixthSenseEnabled.vehicle", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__session', ctx=Load()), attr='shared', ctx=Load()), attr='vehicleState', ctx=Load()), attr='getControllingVehicle', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StoryModeSixthSenseIndicator._isSixthSenseEnabled.enabled|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "enabled", 
+      "qualified_name": "StoryModeSixthSenseIndicator._isSixthSenseEnabled.enabled", 
+      "value_expression": "BoolOp(op=And(), values=[Name(id='vehicle', ctx=Load()), Compare(left=Str(s='SMDetectionDelayObservableComponent'), ops=[NotIn()], comparators=[Attribute(value=Name(id='vehicle', ctx=Load()), attr='dynamicComponents', ctx=Load())])])", 
+      "value_node_type": "BoolOp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

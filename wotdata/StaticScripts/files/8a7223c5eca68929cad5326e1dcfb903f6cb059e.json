@@ -1,0 +1,154 @@
+{
+  "analyzed_source_sha1": "7657e3cc4baca071f7f61961f5ec267a17e44351", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "BattleRoyaleLoadingMeta.as_setHeaderDataS"
+    }, 
+    {
+      "attribute": "as_setHeaderData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setHeaderData", 
+      "line_number": 8, 
+      "scope": "BattleRoyaleLoadingMeta.as_setHeaderDataS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "BattleRoyaleLoadingMeta.as_setHeaderDataS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleLoadingMeta.as_setHeaderDataS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleLoadingMeta.as_setHeaderDataS", 
+      "target_name": "self.flashObject.as_setHeaderData"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "BattleRoyaleLoadingMeta.as_setHeaderDataS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "BattleRoyaleLoadingMeta.as_setHeaderDataS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setHeaderData', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "BattleRoyaleLoadingMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "BattleRoyaleLoadingMeta.as_setHeaderDataS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "BattleRoyaleLoadingMeta.as_setHeaderDataS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "data", 
+      "scope": "BattleRoyaleLoadingMeta.as_setHeaderDataS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleLoading"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BattleRoyaleLoadingMeta", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.battle_loading"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "BattleRoyaleLoadingMeta.BattleRoyaleLoadingMeta", 
+      "target_name": "BattleLoading"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7657e3cc4baca071f7f61961f5ec267a17e44351", 
+  "size_bytes": 360, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/BattleRoyaleLoadingMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BattleLoading', ctx=Load())"
+      ], 
+      "bases": [
+        "BattleLoading"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleLoadingMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "BattleRoyaleLoadingMeta", 
+      "qualified_name": "BattleRoyaleLoadingMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleLoadingMeta.as_setHeaderDataS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_setHeaderDataS", 
+      "qualified_name": "BattleRoyaleLoadingMeta.as_setHeaderDataS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

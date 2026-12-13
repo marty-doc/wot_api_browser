@@ -1,0 +1,370 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "2966c0546c0b949ede392ffa813e4537ef94b30b", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 7, 
+      "scope": "grinch_battle_sounds"
+    }, 
+    {
+      "attribute": "SHOTS_RESULT_SOUND", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BATTLE_CTRL_ID.SHOTS_RESULT_SOUND", 
+      "line_number": 13, 
+      "scope": "GrinchSoundBattleController.getControllerID"
+    }, 
+    {
+      "attribute": "getVehicleHitResultSound", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().getVehicleHitResultSound", 
+      "line_number": 16, 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "attribute": "CHASSIS_DAMAGED_BY_PROJECTILE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VHF.CHASSIS_DAMAGED_BY_PROJECTILE", 
+      "line_number": 17, 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "attribute": "CHASSIS_DAMAGED_BY_EXPLOSION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VHF.CHASSIS_DAMAGED_BY_EXPLOSION", 
+      "line_number": 17, 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }
+  ], 
+  "bytecode_size_bytes": 1506, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchSoundBattleController.getVehicleHitResultSound", 
+      "target_name": "super().getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchSoundBattleController.getVehicleHitResultSound", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "grinch_battle_sounds", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "GrinchSoundBattleController.getControllerID", 
+      "value_expression": "Attribute(value=Name(id='BATTLE_CTRL_ID', ctx=Load()), attr='SHOTS_RESULT_SOUND', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound", 
+      "test": "BinOp(left=Name(id='hitFlags', ctx=Load()), op=BitAnd(), right=BinOp(left=Attribute(value=Name(id='VHF', ctx=Load()), attr='CHASSIS_DAMAGED_BY_PROJECTILE', ctx=Load()), op=BitOr(), right=Attribute(value=Name(id='VHF', ctx=Load()), attr='CHASSIS_DAMAGED_BY_EXPLOSION', ctx=Load())))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound", 
+      "value_expression": "Name(id='sound', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_64g0jv', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\57da88d2efe8_grinch_battle_sounds.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 918, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1506, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:19:25 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:19:25 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "grinch_battle_sounds", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "typing", 
+      "scope": "grinch_battle_sounds"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "BATTLE_CTRL_ID", 
+      "scope": "GrinchSoundBattleController.getControllerID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "super", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "GrinchSoundBattleController", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "enemyVehID", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "hitFlags", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "enemiesHitCount", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "hitFlags", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "VHF", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "VHF", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "None", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "sound", 
+      "scope": "GrinchSoundBattleController.getVehicleHitResultSound"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_battle_sounds", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_battle_sounds", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BATTLE_CTRL_ID"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_battle_sounds", 
+      "target_name": "gui.battle_control.battle_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ShotsResultSoundController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_battle_sounds", 
+      "target_name": "gui.battle_control.controllers.sound_ctrls.common"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "VHF", 
+          "name": "VEHICLE_HIT_FLAGS"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_battle_sounds", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Optional"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_battle_sounds", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "grinch_battle_sounds.GrinchSoundBattleController", 
+      "target_name": "ShotsResultSoundController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "da297de96797c6adc58046b8dd92519b3a13fce7", 
+  "size_bytes": 918, 
+  "source_path": "scripts/client/grinch/gui/battle_control/controllers/grinch_battle_sounds.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ShotsResultSoundController', ctx=Load())"
+      ], 
+      "bases": [
+        "ShotsResultSoundController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchSoundBattleController|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "GrinchSoundBattleController", 
+      "qualified_name": "GrinchSoundBattleController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchSoundBattleController.getControllerID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getControllerID", 
+      "qualified_name": "GrinchSoundBattleController.getControllerID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "enemyVehID", 
+        "hitFlags", 
+        "enemiesHitCount"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchSoundBattleController.getVehicleHitResultSound|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getVehicleHitResultSound", 
+      "qualified_name": "GrinchSoundBattleController.getVehicleHitResultSound", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchSoundBattleController.getVehicleHitResultSound.sound|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "sound", 
+      "qualified_name": "GrinchSoundBattleController.getVehicleHitResultSound.sound", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='GrinchSoundBattleController', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='getVehicleHitResultSound', ctx=Load()), args=[Name(id='enemyVehID', ctx=Load()), Name(id='hitFlags', ctx=Load()), Name(id='enemiesHitCount', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchSoundBattleController.getVehicleHitResultSound.sound|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "sound", 
+      "qualified_name": "GrinchSoundBattleController.getVehicleHitResultSound.sound", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "analyzed_source_sha1": "b3417f083302db0da524e8ff12c41340b300850c", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "w2capi"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ShopWebApiMixin"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "web.web_client_api.ui"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.LiveOpsWebEventsWebApi", 
+      "target_name": "ShopWebApiMixin"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b3417f083302db0da524e8ff12c41340b300850c", 
+  "size_bytes": 330, 
+  "source_path": "scripts/client/web/web_client_api/live_ops_web_events/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ShopWebApiMixin', ctx=Load())"
+      ], 
+      "bases": [
+        "ShopWebApiMixin"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2capi', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='live_ops_web_events')), keyword(arg='key', value=Str(s='action'))], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LiveOpsWebEventsWebApi|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "LiveOpsWebEventsWebApi", 
+      "qualified_name": "LiveOpsWebEventsWebApi", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

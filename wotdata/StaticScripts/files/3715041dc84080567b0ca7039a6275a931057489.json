@@ -1,0 +1,340 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "94330d5f5fc3375fa202b47f16813703ff3ee202", 
+  "attribute_accesses": [
+    {
+      "attribute": "vInfoVO", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.vInfoVO", 
+      "line_number": 10, 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "attribute": "vInfoVO", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "other.vInfoVO", 
+      "line_number": 11, 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "attribute": "isAlive", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "yvInfoVO.isAlive", 
+      "line_number": 12, 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "attribute": "isAlive", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "xvInfoVO.isAlive", 
+      "line_number": 12, 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "xvInfoVO.player", 
+      "line_number": 15, 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "yvInfoVO.player", 
+      "line_number": 15, 
+      "scope": "Comp7LightSortKey._cmp"
+    }
+  ], 
+  "bytecode_size_bytes": 1018, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightSortKey._cmp", 
+      "target_name": "cmp"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightSortKey._cmp", 
+      "target_name": "yvInfoVO.isAlive"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightSortKey._cmp", 
+      "target_name": "xvInfoVO.isAlive"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightSortKey._cmp", 
+      "target_name": "cmp"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "Comp7LightSortKey._cmp", 
+      "test": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "Comp7LightSortKey._cmp", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "Comp7LightSortKey._cmp", 
+      "value_expression": "Call(func=Name(id='cmp', ctx=Load()), args=[Attribute(value=Name(id='xvInfoVO', ctx=Load()), attr='player', ctx=Load()), Attribute(value=Name(id='yvInfoVO', ctx=Load()), attr='player', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_nkq60s', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\3715041dc840_vos_collections.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 586, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1018, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:06:53 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:06:53 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "vos_collections", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "other", 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "cmp", 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "yvInfoVO", 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "xvInfoVO", 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "result", 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "result", 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "cmp", 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "xvInfoVO", 
+      "scope": "Comp7LightSortKey._cmp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "yvInfoVO", 
+      "scope": "Comp7LightSortKey._cmp"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vos_collections", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "cmp"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vos_collections", 
+      "target_name": "past.builtins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleInfoSortKey"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vos_collections", 
+      "target_name": "gui.battle_control.arena_info.vos_collections"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "vos_collections.Comp7LightSortKey", 
+      "target_name": "VehicleInfoSortKey"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e2848494d034a067cd880253c87c021cf37a6ca1", 
+  "size_bytes": 586, 
+  "source_path": "scripts/client/comp7_light/gui/battle_control/arena_info/vos_collections.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleInfoSortKey', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleInfoSortKey"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightSortKey|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "Comp7LightSortKey", 
+      "qualified_name": "Comp7LightSortKey", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightSortKey.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "Comp7LightSortKey.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightSortKey._cmp|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "_cmp", 
+      "qualified_name": "Comp7LightSortKey._cmp", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightSortKey._cmp.xvInfoVO|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "xvInfoVO", 
+      "qualified_name": "Comp7LightSortKey._cmp.xvInfoVO", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='vInfoVO', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightSortKey._cmp.yvInfoVO|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "yvInfoVO", 
+      "qualified_name": "Comp7LightSortKey._cmp.yvInfoVO", 
+      "value_expression": "Attribute(value=Name(id='other', ctx=Load()), attr='vInfoVO', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightSortKey._cmp.result|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "result", 
+      "qualified_name": "Comp7LightSortKey._cmp.result", 
+      "value_expression": "Call(func=Name(id='cmp', ctx=Load()), args=[Call(func=Attribute(value=Name(id='yvInfoVO', ctx=Load()), attr='isAlive', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='xvInfoVO', ctx=Load()), attr='isAlive', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

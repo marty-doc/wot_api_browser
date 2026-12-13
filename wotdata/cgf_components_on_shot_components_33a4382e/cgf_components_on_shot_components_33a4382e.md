@@ -1,0 +1,186 @@
+# cgf_components.on_shot_components runtime API
+
+- Module: cgf_components.on_shot_components
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:38:27Z
+- Symbols: 10
+- Resources: 0
+
+## Runtime symbols
+
+### cgf_components.on_shot_components
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 12, 
+  "attribute_names": [
+    "CGF", 
+    "ComponentProperty", 
+    "EffectOnShotComponent", 
+    "SoundOnShotComponent", 
+    "absolute_import", 
+    "registerComponent"
+  ]
+}
+
+### cgf_components.on_shot_components.ComponentProperty
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 13, 
+  "attribute_names": [
+    "applyIndex", 
+    "index", 
+    "metadata", 
+    "name", 
+    "ownerName"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### cgf_components.on_shot_components.ComponentProperty.applyIndex
+
+- Kind: method
+- Signature: (self, shift)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "cgf_components.on_shot_components.ComponentProperty"
+}
+
+### cgf_components.on_shot_components.ComponentProperty.index
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "cgf_components.on_shot_components.ComponentProperty"
+}
+
+### cgf_components.on_shot_components.ComponentProperty.metadata
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "cgf_components.on_shot_components.ComponentProperty"
+}
+
+### cgf_components.on_shot_components.ComponentProperty.name
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": true, 
+  "owner_class": "cgf_components.on_shot_components.ComponentProperty"
+}
+
+### cgf_components.on_shot_components.ComponentProperty.ownerName
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": true, 
+  "owner_class": "cgf_components.on_shot_components.ComponentProperty"
+}
+
+### cgf_components.on_shot_components.EffectOnShotComponent
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 10, 
+  "attribute_names": [
+    "domain", 
+    "editorTitle", 
+    "effectPath", 
+    "group"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### cgf_components.on_shot_components.SoundOnShotComponent
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 10, 
+  "attribute_names": [
+    "domain", 
+    "editorTitle", 
+    "group", 
+    "soundPath"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### cgf_components.on_shot_components.registerComponent
+
+- Kind: function
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- cgf_components.on_shot_components.ComponentProperty — DECLARES_METHOD → cgf_components.on_shot_components.ComponentProperty.applyIndex (Runtime class dictionary)
+- cgf_components.on_shot_components.ComponentProperty — DECLARES_PROPERTY → cgf_components.on_shot_components.ComponentProperty.index (Runtime property descriptor)
+- cgf_components.on_shot_components.ComponentProperty — DECLARES_PROPERTY → cgf_components.on_shot_components.ComponentProperty.metadata (Runtime property descriptor)
+- cgf_components.on_shot_components.ComponentProperty — DECLARES_PROPERTY → cgf_components.on_shot_components.ComponentProperty.name (Runtime property descriptor)
+- cgf_components.on_shot_components.ComponentProperty — DECLARES_PROPERTY → cgf_components.on_shot_components.ComponentProperty.ownerName (Runtime property descriptor)
+- cgf_components.on_shot_components.ComponentProperty — INHERITS → __builtin__.object (Runtime class __bases__)
+- cgf_components.on_shot_components.EffectOnShotComponent — INHERITS → __builtin__.object (Runtime class __bases__)
+- cgf_components.on_shot_components.SoundOnShotComponent — INHERITS → __builtin__.object (Runtime class __bases__)
+- cgf_components.on_shot_components — IMPORTS → CGF (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:38:27Z | runtime_introspection | Read-only REPL inventory: 10 symbols and 9 relationships.

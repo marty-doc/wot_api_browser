@@ -1,0 +1,165 @@
+# Static script analysis
+
+- Source: scripts/client/fun_random/gui/Scaleform/daapi/view/lobby/header/helpers/fight_btn_tooltips.py
+- Source type: loose
+- Package: 
+- SHA-1: f2f5b757bdb537692c37698fcb8477ca47b86e59
+- Status: **SOURCE_PARSED**
+- Module: fight_btn_tooltips
+
+Static evidence does not prove runtime loading, reachability or safety.
+
+## Module
+
+(No module docstring recorded.)
+
+## Classes, functions, methods and assignments
+
+- getFunRandomFightBtnTooltipData — function (line 11)
+  - Arguments: result; isInSquad; funRandomCtrl
+  - Defaults: Name(id='None', ctx=Load())
+  - Decorators: Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='funRandomCtrl', value=Name(id='IFunRandomController', ctx=Load()))], starargs=None, kwargs=None)
+- getFunRandomFightBtnTooltipData.state — assignment (line 13)
+- getFunRandomFightBtnTooltipData.resShortCut — assignment (line 14)
+- getFunRandomFightBtnTooltipData.header — assignment (line 16)
+- getFunRandomFightBtnTooltipData.body — assignment (line 17)
+- getFunRandomFightBtnTooltipData.desiredSubMode — assignment (line 19)
+- getFunRandomFightBtnTooltipData.header — assignment (line 21)
+- getFunRandomFightBtnTooltipData.body — assignment (line 22)
+- getFunRandomFightBtnTooltipData.header — assignment (line 24)
+- getFunRandomFightBtnTooltipData.body — assignment (line 25)
+- getFunRandomFightBtnTooltipData.header — assignment (line 27)
+- getFunRandomFightBtnTooltipData.body — assignment (line 28)
+
+## Imports and inheritance
+
+- fight_btn_tooltips -> __future__ (IMPORTS, line 2)
+- fight_btn_tooltips -> gui.impl (IMPORTS, line 3)
+- fight_btn_tooltips -> gui.impl.gen (IMPORTS, line 4)
+- fight_btn_tooltips -> gui.prb_control.settings (IMPORTS, line 5)
+- fight_btn_tooltips -> gui.Scaleform.daapi.view.lobby.header.helpers.fight_btn_tooltips (IMPORTS, line 6)
+- fight_btn_tooltips -> gui.shared.utils.functions (IMPORTS, line 7)
+- fight_btn_tooltips -> helpers (IMPORTS, line 8)
+- fight_btn_tooltips -> skeletons.gui.game_control (IMPORTS, line 9)
+
+## Function and method calls
+
+- getFunRandomFightBtnTooltipData -> backport.text (line 16)
+- getFunRandomFightBtnTooltipData -> resShortCut.funRandomNotSet.header (line 16)
+- getFunRandomFightBtnTooltipData -> backport.text (line 17)
+- getFunRandomFightBtnTooltipData -> resShortCut.funRandomNotSet.body (line 17)
+- getFunRandomFightBtnTooltipData -> funRandomCtrl.subModesHolder.getDesiredSubMode (line 19)
+- getFunRandomFightBtnTooltipData -> desiredSubMode.isLastActiveCycleEnded (line 20)
+- getFunRandomFightBtnTooltipData -> backport.text (line 21)
+- getFunRandomFightBtnTooltipData -> resShortCut.funRandomSubModeEnded.header (line 21)
+- getFunRandomFightBtnTooltipData -> backport.text (line 22)
+- getFunRandomFightBtnTooltipData -> resShortCut.funRandomSubModeEnded.body (line 22)
+- getFunRandomFightBtnTooltipData -> backport.text (line 22)
+- getFunRandomFightBtnTooltipData -> desiredSubMode.getLocalsResRoot().userName (line 22)
+- getFunRandomFightBtnTooltipData -> desiredSubMode.getLocalsResRoot (line 22)
+- getFunRandomFightBtnTooltipData -> backport.text (line 24)
+- getFunRandomFightBtnTooltipData -> resShortCut.funRandomDisabled.header (line 24)
+- getFunRandomFightBtnTooltipData -> backport.text (line 25)
+- getFunRandomFightBtnTooltipData -> resShortCut.funRandomDisabled.body (line 25)
+- getFunRandomFightBtnTooltipData -> backport.text (line 27)
+- getFunRandomFightBtnTooltipData -> resShortCut.funRandomVehLimits.header (line 27)
+- getFunRandomFightBtnTooltipData -> backport.text (line 28)
+- getFunRandomFightBtnTooltipData -> resShortCut.funRandomVehLimits.body (line 28)
+- getFunRandomFightBtnTooltipData -> getRandomTooltipData (line 30)
+- getFunRandomFightBtnTooltipData -> makeTooltip (line 31)
+
+## Attribute access
+
+- result.restriction [LOAD] (line 13)
+- R.strings.fun_random.headerButtons.fightBtn.tooltip [LOAD] (line 14)
+- R.strings.fun_random.headerButtons.fightBtn [LOAD] (line 14)
+- R.strings.fun_random.headerButtons [LOAD] (line 14)
+- R.strings.fun_random [LOAD] (line 14)
+- R.strings [LOAD] (line 14)
+- PRE_QUEUE_RESTRICTION.MODE_NOT_SET [LOAD] (line 15)
+- UNIT_RESTRICTION.MODE_NOT_SET [LOAD] (line 15)
+- backport.text [LOAD] (line 16)
+- resShortCut.funRandomNotSet.header [LOAD] (line 16)
+- resShortCut.funRandomNotSet [LOAD] (line 16)
+- backport.text [LOAD] (line 17)
+- resShortCut.funRandomNotSet.body [LOAD] (line 17)
+- resShortCut.funRandomNotSet [LOAD] (line 17)
+- PRE_QUEUE_RESTRICTION.MODE_NOT_AVAILABLE [LOAD] (line 18)
+- UNIT_RESTRICTION.MODE_NOT_AVAILABLE [LOAD] (line 18)
+- funRandomCtrl.subModesHolder.getDesiredSubMode [LOAD] (line 19)
+- funRandomCtrl.subModesHolder [LOAD] (line 19)
+- desiredSubMode.isLastActiveCycleEnded [LOAD] (line 20)
+- backport.text [LOAD] (line 21)
+- resShortCut.funRandomSubModeEnded.header [LOAD] (line 21)
+- resShortCut.funRandomSubModeEnded [LOAD] (line 21)
+- backport.text [LOAD] (line 22)
+- resShortCut.funRandomSubModeEnded.body [LOAD] (line 22)
+- resShortCut.funRandomSubModeEnded [LOAD] (line 22)
+- backport.text [LOAD] (line 22)
+- desiredSubMode.getLocalsResRoot().userName [LOAD] (line 22)
+- desiredSubMode.getLocalsResRoot [LOAD] (line 22)
+- backport.text [LOAD] (line 24)
+- resShortCut.funRandomDisabled.header [LOAD] (line 24)
+- resShortCut.funRandomDisabled [LOAD] (line 24)
+- backport.text [LOAD] (line 25)
+- resShortCut.funRandomDisabled.body [LOAD] (line 25)
+- resShortCut.funRandomDisabled [LOAD] (line 25)
+- PRE_QUEUE_RESTRICTION.VEHICLE_LIMITS [LOAD] (line 26)
+- UNIT_RESTRICTION.VEHICLE_LIMITS [LOAD] (line 26)
+- backport.text [LOAD] (line 27)
+- resShortCut.funRandomVehLimits.header [LOAD] (line 27)
+- resShortCut.funRandomVehLimits [LOAD] (line 27)
+- backport.text [LOAD] (line 28)
+- resShortCut.funRandomVehLimits.body [LOAD] (line 28)
+- resShortCut.funRandomVehLimits [LOAD] (line 28)
+
+## Control flow and exception handling
+
+- IF in getFunRandomFightBtnTooltipData (line 15)
+- IF in getFunRandomFightBtnTooltipData (line 18)
+- IF in getFunRandomFightBtnTooltipData (line 20)
+- IF in getFunRandomFightBtnTooltipData (line 26)
+- RETURN in getFunRandomFightBtnTooltipData (line 30)
+- RETURN in getFunRandomFightBtnTooltipData (line 31)
+
+## Name references
+
+- result in getFunRandomFightBtnTooltipData (line 13)
+- R in getFunRandomFightBtnTooltipData (line 14)
+- state in getFunRandomFightBtnTooltipData (line 15)
+- PRE_QUEUE_RESTRICTION in getFunRandomFightBtnTooltipData (line 15)
+- UNIT_RESTRICTION in getFunRandomFightBtnTooltipData (line 15)
+- backport in getFunRandomFightBtnTooltipData (line 16)
+- resShortCut in getFunRandomFightBtnTooltipData (line 16)
+- backport in getFunRandomFightBtnTooltipData (line 17)
+- resShortCut in getFunRandomFightBtnTooltipData (line 17)
+- state in getFunRandomFightBtnTooltipData (line 18)
+- PRE_QUEUE_RESTRICTION in getFunRandomFightBtnTooltipData (line 18)
+- UNIT_RESTRICTION in getFunRandomFightBtnTooltipData (line 18)
+- funRandomCtrl in getFunRandomFightBtnTooltipData (line 19)
+- desiredSubMode in getFunRandomFightBtnTooltipData (line 20)
+- None in getFunRandomFightBtnTooltipData (line 20)
+- desiredSubMode in getFunRandomFightBtnTooltipData (line 20)
+- backport in getFunRandomFightBtnTooltipData (line 21)
+- resShortCut in getFunRandomFightBtnTooltipData (line 21)
+- backport in getFunRandomFightBtnTooltipData (line 22)
+- resShortCut in getFunRandomFightBtnTooltipData (line 22)
+- backport in getFunRandomFightBtnTooltipData (line 22)
+- desiredSubMode in getFunRandomFightBtnTooltipData (line 22)
+- backport in getFunRandomFightBtnTooltipData (line 24)
+- resShortCut in getFunRandomFightBtnTooltipData (line 24)
+- backport in getFunRandomFightBtnTooltipData (line 25)
+- resShortCut in getFunRandomFightBtnTooltipData (line 25)
+- state in getFunRandomFightBtnTooltipData (line 26)
+- PRE_QUEUE_RESTRICTION in getFunRandomFightBtnTooltipData (line 26)
+- UNIT_RESTRICTION in getFunRandomFightBtnTooltipData (line 26)
+- backport in getFunRandomFightBtnTooltipData (line 27)
+- resShortCut in getFunRandomFightBtnTooltipData (line 27)
+- backport in getFunRandomFightBtnTooltipData (line 28)
+- resShortCut in getFunRandomFightBtnTooltipData (line 28)
+- getRandomTooltipData in getFunRandomFightBtnTooltipData (line 30)
+- result in getFunRandomFightBtnTooltipData (line 30)
+- isInSquad in getFunRandomFightBtnTooltipData (line 30)
+- makeTooltip in getFunRandomFightBtnTooltipData (line 31)
+- header in getFunRandomFightBtnTooltipData (line 31)
+- body in getFunRandomFightBtnTooltipData (line 31)

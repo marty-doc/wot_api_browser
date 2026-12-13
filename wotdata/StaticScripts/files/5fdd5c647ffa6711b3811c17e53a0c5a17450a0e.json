@@ -1,0 +1,476 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "504e9d8c1b768830ec58e7bf51dfb6c118cc2a38", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 7, 
+      "scope": "OpenBundleAccountComponent"
+    }, 
+    {
+      "attribute": "g_accountRepository", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Account.g_accountRepository", 
+      "line_number": 12, 
+      "scope": "_getAccountRepository"
+    }, 
+    {
+      "attribute": "RES_NON_PLAYER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountCommands.RES_NON_PLAYER", 
+      "line_number": 21, 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "attribute": "perform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "repository.commandProxy.perform", 
+      "line_number": 28, 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "attribute": "commandProxy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "repository.commandProxy", 
+      "line_number": 28, 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }
+  ], 
+  "bytecode_size_bytes": 1658, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "OpenBundleAccountComponent.processNextStep", 
+      "target_name": "_getAccountRepository"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "OpenBundleAccountComponent.processNextStep", 
+      "target_name": "callback"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "OpenBundleAccountComponent.processNextStep", 
+      "target_name": "callback"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "OpenBundleAccountComponent.processNextStep", 
+      "target_name": "repository.commandProxy.perform"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "OpenBundleAccountComponent", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "_getAccountRepository", 
+      "value_expression": "Attribute(value=Name(id='Account', ctx=Load()), attr='g_accountRepository', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "OpenBundleAccountComponent.processNextStep", 
+      "test": "Compare(left=Name(id='repository', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "OpenBundleAccountComponent.processNextStep", 
+      "test": "Compare(left=Name(id='callback', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "OpenBundleAccountComponent.processNextStep", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "OpenBundleAccountComponent.processNextStep", 
+      "test": "Compare(left=Name(id='callback', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "OpenBundleAccountComponent.processNextStep", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_fhjgxb', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\5fdd5c647ffa_OpenBundleAccountComponent.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1174, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1658, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:49:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:49:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "OpenBundleAccountComponent", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "typing", 
+      "scope": "OpenBundleAccountComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "Account", 
+      "scope": "_getAccountRepository"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "_getAccountRepository", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "repository", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "None", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "callback", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "callback", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "AccountCommands", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "None", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "callback", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "None", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "callback", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "resultID", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "errorStr", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "ext", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "None", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "repository", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "CMD_OPEN_BUNDLE_PROCESS_NEXT_STEP", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "bundleID", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "stepNumber", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "proxy", 
+      "scope": "OpenBundleAccountComponent.processNextStep"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "OpenBundleAccountComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "OpenBundleAccountComponent", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "OpenBundleAccountComponent", 
+      "target_name": "AccountCommands"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseAccountExtensionComponent"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "OpenBundleAccountComponent", 
+      "target_name": "BaseAccountExtensionComponent"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CMD_OPEN_BUNDLE_PROCESS_NEXT_STEP"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "OpenBundleAccountComponent", 
+      "target_name": "open_bundle_common.open_bundle_account_commands"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Callable"
+        }, 
+        {
+          "alias": "", 
+          "name": "Optional"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "OpenBundleAccountComponent", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "OpenBundleAccountComponent", 
+      "target_name": "Account"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "OpenBundleAccountComponent.OpenBundleAccountComponent", 
+      "target_name": "BaseAccountExtensionComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0340ee41e8cefcc9e44a41a556c5b460a0a420ee", 
+  "size_bytes": 1174, 
+  "source_path": "scripts/client/OpenBundleAccountComponent.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_getAccountRepository|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_getAccountRepository", 
+      "qualified_name": "_getAccountRepository", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='BaseAccountExtensionComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseAccountExtensionComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleAccountComponent|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "OpenBundleAccountComponent", 
+      "qualified_name": "OpenBundleAccountComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "bundleID", 
+        "stepNumber", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleAccountComponent.processNextStep|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "processNextStep", 
+      "qualified_name": "OpenBundleAccountComponent.processNextStep", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleAccountComponent.processNextStep.repository|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "repository", 
+      "qualified_name": "OpenBundleAccountComponent.processNextStep.repository", 
+      "value_expression": "Call(func=Name(id='_getAccountRepository', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleAccountComponent.processNextStep.proxy|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "proxy", 
+      "qualified_name": "OpenBundleAccountComponent.processNextStep.proxy", 
+      "value_expression": "Lambda(args=arguments(args=[Name(id='requestID', ctx=Param()), Name(id='resultID', ctx=Param()), Name(id='errorStr', ctx=Param()), Name(id='ext', ctx=Param())], vararg=None, kwarg=None, defaults=[Dict(keys=[], values=[])]), body=Call(func=Name(id='callback', ctx=Load()), args=[Name(id='resultID', ctx=Load()), Name(id='errorStr', ctx=Load()), Name(id='ext', ctx=Load())], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "Lambda", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenBundleAccountComponent.processNextStep.proxy|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "proxy", 
+      "qualified_name": "OpenBundleAccountComponent.processNextStep.proxy", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

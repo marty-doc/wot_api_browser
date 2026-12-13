@@ -1,0 +1,138 @@
+{
+  "analyzed_source_sha1": "fc7706cea81b73c4b4f290da2cab0484d0205b54", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "createCalloutController", 
+      "target_name": "GrinchCalloutController"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "createCalloutController", 
+      "value_expression": "Call(func=Name(id='GrinchCalloutController', ctx=Load()), args=[Name(id='setup', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "callout_ctrl", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "GrinchCalloutController", 
+      "scope": "createCalloutController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "setup", 
+      "scope": "createCalloutController"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "callout_ctrl", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CalloutController"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "callout_ctrl", 
+      "target_name": "gui.battle_control.controllers.callout_ctrl"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "callout_ctrl.GrinchCalloutController", 
+      "target_name": "CalloutController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fc7706cea81b73c4b4f290da2cab0484d0205b54", 
+  "size_bytes": 397, 
+  "source_path": "scripts/client/grinch/gui/battle_control/controllers/callout_ctrl.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CalloutController', ctx=Load())"
+      ], 
+      "bases": [
+        "CalloutController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchCalloutController|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "GrinchCalloutController", 
+      "qualified_name": "GrinchCalloutController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchCalloutController._openRadialMenu|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "_openRadialMenu", 
+      "qualified_name": "GrinchCalloutController._openRadialMenu", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "setup"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createCalloutController|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "createCalloutController", 
+      "qualified_name": "createCalloutController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

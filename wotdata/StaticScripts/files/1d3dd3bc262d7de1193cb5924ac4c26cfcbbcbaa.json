@@ -1,0 +1,364 @@
+{
+  "analyzed_source_sha1": "6ae35a620c488670bf0939b7d6c6ac46c06bc53e", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 9, 
+      "scope": "FunRandomStorage"
+    }, 
+    {
+      "attribute": "getDesiredSubMode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__funRandomController.subModesHolder.getDesiredSubMode", 
+      "line_number": 12, 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "attribute": "subModesHolder", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__funRandomController.subModesHolder", 
+      "line_number": 12, 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "attribute": "__funRandomController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__funRandomController", 
+      "line_number": 12, 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "attribute": "isAvailable", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "desiredSubMode.isAvailable", 
+      "line_number": 13, 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "attribute": "getSubModeID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "desiredSubMode.getSubModeID", 
+      "line_number": 14, 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "attribute": "setDesiredSubModeID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__funRandomController.setDesiredSubModeID", 
+      "line_number": 15, 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "attribute": "__funRandomController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__funRandomController", 
+      "line_number": 15, 
+      "scope": "FunRandomStorage.isModeSelected"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomStorage", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomStorage.isModeSelected", 
+      "target_name": "self.__funRandomController.subModesHolder.getDesiredSubMode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomStorage.isModeSelected", 
+      "target_name": "desiredSubMode.isAvailable"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomStorage.isModeSelected", 
+      "target_name": "desiredSubMode.getSubModeID"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomStorage.isModeSelected", 
+      "target_name": "self.__funRandomController.setDesiredSubModeID"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "FunRandomStorage.isModeSelected", 
+      "value_expression": "Name(id='isSelected', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fun_random_storage", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "dependency", 
+      "scope": "FunRandomStorage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "IFunRandomController", 
+      "scope": "FunRandomStorage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "desiredSubMode", 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "None", 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "desiredSubMode", 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "isSelected", 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "desiredSubMode", 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "UNKNOWN_EVENT_ID", 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "desiredSubModeID", 
+      "scope": "FunRandomStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "isSelected", 
+      "scope": "FunRandomStorage.isModeSelected"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_random_storage", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UNKNOWN_EVENT_ID"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_random_storage", 
+      "target_name": "fun_random_common.fun_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SessionStorage"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_random_storage", 
+      "target_name": "gui.prb_control.storages.local_storage"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_random_storage", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IFunRandomController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_random_storage", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "fun_random_storage.FunRandomStorage", 
+      "target_name": "SessionStorage"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6ae35a620c488670bf0939b7d6c6ac46c06bc53e", 
+  "size_bytes": 881, 
+  "source_path": "scripts/client/fun_random/gui/prb_control/storages/fun_random_storage.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SessionStorage', ctx=Load())"
+      ], 
+      "bases": [
+        "SessionStorage"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomStorage|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "FunRandomStorage", 
+      "qualified_name": "FunRandomStorage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomStorage.__funRandomController|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__funRandomController", 
+      "qualified_name": "FunRandomStorage.__funRandomController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IFunRandomController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomStorage.isModeSelected|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "isModeSelected", 
+      "qualified_name": "FunRandomStorage.isModeSelected", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomStorage.isModeSelected.desiredSubMode|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "desiredSubMode", 
+      "qualified_name": "FunRandomStorage.isModeSelected.desiredSubMode", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__funRandomController', ctx=Load()), attr='subModesHolder', ctx=Load()), attr='getDesiredSubMode', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomStorage.isModeSelected.isSelected|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "isSelected", 
+      "qualified_name": "FunRandomStorage.isModeSelected.isSelected", 
+      "value_expression": "BoolOp(op=And(), values=[Compare(left=Name(id='desiredSubMode', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Call(func=Attribute(value=Name(id='desiredSubMode', ctx=Load()), attr='isAvailable', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])", 
+      "value_node_type": "BoolOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomStorage.isModeSelected.desiredSubModeID|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "desiredSubModeID", 
+      "qualified_name": "FunRandomStorage.isModeSelected.desiredSubModeID", 
+      "value_expression": "IfExp(test=Name(id='isSelected', ctx=Load()), body=Call(func=Attribute(value=Name(id='desiredSubMode', ctx=Load()), attr='getSubModeID', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), orelse=Name(id='UNKNOWN_EVENT_ID', ctx=Load()))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

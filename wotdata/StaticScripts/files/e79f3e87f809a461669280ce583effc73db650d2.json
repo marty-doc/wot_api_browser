@@ -1,0 +1,572 @@
+{
+  "analyzed_source_sha1": "815b3d4fdaedc7283e0ef18ccc2bf46a164787d9", 
+  "attribute_accesses": [
+    {
+      "attribute": "tabID", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.tabID", 
+      "line_number": 7, 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "attribute": "_missionsTab", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._missionsTab", 
+      "line_number": 8, 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "attribute": "_marathonPrefix", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._marathonPrefix", 
+      "line_number": 9, 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "attribute": "_vehicleSelectorFilters", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._vehicleSelectorFilters", 
+      "line_number": 10, 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "attribute": "_missionsTab", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._missionsTab", 
+      "line_number": 14, 
+      "scope": "_NavigationInfo.getMissionsTab"
+    }, 
+    {
+      "attribute": "_marathonPrefix", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._marathonPrefix", 
+      "line_number": 17, 
+      "scope": "_NavigationInfo.getMarathonPrefix"
+    }, 
+    {
+      "attribute": "_missionsTab", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._missionsTab", 
+      "line_number": 20, 
+      "scope": "_NavigationInfo.setMissionsTab"
+    }, 
+    {
+      "attribute": "_marathonPrefix", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._marathonPrefix", 
+      "line_number": 23, 
+      "scope": "_NavigationInfo.setMarathonPrefix"
+    }, 
+    {
+      "attribute": "_vehicleSelectorFilters", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._vehicleSelectorFilters", 
+      "line_number": 26, 
+      "scope": "_NavigationInfo.getVehicleSelectorFilters"
+    }, 
+    {
+      "attribute": "_vehicleSelectorFilters", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._vehicleSelectorFilters", 
+      "line_number": 29, 
+      "scope": "_NavigationInfo.setVehicleSelectorFilters"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getNavInfo", 
+      "target_name": "_NavigationInfo"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 7, 
+      "scope": "_NavigationInfo.__init__", 
+      "target": "self.tabID", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 8, 
+      "scope": "_NavigationInfo.__init__", 
+      "target": "self._missionsTab", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "_NavigationInfo.__init__", 
+      "target": "self._marathonPrefix", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "_NavigationInfo.__init__", 
+      "target": "self._vehicleSelectorFilters", 
+      "value_expression": "Dict(keys=[], values=[])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "_NavigationInfo.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "_NavigationInfo.getMissionsTab", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_missionsTab', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "_NavigationInfo.getMarathonPrefix", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_marathonPrefix', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 20, 
+      "scope": "_NavigationInfo.setMissionsTab", 
+      "target": "self._missionsTab", 
+      "value_expression": "Name(id='tabID', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 23, 
+      "scope": "_NavigationInfo.setMarathonPrefix", 
+      "target": "self._marathonPrefix", 
+      "value_expression": "Name(id='marathonPrefix', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "_NavigationInfo.getVehicleSelectorFilters", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_vehicleSelectorFilters', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 29, 
+      "scope": "_NavigationInfo.setVehicleSelectorFilters", 
+      "target": "self._vehicleSelectorFilters", 
+      "value_expression": "Name(id='filters', ctx=Load())"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 35, 
+      "names": [
+        "_g_navInfo"
+      ], 
+      "scope": "getNavInfo"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 36, 
+      "scope": "getNavInfo", 
+      "test": "Compare(left=Name(id='_g_navInfo', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 38, 
+      "scope": "getNavInfo", 
+      "value_expression": "Name(id='_g_navInfo', ctx=Load())"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 42, 
+      "names": [
+        "_g_navInfo"
+      ], 
+      "scope": "clearNavInfo"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 44, 
+      "scope": "clearNavInfo", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "caches", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "None", 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "None", 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "None", 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "_NavigationInfo.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "_NavigationInfo.getMissionsTab"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "_NavigationInfo.getMarathonPrefix"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "_NavigationInfo.setMissionsTab"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "tabID", 
+      "scope": "_NavigationInfo.setMissionsTab"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "_NavigationInfo.setMarathonPrefix"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "marathonPrefix", 
+      "scope": "_NavigationInfo.setMarathonPrefix"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "_NavigationInfo.getVehicleSelectorFilters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "_NavigationInfo.setVehicleSelectorFilters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "filters", 
+      "scope": "_NavigationInfo.setVehicleSelectorFilters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "None", 
+      "scope": "caches"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "_g_navInfo", 
+      "scope": "getNavInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "None", 
+      "scope": "getNavInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "_NavigationInfo", 
+      "scope": "getNavInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "_g_navInfo", 
+      "scope": "getNavInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "None", 
+      "scope": "clearNavInfo"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "caches._NavigationInfo", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "815b3d4fdaedc7283e0ef18ccc2bf46a164787d9", 
+  "size_bytes": 1029, 
+  "source_path": "scripts/client/gui/server_events/caches.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_NavigationInfo|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "_NavigationInfo", 
+      "qualified_name": "_NavigationInfo", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_NavigationInfo.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "__init__", 
+      "qualified_name": "_NavigationInfo.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_NavigationInfo.getMissionsTab|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "getMissionsTab", 
+      "qualified_name": "_NavigationInfo.getMissionsTab", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_NavigationInfo.getMarathonPrefix|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getMarathonPrefix", 
+      "qualified_name": "_NavigationInfo.getMarathonPrefix", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "tabID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_NavigationInfo.setMissionsTab|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "setMissionsTab", 
+      "qualified_name": "_NavigationInfo.setMissionsTab", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "marathonPrefix"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_NavigationInfo.setMarathonPrefix|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "setMarathonPrefix", 
+      "qualified_name": "_NavigationInfo.setMarathonPrefix", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_NavigationInfo.getVehicleSelectorFilters|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "getVehicleSelectorFilters", 
+      "qualified_name": "_NavigationInfo.getVehicleSelectorFilters", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "filters"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_NavigationInfo.setVehicleSelectorFilters|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "setVehicleSelectorFilters", 
+      "qualified_name": "_NavigationInfo.setVehicleSelectorFilters", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_g_navInfo|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "_g_navInfo", 
+      "qualified_name": "_g_navInfo", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getNavInfo|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "getNavInfo", 
+      "qualified_name": "getNavInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getNavInfo._g_navInfo|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "_g_navInfo", 
+      "qualified_name": "getNavInfo._g_navInfo", 
+      "value_expression": "Call(func=Name(id='_NavigationInfo', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "clearNavInfo|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 41, 
+      "name": "clearNavInfo", 
+      "qualified_name": "clearNavInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "clearNavInfo._g_navInfo|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "_g_navInfo", 
+      "qualified_name": "clearNavInfo._g_navInfo", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

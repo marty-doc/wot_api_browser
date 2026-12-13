@@ -1,0 +1,576 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.event_boards.event_boards_timer|IMPORTS|datetime", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.event_boards.event_boards_timer", 
+      "source_name": "gui.event_boards.event_boards_timer", 
+      "target_name": "datetime"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.event_boards.event_boards_timer|IMPORTS|gui.impl.backport", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.event_boards.event_boards_timer", 
+      "source_name": "gui.event_boards.event_boards_timer", 
+      "target_name": "gui.impl.backport"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.event_boards.event_boards_timer|IMPORTS|helpers.time_utils", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.event_boards.event_boards_timer", 
+      "source_name": "gui.event_boards.event_boards_timer", 
+      "target_name": "helpers.time_utils"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.event_boards.event_boards_timer|IMPORTS|time", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.event_boards.event_boards_timer", 
+      "source_name": "gui.event_boards.event_boards_timer", 
+      "target_name": "time"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "ceea93dff65e2238e13f49172788cd9d0086ca1d", 
+      "source": {
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 24 symbols and 4 relationships.", 
+      "timestamp_utc": "2026-12-12T22:45:31Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:45:31Z", 
+  "module": "gui.event_boards.event_boards_timer", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 24 runtime symbols and 4 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 33, 
+        "attribute_names": [
+          "FORMAT_DAY_STR", 
+          "FORMAT_EMPTY_STR", 
+          "FORMAT_HOUR_STR", 
+          "FORMAT_MINUTE_STR", 
+          "FORMAT_TODAY_STR", 
+          "FORMAT_TOMORROW_STR", 
+          "FORMAT_YESTERDAY_STR", 
+          "_calculatePeripheryTimeHelper", 
+          "_getCurrentUTCTime", 
+          "_remainingTimeToEndHelper", 
+          "_stringToStruct", 
+          "backport", 
+          "datetime", 
+          "getCurrentUTCTimeTs", 
+          "getDayMonthYear", 
+          "getFormattedRemainingTime", 
+          "getPeripheryTime", 
+          "getShortTimeString", 
+          "getShortTimeString_ts", 
+          "getTimeStampFromDate", 
+          "getTimeStatus", 
+          "getUpdateStatus_ts", 
+          "isCurrentTimeInPeriod", 
+          "isPeriodCloseToEnd", 
+          "isPeripheryActiveAtCurrentMoment", 
+          "time", 
+          "time_utils"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer", 
+      "kind": "module", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "gui.event_boards.event_boards_timer", 
+      "qualified_name": "gui.event_boards.event_boards_timer", 
+      "representation": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.FORMAT_DAY_STR", 
+      "kind": "constant", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "FORMAT_DAY_STR", 
+      "qualified_name": "gui.event_boards.event_boards_timer.FORMAT_DAY_STR", 
+      "representation": "day", 
+      "signature": "", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.FORMAT_EMPTY_STR", 
+      "kind": "constant", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "FORMAT_EMPTY_STR", 
+      "qualified_name": "gui.event_boards.event_boards_timer.FORMAT_EMPTY_STR", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.FORMAT_HOUR_STR", 
+      "kind": "constant", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "FORMAT_HOUR_STR", 
+      "qualified_name": "gui.event_boards.event_boards_timer.FORMAT_HOUR_STR", 
+      "representation": "hour", 
+      "signature": "", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.FORMAT_MINUTE_STR", 
+      "kind": "constant", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "FORMAT_MINUTE_STR", 
+      "qualified_name": "gui.event_boards.event_boards_timer.FORMAT_MINUTE_STR", 
+      "representation": "minute", 
+      "signature": "", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.FORMAT_TODAY_STR", 
+      "kind": "constant", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "FORMAT_TODAY_STR", 
+      "qualified_name": "gui.event_boards.event_boards_timer.FORMAT_TODAY_STR", 
+      "representation": "today", 
+      "signature": "", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.FORMAT_TOMORROW_STR", 
+      "kind": "constant", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "FORMAT_TOMORROW_STR", 
+      "qualified_name": "gui.event_boards.event_boards_timer.FORMAT_TOMORROW_STR", 
+      "representation": "tomorrow", 
+      "signature": "", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.FORMAT_YESTERDAY_STR", 
+      "kind": "constant", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "FORMAT_YESTERDAY_STR", 
+      "qualified_name": "gui.event_boards.event_boards_timer.FORMAT_YESTERDAY_STR", 
+      "representation": "yesterday", 
+      "signature": "", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer._calculatePeripheryTimeHelper", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "_calculatePeripheryTimeHelper", 
+      "qualified_name": "gui.event_boards.event_boards_timer._calculatePeripheryTimeHelper", 
+      "representation": "", 
+      "signature": "(baseTimeUTC, primeTimes)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer._getCurrentUTCTime", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "_getCurrentUTCTime", 
+      "qualified_name": "gui.event_boards.event_boards_timer._getCurrentUTCTime", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer._remainingTimeToEndHelper", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "_remainingTimeToEndHelper", 
+      "qualified_name": "gui.event_boards.event_boards_timer._remainingTimeToEndHelper", 
+      "representation": "", 
+      "signature": "(dtime, isRoundUp)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer._stringToStruct", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "_stringToStruct", 
+      "qualified_name": "gui.event_boards.event_boards_timer._stringToStruct", 
+      "representation": "", 
+      "signature": "(strDate)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.getCurrentUTCTimeTs", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "getCurrentUTCTimeTs", 
+      "qualified_name": "gui.event_boards.event_boards_timer.getCurrentUTCTimeTs", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.getDayMonthYear", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "getDayMonthYear", 
+      "qualified_name": "gui.event_boards.event_boards_timer.getDayMonthYear", 
+      "representation": "", 
+      "signature": "(strDate)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.getFormattedRemainingTime", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "getFormattedRemainingTime", 
+      "qualified_name": "gui.event_boards.event_boards_timer.getFormattedRemainingTime", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.getPeripheryTime", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "getPeripheryTime", 
+      "qualified_name": "gui.event_boards.event_boards_timer.getPeripheryTime", 
+      "representation": "", 
+      "signature": "(primeTime)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.getShortTimeString", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "getShortTimeString", 
+      "qualified_name": "gui.event_boards.event_boards_timer.getShortTimeString", 
+      "representation": "", 
+      "signature": "(strDate)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.getShortTimeString_ts", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "getShortTimeString_ts", 
+      "qualified_name": "gui.event_boards.event_boards_timer.getShortTimeString_ts", 
+      "representation": "", 
+      "signature": "(tsDate)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.getTimeStampFromDate", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "getTimeStampFromDate", 
+      "qualified_name": "gui.event_boards.event_boards_timer.getTimeStampFromDate", 
+      "representation": "", 
+      "signature": "(strDate)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.getTimeStatus", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "getTimeStatus", 
+      "qualified_name": "gui.event_boards.event_boards_timer.getTimeStatus", 
+      "representation": "", 
+      "signature": "(strDate)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.getUpdateStatus_ts", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "getUpdateStatus_ts", 
+      "qualified_name": "gui.event_boards.event_boards_timer.getUpdateStatus_ts", 
+      "representation": "", 
+      "signature": "(tsUpdateDate)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.isCurrentTimeInPeriod", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "isCurrentTimeInPeriod", 
+      "qualified_name": "gui.event_boards.event_boards_timer.isCurrentTimeInPeriod", 
+      "representation": "", 
+      "signature": "(strStartDate, strEndDate)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.isPeriodCloseToEnd", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "isPeriodCloseToEnd", 
+      "qualified_name": "gui.event_boards.event_boards_timer.isPeriodCloseToEnd", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.event_boards.event_boards_timer.isPeripheryActiveAtCurrentMoment", 
+      "kind": "function", 
+      "module": "gui.event_boards.event_boards_timer", 
+      "name": "isPeripheryActiveAtCurrentMoment", 
+      "qualified_name": "gui.event_boards.event_boards_timer.isPeripheryActiveAtCurrentMoment", 
+      "representation": "", 
+      "signature": "(primeTime)", 
+      "source": {
+        "module": "gui.event_boards.event_boards_timer", 
+        "path": "scripts/client/gui/event_boards/event_boards_timer.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "gui.event_boards.event_boards_timer runtime API", 
+  "unknowns": []
+}

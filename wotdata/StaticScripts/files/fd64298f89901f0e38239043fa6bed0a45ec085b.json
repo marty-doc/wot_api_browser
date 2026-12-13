@@ -1,0 +1,339 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "fcb332dbc65ac4c0ab207f8fd8ef79f637c27480", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "fun_sub_mode_configuration"
+    }, 
+    {
+      "attribute": "_configurationModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._configurationModel", 
+      "line_number": 15, 
+      "scope": "FunSubModeConfigurationProvider.getConfigurationModel"
+    }, 
+    {
+      "attribute": "getAssetsPointer", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "subMode.getAssetsPointer", 
+      "line_number": 18, 
+      "scope": "FunSubModeConfigurationProvider._getRuntimeConfiguration"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "subMode.getSettings().client.postbattle.get", 
+      "line_number": 19, 
+      "scope": "FunSubModeConfigurationProvider._getRuntimeConfiguration"
+    }, 
+    {
+      "attribute": "postbattle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "subMode.getSettings().client.postbattle", 
+      "line_number": 19, 
+      "scope": "FunSubModeConfigurationProvider._getRuntimeConfiguration"
+    }, 
+    {
+      "attribute": "client", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "subMode.getSettings().client", 
+      "line_number": 19, 
+      "scope": "FunSubModeConfigurationProvider._getRuntimeConfiguration"
+    }, 
+    {
+      "attribute": "getSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "subMode.getSettings", 
+      "line_number": 19, 
+      "scope": "FunSubModeConfigurationProvider._getRuntimeConfiguration"
+    }
+  ], 
+  "bytecode_size_bytes": 1806, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunSubModeConfigurationProvider._getRuntimeConfiguration", 
+      "target_name": "subMode.getAssetsPointer"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FunSubModeConfigurationProvider._getRuntimeConfiguration", 
+      "target_name": "subMode.getSettings().client.postbattle.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunSubModeConfigurationProvider._getRuntimeConfiguration", 
+      "target_name": "subMode.getSettings"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "fun_sub_mode_configuration", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "FunSubModeConfigurationProvider.getConfigurationModel", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_configurationModel', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "FunSubModeConfigurationProvider._getRuntimeConfiguration", 
+      "value_expression": "Dict(keys=[Str(s='subMode')], values=[Dict(keys=[Str(s='assetsPointer'), Str(s='pbsEfficiency')], values=[Call(func=Attribute(value=Name(id='subMode', ctx=Load()), attr='getAssetsPointer', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Attribute(value=Attribute(value=Call(func=Attribute(value=Name(id='subMode', ctx=Load()), attr='getSettings', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='client', ctx=Load()), attr='postbattle', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='postbattleEfficiency'), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)])])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_awdnek', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\fd64298f8990_fun_sub_mode_configuration.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1156, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1806, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:14:18 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:14:18 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "fun_sub_mode_configuration", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "fun_sub_mode_configuration"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "funSubModeCompositeConfigurationSchema", 
+      "scope": "FunSubModeConfigurationProvider"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "FunSubModeConfigurationProvider.getConfigurationModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "subMode", 
+      "scope": "FunSubModeConfigurationProvider._getRuntimeConfiguration"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "subMode", 
+      "scope": "FunSubModeConfigurationProvider._getRuntimeConfiguration"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_sub_mode_configuration", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_sub_mode_configuration", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FunBaseConfigurationProvider"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_sub_mode_configuration", 
+      "target_name": "fun_random.gui.feature.configs.providers.base_configuration"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "funSubModeCompositeConfigurationSchema"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_sub_mode_configuration", 
+      "target_name": "fun_random.gui.feature.configs.sub_modes.sub_mode"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FunSubModeCompositeConfigurationModel"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_sub_mode_configuration", 
+      "target_name": "fun_random.gui.feature.configs.sub_modes.sub_mode"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IFunSubMode"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_sub_mode_configuration", 
+      "target_name": "fun_random.gui.feature.sub_modes.base_sub_mode"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "fun_sub_mode_configuration.FunSubModeConfigurationProvider", 
+      "target_name": "FunBaseConfigurationProvider"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7fb9708bf58cf014c7a62ddaadf8e38e7c409df1", 
+  "size_bytes": 1156, 
+  "source_path": "scripts/client/fun_random/gui/feature/configs/providers/fun_sub_mode_configuration.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='FunBaseConfigurationProvider', ctx=Load())"
+      ], 
+      "bases": [
+        "FunBaseConfigurationProvider"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunSubModeConfigurationProvider|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "FunSubModeConfigurationProvider", 
+      "qualified_name": "FunSubModeConfigurationProvider", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunSubModeConfigurationProvider._CONFIGURATION_SCHEMA|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_CONFIGURATION_SCHEMA", 
+      "qualified_name": "FunSubModeConfigurationProvider._CONFIGURATION_SCHEMA", 
+      "value_expression": "Name(id='funSubModeCompositeConfigurationSchema', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunSubModeConfigurationProvider._EMPTY_CONFIGURATION_PATH|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "_EMPTY_CONFIGURATION_PATH", 
+      "qualified_name": "FunSubModeConfigurationProvider._EMPTY_CONFIGURATION_PATH", 
+      "value_expression": "Str(s='fun_random/gui/configs/gamemodes/fun_sub_modes/fun_sub_mode_empty.xml')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunSubModeConfigurationProvider.getConfigurationModel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "getConfigurationModel", 
+      "qualified_name": "FunSubModeConfigurationProvider.getConfigurationModel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "subMode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunSubModeConfigurationProvider._getRuntimeConfiguration|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "_getRuntimeConfiguration", 
+      "qualified_name": "FunSubModeConfigurationProvider._getRuntimeConfiguration", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

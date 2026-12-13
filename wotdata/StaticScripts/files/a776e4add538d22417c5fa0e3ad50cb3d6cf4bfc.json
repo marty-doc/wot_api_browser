@@ -1,0 +1,278 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "061a5673302bc4d40b817031fcc9242b60fbdc49", 
+  "attribute_accesses": [
+    {
+      "attribute": "INGAME_MENU", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.INGAME_MENU", 
+      "line_number": 13, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "TOP_WINDOW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WindowLayer.TOP_WINDOW", 
+      "line_number": 13, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "DEFAULT_SCOPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ScopeTemplates.DEFAULT_SCOPE", 
+      "line_number": 13, 
+      "scope": "getViewSettings"
+    }
+  ], 
+  "bytecode_size_bytes": 1372, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "isModal", 
+        "canClose", 
+        "canDrag"
+      ], 
+      "line_number": 13, 
+      "positional_argument_count": 6, 
+      "relation_type": "CALLS", 
+      "source_name": "getViewSettings", 
+      "target_name": "ViewSettings"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "getContextMenuHandlers", 
+      "value_expression": "Tuple(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "getViewSettings", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='ViewSettings', ctx=Load()), args=[Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='INGAME_MENU', ctx=Load()), Name(id='Comp7IngameMenu', ctx=Load()), Str(s='ingameMenu.swf'), Attribute(value=Name(id='WindowLayer', ctx=Load()), attr='TOP_WINDOW', ctx=Load()), Name(id='None', ctx=Load()), Attribute(value=Name(id='ScopeTemplates', ctx=Load()), attr='DEFAULT_SCOPE', ctx=Load())], keywords=[keyword(arg='isModal', value=Name(id='True', ctx=Load())), keyword(arg='canClose', value=Name(id='False', ctx=Load())), keyword(arg='canDrag', value=Name(id='False', ctx=Load()))], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "getBusinessHandlers", 
+      "value_expression": "Tuple(elts=[], ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_5dj5hu', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\a776e4add538___init__.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 710, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1372, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:03:42 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:03:42 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ViewSettings", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "VIEW_ALIAS", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "Comp7IngameMenu", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "WindowLayer", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "None", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ScopeTemplates", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "True", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "False", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "False", 
+      "scope": "getViewSettings"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WindowLayer"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VIEW_ALIAS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.daapi.settings.views"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewSettings"
+        }, 
+        {
+          "alias": "", 
+          "name": "ScopeTemplates"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.framework"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Comp7IngameMenu"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "comp7.gui.Scaleform.daapi.view.battle.shared.ingame_menu"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c9bce70448a05bc92c9e920317197c73b8fa044a", 
+  "size_bytes": 710, 
+  "source_path": "scripts/client/comp7/gui/Scaleform/daapi/view/battle/shared/__init__.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getContextMenuHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "getContextMenuHandlers", 
+      "qualified_name": "getContextMenuHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getViewSettings|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "getViewSettings", 
+      "qualified_name": "getViewSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBusinessHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getBusinessHandlers", 
+      "qualified_name": "getBusinessHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

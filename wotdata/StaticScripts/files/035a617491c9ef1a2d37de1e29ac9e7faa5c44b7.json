@@ -1,0 +1,494 @@
+{
+  "analyzed_source_sha1": "f55e1aa1fa68b4e1f18801da68bef0b9e93e880b", 
+  "attribute_accesses": [
+    {
+      "attribute": "valuesOfType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.entities.valuesOfType", 
+      "line_number": 11, 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "attribute": "entities", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.entities", 
+      "line_number": 11, 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "attribute": "__name__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "c.__class__.__name__", 
+      "line_number": 11, 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "attribute": "__class__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "c.__class__", 
+      "line_number": 11, 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "attribute": "dynamicComponents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "e.dynamicComponents", 
+      "line_number": 11, 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "attribute": "installed", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "getLSConsumables().installed", 
+      "line_number": 18, 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "attribute": "wg_await", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "future_async.wg_await", 
+      "line_number": 19, 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "attribute": "busy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.busy", 
+      "line_number": 20, 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "attribute": "result", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.result", 
+      "line_number": 20, 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "attribute": "result", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.result", 
+      "line_number": 23, 
+      "scope": "checkAbilities"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "findMarkerEntity", 
+      "target_name": "BigWorld.entities.valuesOfType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "findMarkerEntity", 
+      "target_name": "any"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "findMarkerEntity", 
+      "target_name": "viewvalues"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "checkAbilities", 
+      "target_name": "any"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "checkAbilities", 
+      "target_name": "getLSConsumables"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "checkAbilities", 
+      "target_name": "future_async.wg_await"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "checkAbilities", 
+      "target_name": "showAbilitiesIncompleteConfirm"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "checkAbilities", 
+      "target_name": "callback"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "checkAbilities", 
+      "target_name": "callback"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "checkAbilities", 
+      "target_name": "callback"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "findMarkerEntity", 
+      "value_expression": "ListComp(elt=Name(id='e', ctx=Load()), generators=[comprehension(target=Name(id='e', ctx=Store()), iter=Call(func=Attribute(value=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='entities', ctx=Load()), attr='valuesOfType', ctx=Load()), args=[Str(s='EmptyEntity')], keywords=[], starargs=None, kwargs=None), ifs=[Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Attribute(value=Name(id='c', ctx=Load()), attr='__class__', ctx=Load()), attr='__name__', ctx=Load()), ops=[Eq()], comparators=[Str(s='EntityMarkerComponent')]), generators=[comprehension(target=Name(id='c', ctx=Store()), iter=Call(func=Name(id='viewvalues', ctx=Load()), args=[Attribute(value=Name(id='e', ctx=Load()), attr='dynamicComponents', ctx=Load())], keywords=[], starargs=None, kwargs=None), ifs=[])])], keywords=[], starargs=None, kwargs=None)])])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "checkAbilities", 
+      "test": "Name(id='vehicle', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "checkAbilities", 
+      "test": "Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=UnaryOp(op=Not(), operand=Name(id='item', ctx=Load())), generators=[comprehension(target=Name(id='item', ctx=Store()), iter=Attribute(value=Call(func=Name(id='getLSConsumables', ctx=Load()), args=[Name(id='vehicle', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='installed', ctx=Load()), ifs=[])])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 19, 
+      "scope": "checkAbilities", 
+      "value_expression": "Call(func=Attribute(value=Name(id='future_async', ctx=Load()), attr='wg_await', ctx=Load()), args=[Call(func=Name(id='showAbilitiesIncompleteConfirm', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "checkAbilities", 
+      "test": "BoolOp(op=Or(), values=[Attribute(value=Name(id='result', ctx=Load()), attr='busy', ctx=Load()), UnaryOp(op=Not(), operand=Attribute(value=Name(id='result', ctx=Load()), attr='result', ctx=Load()))])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "checkAbilities", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "e", 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "BigWorld", 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "any", 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "c", 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "viewvalues", 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "e", 
+      "scope": "findMarkerEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "vehicle", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "any", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "item", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "getLSConsumables", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "vehicle", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "future_async", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "showAbilitiesIncompleteConfirm", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "result", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "result", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "callback", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "False", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "result", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "callback", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "toBattle", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "callback", 
+      "scope": "checkAbilities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "True", 
+      "scope": "checkAbilities"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "viewvalues"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getLSConsumables"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "LSAccountEquipmentController"
+    }, 
+    {
+      "alias": "future_async", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "wg_async"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "adisp_async"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "adisp"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "showAbilitiesIncompleteConfirm"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "last_stand.gui.shared.event_dispatcher"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f55e1aa1fa68b4e1f18801da68bef0b9e93e880b", 
+  "size_bytes": 1069, 
+  "source_path": "scripts/client/last_stand/gui/shared/utils/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "findMarkerEntity|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "findMarkerEntity", 
+      "qualified_name": "findMarkerEntity", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehicle", 
+        "callback"
+      ], 
+      "decorators": [
+        "Name(id='adisp_async', ctx=Load())", 
+        "Attribute(value=Name(id='future_async', ctx=Load()), attr='wg_async', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "checkAbilities|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "checkAbilities", 
+      "qualified_name": "checkAbilities", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "checkAbilities.result|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "result", 
+      "qualified_name": "checkAbilities.result", 
+      "value_expression": "Yield(value=Call(func=Attribute(value=Name(id='future_async', ctx=Load()), attr='wg_await', ctx=Load()), args=[Call(func=Name(id='showAbilitiesIncompleteConfirm', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

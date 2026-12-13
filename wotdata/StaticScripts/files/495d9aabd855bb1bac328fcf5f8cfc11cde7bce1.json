@@ -1,0 +1,773 @@
+{
+  "analyzed_source_sha1": "6e689500b781ea279f8e6574e0729c3788517d47", 
+  "attribute_accesses": [
+    {
+      "attribute": "_config", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 11, 
+      "scope": "PiggyBankConfig.__init__"
+    }, 
+    {
+      "attribute": "_config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 14, 
+      "scope": "PiggyBankConfig.getItems"
+    }, 
+    {
+      "attribute": "_config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 17, 
+      "scope": "PiggyBankConfig.getItemByIndex"
+    }, 
+    {
+      "attribute": "_config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 18, 
+      "scope": "PiggyBankConfig.getItemByIndex"
+    }, 
+    {
+      "attribute": "_config", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 27, 
+      "scope": "PiggyBankItem.__init__"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config.get", 
+      "line_number": 30, 
+      "scope": "PiggyBankItem.getID"
+    }, 
+    {
+      "attribute": "_config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 30, 
+      "scope": "PiggyBankItem.getID"
+    }, 
+    {
+      "attribute": "ID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PiggyBankConsts.ID", 
+      "line_number": 30, 
+      "scope": "PiggyBankItem.getID"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config.get", 
+      "line_number": 33, 
+      "scope": "PiggyBankItem.getDependencies"
+    }, 
+    {
+      "attribute": "_config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 33, 
+      "scope": "PiggyBankItem.getDependencies"
+    }, 
+    {
+      "attribute": "DEPENDENCIES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PiggyBankConsts.DEPENDENCIES", 
+      "line_number": 33, 
+      "scope": "PiggyBankItem.getDependencies"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config.get", 
+      "line_number": 36, 
+      "scope": "PiggyBankItem.getRewards"
+    }, 
+    {
+      "attribute": "_config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 36, 
+      "scope": "PiggyBankItem.getRewards"
+    }, 
+    {
+      "attribute": "REWARDS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PiggyBankConsts.REWARDS", 
+      "line_number": 36, 
+      "scope": "PiggyBankItem.getRewards"
+    }, 
+    {
+      "attribute": "getDependencies", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getDependencies", 
+      "line_number": 39, 
+      "scope": "PiggyBankItem.isActiveItem"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PiggyBankConfig.getItems", 
+      "target_name": "lmap"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PiggyBankConfig.getItemByIndex", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PiggyBankConfig.getItemByIndex", 
+      "target_name": "PiggyBankItem"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PiggyBankItem.getID", 
+      "target_name": "self._config.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PiggyBankItem.getDependencies", 
+      "target_name": "self._config.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PiggyBankItem.getRewards", 
+      "target_name": "self._config.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PiggyBankItem.isActiveItem", 
+      "target_name": "self.getDependencies"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PiggyBankItem.isActiveItem", 
+      "target_name": "dependenciesChecker"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "PiggyBankConfig.__init__", 
+      "target": "self._config", 
+      "value_expression": "Name(id='config', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "PiggyBankConfig.getItems", 
+      "value_expression": "Call(func=Name(id='lmap', ctx=Load()), args=[Name(id='PiggyBankItem', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='_config', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "PiggyBankConfig.getItemByIndex", 
+      "test": "Compare(left=Num(n=0), ops=[LtE(), Lt()], comparators=[Name(id='idx', ctx=Load()), Call(func=Name(id='len', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='_config', ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "PiggyBankConfig.getItemByIndex", 
+      "value_expression": "Call(func=Name(id='PiggyBankItem', ctx=Load()), args=[Subscript(value=Attribute(value=Name(id='self', ctx=Load()), attr='_config', ctx=Load()), slice=Index(value=Name(id='idx', ctx=Load())), ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "PiggyBankConfig.getItemByIndex", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 27, 
+      "scope": "PiggyBankItem.__init__", 
+      "target": "self._config", 
+      "value_expression": "Name(id='config', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "PiggyBankItem.getID", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_config', ctx=Load()), attr='get', ctx=Load()), args=[Attribute(value=Name(id='PiggyBankConsts', ctx=Load()), attr='ID', ctx=Load()), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "PiggyBankItem.getDependencies", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_config', ctx=Load()), attr='get', ctx=Load()), args=[Attribute(value=Name(id='PiggyBankConsts', ctx=Load()), attr='DEPENDENCIES', ctx=Load()), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 36, 
+      "scope": "PiggyBankItem.getRewards", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_config', ctx=Load()), attr='get', ctx=Load()), args=[Attribute(value=Name(id='PiggyBankConsts', ctx=Load()), attr='REWARDS', ctx=Load()), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 40, 
+      "scope": "PiggyBankItem.isActiveItem", 
+      "test": "BoolOp(op=Or(), values=[Compare(left=Name(id='dependenciesChecker', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())]), Compare(left=Name(id='dependencies', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 41, 
+      "scope": "PiggyBankItem.isActiveItem", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 43, 
+      "scope": "PiggyBankItem.isActiveItem", 
+      "value_expression": "Call(func=Name(id='dependenciesChecker', ctx=Load()), args=[Name(id='dependencies', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "piggy_bank_config", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "PiggyBankConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "config", 
+      "scope": "PiggyBankConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "lmap", 
+      "scope": "PiggyBankConfig.getItems"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "PiggyBankItem", 
+      "scope": "PiggyBankConfig.getItems"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "PiggyBankConfig.getItems"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "idx", 
+      "scope": "PiggyBankConfig.getItemByIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "len", 
+      "scope": "PiggyBankConfig.getItemByIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "PiggyBankConfig.getItemByIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "PiggyBankItem", 
+      "scope": "PiggyBankConfig.getItemByIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "PiggyBankConfig.getItemByIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "idx", 
+      "scope": "PiggyBankConfig.getItemByIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "PiggyBankConfig.getItemByIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "PiggyBankItem.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "config", 
+      "scope": "PiggyBankItem.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "PiggyBankItem.getID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "PiggyBankConsts", 
+      "scope": "PiggyBankItem.getID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "None", 
+      "scope": "PiggyBankItem.getID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "self", 
+      "scope": "PiggyBankItem.getDependencies"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "PiggyBankConsts", 
+      "scope": "PiggyBankItem.getDependencies"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "None", 
+      "scope": "PiggyBankItem.getDependencies"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "self", 
+      "scope": "PiggyBankItem.getRewards"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "PiggyBankConsts", 
+      "scope": "PiggyBankItem.getRewards"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "None", 
+      "scope": "PiggyBankItem.getRewards"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "self", 
+      "scope": "PiggyBankItem.isActiveItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "dependenciesChecker", 
+      "scope": "PiggyBankItem.isActiveItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "None", 
+      "scope": "PiggyBankItem.isActiveItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "dependencies", 
+      "scope": "PiggyBankItem.isActiveItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "None", 
+      "scope": "PiggyBankItem.isActiveItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "True", 
+      "scope": "PiggyBankItem.isActiveItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "dependenciesChecker", 
+      "scope": "PiggyBankItem.isActiveItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "dependencies", 
+      "scope": "PiggyBankItem.isActiveItem"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "piggy_bank_config", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "lmap"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "piggy_bank_config", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Dict"
+        }, 
+        {
+          "alias": "", 
+          "name": "List"
+        }, 
+        {
+          "alias": "", 
+          "name": "Optional"
+        }, 
+        {
+          "alias": "", 
+          "name": "Callable"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "piggy_bank_config", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PiggyBankConsts"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "piggy_bank_config", 
+      "target_name": "holiday_ops_common.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "piggy_bank_config.PiggyBankConfig", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 23, 
+      "relation_type": "INHERITS", 
+      "source_name": "piggy_bank_config.PiggyBankItem", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6e689500b781ea279f8e6574e0729c3788517d47", 
+  "size_bytes": 1329, 
+  "source_path": "scripts/common/holiday_ops_common/configs/piggy_bank_config.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankConfig|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "PiggyBankConfig", 
+      "qualified_name": "PiggyBankConfig", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankConfig.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__slots__", 
+      "qualified_name": "PiggyBankConfig.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='_config')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "config"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankConfig.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "PiggyBankConfig.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankConfig.getItems|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "getItems", 
+      "qualified_name": "PiggyBankConfig.getItems", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "idx"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankConfig.getItemByIndex|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getItemByIndex", 
+      "qualified_name": "PiggyBankConfig.getItemByIndex", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankItem|class", 
+      "kind": "class", 
+      "line": 23, 
+      "name": "PiggyBankItem", 
+      "qualified_name": "PiggyBankItem", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankItem.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "__slots__", 
+      "qualified_name": "PiggyBankItem.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='_config')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "config"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankItem.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "__init__", 
+      "qualified_name": "PiggyBankItem.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankItem.getID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "getID", 
+      "qualified_name": "PiggyBankItem.getID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankItem.getDependencies|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "getDependencies", 
+      "qualified_name": "PiggyBankItem.getDependencies", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankItem.getRewards|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "getRewards", 
+      "qualified_name": "PiggyBankItem.getRewards", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "dependenciesChecker"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankItem.isActiveItem|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 38, 
+      "name": "isActiveItem", 
+      "qualified_name": "PiggyBankItem.isActiveItem", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PiggyBankItem.isActiveItem.dependencies|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "dependencies", 
+      "qualified_name": "PiggyBankItem.isActiveItem.dependencies", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getDependencies', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

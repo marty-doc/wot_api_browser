@@ -1,0 +1,602 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "1491590d2def6ea5826639954331c188a9286355", 
+  "attribute_accesses": [
+    {
+      "attribute": "name", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "c1.name", 
+      "line_number": 15, 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "c2.name", 
+      "line_number": 17, 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "attribute": "next", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "c1.next", 
+      "line_number": 18, 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "attribute": "next", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "c2.next", 
+      "line_number": 19, 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.append", 
+      "line_number": 23, 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "p.name", 
+      "line_number": 23, 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "attribute": "next", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "p.next", 
+      "line_number": 24, 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "attribute": "assertEqual", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.assertEqual", 
+      "line_number": 26, 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "attribute": "main", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "unittest.main", 
+      "line_number": 32, 
+      "scope": "test_incomplete"
+    }
+  ], 
+  "bytecode_size_bytes": 1357, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MyTestCase.test_incomplete_example", 
+      "target_name": "POINTER"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MyTestCase.test_incomplete_example", 
+      "target_name": "SetPointerType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MyTestCase.test_incomplete_example", 
+      "target_name": "cell"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MyTestCase.test_incomplete_example", 
+      "target_name": "cell"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MyTestCase.test_incomplete_example", 
+      "target_name": "pointer"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MyTestCase.test_incomplete_example", 
+      "target_name": "pointer"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MyTestCase.test_incomplete_example", 
+      "target_name": "range"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MyTestCase.test_incomplete_example", 
+      "target_name": "result.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MyTestCase.test_incomplete_example", 
+      "target_name": "self.assertEqual"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "test_incomplete", 
+      "target_name": "unittest.main"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 15, 
+      "scope": "MyTestCase.test_incomplete_example", 
+      "target": "c1.name", 
+      "value_expression": "Str(s='foo')"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "MyTestCase.test_incomplete_example", 
+      "target": "c2.name", 
+      "value_expression": "Str(s='bar')"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "MyTestCase.test_incomplete_example", 
+      "target": "c1.next", 
+      "value_expression": "Call(func=Name(id='pointer', ctx=Load()), args=[Name(id='c2', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 19, 
+      "scope": "MyTestCase.test_incomplete_example", 
+      "target": "c2.next", 
+      "value_expression": "Call(func=Name(id='pointer', ctx=Load()), args=[Name(id='c1', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='range', ctx=Load()), args=[Num(n=8)], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 22, 
+      "scope": "MyTestCase.test_incomplete_example", 
+      "target": "Name(id='i', ctx=Store())"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 28, 
+      "scope": "MyTestCase.test_incomplete_example", 
+      "targets": [
+        "Subscript(value=Name(id='_pointer_type_cache', ctx=Load()), slice=Index(value=Name(id='cell', ctx=Load())), ctx=Del())"
+      ]
+    }, 
+    {
+      "kind": "IF", 
+      "line": 31, 
+      "scope": "test_incomplete", 
+      "test": "Compare(left=Name(id='__name__', ctx=Load()), ops=[Eq()], comparators=[Str(s='__main__')])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_p5fldk', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\05b12353adff_test_incomplete.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 840, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1357, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:24:30 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:24:30 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "test_incomplete", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "POINTER", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "c_char_p", 
+      "scope": "MyTestCase.test_incomplete_example.cell"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "lpcell", 
+      "scope": "MyTestCase.test_incomplete_example.cell"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "SetPointerType", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "lpcell", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "cell", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "cell", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "c1", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "cell", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "c2", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "c1", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "pointer", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "c2", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "c2", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "pointer", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "c1", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "c1", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "range", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "result", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "p", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "p", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "result", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "_pointer_type_cache", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "cell", 
+      "scope": "MyTestCase.test_incomplete_example"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "__name__", 
+      "scope": "test_incomplete"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "unittest", 
+      "scope": "test_incomplete"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_incomplete", 
+      "target_name": "unittest"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_incomplete", 
+      "target_name": "ctypes"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_incomplete.MyTestCase", 
+      "target_name": "unittest.TestCase"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_incomplete.MyTestCase.test_incomplete_example.cell", 
+      "target_name": "Structure"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_pointer_type_cache"
+        }
+      ], 
+      "line_number": 27, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_incomplete", 
+      "target_name": "ctypes"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "dcab36b0119af0b2654bf405a774c635260378bd", 
+  "size_bytes": 840, 
+  "source_path": "scripts/common/Lib/ctypes/test/test_incomplete.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='unittest', ctx=Load()), attr='TestCase', ctx=Load())"
+      ], 
+      "bases": [
+        "unittest.TestCase"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MyTestCase|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "MyTestCase", 
+      "qualified_name": "MyTestCase", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MyTestCase.test_incomplete_example|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "test_incomplete_example", 
+      "qualified_name": "MyTestCase.test_incomplete_example", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MyTestCase.test_incomplete_example.lpcell|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "lpcell", 
+      "qualified_name": "MyTestCase.test_incomplete_example.lpcell", 
+      "value_expression": "Call(func=Name(id='POINTER', ctx=Load()), args=[Str(s='cell')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Structure', ctx=Load())"
+      ], 
+      "bases": [
+        "Structure"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MyTestCase.test_incomplete_example.cell|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "cell", 
+      "qualified_name": "MyTestCase.test_incomplete_example.cell", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MyTestCase.test_incomplete_example.cell._fields_|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_fields_", 
+      "qualified_name": "MyTestCase.test_incomplete_example.cell._fields_", 
+      "value_expression": "List(elts=[Tuple(elts=[Str(s='name'), Name(id='c_char_p', ctx=Load())], ctx=Load()), Tuple(elts=[Str(s='next'), Name(id='lpcell', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MyTestCase.test_incomplete_example.c1|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "c1", 
+      "qualified_name": "MyTestCase.test_incomplete_example.c1", 
+      "value_expression": "Call(func=Name(id='cell', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MyTestCase.test_incomplete_example.c2|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "c2", 
+      "qualified_name": "MyTestCase.test_incomplete_example.c2", 
+      "value_expression": "Call(func=Name(id='cell', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MyTestCase.test_incomplete_example.p|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "p", 
+      "qualified_name": "MyTestCase.test_incomplete_example.p", 
+      "value_expression": "Name(id='c1', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MyTestCase.test_incomplete_example.result|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "result", 
+      "qualified_name": "MyTestCase.test_incomplete_example.result", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MyTestCase.test_incomplete_example.p|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "p", 
+      "qualified_name": "MyTestCase.test_incomplete_example.p", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='p', ctx=Load()), attr='next', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

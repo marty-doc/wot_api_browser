@@ -1,0 +1,286 @@
+{
+  "analyzed_source_sha1": "faacb3c4bfbf4c65a0760093541c26f2bde24159", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 14, 
+      "scope": "PromoWebApi"
+    }, 
+    {
+      "attribute": "setUnreadPromoCount", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._promoCtrl.setUnreadPromoCount", 
+      "line_number": 18, 
+      "scope": "PromoWebApi.promoCount"
+    }, 
+    {
+      "attribute": "_promoCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._promoCtrl", 
+      "line_number": 18, 
+      "scope": "PromoWebApi.promoCount"
+    }, 
+    {
+      "attribute": "count", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.count", 
+      "line_number": 18, 
+      "scope": "PromoWebApi.promoCount"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "type"
+      ], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_PromoCountSchema", 
+      "target_name": "Field"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PromoWebApi", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PromoWebApi.promoCount", 
+      "target_name": "self._promoCtrl.setUnreadPromoCount"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "Field", 
+      "scope": "_PromoCountSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "True", 
+      "scope": "_PromoCountSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "int", 
+      "scope": "_PromoCountSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "dependency", 
+      "scope": "PromoWebApi"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "IPromoController", 
+      "scope": "PromoWebApi"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "PromoWebApi.promoCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "cmd", 
+      "scope": "PromoWebApi.promoCount"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IPromoController"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "w2c"
+        }, 
+        {
+          "alias": "", 
+          "name": "w2capi"
+        }, 
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }, 
+        {
+          "alias": "", 
+          "name": "Field"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__._PromoCountSchema", 
+      "target_name": "W2CSchema"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.PromoWebApi", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "faacb3c4bfbf4c65a0760093541c26f2bde24159", 
+  "size_bytes": 611, 
+  "source_path": "scripts/client/web/web_client_api/promo/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_PromoCountSchema|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "_PromoCountSchema", 
+      "qualified_name": "_PromoCountSchema", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_PromoCountSchema.count|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "count", 
+      "qualified_name": "_PromoCountSchema.count", 
+      "value_expression": "Call(func=Name(id='Field', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='True', ctx=Load())), keyword(arg='type', value=Name(id='int', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2capi', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='promo')), keyword(arg='key', value=Str(s='action'))], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PromoWebApi|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "PromoWebApi", 
+      "qualified_name": "PromoWebApi", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PromoWebApi._promoCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "_promoCtrl", 
+      "qualified_name": "PromoWebApi._promoCtrl", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IPromoController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='_PromoCountSchema', ctx=Load()), Str(s='unread_count')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PromoWebApi.promoCount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "promoCount", 
+      "qualified_name": "PromoWebApi.promoCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

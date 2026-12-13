@@ -1,0 +1,372 @@
+{
+  "analyzed_source_sha1": "19451afe5fc4e1bc6761953d629c41075bd4c2a1", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 9, 
+      "scope": "ProxyCurrencyTooltipViewModel.__init__"
+    }, 
+    {
+      "attribute": "_getString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getString", 
+      "line_number": 12, 
+      "scope": "ProxyCurrencyTooltipViewModel.getCoinType"
+    }, 
+    {
+      "attribute": "_setString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setString", 
+      "line_number": 15, 
+      "scope": "ProxyCurrencyTooltipViewModel.setCoinType"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "value.value", 
+      "line_number": 15, 
+      "scope": "ProxyCurrencyTooltipViewModel.setCoinType"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 18, 
+      "scope": "ProxyCurrencyTooltipViewModel._initialize"
+    }, 
+    {
+      "attribute": "_addStringProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addStringProperty", 
+      "line_number": 19, 
+      "scope": "ProxyCurrencyTooltipViewModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ProxyCurrencyTooltipViewModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ProxyCurrencyTooltipViewModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ProxyCurrencyTooltipViewModel.getCoinType", 
+      "target_name": "CoinType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ProxyCurrencyTooltipViewModel.getCoinType", 
+      "target_name": "self._getString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ProxyCurrencyTooltipViewModel.setCoinType", 
+      "target_name": "self._setString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ProxyCurrencyTooltipViewModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ProxyCurrencyTooltipViewModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ProxyCurrencyTooltipViewModel._initialize", 
+      "target_name": "self._addStringProperty"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "ProxyCurrencyTooltipViewModel.getCoinType", 
+      "value_expression": "Call(func=Name(id='CoinType', ctx=Load()), args=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getString', ctx=Load()), args=[Num(n=0)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "proxy_currency_tooltip_view_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "super", 
+      "scope": "ProxyCurrencyTooltipViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "ProxyCurrencyTooltipViewModel", 
+      "scope": "ProxyCurrencyTooltipViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "ProxyCurrencyTooltipViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "properties", 
+      "scope": "ProxyCurrencyTooltipViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "commands", 
+      "scope": "ProxyCurrencyTooltipViewModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "CoinType", 
+      "scope": "ProxyCurrencyTooltipViewModel.getCoinType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "ProxyCurrencyTooltipViewModel.getCoinType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "ProxyCurrencyTooltipViewModel.setCoinType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "value", 
+      "scope": "ProxyCurrencyTooltipViewModel.setCoinType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "super", 
+      "scope": "ProxyCurrencyTooltipViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "ProxyCurrencyTooltipViewModel", 
+      "scope": "ProxyCurrencyTooltipViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "ProxyCurrencyTooltipViewModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "ProxyCurrencyTooltipViewModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CoinType"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "proxy_currency_tooltip_view_model", 
+      "target_name": "battle_royale.gui.impl.gen.view_models.views.lobby.enums"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "proxy_currency_tooltip_view_model", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "proxy_currency_tooltip_view_model.ProxyCurrencyTooltipViewModel", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "19451afe5fc4e1bc6761953d629c41075bd4c2a1", 
+  "size_bytes": 790, 
+  "source_path": "scripts/client/battle_royale/gui/impl/gen/view_models/views/lobby/tooltips/proxy_currency_tooltip_view_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProxyCurrencyTooltipViewModel|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "ProxyCurrencyTooltipViewModel", 
+      "qualified_name": "ProxyCurrencyTooltipViewModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProxyCurrencyTooltipViewModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "__slots__", 
+      "qualified_name": "ProxyCurrencyTooltipViewModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=1)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProxyCurrencyTooltipViewModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "ProxyCurrencyTooltipViewModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProxyCurrencyTooltipViewModel.getCoinType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "getCoinType", 
+      "qualified_name": "ProxyCurrencyTooltipViewModel.getCoinType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProxyCurrencyTooltipViewModel.setCoinType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "setCoinType", 
+      "qualified_name": "ProxyCurrencyTooltipViewModel.setCoinType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProxyCurrencyTooltipViewModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "_initialize", 
+      "qualified_name": "ProxyCurrencyTooltipViewModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

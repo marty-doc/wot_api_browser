@@ -1,0 +1,281 @@
+{
+  "analyzed_source_sha1": "bb5e1c88da11627fa846d366a5cf8d5ee3a17413", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 13, 
+      "scope": "StrongholdPage.__init__"
+    }, 
+    {
+      "attribute": "__soundControl", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__soundControl", 
+      "line_number": 14, 
+      "scope": "StrongholdPage.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "components", 
+        "external", 
+        "fullStatsAlias"
+      ], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdPage.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdPage.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 14, 
+      "scope": "StrongholdPage.__init__", 
+      "target": "self.__soundControl", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "StrongholdPage.__init__", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "page", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "CrosshairPanelContainer", 
+      "scope": "page"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "StrongholdMarkersManager", 
+      "scope": "page"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "KillCamMarkersManager", 
+      "scope": "page"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "StrongholdPage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "StrongholdPage", 
+      "scope": "StrongholdPage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "StrongholdPage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "components", 
+      "scope": "StrongholdPage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "external", 
+      "scope": "StrongholdPage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "fullStatsAlias", 
+      "scope": "StrongholdPage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "StrongholdPage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "None", 
+      "scope": "StrongholdPage.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "page", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ClassicPage"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "page", 
+      "target_name": "gui.Scaleform.daapi.view.battle.classic"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CrosshairPanelContainer"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "page", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.crosshair"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "KillCamMarkersManager"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "page", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.markers2d.manager"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StrongholdMarkersManager"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "page", 
+      "target_name": "gui.Scaleform.daapi.view.battle.stronghold.manager"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BATTLE_VIEW_ALIASES"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "page", 
+      "target_name": "gui.Scaleform.genConsts.BATTLE_VIEW_ALIASES"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "page.StrongholdPage", 
+      "target_name": "ClassicPage"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "bb5e1c88da11627fa846d366a5cf8d5ee3a17413", 
+  "size_bytes": 1004, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/stronghold/page.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_STRONGHOLD_EXTERNAL_COMPONENTS|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_STRONGHOLD_EXTERNAL_COMPONENTS", 
+      "qualified_name": "_STRONGHOLD_EXTERNAL_COMPONENTS", 
+      "value_expression": "Tuple(elts=[Name(id='CrosshairPanelContainer', ctx=Load()), Name(id='StrongholdMarkersManager', ctx=Load()), Name(id='KillCamMarkersManager', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ClassicPage', ctx=Load())"
+      ], 
+      "bases": [
+        "ClassicPage"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdPage|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "StrongholdPage", 
+      "qualified_name": "StrongholdPage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "components", 
+        "external", 
+        "fullStatsAlias"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='_STRONGHOLD_EXTERNAL_COMPONENTS', ctx=Load())", 
+        "Attribute(value=Name(id='BATTLE_VIEW_ALIASES', ctx=Load()), attr='FULL_STATS', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdPage.__init__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 12, 
+      "name": "__init__", 
+      "qualified_name": "StrongholdPage.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

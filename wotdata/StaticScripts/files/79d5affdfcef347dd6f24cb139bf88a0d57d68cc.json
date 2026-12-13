@@ -1,0 +1,290 @@
+{
+  "analyzed_source_sha1": "11e5f8e4c6ccedd663cfc92099978ac7ce64fc33", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 8, 
+      "scope": "Comp7LightRoleSkillLobbyTooltipData"
+    }, 
+    {
+      "attribute": "__comp7LightController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__comp7LightController", 
+      "line_number": 12, 
+      "scope": "Comp7LightRoleSkillLobbyTooltipData._modeController"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 16, 
+      "scope": "Comp7LightRoleSkillBattleTooltipData"
+    }, 
+    {
+      "attribute": "__comp7LightController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__comp7LightController", 
+      "line_number": 20, 
+      "scope": "Comp7LightRoleSkillBattleTooltipData._modeController"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightRoleSkillLobbyTooltipData", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightRoleSkillBattleTooltipData", 
+      "target_name": "dependency.descriptor"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "Comp7LightRoleSkillLobbyTooltipData._modeController", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__comp7LightController', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "Comp7LightRoleSkillBattleTooltipData._modeController", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__comp7LightController', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "comp7_light_tooltips", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "dependency", 
+      "scope": "Comp7LightRoleSkillLobbyTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "IComp7LightController", 
+      "scope": "Comp7LightRoleSkillLobbyTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "Comp7LightRoleSkillLobbyTooltipData._modeController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "dependency", 
+      "scope": "Comp7LightRoleSkillBattleTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "IComp7LightController", 
+      "scope": "Comp7LightRoleSkillBattleTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "Comp7LightRoleSkillBattleTooltipData._modeController"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_light_tooltips", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RoleSkillLobbyTooltipData"
+        }, 
+        {
+          "alias": "", 
+          "name": "RoleSkillBattleTooltipData"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_light_tooltips", 
+      "target_name": "comp7_core.gui.shared.tooltips.comp7_core_tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_light_tooltips", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IComp7LightController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_light_tooltips", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "comp7_light_tooltips.Comp7LightRoleSkillLobbyTooltipData", 
+      "target_name": "RoleSkillLobbyTooltipData"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "comp7_light_tooltips.Comp7LightRoleSkillBattleTooltipData", 
+      "target_name": "RoleSkillBattleTooltipData"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "11e5f8e4c6ccedd663cfc92099978ac7ce64fc33", 
+  "size_bytes": 842, 
+  "source_path": "scripts/client/comp7_light/gui/shared/tooltips/comp7_light_tooltips.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='RoleSkillLobbyTooltipData', ctx=Load())"
+      ], 
+      "bases": [
+        "RoleSkillLobbyTooltipData"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightRoleSkillLobbyTooltipData|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "Comp7LightRoleSkillLobbyTooltipData", 
+      "qualified_name": "Comp7LightRoleSkillLobbyTooltipData", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightRoleSkillLobbyTooltipData.__comp7LightController|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__comp7LightController", 
+      "qualified_name": "Comp7LightRoleSkillLobbyTooltipData.__comp7LightController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IComp7LightController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightRoleSkillLobbyTooltipData._modeController|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_modeController", 
+      "qualified_name": "Comp7LightRoleSkillLobbyTooltipData._modeController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='RoleSkillBattleTooltipData', ctx=Load())"
+      ], 
+      "bases": [
+        "RoleSkillBattleTooltipData"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightRoleSkillBattleTooltipData|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "Comp7LightRoleSkillBattleTooltipData", 
+      "qualified_name": "Comp7LightRoleSkillBattleTooltipData", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightRoleSkillBattleTooltipData.__comp7LightController|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "__comp7LightController", 
+      "qualified_name": "Comp7LightRoleSkillBattleTooltipData.__comp7LightController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IComp7LightController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightRoleSkillBattleTooltipData._modeController|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "_modeController", 
+      "qualified_name": "Comp7LightRoleSkillBattleTooltipData._modeController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

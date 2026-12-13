@@ -1,0 +1,1048 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "9e3bef3a45c1e7d478c1eb377e1ca7a11620044a", 
+  "attribute_accesses": [
+    {
+      "attribute": "insert", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "a.insert", 
+      "line_number": 16, 
+      "scope": "insort_right"
+    }, 
+    {
+      "attribute": "insert", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "a.insert", 
+      "line_number": 51, 
+      "scope": "insort_left"
+    }
+  ], 
+  "bytecode_size_bytes": 1751, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "insort_right", 
+      "target_name": "ValueError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "insort_right", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "insort_right", 
+      "target_name": "a.insert"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "bisect_right", 
+      "target_name": "ValueError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "bisect_right", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "insort_left", 
+      "target_name": "ValueError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "insort_left", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 51, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "insort_left", 
+      "target_name": "a.insert"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 57, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "bisect_left", 
+      "target_name": "ValueError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 59, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "bisect_left", 
+      "target_name": "len"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "insort_right", 
+      "test": "Compare(left=Name(id='lo', ctx=Load()), ops=[Lt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ValueError', ctx=Load()), args=[Str(s='lo must be non-negative')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 6, 
+      "scope": "insort_right"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "insort_right", 
+      "test": "Compare(left=Name(id='hi', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 9, 
+      "scope": "insort_right", 
+      "test": "Compare(left=Name(id='lo', ctx=Load()), ops=[Lt()], comparators=[Name(id='hi', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "insort_right", 
+      "test": "Compare(left=Name(id='x', ctx=Load()), ops=[Lt()], comparators=[Subscript(value=Name(id='a', ctx=Load()), slice=Index(value=Name(id='mid', ctx=Load())), ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "insort_right", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "bisect_right", 
+      "test": "Compare(left=Name(id='lo', ctx=Load()), ops=[Lt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ValueError', ctx=Load()), args=[Str(s='lo must be non-negative')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 24, 
+      "scope": "bisect_right"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "bisect_right", 
+      "test": "Compare(left=Name(id='hi', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 27, 
+      "scope": "bisect_right", 
+      "test": "Compare(left=Name(id='lo', ctx=Load()), ops=[Lt()], comparators=[Name(id='hi', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 29, 
+      "scope": "bisect_right", 
+      "test": "Compare(left=Name(id='x', ctx=Load()), ops=[Lt()], comparators=[Subscript(value=Name(id='a', ctx=Load()), slice=Index(value=Name(id='mid', ctx=Load())), ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "bisect_right", 
+      "value_expression": "Name(id='lo', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 40, 
+      "scope": "insort_left", 
+      "test": "Compare(left=Name(id='lo', ctx=Load()), ops=[Lt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ValueError', ctx=Load()), args=[Str(s='lo must be non-negative')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 41, 
+      "scope": "insort_left"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 42, 
+      "scope": "insort_left", 
+      "test": "Compare(left=Name(id='hi', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 44, 
+      "scope": "insort_left", 
+      "test": "Compare(left=Name(id='lo', ctx=Load()), ops=[Lt()], comparators=[Name(id='hi', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 46, 
+      "scope": "insort_left", 
+      "test": "Compare(left=Subscript(value=Name(id='a', ctx=Load()), slice=Index(value=Name(id='mid', ctx=Load())), ctx=Load()), ops=[Lt()], comparators=[Name(id='x', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 52, 
+      "scope": "insort_left", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 56, 
+      "scope": "bisect_left", 
+      "test": "Compare(left=Name(id='lo', ctx=Load()), ops=[Lt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ValueError', ctx=Load()), args=[Str(s='lo must be non-negative')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 57, 
+      "scope": "bisect_left"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 58, 
+      "scope": "bisect_left", 
+      "test": "Compare(left=Name(id='hi', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 60, 
+      "scope": "bisect_left", 
+      "test": "Compare(left=Name(id='lo', ctx=Load()), ops=[Lt()], comparators=[Name(id='hi', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 62, 
+      "scope": "bisect_left", 
+      "test": "Compare(left=Subscript(value=Name(id='a', ctx=Load()), slice=Index(value=Name(id='mid', ctx=Load())), ctx=Load()), ops=[Lt()], comparators=[Name(id='x', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 67, 
+      "scope": "bisect_left", 
+      "value_expression": "Name(id='lo', ctx=Load())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 70, 
+      "scope": "bisect"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 72, 
+      "scope": "bisect", 
+      "target": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_x7skus', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\78836f2de206_bisect.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1450, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1751, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:21:42 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:21:42 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "bisect", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "lo", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "ValueError", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "hi", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "None", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "len", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "a", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "lo", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "hi", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "lo", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "hi", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "x", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "a", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "mid", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "mid", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "mid", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "a", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "lo", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "x", 
+      "scope": "insort_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "insort_right", 
+      "scope": "bisect"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "lo", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "ValueError", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "hi", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "None", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "len", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "a", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "lo", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "hi", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "lo", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "hi", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "x", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "a", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "mid", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "mid", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "mid", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "lo", 
+      "scope": "bisect_right"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "bisect_right", 
+      "scope": "bisect"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "lo", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "ValueError", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "hi", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "None", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "len", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "a", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "lo", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "hi", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "lo", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "hi", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "a", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "mid", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "x", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "mid", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "mid", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "a", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "lo", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "x", 
+      "scope": "insort_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "lo", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "ValueError", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "hi", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "None", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "len", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "a", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 60, 
+      "name": "lo", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 60, 
+      "name": "hi", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 61, 
+      "name": "lo", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 61, 
+      "name": "hi", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "a", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "mid", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "x", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 63, 
+      "name": "mid", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "mid", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "lo", 
+      "scope": "bisect_left"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 72, 
+      "name": "ImportError", 
+      "scope": "bisect"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 71, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bisect", 
+      "target_name": "_bisect"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4672c3c83149560de91d79b243abb3f489c1849d", 
+  "size_bytes": 1450, 
+  "source_path": "scripts/common/Lib/bisect.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "a", 
+        "x", 
+        "lo", 
+        "hi"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort_right|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 4, 
+      "name": "insort_right", 
+      "qualified_name": "insort_right", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort_right.hi|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "hi", 
+      "qualified_name": "insort_right.hi", 
+      "value_expression": "Call(func=Name(id='len', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort_right.mid|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "mid", 
+      "qualified_name": "insort_right.mid", 
+      "value_expression": "BinOp(left=BinOp(left=Name(id='lo', ctx=Load()), op=Add(), right=Name(id='hi', ctx=Load())), op=FloorDiv(), right=Num(n=2))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort_right.hi|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "hi", 
+      "qualified_name": "insort_right.hi", 
+      "value_expression": "Name(id='mid', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort_right.lo|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "lo", 
+      "qualified_name": "insort_right.lo", 
+      "value_expression": "BinOp(left=Name(id='mid', ctx=Load()), op=Add(), right=Num(n=1))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "insort", 
+      "qualified_name": "insort", 
+      "value_expression": "Name(id='insort_right', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "a", 
+        "x", 
+        "lo", 
+        "hi"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect_right|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "bisect_right", 
+      "qualified_name": "bisect_right", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect_right.hi|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "hi", 
+      "qualified_name": "bisect_right.hi", 
+      "value_expression": "Call(func=Name(id='len', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect_right.mid|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "mid", 
+      "qualified_name": "bisect_right.mid", 
+      "value_expression": "BinOp(left=BinOp(left=Name(id='lo', ctx=Load()), op=Add(), right=Name(id='hi', ctx=Load())), op=FloorDiv(), right=Num(n=2))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect_right.hi|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "hi", 
+      "qualified_name": "bisect_right.hi", 
+      "value_expression": "Name(id='mid', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect_right.lo|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "lo", 
+      "qualified_name": "bisect_right.lo", 
+      "value_expression": "BinOp(left=Name(id='mid', ctx=Load()), op=Add(), right=Num(n=1))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "bisect", 
+      "qualified_name": "bisect", 
+      "value_expression": "Name(id='bisect_right', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "a", 
+        "x", 
+        "lo", 
+        "hi"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort_left|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "insort_left", 
+      "qualified_name": "insort_left", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort_left.hi|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "hi", 
+      "qualified_name": "insort_left.hi", 
+      "value_expression": "Call(func=Name(id='len', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort_left.mid|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "mid", 
+      "qualified_name": "insort_left.mid", 
+      "value_expression": "BinOp(left=BinOp(left=Name(id='lo', ctx=Load()), op=Add(), right=Name(id='hi', ctx=Load())), op=FloorDiv(), right=Num(n=2))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort_left.lo|assignment", 
+      "kind": "assignment", 
+      "line": 47, 
+      "name": "lo", 
+      "qualified_name": "insort_left.lo", 
+      "value_expression": "BinOp(left=Name(id='mid', ctx=Load()), op=Add(), right=Num(n=1))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insort_left.hi|assignment", 
+      "kind": "assignment", 
+      "line": 49, 
+      "name": "hi", 
+      "qualified_name": "insort_left.hi", 
+      "value_expression": "Name(id='mid', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "a", 
+        "x", 
+        "lo", 
+        "hi"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect_left|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 55, 
+      "name": "bisect_left", 
+      "qualified_name": "bisect_left", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect_left.hi|assignment", 
+      "kind": "assignment", 
+      "line": 59, 
+      "name": "hi", 
+      "qualified_name": "bisect_left.hi", 
+      "value_expression": "Call(func=Name(id='len', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect_left.mid|assignment", 
+      "kind": "assignment", 
+      "line": 61, 
+      "name": "mid", 
+      "qualified_name": "bisect_left.mid", 
+      "value_expression": "BinOp(left=BinOp(left=Name(id='lo', ctx=Load()), op=Add(), right=Name(id='hi', ctx=Load())), op=FloorDiv(), right=Num(n=2))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect_left.lo|assignment", 
+      "kind": "assignment", 
+      "line": 63, 
+      "name": "lo", 
+      "qualified_name": "bisect_left.lo", 
+      "value_expression": "BinOp(left=Name(id='mid', ctx=Load()), op=Add(), right=Num(n=1))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "bisect_left.hi|assignment", 
+      "kind": "assignment", 
+      "line": 65, 
+      "name": "hi", 
+      "qualified_name": "bisect_left.hi", 
+      "value_expression": "Name(id='mid', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

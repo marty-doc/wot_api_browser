@@ -1,0 +1,161 @@
+{
+  "analyzed_source_sha1": "e3326c8e828a7ccb8d0c36434e795b8f6fc101d4", 
+  "attribute_accesses": [
+    {
+      "attribute": "prefix", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.prefix", 
+      "line_number": 10, 
+      "scope": "FixBasestring.transform"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "prefix"
+      ], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixBasestring.transform", 
+      "target_name": "Name"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "FixBasestring.transform", 
+      "value_expression": "Call(func=Name(id='Name', ctx=Load()), args=[Str(s=u'str')], keywords=[keyword(arg='prefix', value=Attribute(value=Name(id='node', ctx=Load()), attr='prefix', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_basestring", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "True", 
+      "scope": "FixBasestring"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "Name", 
+      "scope": "FixBasestring.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "node", 
+      "scope": "FixBasestring.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_basestring", 
+      "target_name": ".."
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Name"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_basestring", 
+      "target_name": "..fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_basestring.FixBasestring", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e3326c8e828a7ccb8d0c36434e795b8f6fc101d4", 
+  "size_bytes": 322, 
+  "source_path": "scripts/common/Lib/lib2to3/fixes/fix_basestring.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixBasestring|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FixBasestring", 
+      "qualified_name": "FixBasestring", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixBasestring.BM_compatible|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "BM_compatible", 
+      "qualified_name": "FixBasestring.BM_compatible", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixBasestring.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "PATTERN", 
+      "qualified_name": "FixBasestring.PATTERN", 
+      "value_expression": "Str(s=\"'basestring'\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixBasestring.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "transform", 
+      "qualified_name": "FixBasestring.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

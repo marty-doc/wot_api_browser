@@ -1,0 +1,166 @@
+{
+  "analyzed_source_sha1": "f727ba1937290779bf69ad8b220bb52df74c4a23", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "constants", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "constants.AppearanceState", 
+      "target_name": "enum.IntEnum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f727ba1937290779bf69ad8b220bb52df74c4a23", 
+  "size_bytes": 381, 
+  "source_path": "scripts/client_common/vehicle_appearance/constants.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DEFAULT_STICKERS_ALPHA|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "DEFAULT_STICKERS_ALPHA", 
+      "qualified_name": "DEFAULT_STICKERS_ALPHA", 
+      "value_expression": "Num(n=1.0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PERIODIC_UPDATE_TIME|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "PERIODIC_UPDATE_TIME", 
+      "qualified_name": "PERIODIC_UPDATE_TIME", 
+      "value_expression": "Num(n=0.25)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DIRT_UPDATE_MIN_TIME|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "DIRT_UPDATE_MIN_TIME", 
+      "qualified_name": "DIRT_UPDATE_MIN_TIME", 
+      "value_expression": "Num(n=0.05)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='IntEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "enum.IntEnum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AppearanceState|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "AppearanceState", 
+      "qualified_name": "AppearanceState", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AppearanceState.CREATED|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "CREATED", 
+      "qualified_name": "AppearanceState.CREATED", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AppearanceState.CONSTRUCTED|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "CONSTRUCTED", 
+      "qualified_name": "AppearanceState.CONSTRUCTED", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AppearanceState.COMPONENTS_CREATED|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "COMPONENTS_CREATED", 
+      "qualified_name": "AppearanceState.COMPONENTS_CREATED", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AppearanceState.ACTIVATED|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "ACTIVATED", 
+      "qualified_name": "AppearanceState.ACTIVATED", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AppearanceState.DEACTIVATED|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "DEACTIVATED", 
+      "qualified_name": "AppearanceState.DEACTIVATED", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AppearanceState.DESTROYED|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "DESTROYED", 
+      "qualified_name": "AppearanceState.DESTROYED", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

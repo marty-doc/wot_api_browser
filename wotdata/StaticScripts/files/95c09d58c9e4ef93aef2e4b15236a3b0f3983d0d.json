@@ -1,0 +1,599 @@
+{
+  "analyzed_source_sha1": "249c72a1806ac4c041d29b86e917632e7c1ec873", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "component_wrappers"
+    }, 
+    {
+      "attribute": "isAppearanceReady", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicleComponent.isAppearanceReady", 
+      "line_number": 13, 
+      "scope": "ifAppearanceReady.wrapper"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 23, 
+      "scope": "ifPlayerVehicle.wrapper"
+    }, 
+    {
+      "attribute": "isPlayerVehicle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicleComponent.isPlayerVehicle", 
+      "line_number": 24, 
+      "scope": "ifPlayerVehicle.wrapper"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 34, 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "attribute": "getVehicleAttached", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "player.getVehicleAttached", 
+      "line_number": 35, 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "attribute": "isObservedVehicle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicleComponent.isObservedVehicle", 
+      "line_number": 36, 
+      "scope": "ifObservedVehicle.wrapper"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ifAppearanceReady.wrapper", 
+      "target_name": "vehicleComponent.isAppearanceReady"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ifAppearanceReady.wrapper", 
+      "target_name": "method"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ifPlayerVehicle.wrapper", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ifPlayerVehicle.wrapper", 
+      "target_name": "vehicleComponent.isPlayerVehicle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ifPlayerVehicle.wrapper", 
+      "target_name": "method"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ifObservedVehicle.wrapper", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ifObservedVehicle.wrapper", 
+      "target_name": "player.getVehicleAttached"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ifObservedVehicle.wrapper", 
+      "target_name": "vehicleComponent.isObservedVehicle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "ifObservedVehicle.wrapper", 
+      "target_name": "method"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "component_wrappers", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "ifAppearanceReady.wrapper", 
+      "test": "Call(func=Attribute(value=Name(id='vehicleComponent', ctx=Load()), attr='isAppearanceReady', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "ifAppearanceReady", 
+      "value_expression": "Name(id='wrapper', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "ifPlayerVehicle.wrapper", 
+      "test": "Call(func=Attribute(value=Name(id='vehicleComponent', ctx=Load()), attr='isPlayerVehicle', ctx=Load()), args=[Name(id='player', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "ifPlayerVehicle", 
+      "value_expression": "Name(id='wrapper', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 36, 
+      "scope": "ifObservedVehicle.wrapper", 
+      "test": "Call(func=Attribute(value=Name(id='vehicleComponent', ctx=Load()), attr='isObservedVehicle', ctx=Load()), args=[Name(id='player', ctx=Load()), Name(id='vehicle', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 38, 
+      "scope": "ifObservedVehicle.wrapper", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 40, 
+      "scope": "ifObservedVehicle", 
+      "value_expression": "Name(id='wrapper', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "component_wrappers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "component_wrappers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "vehicleComponent", 
+      "scope": "ifAppearanceReady.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "method", 
+      "scope": "ifAppearanceReady.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "vehicleComponent", 
+      "scope": "ifAppearanceReady.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "args", 
+      "scope": "ifAppearanceReady.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "kwargs", 
+      "scope": "ifAppearanceReady.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "wrapper", 
+      "scope": "ifAppearanceReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "BigWorld", 
+      "scope": "ifPlayerVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "vehicleComponent", 
+      "scope": "ifPlayerVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "player", 
+      "scope": "ifPlayerVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "method", 
+      "scope": "ifPlayerVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "vehicleComponent", 
+      "scope": "ifPlayerVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "player", 
+      "scope": "ifPlayerVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "args", 
+      "scope": "ifPlayerVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "kwargs", 
+      "scope": "ifPlayerVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "wrapper", 
+      "scope": "ifPlayerVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "BigWorld", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "player", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "None", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "None", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "player", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "vehicleComponent", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "player", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "vehicle", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "method", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "vehicleComponent", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "player", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "vehicle", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "args", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "kwargs", 
+      "scope": "ifObservedVehicle.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "wrapper", 
+      "scope": "ifObservedVehicle"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_wrappers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_wrappers", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "wraps"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_wrappers", 
+      "target_name": "functools"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_wrappers", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PlayerAvatar"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_wrappers", 
+      "target_name": "Avatar"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "249c72a1806ac4c041d29b86e917632e7c1ec873", 
+  "size_bytes": 1159, 
+  "source_path": "scripts/client/vehicles/components/component_wrappers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "method"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifAppearanceReady|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "ifAppearanceReady", 
+      "qualified_name": "ifAppearanceReady", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehicleComponent"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='wraps', ctx=Load()), args=[Name(id='method', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifAppearanceReady.wrapper|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 11, 
+      "name": "wrapper", 
+      "qualified_name": "ifAppearanceReady.wrapper", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "method"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifPlayerVehicle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "ifPlayerVehicle", 
+      "qualified_name": "ifPlayerVehicle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehicleComponent"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='wraps', ctx=Load()), args=[Name(id='method', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifPlayerVehicle.wrapper|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 21, 
+      "name": "wrapper", 
+      "qualified_name": "ifPlayerVehicle.wrapper", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifPlayerVehicle.wrapper.player|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "player", 
+      "qualified_name": "ifPlayerVehicle.wrapper.player", 
+      "value_expression": "Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='player', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "method"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifObservedVehicle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "ifObservedVehicle", 
+      "qualified_name": "ifObservedVehicle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehicleComponent"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='wraps', ctx=Load()), args=[Name(id='method', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifObservedVehicle.wrapper|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 32, 
+      "name": "wrapper", 
+      "qualified_name": "ifObservedVehicle.wrapper", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifObservedVehicle.wrapper.player|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "player", 
+      "qualified_name": "ifObservedVehicle.wrapper.player", 
+      "value_expression": "Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='player', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifObservedVehicle.wrapper.vehicle|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "vehicle", 
+      "qualified_name": "ifObservedVehicle.wrapper.vehicle", 
+      "value_expression": "IfExp(test=Compare(left=Name(id='player', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())]), body=Name(id='None', ctx=Load()), orelse=Call(func=Attribute(value=Name(id='player', ctx=Load()), attr='getVehicleAttached', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

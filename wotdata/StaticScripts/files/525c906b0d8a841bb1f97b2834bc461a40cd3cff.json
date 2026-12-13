@@ -1,0 +1,149 @@
+{
+  "analyzed_source_sha1": "67355b01c6aa2dc8c82eded9c27a24d19c61fcd8", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 7, 
+      "scope": "getLogger"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 7, 
+      "scope": "getLogger"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "join", 
+      "line_number": 7, 
+      "scope": "getLogger"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getLogger", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getLogger", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getLogger", 
+      "target_name": "join"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "getLogger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Call(func=Attribute(value=Str(s='{}'), attr='format', ctx=Load()), args=[Call(func=Attribute(value=Str(s=':'), attr='join', ctx=Load()), args=[BinOp(left=Tuple(elts=[Name(id='LOGGER_NAME', ctx=Load())], ctx=Load()), op=Add(), right=Name(id='names', ctx=Load()))], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "newbie", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "logging", 
+      "scope": "getLogger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "LOGGER_NAME", 
+      "scope": "getLogger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "names", 
+      "scope": "getLogger"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "newbie", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "newbie", 
+      "target_name": "logging"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "67355b01c6aa2dc8c82eded9c27a24d19c61fcd8", 
+  "size_bytes": 260, 
+  "source_path": "scripts/client_common/hints/battle/newbie.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LOGGER_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "LOGGER_NAME", 
+      "qualified_name": "LOGGER_NAME", 
+      "value_expression": "Str(s='NewbieBattleHints')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getLogger|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "getLogger", 
+      "qualified_name": "getLogger", 
+      "return_annotation": "", 
+      "vararg": "names", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "analyzed_source_sha1": "4b29b2de6c96683c28cbceded5422e9b49adf7d7", 
+  "attribute_accesses": [
+    {
+      "attribute": "md5", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "hashlib.md5", 
+      "line_number": 8, 
+      "scope": "_generateMd5Hash"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "md.update", 
+      "line_number": 9, 
+      "scope": "_generateMd5Hash"
+    }, 
+    {
+      "attribute": "hexdigest", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "md.hexdigest", 
+      "line_number": 10, 
+      "scope": "_generateMd5Hash"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_generateMd5Hash", 
+      "target_name": "hashlib.md5"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_generateMd5Hash", 
+      "target_name": "md.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_generateMd5Hash", 
+      "target_name": "md.hexdigest"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "_generateMd5Hash", 
+      "value_expression": "Call(func=Attribute(value=Name(id='md', ctx=Load()), attr='hexdigest', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "generate", 
+      "value_expression": "Name(id='pwd', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "pwd_token", 
+      "test": "Compare(left=Name(id='DEFAULT_LANGUAGE', ctx=Load()), ops=[In()], comparators=[Name(id='_BY_LANG', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "pwd_token", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "hashlib", 
+      "scope": "_generateMd5Hash"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "md", 
+      "scope": "_generateMd5Hash"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "pwd", 
+      "scope": "_generateMd5Hash"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "md", 
+      "scope": "_generateMd5Hash"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "_generateMd5Hash", 
+      "scope": "pwd_token"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_generateMd5Hash", 
+      "scope": "pwd_token"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "pwd", 
+      "scope": "generate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "DEFAULT_LANGUAGE", 
+      "scope": "pwd_token"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "_BY_LANG", 
+      "scope": "pwd_token"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "_BY_LANG", 
+      "scope": "pwd_token"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "DEFAULT_LANGUAGE", 
+      "scope": "pwd_token"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "pwd_token", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "pwd_token", 
+      "target_name": "hashlib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DEFAULT_LANGUAGE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "pwd_token", 
+      "target_name": "constants"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4b29b2de6c96683c28cbceded5422e9b49adf7d7", 
+  "size_bytes": 464, 
+  "source_path": "scripts/client_common/pwd_token.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='generate')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "pwd"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_generateMd5Hash|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "_generateMd5Hash", 
+      "qualified_name": "_generateMd5Hash", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_generateMd5Hash.md|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "md", 
+      "qualified_name": "_generateMd5Hash.md", 
+      "value_expression": "Call(func=Attribute(value=Name(id='hashlib', ctx=Load()), attr='md5', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_BY_LANG|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "_BY_LANG", 
+      "qualified_name": "_BY_LANG", 
+      "value_expression": "Dict(keys=[Str(s='cn'), Str(s='vn')], values=[Name(id='_generateMd5Hash', ctx=Load()), Name(id='_generateMd5Hash', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "pwd"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "generate|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "generate", 
+      "qualified_name": "generate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "generate|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "generate", 
+      "qualified_name": "generate", 
+      "value_expression": "Subscript(value=Name(id='_BY_LANG', ctx=Load()), slice=Index(value=Name(id='DEFAULT_LANGUAGE', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

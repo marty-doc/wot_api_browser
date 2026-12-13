@@ -1,0 +1,665 @@
+{
+  "analyzed_source_sha1": "198079190c75892c5174fbcb52729a5ad1176650", 
+  "attribute_accesses": [
+    {
+      "attribute": "warn", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "warnings.warn", 
+      "line_number": 9, 
+      "scope": "getstatus"
+    }, 
+    {
+      "attribute": "popen", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.popen", 
+      "line_number": 19, 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "attribute": "read", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pipe.read", 
+      "line_number": 20, 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "attribute": "close", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pipe.close", 
+      "line_number": 21, 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.path.join", 
+      "line_number": 31, 
+      "scope": "mk2arg"
+    }, 
+    {
+      "attribute": "path", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.path", 
+      "line_number": 31, 
+      "scope": "mk2arg"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "stacklevel"
+      ], 
+      "line_number": 3, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "commands", 
+      "target_name": "warnpy3k"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getstatus", 
+      "target_name": "warnings.warn"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getstatus", 
+      "target_name": "getoutput"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getstatus", 
+      "target_name": "mkarg"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getoutput", 
+      "target_name": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getstatusoutput", 
+      "target_name": "os.popen"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getstatusoutput", 
+      "target_name": "pipe.read"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getstatusoutput", 
+      "target_name": "pipe.close"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "mk2arg", 
+      "target_name": "mkarg"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "mk2arg", 
+      "target_name": "os.path.join"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "DELETE", 
+      "line": 4, 
+      "scope": "commands", 
+      "targets": [
+        "Name(id='warnpy3k', ctx=Del())"
+      ]
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "getstatus", 
+      "value_expression": "Call(func=Name(id='getoutput', ctx=Load()), args=[BinOp(left=Str(s='ls -ld'), op=Add(), right=Call(func=Name(id='mkarg', ctx=Load()), args=[Name(id='file', ctx=Load())], keywords=[], starargs=None, kwargs=None))], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "getoutput", 
+      "value_expression": "Subscript(value=Call(func=Name(id='getstatusoutput', ctx=Load()), args=[Name(id='cmd', ctx=Load())], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=1)), ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 22, 
+      "scope": "getstatusoutput", 
+      "test": "Compare(left=Name(id='sts', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "getstatusoutput", 
+      "test": "Compare(left=Subscript(value=Name(id='text', ctx=Load()), slice=Slice(lower=Num(n=-1), upper=None, step=None), ctx=Load()), ops=[Eq()], comparators=[Str(s='\\n')])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "getstatusoutput", 
+      "value_expression": "Tuple(elts=[Name(id='sts', ctx=Load()), Name(id='text', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "mk2arg", 
+      "value_expression": "Call(func=Name(id='mkarg', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='os', ctx=Load()), attr='path', ctx=Load()), attr='join', ctx=Load()), args=[Name(id='head', ctx=Load()), Name(id='x', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 35, 
+      "scope": "mkarg", 
+      "test": "Compare(left=Str(s=\"'\"), ops=[NotIn()], comparators=[Name(id='x', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 36, 
+      "scope": "mkarg", 
+      "value_expression": "BinOp(left=BinOp(left=Str(s=\" '\"), op=Add(), right=Name(id='x', ctx=Load())), op=Add(), right=Str(s=\"'\"))"
+    }, 
+    {
+      "iterator": "Name(id='x', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 38, 
+      "scope": "mkarg", 
+      "target": "Name(id='c', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 39, 
+      "scope": "mkarg", 
+      "test": "Compare(left=Name(id='c', ctx=Load()), ops=[In()], comparators=[Str(s='\\\\$\"`')])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 44, 
+      "scope": "mkarg", 
+      "value_expression": "Name(id='s', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "commands", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "warnpy3k", 
+      "scope": "commands"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "warnings", 
+      "scope": "getstatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "DeprecationWarning", 
+      "scope": "getstatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "getoutput", 
+      "scope": "getstatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "mkarg", 
+      "scope": "getstatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "file", 
+      "scope": "getstatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "getstatusoutput", 
+      "scope": "getoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "cmd", 
+      "scope": "getoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "os", 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "cmd", 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "pipe", 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "pipe", 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "sts", 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "None", 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "text", 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "text", 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "sts", 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "text", 
+      "scope": "getstatusoutput"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "mkarg", 
+      "scope": "mk2arg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "os", 
+      "scope": "mk2arg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "head", 
+      "scope": "mk2arg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "x", 
+      "scope": "mk2arg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "x", 
+      "scope": "mkarg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "x", 
+      "scope": "mkarg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "x", 
+      "scope": "mkarg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "c", 
+      "scope": "mkarg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "s", 
+      "scope": "mkarg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "s", 
+      "scope": "mkarg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "c", 
+      "scope": "mkarg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "s", 
+      "scope": "mkarg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "s", 
+      "scope": "mkarg"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "warnpy3k"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "commands", 
+      "target_name": "warnings"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "commands", 
+      "target_name": "warnings"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 18, 
+      "relation_type": "IMPORTS", 
+      "source_name": "commands", 
+      "target_name": "os"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 30, 
+      "relation_type": "IMPORTS", 
+      "source_name": "commands", 
+      "target_name": "os"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "198079190c75892c5174fbcb52729a5ad1176650", 
+  "size_bytes": 1048, 
+  "source_path": "scripts/common/Lib/commands.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='getstatusoutput'), Str(s='getoutput'), Str(s='getstatus')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "file"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getstatus|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "getstatus", 
+      "qualified_name": "getstatus", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cmd"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getoutput|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "getoutput", 
+      "qualified_name": "getoutput", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cmd"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getstatusoutput|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getstatusoutput", 
+      "qualified_name": "getstatusoutput", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getstatusoutput.pipe|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "pipe", 
+      "qualified_name": "getstatusoutput.pipe", 
+      "value_expression": "Call(func=Attribute(value=Name(id='os', ctx=Load()), attr='popen', ctx=Load()), args=[BinOp(left=BinOp(left=Str(s='{ '), op=Add(), right=Name(id='cmd', ctx=Load())), op=Add(), right=Str(s='; } 2>&1')), Str(s='r')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getstatusoutput.text|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "text", 
+      "qualified_name": "getstatusoutput.text", 
+      "value_expression": "Call(func=Attribute(value=Name(id='pipe', ctx=Load()), attr='read', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getstatusoutput.sts|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "sts", 
+      "qualified_name": "getstatusoutput.sts", 
+      "value_expression": "Call(func=Attribute(value=Name(id='pipe', ctx=Load()), attr='close', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getstatusoutput.sts|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "sts", 
+      "qualified_name": "getstatusoutput.sts", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getstatusoutput.text|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "text", 
+      "qualified_name": "getstatusoutput.text", 
+      "value_expression": "Subscript(value=Name(id='text', ctx=Load()), slice=Slice(lower=None, upper=Num(n=-1), step=None), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "head", 
+        "x"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "mk2arg|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "mk2arg", 
+      "qualified_name": "mk2arg", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "x"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "mkarg|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "mkarg", 
+      "qualified_name": "mkarg", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "mkarg.s|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "s", 
+      "qualified_name": "mkarg.s", 
+      "value_expression": "Str(s=' \"')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "mkarg.s|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "s", 
+      "qualified_name": "mkarg.s", 
+      "value_expression": "BinOp(left=Name(id='s', ctx=Load()), op=Add(), right=Str(s='\\\\'))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "mkarg.s|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "s", 
+      "qualified_name": "mkarg.s", 
+      "value_expression": "BinOp(left=Name(id='s', ctx=Load()), op=Add(), right=Name(id='c', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "mkarg.s|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "s", 
+      "qualified_name": "mkarg.s", 
+      "value_expression": "BinOp(left=Name(id='s', ctx=Load()), op=Add(), right=Str(s='\"'))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "analyzed_source_sha1": "9e0b7af38f7225a8e797eef0ab5ae1195c1d2a0e", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleLimits.getBroadcastCoolDown", 
+      "target_name": "SoftException"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "LobbyLimits.getBroadcastCoolDown", 
+      "target_name": "SoftException"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "BattleLimits.getMessageMaxLength", 
+      "value_expression": "Name(id='CHAT_MESSAGE_MAX_LENGTH_IN_BATTLE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "BattleLimits.getHistoryMaxLength", 
+      "value_expression": "Name(id='MESSAGES_HISTORY_MAX_LEN', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='SoftException', ctx=Load()), args=[Str(s='This method should not be reached in this context')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 17, 
+      "scope": "BattleLimits.getBroadcastCoolDown"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "LobbyLimits.getMessageMaxLength", 
+      "value_expression": "Name(id='CHAT_MESSAGE_MAX_LENGTH', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "LobbyLimits.getHistoryMaxLength", 
+      "value_expression": "Name(id='MESSAGES_HISTORY_MAX_LEN', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='SoftException', ctx=Load()), args=[Str(s='This method should not be reached in this context')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 29, 
+      "scope": "LobbyLimits.getBroadcastCoolDown"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "limits", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "CHAT_MESSAGE_MAX_LENGTH_IN_BATTLE", 
+      "scope": "BattleLimits.getMessageMaxLength"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "MESSAGES_HISTORY_MAX_LEN", 
+      "scope": "BattleLimits.getHistoryMaxLength"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "SoftException", 
+      "scope": "BattleLimits.getBroadcastCoolDown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "CHAT_MESSAGE_MAX_LENGTH", 
+      "scope": "LobbyLimits.getMessageMaxLength"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "MESSAGES_HISTORY_MAX_LEN", 
+      "scope": "LobbyLimits.getHistoryMaxLength"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "SoftException", 
+      "scope": "LobbyLimits.getBroadcastCoolDown"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "limits", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CHAT_MESSAGE_MAX_LENGTH"
+        }, 
+        {
+          "alias": "", 
+          "name": "CHAT_MESSAGE_MAX_LENGTH_IN_BATTLE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "limits", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MESSAGES_HISTORY_MAX_LEN"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "limits", 
+      "target_name": "messenger.m_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IProtoLimits"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "limits", 
+      "target_name": "messenger.proto.interfaces"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SoftException"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "limits", 
+      "target_name": "soft_exception"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "limits.BattleLimits", 
+      "target_name": "IProtoLimits"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 20, 
+      "relation_type": "INHERITS", 
+      "source_name": "limits.LobbyLimits", 
+      "target_name": "IProtoLimits"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 32, 
+      "relation_type": "INHERITS", 
+      "source_name": "limits.CHANNEL_LIMIT", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9e0b7af38f7225a8e797eef0ab5ae1195c1d2a0e", 
+  "size_bytes": 1117, 
+  "source_path": "scripts/client/messenger/proto/bw/limits.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IProtoLimits', ctx=Load())"
+      ], 
+      "bases": [
+        "IProtoLimits"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleLimits|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "BattleLimits", 
+      "qualified_name": "BattleLimits", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleLimits.getMessageMaxLength|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getMessageMaxLength", 
+      "qualified_name": "BattleLimits.getMessageMaxLength", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleLimits.getHistoryMaxLength|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "getHistoryMaxLength", 
+      "qualified_name": "BattleLimits.getHistoryMaxLength", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleLimits.getBroadcastCoolDown|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getBroadcastCoolDown", 
+      "qualified_name": "BattleLimits.getBroadcastCoolDown", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IProtoLimits', ctx=Load())"
+      ], 
+      "bases": [
+        "IProtoLimits"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LobbyLimits|class", 
+      "kind": "class", 
+      "line": 20, 
+      "name": "LobbyLimits", 
+      "qualified_name": "LobbyLimits", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LobbyLimits.getMessageMaxLength|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "getMessageMaxLength", 
+      "qualified_name": "LobbyLimits.getMessageMaxLength", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LobbyLimits.getHistoryMaxLength|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "getHistoryMaxLength", 
+      "qualified_name": "LobbyLimits.getHistoryMaxLength", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LobbyLimits.getBroadcastCoolDown|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "getBroadcastCoolDown", 
+      "qualified_name": "LobbyLimits.getBroadcastCoolDown", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CHANNEL_LIMIT|class", 
+      "kind": "class", 
+      "line": 32, 
+      "name": "CHANNEL_LIMIT", 
+      "qualified_name": "CHANNEL_LIMIT", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CHANNEL_LIMIT.NAME_MIN_LENGTH|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "NAME_MIN_LENGTH", 
+      "qualified_name": "CHANNEL_LIMIT.NAME_MIN_LENGTH", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CHANNEL_LIMIT.NAME_MAX_LENGTH|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "NAME_MAX_LENGTH", 
+      "qualified_name": "CHANNEL_LIMIT.NAME_MAX_LENGTH", 
+      "value_expression": "Num(n=32)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CHANNEL_LIMIT.PWD_MIN_LENGTH|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "PWD_MIN_LENGTH", 
+      "qualified_name": "CHANNEL_LIMIT.PWD_MIN_LENGTH", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CHANNEL_LIMIT.PWD_MAX_LENGTH|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "PWD_MAX_LENGTH", 
+      "qualified_name": "CHANNEL_LIMIT.PWD_MAX_LENGTH", 
+      "value_expression": "Num(n=12)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

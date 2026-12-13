@@ -1,0 +1,424 @@
+{
+  "analyzed_source_sha1": "bba67e63efc889430eb1c6fff63a5eceded0f73c", 
+  "attribute_accesses": [
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PoiStatus.__members__.items", 
+      "line_number": 24, 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "attribute": "__members__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PoiStatus.__members__", 
+      "line_number": 24, 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "attribute": "ARTILLERY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PoiType.ARTILLERY", 
+      "line_number": 34, 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "attribute": "RECON", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PoiType.RECON", 
+      "line_number": 35, 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "attribute": "ILLUMINATION_FLARE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PoiType.ILLUMINATION_FLARE", 
+      "line_number": 36, 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PoiEquipmentNamesByPoiType.items", 
+      "line_number": 37, 
+      "scope": "points_of_interest_shared"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "points_of_interest_shared", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "points_of_interest_shared", 
+      "target_name": "PoiStatus.__members__.items"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "points_of_interest_shared", 
+      "target_name": "PoiEquipmentNamesByPoiType.items"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "points_of_interest_shared", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "int", 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "v", 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "v", 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "PoiStatus", 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "PoiType", 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "PoiType", 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "PoiType", 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "name", 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "poiType", 
+      "scope": "points_of_interest_shared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "PoiEquipmentNamesByPoiType", 
+      "scope": "points_of_interest_shared"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "points_of_interest_shared", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "points_of_interest_shared", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "points_of_interest_shared.PoiType", 
+      "target_name": "enum.IntEnum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "points_of_interest_shared.PoiStatus", 
+      "target_name": "enum.IntEnum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 26, 
+      "relation_type": "INHERITS", 
+      "source_name": "points_of_interest_shared.PoiBlockReasons", 
+      "target_name": "enum.IntEnum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "bba67e63efc889430eb1c6fff63a5eceded0f73c", 
+  "size_bytes": 866, 
+  "source_path": "scripts/common/points_of_interest_shared.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ENEMY_VEHICLE_ID|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "ENEMY_VEHICLE_ID", 
+      "qualified_name": "ENEMY_VEHICLE_ID", 
+      "value_expression": "Num(n=-1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "INVALID_TIMESTAMP|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "INVALID_TIMESTAMP", 
+      "qualified_name": "INVALID_TIMESTAMP", 
+      "value_expression": "Num(n=-1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "POI_EQUIPMENT_TAG|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "POI_EQUIPMENT_TAG", 
+      "qualified_name": "POI_EQUIPMENT_TAG", 
+      "value_expression": "Str(s='poiEquipment')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='IntEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "enum.IntEnum"
+      ], 
+      "decorators": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='unique', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiType|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "PoiType", 
+      "qualified_name": "PoiType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiType.ARTILLERY|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "ARTILLERY", 
+      "qualified_name": "PoiType.ARTILLERY", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiType.RECON|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "RECON", 
+      "qualified_name": "PoiType.RECON", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiType.ILLUMINATION_FLARE|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "ILLUMINATION_FLARE", 
+      "qualified_name": "PoiType.ILLUMINATION_FLARE", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='IntEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "enum.IntEnum"
+      ], 
+      "decorators": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='unique', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiStatus|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "PoiStatus", 
+      "qualified_name": "PoiStatus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiStatus.ACTIVE|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "ACTIVE", 
+      "qualified_name": "PoiStatus.ACTIVE", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiStatus.CAPTURING|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "CAPTURING", 
+      "qualified_name": "PoiStatus.CAPTURING", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiStatus.COOLDOWN|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "COOLDOWN", 
+      "qualified_name": "PoiStatus.COOLDOWN", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "INT_2_POI_STATUS|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "INT_2_POI_STATUS", 
+      "qualified_name": "INT_2_POI_STATUS", 
+      "value_expression": "DictComp(key=Call(func=Name(id='int', ctx=Load()), args=[Name(id='v', ctx=Load())], keywords=[], starargs=None, kwargs=None), value=Name(id='v', ctx=Load()), generators=[comprehension(target=Tuple(elts=[Name(id='k', ctx=Store()), Name(id='v', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Attribute(value=Name(id='PoiStatus', ctx=Load()), attr='__members__', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ifs=[])])", 
+      "value_node_type": "DictComp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='IntEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "enum.IntEnum"
+      ], 
+      "decorators": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='unique', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiBlockReasons|class", 
+      "kind": "class", 
+      "line": 26, 
+      "name": "PoiBlockReasons", 
+      "qualified_name": "PoiBlockReasons", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiBlockReasons.DAMAGE|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "DAMAGE", 
+      "qualified_name": "PoiBlockReasons.DAMAGE", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiBlockReasons.EQUIPMENT|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "EQUIPMENT", 
+      "qualified_name": "PoiBlockReasons.EQUIPMENT", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiBlockReasons.OVERTURNED|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "OVERTURNED", 
+      "qualified_name": "PoiBlockReasons.OVERTURNED", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiEquipmentNamesByPoiType|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "PoiEquipmentNamesByPoiType", 
+      "qualified_name": "PoiEquipmentNamesByPoiType", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='PoiType', ctx=Load()), attr='ARTILLERY', ctx=Load()), Attribute(value=Name(id='PoiType', ctx=Load()), attr='RECON', ctx=Load()), Attribute(value=Name(id='PoiType', ctx=Load()), attr='ILLUMINATION_FLARE', ctx=Load())], values=[Str(s='poi_artillery_aoe'), Str(s='poi_radar'), Str(s='poi_illumination_flare')])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PoiTypesByPoiEquipmentName|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "PoiTypesByPoiEquipmentName", 
+      "qualified_name": "PoiTypesByPoiEquipmentName", 
+      "value_expression": "DictComp(key=Name(id='name', ctx=Load()), value=Name(id='poiType', ctx=Load()), generators=[comprehension(target=Tuple(elts=[Name(id='poiType', ctx=Store()), Name(id='name', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='PoiEquipmentNamesByPoiType', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ifs=[])])", 
+      "value_node_type": "DictComp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

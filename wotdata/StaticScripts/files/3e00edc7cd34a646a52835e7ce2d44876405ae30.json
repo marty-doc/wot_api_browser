@@ -1,0 +1,559 @@
+{
+  "analyzed_source_sha1": "ab0d9828fee9af332ab057de7a48495196918de3", 
+  "attribute_accesses": [
+    {
+      "attribute": "EPIC_BATTLES_PRIME_TIME_ALIAS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EPICBATTLES_ALIASES.EPIC_BATTLES_PRIME_TIME_ALIAS", 
+      "line_number": 19, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "EPIC_PRIME_TIME", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "HANGAR_ALIASES.EPIC_PRIME_TIME", 
+      "line_number": 19, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "SUB_VIEW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WindowLayer.SUB_VIEW", 
+      "line_number": 19, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "EPIC_BATTLES_PRIME_TIME_ALIAS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EPICBATTLES_ALIASES.EPIC_BATTLES_PRIME_TIME_ALIAS", 
+      "line_number": 19, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "LOBBY_SUB_SCOPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ScopeTemplates.LOBBY_SUB_SCOPE", 
+      "line_number": 19, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "EPIC_BATTLES_PROGRESS_INFO_ALIAS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EPICBATTLES_ALIASES.EPIC_BATTLES_PROGRESS_INFO_ALIAS", 
+      "line_number": 19, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "DEFAULT_SCOPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ScopeTemplates.DEFAULT_SCOPE", 
+      "line_number": 19, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "EPIC_BATTLES_PRIME_TIME_ALIAS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EPICBATTLES_ALIASES.EPIC_BATTLES_PRIME_TIME_ALIAS", 
+      "line_number": 29, 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "loadViewByCtxEvent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.loadViewByCtxEvent", 
+      "line_number": 29, 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 30, 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "SF_LOBBY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "APP_NAME_SPACE.SF_LOBBY", 
+      "line_number": 30, 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "LOBBY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EVENT_BUS_SCOPE.LOBBY", 
+      "line_number": 30, 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 7, 
+      "relation_type": "CALLS", 
+      "source_name": "getViewSettings", 
+      "target_name": "ViewSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getViewSettings", 
+      "target_name": "ComponentSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getBusinessHandlers", 
+      "target_name": "EpicMetaGamePackageBusinessHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicMetaGamePackageBusinessHandler.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicMetaGamePackageBusinessHandler.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "getContextMenuHandlers", 
+      "value_expression": "Tuple(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "getViewSettings", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='ViewSettings', ctx=Load()), args=[Attribute(value=Name(id='EPICBATTLES_ALIASES', ctx=Load()), attr='EPIC_BATTLES_PRIME_TIME_ALIAS', ctx=Load()), Name(id='EpicBattlesPrimeTimeView', ctx=Load()), Attribute(value=Name(id='HANGAR_ALIASES', ctx=Load()), attr='EPIC_PRIME_TIME', ctx=Load()), Attribute(value=Name(id='WindowLayer', ctx=Load()), attr='SUB_VIEW', ctx=Load()), Attribute(value=Name(id='EPICBATTLES_ALIASES', ctx=Load()), attr='EPIC_BATTLES_PRIME_TIME_ALIAS', ctx=Load()), Attribute(value=Name(id='ScopeTemplates', ctx=Load()), attr='LOBBY_SUB_SCOPE', ctx=Load()), Name(id='True', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='ComponentSettings', ctx=Load()), args=[Attribute(value=Name(id='EPICBATTLES_ALIASES', ctx=Load()), attr='EPIC_BATTLES_PROGRESS_INFO_ALIAS', ctx=Load()), Name(id='EpicQuestProgressView', ctx=Load()), Attribute(value=Name(id='ScopeTemplates', ctx=Load()), attr='DEFAULT_SCOPE', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "getBusinessHandlers", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='EpicMetaGamePackageBusinessHandler', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ViewSettings", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "EPICBATTLES_ALIASES", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "EpicBattlesPrimeTimeView", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "HANGAR_ALIASES", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "WindowLayer", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "EPICBATTLES_ALIASES", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ScopeTemplates", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "True", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ComponentSettings", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "EPICBATTLES_ALIASES", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "EpicQuestProgressView", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ScopeTemplates", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "EpicMetaGamePackageBusinessHandler", 
+      "scope": "getBusinessHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "EPICBATTLES_ALIASES", 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "super", 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "EpicMetaGamePackageBusinessHandler", 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "listeners", 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "APP_NAME_SPACE", 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "EVENT_BUS_SCOPE", 
+      "scope": "EpicMetaGamePackageBusinessHandler.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WindowLayer"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ScopeTemplates"
+        }, 
+        {
+          "alias": "", 
+          "name": "ComponentSettings"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.framework"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewSettings"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.framework"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PackageBusinessHandler"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.framework.package_layout"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EPICBATTLES_ALIASES"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.genConsts.EPICBATTLES_ALIASES"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HANGAR_ALIASES"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.genConsts.HANGAR_ALIASES"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "APP_NAME_SPACE"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.app_loader.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EVENT_BUS_SCOPE"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.shared"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EpicBattlesPrimeTimeView"
+        }
+      ], 
+      "line_number": 17, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.epicBattle.epic_prime_time"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EpicQuestProgressView"
+        }
+      ], 
+      "line_number": 18, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.epicBattle.epic_quest_progress_view"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 26, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.EpicMetaGamePackageBusinessHandler", 
+      "target_name": "PackageBusinessHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ab0d9828fee9af332ab057de7a48495196918de3", 
+  "size_bytes": 1666, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/epicBattle/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getContextMenuHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getContextMenuHandlers", 
+      "qualified_name": "getContextMenuHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getViewSettings|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getViewSettings", 
+      "qualified_name": "getViewSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBusinessHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "getBusinessHandlers", 
+      "qualified_name": "getBusinessHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='PackageBusinessHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "PackageBusinessHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicMetaGamePackageBusinessHandler|class", 
+      "kind": "class", 
+      "line": 26, 
+      "name": "EpicMetaGamePackageBusinessHandler", 
+      "qualified_name": "EpicMetaGamePackageBusinessHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicMetaGamePackageBusinessHandler.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "__init__", 
+      "qualified_name": "EpicMetaGamePackageBusinessHandler.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicMetaGamePackageBusinessHandler.__init__.listeners|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "listeners", 
+      "qualified_name": "EpicMetaGamePackageBusinessHandler.__init__.listeners", 
+      "value_expression": "Tuple(elts=[Tuple(elts=[Attribute(value=Name(id='EPICBATTLES_ALIASES', ctx=Load()), attr='EPIC_BATTLES_PRIME_TIME_ALIAS', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='loadViewByCtxEvent', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

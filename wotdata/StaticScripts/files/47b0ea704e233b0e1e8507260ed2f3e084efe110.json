@@ -1,0 +1,245 @@
+{
+  "analyzed_source_sha1": "ec5bd35785b54506a9962d04f4016a3b3033b9a6", 
+  "attribute_accesses": [
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PlatoonController.SQUAD_SIZE_SELECT_PREBATTLE_TYPES.append", 
+      "line_number": 12, 
+      "scope": "registerComp7LightLobby"
+    }, 
+    {
+      "attribute": "SQUAD_SIZE_SELECT_PREBATTLE_TYPES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PlatoonController.SQUAD_SIZE_SELECT_PREBATTLE_TYPES", 
+      "line_number": 12, 
+      "scope": "registerComp7LightLobby"
+    }, 
+    {
+      "attribute": "COMP7_LIGHT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PREBATTLE_TYPE.COMP7_LIGHT", 
+      "line_number": 12, 
+      "scope": "registerComp7LightLobby"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_MODENAME_TO_PO_FILE.update", 
+      "line_number": 13, 
+      "scope": "registerComp7LightLobby"
+    }, 
+    {
+      "attribute": "COMP7_LIGHT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SELECTOR_BATTLE_TYPES.COMP7_LIGHT", 
+      "line_number": 13, 
+      "scope": "registerComp7LightLobby"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerComp7LightLobby", 
+      "target_name": "registerAwardControllerHandlers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerComp7LightLobby", 
+      "target_name": "PlatoonController.SQUAD_SIZE_SELECT_PREBATTLE_TYPES.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerComp7LightLobby", 
+      "target_name": "_MODENAME_TO_PO_FILE.update"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "registerAwardControllerHandlers", 
+      "scope": "registerComp7LightLobby"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "Comp7LightProgressionStageHandler", 
+      "scope": "registerComp7LightLobby"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "Comp7LightPunishWindowHandler", 
+      "scope": "registerComp7LightLobby"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "PlatoonController", 
+      "scope": "registerComp7LightLobby"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "PREBATTLE_TYPE", 
+      "scope": "registerComp7LightLobby"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "_MODENAME_TO_PO_FILE", 
+      "scope": "registerComp7LightLobby"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "SELECTOR_BATTLE_TYPES", 
+      "scope": "registerComp7LightLobby"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PREBATTLE_TYPE"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "comp7_light_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SELECTOR_BATTLE_TYPES"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "comp7_light.gui.comp7_light_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Comp7LightProgressionStageHandler"
+        }, 
+        {
+          "alias": "", 
+          "name": "Comp7LightPunishWindowHandler"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "comp7_light.gui.game_control.award_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PlatoonController"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.game_control.platoon_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_MODENAME_TO_PO_FILE"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.formatters.tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "registerAwardControllerHandlers"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.shared.system_factory"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ec5bd35785b54506a9962d04f4016a3b3033b9a6", 
+  "size_bytes": 937, 
+  "source_path": "scripts/client/comp7_light/gui/impl/lobby/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerComp7LightLobby|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 4, 
+      "name": "registerComp7LightLobby", 
+      "qualified_name": "registerComp7LightLobby", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

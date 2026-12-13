@@ -1,0 +1,200 @@
+# Static script analysis
+
+- Source: scripts/common/battle_modifiers_ext/remappings_cache.py
+- Source type: loose
+- Package: 
+- SHA-1: a2b412a9cde16374b85339eae1952534d0fb6d45
+- Status: **SOURCE_PARSED**
+- Module: remappings_cache
+
+Static evidence does not prove runtime loading, reachability or safety.
+
+## Module
+
+(No module docstring recorded.)
+
+## Classes, functions, methods and assignments
+
+- _ERR_TEMPLATE — assignment (line 9)
+- g_cache — assignment (line 13)
+- RemappingCache — class (line 15)
+  - Bases: object
+- RemappingCache.__slots__ — assignment (line 16)
+- RemappingCache.__init__ — method (line 18)
+  - Arguments: self
+- RemappingCache.__repr__ — method (line 21)
+  - Arguments: self
+- RemappingCache.getValue — method (line 24)
+  - Arguments: self; modifierName; remappingName; oldValue; ctx
+- RemappingCache.getValue.composer — assignment (line 25)
+- RemappingCache.getValues — method (line 31)
+  - Arguments: self; modifierName; remappingName; oldValue
+- RemappingCache.getValues.composer — assignment (line 32)
+- RemappingCache.reloadCache — method (line 38)
+  - Arguments: self; configPath
+  - Defaults: Str(s='')
+- RemappingCache.__readConfig — method (line 41)
+  - Arguments: self; configPath
+  - Defaults: Str(s='')
+- RemappingCache.__readConfig.configPath — assignment (line 42)
+- RemappingCache.__readConfig.config — assignment (line 43)
+- RemappingCache.__readRemappingSection — method (line 56)
+  - Arguments: self; config
+- RemappingCache.__readRemappingSection.remappingName — assignment (line 57)
+- RemappingCache.__readRemappingSection.conditions — assignment (line 60)
+- init — function (line 66)
+- init.g_cache — assignment (line 68)
+
+## Imports and inheritance
+
+- remappings_cache -> __future__ (IMPORTS, line 2)
+- remappings_cache -> typing (IMPORTS, line 3)
+- remappings_cache -> battle_modifiers_ext.constants_ext (IMPORTS, line 4)
+- remappings_cache -> battle_modifiers_ext.remapping.remapping_readers (IMPORTS, line 5)
+- remappings_cache -> extension_utils (IMPORTS, line 6)
+- remappings_cache -> ResMgr (IMPORTS, line 7)
+- remappings_cache -> soft_exception (IMPORTS, line 8)
+- remappings_cache -> battle_modifiers_common (IMPORTS, line 11)
+- remappings_cache -> battle_modifiers_ext.remapping.remapping_composers (IMPORTS, line 12)
+- remappings_cache.RemappingCache -> object (INHERITS, line 15)
+
+## Function and method calls
+
+- RemappingCache.__init__ -> self.__readConfig (line 19)
+- RemappingCache.__repr__ -> format (line 22)
+- RemappingCache.getValue -> self.__remapping.get().get (line 25)
+- RemappingCache.getValue -> self.__remapping.get (line 25)
+- RemappingCache.getValue -> composer.getValue (line 27)
+- RemappingCache.getValues -> self.__remapping.get().get (line 32)
+- RemappingCache.getValues -> self.__remapping.get (line 32)
+- RemappingCache.getValues -> composer.getValues (line 34)
+- RemappingCache.reloadCache -> self.__readConfig (line 39)
+- RemappingCache.__readConfig -> ResMgr.openSection (line 43)
+- RemappingCache.__readConfig -> SoftException (line 45)
+- RemappingCache.__readConfig -> format (line 45)
+- RemappingCache.__readConfig -> config.items (line 47)
+- RemappingCache.__readConfig -> SoftException (line 51)
+- RemappingCache.__readConfig -> format (line 51)
+- RemappingCache.__readConfig -> self.__readRemappingSection (line 52)
+- RemappingCache.__readRemappingSection -> config.has_key (line 58)
+- RemappingCache.__readRemappingSection -> SoftException (line 59)
+- RemappingCache.__readRemappingSection -> ERR_TEMPLATE.format (line 59)
+- RemappingCache.__readRemappingSection -> readConditions (line 60)
+- RemappingCache.__readRemappingSection -> config.has_key (line 61)
+- RemappingCache.__readRemappingSection -> SoftException (line 62)
+- RemappingCache.__readRemappingSection -> ERR_TEMPLATE.format (line 62)
+- RemappingCache.__readRemappingSection -> readComposers (line 63)
+- init -> RemappingCache (line 68)
+
+## Attribute access
+
+- self.__readConfig [LOAD] (line 19)
+- format [LOAD] (line 22)
+- self.__remapping [LOAD] (line 22)
+- self.__remapping.get().get [LOAD] (line 25)
+- self.__remapping.get [LOAD] (line 25)
+- self.__remapping [LOAD] (line 25)
+- composer.getValue [LOAD] (line 27)
+- self.__remapping.get().get [LOAD] (line 32)
+- self.__remapping.get [LOAD] (line 32)
+- self.__remapping [LOAD] (line 32)
+- composer.getValues [LOAD] (line 34)
+- self.__readConfig [LOAD] (line 39)
+- ResMgr.openSection [LOAD] (line 43)
+- format [LOAD] (line 45)
+- self.__remapping [STORE] (line 46)
+- config.items [LOAD] (line 47)
+- RemappingNames.ALL [LOAD] (line 50)
+- format [LOAD] (line 51)
+- self.__remapping [LOAD] (line 52)
+- self.__readRemappingSection [LOAD] (line 52)
+- config.name [LOAD] (line 57)
+- config.has_key [LOAD] (line 58)
+- ERR_TEMPLATE.format [LOAD] (line 59)
+- config.has_key [LOAD] (line 61)
+- ERR_TEMPLATE.format [LOAD] (line 62)
+
+## Control flow and exception handling
+
+- IF in remappings_cache (line 10)
+- RETURN in RemappingCache.__repr__ (line 22)
+- IF in RemappingCache.getValue (line 26)
+- RETURN in RemappingCache.getValue (line 27)
+- RETURN in RemappingCache.getValue (line 29)
+- IF in RemappingCache.getValues (line 33)
+- RETURN in RemappingCache.getValues (line 34)
+- RETURN in RemappingCache.getValues (line 36)
+- IF in RemappingCache.__readConfig (line 44)
+- RAISE in RemappingCache.__readConfig (line 45)
+- ATTRIBUTE_ASSIGNMENT in RemappingCache.__readConfig (line 46)
+- FOR in RemappingCache.__readConfig (line 47)
+- IF in RemappingCache.__readConfig (line 48)
+- IF in RemappingCache.__readConfig (line 50)
+- RAISE in RemappingCache.__readConfig (line 51)
+- RETURN in RemappingCache.__readConfig (line 54)
+- IF in RemappingCache.__readRemappingSection (line 58)
+- RAISE in RemappingCache.__readRemappingSection (line 59)
+- IF in RemappingCache.__readRemappingSection (line 61)
+- RAISE in RemappingCache.__readRemappingSection (line 62)
+- RETURN in RemappingCache.__readRemappingSection (line 63)
+- GLOBAL in init (line 67)
+
+## Name references
+
+- TYPE_CHECKING in remappings_cache (line 10)
+- None in remappings_cache (line 13)
+- self in RemappingCache.__init__ (line 19)
+- self in RemappingCache.__repr__ (line 22)
+- self in RemappingCache.getValue (line 25)
+- remappingName in RemappingCache.getValue (line 25)
+- modifierName in RemappingCache.getValue (line 25)
+- composer in RemappingCache.getValue (line 26)
+- None in RemappingCache.getValue (line 26)
+- composer in RemappingCache.getValue (line 27)
+- ctx in RemappingCache.getValue (line 27)
+- oldValue in RemappingCache.getValue (line 27)
+- self in RemappingCache.getValues (line 32)
+- remappingName in RemappingCache.getValues (line 32)
+- modifierName in RemappingCache.getValues (line 32)
+- composer in RemappingCache.getValues (line 33)
+- None in RemappingCache.getValues (line 33)
+- composer in RemappingCache.getValues (line 34)
+- oldValue in RemappingCache.getValues (line 34)
+- self in RemappingCache.reloadCache (line 39)
+- configPath in RemappingCache.reloadCache (line 39)
+- configPath in RemappingCache.__readConfig (line 42)
+- REMAPPING_XML_PATH in RemappingCache.__readConfig (line 42)
+- ResMgr in RemappingCache.__readConfig (line 43)
+- configPath in RemappingCache.__readConfig (line 43)
+- config in RemappingCache.__readConfig (line 44)
+- None in RemappingCache.__readConfig (line 44)
+- SoftException in RemappingCache.__readConfig (line 45)
+- configPath in RemappingCache.__readConfig (line 45)
+- self in RemappingCache.__readConfig (line 46)
+- config in RemappingCache.__readConfig (line 47)
+- remappingName in RemappingCache.__readConfig (line 48)
+- remappingName in RemappingCache.__readConfig (line 50)
+- RemappingNames in RemappingCache.__readConfig (line 50)
+- SoftException in RemappingCache.__readConfig (line 51)
+- remappingName in RemappingCache.__readConfig (line 51)
+- self in RemappingCache.__readConfig (line 52)
+- remappingName in RemappingCache.__readConfig (line 52)
+- self in RemappingCache.__readConfig (line 52)
+- remappingSection in RemappingCache.__readConfig (line 52)
+- config in RemappingCache.__readRemappingSection (line 57)
+- config in RemappingCache.__readRemappingSection (line 58)
+- SoftException in RemappingCache.__readRemappingSection (line 59)
+- ERR_TEMPLATE in RemappingCache.__readRemappingSection (line 59)
+- remappingName in RemappingCache.__readRemappingSection (line 59)
+- readConditions in RemappingCache.__readRemappingSection (line 60)
+- config in RemappingCache.__readRemappingSection (line 60)
+- remappingName in RemappingCache.__readRemappingSection (line 60)
+- config in RemappingCache.__readRemappingSection (line 61)
+- SoftException in RemappingCache.__readRemappingSection (line 62)
+- ERR_TEMPLATE in RemappingCache.__readRemappingSection (line 62)
+- remappingName in RemappingCache.__readRemappingSection (line 62)
+- readComposers in RemappingCache.__readRemappingSection (line 63)
+- config in RemappingCache.__readRemappingSection (line 63)
+- remappingName in RemappingCache.__readRemappingSection (line 63)
+- conditions in RemappingCache.__readRemappingSection (line 63)
+- RemappingCache in init (line 68)

@@ -1,0 +1,366 @@
+{
+  "analyzed_source_sha1": "3bb3195ba8d4894fd1b9a582f56b1b957f86ccdc", 
+  "attribute_accesses": [
+    {
+      "attribute": "getSeason", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "season_common.getSeason", 
+      "line_number": 7, 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "rankedConfig.get", 
+      "line_number": 11, 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "season.get", 
+      "line_number": 13, 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.update", 
+      "line_number": 14, 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cycle.get", 
+      "line_number": 14, 
+      "scope": "getShieldsConfig"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getShieldsConfig", 
+      "target_name": "season_common.getSeason"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getShieldsConfig", 
+      "target_name": "rankedConfig.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getShieldsConfig", 
+      "target_name": "season.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getShieldsConfig", 
+      "target_name": "result.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getShieldsConfig", 
+      "target_name": "cycle.get"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "getShieldsConfig", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='res', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "getShieldsConfig", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "getShieldsConfig", 
+      "test": "Name(id='season', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "getShieldsConfig", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ranked_common", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "season_common", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "rankedConfig", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "now", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "res", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "result", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "seasonInfo", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "rankedConfig", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "seasonID", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "season", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "season", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "cycleID", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "result", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "cycle", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "rankedConfig", 
+      "scope": "getShieldsConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "result", 
+      "scope": "getShieldsConfig"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ranked_common", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ranked_common", 
+      "target_name": "season_common"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 18, 
+      "relation_type": "INHERITS", 
+      "source_name": "ranked_common.SwitchState", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3bb3195ba8d4894fd1b9a582f56b1b957f86ccdc", 
+  "size_bytes": 684, 
+  "source_path": "scripts/common/ranked_common.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "rankedConfig", 
+        "now"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getShieldsConfig|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "getShieldsConfig", 
+      "qualified_name": "getShieldsConfig", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getShieldsConfig.result|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "result", 
+      "qualified_name": "getShieldsConfig.result", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getShieldsConfig.season|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "season", 
+      "qualified_name": "getShieldsConfig.season", 
+      "value_expression": "Call(func=Attribute(value=Subscript(value=Name(id='rankedConfig', ctx=Load()), slice=Index(value=Str(s='seasons')), ctx=Load()), attr='get', ctx=Load()), args=[Name(id='seasonID', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getShieldsConfig.cycle|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "cycle", 
+      "qualified_name": "getShieldsConfig.cycle", 
+      "value_expression": "Call(func=Attribute(value=Subscript(value=Name(id='season', ctx=Load()), slice=Index(value=Str(s='cycles')), ctx=Load()), attr='get', ctx=Load()), args=[Name(id='cycleID', ctx=Load()), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SwitchState|class", 
+      "kind": "class", 
+      "line": 18, 
+      "name": "SwitchState", 
+      "qualified_name": "SwitchState", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SwitchState.ENABLED|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "ENABLED", 
+      "qualified_name": "SwitchState.ENABLED", 
+      "value_expression": "Str(s='enabled')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SwitchState.DISABLED|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "DISABLED", 
+      "qualified_name": "SwitchState.DISABLED", 
+      "value_expression": "Str(s='disabled')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SwitchState.HIDDEN|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "HIDDEN", 
+      "qualified_name": "SwitchState.HIDDEN", 
+      "value_expression": "Str(s='hidden')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SwitchState.ALL|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "ALL", 
+      "qualified_name": "SwitchState.ALL", 
+      "value_expression": "Tuple(elts=[Str(s='enabled'), Str(s='disabled'), Str(s='hidden')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

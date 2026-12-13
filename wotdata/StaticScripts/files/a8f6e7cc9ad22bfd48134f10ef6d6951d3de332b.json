@@ -1,0 +1,358 @@
+{
+  "analyzed_source_sha1": "9190d6bd3edf9ac67837159f3c21433171a29614", 
+  "attribute_accesses": [
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Sounds.OVERLAY_HANGAR_GENERAL.value", 
+      "line_number": 17, 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "attribute": "OVERLAY_HANGAR_GENERAL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Sounds.OVERLAY_HANGAR_GENERAL", 
+      "line_number": 17, 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Sounds.OVERLAY_HANGAR_GENERAL_ON.value", 
+      "line_number": 17, 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "attribute": "OVERLAY_HANGAR_GENERAL_ON", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Sounds.OVERLAY_HANGAR_GENERAL_ON", 
+      "line_number": 17, 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Sounds.OVERLAY_HANGAR_GENERAL.value", 
+      "line_number": 17, 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "attribute": "OVERLAY_HANGAR_GENERAL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Sounds.OVERLAY_HANGAR_GENERAL", 
+      "line_number": 17, 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Sounds.OVERLAY_HANGAR_GENERAL_OFF.value", 
+      "line_number": 17, 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "attribute": "OVERLAY_HANGAR_GENERAL_OFF", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Sounds.OVERLAY_HANGAR_GENERAL_OFF", 
+      "line_number": 17, 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "attribute": "WW_eventGlobal", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WWISE.WW_eventGlobal", 
+      "line_number": 21, 
+      "scope": "playSound"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "name", 
+        "entranceStates", 
+        "exitStates", 
+        "persistentSounds", 
+        "stoppableSounds", 
+        "priorities", 
+        "autoStart", 
+        "enterEvent", 
+        "exitEvent"
+      ], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getMapboxViewSoundSpace", 
+      "target_name": "CommonSoundSpaceSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "playSound", 
+      "target_name": "WWISE.WW_eventGlobal"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "getMapboxViewSoundSpace", 
+      "value_expression": "Call(func=Name(id='CommonSoundSpaceSettings', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='mapbox_view')), keyword(arg='entranceStates', value=Dict(keys=[Attribute(value=Attribute(value=Name(id='Sounds', ctx=Load()), attr='OVERLAY_HANGAR_GENERAL', ctx=Load()), attr='value', ctx=Load())], values=[Attribute(value=Attribute(value=Name(id='Sounds', ctx=Load()), attr='OVERLAY_HANGAR_GENERAL_ON', ctx=Load()), attr='value', ctx=Load())])), keyword(arg='exitStates', value=Dict(keys=[Attribute(value=Attribute(value=Name(id='Sounds', ctx=Load()), attr='OVERLAY_HANGAR_GENERAL', ctx=Load()), attr='value', ctx=Load())], values=[Attribute(value=Attribute(value=Name(id='Sounds', ctx=Load()), attr='OVERLAY_HANGAR_GENERAL_OFF', ctx=Load()), attr='value', ctx=Load())])), keyword(arg='persistentSounds', value=Tuple(elts=[], ctx=Load())), keyword(arg='stoppableSounds', value=Tuple(elts=[], ctx=Load())), keyword(arg='priorities', value=Tuple(elts=[], ctx=Load())), keyword(arg='autoStart', value=Name(id='True', ctx=Load())), keyword(arg='enterEvent', value=Name(id='enterEvent', ctx=Load())), keyword(arg='exitEvent', value=Name(id='exitEvent', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "sound", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "CommonSoundSpaceSettings", 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "Sounds", 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "Sounds", 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "Sounds", 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "Sounds", 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "True", 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "enterEvent", 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "exitEvent", 
+      "scope": "getMapboxViewSoundSpace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "WWISE", 
+      "scope": "playSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "eventName", 
+      "scope": "playSound"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enum"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sound", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CommonSoundSpaceSettings"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sound", 
+      "target_name": "sound_gui_manager"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sound", 
+      "target_name": "WWISE"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "sound.Sounds", 
+      "target_name": "Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "sound.MapBoxSounds", 
+      "target_name": "Enum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9190d6bd3edf9ac67837159f3c21433171a29614", 
+  "size_bytes": 944, 
+  "source_path": "scripts/client/gui/impl/lobby/mapbox/sound.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Sounds|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "Sounds", 
+      "qualified_name": "Sounds", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Sounds.OVERLAY_HANGAR_GENERAL|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "OVERLAY_HANGAR_GENERAL", 
+      "qualified_name": "Sounds.OVERLAY_HANGAR_GENERAL", 
+      "value_expression": "Str(s='STATE_overlay_hangar_general')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Sounds.OVERLAY_HANGAR_GENERAL_ON|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "OVERLAY_HANGAR_GENERAL_ON", 
+      "qualified_name": "Sounds.OVERLAY_HANGAR_GENERAL_ON", 
+      "value_expression": "Str(s='STATE_overlay_hangar_general_on')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Sounds.OVERLAY_HANGAR_GENERAL_OFF|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "OVERLAY_HANGAR_GENERAL_OFF", 
+      "qualified_name": "Sounds.OVERLAY_HANGAR_GENERAL_OFF", 
+      "value_expression": "Str(s='STATE_overlay_hangar_general_off')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapBoxSounds|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "MapBoxSounds", 
+      "qualified_name": "MapBoxSounds", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapBoxSounds.REWARD_SCREEN|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "REWARD_SCREEN", 
+      "qualified_name": "MapBoxSounds.REWARD_SCREEN", 
+      "value_expression": "Str(s='bp_reward_screen')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "enterEvent", 
+        "exitEvent"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='')", 
+        "Str(s='')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getMapboxViewSoundSpace|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getMapboxViewSoundSpace", 
+      "qualified_name": "getMapboxViewSoundSpace", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "eventName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "playSound|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "playSound", 
+      "qualified_name": "playSound", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

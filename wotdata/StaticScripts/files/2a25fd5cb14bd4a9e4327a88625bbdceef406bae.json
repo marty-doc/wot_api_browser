@@ -1,0 +1,192 @@
+{
+  "analyzed_source_sha1": "1def1e6c8b926461b8b3b5479b8f93573b78fcba", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "listener", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IPrbListener"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "listener", 
+      "target_name": "gui.prb_control.entities.base.listener"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "listener.IPreQueueListener", 
+      "target_name": "IPrbListener"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1def1e6c8b926461b8b3b5479b8f93573b78fcba", 
+  "size_bytes": 651, 
+  "source_path": "scripts/client/gui/prb_control/entities/base/pre_queue/listener.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IPrbListener', ctx=Load())"
+      ], 
+      "bases": [
+        "IPrbListener"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPreQueueListener|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "IPreQueueListener", 
+      "qualified_name": "IPreQueueListener", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "queueType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPreQueueListener.onEnqueued|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "onEnqueued", 
+      "qualified_name": "IPreQueueListener.onEnqueued", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "queueType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPreQueueListener.onDequeued|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "onDequeued", 
+      "qualified_name": "IPreQueueListener.onDequeued", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "queueType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPreQueueListener.onEnqueueError|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "onEnqueueError", 
+      "qualified_name": "IPreQueueListener.onEnqueueError", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "queueType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPreQueueListener.onKickedFromQueue|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "onKickedFromQueue", 
+      "qualified_name": "IPreQueueListener.onKickedFromQueue", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "queueType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPreQueueListener.onKickedFromArena|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "onKickedFromArena", 
+      "qualified_name": "IPreQueueListener.onKickedFromArena", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "queueType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPreQueueListener.onArenaJoinFailure|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "onArenaJoinFailure", 
+      "qualified_name": "IPreQueueListener.onArenaJoinFailure", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "diff"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPreQueueListener.onPreQueueSettingsChanged|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "onPreQueueSettingsChanged", 
+      "qualified_name": "IPreQueueListener.onPreQueueSettingsChanged", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

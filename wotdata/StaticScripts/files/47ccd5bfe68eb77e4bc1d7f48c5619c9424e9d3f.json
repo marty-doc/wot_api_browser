@@ -1,0 +1,235 @@
+{
+  "analyzed_source_sha1": "85b685ed2316bb54aab57f87db49fe18f1dc71ad", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 9, 
+      "scope": "Comp7RoleSkillSlotPresenter"
+    }, 
+    {
+      "attribute": "__comp7Controller", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__comp7Controller", 
+      "line_number": 13, 
+      "scope": "Comp7RoleSkillSlotPresenter._modeController"
+    }, 
+    {
+      "attribute": "COMP7_ROLE_SKILL_LOBBY_TOOLTIP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "COMP7_TOOLTIPS.COMP7_ROLE_SKILL_LOBBY_TOOLTIP", 
+      "line_number": 17, 
+      "scope": "Comp7RoleSkillSlotPresenter._roleSkillTooltipId"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7RoleSkillSlotPresenter", 
+      "target_name": "dependency.descriptor"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "Comp7RoleSkillSlotPresenter._modeController", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__comp7Controller', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "Comp7RoleSkillSlotPresenter._roleSkillTooltipId", 
+      "value_expression": "Attribute(value=Name(id='COMP7_TOOLTIPS', ctx=Load()), attr='COMP7_ROLE_SKILL_LOBBY_TOOLTIP', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "role_skill_slot_presenter", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "dependency", 
+      "scope": "Comp7RoleSkillSlotPresenter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "IComp7Controller", 
+      "scope": "Comp7RoleSkillSlotPresenter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "Comp7RoleSkillSlotPresenter._modeController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "COMP7_TOOLTIPS", 
+      "scope": "Comp7RoleSkillSlotPresenter._roleSkillTooltipId"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "role_skill_slot_presenter", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "COMP7_TOOLTIPS", 
+          "name": "TOOLTIPS_CONSTANTS"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "role_skill_slot_presenter", 
+      "target_name": "comp7.gui.Scaleform.genConsts.TOOLTIPS_CONSTANTS"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RoleSkillSlotPresenter"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "role_skill_slot_presenter", 
+      "target_name": "comp7_core.gui.impl.lobby.role_skill_slot_presenter"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "role_skill_slot_presenter", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IComp7Controller"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "role_skill_slot_presenter", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "role_skill_slot_presenter.Comp7RoleSkillSlotPresenter", 
+      "target_name": "RoleSkillSlotPresenter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "85b685ed2316bb54aab57f87db49fe18f1dc71ad", 
+  "size_bytes": 738, 
+  "source_path": "scripts/client/comp7/gui/impl/lobby/role_skill_slot_presenter.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='RoleSkillSlotPresenter', ctx=Load())"
+      ], 
+      "bases": [
+        "RoleSkillSlotPresenter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7RoleSkillSlotPresenter|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "Comp7RoleSkillSlotPresenter", 
+      "qualified_name": "Comp7RoleSkillSlotPresenter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7RoleSkillSlotPresenter.__comp7Controller|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__comp7Controller", 
+      "qualified_name": "Comp7RoleSkillSlotPresenter.__comp7Controller", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IComp7Controller', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7RoleSkillSlotPresenter._modeController|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "_modeController", 
+      "qualified_name": "Comp7RoleSkillSlotPresenter._modeController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7RoleSkillSlotPresenter._roleSkillTooltipId|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "_roleSkillTooltipId", 
+      "qualified_name": "Comp7RoleSkillSlotPresenter._roleSkillTooltipId", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

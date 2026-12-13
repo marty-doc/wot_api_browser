@@ -1,0 +1,557 @@
+{
+  "analyzed_source_sha1": "a5d104f7d34d49e68e4b593c8ac62eb0a5ac6925", 
+  "attribute_accesses": [
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.value", 
+      "line_number": 31, 
+      "scope": "SubscriptionServerStatus.fromString"
+    }, 
+    {
+      "attribute": "UnknownCommand", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.UnknownCommand", 
+      "line_number": 33, 
+      "scope": "SubscriptionServerStatus.fromString"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SubscriptionServerStatus.fromString", 
+      "target_name": "cls"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 31, 
+      "scope": "SubscriptionServerStatus.fromString", 
+      "test": "Compare(left=Name(id='value', ctx=Load()), ops=[In()], comparators=[ListComp(elt=Attribute(value=Name(id='item', ctx=Load()), attr='value', ctx=Load()), generators=[comprehension(target=Name(id='item', ctx=Store()), iter=Name(id='cls', ctx=Load()), ifs=[])])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "SubscriptionServerStatus.fromString", 
+      "value_expression": "Call(func=Name(id='cls', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "SubscriptionServerStatus.fromString", 
+      "value_expression": "Attribute(value=Name(id='cls', ctx=Load()), attr='UnknownCommand', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "constants", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "value", 
+      "scope": "SubscriptionServerStatus.fromString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "item", 
+      "scope": "SubscriptionServerStatus.fromString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "cls", 
+      "scope": "SubscriptionServerStatus.fromString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "cls", 
+      "scope": "SubscriptionServerStatus.fromString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "value", 
+      "scope": "SubscriptionServerStatus.fromString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "cls", 
+      "scope": "SubscriptionServerStatus.fromString"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enum"
+        }, 
+        {
+          "alias": "", 
+          "name": "unique"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "constants.SubscriptionCommand", 
+      "target_name": "Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "constants.SubscriptionServerStatus", 
+      "target_name": "Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 36, 
+      "relation_type": "INHERITS", 
+      "source_name": "constants.SubscriptionClientStatus", 
+      "target_name": "Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 50, 
+      "relation_type": "INHERITS", 
+      "source_name": "constants.SubscriptionCloseReason", 
+      "target_name": "Enum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a5d104f7d34d49e68e4b593c8ac62eb0a5ac6925", 
+  "size_bytes": 1445, 
+  "source_path": "scripts/client/gui/game_control/reactive_comm/constants.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MAX_CHANNEL_HISTORY|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "MAX_CHANNEL_HISTORY", 
+      "qualified_name": "MAX_CHANNEL_HISTORY", 
+      "value_expression": "Num(n=10)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CHANNEL_UNSUBSCRIPTION_DELAY|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "CHANNEL_UNSUBSCRIPTION_DELAY", 
+      "qualified_name": "CHANNEL_UNSUBSCRIPTION_DELAY", 
+      "value_expression": "Num(n=60)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [
+        "Name(id='unique', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionCommand|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "SubscriptionCommand", 
+      "qualified_name": "SubscriptionCommand", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionCommand.Subscribe|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "Subscribe", 
+      "qualified_name": "SubscriptionCommand.Subscribe", 
+      "value_expression": "Str(s='subscribe')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionCommand.Unsubscribe|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "Unsubscribe", 
+      "qualified_name": "SubscriptionCommand.Unsubscribe", 
+      "value_expression": "Str(s='unsubscribe')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionCommand.GetLast|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "GetLast", 
+      "qualified_name": "SubscriptionCommand.GetLast", 
+      "value_expression": "Str(s='get_last')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [
+        "Name(id='unique', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "SubscriptionServerStatus", 
+      "qualified_name": "SubscriptionServerStatus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.Subscribed|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "Subscribed", 
+      "qualified_name": "SubscriptionServerStatus.Subscribed", 
+      "value_expression": "Str(s='subscribed')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.NotExists|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "NotExists", 
+      "qualified_name": "SubscriptionServerStatus.NotExists", 
+      "value_expression": "Str(s='not_exists')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.ChannelsLimit|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "ChannelsLimit", 
+      "qualified_name": "SubscriptionServerStatus.ChannelsLimit", 
+      "value_expression": "Str(s='channels_limit')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.Unsubscribed|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "Unsubscribed", 
+      "qualified_name": "SubscriptionServerStatus.Unsubscribed", 
+      "value_expression": "Str(s='unsubscribed')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.NotSubscribed|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "NotSubscribed", 
+      "qualified_name": "SubscriptionServerStatus.NotSubscribed", 
+      "value_expression": "Str(s='not_subscribed')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.ChannelDeleted|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "ChannelDeleted", 
+      "qualified_name": "SubscriptionServerStatus.ChannelDeleted", 
+      "value_expression": "Str(s='channel_deleted')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.UnknownCommand|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "UnknownCommand", 
+      "qualified_name": "SubscriptionServerStatus.UnknownCommand", 
+      "value_expression": "Str(s='unknown_command')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.NameNotAllowed|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "NameNotAllowed", 
+      "qualified_name": "SubscriptionServerStatus.NameNotAllowed", 
+      "value_expression": "Str(s='name_not_allowed')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.CachedMessage|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "CachedMessage", 
+      "qualified_name": "SubscriptionServerStatus.CachedMessage", 
+      "value_expression": "Str(s='cached_message')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.NoCachedMessage|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "NoCachedMessage", 
+      "qualified_name": "SubscriptionServerStatus.NoCachedMessage", 
+      "value_expression": "Str(s='no_cached_message')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "value"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionServerStatus.fromString|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "fromString", 
+      "qualified_name": "SubscriptionServerStatus.fromString", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [
+        "Name(id='unique', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionClientStatus|class", 
+      "kind": "class", 
+      "line": 36, 
+      "name": "SubscriptionClientStatus", 
+      "qualified_name": "SubscriptionClientStatus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionClientStatus.NotExists|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "NotExists", 
+      "qualified_name": "SubscriptionClientStatus.NotExists", 
+      "value_expression": "Str(s='not_exists')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionClientStatus.Unsubscribed|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "Unsubscribed", 
+      "qualified_name": "SubscriptionClientStatus.Unsubscribed", 
+      "value_expression": "Str(s='unsubscribed')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionClientStatus.Subscribing|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "Subscribing", 
+      "qualified_name": "SubscriptionClientStatus.Subscribing", 
+      "value_expression": "Str(s='subscribing')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionClientStatus.Subscribed|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "Subscribed", 
+      "qualified_name": "SubscriptionClientStatus.Subscribed", 
+      "value_expression": "Str(s='subscribed')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionClientStatus.Unsubscribing|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "Unsubscribing", 
+      "qualified_name": "SubscriptionClientStatus.Unsubscribing", 
+      "value_expression": "Str(s='unsubscribing')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionClientStatus.Disabled|assignment", 
+      "kind": "assignment", 
+      "line": 44, 
+      "name": "Disabled", 
+      "qualified_name": "SubscriptionClientStatus.Disabled", 
+      "value_expression": "Str(s='disabled')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionClientStatus.InvalidObject|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "InvalidObject", 
+      "qualified_name": "SubscriptionClientStatus.InvalidObject", 
+      "value_expression": "Str(s='invalid_object')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionClientStatus.NameNotAllowed|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "NameNotAllowed", 
+      "qualified_name": "SubscriptionClientStatus.NameNotAllowed", 
+      "value_expression": "Str(s='name_not_allowed')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionClientStatus.AlreadySubscribed|assignment", 
+      "kind": "assignment", 
+      "line": 47, 
+      "name": "AlreadySubscribed", 
+      "qualified_name": "SubscriptionClientStatus.AlreadySubscribed", 
+      "value_expression": "Str(s='already_subscribed')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [
+        "Name(id='unique', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionCloseReason|class", 
+      "kind": "class", 
+      "line": 50, 
+      "name": "SubscriptionCloseReason", 
+      "qualified_name": "SubscriptionCloseReason", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionCloseReason.Request|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "Request", 
+      "qualified_name": "SubscriptionCloseReason.Request", 
+      "value_expression": "Str(s='request')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionCloseReason.Cancel|assignment", 
+      "kind": "assignment", 
+      "line": 54, 
+      "name": "Cancel", 
+      "qualified_name": "SubscriptionCloseReason.Cancel", 
+      "value_expression": "Str(s='cancel')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SubscriptionCloseReason.Deleted|assignment", 
+      "kind": "assignment", 
+      "line": 55, 
+      "name": "Deleted", 
+      "qualified_name": "SubscriptionCloseReason.Deleted", 
+      "value_expression": "Str(s='deleted')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

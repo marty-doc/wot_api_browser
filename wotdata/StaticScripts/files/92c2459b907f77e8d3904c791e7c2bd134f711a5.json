@@ -1,0 +1,370 @@
+{
+  "analyzed_source_sha1": "ce89a1bb005da613f22143e801b5950eb0d4c7e7", 
+  "attribute_accesses": [
+    {
+      "attribute": "challenges_shields_tooltip", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono.user_missions.tooltips.challenges_shields_tooltip", 
+      "line_number": 11, 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "attribute": "tooltips", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono.user_missions.tooltips", 
+      "line_number": 11, 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "attribute": "user_missions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono.user_missions", 
+      "line_number": 11, 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "attribute": "mono", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.mono", 
+      "line_number": 11, 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "attribute": "views", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views", 
+      "line_number": 11, 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "attribute": "model", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settings.model", 
+      "line_number": 12, 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 13, 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "attribute": "getViewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().getViewModel", 
+      "line_number": 17, 
+      "scope": "ChallengesShieldsTooltip.viewModel"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesShieldsTooltip.__init__", 
+      "target_name": "ViewSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesShieldsTooltip.__init__", 
+      "target_name": "R.views.mono.user_missions.tooltips.challenges_shields_tooltip"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesShieldsTooltip.__init__", 
+      "target_name": "ChallengesShieldsTooltipModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesShieldsTooltip.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesShieldsTooltip.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesShieldsTooltip.viewModel", 
+      "target_name": "super().getViewModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesShieldsTooltip.viewModel", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "ChallengesShieldsTooltip.__init__", 
+      "target": "settings.model", 
+      "value_expression": "Call(func=Name(id='ChallengesShieldsTooltipModel', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "ChallengesShieldsTooltip.viewModel", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='ChallengesShieldsTooltip', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='getViewModel', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "challenges_shields_tooltip", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "ViewSettings", 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "R", 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "settings", 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "ChallengesShieldsTooltipModel", 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ChallengesShieldsTooltip", 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "settings", 
+      "scope": "ChallengesShieldsTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "super", 
+      "scope": "ChallengesShieldsTooltip.viewModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "ChallengesShieldsTooltip", 
+      "scope": "ChallengesShieldsTooltip.viewModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "ChallengesShieldsTooltip.viewModel"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "challenges_shields_tooltip", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewSettings"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "challenges_shields_tooltip", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "challenges_shields_tooltip", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ChallengesShieldsTooltipModel"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "challenges_shields_tooltip", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.user_missions.tooltips.challenges_shields_tooltip_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewImpl"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "challenges_shields_tooltip", 
+      "target_name": "gui.impl.pub"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "challenges_shields_tooltip.ChallengesShieldsTooltip", 
+      "target_name": "ViewImpl"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ce89a1bb005da613f22143e801b5950eb0d4c7e7", 
+  "size_bytes": 792, 
+  "source_path": "scripts/client/gui/impl/lobby/user_missions/tooltips/challenges_shields_tooltip.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewImpl', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewImpl"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChallengesShieldsTooltip|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "ChallengesShieldsTooltip", 
+      "qualified_name": "ChallengesShieldsTooltip", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChallengesShieldsTooltip.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "ChallengesShieldsTooltip.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChallengesShieldsTooltip.__init__.settings|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "settings", 
+      "qualified_name": "ChallengesShieldsTooltip.__init__.settings", 
+      "value_expression": "Call(func=Name(id='ViewSettings', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='views', ctx=Load()), attr='mono', ctx=Load()), attr='user_missions', ctx=Load()), attr='tooltips', ctx=Load()), attr='challenges_shields_tooltip', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChallengesShieldsTooltip.viewModel|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "viewModel", 
+      "qualified_name": "ChallengesShieldsTooltip.viewModel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

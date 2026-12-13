@@ -1,0 +1,688 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "261c9b0a4ffce137ee37ad8483af5c8b22691583", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 9, 
+      "scope": "action_helper"
+    }, 
+    {
+      "attribute": "TOEVENT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ButtonActionType.TOEVENT", 
+      "line_number": 12, 
+      "scope": "action_helper"
+    }, 
+    {
+      "attribute": "TOSACKOWNER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ButtonActionType.TOSACKOWNER", 
+      "line_number": 13, 
+      "scope": "action_helper"
+    }, 
+    {
+      "attribute": "TOMARKERTPLACE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ButtonActionType.TOMARKERTPLACE", 
+      "line_number": 14, 
+      "scope": "action_helper"
+    }, 
+    {
+      "attribute": "TOGIFTMACHINE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ButtonActionType.TOGIFTMACHINE", 
+      "line_number": 15, 
+      "scope": "action_helper"
+    }, 
+    {
+      "attribute": "TOREWARDS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ButtonActionType.TOREWARDS", 
+      "line_number": 16, 
+      "scope": "action_helper"
+    }, 
+    {
+      "attribute": "SACK_OWNER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "HOATMReward.SACK_OWNER", 
+      "line_number": 17, 
+      "scope": "action_helper"
+    }, 
+    {
+      "attribute": "MARKETPLACE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "HOATMReward.MARKETPLACE", 
+      "line_number": 18, 
+      "scope": "action_helper"
+    }, 
+    {
+      "attribute": "TOSACKOWNER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ButtonActionType.TOSACKOWNER", 
+      "line_number": 17, 
+      "scope": "action_helper"
+    }, 
+    {
+      "attribute": "TOMARKERTPLACE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ButtonActionType.TOMARKERTPLACE", 
+      "line_number": 18, 
+      "scope": "action_helper"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "names.append", 
+      "line_number": 24, 
+      "scope": "getBonusesNames"
+    }, 
+    {
+      "attribute": "TOEVENT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ButtonActionType.TOEVENT", 
+      "line_number": 31, 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "attribute": "UNDEFINED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ButtonActionType.UNDEFINED", 
+      "line_number": 37, 
+      "scope": "getButtonAction"
+    }
+  ], 
+  "bytecode_size_bytes": 1918, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getBonusesNames", 
+      "target_name": "getAdvancedBonusName"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getBonusesNames", 
+      "target_name": "names.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getButtonAction", 
+      "target_name": "getBonusesNames"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getButtonAction", 
+      "target_name": "viewitems"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "action_helper", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "iterator": "Name(id='bonuses', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 22, 
+      "scope": "getBonusesNames", 
+      "target": "Name(id='bonus', ctx=Store())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "getBonusesNames", 
+      "value_expression": "Name(id='names', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 30, 
+      "scope": "getButtonAction", 
+      "test": "Compare(left=Name(id='level', ctx=Load()), ops=[Eq()], comparators=[Name(id='_FIRST_LVL', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "getButtonAction", 
+      "value_expression": "Attribute(value=Name(id='ButtonActionType', ctx=Load()), attr='TOEVENT', ctx=Load())"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='viewitems', ctx=Load()), args=[Name(id='BONUS_NAME_TO_BUTTON_ACTION', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 33, 
+      "scope": "getButtonAction", 
+      "target": "Tuple(elts=[Name(id='bonusName', ctx=Store()), Name(id='action', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 34, 
+      "scope": "getButtonAction", 
+      "test": "Compare(left=Name(id='bonusName', ctx=Load()), ops=[In()], comparators=[Name(id='bonusesNames', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 35, 
+      "scope": "getButtonAction", 
+      "value_expression": "Name(id='action', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "getButtonAction", 
+      "value_expression": "Attribute(value=Name(id='ButtonActionType', ctx=Load()), attr='UNDEFINED', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc__gqdmd', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\80b8e2acd4af_action_helper.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1601, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1918, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:28:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:28:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "action_helper", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "typing", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "ButtonActionType", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ButtonActionType", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ButtonActionType", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ButtonActionType", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ButtonActionType", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "GladeTownState", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "True", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "SackOwnerState", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "True", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "MarketplaceState", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "True", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "GiftMachineState", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "True", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "RewardsState", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "False", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "HOATMReward", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "HOATMReward", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "ButtonActionType", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "ButtonActionType", 
+      "scope": "action_helper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "bonuses", 
+      "scope": "getBonusesNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "getAdvancedBonusName", 
+      "scope": "getBonusesNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "bonus", 
+      "scope": "getBonusesNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "names", 
+      "scope": "getBonusesNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "bonusName", 
+      "scope": "getBonusesNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "names", 
+      "scope": "getBonusesNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "level", 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "_FIRST_LVL", 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "ButtonActionType", 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "getBonusesNames", 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "bonuses", 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "viewitems", 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "BONUS_NAME_TO_BUTTON_ACTION", 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "bonusName", 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "bonusesNames", 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "action", 
+      "scope": "getButtonAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "ButtonActionType", 
+      "scope": "getButtonAction"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_helper", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_helper", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "viewitems"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_helper", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ButtonActionType"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_helper", 
+      "target_name": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.ho_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GladeTownState"
+        }, 
+        {
+          "alias": "", 
+          "name": "SackOwnerState"
+        }, 
+        {
+          "alias": "", 
+          "name": "MarketplaceState"
+        }, 
+        {
+          "alias": "", 
+          "name": "GiftMachineState"
+        }, 
+        {
+          "alias": "", 
+          "name": "RewardsState"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_helper", 
+      "target_name": "holiday_ops.gui.impl.lobby.states"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getAdvancedBonusName"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_helper", 
+      "target_name": "holiday_ops.helpers.holiday_ops_helper"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HOATMReward"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_helper", 
+      "target_name": "holiday_ops_common.ho_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SimpleBonus"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_helper", 
+      "target_name": "gui.server_events.bonuses"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b2d563308c1f3c0e6dcd95ea474e5b16a8cc2b6b", 
+  "size_bytes": 1601, 
+  "source_path": "scripts/client/holiday_ops/gui/impl/lobby/action_helper.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_FIRST_LVL|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_FIRST_LVL", 
+      "qualified_name": "_FIRST_LVL", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ACTION_TO_STATES|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "ACTION_TO_STATES", 
+      "qualified_name": "ACTION_TO_STATES", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='ButtonActionType', ctx=Load()), attr='TOEVENT', ctx=Load()), Attribute(value=Name(id='ButtonActionType', ctx=Load()), attr='TOSACKOWNER', ctx=Load()), Attribute(value=Name(id='ButtonActionType', ctx=Load()), attr='TOMARKERTPLACE', ctx=Load()), Attribute(value=Name(id='ButtonActionType', ctx=Load()), attr='TOGIFTMACHINE', ctx=Load()), Attribute(value=Name(id='ButtonActionType', ctx=Load()), attr='TOREWARDS', ctx=Load())], values=[Tuple(elts=[Name(id='GladeTownState', ctx=Load()), Name(id='True', ctx=Load())], ctx=Load()), Tuple(elts=[Name(id='SackOwnerState', ctx=Load()), Name(id='True', ctx=Load())], ctx=Load()), Tuple(elts=[Name(id='MarketplaceState', ctx=Load()), Name(id='True', ctx=Load())], ctx=Load()), Tuple(elts=[Name(id='GiftMachineState', ctx=Load()), Name(id='True', ctx=Load())], ctx=Load()), Tuple(elts=[Name(id='RewardsState', ctx=Load()), Name(id='False', ctx=Load())], ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BONUS_NAME_TO_BUTTON_ACTION|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "BONUS_NAME_TO_BUTTON_ACTION", 
+      "qualified_name": "BONUS_NAME_TO_BUTTON_ACTION", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='HOATMReward', ctx=Load()), attr='SACK_OWNER', ctx=Load()), Attribute(value=Name(id='HOATMReward', ctx=Load()), attr='MARKETPLACE', ctx=Load())], values=[Attribute(value=Name(id='ButtonActionType', ctx=Load()), attr='TOSACKOWNER', ctx=Load()), Attribute(value=Name(id='ButtonActionType', ctx=Load()), attr='TOMARKERTPLACE', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "bonuses"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBonusesNames|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "getBonusesNames", 
+      "qualified_name": "getBonusesNames", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBonusesNames.names|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "names", 
+      "qualified_name": "getBonusesNames.names", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBonusesNames.bonusName|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "bonusName", 
+      "qualified_name": "getBonusesNames.bonusName", 
+      "value_expression": "Call(func=Name(id='getAdvancedBonusName', ctx=Load()), args=[Name(id='bonus', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "level", 
+        "bonuses"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getButtonAction|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "getButtonAction", 
+      "qualified_name": "getButtonAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getButtonAction.bonusesNames|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "bonusesNames", 
+      "qualified_name": "getButtonAction.bonusesNames", 
+      "value_expression": "Call(func=Name(id='getBonusesNames', ctx=Load()), args=[Name(id='bonuses', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

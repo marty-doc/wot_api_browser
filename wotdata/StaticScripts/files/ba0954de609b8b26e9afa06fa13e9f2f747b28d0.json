@@ -1,0 +1,622 @@
+{
+  "analyzed_source_sha1": "a9e99b18e2b83067009173d8c588fee7f9d8f4b9", 
+  "attribute_accesses": [
+    {
+      "attribute": "setAllowAutoLoadingScreen", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "browserView.browser.setAllowAutoLoadingScreen", 
+      "line_number": 25, 
+      "scope": "WaitingWebApiMixin.waitingToggleControl"
+    }, 
+    {
+      "attribute": "browser", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "browserView.browser", 
+      "line_number": 25, 
+      "scope": "WaitingWebApiMixin.waitingToggleControl"
+    }, 
+    {
+      "attribute": "enabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.enabled", 
+      "line_number": 25, 
+      "scope": "WaitingWebApiMixin.waitingToggleControl"
+    }, 
+    {
+      "attribute": "showLoading", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "browserView.showLoading", 
+      "line_number": 30, 
+      "scope": "WaitingWebApiMixin.waitingToggle"
+    }, 
+    {
+      "attribute": "show", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.show", 
+      "line_number": 30, 
+      "scope": "WaitingWebApiMixin.waitingToggle"
+    }, 
+    {
+      "attribute": "show", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.show", 
+      "line_number": 34, 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle"
+    }, 
+    {
+      "attribute": "show", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Waiting.show", 
+      "line_number": 35, 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle"
+    }, 
+    {
+      "attribute": "messageID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.messageID", 
+      "line_number": 35, 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle"
+    }, 
+    {
+      "attribute": "hide", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Waiting.hide", 
+      "line_number": 37, 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle"
+    }, 
+    {
+      "attribute": "messageID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.messageID", 
+      "line_number": 37, 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "type"
+      ], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_WaitingToggleControlSchema", 
+      "target_name": "Field"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "type"
+      ], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_WaitingToggleSchema", 
+      "target_name": "Field"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "type"
+      ], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_GlobalWaitingToggleSchema", 
+      "target_name": "Field"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "type", 
+        "default"
+      ], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_GlobalWaitingToggleSchema", 
+      "target_name": "Field"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WaitingWebApiMixin.waitingToggleControl", 
+      "target_name": "browserView.browser.setAllowAutoLoadingScreen"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WaitingWebApiMixin.waitingToggle", 
+      "target_name": "browserView.showLoading"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WaitingWebApiMixin.globalWaitingToggle", 
+      "target_name": "Waiting.show"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WaitingWebApiMixin.globalWaitingToggle", 
+      "target_name": "Waiting.hide"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 34, 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle", 
+      "test": "Attribute(value=Name(id='cmd', ctx=Load()), attr='show', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "waiting", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "Field", 
+      "scope": "_WaitingToggleControlSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "True", 
+      "scope": "_WaitingToggleControlSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "bool", 
+      "scope": "_WaitingToggleControlSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "Field", 
+      "scope": "_WaitingToggleSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "True", 
+      "scope": "_WaitingToggleSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "bool", 
+      "scope": "_WaitingToggleSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "Field", 
+      "scope": "_GlobalWaitingToggleSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "True", 
+      "scope": "_GlobalWaitingToggleSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "bool", 
+      "scope": "_GlobalWaitingToggleSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "Field", 
+      "scope": "_GlobalWaitingToggleSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "False", 
+      "scope": "_GlobalWaitingToggleSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "basestring", 
+      "scope": "_GlobalWaitingToggleSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "ctx", 
+      "scope": "WaitingWebApiMixin.waitingToggleControl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "browserView", 
+      "scope": "WaitingWebApiMixin.waitingToggleControl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "cmd", 
+      "scope": "WaitingWebApiMixin.waitingToggleControl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "ctx", 
+      "scope": "WaitingWebApiMixin.waitingToggle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "browserView", 
+      "scope": "WaitingWebApiMixin.waitingToggle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "cmd", 
+      "scope": "WaitingWebApiMixin.waitingToggle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "cmd", 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "Waiting", 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "cmd", 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "Waiting", 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "cmd", 
+      "scope": "WaitingWebApiMixin.globalWaitingToggle"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "waiting", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "basestring"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "waiting", 
+      "target_name": "past.builtins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Waiting"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "waiting", 
+      "target_name": "gui.Scaleform.Waiting"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "w2c"
+        }, 
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }, 
+        {
+          "alias": "", 
+          "name": "Field"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "waiting", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "waiting._WaitingToggleControlSchema", 
+      "target_name": "W2CSchema"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "waiting._WaitingToggleSchema", 
+      "target_name": "W2CSchema"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "waiting._GlobalWaitingToggleSchema", 
+      "target_name": "W2CSchema"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 20, 
+      "relation_type": "INHERITS", 
+      "source_name": "waiting.WaitingWebApiMixin", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a9e99b18e2b83067009173d8c588fee7f9d8f4b9", 
+  "size_bytes": 1277, 
+  "source_path": "scripts/client/web/web_client_api/ui/waiting.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_WaitingToggleControlSchema|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "_WaitingToggleControlSchema", 
+      "qualified_name": "_WaitingToggleControlSchema", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_WaitingToggleControlSchema.enabled|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "enabled", 
+      "qualified_name": "_WaitingToggleControlSchema.enabled", 
+      "value_expression": "Call(func=Name(id='Field', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='True', ctx=Load())), keyword(arg='type', value=Name(id='bool', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_WaitingToggleSchema|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "_WaitingToggleSchema", 
+      "qualified_name": "_WaitingToggleSchema", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_WaitingToggleSchema.show|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "show", 
+      "qualified_name": "_WaitingToggleSchema.show", 
+      "value_expression": "Call(func=Name(id='Field', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='True', ctx=Load())), keyword(arg='type', value=Name(id='bool', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_GlobalWaitingToggleSchema|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "_GlobalWaitingToggleSchema", 
+      "qualified_name": "_GlobalWaitingToggleSchema", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_GlobalWaitingToggleSchema.show|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "show", 
+      "qualified_name": "_GlobalWaitingToggleSchema.show", 
+      "value_expression": "Call(func=Name(id='Field', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='True', ctx=Load())), keyword(arg='type', value=Name(id='bool', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_GlobalWaitingToggleSchema.messageID|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "messageID", 
+      "qualified_name": "_GlobalWaitingToggleSchema.messageID", 
+      "value_expression": "Call(func=Name(id='Field', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='False', ctx=Load())), keyword(arg='type', value=Name(id='basestring', ctx=Load())), keyword(arg='default', value=Str(s='browser/w2c_call'))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WaitingWebApiMixin|class", 
+      "kind": "class", 
+      "line": 20, 
+      "name": "WaitingWebApiMixin", 
+      "qualified_name": "WaitingWebApiMixin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd", 
+        "ctx"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='_WaitingToggleControlSchema', ctx=Load()), Str(s='waiting_toggle_control')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WaitingWebApiMixin.waitingToggleControl|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "waitingToggleControl", 
+      "qualified_name": "WaitingWebApiMixin.waitingToggleControl", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WaitingWebApiMixin.waitingToggleControl.browserView|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "browserView", 
+      "qualified_name": "WaitingWebApiMixin.waitingToggleControl.browserView", 
+      "value_expression": "Subscript(value=Name(id='ctx', ctx=Load()), slice=Index(value=Str(s='browser_view')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd", 
+        "ctx"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='_WaitingToggleSchema', ctx=Load()), Str(s='waiting_toggle')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WaitingWebApiMixin.waitingToggle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "waitingToggle", 
+      "qualified_name": "WaitingWebApiMixin.waitingToggle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WaitingWebApiMixin.waitingToggle.browserView|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "browserView", 
+      "qualified_name": "WaitingWebApiMixin.waitingToggle.browserView", 
+      "value_expression": "Subscript(value=Name(id='ctx', ctx=Load()), slice=Index(value=Str(s='browser_view')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='_GlobalWaitingToggleSchema', ctx=Load()), Str(s='global_waiting_toggle')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WaitingWebApiMixin.globalWaitingToggle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "globalWaitingToggle", 
+      "qualified_name": "WaitingWebApiMixin.globalWaitingToggle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

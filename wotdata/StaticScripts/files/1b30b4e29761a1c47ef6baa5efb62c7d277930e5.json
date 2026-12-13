@@ -1,0 +1,421 @@
+{
+  "analyzed_source_sha1": "3b0168e62fdece738e950ad377457c2faf932d16", 
+  "attribute_accesses": [
+    {
+      "attribute": "getSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.getSettings", 
+      "line_number": 6, 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "attribute": "add", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "selectorKnownBattles.add", 
+      "line_number": 7, 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "attribute": "setSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.setSettings", 
+      "line_number": 8, 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "attribute": "getSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.getSettings", 
+      "line_number": 12, 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "attribute": "discard", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "selectorKnownBattles.discard", 
+      "line_number": 13, 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "attribute": "setSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.setSettings", 
+      "line_number": 14, 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "attribute": "getSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "AccountSettings.getSettings", 
+      "line_number": 18, 
+      "scope": "isKnownBattleType"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setBattleTypeAsKnown", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setBattleTypeAsKnown", 
+      "target_name": "AccountSettings.getSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setBattleTypeAsKnown", 
+      "target_name": "selectorKnownBattles.add"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "setBattleTypeAsKnown", 
+      "target_name": "AccountSettings.setSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setBattleTypeAsUnknown", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setBattleTypeAsUnknown", 
+      "target_name": "AccountSettings.getSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "setBattleTypeAsUnknown", 
+      "target_name": "selectorKnownBattles.discard"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "setBattleTypeAsUnknown", 
+      "target_name": "AccountSettings.setSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isKnownBattleType", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isKnownBattleType", 
+      "target_name": "AccountSettings.getSettings"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "isKnownBattleType", 
+      "value_expression": "Compare(left=Name(id='bType', ctx=Load()), ops=[In()], comparators=[Name(id='selectorKnownBattles', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "SelectorBattleTypesUtils", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "set", 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "AccountSettings", 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "KNOWN_SELECTOR_BATTLES", 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "selectorKnownBattles", 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "bType", 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "AccountSettings", 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "KNOWN_SELECTOR_BATTLES", 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "selectorKnownBattles", 
+      "scope": "setBattleTypeAsKnown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "set", 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "AccountSettings", 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "KNOWN_SELECTOR_BATTLES", 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "selectorKnownBattles", 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "bType", 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "AccountSettings", 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "KNOWN_SELECTOR_BATTLES", 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "selectorKnownBattles", 
+      "scope": "setBattleTypeAsUnknown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "set", 
+      "scope": "isKnownBattleType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "AccountSettings", 
+      "scope": "isKnownBattleType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "KNOWN_SELECTOR_BATTLES", 
+      "scope": "isKnownBattleType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "bType", 
+      "scope": "isKnownBattleType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "selectorKnownBattles", 
+      "scope": "isKnownBattleType"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SelectorBattleTypesUtils", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AccountSettings"
+        }, 
+        {
+          "alias": "", 
+          "name": "KNOWN_SELECTOR_BATTLES"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SelectorBattleTypesUtils", 
+      "target_name": "account_helpers.AccountSettings"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3b0168e62fdece738e950ad377457c2faf932d16", 
+  "size_bytes": 850, 
+  "source_path": "scripts/client/gui/shared/utils/SelectorBattleTypesUtils.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "bType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setBattleTypeAsKnown|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "setBattleTypeAsKnown", 
+      "qualified_name": "setBattleTypeAsKnown", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setBattleTypeAsKnown.selectorKnownBattles|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "selectorKnownBattles", 
+      "qualified_name": "setBattleTypeAsKnown.selectorKnownBattles", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[Call(func=Attribute(value=Name(id='AccountSettings', ctx=Load()), attr='getSettings', ctx=Load()), args=[Name(id='KNOWN_SELECTOR_BATTLES', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "bType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setBattleTypeAsUnknown|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "setBattleTypeAsUnknown", 
+      "qualified_name": "setBattleTypeAsUnknown", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setBattleTypeAsUnknown.selectorKnownBattles|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "selectorKnownBattles", 
+      "qualified_name": "setBattleTypeAsUnknown.selectorKnownBattles", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[Call(func=Attribute(value=Name(id='AccountSettings', ctx=Load()), attr='getSettings', ctx=Load()), args=[Name(id='KNOWN_SELECTOR_BATTLES', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "bType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isKnownBattleType|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "isKnownBattleType", 
+      "qualified_name": "isKnownBattleType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isKnownBattleType.selectorKnownBattles|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "selectorKnownBattles", 
+      "qualified_name": "isKnownBattleType.selectorKnownBattles", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[Call(func=Attribute(value=Name(id='AccountSettings', ctx=Load()), attr='getSettings', ctx=Load()), args=[Name(id='KNOWN_SELECTOR_BATTLES', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

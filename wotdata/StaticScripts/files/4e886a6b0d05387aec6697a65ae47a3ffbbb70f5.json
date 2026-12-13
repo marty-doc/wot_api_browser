@@ -1,0 +1,510 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "0a37ab985e7847c927d5c620fa801062b1dae0a1", 
+  "attribute_accesses": [
+    {
+      "attribute": "TypeVar", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TypeVar", 
+      "line_number": 6, 
+      "scope": "base_sub_model_view"
+    }, 
+    {
+      "attribute": "_viewModel", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._viewModel", 
+      "line_number": 12, 
+      "scope": "BaseSubModelView.__init__"
+    }, 
+    {
+      "attribute": "_isLoaded", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isLoaded", 
+      "line_number": 13, 
+      "scope": "BaseSubModelView.__init__"
+    }, 
+    {
+      "attribute": "_isLoaded", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isLoaded", 
+      "line_number": 16, 
+      "scope": "BaseSubModelView.isLoaded"
+    }, 
+    {
+      "attribute": "_isLoaded", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isLoaded", 
+      "line_number": 19, 
+      "scope": "BaseSubModelView.onLoading"
+    }, 
+    {
+      "attribute": "_addListeners", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addListeners", 
+      "line_number": 22, 
+      "scope": "BaseSubModelView.initialize"
+    }, 
+    {
+      "attribute": "_removeListeners", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._removeListeners", 
+      "line_number": 28, 
+      "scope": "BaseSubModelView.finalize"
+    }, 
+    {
+      "attribute": "_viewModel", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._viewModel", 
+      "line_number": 29, 
+      "scope": "BaseSubModelView.finalize"
+    }
+  ], 
+  "bytecode_size_bytes": 2158, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "bound"
+      ], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "base_sub_model_view", 
+      "target_name": "typing.TypeVar"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseSubModelView.initialize", 
+      "target_name": "self._addListeners"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseSubModelView.finalize", 
+      "target_name": "self._removeListeners"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "BaseSubModelView.__init__", 
+      "target": "self._viewModel", 
+      "value_expression": "Name(id='viewModel', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "BaseSubModelView.__init__", 
+      "target": "self._isLoaded", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "BaseSubModelView.isLoaded", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_isLoaded', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 19, 
+      "scope": "BaseSubModelView.onLoading", 
+      "target": "self._isLoaded", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 29, 
+      "scope": "BaseSubModelView.finalize", 
+      "target": "self._viewModel", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "BaseSubModelView.finalize", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_s8cv0j', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\4e886a6b0d05_base_sub_model_view.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 956, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2158, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:38:08 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:38:08 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "base_sub_model_view", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "base_sub_model_view"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "ViewModel", 
+      "scope": "base_sub_model_view"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "BaseSubModelView.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "viewModel", 
+      "scope": "BaseSubModelView.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "BaseSubModelView.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "False", 
+      "scope": "BaseSubModelView.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "BaseSubModelView.isLoaded"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "BaseSubModelView.onLoading"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "True", 
+      "scope": "BaseSubModelView.onLoading"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "BaseSubModelView.initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "BaseSubModelView.finalize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "BaseSubModelView.finalize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "None", 
+      "scope": "BaseSubModelView.finalize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_sub_model_view", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_sub_model_view", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_sub_model_view", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "patched_typing"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_sub_model_view", 
+      "target_name": "py2to3"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "base_sub_model_view.BaseSubModelView", 
+      "target_name": "patched_typing.Generic"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "base_sub_model_view.BaseSubModelView", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "71af39008fc60a175a295a2db24b2ce4d6eb46c2", 
+  "size_bytes": 956, 
+  "source_path": "scripts/client/gui/impl/common/base_sub_model_view.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TViewModel|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "TViewModel", 
+      "qualified_name": "TViewModel", 
+      "value_expression": "Call(func=Attribute(value=Name(id='typing', ctx=Load()), attr='TypeVar', ctx=Load()), args=[Str(s='TViewModel')], keywords=[keyword(arg='bound', value=Name(id='ViewModel', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Subscript(value=Attribute(value=Name(id='patched_typing', ctx=Load()), attr='Generic', ctx=Load()), slice=Index(value=Name(id='TViewModel', ctx=Load())), ctx=Load())", 
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "patched_typing.Generic", 
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseSubModelView|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "BaseSubModelView", 
+      "qualified_name": "BaseSubModelView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseSubModelView.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__slots__", 
+      "qualified_name": "BaseSubModelView.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='_viewModel'), Str(s='_isLoaded')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "viewModel"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseSubModelView.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "__init__", 
+      "qualified_name": "BaseSubModelView.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseSubModelView.isLoaded|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "isLoaded", 
+      "qualified_name": "BaseSubModelView.isLoaded", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseSubModelView.onLoading|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 18, 
+      "name": "onLoading", 
+      "qualified_name": "BaseSubModelView.onLoading", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseSubModelView.initialize|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 21, 
+      "name": "initialize", 
+      "qualified_name": "BaseSubModelView.initialize", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseSubModelView.update|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 24, 
+      "name": "update", 
+      "qualified_name": "BaseSubModelView.update", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseSubModelView.finalize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "finalize", 
+      "qualified_name": "BaseSubModelView.finalize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseSubModelView._addListeners|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "_addListeners", 
+      "qualified_name": "BaseSubModelView._addListeners", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseSubModelView._removeListeners|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "_removeListeners", 
+      "qualified_name": "BaseSubModelView._removeListeners", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

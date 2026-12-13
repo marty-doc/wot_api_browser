@@ -1,0 +1,1014 @@
+{
+  "analyzed_source_sha1": "0ba70839e67d09808420586c6901176083cad7fa", 
+  "attribute_accesses": [
+    {
+      "attribute": "skip", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.skip", 
+      "line_number": 12, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.type", 
+      "line_number": 15, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "import_from", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "syms.import_from", 
+      "line_number": 15, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "children", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "imp.children", 
+      "line_number": 17, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "probably_a_local_import", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.probably_a_local_import", 
+      "line_number": 19, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "imp.value", 
+      "line_number": 19, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "imp.value", 
+      "line_number": 20, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "imp.value", 
+      "line_number": 20, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "changed", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "imp.changed", 
+      "line_number": 21, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "probably_a_local_import", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.probably_a_local_import", 
+      "line_number": 27, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "warning", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.warning", 
+      "line_number": 34, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "prefix", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "new.prefix", 
+      "line_number": 37, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "prefix", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.prefix", 
+      "line_number": 37, 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "imp_name.startswith", 
+      "line_number": 42, 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "attribute": "split", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "imp_name.split", 
+      "line_number": 44, 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "attribute": "filename", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.filename", 
+      "line_number": 45, 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.transform", 
+      "target_name": "hasattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.transform", 
+      "target_name": "self.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.transform", 
+      "target_name": "imp.changed"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.transform", 
+      "target_name": "future_import"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.transform", 
+      "target_name": "traverse_imports"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.transform", 
+      "target_name": "self.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.transform", 
+      "target_name": "self.warning"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.transform", 
+      "target_name": "FromImport"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.transform", 
+      "target_name": "future_import"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.probably_a_local_import", 
+      "target_name": "imp_name.startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 44, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.probably_a_local_import", 
+      "target_name": "imp_name.split"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 45, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.probably_a_local_import", 
+      "target_name": "dirname"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.probably_a_local_import", 
+      "target_name": "join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.probably_a_local_import", 
+      "target_name": "exists"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.probably_a_local_import", 
+      "target_name": "join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.probably_a_local_import", 
+      "target_name": "dirname"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 56, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixAbsoluteImport.probably_a_local_import", 
+      "target_name": "exists"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "FixAbsoluteImport.transform", 
+      "test": "Attribute(value=Name(id='self', ctx=Load()), attr='skip', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "FixAbsoluteImport.transform", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "FixAbsoluteImport.transform", 
+      "test": "Compare(left=Attribute(value=Name(id='node', ctx=Load()), attr='type', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='syms', ctx=Load()), attr='import_from', ctx=Load())])"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 16, 
+      "scope": "FixAbsoluteImport.transform", 
+      "test": "UnaryOp(op=Not(), operand=Call(func=Name(id='hasattr', ctx=Load()), args=[Name(id='imp', ctx=Load()), Str(s='value')], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "FixAbsoluteImport.transform", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='probably_a_local_import', ctx=Load()), args=[Attribute(value=Name(id='imp', ctx=Load()), attr='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 20, 
+      "scope": "FixAbsoluteImport.transform", 
+      "target": "imp.value", 
+      "value_expression": "BinOp(left=Str(s=u'.'), op=Add(), right=Attribute(value=Name(id='imp', ctx=Load()), attr='value', ctx=Load()))"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='traverse_imports', ctx=Load()), args=[Name(id='imp', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 26, 
+      "scope": "FixAbsoluteImport.transform", 
+      "target": "Name(id='mod_name', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "FixAbsoluteImport.transform", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='probably_a_local_import', ctx=Load()), args=[Name(id='mod_name', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "FixAbsoluteImport.transform", 
+      "test": "Name(id='have_absolute', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 33, 
+      "scope": "FixAbsoluteImport.transform", 
+      "test": "Name(id='have_local', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 35, 
+      "scope": "FixAbsoluteImport.transform", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 37, 
+      "scope": "FixAbsoluteImport.transform", 
+      "target": "new.prefix", 
+      "value_expression": "Attribute(value=Name(id='node', ctx=Load()), attr='prefix', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "FixAbsoluteImport.transform", 
+      "value_expression": "Name(id='new', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 42, 
+      "scope": "FixAbsoluteImport.probably_a_local_import", 
+      "test": "Call(func=Attribute(value=Name(id='imp_name', ctx=Load()), attr='startswith', ctx=Load()), args=[Str(s=u'.')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 43, 
+      "scope": "FixAbsoluteImport.probably_a_local_import", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 47, 
+      "scope": "FixAbsoluteImport.probably_a_local_import", 
+      "test": "UnaryOp(op=Not(), operand=Call(func=Name(id='exists', ctx=Load()), args=[Call(func=Name(id='join', ctx=Load()), args=[Call(func=Name(id='dirname', ctx=Load()), args=[Name(id='base_path', ctx=Load())], keywords=[], starargs=None, kwargs=None), Str(s='__init__.py')], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 48, 
+      "scope": "FixAbsoluteImport.probably_a_local_import", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "iterator": "List(elts=[Str(s='.py'), Name(id='sep', ctx=Load()), Str(s='.pyc'), Str(s='.so'), Str(s='.sl'), Str(s='.pyd'), Str(s='.pyx')], ctx=Load())", 
+      "kind": "FOR", 
+      "line": 49, 
+      "scope": "FixAbsoluteImport.probably_a_local_import", 
+      "target": "Name(id='ext', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 56, 
+      "scope": "FixAbsoluteImport.probably_a_local_import", 
+      "test": "Call(func=Name(id='exists', ctx=Load()), args=[BinOp(left=Name(id='base_path', ctx=Load()), op=Add(), right=Name(id='ext', ctx=Load()))], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 57, 
+      "scope": "FixAbsoluteImport.probably_a_local_import", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 59, 
+      "scope": "FixAbsoluteImport.probably_a_local_import", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_absolute_import", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "results", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "node", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "syms", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "hasattr", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "imp", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "imp", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "imp", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "imp", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "imp", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "imp", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "future_import", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "node", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "False", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "False", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "traverse_imports", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "imp", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "mod_name", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "True", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "True", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "have_absolute", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "have_local", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "self", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "node", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "FromImport", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "imp", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "new", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "node", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "future_import", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "node", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "new", 
+      "scope": "FixAbsoluteImport.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "imp_name", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "False", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "imp_name", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "dirname", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "self", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "join", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "base_path", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "imp_name", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "exists", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "join", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "dirname", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "base_path", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "False", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "sep", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "exists", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "base_path", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "ext", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "True", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "False", 
+      "scope": "FixAbsoluteImport.probably_a_local_import"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dirname"
+        }, 
+        {
+          "alias": "", 
+          "name": "join"
+        }, 
+        {
+          "alias": "", 
+          "name": "exists"
+        }, 
+        {
+          "alias": "", 
+          "name": "sep"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_absolute_import", 
+      "target_name": "os.path"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FixImport"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_absolute_import", 
+      "target_name": "lib2to3.fixes.fix_import"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FromImport"
+        }, 
+        {
+          "alias": "", 
+          "name": "syms"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_absolute_import", 
+      "target_name": "lib2to3.fixer_util"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "traverse_imports"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_absolute_import", 
+      "target_name": "lib2to3.fixes.fix_import"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "future_import"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_absolute_import", 
+      "target_name": "libfuturize.fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_absolute_import.FixAbsoluteImport", 
+      "target_name": "FixImport"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0ba70839e67d09808420586c6901176083cad7fa", 
+  "size_bytes": 2045, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/libfuturize/fixes/fix_absolute_import.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='FixImport', ctx=Load())"
+      ], 
+      "bases": [
+        "FixImport"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "FixAbsoluteImport", 
+      "qualified_name": "FixAbsoluteImport", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.run_order|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "run_order", 
+      "qualified_name": "FixAbsoluteImport.run_order", 
+      "value_expression": "Num(n=9)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "transform", 
+      "qualified_name": "FixAbsoluteImport.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.transform.imp|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "imp", 
+      "qualified_name": "FixAbsoluteImport.transform.imp", 
+      "value_expression": "Subscript(value=Name(id='results', ctx=Load()), slice=Index(value=Str(s='imp')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.transform.imp|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "imp", 
+      "qualified_name": "FixAbsoluteImport.transform.imp", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='imp', ctx=Load()), attr='children', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.transform.have_local|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "have_local", 
+      "qualified_name": "FixAbsoluteImport.transform.have_local", 
+      "value_expression": "Name(id='False', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.transform.have_absolute|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "have_absolute", 
+      "qualified_name": "FixAbsoluteImport.transform.have_absolute", 
+      "value_expression": "Name(id='False', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.transform.have_local|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "have_local", 
+      "qualified_name": "FixAbsoluteImport.transform.have_local", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.transform.have_absolute|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "have_absolute", 
+      "qualified_name": "FixAbsoluteImport.transform.have_absolute", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.transform.new|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "new", 
+      "qualified_name": "FixAbsoluteImport.transform.new", 
+      "value_expression": "Call(func=Name(id='FromImport', ctx=Load()), args=[Str(s=u'.'), List(elts=[Name(id='imp', ctx=Load())], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "imp_name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.probably_a_local_import|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 41, 
+      "name": "probably_a_local_import", 
+      "qualified_name": "FixAbsoluteImport.probably_a_local_import", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.probably_a_local_import.imp_name|assignment", 
+      "kind": "assignment", 
+      "line": 44, 
+      "name": "imp_name", 
+      "qualified_name": "FixAbsoluteImport.probably_a_local_import.imp_name", 
+      "value_expression": "Subscript(value=Call(func=Attribute(value=Name(id='imp_name', ctx=Load()), attr='split', ctx=Load()), args=[Str(s=u'.'), Num(n=1)], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=0)), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.probably_a_local_import.base_path|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "base_path", 
+      "qualified_name": "FixAbsoluteImport.probably_a_local_import.base_path", 
+      "value_expression": "Call(func=Name(id='dirname', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='filename', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixAbsoluteImport.probably_a_local_import.base_path|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "base_path", 
+      "qualified_name": "FixAbsoluteImport.probably_a_local_import.base_path", 
+      "value_expression": "Call(func=Name(id='join', ctx=Load()), args=[Name(id='base_path', ctx=Load()), Name(id='imp_name', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

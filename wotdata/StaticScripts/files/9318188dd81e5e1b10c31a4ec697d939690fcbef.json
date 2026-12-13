@@ -1,0 +1,437 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "be13ba5da001f4d879dfb2aff98d756e2fdd767b", 
+  "attribute_accesses": [
+    {
+      "attribute": "errors", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "v.errors", 
+      "line_number": 7, 
+      "scope": "check"
+    }, 
+    {
+      "attribute": "multi", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.multi", 
+      "line_number": 13, 
+      "scope": "SyntaxErrorChecker.__init__"
+    }, 
+    {
+      "attribute": "errors", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.errors", 
+      "line_number": 14, 
+      "scope": "SyntaxErrorChecker.__init__"
+    }, 
+    {
+      "attribute": "errors", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.errors", 
+      "line_number": 17, 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "attribute": "errors", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.errors", 
+      "line_number": 17, 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "attribute": "multi", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.multi", 
+      "line_number": 18, 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "attribute": "filename", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.filename", 
+      "line_number": 19, 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "attribute": "lineno", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.lineno", 
+      "line_number": 19, 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "attribute": "filename", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.filename", 
+      "line_number": 21, 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "attribute": "lineno", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.lineno", 
+      "line_number": 21, 
+      "scope": "SyntaxErrorChecker.error"
+    }
+  ], 
+  "bytecode_size_bytes": 1283, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "check", 
+      "target_name": "SyntaxErrorChecker"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "check", 
+      "target_name": "walk"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "check", 
+      "value_expression": "Attribute(value=Name(id='v', ctx=Load()), attr='errors', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "SyntaxErrorChecker.__init__", 
+      "target": "self.multi", 
+      "value_expression": "Name(id='multi', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 14, 
+      "scope": "SyntaxErrorChecker.__init__", 
+      "target": "self.errors", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "SyntaxErrorChecker.error", 
+      "target": "self.errors", 
+      "value_expression": "BinOp(left=Attribute(value=Name(id='self', ctx=Load()), attr='errors', ctx=Load()), op=Add(), right=Num(n=1))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "SyntaxErrorChecker.error", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='multi', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "exception_expression": "Name(id='SyntaxError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 21, 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "SyntaxErrorChecker.error", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_msmlxs', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\9318188dd81e_syntax.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 664, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1283, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:22:18 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:22:18 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "syntax", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "SyntaxErrorChecker", 
+      "scope": "check"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "multi", 
+      "scope": "check"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "walk", 
+      "scope": "check"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "tree", 
+      "scope": "check"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "v", 
+      "scope": "check"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "v", 
+      "scope": "check"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "SyntaxErrorChecker.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "multi", 
+      "scope": "SyntaxErrorChecker.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "SyntaxErrorChecker.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "None", 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "node", 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "node", 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "msg", 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "SyntaxError", 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "msg", 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "node", 
+      "scope": "SyntaxErrorChecker.error"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "node", 
+      "scope": "SyntaxErrorChecker.error"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ast"
+        }, 
+        {
+          "alias": "", 
+          "name": "walk"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "syntax", 
+      "target_name": "compiler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a46a97beaac2fbbb7edf0ea2d74bb02760ab1ebb", 
+  "size_bytes": 664, 
+  "source_path": "scripts/common/Lib/compiler/syntax.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "tree", 
+        "multi"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "check|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 4, 
+      "name": "check", 
+      "qualified_name": "check", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "check.v|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "v", 
+      "qualified_name": "check.v", 
+      "value_expression": "Call(func=Name(id='SyntaxErrorChecker', ctx=Load()), args=[Name(id='multi', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SyntaxErrorChecker|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "SyntaxErrorChecker", 
+      "qualified_name": "SyntaxErrorChecker", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "multi"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SyntaxErrorChecker.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "__init__", 
+      "qualified_name": "SyntaxErrorChecker.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "msg"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SyntaxErrorChecker.error|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "error", 
+      "qualified_name": "SyntaxErrorChecker.error", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SyntaxErrorChecker.visitAssign|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "visitAssign", 
+      "qualified_name": "SyntaxErrorChecker.visitAssign", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,579 @@
+{
+  "analyzed_source_sha1": "0dbe9601e3543c0cdf902d19b83b7da9f511f128", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 20, 
+      "scope": "VehicleMenuModel.__init__"
+    }, 
+    {
+      "attribute": "_getMap", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getMap", 
+      "line_number": 23, 
+      "scope": "VehicleMenuModel.getMenuEntries"
+    }, 
+    {
+      "attribute": "_setMap", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setMap", 
+      "line_number": 26, 
+      "scope": "VehicleMenuModel.setMenuEntries"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 33, 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "attribute": "_addMapProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addMapProperty", 
+      "line_number": 34, 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "attribute": "onNavigate", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onNavigate", 
+      "line_number": 35, 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "attribute": "_addCommand", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addCommand", 
+      "line_number": 35, 
+      "scope": "VehicleMenuModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMenuModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMenuModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMenuModel.getMenuEntries", 
+      "target_name": "self._getMap"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMenuModel.setMenuEntries", 
+      "target_name": "self._setMap"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMenuModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMenuModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMenuModel._initialize", 
+      "target_name": "self._addMapProperty"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMenuModel._initialize", 
+      "target_name": "Map"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMenuModel._initialize", 
+      "target_name": "self._addCommand"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "VehicleMenuModel.getMenuEntries", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getMap', ctx=Load()), args=[Num(n=0)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "VehicleMenuModel.getMenuEntriesType", 
+      "value_expression": "Tuple(elts=[Name(id='int', ctx=Load()), Name(id='unicode', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 35, 
+      "scope": "VehicleMenuModel._initialize", 
+      "target": "self.onNavigate", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_addCommand', ctx=Load()), args=[Str(s='onNavigate')], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "vehicle_menu_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "super", 
+      "scope": "VehicleMenuModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "VehicleMenuModel", 
+      "scope": "VehicleMenuModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "VehicleMenuModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "properties", 
+      "scope": "VehicleMenuModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "commands", 
+      "scope": "VehicleMenuModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "VehicleMenuModel.getMenuEntries"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "VehicleMenuModel.setMenuEntries"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "value", 
+      "scope": "VehicleMenuModel.setMenuEntries"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "int", 
+      "scope": "VehicleMenuModel.getMenuEntriesType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "unicode", 
+      "scope": "VehicleMenuModel.getMenuEntriesType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "super", 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "VehicleMenuModel", 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "self", 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "self", 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "Map", 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "int", 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "unicode", 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "self", 
+      "scope": "VehicleMenuModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "self", 
+      "scope": "VehicleMenuModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Map"
+        }, 
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_menu_model", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "vehicle_menu_model.VehicleMenuModel", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0dbe9601e3543c0cdf902d19b83b7da9f511f128", 
+  "size_bytes": 1277, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/views/lobby/hangar/vehicle_menu_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "VehicleMenuModel", 
+      "qualified_name": "VehicleMenuModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__slots__", 
+      "qualified_name": "VehicleMenuModel.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='onNavigate')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.DISABLED|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "DISABLED", 
+      "qualified_name": "VehicleMenuModel.DISABLED", 
+      "value_expression": "Str(s='disabled')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.ENABLED|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "ENABLED", 
+      "qualified_name": "VehicleMenuModel.ENABLED", 
+      "value_expression": "Str(s='enabled')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.WARNING|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "WARNING", 
+      "qualified_name": "VehicleMenuModel.WARNING", 
+      "value_expression": "Str(s='warning')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.CRITICAL|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "CRITICAL", 
+      "qualified_name": "VehicleMenuModel.CRITICAL", 
+      "value_expression": "Str(s='critical')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.UNAVAILABLE|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "UNAVAILABLE", 
+      "qualified_name": "VehicleMenuModel.UNAVAILABLE", 
+      "value_expression": "Str(s='unavailable')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.PRO_BOOST_TOOLTIP_LOCKED|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "PRO_BOOST_TOOLTIP_LOCKED", 
+      "qualified_name": "VehicleMenuModel.PRO_BOOST_TOOLTIP_LOCKED", 
+      "value_expression": "Str(s='locked')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.PRO_BOOST_TOOLTIP_ACTIVE|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "PRO_BOOST_TOOLTIP_ACTIVE", 
+      "qualified_name": "VehicleMenuModel.PRO_BOOST_TOOLTIP_ACTIVE", 
+      "value_expression": "Str(s='active')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.PRO_BOOST_TOOLTIP_LOCKED_ACTIVE|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "PRO_BOOST_TOOLTIP_LOCKED_ACTIVE", 
+      "qualified_name": "VehicleMenuModel.PRO_BOOST_TOOLTIP_LOCKED_ACTIVE", 
+      "value_expression": "Str(s='lockedActive')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.PRO_BOOST_TOOLTIP_INCOMPATIBLE_VEHICLE|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "PRO_BOOST_TOOLTIP_INCOMPATIBLE_VEHICLE", 
+      "qualified_name": "VehicleMenuModel.PRO_BOOST_TOOLTIP_INCOMPATIBLE_VEHICLE", 
+      "value_expression": "Str(s='incompatibleVehicle')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.PRO_BOOST_TOOLTIP_INCOMPATIBLE_MODE|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "PRO_BOOST_TOOLTIP_INCOMPATIBLE_MODE", 
+      "qualified_name": "VehicleMenuModel.PRO_BOOST_TOOLTIP_INCOMPATIBLE_MODE", 
+      "value_expression": "Str(s='incompatibleMode')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.BATTLE_NEEDED|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "BATTLE_NEEDED", 
+      "qualified_name": "VehicleMenuModel.BATTLE_NEEDED", 
+      "value_expression": "Str(s='battleNeeded')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.CREW_MEMBERS_RETIRED|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "CREW_MEMBERS_RETIRED", 
+      "qualified_name": "VehicleMenuModel.CREW_MEMBERS_RETIRED", 
+      "value_expression": "Str(s='crewMembersRetired')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=1)", 
+        "Num(n=1)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "__init__", 
+      "qualified_name": "VehicleMenuModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.getMenuEntries|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "getMenuEntries", 
+      "qualified_name": "VehicleMenuModel.getMenuEntries", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.setMenuEntries|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "setMenuEntries", 
+      "qualified_name": "VehicleMenuModel.setMenuEntries", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel.getMenuEntriesType|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "getMenuEntriesType", 
+      "qualified_name": "VehicleMenuModel.getMenuEntriesType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMenuModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "_initialize", 
+      "qualified_name": "VehicleMenuModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

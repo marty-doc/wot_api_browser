@@ -1,0 +1,464 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "654c27746173aa94cfc072897275d53a63d20786", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BaseMessagesController.__init__", 
+      "line_number": 12, 
+      "scope": "AlertController.__init__"
+    }, 
+    {
+      "attribute": "__actualDisplayingAlerts", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__actualDisplayingAlerts", 
+      "line_number": 13, 
+      "scope": "AlertController.__init__"
+    }, 
+    {
+      "attribute": "onAllAlertsClosed", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onAllAlertsClosed", 
+      "line_number": 14, 
+      "scope": "AlertController.__init__"
+    }, 
+    {
+      "attribute": "Event", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Event.Event", 
+      "line_number": 14, 
+      "scope": "AlertController.__init__"
+    }, 
+    {
+      "attribute": "__actualDisplayingAlerts", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__actualDisplayingAlerts", 
+      "line_number": 18, 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "attribute": "showDialog", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "DialogsInterface.showDialog", 
+      "line_number": 19, 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "attribute": "__actualDisplayingAlerts", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__actualDisplayingAlerts", 
+      "line_number": 20, 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "attribute": "__actualDisplayingAlerts", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__actualDisplayingAlerts", 
+      "line_number": 21, 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "attribute": "onAllAlertsClosed", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onAllAlertsClosed", 
+      "line_number": 22, 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "attribute": "__actualDisplayingAlerts", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__actualDisplayingAlerts", 
+      "line_number": 25, 
+      "scope": "AlertController.isAlertShowing"
+    }
+  ], 
+  "bytecode_size_bytes": 1514, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AlertController.__init__", 
+      "target_name": "BaseMessagesController.__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AlertController.__init__", 
+      "target_name": "Event.Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AlertController.showAlertMessage", 
+      "target_name": "DialogsInterface.showDialog"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AlertController.showAlertMessage", 
+      "target_name": "SystemMessageMeta"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AlertController.showAlertMessage", 
+      "target_name": "self.onAllAlertsClosed"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "AlertController.__init__", 
+      "target": "self.__actualDisplayingAlerts", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 14, 
+      "scope": "AlertController.__init__", 
+      "target": "self.onAllAlertsClosed", 
+      "value_expression": "Call(func=Attribute(value=Name(id='Event', ctx=Load()), attr='Event', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 18, 
+      "operator": "Add", 
+      "scope": "AlertController.showAlertMessage", 
+      "target": "self.__actualDisplayingAlerts", 
+      "value_expression": "Num(n=1)"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 19, 
+      "scope": "AlertController.showAlertMessage", 
+      "value_expression": "Call(func=Attribute(value=Name(id='DialogsInterface', ctx=Load()), attr='showDialog', ctx=Load()), args=[Call(func=Name(id='SystemMessageMeta', ctx=Load()), args=[Name(id='notification', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 20, 
+      "operator": "Sub", 
+      "scope": "AlertController.showAlertMessage", 
+      "target": "self.__actualDisplayingAlerts", 
+      "value_expression": "Num(n=1)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "AlertController.showAlertMessage", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='__actualDisplayingAlerts', ctx=Load()), ops=[Eq()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "AlertController.isAlertShowing", 
+      "value_expression": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='__actualDisplayingAlerts', ctx=Load()), ops=[Gt()], comparators=[Num(n=0)])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_k5uh9q', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\190c1b067333_AlertController.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 974, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1514, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:46:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:46:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "AlertController", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "BaseMessagesController", 
+      "scope": "AlertController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "AlertController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "model", 
+      "scope": "AlertController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "AlertController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "AlertController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "Event", 
+      "scope": "AlertController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "DialogsInterface", 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "SystemMessageMeta", 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "notification", 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "AlertController.showAlertMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "AlertController.isAlertShowing"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AlertController", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AlertController", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "adisp_process"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AlertController", 
+      "target_name": "adisp"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DialogsInterface"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AlertController", 
+      "target_name": "gui"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SystemMessageMeta"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AlertController", 
+      "target_name": "gui.Scaleform.daapi.view.dialogs.SystemMessageMeta"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseMessagesController"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AlertController", 
+      "target_name": "notification.BaseMessagesController"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "AlertController.AlertController", 
+      "target_name": "BaseMessagesController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c0fe5d1ec900e572944dee23cdb1f804727785d2", 
+  "size_bytes": 974, 
+  "source_path": "scripts/client/notification/AlertController.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseMessagesController', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseMessagesController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AlertController|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "AlertController", 
+      "qualified_name": "AlertController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AlertController.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "__init__", 
+      "qualified_name": "AlertController.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "notification"
+      ], 
+      "decorators": [
+        "Name(id='adisp_process', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AlertController.showAlertMessage|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "showAlertMessage", 
+      "qualified_name": "AlertController.showAlertMessage", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AlertController.isAlertShowing|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "isAlertShowing", 
+      "qualified_name": "AlertController.isAlertShowing", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

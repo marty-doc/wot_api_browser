@@ -1,0 +1,315 @@
+{
+  "analyzed_source_sha1": "a864f7202a3904cbb04bb586c7822000d1edb30a", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 7, 
+      "scope": "fun_battle_info"
+    }, 
+    {
+      "attribute": "transaction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getViewModel().transaction", 
+      "line_number": 19, 
+      "scope": "FunBattleInfoSubPresenter.packBattleResults"
+    }, 
+    {
+      "attribute": "getViewModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getViewModel", 
+      "line_number": 19, 
+      "scope": "FunBattleInfoSubPresenter.packBattleResults"
+    }, 
+    {
+      "attribute": "packModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._PACKER_CLS.packModel", 
+      "line_number": 20, 
+      "scope": "FunBattleInfoSubPresenter.packBattleResults"
+    }, 
+    {
+      "attribute": "_PACKER_CLS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._PACKER_CLS", 
+      "line_number": 20, 
+      "scope": "FunBattleInfoSubPresenter.packBattleResults"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunBattleInfoSubPresenter.packBattleResults", 
+      "target_name": "self.getViewModel().transaction"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunBattleInfoSubPresenter.packBattleResults", 
+      "target_name": "self.getViewModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FunBattleInfoSubPresenter.packBattleResults", 
+      "target_name": "self._PACKER_CLS.packModel"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "fun_battle_info", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "FunBattleInfoSubPresenter.getViewModelType", 
+      "value_expression": "Name(id='FunRandomBattleInfoModel', ctx=Load())"
+    }, 
+    {
+      "context_expressions": [
+        "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getViewModel', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='transaction', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "kind": "WITH", 
+      "line": 19, 
+      "scope": "FunBattleInfoSubPresenter.packBattleResults"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fun_battle_info", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "typing", 
+      "scope": "fun_battle_info"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "FunRandomBattleInfo", 
+      "scope": "FunBattleInfoSubPresenter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "FunRandomBattleInfoModel", 
+      "scope": "FunBattleInfoSubPresenter.getViewModelType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "FunBattleInfoSubPresenter.packBattleResults"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "FunBattleInfoSubPresenter.packBattleResults"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "model", 
+      "scope": "FunBattleInfoSubPresenter.packBattleResults"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "battleResults", 
+      "scope": "FunBattleInfoSubPresenter.packBattleResults"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_battle_info", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_battle_info", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FunRandomBattleInfo"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_battle_info", 
+      "target_name": "fun_random.gui.battle_results.packers.fun_packers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FunRandomBattleInfoModel"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_battle_info", 
+      "target_name": "fun_random.gui.impl.gen.view_models.views.lobby.feature.battle_results.fun_random_battle_info_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleResultsSubPresenter"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_battle_info", 
+      "target_name": "gui.battle_results.presenters.battle_results_sub_presenter"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_battle_info", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleResults"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_battle_info", 
+      "target_name": "gui.battle_results.stats_ctrl"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "fun_battle_info.FunBattleInfoSubPresenter", 
+      "target_name": "BattleResultsSubPresenter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a864f7202a3904cbb04bb586c7822000d1edb30a", 
+  "size_bytes": 981, 
+  "source_path": "scripts/client/fun_random/gui/battle_results/sub_presenters/fun_battle_info.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BattleResultsSubPresenter', ctx=Load())"
+      ], 
+      "bases": [
+        "BattleResultsSubPresenter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunBattleInfoSubPresenter|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "FunBattleInfoSubPresenter", 
+      "qualified_name": "FunBattleInfoSubPresenter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunBattleInfoSubPresenter._PACKER_CLS|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "_PACKER_CLS", 
+      "qualified_name": "FunBattleInfoSubPresenter._PACKER_CLS", 
+      "value_expression": "Name(id='FunRandomBattleInfo', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunBattleInfoSubPresenter.getViewModelType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "getViewModelType", 
+      "qualified_name": "FunBattleInfoSubPresenter.getViewModelType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "battleResults"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunBattleInfoSubPresenter.packBattleResults|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "packBattleResults", 
+      "qualified_name": "FunBattleInfoSubPresenter.packBattleResults", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

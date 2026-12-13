@@ -1,0 +1,451 @@
+{
+  "analyzed_source_sha1": "78105d99b3d80593d7af2427eb4f8c2027e1c4cb", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 5, 
+      "scope": "EventConfig"
+    }, 
+    {
+      "attribute": "_config", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 11, 
+      "scope": "EventConfig.__init__"
+    }, 
+    {
+      "attribute": "_config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 14, 
+      "scope": "EventConfig.getEvents"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config.get", 
+      "line_number": 17, 
+      "scope": "EventConfig.getEventById"
+    }, 
+    {
+      "attribute": "_config", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._config", 
+      "line_number": 17, 
+      "scope": "EventConfig.getEventById"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getEventById().get", 
+      "line_number": 20, 
+      "scope": "EventConfig.getEventType"
+    }, 
+    {
+      "attribute": "getEventById", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getEventById", 
+      "line_number": 20, 
+      "scope": "EventConfig.getEventType"
+    }, 
+    {
+      "attribute": "EVENT_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pc.EVENT_TYPE", 
+      "line_number": 20, 
+      "scope": "EventConfig.getEventType"
+    }, 
+    {
+      "attribute": "BASIC", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "eventTypes.BASIC", 
+      "line_number": 20, 
+      "scope": "EventConfig.getEventType"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getEventById().get", 
+      "line_number": 23, 
+      "scope": "EventConfig.getEventRewardID"
+    }, 
+    {
+      "attribute": "getEventById", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getEventById", 
+      "line_number": 23, 
+      "scope": "EventConfig.getEventRewardID"
+    }, 
+    {
+      "attribute": "EVENT_REWARD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pc.EVENT_REWARD", 
+      "line_number": 23, 
+      "scope": "EventConfig.getEventRewardID"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventConfig.getEventById", 
+      "target_name": "self._config.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventConfig.getEventType", 
+      "target_name": "self.getEventById().get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventConfig.getEventType", 
+      "target_name": "self.getEventById"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventConfig.getEventRewardID", 
+      "target_name": "self.getEventById().get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventConfig.getEventRewardID", 
+      "target_name": "self.getEventById"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "EventConfig", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "EventConfig.__init__", 
+      "target": "self._config", 
+      "value_expression": "Name(id='config', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "EventConfig.getEvents", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_config', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "EventConfig.getEventById", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_config', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='eventID', ctx=Load()), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "EventConfig.getEventType", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getEventById', ctx=Load()), args=[Name(id='eventID', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='get', ctx=Load()), args=[Attribute(value=Name(id='pc', ctx=Load()), attr='EVENT_TYPE', ctx=Load()), Attribute(value=Name(id='eventTypes', ctx=Load()), attr='BASIC', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "EventConfig.getEventRewardID", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getEventById', ctx=Load()), args=[Name(id='eventID', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='get', ctx=Load()), args=[Attribute(value=Name(id='pc', ctx=Load()), attr='EVENT_REWARD', ctx=Load()), Num(n=0)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "EventConfig", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "typing", 
+      "scope": "EventConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "EventConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "config", 
+      "scope": "EventConfig.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "EventConfig.getEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "EventConfig.getEventById"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "eventID", 
+      "scope": "EventConfig.getEventById"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "EventConfig.getEventType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "eventID", 
+      "scope": "EventConfig.getEventType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "pc", 
+      "scope": "EventConfig.getEventType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "eventTypes", 
+      "scope": "EventConfig.getEventType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "EventConfig.getEventRewardID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "eventID", 
+      "scope": "EventConfig.getEventRewardID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "pc", 
+      "scope": "EventConfig.getEventRewardID"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "EventConfig", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "EventConfig", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "pc", 
+          "name": "PetEventsConsts"
+        }, 
+        {
+          "alias": "eventTypes", 
+          "name": "PetEventTypeConsts"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "EventConfig", 
+      "target_name": "pet_system_common.pet_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Dict"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "EventConfig", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "EventConfig.EventConfig", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "78105d99b3d80593d7af2427eb4f8c2027e1c4cb", 
+  "size_bytes": 750, 
+  "source_path": "scripts/common/pet_system_common/EventConfig.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventConfig|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "EventConfig", 
+      "qualified_name": "EventConfig", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "config"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventConfig.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "EventConfig.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventConfig.getEvents|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "getEvents", 
+      "qualified_name": "EventConfig.getEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "eventID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventConfig.getEventById|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getEventById", 
+      "qualified_name": "EventConfig.getEventById", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "eventID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventConfig.getEventType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "getEventType", 
+      "qualified_name": "EventConfig.getEventType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "eventID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventConfig.getEventRewardID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "getEventRewardID", 
+      "qualified_name": "EventConfig.getEventRewardID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

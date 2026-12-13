@@ -1,0 +1,395 @@
+{
+  "analyzed_source_sha1": "7b4b5dc5bcd6cb5feb392335e64b7d6940004f96", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 9, 
+      "scope": "vehicles_watcher"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 13, 
+      "scope": "GrinchVehiclesWatcher"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 14, 
+      "scope": "GrinchVehiclesWatcher"
+    }, 
+    {
+      "attribute": "values", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.itemsCache.items.getVehicles().values", 
+      "line_number": 17, 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "getVehicles", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.itemsCache.items.getVehicles", 
+      "line_number": 17, 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.itemsCache.items", 
+      "line_number": 17, 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "itemsCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.itemsCache", 
+      "line_number": 17, 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "INVENTORY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "REQ_CRITERIA.INVENTORY", 
+      "line_number": 17, 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "EVENT_BATTLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "REQ_CRITERIA.VEHICLE.EVENT_BATTLE", 
+      "line_number": 17, 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "VEHICLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "REQ_CRITERIA.VEHICLE", 
+      "line_number": 17, 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchVehiclesWatcher", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchVehiclesWatcher", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchVehiclesWatcher._getUnsuitableVehicles", 
+      "target_name": "self.itemsCache.items.getVehicles().values"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchVehiclesWatcher._getUnsuitableVehicles", 
+      "target_name": "self.itemsCache.items.getVehicles"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchVehiclesWatcher._getUnsuitableVehicles", 
+      "target_name": "list"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "vehicles_watcher", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles", 
+      "value_expression": "Call(func=Name(id='list', ctx=Load()), args=[Name(id='vehs', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "vehicles_watcher", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "typing", 
+      "scope": "vehicles_watcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "dependency", 
+      "scope": "GrinchVehiclesWatcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "IItemsCache", 
+      "scope": "GrinchVehiclesWatcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "dependency", 
+      "scope": "GrinchVehiclesWatcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ILobbyContext", 
+      "scope": "GrinchVehiclesWatcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "REQ_CRITERIA", 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "REQ_CRITERIA", 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "list", 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "vehs", 
+      "scope": "GrinchVehiclesWatcher._getUnsuitableVehicles"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseVehiclesWatcher"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "gui.prb_control.entities.base.pre_queue.vehicles_watcher"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "REQ_CRITERIA"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "gui.shared.utils.requesters.ItemsRequester"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ILobbyContext"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "skeletons.gui.lobby_context"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IItemsCache"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "skeletons.gui.shared"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "Vehicle"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "vehicles_watcher.GrinchVehiclesWatcher", 
+      "target_name": "BaseVehiclesWatcher"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7b4b5dc5bcd6cb5feb392335e64b7d6940004f96", 
+  "size_bytes": 862, 
+  "source_path": "scripts/client/grinch/gui/prb_control/entities/squad/vehicles_watcher.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseVehiclesWatcher', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseVehiclesWatcher"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchVehiclesWatcher|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "GrinchVehiclesWatcher", 
+      "qualified_name": "GrinchVehiclesWatcher", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchVehiclesWatcher.itemsCache|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "itemsCache", 
+      "qualified_name": "GrinchVehiclesWatcher.itemsCache", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IItemsCache', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchVehiclesWatcher.lobbyContext|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "lobbyContext", 
+      "qualified_name": "GrinchVehiclesWatcher.lobbyContext", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='ILobbyContext', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "onClear"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchVehiclesWatcher._getUnsuitableVehicles|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "_getUnsuitableVehicles", 
+      "qualified_name": "GrinchVehiclesWatcher._getUnsuitableVehicles", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchVehiclesWatcher._getUnsuitableVehicles.vehs|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "vehs", 
+      "qualified_name": "GrinchVehiclesWatcher._getUnsuitableVehicles.vehs", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='itemsCache', ctx=Load()), attr='items', ctx=Load()), attr='getVehicles', ctx=Load()), args=[BinOp(left=Attribute(value=Name(id='REQ_CRITERIA', ctx=Load()), attr='INVENTORY', ctx=Load()), op=BitOr(), right=UnaryOp(op=Invert(), operand=Attribute(value=Attribute(value=Name(id='REQ_CRITERIA', ctx=Load()), attr='VEHICLE', ctx=Load()), attr='EVENT_BATTLE', ctx=Load())))], keywords=[], starargs=None, kwargs=None), attr='values', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

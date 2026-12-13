@@ -1,0 +1,140 @@
+{
+  "analyzed_source_sha1": "87c158599874432a8cc6e29467b3938a79f7a83d", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "__init__", 
+      "target_name": "SpecBoostModeMechanicParams"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "__init__", 
+      "target_name": "SpecBoostModeMechanicState"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "SpecBoostModeMechanicParams", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "None", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "SpecBoostModeMechanicState", 
+      "scope": "__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ISpecBoostModeMechanicParams"
+        }, 
+        {
+          "alias": "", 
+          "name": "ISpecBoostModeMechanicState"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "vehicles.mechanics.generic_mechanics.spec_boost_mode.mechanic_interfaces"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SpecBoostModeMechanicParams"
+        }, 
+        {
+          "alias": "", 
+          "name": "SpecBoostModeMechanicState"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "vehicles.mechanics.generic_mechanics.spec_boost_mode.mechanic_models"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "87c158599874432a8cc6e29467b3938a79f7a83d", 
+  "size_bytes": 768, 
+  "source_path": "scripts/client/vehicles/mechanics/generic_mechanics/spec_boost_mode/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='ISpecBoostModeMechanicParams'), Str(s='ISpecBoostModeMechanicState'), Str(s='SpecBoostModeMechanicParams'), Str(s='SpecBoostModeMechanicState'), Str(s='DEFAULT_SPEC_BOOST_MODE_PARAMS'), Str(s='DEFAULT_SPEC_BOOST_MODE_STATE')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DEFAULT_SPEC_BOOST_MODE_PARAMS|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "DEFAULT_SPEC_BOOST_MODE_PARAMS", 
+      "qualified_name": "DEFAULT_SPEC_BOOST_MODE_PARAMS", 
+      "value_expression": "Call(func=Name(id='SpecBoostModeMechanicParams', ctx=Load()), args=[Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DEFAULT_SPEC_BOOST_MODE_STATE|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "DEFAULT_SPEC_BOOST_MODE_STATE", 
+      "qualified_name": "DEFAULT_SPEC_BOOST_MODE_STATE", 
+      "value_expression": "Call(func=Name(id='SpecBoostModeMechanicState', ctx=Load()), args=[Num(n=0), Num(n=0.0), Num(n=-1.0)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

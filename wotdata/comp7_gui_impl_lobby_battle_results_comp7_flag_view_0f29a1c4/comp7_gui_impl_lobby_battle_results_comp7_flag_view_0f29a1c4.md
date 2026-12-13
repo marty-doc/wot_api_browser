@@ -1,0 +1,440 @@
+# comp7.gui.impl.lobby.battle_results.comp7_flag_view runtime API
+
+- Module: comp7.gui.impl.lobby.battle_results.comp7_flag_view
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:38:57Z
+- Symbols: 27
+- Resources: 0
+
+## Runtime symbols
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 15, 
+  "attribute_names": [
+    "Comp7FlagView", 
+    "Comp7FlagViewModel", 
+    "Comp7FlagWindow", 
+    "FlagView", 
+    "R", 
+    "WindowFlags", 
+    "WindowImpl", 
+    "_TEXTURE_PATH", 
+    "absolute_import"
+  ]
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagView
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 11, 
+  "attribute_names": [
+    "_VIEW_MODEL", 
+    "_VIEW_SETTINGS_LAYOUT_ID", 
+    "_abc_cache", 
+    "_abc_negative_cache", 
+    "_abc_negative_cache_version", 
+    "_abc_registry", 
+    "_getLsmStateClass", 
+    "viewModel"
+  ], 
+  "bases": [
+    "gui.impl.lobby.battle_results.flag_view.FlagView"
+  ]
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagView._getLsmStateClass
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagView"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagView.viewModel
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagView"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "_initialize", 
+    "getIsLeave", 
+    "setIsLeave"
+  ], 
+  "bases": [
+    "gui.impl.gen.view_models.views.lobby.battle_results.flag.flag_view_model.FlagViewModel"
+  ]
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel.getIsLeave
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel.setIsLeave
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagWindow
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 4, 
+  "attribute_names": [], 
+  "bases": [
+    "gui.impl.pub.window_impl.WindowImpl"
+  ]
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 16, 
+  "attribute_names": [
+    "_VIEW_MODEL", 
+    "_VIEW_SETTINGS_LAYOUT_ID", 
+    "_abc_cache", 
+    "_abc_negative_cache", 
+    "_abc_negative_cache_version", 
+    "_abc_registry", 
+    "_finalize", 
+    "_getLsmStateClass", 
+    "_onLoading", 
+    "getRouterModel", 
+    "viewModel"
+  ], 
+  "bases": [
+    "gui.impl.pub.view_impl.ViewImpl", 
+    "gui.lobby_state_machine.routable_view.IRoutableView"
+  ]
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView._finalize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView._getLsmStateClass
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView._onLoading
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView.getRouterModel
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView.viewModel
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowFlags
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 22, 
+  "attribute_names": [
+    "APP_MODAL", 
+    "CONTEXT_MENU", 
+    "DIALOG", 
+    "DROP_DOWN", 
+    "GLOBAL_WINDOW", 
+    "MAIN_WINDOW", 
+    "POP_OVER", 
+    "SERVICE_WINDOW", 
+    "SURFACE", 
+    "TOOLTIP", 
+    "UNDEFINED", 
+    "WAITING", 
+    "WINDOW", 
+    "WINDOW_FULLSCREEN", 
+    "WINDOW_MAXIMIZED", 
+    "WINDOW_MINIMIZED", 
+    "WINDOW_MODAL", 
+    "WINDOW_MODALITY_MASK", 
+    "WINDOW_STATE_MASK", 
+    "WINDOW_TYPE_MASK"
+  ], 
+  "bases": [
+    "shared_utils.CONST_CONTAINER"
+  ]
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 14, 
+  "attribute_names": [
+    "_onClosed", 
+    "_onDecoratorReady", 
+    "_onDecoratorReleased", 
+    "_onMinimize", 
+    "area", 
+    "cascade", 
+    "center", 
+    "gui", 
+    "move", 
+    "windowModel"
+  ], 
+  "bases": [
+    "frameworks.wulf.windows_system.window.Window"
+  ]
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl._onClosed
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl._onDecoratorReady
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl._onDecoratorReleased
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl._onMinimize
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl.area
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl.cascade
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl.center
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl.move
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl.windowModel
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl"
+}
+
+### comp7.gui.impl.lobby.battle_results.comp7_flag_view._TEXTURE_PATH
+
+- Kind: constant
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "value_type": "__builtin__.str"
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel._initialize (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel.getIsLeave (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel.setIsLeave (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagViewModel — INHERITS → gui.impl.gen.view_models.views.lobby.battle_results.flag.flag_view_model.FlagViewModel (Runtime class __bases__)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagView — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagView._getLsmStateClass (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagView — DECLARES_PROPERTY → comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagView.viewModel (Runtime property descriptor)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagView — INHERITS → gui.impl.lobby.battle_results.flag_view.FlagView (Runtime class __bases__)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.Comp7FlagWindow — INHERITS → gui.impl.pub.window_impl.WindowImpl (Runtime class __bases__)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView._finalize (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView._getLsmStateClass (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView._onLoading (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView.getRouterModel (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView — DECLARES_PROPERTY → comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView.viewModel (Runtime property descriptor)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView — INHERITS → gui.impl.pub.view_impl.ViewImpl (Runtime class __bases__)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.FlagView — INHERITS → gui.lobby_state_machine.routable_view.IRoutableView (Runtime class __bases__)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowFlags — INHERITS → shared_utils.CONST_CONTAINER (Runtime class __bases__)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl._onClosed (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl._onDecoratorReady (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl._onDecoratorReleased (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl._onMinimize (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl.cascade (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl.center (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl — DECLARES_METHOD → comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl.move (Runtime class dictionary)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl — DECLARES_PROPERTY → comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl.area (Runtime property descriptor)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl — DECLARES_PROPERTY → comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl.windowModel (Runtime property descriptor)
+- comp7.gui.impl.lobby.battle_results.comp7_flag_view.WindowImpl — INHERITS → frameworks.wulf.windows_system.window.Window (Runtime class __bases__)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:38:57Z | runtime_introspection | Read-only REPL inventory: 27 symbols and 26 relationships.

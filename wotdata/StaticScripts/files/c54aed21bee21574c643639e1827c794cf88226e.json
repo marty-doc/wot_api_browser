@@ -1,0 +1,148 @@
+{
+  "analyzed_source_sha1": "4eec4637d761e53838aaf274b131c743f4386480", 
+  "attribute_accesses": [
+    {
+      "attribute": "_getLastWinStatus", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._getLastWinStatus", 
+      "line_number": 8, 
+      "scope": "FunRandomBattleResultsEnv._getLastWinStatus"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomBattleResultsEnv._getLastWinStatus", 
+      "target_name": "super()._getLastWinStatus"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomBattleResultsEnv._getLastWinStatus", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ambients", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "FunRandomBattleResultsEnv._getLastWinStatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "FunRandomBattleResultsEnv", 
+      "scope": "FunRandomBattleResultsEnv._getLastWinStatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "FunRandomBattleResultsEnv._getLastWinStatus"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ambients", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleResultsEnv"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ambients", 
+      "target_name": "gui.sounds.ambients"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "ambients.FunRandomBattleResultsEnv", 
+      "target_name": "BattleResultsEnv"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4eec4637d761e53838aaf274b131c743f4386480", 
+  "size_bytes": 333, 
+  "source_path": "scripts/client/fun_random/gui/sounds/ambients.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BattleResultsEnv', ctx=Load())"
+      ], 
+      "bases": [
+        "BattleResultsEnv"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomBattleResultsEnv|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FunRandomBattleResultsEnv", 
+      "qualified_name": "FunRandomBattleResultsEnv", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomBattleResultsEnv._getLastWinStatus|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "_getLastWinStatus", 
+      "qualified_name": "FunRandomBattleResultsEnv._getLastWinStatus", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomBattleResultsEnv._getLastWinStatus._|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_", 
+      "qualified_name": "FunRandomBattleResultsEnv._getLastWinStatus._", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='FunRandomBattleResultsEnv', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_getLastWinStatus', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

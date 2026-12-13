@@ -1,0 +1,843 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "65065fcecabbb85e07a1775cc63b05f0ec0c949b", 
+  "attribute_accesses": [
+    {
+      "attribute": "__name__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "f.__name__", 
+      "line_number": 24, 
+      "scope": "_impl"
+    }
+  ], 
+  "bytecode_size_bytes": 4407, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "_impl", 
+      "target_name": "getattr"
+    }
+  ], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 4, 
+      "scope": "DebugManager"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 6, 
+      "scope": "DebugManager", 
+      "target": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "DebugManager", 
+      "test": "Name(id='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "_impl", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='DebugManagerImpl', ctx=Load()), Attribute(value=Name(id='f', ctx=Load()), attr='__name__', ctx=Load()), Name(id='f', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "isGroupEnabled", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_xiqm6e', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\4e829431a6ea_DebugManager.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 2396, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 4407, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:11:15 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:11:16 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "DebugManager", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "ImportError", 
+      "scope": "DebugManager"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "None", 
+      "scope": "DebugManager"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "TYPE_CHECKING", 
+      "scope": "DebugManager"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "BLUE", 
+      "scope": "COLORS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "getattr", 
+      "scope": "_impl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "DebugManagerImpl", 
+      "scope": "_impl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "f", 
+      "scope": "_impl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "f", 
+      "scope": "_impl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "False", 
+      "scope": "isGroupEnabled"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DebugManager", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TYPE_CHECKING"
+        }, 
+        {
+          "alias": "", 
+          "name": "Iterable"
+        }, 
+        {
+          "alias": "", 
+          "name": "Dict"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DebugManager", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DebugManager", 
+      "target_name": "DebugManagerImpl"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Vector2"
+        }, 
+        {
+          "alias": "", 
+          "name": "Vector3"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DebugManager", 
+      "target_name": "Math"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "DebugManager.COLORS", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1fbd49f95a5479ab6a3dfaec59355f07a3987aef", 
+  "size_bytes": 2396, 
+  "source_path": "scripts/common/DebugManager.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DebugManagerImpl|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "DebugManagerImpl", 
+      "qualified_name": "DebugManagerImpl", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLORS|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "COLORS", 
+      "qualified_name": "COLORS", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLORS.GREEN|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "GREEN", 
+      "qualified_name": "COLORS.GREEN", 
+      "value_expression": "Num(n=1996554018)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLORS.DARK_GREEN|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "DARK_GREEN", 
+      "qualified_name": "COLORS.DARK_GREEN", 
+      "value_expression": "Num(n=2147516501L)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLORS.DARK_BLUE|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "DARK_BLUE", 
+      "qualified_name": "COLORS.DARK_BLUE", 
+      "value_expression": "Num(n=4278190335L)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLORS.WHITE|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "WHITE", 
+      "qualified_name": "COLORS.WHITE", 
+      "value_expression": "Num(n=4294967295L)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLORS.BLUE|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "BLUE", 
+      "qualified_name": "COLORS.BLUE", 
+      "value_expression": "Num(n=3137404927L)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLORS.RED|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "RED", 
+      "qualified_name": "COLORS.RED", 
+      "value_expression": "Num(n=4289864226L)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLORS.ZERO|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "ZERO", 
+      "qualified_name": "COLORS.ZERO", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COLORS.DEFAULT|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "DEFAULT", 
+      "qualified_name": "COLORS.DEFAULT", 
+      "value_expression": "Name(id='BLUE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "f"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_impl|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "_impl", 
+      "qualified_name": "_impl", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerObject|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "registerObject", 
+      "qualified_name": "registerObject", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "clearObject|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "clearObject", 
+      "qualified_name": "clearObject", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isGroupEnabled|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 37, 
+      "name": "isGroupEnabled", 
+      "qualified_name": "isGroupEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "isEnabled"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "setGroupEnabled|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 42, 
+      "name": "setGroupEnabled", 
+      "qualified_name": "setGroupEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "removeObject|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 47, 
+      "name": "removeObject", 
+      "qualified_name": "removeObject", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "removeGroup|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 52, 
+      "name": "removeGroup", 
+      "qualified_name": "removeGroup", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "value"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showMessage|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 57, 
+      "name": "showMessage", 
+      "qualified_name": "showMessage", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "info", 
+        "position", 
+        "entityID"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Tuple(elts=[Num(n=0), Num(n=1), Num(n=0)], ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showText3D|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 62, 
+      "name": "showText3D", 
+      "qualified_name": "showText3D", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "text", 
+        "position", 
+        "isPixels", 
+        "color"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showText2D|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 67, 
+      "name": "showText2D", 
+      "qualified_name": "showText2D", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "positions", 
+        "isPixels", 
+        "color"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showPoint2D|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 72, 
+      "name": "showPoint2D", 
+      "qualified_name": "showPoint2D", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "positions", 
+        "isLabel", 
+        "isPixels", 
+        "color"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Name(id='False', ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showLine2D|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 77, 
+      "name": "showLine2D", 
+      "qualified_name": "showLine2D", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "center", 
+        "radius", 
+        "isPixels", 
+        "color"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showCircle2D|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 82, 
+      "name": "showCircle2D", 
+      "qualified_name": "showCircle2D", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "start", 
+        "end", 
+        "isPixels", 
+        "color"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showRectangle2D|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 87, 
+      "name": "showRectangle2D", 
+      "qualified_name": "showRectangle2D", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "positions", 
+        "entityID", 
+        "isArrow", 
+        "color"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='False', ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showLine3D|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 92, 
+      "name": "showLine3D", 
+      "qualified_name": "showLine3D", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "positions", 
+        "entityID", 
+        "color"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showPoint3D|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 97, 
+      "name": "showPoint3D", 
+      "qualified_name": "showPoint3D", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "center", 
+        "direction", 
+        "size", 
+        "entityID", 
+        "color"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Tuple(elts=[Num(n=0), Num(n=0), Num(n=1)], ctx=Load())", 
+        "Tuple(elts=[Num(n=1), Num(n=1), Num(n=1)], ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showBox3D|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 102, 
+      "name": "showBox3D", 
+      "qualified_name": "showBox3D", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "center", 
+        "radius", 
+        "entityID", 
+        "normal", 
+        "color", 
+        "segments"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Tuple(elts=[Num(n=0), Num(n=1), Num(n=0)], ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())", 
+        "Num(n=36)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showCircle3D|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 107, 
+      "name": "showCircle3D", 
+      "qualified_name": "showCircle3D", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "center", 
+        "radius", 
+        "entityID", 
+        "color"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showSphere|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 112, 
+      "name": "showSphere", 
+      "qualified_name": "showSphere", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "groupID", 
+        "name", 
+        "start", 
+        "end", 
+        "radius", 
+        "entityID", 
+        "color"
+      ], 
+      "decorators": [
+        "Name(id='_impl', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Attribute(value=Name(id='COLORS', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showCylinder|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 117, 
+      "name": "showCylinder", 
+      "qualified_name": "showCylinder", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

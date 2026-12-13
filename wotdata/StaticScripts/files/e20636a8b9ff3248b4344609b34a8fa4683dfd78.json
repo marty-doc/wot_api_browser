@@ -1,0 +1,248 @@
+{
+  "analyzed_source_sha1": "d29271bafd9dcb3bc509c534f7c96249e8a6a083", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 8, 
+      "scope": "SpaIdWebApiMixin"
+    }, 
+    {
+      "attribute": "connectionMgr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.connectionMgr", 
+      "line_number": 12, 
+      "scope": "SpaIdWebApiMixin.spaId"
+    }, 
+    {
+      "attribute": "databaseID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.connectionMgr.databaseID", 
+      "line_number": 13, 
+      "scope": "SpaIdWebApiMixin.spaId"
+    }, 
+    {
+      "attribute": "connectionMgr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.connectionMgr", 
+      "line_number": 13, 
+      "scope": "SpaIdWebApiMixin.spaId"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SpaIdWebApiMixin", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SpaIdWebApiMixin.spaId", 
+      "target_name": "str"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "SpaIdWebApiMixin.spaId", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='connectionMgr', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 13, 
+      "scope": "SpaIdWebApiMixin.spaId", 
+      "value_expression": "Dict(keys=[Str(s='spa_id')], values=[Call(func=Name(id='str', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='connectionMgr', ctx=Load()), attr='databaseID', ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 15, 
+      "scope": "SpaIdWebApiMixin.spaId", 
+      "value_expression": "Dict(keys=[Str(s='error')], values=[Str(s='Unable to obtain spa id')])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "SpaIdWebApiMixin.spaId", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "spa_id", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "dependency", 
+      "scope": "SpaIdWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "IConnectionManager", 
+      "scope": "SpaIdWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "SpaIdWebApiMixin.spaId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "SpaIdWebApiMixin.spaId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "str", 
+      "scope": "SpaIdWebApiMixin.spaId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "SpaIdWebApiMixin.spaId"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "spa_id", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "spa_id", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IConnectionManager"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "spa_id", 
+      "target_name": "skeletons.connection_mgr"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "w2c"
+        }, 
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "spa_id", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "spa_id.SpaIdWebApiMixin", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d29271bafd9dcb3bc509c534f7c96249e8a6a083", 
+  "size_bytes": 604, 
+  "source_path": "scripts/client/web/web_client_api/request/spa_id.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SpaIdWebApiMixin|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "SpaIdWebApiMixin", 
+      "qualified_name": "SpaIdWebApiMixin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SpaIdWebApiMixin.connectionMgr|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "connectionMgr", 
+      "qualified_name": "SpaIdWebApiMixin.connectionMgr", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IConnectionManager', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='W2CSchema', ctx=Load()), Str(s='spa_id')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SpaIdWebApiMixin.spaId|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "spaId", 
+      "qualified_name": "SpaIdWebApiMixin.spaId", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

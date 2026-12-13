@@ -1,0 +1,566 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "32abfed319c142c5a14b3de9981aa8614f5756da", 
+  "attribute_accesses": [
+    {
+      "attribute": "_requester", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester", 
+      "line_number": 7, 
+      "scope": "RequestHandlers.__init__"
+    }, 
+    {
+      "attribute": "LOGIN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.LOGIN", 
+      "line_number": 13, 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "attribute": "LOGOUT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.LOGOUT", 
+      "line_number": 14, 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "attribute": "PING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.PING", 
+      "line_number": 15, 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "attribute": "__login", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__login", 
+      "line_number": 13, 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "attribute": "__logout", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__logout", 
+      "line_number": 14, 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "attribute": "__ping", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__ping", 
+      "line_number": 15, 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "attribute": "doRequestEx", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester.doRequestEx", 
+      "line_number": 19, 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "attribute": "_requester", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester", 
+      "line_number": 19, 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "attribute": "getUserDatabaseID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ctx.getUserDatabaseID", 
+      "line_number": 19, 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "attribute": "getTokenID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ctx.getTokenID", 
+      "line_number": 19, 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "attribute": "isJwt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ctx.isJwt", 
+      "line_number": 19, 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "attribute": "doRequestEx", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester.doRequestEx", 
+      "line_number": 22, 
+      "scope": "BaseRequestHandlers.__logout"
+    }, 
+    {
+      "attribute": "_requester", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester", 
+      "line_number": 22, 
+      "scope": "BaseRequestHandlers.__logout"
+    }, 
+    {
+      "attribute": "doRequestEx", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester.doRequestEx", 
+      "line_number": 25, 
+      "scope": "BaseRequestHandlers.__ping"
+    }, 
+    {
+      "attribute": "_requester", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._requester", 
+      "line_number": 25, 
+      "scope": "BaseRequestHandlers.__ping"
+    }
+  ], 
+  "bytecode_size_bytes": 1796, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 6, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseRequestHandlers.__login", 
+      "target_name": "self._requester.doRequestEx"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseRequestHandlers.__login", 
+      "target_name": "ctx.getUserDatabaseID"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseRequestHandlers.__login", 
+      "target_name": "ctx.getTokenID"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseRequestHandlers.__login", 
+      "target_name": "ctx.isJwt"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseRequestHandlers.__logout", 
+      "target_name": "self._requester.doRequestEx"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseRequestHandlers.__ping", 
+      "target_name": "self._requester.doRequestEx"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 7, 
+      "scope": "RequestHandlers.__init__", 
+      "target": "self._requester", 
+      "value_expression": "Name(id='requester', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "BaseRequestHandlers.get", 
+      "value_expression": "Name(id='handlers', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "BaseRequestHandlers.__login", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_requester', ctx=Load()), attr='doRequestEx', ctx=Load()), args=[Name(id='ctx', ctx=Load()), Name(id='callback', ctx=Load()), Str(s='login'), Call(func=Attribute(value=Name(id='ctx', ctx=Load()), attr='getUserDatabaseID', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='ctx', ctx=Load()), attr='getTokenID', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='ctx', ctx=Load()), attr='isJwt', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "BaseRequestHandlers.__logout", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_requester', ctx=Load()), attr='doRequestEx', ctx=Load()), args=[Name(id='ctx', ctx=Load()), Name(id='callback', ctx=Load()), Str(s='logout')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "BaseRequestHandlers.__ping", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_requester', ctx=Load()), attr='doRequestEx', ctx=Load()), args=[Name(id='ctx', ctx=Load()), Name(id='callback', ctx=Load()), Str(s='get_alive_status')], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_ogfdw1', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\aa2624cef6cd_handlers.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 894, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1796, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:22:21 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:22:21 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "handlers", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "RequestHandlers.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "requester", 
+      "scope": "RequestHandlers.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "WebRequestDataType", 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "WebRequestDataType", 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "WebRequestDataType", 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "handlers", 
+      "scope": "BaseRequestHandlers.get"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ctx", 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "callback", 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ctx", 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ctx", 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ctx", 
+      "scope": "BaseRequestHandlers.__login"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "BaseRequestHandlers.__logout"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "ctx", 
+      "scope": "BaseRequestHandlers.__logout"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "callback", 
+      "scope": "BaseRequestHandlers.__logout"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "BaseRequestHandlers.__ping"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "ctx", 
+      "scope": "BaseRequestHandlers.__ping"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "callback", 
+      "scope": "BaseRequestHandlers.__ping"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebRequestDataType"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "handlers", 
+      "target_name": "gui.wgcg.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "handlers.RequestHandlers", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "handlers.BaseRequestHandlers", 
+      "target_name": "RequestHandlers"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b7833a0acc15d49b282e7b0c171ca7504e8ee25f", 
+  "size_bytes": 894, 
+  "source_path": "scripts/client/gui/wgcg/base/handlers.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RequestHandlers|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "RequestHandlers", 
+      "qualified_name": "RequestHandlers", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "requester"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RequestHandlers.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "__init__", 
+      "qualified_name": "RequestHandlers.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='RequestHandlers', ctx=Load())"
+      ], 
+      "bases": [
+        "RequestHandlers"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseRequestHandlers|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "BaseRequestHandlers", 
+      "qualified_name": "BaseRequestHandlers", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseRequestHandlers.get|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "get", 
+      "qualified_name": "BaseRequestHandlers.get", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseRequestHandlers.get.handlers|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "handlers", 
+      "qualified_name": "BaseRequestHandlers.get.handlers", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='LOGIN', ctx=Load()), Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='LOGOUT', ctx=Load()), Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='PING', ctx=Load())], values=[Attribute(value=Name(id='self', ctx=Load()), attr='__login', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='__logout', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='__ping', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseRequestHandlers.__login|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "__login", 
+      "qualified_name": "BaseRequestHandlers.__login", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseRequestHandlers.__logout|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "__logout", 
+      "qualified_name": "BaseRequestHandlers.__logout", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseRequestHandlers.__ping|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "__ping", 
+      "qualified_name": "BaseRequestHandlers.__ping", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

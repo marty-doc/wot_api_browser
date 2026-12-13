@@ -1,0 +1,161 @@
+{
+  "analyzed_source_sha1": "e94df24183cec39937f0693ab43eb9e641b712d1", 
+  "attribute_accesses": [
+    {
+      "attribute": "prefix", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.prefix", 
+      "line_number": 10, 
+      "scope": "FixStandarderror.transform"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "prefix"
+      ], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixStandarderror.transform", 
+      "target_name": "Name"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "FixStandarderror.transform", 
+      "value_expression": "Call(func=Name(id='Name', ctx=Load()), args=[Str(s=u'Exception')], keywords=[keyword(arg='prefix', value=Attribute(value=Name(id='node', ctx=Load()), attr='prefix', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_standarderror", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "True", 
+      "scope": "FixStandarderror"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "Name", 
+      "scope": "FixStandarderror.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "node", 
+      "scope": "FixStandarderror.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_standarderror", 
+      "target_name": ".."
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Name"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_standarderror", 
+      "target_name": "..fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_standarderror.FixStandarderror", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e94df24183cec39937f0693ab43eb9e641b712d1", 
+  "size_bytes": 369, 
+  "source_path": "scripts/common/Lib/lib2to3/fixes/fix_standarderror.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixStandarderror|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FixStandarderror", 
+      "qualified_name": "FixStandarderror", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixStandarderror.BM_compatible|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "BM_compatible", 
+      "qualified_name": "FixStandarderror.BM_compatible", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixStandarderror.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "PATTERN", 
+      "qualified_name": "FixStandarderror.PATTERN", 
+      "value_expression": "Str(s=\"\\n              'StandardError'\\n              \")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixStandarderror.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "transform", 
+      "qualified_name": "FixStandarderror.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

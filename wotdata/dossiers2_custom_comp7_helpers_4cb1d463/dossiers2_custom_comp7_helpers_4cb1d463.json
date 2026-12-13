@@ -1,0 +1,557 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "dossiers2.custom.comp7_helpers|IMPORTS|collections", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/dossiers2.custom.comp7_helpers", 
+      "source_name": "dossiers2.custom.comp7_helpers", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "dossiers2.custom.comp7_helpers|IMPORTS|operator", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/dossiers2.custom.comp7_helpers", 
+      "source_name": "dossiers2.custom.comp7_helpers", 
+      "target_name": "operator"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "4b4accf177fecf796bccf75e899cd5101e3fb61d", 
+      "source": {
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 24 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-12T22:40:15Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:40:15Z", 
+  "module": "dossiers2.custom.comp7_helpers", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 24 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 32, 
+        "attribute_names": [
+          "CUT_SEASON_KEY", 
+          "MAX_SEASON_KEY", 
+          "SEASON_KEY", 
+          "absolute_import", 
+          "addRecords", 
+          "addSeasonRecord", 
+          "archiveCutSeasons", 
+          "archiveMaxSeasons", 
+          "archiveSeasons", 
+          "clearCutSeasonsRecords", 
+          "clearSeasonsRecords", 
+          "collections", 
+          "getCutSeasonsRecords", 
+          "getDictBlockRecordValues", 
+          "getMaxSeasonsValues", 
+          "getSeasonsRecords", 
+          "getStaticSizeBlockRecordValues", 
+          "getSumSeasonsValues", 
+          "operator", 
+          "prepareArchiveCutSeasonsRecords", 
+          "prepareArchiveSeasonsRecords", 
+          "reduce", 
+          "removeRecords", 
+          "updateDictRecords", 
+          "updateStaticSizeBlockRecords", 
+          "viewitems"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers", 
+      "kind": "module", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "dossiers2.custom.comp7_helpers", 
+      "qualified_name": "dossiers2.custom.comp7_helpers", 
+      "representation": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.CUT_SEASON_KEY", 
+      "kind": "constant", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "CUT_SEASON_KEY", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.CUT_SEASON_KEY", 
+      "representation": "comp7CutSeason", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.MAX_SEASON_KEY", 
+      "kind": "constant", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "MAX_SEASON_KEY", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.MAX_SEASON_KEY", 
+      "representation": "maxComp7Season", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.SEASON_KEY", 
+      "kind": "constant", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "SEASON_KEY", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.SEASON_KEY", 
+      "representation": "comp7Season", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.addRecords", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "addRecords", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.addRecords", 
+      "representation": "", 
+      "signature": "(updateCtx, block, recordFormats, defaults)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.addSeasonRecord", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "addSeasonRecord", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.addSeasonRecord", 
+      "representation": "", 
+      "signature": "(updateCtx, seasonKey, fields, values)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.archiveCutSeasons", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "archiveCutSeasons", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.archiveCutSeasons", 
+      "representation": "", 
+      "signature": "(archiveName, seasonsNumber, ctx)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.archiveMaxSeasons", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "archiveMaxSeasons", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.archiveMaxSeasons", 
+      "representation": "", 
+      "signature": "(archiveName, seasonsNumber, ctx, maxSeasonsPacking)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.archiveSeasons", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "archiveSeasons", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.archiveSeasons", 
+      "representation": "", 
+      "signature": "(archiveName, seasonsNumber, ctx, seasonsPacking, seasonsNewPacking)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.clearCutSeasonsRecords", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "clearCutSeasonsRecords", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.clearCutSeasonsRecords", 
+      "representation": "", 
+      "signature": "(seasonsNumber, ctx)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.clearSeasonsRecords", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "clearSeasonsRecords", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.clearSeasonsRecords", 
+      "representation": "", 
+      "signature": "(seasonsNumber, seasonsKey, ctx, packing)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.getCutSeasonsRecords", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "getCutSeasonsRecords", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.getCutSeasonsRecords", 
+      "representation": "", 
+      "signature": "(seasonKey, seasonsNumber, ctx)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.getDictBlockRecordValues", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "getDictBlockRecordValues", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.getDictBlockRecordValues", 
+      "representation": "", 
+      "signature": "(updateCtx, block, keyFormat, valueFormat)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.getMaxSeasonsValues", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "getMaxSeasonsValues", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.getMaxSeasonsValues", 
+      "representation": "", 
+      "signature": "(seasonsValues)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.getSeasonsRecords", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "getSeasonsRecords", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.getSeasonsRecords", 
+      "representation": "", 
+      "signature": "(seasonKey, seasonsNumber, ctx, packing)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.getStaticSizeBlockRecordValues", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "getStaticSizeBlockRecordValues", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.getStaticSizeBlockRecordValues", 
+      "representation": "", 
+      "signature": "(updateCtx, block, recordsPacking)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.getSumSeasonsValues", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "getSumSeasonsValues", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.getSumSeasonsValues", 
+      "representation": "", 
+      "signature": "(seasonsValues)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.prepareArchiveCutSeasonsRecords", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "prepareArchiveCutSeasonsRecords", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.prepareArchiveCutSeasonsRecords", 
+      "representation": "", 
+      "signature": "(cutSeasonsValues)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.prepareArchiveSeasonsRecords", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "prepareArchiveSeasonsRecords", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.prepareArchiveSeasonsRecords", 
+      "representation": "", 
+      "signature": "(values, packing)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "reduce(function, sequence[, initial]) -> value\n\nApply a function of two arguments cumulatively to the items of a sequence,\nfrom left to right, so as to reduce the sequence to a single value.\nFor example, reduce(lambda x, y: x+y, [1, 2, 3, 4, 5]) calculates\n((((1+2)+3)+4)+5).  If initial is present, it is placed before the items\nof the sequence in the calculation, and serves as a default when the\nsequence is empty.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.reduce", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "reduce", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.reduce", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.removeRecords", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "removeRecords", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.removeRecords", 
+      "representation": "", 
+      "signature": "(updateCtx, block, recordsPacking)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.updateDictRecords", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "updateDictRecords", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.updateDictRecords", 
+      "representation": "", 
+      "signature": "(updateCtx, block, keyFormat, valueFormat, values)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.updateStaticSizeBlockRecords", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "updateStaticSizeBlockRecords", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.updateStaticSizeBlockRecords", 
+      "representation": "", 
+      "signature": "(updateCtx, block, records)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.comp7_helpers.viewitems", 
+      "kind": "function", 
+      "module": "dossiers2.custom.comp7_helpers", 
+      "name": "viewitems", 
+      "qualified_name": "dossiers2.custom.comp7_helpers.viewitems", 
+      "representation": "", 
+      "signature": "(obj, **kwargs)", 
+      "source": {
+        "module": "dossiers2.custom.comp7_helpers", 
+        "path": "scripts/common/dossiers2/custom/comp7_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "dossiers2.custom.comp7_helpers runtime API", 
+  "unknowns": []
+}

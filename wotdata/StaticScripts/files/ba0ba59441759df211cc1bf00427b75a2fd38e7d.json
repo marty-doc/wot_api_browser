@@ -1,0 +1,1531 @@
+{
+  "analyzed_source_sha1": "014a6d9e4d694d6558fc54a7fcbccbb7741aeb34", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 11, 
+      "scope": "exchanger"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 32, 
+      "scope": "ExchangeCreditsSubmitter"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 33, 
+      "scope": "ExchangeCreditsSubmitter"
+    }, 
+    {
+      "attribute": "request", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GoldToCreditsExchanger().request", 
+      "line_number": 38, 
+      "scope": "ExchangeCreditsSubmitter.submit"
+    }, 
+    {
+      "attribute": "goldToCredits", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__exchangeRatesProvider.goldToCredits", 
+      "line_number": 45, 
+      "scope": "ExchangeCreditsSubmitter.exchangeRate"
+    }, 
+    {
+      "attribute": "__exchangeRatesProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__exchangeRatesProvider", 
+      "line_number": 45, 
+      "scope": "ExchangeCreditsSubmitter.exchangeRate"
+    }, 
+    {
+      "attribute": "resourceRateValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exchangeRate.discountRate.resourceRateValue", 
+      "line_number": 48, 
+      "scope": "ExchangeCreditsSubmitter.getCurrentRate"
+    }, 
+    {
+      "attribute": "discountRate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exchangeRate.discountRate", 
+      "line_number": 48, 
+      "scope": "ExchangeCreditsSubmitter.getCurrentRate"
+    }, 
+    {
+      "attribute": "exchangeRate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exchangeRate", 
+      "line_number": 48, 
+      "scope": "ExchangeCreditsSubmitter.getCurrentRate"
+    }, 
+    {
+      "attribute": "resourceRateValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exchangeRate.unlimitedRateAfterMainDiscount.resourceRateValue", 
+      "line_number": 51, 
+      "scope": "ExchangeCreditsSubmitter.getDefaultRate"
+    }, 
+    {
+      "attribute": "unlimitedRateAfterMainDiscount", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exchangeRate.unlimitedRateAfterMainDiscount", 
+      "line_number": 51, 
+      "scope": "ExchangeCreditsSubmitter.getDefaultRate"
+    }, 
+    {
+      "attribute": "exchangeRate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exchangeRate", 
+      "line_number": 51, 
+      "scope": "ExchangeCreditsSubmitter.getDefaultRate"
+    }, 
+    {
+      "attribute": "calculateExchange", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exchangeRate.calculateExchange", 
+      "line_number": 54, 
+      "scope": "ExchangeCreditsSubmitter.calculateToItemCount"
+    }, 
+    {
+      "attribute": "exchangeRate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exchangeRate", 
+      "line_number": 54, 
+      "scope": "ExchangeCreditsSubmitter.calculateToItemCount"
+    }, 
+    {
+      "attribute": "calculateResourceToExchange", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exchangeRate.calculateResourceToExchange", 
+      "line_number": 57, 
+      "scope": "ExchangeCreditsSubmitter.calculateFromItemCount"
+    }, 
+    {
+      "attribute": "exchangeRate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exchangeRate", 
+      "line_number": 57, 
+      "scope": "ExchangeCreditsSubmitter.calculateFromItemCount"
+    }, 
+    {
+      "attribute": "GOLD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Currency.GOLD", 
+      "line_number": 60, 
+      "scope": "exchanger"
+    }, 
+    {
+      "attribute": "CREDITS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Currency.CREDITS", 
+      "line_number": 60, 
+      "scope": "exchanger"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_TYPE_TO_SUBMITTER_MAP.get", 
+      "line_number": 66, 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.error", 
+      "line_number": 68, 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "attribute": "__submitter", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter", 
+      "line_number": 70, 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "attribute": "__fromItemType", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__fromItemType", 
+      "line_number": 71, 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "attribute": "__toItemType", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__toItemType", 
+      "line_number": 72, 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "attribute": "submit", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter.submit", 
+      "line_number": 78, 
+      "scope": "Exchanger.tryExchange"
+    }, 
+    {
+      "attribute": "__submitter", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter", 
+      "line_number": 78, 
+      "scope": "Exchanger.tryExchange"
+    }, 
+    {
+      "attribute": "calculateToItemCount", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter.calculateToItemCount", 
+      "line_number": 84, 
+      "scope": "Exchanger.calculateToItemCount"
+    }, 
+    {
+      "attribute": "__submitter", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter", 
+      "line_number": 84, 
+      "scope": "Exchanger.calculateToItemCount"
+    }, 
+    {
+      "attribute": "calculateFromItemCount", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter.calculateFromItemCount", 
+      "line_number": 87, 
+      "scope": "Exchanger.calculateFromItemCount"
+    }, 
+    {
+      "attribute": "__submitter", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter", 
+      "line_number": 87, 
+      "scope": "Exchanger.calculateFromItemCount"
+    }, 
+    {
+      "attribute": "getCurrentRate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter.getCurrentRate", 
+      "line_number": 90, 
+      "scope": "Exchanger.getCurrentRate"
+    }, 
+    {
+      "attribute": "__submitter", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter", 
+      "line_number": 90, 
+      "scope": "Exchanger.getCurrentRate"
+    }, 
+    {
+      "attribute": "getDefaultRate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter.getDefaultRate", 
+      "line_number": 93, 
+      "scope": "Exchanger.getDefaultRate"
+    }, 
+    {
+      "attribute": "__submitter", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__submitter", 
+      "line_number": 93, 
+      "scope": "Exchanger.getDefaultRate"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "exchanger", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ExchangeCreditsSubmitter", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ExchangeCreditsSubmitter", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ExchangeCreditsSubmitter.submit", 
+      "target_name": "GoldToCreditsExchanger().request"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "withConfirm"
+      ], 
+      "line_number": 38, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ExchangeCreditsSubmitter.submit", 
+      "target_name": "GoldToCreditsExchanger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ExchangeCreditsSubmitter.submit", 
+      "target_name": "callback"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 54, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ExchangeCreditsSubmitter.calculateToItemCount", 
+      "target_name": "self.exchangeRate.calculateExchange"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 57, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ExchangeCreditsSubmitter.calculateFromItemCount", 
+      "target_name": "self.exchangeRate.calculateResourceToExchange"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 60, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "exchanger", 
+      "target_name": "ExchangeCreditsSubmitter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 66, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Exchanger.__init__", 
+      "target_name": "_TYPE_TO_SUBMITTER_MAP.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 68, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "Exchanger.__init__", 
+      "target_name": "_logger.error"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 69, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Exchanger.__init__", 
+      "target_name": "ExchangeSubmitterBase"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "withConfirm"
+      ], 
+      "line_number": 78, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Exchanger.tryExchange", 
+      "target_name": "self.__submitter.submit"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 80, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Exchanger.tryExchange", 
+      "target_name": "callback"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 84, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Exchanger.calculateToItemCount", 
+      "target_name": "self.__submitter.calculateToItemCount"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 87, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Exchanger.calculateFromItemCount", 
+      "target_name": "self.__submitter.calculateFromItemCount"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 90, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Exchanger.getCurrentRate", 
+      "target_name": "self.__submitter.getCurrentRate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 93, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Exchanger.getDefaultRate", 
+      "target_name": "self.__submitter.getDefaultRate"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "ExchangeSubmitterBase.getCurrentRate", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "ExchangeSubmitterBase.getDefaultRate", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "ExchangeSubmitterBase.calculateToItemCount", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "ExchangeSubmitterBase.calculateFromItemCount", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 38, 
+      "scope": "ExchangeCreditsSubmitter.submit", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='GoldToCreditsExchanger', ctx=Load()), args=[Name(id='fromItemCount', ctx=Load())], keywords=[keyword(arg='withConfirm', value=Name(id='withConfirm', ctx=Load()))], starargs=None, kwargs=None), attr='request', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 39, 
+      "scope": "ExchangeCreditsSubmitter.submit", 
+      "test": "Compare(left=Name(id='callback', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 41, 
+      "scope": "ExchangeCreditsSubmitter.submit", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 45, 
+      "scope": "ExchangeCreditsSubmitter.exchangeRate", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__exchangeRatesProvider', ctx=Load()), attr='goldToCredits', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 48, 
+      "scope": "ExchangeCreditsSubmitter.getCurrentRate", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='exchangeRate', ctx=Load()), attr='discountRate', ctx=Load()), attr='resourceRateValue', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 51, 
+      "scope": "ExchangeCreditsSubmitter.getDefaultRate", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='exchangeRate', ctx=Load()), attr='unlimitedRateAfterMainDiscount', ctx=Load()), attr='resourceRateValue', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 54, 
+      "scope": "ExchangeCreditsSubmitter.calculateToItemCount", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='exchangeRate', ctx=Load()), attr='calculateExchange', ctx=Load()), args=[Name(id='fromExchangeAmount', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 57, 
+      "scope": "ExchangeCreditsSubmitter.calculateFromItemCount", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='exchangeRate', ctx=Load()), attr='calculateResourceToExchange', ctx=Load()), args=[Name(id='toExchangeAmount', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 67, 
+      "scope": "Exchanger.__init__", 
+      "test": "Compare(left=Name(id='submitter', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 70, 
+      "scope": "Exchanger.__init__", 
+      "target": "self.__submitter", 
+      "value_expression": "Name(id='submitter', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 71, 
+      "scope": "Exchanger.__init__", 
+      "target": "self.__fromItemType", 
+      "value_expression": "Name(id='fromItemType', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 72, 
+      "scope": "Exchanger.__init__", 
+      "target": "self.__toItemType", 
+      "value_expression": "Name(id='toItemType', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 73, 
+      "scope": "Exchanger.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 78, 
+      "scope": "Exchanger.tryExchange", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__submitter', ctx=Load()), attr='submit', ctx=Load()), args=[Name(id='fromItemCount', ctx=Load())], keywords=[keyword(arg='withConfirm', value=Name(id='withConfirm', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 79, 
+      "scope": "Exchanger.tryExchange", 
+      "test": "Compare(left=Name(id='callback', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 81, 
+      "scope": "Exchanger.tryExchange", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 84, 
+      "scope": "Exchanger.calculateToItemCount", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__submitter', ctx=Load()), attr='calculateToItemCount', ctx=Load()), args=[Name(id='fromItemCount', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 87, 
+      "scope": "Exchanger.calculateFromItemCount", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__submitter', ctx=Load()), attr='calculateFromItemCount', ctx=Load()), args=[Name(id='toItemCount', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 90, 
+      "scope": "Exchanger.getCurrentRate", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__submitter', ctx=Load()), attr='getCurrentRate', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 93, 
+      "scope": "Exchanger.getDefaultRate", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__submitter', ctx=Load()), attr='getDefaultRate', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "exchanger", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "logging", 
+      "scope": "exchanger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "__name__", 
+      "scope": "exchanger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "dependency", 
+      "scope": "ExchangeCreditsSubmitter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "IItemsCache", 
+      "scope": "ExchangeCreditsSubmitter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "dependency", 
+      "scope": "ExchangeCreditsSubmitter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "IExchangeRatesWithDiscountsProvider", 
+      "scope": "ExchangeCreditsSubmitter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "GoldToCreditsExchanger", 
+      "scope": "ExchangeCreditsSubmitter.submit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "fromItemCount", 
+      "scope": "ExchangeCreditsSubmitter.submit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "withConfirm", 
+      "scope": "ExchangeCreditsSubmitter.submit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "callback", 
+      "scope": "ExchangeCreditsSubmitter.submit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "None", 
+      "scope": "ExchangeCreditsSubmitter.submit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "callback", 
+      "scope": "ExchangeCreditsSubmitter.submit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "result", 
+      "scope": "ExchangeCreditsSubmitter.submit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "self", 
+      "scope": "ExchangeCreditsSubmitter.exchangeRate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "self", 
+      "scope": "ExchangeCreditsSubmitter.getCurrentRate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "self", 
+      "scope": "ExchangeCreditsSubmitter.getDefaultRate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "self", 
+      "scope": "ExchangeCreditsSubmitter.calculateToItemCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "fromExchangeAmount", 
+      "scope": "ExchangeCreditsSubmitter.calculateToItemCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "self", 
+      "scope": "ExchangeCreditsSubmitter.calculateFromItemCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "toExchangeAmount", 
+      "scope": "ExchangeCreditsSubmitter.calculateFromItemCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 60, 
+      "name": "Currency", 
+      "scope": "exchanger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 60, 
+      "name": "Currency", 
+      "scope": "exchanger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 60, 
+      "name": "ExchangeCreditsSubmitter", 
+      "scope": "exchanger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 66, 
+      "name": "_TYPE_TO_SUBMITTER_MAP", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 66, 
+      "name": "fromItemType", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 66, 
+      "name": "toItemType", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "submitter", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "None", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 68, 
+      "name": "_logger", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 68, 
+      "name": "fromItemType", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 68, 
+      "name": "toItemType", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 69, 
+      "name": "ExchangeSubmitterBase", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "self", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "submitter", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 71, 
+      "name": "self", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 71, 
+      "name": "fromItemType", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 72, 
+      "name": "self", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 72, 
+      "name": "toItemType", 
+      "scope": "Exchanger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 78, 
+      "name": "self", 
+      "scope": "Exchanger.tryExchange"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 78, 
+      "name": "fromItemCount", 
+      "scope": "Exchanger.tryExchange"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 78, 
+      "name": "withConfirm", 
+      "scope": "Exchanger.tryExchange"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 79, 
+      "name": "callback", 
+      "scope": "Exchanger.tryExchange"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 79, 
+      "name": "None", 
+      "scope": "Exchanger.tryExchange"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 80, 
+      "name": "callback", 
+      "scope": "Exchanger.tryExchange"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 80, 
+      "name": "result", 
+      "scope": "Exchanger.tryExchange"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 84, 
+      "name": "self", 
+      "scope": "Exchanger.calculateToItemCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 84, 
+      "name": "fromItemCount", 
+      "scope": "Exchanger.calculateToItemCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 87, 
+      "name": "self", 
+      "scope": "Exchanger.calculateFromItemCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 87, 
+      "name": "toItemCount", 
+      "scope": "Exchanger.calculateFromItemCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 90, 
+      "name": "self", 
+      "scope": "Exchanger.getCurrentRate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 93, 
+      "name": "self", 
+      "scope": "Exchanger.getDefaultRate"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "exchanger", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "exchanger", 
+      "target_name": "logging"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "exchanger", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "adisp_async"
+        }, 
+        {
+          "alias": "", 
+          "name": "adisp_process"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "exchanger", 
+      "target_name": "adisp"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GoldToCreditsExchanger"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "exchanger", 
+      "target_name": "gui.shared.gui_items.processors.common"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Currency"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "exchanger", 
+      "target_name": "gui.shared.money"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "exchanger", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IExchangeRatesWithDiscountsProvider"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "exchanger", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IItemsCache"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "exchanger", 
+      "target_name": "skeletons.gui.shared"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "exchanger.ExchangeSubmitterBase", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 31, 
+      "relation_type": "INHERITS", 
+      "source_name": "exchanger.ExchangeCreditsSubmitter", 
+      "target_name": "ExchangeSubmitterBase"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 62, 
+      "relation_type": "INHERITS", 
+      "source_name": "exchanger.Exchanger", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "014a6d9e4d694d6558fc54a7fcbccbb7741aeb34", 
+  "size_bytes": 3314, 
+  "source_path": "scripts/client/gui/impl/auxiliary/exchanger.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeSubmitterBase|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "ExchangeSubmitterBase", 
+      "qualified_name": "ExchangeSubmitterBase", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "fromItemCount", 
+        "withConfirm", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeSubmitterBase.submit|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "submit", 
+      "qualified_name": "ExchangeSubmitterBase.submit", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeSubmitterBase.getCurrentRate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getCurrentRate", 
+      "qualified_name": "ExchangeSubmitterBase.getCurrentRate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeSubmitterBase.getDefaultRate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "getDefaultRate", 
+      "qualified_name": "ExchangeSubmitterBase.getDefaultRate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "fromExchangeAmount"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeSubmitterBase.calculateToItemCount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "calculateToItemCount", 
+      "qualified_name": "ExchangeSubmitterBase.calculateToItemCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "toExchangeAmount"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeSubmitterBase.calculateFromItemCount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "calculateFromItemCount", 
+      "qualified_name": "ExchangeSubmitterBase.calculateFromItemCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ExchangeSubmitterBase', ctx=Load())"
+      ], 
+      "bases": [
+        "ExchangeSubmitterBase"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeCreditsSubmitter|class", 
+      "kind": "class", 
+      "line": 31, 
+      "name": "ExchangeCreditsSubmitter", 
+      "qualified_name": "ExchangeCreditsSubmitter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeCreditsSubmitter.__itemsCache|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "__itemsCache", 
+      "qualified_name": "ExchangeCreditsSubmitter.__itemsCache", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IItemsCache', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeCreditsSubmitter.__exchangeRatesProvider|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "__exchangeRatesProvider", 
+      "qualified_name": "ExchangeCreditsSubmitter.__exchangeRatesProvider", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IExchangeRatesWithDiscountsProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "fromItemCount", 
+        "withConfirm", 
+        "callback"
+      ], 
+      "decorators": [
+        "Name(id='adisp_async', ctx=Load())", 
+        "Name(id='adisp_process', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='True', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeCreditsSubmitter.submit|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "submit", 
+      "qualified_name": "ExchangeCreditsSubmitter.submit", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeCreditsSubmitter.submit.result|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "result", 
+      "qualified_name": "ExchangeCreditsSubmitter.submit.result", 
+      "value_expression": "Yield(value=Call(func=Attribute(value=Call(func=Name(id='GoldToCreditsExchanger', ctx=Load()), args=[Name(id='fromItemCount', ctx=Load())], keywords=[keyword(arg='withConfirm', value=Name(id='withConfirm', ctx=Load()))], starargs=None, kwargs=None), attr='request', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeCreditsSubmitter.exchangeRate|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 43, 
+      "name": "exchangeRate", 
+      "qualified_name": "ExchangeCreditsSubmitter.exchangeRate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeCreditsSubmitter.getCurrentRate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 47, 
+      "name": "getCurrentRate", 
+      "qualified_name": "ExchangeCreditsSubmitter.getCurrentRate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeCreditsSubmitter.getDefaultRate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 50, 
+      "name": "getDefaultRate", 
+      "qualified_name": "ExchangeCreditsSubmitter.getDefaultRate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "fromExchangeAmount"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeCreditsSubmitter.calculateToItemCount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 53, 
+      "name": "calculateToItemCount", 
+      "qualified_name": "ExchangeCreditsSubmitter.calculateToItemCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "toExchangeAmount"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExchangeCreditsSubmitter.calculateFromItemCount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 56, 
+      "name": "calculateFromItemCount", 
+      "qualified_name": "ExchangeCreditsSubmitter.calculateFromItemCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_TYPE_TO_SUBMITTER_MAP|assignment", 
+      "kind": "assignment", 
+      "line": 60, 
+      "name": "_TYPE_TO_SUBMITTER_MAP", 
+      "qualified_name": "_TYPE_TO_SUBMITTER_MAP", 
+      "value_expression": "Dict(keys=[Tuple(elts=[Attribute(value=Name(id='Currency', ctx=Load()), attr='GOLD', ctx=Load()), Attribute(value=Name(id='Currency', ctx=Load()), attr='CREDITS', ctx=Load())], ctx=Load())], values=[Call(func=Name(id='ExchangeCreditsSubmitter', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger|class", 
+      "kind": "class", 
+      "line": 62, 
+      "name": "Exchanger", 
+      "qualified_name": "Exchanger", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 63, 
+      "name": "__slots__", 
+      "qualified_name": "Exchanger.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='__submitter'), Str(s='__fromItemType'), Str(s='__toItemType'), Str(s='onUpdated')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "fromItemType", 
+        "toItemType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 65, 
+      "name": "__init__", 
+      "qualified_name": "Exchanger.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger.__init__.submitter|assignment", 
+      "kind": "assignment", 
+      "line": 66, 
+      "name": "submitter", 
+      "qualified_name": "Exchanger.__init__.submitter", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_TYPE_TO_SUBMITTER_MAP', ctx=Load()), attr='get', ctx=Load()), args=[Tuple(elts=[Name(id='fromItemType', ctx=Load()), Name(id='toItemType', ctx=Load())], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger.__init__.submitter|assignment", 
+      "kind": "assignment", 
+      "line": 69, 
+      "name": "submitter", 
+      "qualified_name": "Exchanger.__init__.submitter", 
+      "value_expression": "Call(func=Name(id='ExchangeSubmitterBase', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "fromItemCount", 
+        "withConfirm", 
+        "callback"
+      ], 
+      "decorators": [
+        "Name(id='adisp_async', ctx=Load())", 
+        "Name(id='adisp_process', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='True', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger.tryExchange|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 75, 
+      "name": "tryExchange", 
+      "qualified_name": "Exchanger.tryExchange", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger.tryExchange.result|assignment", 
+      "kind": "assignment", 
+      "line": 78, 
+      "name": "result", 
+      "qualified_name": "Exchanger.tryExchange.result", 
+      "value_expression": "Yield(value=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__submitter', ctx=Load()), attr='submit', ctx=Load()), args=[Name(id='fromItemCount', ctx=Load())], keywords=[keyword(arg='withConfirm', value=Name(id='withConfirm', ctx=Load()))], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "fromItemCount"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger.calculateToItemCount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 83, 
+      "name": "calculateToItemCount", 
+      "qualified_name": "Exchanger.calculateToItemCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "toItemCount"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger.calculateFromItemCount|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 86, 
+      "name": "calculateFromItemCount", 
+      "qualified_name": "Exchanger.calculateFromItemCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger.getCurrentRate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 89, 
+      "name": "getCurrentRate", 
+      "qualified_name": "Exchanger.getCurrentRate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Exchanger.getDefaultRate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 92, 
+      "name": "getDefaultRate", 
+      "qualified_name": "Exchanger.getDefaultRate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

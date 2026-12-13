@@ -1,0 +1,646 @@
+{
+  "analyzed_source_sha1": "4ffb3c68b10763a742de7d0535026e393db0a70e", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 24, 
+      "scope": "PathModel.__init__"
+    }, 
+    {
+      "attribute": "_getNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getNumber", 
+      "line_number": 27, 
+      "scope": "PathModel.getId"
+    }, 
+    {
+      "attribute": "_setNumber", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setNumber", 
+      "line_number": 30, 
+      "scope": "PathModel.setId"
+    }, 
+    {
+      "attribute": "_getString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getString", 
+      "line_number": 33, 
+      "scope": "PathModel.getLineType"
+    }, 
+    {
+      "attribute": "_setString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setString", 
+      "line_number": 36, 
+      "scope": "PathModel.setLineType"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "value.value", 
+      "line_number": 36, 
+      "scope": "PathModel.setLineType"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 39, 
+      "scope": "PathModel._initialize"
+    }, 
+    {
+      "attribute": "_addNumberProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addNumberProperty", 
+      "line_number": 40, 
+      "scope": "PathModel._initialize"
+    }, 
+    {
+      "attribute": "_addStringProperty", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._addStringProperty", 
+      "line_number": 41, 
+      "scope": "PathModel._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 24, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel.getId", 
+      "target_name": "self._getNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel.setId", 
+      "target_name": "self._setNumber"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel.getLineType", 
+      "target_name": "LineType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel.getLineType", 
+      "target_name": "self._getString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel.setLineType", 
+      "target_name": "self._setString"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel._initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel._initialize", 
+      "target_name": "self._addNumberProperty"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PathModel._initialize", 
+      "target_name": "self._addStringProperty"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "PathModel.getId", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getNumber', ctx=Load()), args=[Num(n=0)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "PathModel.getLineType", 
+      "value_expression": "Call(func=Name(id='LineType', ctx=Load()), args=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getString', ctx=Load()), args=[Num(n=1)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "path_model", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "super", 
+      "scope": "PathModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "PathModel", 
+      "scope": "PathModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "PathModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "properties", 
+      "scope": "PathModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "commands", 
+      "scope": "PathModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "PathModel.getId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "PathModel.setId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "value", 
+      "scope": "PathModel.setId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "LineType", 
+      "scope": "PathModel.getLineType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "self", 
+      "scope": "PathModel.getLineType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "self", 
+      "scope": "PathModel.setLineType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "value", 
+      "scope": "PathModel.setLineType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "super", 
+      "scope": "PathModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "PathModel", 
+      "scope": "PathModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "self", 
+      "scope": "PathModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "self", 
+      "scope": "PathModel._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "self", 
+      "scope": "PathModel._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enum"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "path_model", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "path_model", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "path_model.LineType", 
+      "target_name": "Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 20, 
+      "relation_type": "INHERITS", 
+      "source_name": "path_model.PathModel", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4ffb3c68b10763a742de7d0535026e393db0a70e", 
+  "size_bytes": 1248, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/views/lobby/vehicle_hub/views/sub_models/veh_skill_tree/path_model.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "LineType", 
+      "qualified_name": "LineType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.LEFTTORIGHT|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "LEFTTORIGHT", 
+      "qualified_name": "LineType.LEFTTORIGHT", 
+      "value_expression": "Str(s='leftToRight')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.RIGHTTOLEFT|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "RIGHTTOLEFT", 
+      "qualified_name": "LineType.RIGHTTOLEFT", 
+      "value_expression": "Str(s='rightToLeft')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.TOPTOBOTTOM|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "TOPTOBOTTOM", 
+      "qualified_name": "LineType.TOPTOBOTTOM", 
+      "value_expression": "Str(s='topToBottom')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.BOTTOMTOTOP|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "BOTTOMTOTOP", 
+      "qualified_name": "LineType.BOTTOMTOTOP", 
+      "value_expression": "Str(s='bottomToTop')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.LEFTTOBOTTOM|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "LEFTTOBOTTOM", 
+      "qualified_name": "LineType.LEFTTOBOTTOM", 
+      "value_expression": "Str(s='leftToBottom')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.BOTTOMTOLEFT|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "BOTTOMTOLEFT", 
+      "qualified_name": "LineType.BOTTOMTOLEFT", 
+      "value_expression": "Str(s='bottomToLeft')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.LEFTTOTOP|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "LEFTTOTOP", 
+      "qualified_name": "LineType.LEFTTOTOP", 
+      "value_expression": "Str(s='leftToTop')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.TOPTOLEFT|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "TOPTOLEFT", 
+      "qualified_name": "LineType.TOPTOLEFT", 
+      "value_expression": "Str(s='topToLeft')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.TOPTORIGHT|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "TOPTORIGHT", 
+      "qualified_name": "LineType.TOPTORIGHT", 
+      "value_expression": "Str(s='topToRight')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.RIGHTTOTOP|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "RIGHTTOTOP", 
+      "qualified_name": "LineType.RIGHTTOTOP", 
+      "value_expression": "Str(s='rightToTop')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.RIGHTTOBOTTOM|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "RIGHTTOBOTTOM", 
+      "qualified_name": "LineType.RIGHTTOBOTTOM", 
+      "value_expression": "Str(s='rightToBottom')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LineType.BOTTOMTORIGHT|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "BOTTOMTORIGHT", 
+      "qualified_name": "LineType.BOTTOMTORIGHT", 
+      "value_expression": "Str(s='bottomToRight')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PathModel|class", 
+      "kind": "class", 
+      "line": 20, 
+      "name": "PathModel", 
+      "qualified_name": "PathModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PathModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "__slots__", 
+      "qualified_name": "PathModel.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=2)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PathModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "__init__", 
+      "qualified_name": "PathModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PathModel.getId|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "getId", 
+      "qualified_name": "PathModel.getId", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PathModel.setId|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "setId", 
+      "qualified_name": "PathModel.setId", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PathModel.getLineType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "getLineType", 
+      "qualified_name": "PathModel.getLineType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PathModel.setLineType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "setLineType", 
+      "qualified_name": "PathModel.setLineType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PathModel._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 38, 
+      "name": "_initialize", 
+      "qualified_name": "PathModel._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Instance found in module global namespace", 
+      "id": "gui.game_loading.common|EXPOSES_RUNTIME_INSTANCE|BWLogging.BWLogger", 
+      "line_number": 0, 
+      "relation_type": "EXPOSES_RUNTIME_INSTANCE", 
+      "source_file": "REPL://module/gui.game_loading.common", 
+      "source_name": "gui.game_loading.common", 
+      "target_name": "BWLogging.BWLogger"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.game_loading.common|IMPORTS|json", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.game_loading.common", 
+      "source_name": "gui.game_loading.common", 
+      "target_name": "json"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.game_loading.common|IMPORTS|logging", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.game_loading.common", 
+      "source_name": "gui.game_loading.common", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.game_loading.common|IMPORTS|os", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.game_loading.common", 
+      "source_name": "gui.game_loading.common", 
+      "target_name": "os"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.game_loading.common|IMPORTS|typing", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.game_loading.common", 
+      "source_name": "gui.game_loading.common", 
+      "target_name": "typing"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "fcbb336c35d2b82f7627d3c644d412bcce69d791", 
+      "source": {
+        "path": "scripts/client/gui/game_loading/common.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 5 symbols and 5 relationships.", 
+      "timestamp_utc": "2026-12-12T22:45:59Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:45:59Z", 
+  "module": "gui.game_loading.common", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 5 runtime symbols and 5 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 14, 
+        "attribute_names": [
+          "_logger", 
+          "deleteFile", 
+          "json", 
+          "loadDictFromJsonFile", 
+          "logging", 
+          "os", 
+          "saveDictToJsonFile", 
+          "typing"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.game_loading.common", 
+      "kind": "module", 
+      "module": "gui.game_loading.common", 
+      "name": "gui.game_loading.common", 
+      "qualified_name": "gui.game_loading.common", 
+      "representation": "scripts/client/gui/game_loading/common.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "gui.game_loading.common", 
+        "path": "scripts/client/gui/game_loading/common.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [
+          {
+            "name": "disabled", 
+            "type": "__builtin__.int"
+          }, 
+          {
+            "name": "manager", 
+            "type": "logging.Manager"
+          }, 
+          {
+            "name": "propagate", 
+            "type": "__builtin__.int"
+          }, 
+          {
+            "name": "name", 
+            "type": "__builtin__.str"
+          }, 
+          {
+            "name": "filters", 
+            "type": "__builtin__.list"
+          }, 
+          {
+            "name": "handlers", 
+            "type": "__builtin__.list"
+          }, 
+          {
+            "name": "parent", 
+            "type": "BWLogging.BWLogger"
+          }, 
+          {
+            "name": "level", 
+            "type": "__builtin__.int"
+          }
+        ], 
+        "class": "BWLogging.BWLogger"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.game_loading.common._logger", 
+      "kind": "runtime_instance", 
+      "module": "gui.game_loading.common", 
+      "name": "_logger", 
+      "qualified_name": "gui.game_loading.common._logger", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.game_loading.common", 
+        "path": "scripts/client/gui/game_loading/common.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.game_loading.common.deleteFile", 
+      "kind": "function", 
+      "module": "gui.game_loading.common", 
+      "name": "deleteFile", 
+      "qualified_name": "gui.game_loading.common.deleteFile", 
+      "representation": "", 
+      "signature": "(filePath)", 
+      "source": {
+        "module": "gui.game_loading.common", 
+        "path": "scripts/client/gui/game_loading/common.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.game_loading.common.loadDictFromJsonFile", 
+      "kind": "function", 
+      "module": "gui.game_loading.common", 
+      "name": "loadDictFromJsonFile", 
+      "qualified_name": "gui.game_loading.common.loadDictFromJsonFile", 
+      "representation": "", 
+      "signature": "(filePath)", 
+      "source": {
+        "module": "gui.game_loading.common", 
+        "path": "scripts/client/gui/game_loading/common.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.game_loading.common.saveDictToJsonFile", 
+      "kind": "function", 
+      "module": "gui.game_loading.common", 
+      "name": "saveDictToJsonFile", 
+      "qualified_name": "gui.game_loading.common.saveDictToJsonFile", 
+      "representation": "", 
+      "signature": "(filePath, data)", 
+      "source": {
+        "module": "gui.game_loading.common", 
+        "path": "scripts/client/gui/game_loading/common.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "gui.game_loading.common runtime API", 
+  "unknowns": []
+}

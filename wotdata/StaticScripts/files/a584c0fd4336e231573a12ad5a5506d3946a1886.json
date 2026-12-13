@@ -1,0 +1,330 @@
+{
+  "analyzed_source_sha1": "78bfc615106c8568b0acee923e2a5c935f1fca76", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 19, 
+      "scope": "ReferralProgramWebApi"
+    }, 
+    {
+      "attribute": "__referralCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__referralCtrl", 
+      "line_number": 23, 
+      "scope": "ReferralProgramWebApi.closeReferralProgramView"
+    }, 
+    {
+      "attribute": "hideWindow", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__referralCtrl.hideWindow", 
+      "line_number": 24, 
+      "scope": "ReferralProgramWebApi.closeReferralProgramView"
+    }, 
+    {
+      "attribute": "__referralCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__referralCtrl", 
+      "line_number": 24, 
+      "scope": "ReferralProgramWebApi.closeReferralProgramView"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "type"
+      ], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_OpenContentPage", 
+      "target_name": "Field"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ReferralProgramWebApi", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ReferralProgramWebApi.closeReferralProgramView", 
+      "target_name": "self.__referralCtrl.hideWindow"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "ReferralProgramWebApi.closeReferralProgramView", 
+      "test": "Attribute(value=Name(id='self', ctx=Load()), attr='__referralCtrl', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "Field", 
+      "scope": "_OpenContentPage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "True", 
+      "scope": "_OpenContentPage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "basestring", 
+      "scope": "_OpenContentPage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "dependency", 
+      "scope": "ReferralProgramWebApi"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "IReferralProgramController", 
+      "scope": "ReferralProgramWebApi"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "ReferralProgramWebApi.closeReferralProgramView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "ReferralProgramWebApi.closeReferralProgramView"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "basestring"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "past.builtins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IReferralProgramController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "w2c"
+        }, 
+        {
+          "alias": "", 
+          "name": "w2capi"
+        }, 
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }, 
+        {
+          "alias": "", 
+          "name": "Field"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__._CloseReferralProgramViewSchema", 
+      "target_name": "W2CSchema"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__._OpenContentPage", 
+      "target_name": "W2CSchema"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.ReferralProgramWebApi", 
+      "target_name": "W2CSchema"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "78bfc615106c8568b0acee923e2a5c935f1fca76", 
+  "size_bytes": 843, 
+  "source_path": "scripts/client/web/web_client_api/referral_program/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_CloseReferralProgramViewSchema|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "_CloseReferralProgramViewSchema", 
+      "qualified_name": "_CloseReferralProgramViewSchema", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_OpenContentPage|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "_OpenContentPage", 
+      "qualified_name": "_OpenContentPage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_OpenContentPage.url|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "url", 
+      "qualified_name": "_OpenContentPage.url", 
+      "value_expression": "Call(func=Name(id='Field', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='True', ctx=Load())), keyword(arg='type', value=Name(id='basestring', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2capi', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='referral_program')), keyword(arg='key', value=Str(s='action'))], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ReferralProgramWebApi|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "ReferralProgramWebApi", 
+      "qualified_name": "ReferralProgramWebApi", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ReferralProgramWebApi.__referralCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "__referralCtrl", 
+      "qualified_name": "ReferralProgramWebApi.__referralCtrl", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IReferralProgramController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='_CloseReferralProgramViewSchema', ctx=Load()), Str(s='close_referral_program_view')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ReferralProgramWebApi.closeReferralProgramView|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "closeReferralProgramView", 
+      "qualified_name": "ReferralProgramWebApi.closeReferralProgramView", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

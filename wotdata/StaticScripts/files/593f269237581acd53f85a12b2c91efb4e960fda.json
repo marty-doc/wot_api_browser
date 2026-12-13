@@ -1,0 +1,330 @@
+{
+  "analyzed_source_sha1": "bec0cbd811e9c6f472c5d3f2c42168d0622aeda1", 
+  "attribute_accesses": [
+    {
+      "attribute": "RESOURCE_WELL_START", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "NOTIFICATION_TYPE.RESOURCE_WELL_START", 
+      "line_number": 11, 
+      "scope": "OpenResourceWellProgressionStartWindow.getNotType"
+    }, 
+    {
+      "attribute": "MESSAGE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "NOTIFICATION_TYPE.MESSAGE", 
+      "line_number": 25, 
+      "scope": "OpenResourceWellProgressionWindow.getNotType"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "OpenResourceWellProgressionStartWindow.doAction", 
+      "target_name": "showMainWindow"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "OpenResourceWellProgressionWindow.doAction", 
+      "target_name": "showMainWindow"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "OpenResourceWellProgressionStartWindow.getNotType", 
+      "value_expression": "Attribute(value=Name(id='NOTIFICATION_TYPE', ctx=Load()), attr='RESOURCE_WELL_START', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "OpenResourceWellProgressionStartWindow.getActions", 
+      "value_expression": "Tuple(elts=[Str(s='openResourceWellProgressionStartWindow')], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "OpenResourceWellProgressionWindow.getNotType", 
+      "value_expression": "Attribute(value=Name(id='NOTIFICATION_TYPE', ctx=Load()), attr='MESSAGE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "OpenResourceWellProgressionWindow.getActions", 
+      "value_expression": "Tuple(elts=[Str(s='OpenResourceWellProgressionWindow')], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "actions_handlers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "NOTIFICATION_TYPE", 
+      "scope": "OpenResourceWellProgressionStartWindow.getNotType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "showMainWindow", 
+      "scope": "OpenResourceWellProgressionStartWindow.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "NOTIFICATION_TYPE", 
+      "scope": "OpenResourceWellProgressionWindow.getNotType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "showMainWindow", 
+      "scope": "OpenResourceWellProgressionWindow.doAction"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NavigationDisabledActionHandler"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "notification.actions_handlers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NOTIFICATION_TYPE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "notification.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "showMainWindow"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "actions_handlers", 
+      "target_name": "resource_well.gui.shared.event_dispatcher"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "actions_handlers.OpenResourceWellProgressionStartWindow", 
+      "target_name": "NavigationDisabledActionHandler"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 21, 
+      "relation_type": "INHERITS", 
+      "source_name": "actions_handlers.OpenResourceWellProgressionWindow", 
+      "target_name": "NavigationDisabledActionHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "bec0cbd811e9c6f472c5d3f2c42168d0622aeda1", 
+  "size_bytes": 1047, 
+  "source_path": "scripts/client/resource_well/notification/actions_handlers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='NavigationDisabledActionHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "NavigationDisabledActionHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenResourceWellProgressionStartWindow|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "OpenResourceWellProgressionStartWindow", 
+      "qualified_name": "OpenResourceWellProgressionStartWindow", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenResourceWellProgressionStartWindow.getNotType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "getNotType", 
+      "qualified_name": "OpenResourceWellProgressionStartWindow.getNotType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenResourceWellProgressionStartWindow.getActions|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "getActions", 
+      "qualified_name": "OpenResourceWellProgressionStartWindow.getActions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model", 
+        "entityID", 
+        "action"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenResourceWellProgressionStartWindow.doAction|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "doAction", 
+      "qualified_name": "OpenResourceWellProgressionStartWindow.doAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='NavigationDisabledActionHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "NavigationDisabledActionHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenResourceWellProgressionWindow|class", 
+      "kind": "class", 
+      "line": 21, 
+      "name": "OpenResourceWellProgressionWindow", 
+      "qualified_name": "OpenResourceWellProgressionWindow", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenResourceWellProgressionWindow.getNotType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "getNotType", 
+      "qualified_name": "OpenResourceWellProgressionWindow.getNotType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenResourceWellProgressionWindow.getActions|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "getActions", 
+      "qualified_name": "OpenResourceWellProgressionWindow.getActions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model", 
+        "entityID", 
+        "action"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OpenResourceWellProgressionWindow.doAction|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "doAction", 
+      "qualified_name": "OpenResourceWellProgressionWindow.doAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

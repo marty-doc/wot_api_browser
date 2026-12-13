@@ -1,0 +1,236 @@
+{
+  "analyzed_source_sha1": "75a1acd71c9dc5568520814728203dcba5f99819", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "MissionAwardWindowMeta.onCurrentQuestClick"
+    }, 
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 10, 
+      "scope": "MissionAwardWindowMeta.onNextQuestClick"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 13, 
+      "scope": "MissionAwardWindowMeta.as_setDataS"
+    }, 
+    {
+      "attribute": "as_setData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setData", 
+      "line_number": 14, 
+      "scope": "MissionAwardWindowMeta.as_setDataS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 14, 
+      "scope": "MissionAwardWindowMeta.as_setDataS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MissionAwardWindowMeta.onCurrentQuestClick", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MissionAwardWindowMeta.onNextQuestClick", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MissionAwardWindowMeta.as_setDataS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MissionAwardWindowMeta.as_setDataS", 
+      "target_name": "self.flashObject.as_setData"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "MissionAwardWindowMeta.as_setDataS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "MissionAwardWindowMeta.as_setDataS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setData', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "MissionAwardWindowMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "MissionAwardWindowMeta.onCurrentQuestClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "MissionAwardWindowMeta.onNextQuestClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "MissionAwardWindowMeta.as_setDataS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "MissionAwardWindowMeta.as_setDataS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "data", 
+      "scope": "MissionAwardWindowMeta.as_setDataS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AwardWindowBase"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "MissionAwardWindowMeta", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.award_window_base"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "MissionAwardWindowMeta.MissionAwardWindowMeta", 
+      "target_name": "AwardWindowBase"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "75a1acd71c9dc5568520814728203dcba5f99819", 
+  "size_bytes": 529, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/MissionAwardWindowMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AwardWindowBase', ctx=Load())"
+      ], 
+      "bases": [
+        "AwardWindowBase"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MissionAwardWindowMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "MissionAwardWindowMeta", 
+      "qualified_name": "MissionAwardWindowMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MissionAwardWindowMeta.onCurrentQuestClick|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "onCurrentQuestClick", 
+      "qualified_name": "MissionAwardWindowMeta.onCurrentQuestClick", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MissionAwardWindowMeta.onNextQuestClick|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "onNextQuestClick", 
+      "qualified_name": "MissionAwardWindowMeta.onNextQuestClick", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MissionAwardWindowMeta.as_setDataS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "as_setDataS", 
+      "qualified_name": "MissionAwardWindowMeta.as_setDataS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "analyzed_source_sha1": "28a60b60ce123493ecb25d67052bc283e5142187", 
+  "attribute_accesses": [
+    {
+      "attribute": "getPartSlotNameByIndex", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GunInstallationSlot.getPartSlotNameByIndex", 
+      "line_number": 22, 
+      "scope": "IVehicleGunSlotComponent.getVehicleSlotName"
+    }, 
+    {
+      "attribute": "getGunInstallationIndex", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getGunInstallationIndex", 
+      "line_number": 22, 
+      "scope": "IVehicleGunSlotComponent.getVehicleSlotName"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "IVehicleGunSlotComponent.getVehicleSlotName", 
+      "target_name": "GunInstallationSlot.getPartSlotNameByIndex"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "IVehicleGunSlotComponent.getVehicleSlotName", 
+      "target_name": "self.getGunInstallationIndex"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "IVehicleSlotComponent.getVehicleSlotName", 
+      "value_expression": "Name(id='COMPOSITION_ROOT_SLOT_NAME', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "IVehicleGunSlotComponent.getGunInstallationIndex", 
+      "value_expression": "Name(id='DEFAULT_GUN_INSTALLATION_INDEX', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "IVehicleGunSlotComponent.getVehicleSlotName", 
+      "value_expression": "Call(func=Attribute(value=Name(id='GunInstallationSlot', ctx=Load()), attr='getPartSlotNameByIndex', ctx=Load()), args=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getGunInstallationIndex', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "component_interfaces", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "COMPOSITION_ROOT_SLOT_NAME", 
+      "scope": "IVehicleSlotComponent.getVehicleSlotName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "DEFAULT_GUN_INSTALLATION_INDEX", 
+      "scope": "IVehicleGunSlotComponent.getGunInstallationIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "GunInstallationSlot", 
+      "scope": "IVehicleGunSlotComponent.getVehicleSlotName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "IVehicleGunSlotComponent.getVehicleSlotName"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_interfaces", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "COMPOSITION_ROOT_SLOT_NAME"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_interfaces", 
+      "target_name": "GenericComponents"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DEFAULT_GUN_INSTALLATION_INDEX"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_interfaces", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ReprInjector"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_interfaces", 
+      "target_name": "gui.shared.utils.decorators"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GunInstallationSlot"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "component_interfaces", 
+      "target_name": "items.components.gun_installation_components"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "component_interfaces.IVehicleSlotComponent", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "component_interfaces.IVehicleGunSlotComponent", 
+      "target_name": "IVehicleSlotComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "28a60b60ce123493ecb25d67052bc283e5142187", 
+  "size_bytes": 821, 
+  "source_path": "scripts/client/vehicles/components/component_interfaces.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='ReprInjector', ctx=Load()), attr='simple', ctx=Load()), args=[Tuple(elts=[Str(s='getVehicleSlotName'), Str(s='slotName')], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleSlotComponent|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "IVehicleSlotComponent", 
+      "qualified_name": "IVehicleSlotComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleSlotComponent.getVehicleSlotName|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getVehicleSlotName", 
+      "qualified_name": "IVehicleSlotComponent.getVehicleSlotName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IVehicleSlotComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "IVehicleSlotComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleGunSlotComponent|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "IVehicleGunSlotComponent", 
+      "qualified_name": "IVehicleGunSlotComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleGunSlotComponent.getGunInstallationIndex|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getGunInstallationIndex", 
+      "qualified_name": "IVehicleGunSlotComponent.getGunInstallationIndex", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleGunSlotComponent.getVehicleSlotName|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "getVehicleSlotName", 
+      "qualified_name": "IVehicleGunSlotComponent.getVehicleSlotName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "analyzed_source_sha1": "5fbf2f7b1bd09974480a945e6ced0c8556c5941f", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 10, 
+      "scope": "HeroTankWebApiMixin"
+    }, 
+    {
+      "attribute": "getCurrentTankCD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__heroControl.getCurrentTankCD", 
+      "line_number": 14, 
+      "scope": "HeroTankWebApiMixin.getName"
+    }, 
+    {
+      "attribute": "__heroControl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__heroControl", 
+      "line_number": 14, 
+      "scope": "HeroTankWebApiMixin.getName"
+    }, 
+    {
+      "attribute": "getCurrentTankCD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__heroControl.getCurrentTankCD", 
+      "line_number": 18, 
+      "scope": "HeroTankWebApiMixin.showPreview"
+    }, 
+    {
+      "attribute": "__heroControl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__heroControl", 
+      "line_number": 18, 
+      "scope": "HeroTankWebApiMixin.showPreview"
+    }, 
+    {
+      "attribute": "goToHeroTankOnScene", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "event_dispatcher.goToHeroTankOnScene", 
+      "line_number": 20, 
+      "scope": "HeroTankWebApiMixin.showPreview"
+    }, 
+    {
+      "attribute": "LOBBY_STORE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.LOBBY_STORE", 
+      "line_number": 20, 
+      "scope": "HeroTankWebApiMixin.showPreview"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "HeroTankWebApiMixin", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "HeroTankWebApiMixin.getName", 
+      "target_name": "self.__heroControl.getCurrentTankCD"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "HeroTankWebApiMixin.showPreview", 
+      "target_name": "self.__heroControl.getCurrentTankCD"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "previewAlias"
+      ], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "HeroTankWebApiMixin.showPreview", 
+      "target_name": "event_dispatcher.goToHeroTankOnScene"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "HeroTankWebApiMixin.getName", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__heroControl', ctx=Load()), attr='getCurrentTankCD', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "HeroTankWebApiMixin.showPreview", 
+      "test": "Name(id='tankCd', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "vehicle", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dependency", 
+      "scope": "HeroTankWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "IHeroTankController", 
+      "scope": "HeroTankWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "HeroTankWebApiMixin.getName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "HeroTankWebApiMixin.showPreview"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "tankCd", 
+      "scope": "HeroTankWebApiMixin.showPreview"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "event_dispatcher", 
+      "scope": "HeroTankWebApiMixin.showPreview"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "tankCd", 
+      "scope": "HeroTankWebApiMixin.showPreview"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "VIEW_ALIAS", 
+      "scope": "HeroTankWebApiMixin.showPreview"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VIEW_ALIAS"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle", 
+      "target_name": "gui.Scaleform.daapi.settings.views"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "event_dispatcher"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle", 
+      "target_name": "gui.shared"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IHeroTankController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "w2c"
+        }, 
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "vehicle.HeroTankWebApiMixin", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5fbf2f7b1bd09974480a945e6ced0c8556c5941f", 
+  "size_bytes": 812, 
+  "source_path": "scripts/client/web/web_client_api/hero_tank/vehicle.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeroTankWebApiMixin|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "HeroTankWebApiMixin", 
+      "qualified_name": "HeroTankWebApiMixin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeroTankWebApiMixin.__heroControl|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__heroControl", 
+      "qualified_name": "HeroTankWebApiMixin.__heroControl", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IHeroTankController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "_"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='W2CSchema', ctx=Load()), Str(s='get_id')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeroTankWebApiMixin.getName|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getName", 
+      "qualified_name": "HeroTankWebApiMixin.getName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "_"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='W2CSchema', ctx=Load()), Str(s='show_preview')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeroTankWebApiMixin.showPreview|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "showPreview", 
+      "qualified_name": "HeroTankWebApiMixin.showPreview", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeroTankWebApiMixin.showPreview.tankCd|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "tankCd", 
+      "qualified_name": "HeroTankWebApiMixin.showPreview.tankCd", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__heroControl', ctx=Load()), attr='getCurrentTankCD', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

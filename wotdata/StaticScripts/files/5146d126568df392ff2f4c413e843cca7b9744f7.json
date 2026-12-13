@@ -1,0 +1,475 @@
+{
+  "analyzed_source_sha1": "24950bfd048fd821bf266368dc527d258d9c99e0", 
+  "attribute_accesses": [
+    {
+      "attribute": "CYAN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Teams.CYAN", 
+      "line_number": 8, 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "attribute": "BLUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TeamColorEnum.BLUE", 
+      "line_number": 9, 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "attribute": "YELL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Teams.YELL", 
+      "line_number": 10, 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "attribute": "YELLOW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TeamColorEnum.YELLOW", 
+      "line_number": 11, 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "attribute": "MGNT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Teams.MGNT", 
+      "line_number": 12, 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "attribute": "MAGENTA", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TeamColorEnum.MAGENTA", 
+      "line_number": 13, 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "attribute": "NEUTRAL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TeamColorEnum.NEUTRAL", 
+      "line_number": 14, 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "attribute": "CYAN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Teams.CYAN", 
+      "line_number": 18, 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "attribute": "BLUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MarkerTypeEnum.BLUE", 
+      "line_number": 19, 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "attribute": "YELL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Teams.YELL", 
+      "line_number": 20, 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "attribute": "YELLOW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MarkerTypeEnum.YELLOW", 
+      "line_number": 21, 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "attribute": "MGNT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Teams.MGNT", 
+      "line_number": 22, 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "attribute": "MAGENTA", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MarkerTypeEnum.MAGENTA", 
+      "line_number": 23, 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "attribute": "BOTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Teams.BOTS", 
+      "line_number": 24, 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "attribute": "CENTRAL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MarkerTypeEnum.CENTRAL", 
+      "line_number": 25, 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "attribute": "NONE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MarkerTypeEnum.NONE", 
+      "line_number": 26, 
+      "scope": "getMarkerTypeModelData"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "getTeamColorModelData", 
+      "test": "Compare(left=Name(id='team', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='Teams', ctx=Load()), attr='CYAN', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "getTeamColorModelData", 
+      "value_expression": "Attribute(value=Name(id='TeamColorEnum', ctx=Load()), attr='BLUE', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "getTeamColorModelData", 
+      "test": "Compare(left=Name(id='team', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='Teams', ctx=Load()), attr='YELL', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "getTeamColorModelData", 
+      "value_expression": "Attribute(value=Name(id='TeamColorEnum', ctx=Load()), attr='YELLOW', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "getTeamColorModelData", 
+      "test": "Compare(left=Name(id='team', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='Teams', ctx=Load()), attr='MGNT', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "getTeamColorModelData", 
+      "value_expression": "Attribute(value=Name(id='TeamColorEnum', ctx=Load()), attr='MAGENTA', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "getTeamColorModelData", 
+      "value_expression": "Attribute(value=Name(id='TeamColorEnum', ctx=Load()), attr='NEUTRAL', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "getMarkerTypeModelData", 
+      "test": "Compare(left=Name(id='team', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='Teams', ctx=Load()), attr='CYAN', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "getMarkerTypeModelData", 
+      "value_expression": "Attribute(value=Name(id='MarkerTypeEnum', ctx=Load()), attr='BLUE', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "getMarkerTypeModelData", 
+      "test": "Compare(left=Name(id='team', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='Teams', ctx=Load()), attr='YELL', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "getMarkerTypeModelData", 
+      "value_expression": "Attribute(value=Name(id='MarkerTypeEnum', ctx=Load()), attr='YELLOW', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 22, 
+      "scope": "getMarkerTypeModelData", 
+      "test": "Compare(left=Name(id='team', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='Teams', ctx=Load()), attr='MGNT', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "getMarkerTypeModelData", 
+      "value_expression": "Attribute(value=Name(id='MarkerTypeEnum', ctx=Load()), attr='MAGENTA', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "getMarkerTypeModelData", 
+      "test": "Compare(left=Name(id='team', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='Teams', ctx=Load()), attr='BOTS', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "getMarkerTypeModelData", 
+      "value_expression": "Attribute(value=Name(id='MarkerTypeEnum', ctx=Load()), attr='CENTRAL', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "getMarkerTypeModelData", 
+      "value_expression": "Attribute(value=Name(id='MarkerTypeEnum', ctx=Load()), attr='NONE', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "team", 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "Teams", 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "TeamColorEnum", 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "team", 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "Teams", 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "TeamColorEnum", 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "team", 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "Teams", 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "TeamColorEnum", 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "TeamColorEnum", 
+      "scope": "getTeamColorModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "team", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "Teams", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "MarkerTypeEnum", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "team", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "Teams", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "MarkerTypeEnum", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "team", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "Teams", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "MarkerTypeEnum", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "team", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "Teams", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "MarkerTypeEnum", 
+      "scope": "getMarkerTypeModelData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "MarkerTypeEnum", 
+      "scope": "getMarkerTypeModelData"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Teams"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "grinch_common.grinch_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MarkerTypeEnum"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "grinch.gui.impl.gen.view_models.views.battle.grinch_marker_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TeamColorEnum"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "grinch.gui.impl.gen.view_models.views.battle.team_score_model"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "24950bfd048fd821bf266368dc527d258d9c99e0", 
+  "size_bytes": 949, 
+  "source_path": "scripts/client/grinch/gui/impl/battle/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "team"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getTeamColorModelData|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "getTeamColorModelData", 
+      "qualified_name": "getTeamColorModelData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "team"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getMarkerTypeModelData|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getMarkerTypeModelData", 
+      "qualified_name": "getMarkerTypeModelData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

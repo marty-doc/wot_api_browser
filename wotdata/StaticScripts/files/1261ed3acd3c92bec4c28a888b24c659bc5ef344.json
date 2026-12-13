@@ -1,0 +1,389 @@
+{
+  "analyzed_source_sha1": "34c793efa92b86ebf62fae229217fb87641b1bbd", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 15, 
+      "scope": "BattleRoyaleVehiclesWatcher"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 16, 
+      "scope": "BattleRoyaleVehiclesWatcher"
+    }, 
+    {
+      "attribute": "getVehicles", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.itemsCache.items.getVehicles", 
+      "line_number": 19, 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.itemsCache.items", 
+      "line_number": 19, 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "itemsCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.itemsCache", 
+      "line_number": 19, 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "INVENTORY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "REQ_CRITERIA.INVENTORY", 
+      "line_number": 19, 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "BATTLE_ROYALE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "REQ_CRITERIA.VEHICLE.BATTLE_ROYALE", 
+      "line_number": 19, 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "attribute": "VEHICLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "REQ_CRITERIA.VEHICLE", 
+      "line_number": 19, 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleVehiclesWatcher", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleVehiclesWatcher", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles", 
+      "target_name": "viewvalues"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles", 
+      "target_name": "self.itemsCache.items.getVehicles"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "vehicles_watcher", 
+      "test": "Name(id='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles", 
+      "value_expression": "Call(func=Name(id='viewvalues', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='itemsCache', ctx=Load()), attr='items', ctx=Load()), attr='getVehicles', ctx=Load()), args=[BinOp(left=Attribute(value=Name(id='REQ_CRITERIA', ctx=Load()), attr='INVENTORY', ctx=Load()), op=BitOr(), right=UnaryOp(op=Invert(), operand=Attribute(value=Attribute(value=Name(id='REQ_CRITERIA', ctx=Load()), attr='VEHICLE', ctx=Load()), attr='BATTLE_ROYALE', ctx=Load())))], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "vehicles_watcher", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "TYPE_CHECKING", 
+      "scope": "vehicles_watcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "dependency", 
+      "scope": "BattleRoyaleVehiclesWatcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "IItemsCache", 
+      "scope": "BattleRoyaleVehiclesWatcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "dependency", 
+      "scope": "BattleRoyaleVehiclesWatcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ILobbyContext", 
+      "scope": "BattleRoyaleVehiclesWatcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "viewvalues", 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "REQ_CRITERIA", 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "REQ_CRITERIA", 
+      "scope": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "viewvalues"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TYPE_CHECKING"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseVehiclesWatcher"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "gui.prb_control.entities.base.pre_queue.vehicles_watcher"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "REQ_CRITERIA"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "gui.shared.utils.requesters.ItemsRequester"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ILobbyContext"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "skeletons.gui.lobby_context"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IItemsCache"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "skeletons.gui.shared"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Iterable"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Vehicle"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicles_watcher", 
+      "target_name": "gui.shared.gui_items.Vehicle"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "vehicles_watcher.BattleRoyaleVehiclesWatcher", 
+      "target_name": "BaseVehiclesWatcher"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "34c793efa92b86ebf62fae229217fb87641b1bbd", 
+  "size_bytes": 987, 
+  "source_path": "scripts/client/battle_royale/gui/prb_control/entities/regular/pre_queue/vehicles_watcher.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseVehiclesWatcher', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseVehiclesWatcher"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleVehiclesWatcher|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "BattleRoyaleVehiclesWatcher", 
+      "qualified_name": "BattleRoyaleVehiclesWatcher", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleVehiclesWatcher.itemsCache|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "itemsCache", 
+      "qualified_name": "BattleRoyaleVehiclesWatcher.itemsCache", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IItemsCache', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleVehiclesWatcher.lobbyContext|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "lobbyContext", 
+      "qualified_name": "BattleRoyaleVehiclesWatcher.lobbyContext", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='ILobbyContext', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "onClear"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "_getUnsuitableVehicles", 
+      "qualified_name": "BattleRoyaleVehiclesWatcher._getUnsuitableVehicles", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

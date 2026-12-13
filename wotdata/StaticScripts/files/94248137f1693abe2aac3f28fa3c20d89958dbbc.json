@@ -1,0 +1,683 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "413d48ee22668bb808ffa8f36633ba53e9457528", 
+  "attribute_accesses": [
+    {
+      "attribute": "_progressValue", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._progressValue", 
+      "line_number": 11, 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "attribute": "_readProgressValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._readProgressValue", 
+      "line_number": 11, 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "attribute": "_progressValue", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._progressValue", 
+      "line_number": 13, 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 14, 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "attribute": "_lvlUpTotalValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._lvlUpTotalValue", 
+      "line_number": 18, 
+      "scope": "SimpleProgressAchievement.getProgressValue"
+    }, 
+    {
+      "attribute": "_lvlUpValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._lvlUpValue", 
+      "line_number": 20, 
+      "scope": "SimpleProgressAchievement.getProgressValue"
+    }, 
+    {
+      "attribute": "_lvlUpTotalValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._lvlUpTotalValue", 
+      "line_number": 20, 
+      "scope": "SimpleProgressAchievement.getProgressValue"
+    }, 
+    {
+      "attribute": "getProgressValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getProgressValue", 
+      "line_number": 23, 
+      "scope": "SimpleProgressAchievement.isInNear"
+    }, 
+    {
+      "attribute": "_isDone", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDone", 
+      "line_number": 26, 
+      "scope": "SimpleProgressAchievement.hasProgress"
+    }, 
+    {
+      "attribute": "_name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._name", 
+      "line_number": 29, 
+      "scope": "SimpleProgressAchievement._readLevelUpValue"
+    }, 
+    {
+      "attribute": "_progressValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._progressValue", 
+      "line_number": 30, 
+      "scope": "SimpleProgressAchievement._readLevelUpValue"
+    }, 
+    {
+      "attribute": "_name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._name", 
+      "line_number": 34, 
+      "scope": "SimpleProgressAchievement._readLevelUpTotalValue"
+    }
+  ], 
+  "bytecode_size_bytes": 2556, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SimpleProgressAchievement.__init__", 
+      "target_name": "self._readProgressValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "SimpleProgressAchievement.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "SimpleProgressAchievement.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SimpleProgressAchievement.getProgressValue", 
+      "target_name": "float"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SimpleProgressAchievement.getProgressValue", 
+      "target_name": "float"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SimpleProgressAchievement.isInNear", 
+      "target_name": "self.getProgressValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "SimpleProgressAchievement._readLevelUpValue", 
+      "target_name": "divmod"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "SimpleProgressAchievement.__init__", 
+      "test": "Compare(left=Name(id='dossier', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "SimpleProgressAchievement.__init__", 
+      "target": "self._progressValue", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_readProgressValue', ctx=Load()), args=[Name(id='dossier', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "SimpleProgressAchievement.__init__", 
+      "target": "self._progressValue", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "SimpleProgressAchievement.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "SimpleProgressAchievement.getProgressValue", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='_lvlUpTotalValue', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "SimpleProgressAchievement.getProgressValue", 
+      "value_expression": "Num(n=1.0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "SimpleProgressAchievement.getProgressValue", 
+      "value_expression": "BinOp(left=Num(n=1), op=Sub(), right=BinOp(left=Call(func=Name(id='float', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='_lvlUpValue', ctx=Load())], keywords=[], starargs=None, kwargs=None), op=Div(), right=Call(func=Name(id='float', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='_lvlUpTotalValue', ctx=Load())], keywords=[], starargs=None, kwargs=None)))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "SimpleProgressAchievement.isInNear", 
+      "value_expression": "Compare(left=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getProgressValue', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ops=[Gt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "SimpleProgressAchievement.hasProgress", 
+      "value_expression": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='_isDone', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "SimpleProgressAchievement._readLevelUpValue", 
+      "value_expression": "BinOp(left=Name(id='minValue', ctx=Load()), op=Sub(), right=Name(id='series', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "SimpleProgressAchievement._readLevelUpTotalValue", 
+      "value_expression": "Subscript(value=Name(id='RECORD_CONFIGS', ctx=Load()), slice=Index(value=Attribute(value=Name(id='self', ctx=Load()), attr='_name', ctx=Load())), ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "SimpleProgressAchievement._readProgressValue", 
+      "value_expression": "Num(n=0)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_gluf9n', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\94248137f169_simple_progress.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1359, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2556, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:14:33 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:14:33 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "simple_progress", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dossier", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "dossier", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "super", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "SimpleProgressAchievement", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "name", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "block", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "dossier", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "value", 
+      "scope": "SimpleProgressAchievement.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement.getProgressValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "float", 
+      "scope": "SimpleProgressAchievement.getProgressValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement.getProgressValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "float", 
+      "scope": "SimpleProgressAchievement.getProgressValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement.getProgressValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement.isInNear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement.hasProgress"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "RECORD_CONFIGS", 
+      "scope": "SimpleProgressAchievement._readLevelUpValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement._readLevelUpValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "divmod", 
+      "scope": "SimpleProgressAchievement._readLevelUpValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement._readLevelUpValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "minValue", 
+      "scope": "SimpleProgressAchievement._readLevelUpValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "minValue", 
+      "scope": "SimpleProgressAchievement._readLevelUpValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "series", 
+      "scope": "SimpleProgressAchievement._readLevelUpValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "RECORD_CONFIGS", 
+      "scope": "SimpleProgressAchievement._readLevelUpTotalValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "self", 
+      "scope": "SimpleProgressAchievement._readLevelUpTotalValue"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }, 
+        {
+          "alias": "", 
+          "name": "division"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "simple_progress", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RegularAchievement"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "simple_progress", 
+      "target_name": "gui.shared.gui_items.dossier.achievements.abstract.regular"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RECORD_CONFIGS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "simple_progress", 
+      "target_name": "dossiers2.custom.config"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "simple_progress.SimpleProgressAchievement", 
+      "target_name": "RegularAchievement"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "450b9d101f4377222b7686405cf5ab3cd875488d", 
+  "size_bytes": 1359, 
+  "source_path": "scripts/client/gui/shared/gui_items/dossier/achievements/abstract/simple_progress.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='RegularAchievement', ctx=Load())"
+      ], 
+      "bases": [
+        "RegularAchievement"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SimpleProgressAchievement|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "SimpleProgressAchievement", 
+      "qualified_name": "SimpleProgressAchievement", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SimpleProgressAchievement.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "SimpleProgressAchievement.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='_progressValue')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name", 
+        "block", 
+        "dossier", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SimpleProgressAchievement.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "SimpleProgressAchievement.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SimpleProgressAchievement.getProgressValue|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getProgressValue", 
+      "qualified_name": "SimpleProgressAchievement.getProgressValue", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SimpleProgressAchievement.isInNear|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "isInNear", 
+      "qualified_name": "SimpleProgressAchievement.isInNear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SimpleProgressAchievement.hasProgress|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "hasProgress", 
+      "qualified_name": "SimpleProgressAchievement.hasProgress", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "dossier"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SimpleProgressAchievement._readLevelUpValue|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "_readLevelUpValue", 
+      "qualified_name": "SimpleProgressAchievement._readLevelUpValue", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SimpleProgressAchievement._readLevelUpValue.minValue|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "minValue", 
+      "qualified_name": "SimpleProgressAchievement._readLevelUpValue.minValue", 
+      "value_expression": "Subscript(value=Name(id='RECORD_CONFIGS', ctx=Load()), slice=Index(value=Attribute(value=Name(id='self', ctx=Load()), attr='_name', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "dossier"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SimpleProgressAchievement._readLevelUpTotalValue|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "_readLevelUpTotalValue", 
+      "qualified_name": "SimpleProgressAchievement._readLevelUpTotalValue", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "dossier"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SimpleProgressAchievement._readProgressValue|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "_readProgressValue", 
+      "qualified_name": "SimpleProgressAchievement._readProgressValue", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

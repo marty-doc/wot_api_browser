@@ -1,0 +1,191 @@
+{
+  "analyzed_source_sha1": "04f134dbc0b950f5083759ff82a9fde86ecf95c2", 
+  "attribute_accesses": [
+    {
+      "attribute": "pack", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "RosterSlot10().pack", 
+      "line_number": 10, 
+      "scope": "GrinchRoster"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchRoster", 
+      "target_name": "RosterSlot10().pack"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchRoster", 
+      "target_name": "RosterSlot10"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "grinch_roster_config", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "RosterSlot10", 
+      "scope": "GrinchRoster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "RosterSlot10", 
+      "scope": "GrinchRoster"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "BaseUnitRosterLimits", 
+      "scope": "GrinchRoster"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_roster_config", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseUnitRoster"
+        }, 
+        {
+          "alias": "", 
+          "name": "BaseUnitRosterLimits"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_roster_config", 
+      "target_name": "UnitRoster"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RosterSlot10"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_roster_config", 
+      "target_name": "unit_roster_config"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "grinch_roster_config.GrinchRoster", 
+      "target_name": "BaseUnitRoster"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "04f134dbc0b950f5083759ff82a9fde86ecf95c2", 
+  "size_bytes": 427, 
+  "source_path": "scripts/common/grinch_common/grinch_roster_config.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseUnitRoster', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseUnitRoster"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchRoster|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "GrinchRoster", 
+      "qualified_name": "GrinchRoster", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchRoster.MAX_SLOTS|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "MAX_SLOTS", 
+      "qualified_name": "GrinchRoster.MAX_SLOTS", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchRoster.MAX_EMPTY_SLOTS|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "MAX_EMPTY_SLOTS", 
+      "qualified_name": "GrinchRoster.MAX_EMPTY_SLOTS", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchRoster.SLOT_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "SLOT_TYPE", 
+      "qualified_name": "GrinchRoster.SLOT_TYPE", 
+      "value_expression": "Name(id='RosterSlot10', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchRoster.DEFAULT_SLOT_PACK|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "DEFAULT_SLOT_PACK", 
+      "qualified_name": "GrinchRoster.DEFAULT_SLOT_PACK", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='RosterSlot10', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='pack', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchRoster.LIMITS_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "LIMITS_TYPE", 
+      "qualified_name": "GrinchRoster.LIMITS_TYPE", 
+      "value_expression": "Name(id='BaseUnitRosterLimits', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

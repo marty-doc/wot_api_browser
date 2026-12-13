@@ -1,0 +1,146 @@
+{
+  "analyzed_source_sha1": "00c69c0d24bfe27a111039b5813d336ecefc1c76", 
+  "attribute_accesses": [
+    {
+      "attribute": "_model", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._model", 
+      "line_number": 7, 
+      "scope": "BaseMessagesController.__init__"
+    }, 
+    {
+      "attribute": "_model", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._model", 
+      "line_number": 10, 
+      "scope": "BaseMessagesController.cleanUp"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 7, 
+      "scope": "BaseMessagesController.__init__", 
+      "target": "self._model", 
+      "value_expression": "Name(id='model', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "BaseMessagesController.cleanUp", 
+      "target": "self._model", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "BaseMessagesController.cleanUp", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "BaseMessagesController", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "BaseMessagesController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "model", 
+      "scope": "BaseMessagesController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "BaseMessagesController.cleanUp"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "BaseMessagesController.cleanUp"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "BaseMessagesController.BaseMessagesController", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "00c69c0d24bfe27a111039b5813d336ecefc1c76", 
+  "size_bytes": 251, 
+  "source_path": "scripts/client/notification/BaseMessagesController.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseMessagesController|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "BaseMessagesController", 
+      "qualified_name": "BaseMessagesController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseMessagesController.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "__init__", 
+      "qualified_name": "BaseMessagesController.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseMessagesController.cleanUp|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "cleanUp", 
+      "qualified_name": "BaseMessagesController.cleanUp", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

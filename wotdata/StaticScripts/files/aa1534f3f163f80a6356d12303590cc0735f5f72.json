@@ -1,0 +1,660 @@
+{
+  "analyzed_source_sha1": "e9cb7024ec83447f2220546942de97e184560e82", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "base", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ABCMeta"
+        }, 
+        {
+          "alias": "", 
+          "name": "abstractmethod"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "abc"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "with_metaclass"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base", 
+      "target_name": "py2to3.patched_future"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "base.BaseDataAccessor", 
+      "target_name": "with_metaclass()"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e9cb7024ec83447f2220546942de97e184560e82", 
+  "size_bytes": 2750, 
+  "source_path": "scripts/client_common/client_request_lib/data_sources/base.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='BaseDataAccessor')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Call(func=Name(id='with_metaclass', ctx=Load()), args=[Name(id='ABCMeta', ctx=Load()), Name(id='object', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "bases": [
+        "with_metaclass()"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "BaseDataAccessor", 
+      "qualified_name": "BaseDataAccessor", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "BaseDataAccessor.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "account_id", 
+        "spa_token", 
+        "jwt"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.login|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "login", 
+      "qualified_name": "BaseDataAccessor.login", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.logout|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "logout", 
+      "qualified_name": "BaseDataAccessor.logout", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_ids", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_clans_ratings|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "get_clans_ratings", 
+      "qualified_name": "BaseDataAccessor.get_clans_ratings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "account_ids"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_accounts_names|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "get_accounts_names", 
+      "qualified_name": "BaseDataAccessor.get_accounts_names", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_id", 
+        "fields", 
+        "statuses", 
+        "offset", 
+        "limit"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Num(n=0)", 
+        "Num(n=18)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_clan_invites|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "get_clan_invites", 
+      "qualified_name": "BaseDataAccessor.get_clan_invites", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "fields", 
+        "statuses", 
+        "offset", 
+        "limit"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Num(n=0)", 
+        "Num(n=18)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_account_invites|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "get_account_invites", 
+      "qualified_name": "BaseDataAccessor.get_account_invites", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "account_id", 
+        "since"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_account_applications_count_since|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "get_account_applications_count_since", 
+      "qualified_name": "BaseDataAccessor.get_account_applications_count_since", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_id", 
+        "since"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_clan_invites_count_since|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "get_clan_invites_count_since", 
+      "qualified_name": "BaseDataAccessor.get_clan_invites_count_since", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_id", 
+        "fields", 
+        "statuses", 
+        "offset", 
+        "limit"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Num(n=0)", 
+        "Num(n=18)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_clan_applications|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 44, 
+      "name": "get_clan_applications", 
+      "qualified_name": "BaseDataAccessor.get_clan_applications", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "search", 
+        "get_total_count", 
+        "fields", 
+        "offset", 
+        "limit"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='False', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Num(n=0)", 
+        "Num(n=18)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.search_clans|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 48, 
+      "name": "search_clans", 
+      "qualified_name": "BaseDataAccessor.search_clans", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_ids", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_clans_info|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 52, 
+      "name": "get_clans_info", 
+      "qualified_name": "BaseDataAccessor.get_clans_info", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_id", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_clan_members|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 56, 
+      "name": "get_clan_members", 
+      "qualified_name": "BaseDataAccessor.get_clan_members", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_id", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_clan_favorite_attributes|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 60, 
+      "name": "get_clan_favorite_attributes", 
+      "qualified_name": "BaseDataAccessor.get_clan_favorite_attributes", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "account_ids", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_accounts_clans|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 64, 
+      "name": "get_accounts_clans", 
+      "qualified_name": "BaseDataAccessor.get_accounts_clans", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "account_ids", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_accounts_info|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 68, 
+      "name": "get_accounts_info", 
+      "qualified_name": "BaseDataAccessor.get_accounts_info", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_id", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_clan_provinces|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 72, 
+      "name": "get_clan_provinces", 
+      "qualified_name": "BaseDataAccessor.get_clan_provinces", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_id", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_clan_globalmap_stats|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 76, 
+      "name": "get_clan_globalmap_stats", 
+      "qualified_name": "BaseDataAccessor.get_clan_globalmap_stats", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "front_names", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_fronts_info|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 80, 
+      "name": "get_fronts_info", 
+      "qualified_name": "BaseDataAccessor.get_fronts_info", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_id", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_stronghold_info|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 84, 
+      "name": "get_stronghold_info", 
+      "qualified_name": "BaseDataAccessor.get_stronghold_info", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_id", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_strongholds_statistics|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 88, 
+      "name": "get_strongholds_statistics", 
+      "qualified_name": "BaseDataAccessor.get_strongholds_statistics", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback", 
+        "clan_id", 
+        "fields"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseDataAccessor.get_strongholds_state|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 92, 
+      "name": "get_strongholds_state", 
+      "qualified_name": "BaseDataAccessor.get_strongholds_state", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

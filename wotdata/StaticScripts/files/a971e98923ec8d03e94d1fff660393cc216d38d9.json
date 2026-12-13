@@ -1,0 +1,118 @@
+{
+  "analyzed_source_sha1": "6cbcd3e44bee7476301c634819a86351aafdcc3c", 
+  "attribute_accesses": [
+    {
+      "attribute": "version_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.version_info", 
+      "line_number": 5, 
+      "scope": "__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "__init__", 
+      "target_name": "ImportError"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "__init__", 
+      "test": "Compare(left=Subscript(value=Attribute(value=Name(id='sys', ctx=Load()), attr='version_info', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load()), ops=[Lt()], comparators=[Num(n=3)])"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ImportError', ctx=Load()), args=[Str(s='This package should not be accessible on Python 3. Either you are trying to run from the python-future src folder or your installation of python-future is corrupted.')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 8, 
+      "scope": "__init__"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "True", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "sys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "ImportError", 
+      "scope": "__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "markupbase"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6cbcd3e44bee7476301c634819a86351aafdcc3c", 
+  "size_bytes": 423, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/_markupbase/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__future_module__|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "__future_module__", 
+      "qualified_name": "__future_module__", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

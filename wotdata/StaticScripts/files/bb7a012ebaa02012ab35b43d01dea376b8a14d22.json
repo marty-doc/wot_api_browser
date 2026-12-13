@@ -1,0 +1,154 @@
+{
+  "analyzed_source_sha1": "e050e0375fc0cbf36869632139fa755be2520091", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "FixReduce.transform", 
+      "target_name": "touch_import"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_reduce", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "True", 
+      "scope": "FixReduce"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "touch_import", 
+      "scope": "FixReduce.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "node", 
+      "scope": "FixReduce.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_reduce", 
+      "target_name": "lib2to3"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "touch_import"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_reduce", 
+      "target_name": "lib2to3.fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_reduce.FixReduce", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e050e0375fc0cbf36869632139fa755be2520091", 
+  "size_bytes": 717, 
+  "source_path": "scripts/common/Lib/lib2to3/fixes/fix_reduce.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixReduce|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FixReduce", 
+      "qualified_name": "FixReduce", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixReduce.BM_compatible|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "BM_compatible", 
+      "qualified_name": "FixReduce.BM_compatible", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixReduce.order|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "order", 
+      "qualified_name": "FixReduce.order", 
+      "value_expression": "Str(s='pre')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixReduce.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "PATTERN", 
+      "qualified_name": "FixReduce.PATTERN", 
+      "value_expression": "Str(s=\"\\n    power< 'reduce'\\n        trailer< '('\\n            arglist< (\\n                (not(argument<any '=' any>) any ','\\n                 not(argument<any '=' any>) any) |\\n                (not(argument<any '=' any>) any ','\\n                 not(argument<any '=' any>) any ','\\n                 not(argument<any '=' any>) any)\\n            ) >\\n        ')' >\\n    >\\n    \")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixReduce.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "transform", 
+      "qualified_name": "FixReduce.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

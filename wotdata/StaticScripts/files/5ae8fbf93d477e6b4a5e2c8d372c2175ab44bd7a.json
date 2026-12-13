@@ -1,0 +1,288 @@
+{
+  "analyzed_source_sha1": "4d9a38f5dc3da23d580d00ffeec38287452cbaf9", 
+  "attribute_accesses": [
+    {
+      "attribute": "Event", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Event.Event", 
+      "line_number": 7, 
+      "scope": "_InputHandler"
+    }, 
+    {
+      "attribute": "Event", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Event.Event", 
+      "line_number": 8, 
+      "scope": "_InputHandler"
+    }, 
+    {
+      "attribute": "isKeyDown", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "event.isKeyDown", 
+      "line_number": 11, 
+      "scope": "_InputHandler.handleKeyEvent"
+    }, 
+    {
+      "attribute": "onKeyDown", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onKeyDown", 
+      "line_number": 12, 
+      "scope": "_InputHandler.handleKeyEvent"
+    }, 
+    {
+      "attribute": "onKeyUp", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onKeyUp", 
+      "line_number": 14, 
+      "scope": "_InputHandler.handleKeyEvent"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_InputHandler", 
+      "target_name": "Event.Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_InputHandler", 
+      "target_name": "Event.Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_InputHandler.handleKeyEvent", 
+      "target_name": "event.isKeyDown"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_InputHandler.handleKeyEvent", 
+      "target_name": "self.onKeyDown"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_InputHandler.handleKeyEvent", 
+      "target_name": "self.onKeyUp"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "InputHandler", 
+      "target_name": "_InputHandler"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "_InputHandler.handleKeyEvent", 
+      "test": "Call(func=Attribute(value=Name(id='event', ctx=Load()), attr='isKeyDown', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "InputHandler", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "None", 
+      "scope": "InputHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "Event", 
+      "scope": "_InputHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "Event", 
+      "scope": "_InputHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "event", 
+      "scope": "_InputHandler.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "_InputHandler.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "event", 
+      "scope": "_InputHandler.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "_InputHandler.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "event", 
+      "scope": "_InputHandler.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "_InputHandler", 
+      "scope": "InputHandler"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "InputHandler", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "InputHandler", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "InputHandler._InputHandler", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4d9a38f5dc3da23d580d00ffeec38287452cbaf9", 
+  "size_bytes": 409, 
+  "source_path": "scripts/client/gui/InputHandler.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "g_instance|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "g_instance", 
+      "qualified_name": "g_instance", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_InputHandler|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "_InputHandler", 
+      "qualified_name": "_InputHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_InputHandler.onKeyDown|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "onKeyDown", 
+      "qualified_name": "_InputHandler.onKeyDown", 
+      "value_expression": "Call(func=Attribute(value=Name(id='Event', ctx=Load()), attr='Event', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_InputHandler.onKeyUp|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "onKeyUp", 
+      "qualified_name": "_InputHandler.onKeyUp", 
+      "value_expression": "Call(func=Attribute(value=Name(id='Event', ctx=Load()), attr='Event', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "event"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_InputHandler.handleKeyEvent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "handleKeyEvent", 
+      "qualified_name": "_InputHandler.handleKeyEvent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "g_instance|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "g_instance", 
+      "qualified_name": "g_instance", 
+      "value_expression": "Call(func=Name(id='_InputHandler', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

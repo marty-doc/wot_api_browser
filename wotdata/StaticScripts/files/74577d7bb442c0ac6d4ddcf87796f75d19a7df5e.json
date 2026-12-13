@@ -1,0 +1,286 @@
+{
+  "analyzed_source_sha1": "37b1579a4eea8975ad7e0aee462baee5e348990c", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.resetVehicleFilter"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS"
+    }, 
+    {
+      "attribute": "as_initVehicleFilter", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_initVehicleFilter", 
+      "line_number": 11, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 14, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS"
+    }, 
+    {
+      "attribute": "as_updateVehicleFilterButton", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_updateVehicleFilterButton", 
+      "line_number": 15, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 15, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ItemsWithVehicleFilterTabViewMeta.resetVehicleFilter", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS", 
+      "target_name": "self.flashObject.as_initVehicleFilter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS", 
+      "target_name": "self.flashObject.as_updateVehicleFilterButton"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_initVehicleFilter', ctx=Load()), args=[Name(id='vehicleFilterVO', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_updateVehicleFilterButton', ctx=Load()), args=[Name(id='vehicleFilterVO', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ItemsWithVehicleFilterTabViewMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.resetVehicleFilter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "vehicleFilterVO", 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "vehicleFilterVO", 
+      "scope": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FiltrableInventoryCategoryByTypeTabView"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ItemsWithVehicleFilterTabViewMeta", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.storage.inventory.filters.filter_by_type"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ItemsWithVehicleFilterTabViewMeta.ItemsWithVehicleFilterTabViewMeta", 
+      "target_name": "FiltrableInventoryCategoryByTypeTabView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "37b1579a4eea8975ad7e0aee462baee5e348990c", 
+  "size_bytes": 756, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/ItemsWithVehicleFilterTabViewMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='FiltrableInventoryCategoryByTypeTabView', ctx=Load())"
+      ], 
+      "bases": [
+        "FiltrableInventoryCategoryByTypeTabView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ItemsWithVehicleFilterTabViewMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ItemsWithVehicleFilterTabViewMeta", 
+      "qualified_name": "ItemsWithVehicleFilterTabViewMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ItemsWithVehicleFilterTabViewMeta.resetVehicleFilter|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "resetVehicleFilter", 
+      "qualified_name": "ItemsWithVehicleFilterTabViewMeta.resetVehicleFilter", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehicleFilterVO"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_initVehicleFilterS", 
+      "qualified_name": "ItemsWithVehicleFilterTabViewMeta.as_initVehicleFilterS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehicleFilterVO"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "as_updateVehicleFilterButtonS", 
+      "qualified_name": "ItemsWithVehicleFilterTabViewMeta.as_updateVehicleFilterButtonS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

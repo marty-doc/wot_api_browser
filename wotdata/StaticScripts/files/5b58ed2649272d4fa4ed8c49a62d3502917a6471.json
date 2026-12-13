@@ -1,0 +1,100 @@
+{
+  "analyzed_source_sha1": "e5724f3ae5fb418627c51cd652dece1e35051319", 
+  "attribute_accesses": [
+    {
+      "attribute": "warn", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "warnings.warn", 
+      "line_number": 3, 
+      "scope": "sre"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 3, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "sre", 
+      "target_name": "warnings.warn"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "sre", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "warnings", 
+      "scope": "sre"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "DeprecationWarning", 
+      "scope": "sre"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sre", 
+      "target_name": "warnings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sre", 
+      "target_name": "re"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "__all__"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sre", 
+      "target_name": "re"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_compile"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sre", 
+      "target_name": "re"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e5724f3ae5fb418627c51cd652dece1e35051319", 
+  "size_bytes": 220, 
+  "source_path": "scripts/common/Lib/sre.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": []
+}

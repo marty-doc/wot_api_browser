@@ -1,0 +1,719 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "80173c3c26661d4a8cec6dda0e7d5053c5d8c0c9", 
+  "attribute_accesses": [
+    {
+      "attribute": "version_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.version_info", 
+      "line_number": 4, 
+      "scope": "AES"
+    }, 
+    {
+      "attribute": "version_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.version_info", 
+      "line_number": 4, 
+      "scope": "AES"
+    }, 
+    {
+      "attribute": "have_aes_ni", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cpuid.have_aes_ni", 
+      "line_number": 10, 
+      "scope": "AES"
+    }, 
+    {
+      "attribute": "has_key", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "kwargs.has_key", 
+      "line_number": 21, 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "blockalgo.BlockAlgo.__init__", 
+      "line_number": 25, 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "attribute": "BlockAlgo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "blockalgo.BlockAlgo", 
+      "line_number": 25, 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "blockalgo.BlockAlgo.__init__", 
+      "line_number": 27, 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "attribute": "BlockAlgo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "blockalgo.BlockAlgo", 
+      "line_number": 27, 
+      "scope": "AESCipher.__init__"
+    }
+  ], 
+  "bytecode_size_bytes": 1684, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AES", 
+      "target_name": "cpuid.have_aes_ni"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AESCipher.__init__", 
+      "target_name": "kwargs.has_key"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "AESCipher.__init__", 
+      "target_name": "blockalgo.BlockAlgo.__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "AESCipher.__init__", 
+      "target_name": "blockalgo.BlockAlgo.__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "new", 
+      "target_name": "AESCipher"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "AES", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Subscript(value=Attribute(value=Name(id='sys', ctx=Load()), attr='version_info', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load()), ops=[Eq()], comparators=[Num(n=2)]), Compare(left=Subscript(value=Attribute(value=Name(id='sys', ctx=Load()), attr='version_info', ctx=Load()), slice=Index(value=Num(n=1)), ctx=Load()), ops=[Eq()], comparators=[Num(n=1)])])"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 9, 
+      "scope": "AES"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "AES", 
+      "test": "Call(func=Attribute(value=Name(id='cpuid', ctx=Load()), attr='have_aes_ni', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 14, 
+      "scope": "AES", 
+      "target": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "AESCipher.__init__", 
+      "test": "Call(func=Attribute(value=Name(id='kwargs', ctx=Load()), attr='has_key', ctx=Load()), args=[Str(s='use_aesni')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 23, 
+      "scope": "AESCipher.__init__", 
+      "targets": [
+        "Subscript(value=Name(id='kwargs', ctx=Load()), slice=Index(value=Str(s='use_aesni')), ctx=Del())"
+      ]
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "AESCipher.__init__", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Name(id='_AESNI', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Name(id='use_aesni', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "AESCipher.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "new", 
+      "value_expression": "Call(func=Name(id='AESCipher', ctx=Load()), args=[Name(id='key', ctx=Load())], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_mfah3q', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\e035ea1c81ae_AES.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1185, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1684, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:22:28 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:22:28 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "AES", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "sys", 
+      "scope": "AES"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "sys", 
+      "scope": "AES"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "cpuid", 
+      "scope": "AES"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "None", 
+      "scope": "AES"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ImportError", 
+      "scope": "AES"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "AES"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "True", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "kwargs", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "kwargs", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "kwargs", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "_AESNI", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "None", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "use_aesni", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "blockalgo", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "_AESNI", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "key", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "args", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "kwargs", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "blockalgo", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "_AES", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "key", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "args", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "kwargs", 
+      "scope": "AESCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "AESCipher", 
+      "scope": "new"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "key", 
+      "scope": "new"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "args", 
+      "scope": "new"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "kwargs", 
+      "scope": "new"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AES", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AES", 
+      "target_name": "Crypto.Util.py21compat"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "blockalgo"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AES", 
+      "target_name": "Crypto.Cipher"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AES", 
+      "target_name": "_AES"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "cpuid"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AES", 
+      "target_name": "Crypto.Util"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_AESNI"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AES", 
+      "target_name": "Crypto.Cipher"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 17, 
+      "relation_type": "INHERITS", 
+      "source_name": "AES.AESCipher", 
+      "target_name": "blockalgo.BlockAlgo"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c41bb6a7c786ce58b6283d5d3a048718562cba38", 
+  "size_bytes": 1185, 
+  "source_path": "scripts/common/Lib/Crypto/Cipher/AES.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__revision__|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "__revision__", 
+      "qualified_name": "__revision__", 
+      "value_expression": "Str(s='$Id$')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_AESNI|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "_AESNI", 
+      "qualified_name": "_AESNI", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_AESNI|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "_AESNI", 
+      "qualified_name": "_AESNI", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='blockalgo', ctx=Load()), attr='BlockAlgo', ctx=Load())"
+      ], 
+      "bases": [
+        "blockalgo.BlockAlgo"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AESCipher|class", 
+      "kind": "class", 
+      "line": 17, 
+      "name": "AESCipher", 
+      "qualified_name": "AESCipher", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "key"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AESCipher.__init__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 19, 
+      "name": "__init__", 
+      "qualified_name": "AESCipher.__init__", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AESCipher.__init__.use_aesni|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "use_aesni", 
+      "qualified_name": "AESCipher.__init__.use_aesni", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AESCipher.__init__.use_aesni|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "use_aesni", 
+      "qualified_name": "AESCipher.__init__.use_aesni", 
+      "value_expression": "Subscript(value=Name(id='kwargs', ctx=Load()), slice=Index(value=Str(s='use_aesni')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "key"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "new|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 31, 
+      "name": "new", 
+      "qualified_name": "new", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_ECB|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "MODE_ECB", 
+      "qualified_name": "MODE_ECB", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_CBC|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "MODE_CBC", 
+      "qualified_name": "MODE_CBC", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_CFB|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "MODE_CFB", 
+      "qualified_name": "MODE_CFB", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_PGP|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "MODE_PGP", 
+      "qualified_name": "MODE_PGP", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_OFB|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "MODE_OFB", 
+      "qualified_name": "MODE_OFB", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_CTR|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "MODE_CTR", 
+      "qualified_name": "MODE_CTR", 
+      "value_expression": "Num(n=6)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_OPENPGP|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "MODE_OPENPGP", 
+      "qualified_name": "MODE_OPENPGP", 
+      "value_expression": "Num(n=7)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_CCM|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "MODE_CCM", 
+      "qualified_name": "MODE_CCM", 
+      "value_expression": "Num(n=8)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_EAX|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "MODE_EAX", 
+      "qualified_name": "MODE_EAX", 
+      "value_expression": "Num(n=9)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_SIV|assignment", 
+      "kind": "assignment", 
+      "line": 44, 
+      "name": "MODE_SIV", 
+      "qualified_name": "MODE_SIV", 
+      "value_expression": "Num(n=10)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MODE_GCM|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "MODE_GCM", 
+      "qualified_name": "MODE_GCM", 
+      "value_expression": "Num(n=11)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "block_size|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "block_size", 
+      "qualified_name": "block_size", 
+      "value_expression": "Num(n=16)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "key_size|assignment", 
+      "kind": "assignment", 
+      "line": 47, 
+      "name": "key_size", 
+      "qualified_name": "key_size", 
+      "value_expression": "Tuple(elts=[Num(n=16), Num(n=24), Num(n=32)], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

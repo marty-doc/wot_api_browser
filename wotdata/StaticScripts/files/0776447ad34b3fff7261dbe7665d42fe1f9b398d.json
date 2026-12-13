@@ -1,0 +1,679 @@
+{
+  "analyzed_source_sha1": "d4edcf77115d3cd0b43e8cfdfcecb68667a99b09", 
+  "attribute_accesses": [
+    {
+      "attribute": "__event", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__event", 
+      "line_number": 12, 
+      "scope": "EventBridge.__init__"
+    }, 
+    {
+      "attribute": "__scope", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__scope", 
+      "line_number": 13, 
+      "scope": "EventBridge.__init__"
+    }, 
+    {
+      "attribute": "handleEvent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_eventBus.handleEvent", 
+      "line_number": 16, 
+      "scope": "EventBridge.__call__"
+    }, 
+    {
+      "attribute": "__event", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__event", 
+      "line_number": 16, 
+      "scope": "EventBridge.__call__"
+    }, 
+    {
+      "attribute": "__scope", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__scope", 
+      "line_number": 16, 
+      "scope": "EventBridge.__call__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 22, 
+      "scope": "FunSelectionEvent.__init__"
+    }, 
+    {
+      "attribute": "SUB_SELECTION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "FunEventType.SUB_SELECTION", 
+      "line_number": 22, 
+      "scope": "FunSelectionEvent.__init__"
+    }, 
+    {
+      "attribute": "selectedSubModeID", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.selectedSubModeID", 
+      "line_number": 23, 
+      "scope": "FunSelectionEvent.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 29, 
+      "scope": "FunSubModesEvent.__init__"
+    }, 
+    {
+      "attribute": "subModes", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.subModes", 
+      "line_number": 30, 
+      "scope": "FunSubModesEvent.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "scope"
+      ], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventBridge.__call__", 
+      "target_name": "g_eventBus.handleEvent"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FunSelectionEvent.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FunSelectionEvent.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FunSubModesEvent.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FunSubModesEvent.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "EventBridge.__init__", 
+      "target": "self.__event", 
+      "value_expression": "Name(id='event', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "EventBridge.__init__", 
+      "target": "self.__scope", 
+      "value_expression": "Name(id='scope', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 23, 
+      "scope": "FunSelectionEvent.__init__", 
+      "target": "self.selectedSubModeID", 
+      "value_expression": "Name(id='selectedSubModeID', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 30, 
+      "scope": "FunSubModesEvent.__init__", 
+      "target": "self.subModes", 
+      "value_expression": "Name(id='subModes', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "events", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "EventBridge.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "event", 
+      "scope": "EventBridge.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "EventBridge.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "scope", 
+      "scope": "EventBridge.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "g_eventBus", 
+      "scope": "EventBridge.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "EventBridge.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "EventBridge.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "super", 
+      "scope": "FunSelectionEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "FunSelectionEvent", 
+      "scope": "FunSelectionEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "FunSelectionEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "FunEventType", 
+      "scope": "FunSelectionEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "FunSelectionEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "selectedSubModeID", 
+      "scope": "FunSelectionEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "super", 
+      "scope": "FunSubModesEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "FunSubModesEvent", 
+      "scope": "FunSubModesEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "FunSubModesEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "eventType", 
+      "scope": "FunSubModesEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "ctx", 
+      "scope": "FunSubModesEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "FunSubModesEvent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "subModes", 
+      "scope": "FunSubModesEvent.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "unique"
+        }, 
+        {
+          "alias": "", 
+          "name": "IntEnum"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EVENT_BUS_SCOPE"
+        }, 
+        {
+          "alias": "", 
+          "name": "g_eventBus"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events", 
+      "target_name": "gui.shared"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HasCtxEvent"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events", 
+      "target_name": "gui.shared.events"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SharedEvent"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events", 
+      "target_name": "gui.shared.event_bus"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.EventBridge", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 19, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.FunSelectionEvent", 
+      "target_name": "SharedEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 26, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.FunSubModesEvent", 
+      "target_name": "HasCtxEvent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 33, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.FunEventScope", 
+      "target_name": "IntEnum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 40, 
+      "relation_type": "INHERITS", 
+      "source_name": "events.FunEventType", 
+      "target_name": "IntEnum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d4edcf77115d3cd0b43e8cfdfcecb68667a99b09", 
+  "size_bytes": 1290, 
+  "source_path": "scripts/client/fun_random/gui/shared/events.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBridge|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "EventBridge", 
+      "qualified_name": "EventBridge", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBridge.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__slots__", 
+      "qualified_name": "EventBridge.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='__event'), Str(s='__scope')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "event", 
+        "scope"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Attribute(value=Name(id='EVENT_BUS_SCOPE', ctx=Load()), attr='DEFAULT', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBridge.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "__init__", 
+      "qualified_name": "EventBridge.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventBridge.__call__|method", 
+      "kind": "method", 
+      "kwarg": "__", 
+      "line": 15, 
+      "name": "__call__", 
+      "qualified_name": "EventBridge.__call__", 
+      "return_annotation": "", 
+      "vararg": "_", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='SharedEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "SharedEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunSelectionEvent|class", 
+      "kind": "class", 
+      "line": 19, 
+      "name": "FunSelectionEvent", 
+      "qualified_name": "FunSelectionEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "selectedSubModeID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunSelectionEvent.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "__init__", 
+      "qualified_name": "FunSelectionEvent.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='HasCtxEvent', ctx=Load())"
+      ], 
+      "bases": [
+        "HasCtxEvent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunSubModesEvent|class", 
+      "kind": "class", 
+      "line": 26, 
+      "name": "FunSubModesEvent", 
+      "qualified_name": "FunSubModesEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "eventType", 
+        "subModes", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunSubModesEvent.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "__init__", 
+      "qualified_name": "FunSubModesEvent.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IntEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "IntEnum"
+      ], 
+      "decorators": [
+        "Name(id='unique', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEventScope|class", 
+      "kind": "class", 
+      "line": 33, 
+      "name": "FunEventScope", 
+      "qualified_name": "FunEventScope", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEventScope.DEFAULT|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "DEFAULT", 
+      "qualified_name": "FunEventScope.DEFAULT", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEventScope.DESIRABLE|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "DESIRABLE", 
+      "qualified_name": "FunEventScope.DESIRABLE", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IntEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "IntEnum"
+      ], 
+      "decorators": [
+        "Name(id='unique', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEventType|class", 
+      "kind": "class", 
+      "line": 40, 
+      "name": "FunEventType", 
+      "qualified_name": "FunEventType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEventType.SUB_SETTINGS|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "SUB_SETTINGS", 
+      "qualified_name": "FunEventType.SUB_SETTINGS", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEventType.SUB_SELECTION|assignment", 
+      "kind": "assignment", 
+      "line": 44, 
+      "name": "SUB_SELECTION", 
+      "qualified_name": "FunEventType.SUB_SELECTION", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEventType.SUB_STATUS_UPDATE|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "SUB_STATUS_UPDATE", 
+      "qualified_name": "FunEventType.SUB_STATUS_UPDATE", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEventType.SUB_STATUS_TICK|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "SUB_STATUS_TICK", 
+      "qualified_name": "FunEventType.SUB_STATUS_TICK", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEventType.PROGRESSION_UPDATE|assignment", 
+      "kind": "assignment", 
+      "line": 47, 
+      "name": "PROGRESSION_UPDATE", 
+      "qualified_name": "FunEventType.PROGRESSION_UPDATE", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunEventType.PROGRESSION_TICK|assignment", 
+      "kind": "assignment", 
+      "line": 48, 
+      "name": "PROGRESSION_TICK", 
+      "qualified_name": "FunEventType.PROGRESSION_TICK", 
+      "value_expression": "Num(n=6)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

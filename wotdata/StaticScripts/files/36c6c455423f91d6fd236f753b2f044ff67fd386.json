@@ -1,0 +1,486 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "41de744b231df40cc47b0957357cd4501afa8c16", 
+  "attribute_accesses": [
+    {
+      "attribute": "appearance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.appearance", 
+      "line_number": 8, 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "attribute": "engineAudition", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.appearance.engineAudition", 
+      "line_number": 8, 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "attribute": "appearance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.appearance", 
+      "line_number": 8, 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "attribute": "getSoundObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.appearance.engineAudition.getSoundObject", 
+      "line_number": 9, 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "attribute": "engineAudition", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.appearance.engineAudition", 
+      "line_number": 9, 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "attribute": "appearance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.appearance", 
+      "line_number": 9, 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "attribute": "GUN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TankSoundObjectsIndexes.GUN", 
+      "line_number": 9, 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "attribute": "length", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.position.length", 
+      "line_number": 19, 
+      "scope": "getGunSoundObjectDistance"
+    }, 
+    {
+      "attribute": "position", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.position", 
+      "line_number": 19, 
+      "scope": "getGunSoundObjectDistance"
+    }, 
+    {
+      "attribute": "length", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "length", 
+      "line_number": 20, 
+      "scope": "getGunSoundObjectDistance"
+    }, 
+    {
+      "attribute": "position", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.camera().position", 
+      "line_number": 20, 
+      "scope": "getGunSoundObjectDistance"
+    }, 
+    {
+      "attribute": "camera", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.camera", 
+      "line_number": 20, 
+      "scope": "getGunSoundObjectDistance"
+    }, 
+    {
+      "attribute": "position", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.position", 
+      "line_number": 20, 
+      "scope": "getGunSoundObjectDistance"
+    }
+  ], 
+  "bytecode_size_bytes": 1519, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getGunSoundObject", 
+      "target_name": "vehicle.appearance.engineAudition.getSoundObject"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getGunSoundObjectDistance", 
+      "target_name": "BigWorld.camera"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "sound_objects", 
+      "target_name": "SoundObjectStub"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "getGunSoundObject", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='vehicle', ctx=Load()), attr='appearance', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Attribute(value=Attribute(value=Name(id='vehicle', ctx=Load()), attr='appearance', ctx=Load()), attr='engineAudition', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "getGunSoundObject", 
+      "test": "Compare(left=Name(id='soundObject', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "getGunSoundObject", 
+      "value_expression": "Name(id='soundObject', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "getGunSoundObject", 
+      "value_expression": "Name(id='SOUND_OBJECT_STUB', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "getGunSoundObject", 
+      "value_expression": "Name(id='SOUND_OBJECT_STUB', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "getGunSoundObjectDistance", 
+      "test": "Name(id='IS_EDITOR', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "getGunSoundObjectDistance", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='vehicle', ctx=Load()), attr='position', ctx=Load()), attr='length', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "getGunSoundObjectDistance", 
+      "value_expression": "Attribute(value=BinOp(left=Attribute(value=Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='camera', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='position', ctx=Load()), op=Sub(), right=Attribute(value=Name(id='vehicle', ctx=Load()), attr='position', ctx=Load())), attr='length', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_f8rxea', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\36c6c455423f_sound_objects.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 935, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1519, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:01:24 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:01:24 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "sound_objects", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "vehicle", 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "None", 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "vehicle", 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "vehicle", 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "TankSoundObjectsIndexes", 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "soundObject", 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "soundObject", 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "SOUND_OBJECT_STUB", 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "SOUND_OBJECT_STUB", 
+      "scope": "getGunSoundObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "IS_EDITOR", 
+      "scope": "getGunSoundObjectDistance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "vehicle", 
+      "scope": "getGunSoundObjectDistance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "BigWorld", 
+      "scope": "getGunSoundObjectDistance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "vehicle", 
+      "scope": "getGunSoundObjectDistance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "SoundObjectStub", 
+      "scope": "sound_objects"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sound_objects", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sound_objects", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IS_EDITOR"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sound_objects", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TankSoundObjectsIndexes"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sound_objects", 
+      "target_name": "vehicle_systems.tankStructure"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 23, 
+      "relation_type": "INHERITS", 
+      "source_name": "sound_objects.SoundObjectStub", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fc2a671fcf7477b0dcf6cd9a2b37e611cb9641f3", 
+  "size_bytes": 935, 
+  "source_path": "scripts/client/vehicle_systems/sound_objects.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "vehicle"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getGunSoundObject|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "getGunSoundObject", 
+      "qualified_name": "getGunSoundObject", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getGunSoundObject.soundObject|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "soundObject", 
+      "qualified_name": "getGunSoundObject.soundObject", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='vehicle', ctx=Load()), attr='appearance', ctx=Load()), attr='engineAudition', ctx=Load()), attr='getSoundObject', ctx=Load()), args=[Attribute(value=Name(id='TankSoundObjectsIndexes', ctx=Load()), attr='GUN', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehicle"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getGunSoundObjectDistance|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getGunSoundObjectDistance", 
+      "qualified_name": "getGunSoundObjectDistance", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundObjectStub|class", 
+      "kind": "class", 
+      "line": 23, 
+      "name": "SoundObjectStub", 
+      "qualified_name": "SoundObjectStub", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundObjectStub.play|method", 
+      "kind": "method", 
+      "kwarg": "__", 
+      "line": 25, 
+      "name": "play", 
+      "qualified_name": "SoundObjectStub.play", 
+      "return_annotation": "", 
+      "vararg": "_", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundObjectStub.setRTPC|method", 
+      "kind": "method", 
+      "kwarg": "__", 
+      "line": 28, 
+      "name": "setRTPC", 
+      "qualified_name": "SoundObjectStub.setRTPC", 
+      "return_annotation": "", 
+      "vararg": "_", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SOUND_OBJECT_STUB|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "SOUND_OBJECT_STUB", 
+      "qualified_name": "SOUND_OBJECT_STUB", 
+      "value_expression": "Call(func=Name(id='SoundObjectStub', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

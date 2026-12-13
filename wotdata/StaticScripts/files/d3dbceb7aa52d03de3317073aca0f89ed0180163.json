@@ -1,0 +1,272 @@
+{
+  "analyzed_source_sha1": "099cda6f99cdd49dab9659ef4d274369c25ac929", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 10, 
+      "scope": "Comp7CalendarDayTooltip"
+    }, 
+    {
+      "attribute": "COMP7_CALENDAR_DAY_INFO", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOOLTIP_TYPE.COMP7_CALENDAR_DAY_INFO", 
+      "line_number": 11, 
+      "scope": "Comp7CalendarDayTooltip"
+    }, 
+    {
+      "attribute": "calendarDay", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.comp7_ext.calendarDay", 
+      "line_number": 12, 
+      "scope": "Comp7CalendarDayTooltip"
+    }, 
+    {
+      "attribute": "comp7_ext", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.comp7_ext", 
+      "line_number": 12, 
+      "scope": "Comp7CalendarDayTooltip"
+    }, 
+    {
+      "attribute": "strings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings", 
+      "line_number": 12, 
+      "scope": "Comp7CalendarDayTooltip"
+    }, 
+    {
+      "attribute": "_controller", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._controller", 
+      "line_number": 15, 
+      "scope": "Comp7CalendarDayTooltip._getController"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7CalendarDayTooltip", 
+      "target_name": "dependency.descriptor"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "Comp7CalendarDayTooltip._getController", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_controller', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "comp7_calendar_day_tooltip", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dependency", 
+      "scope": "Comp7CalendarDayTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "IComp7Controller", 
+      "scope": "Comp7CalendarDayTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "TOOLTIP_TYPE", 
+      "scope": "Comp7CalendarDayTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "R", 
+      "scope": "Comp7CalendarDayTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "Comp7CalendarDayTooltip._getController"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_calendar_day_tooltip", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TOOLTIP_TYPE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_calendar_day_tooltip", 
+      "target_name": "comp7.gui.shared.tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_calendar_day_tooltip", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PeriodicCalendarDayTooltip"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_calendar_day_tooltip", 
+      "target_name": "gui.shared.tooltips.periodic.calendar_day"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_calendar_day_tooltip", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IComp7Controller"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_calendar_day_tooltip", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "comp7_calendar_day_tooltip.Comp7CalendarDayTooltip", 
+      "target_name": "PeriodicCalendarDayTooltip"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "099cda6f99cdd49dab9659ef4d274369c25ac929", 
+  "size_bytes": 707, 
+  "source_path": "scripts/client/comp7/gui/Scaleform/daapi/view/lobby/tooltips/comp7_calendar_day_tooltip.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PeriodicCalendarDayTooltip', ctx=Load())"
+      ], 
+      "bases": [
+        "PeriodicCalendarDayTooltip"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7CalendarDayTooltip|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "Comp7CalendarDayTooltip", 
+      "qualified_name": "Comp7CalendarDayTooltip", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7CalendarDayTooltip._controller|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "_controller", 
+      "qualified_name": "Comp7CalendarDayTooltip._controller", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IComp7Controller', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7CalendarDayTooltip._TOOLTIP_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_TOOLTIP_TYPE", 
+      "qualified_name": "Comp7CalendarDayTooltip._TOOLTIP_TYPE", 
+      "value_expression": "Attribute(value=Name(id='TOOLTIP_TYPE', ctx=Load()), attr='COMP7_CALENDAR_DAY_INFO', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7CalendarDayTooltip._RES_ROOT|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "_RES_ROOT", 
+      "qualified_name": "Comp7CalendarDayTooltip._RES_ROOT", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='strings', ctx=Load()), attr='comp7_ext', ctx=Load()), attr='calendarDay', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7CalendarDayTooltip._getController|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "_getController", 
+      "qualified_name": "Comp7CalendarDayTooltip._getController", 
+      "return_annotation": "", 
+      "vararg": "_", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

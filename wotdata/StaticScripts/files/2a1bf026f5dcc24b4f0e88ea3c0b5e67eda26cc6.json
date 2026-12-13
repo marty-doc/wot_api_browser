@@ -1,0 +1,461 @@
+{
+  "analyzed_source_sha1": "11de0524fba52a7bf3fb2fbb225895567c74a994", 
+  "attribute_accesses": [
+    {
+      "attribute": "__redHealth", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__redHealth", 
+      "line_number": 15, 
+      "scope": "HealthGradationComponent.__init__"
+    }, 
+    {
+      "attribute": "__yellowHealth", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__yellowHealth", 
+      "line_number": 16, 
+      "scope": "HealthGradationComponent.__init__"
+    }, 
+    {
+      "attribute": "__redHealth", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__redHealth", 
+      "line_number": 19, 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "attribute": "RED_ZONE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EHealthGradation.RED_ZONE", 
+      "line_number": 20, 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "attribute": "__yellowHealth", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__yellowHealth", 
+      "line_number": 21, 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "attribute": "YELLOW_ZONE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EHealthGradation.YELLOW_ZONE", 
+      "line_number": 22, 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "attribute": "GREEN_ZONE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EHealthGradation.GREEN_ZONE", 
+      "line_number": 23, 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 15, 
+      "scope": "HealthGradationComponent.__init__", 
+      "target": "self.__redHealth", 
+      "value_expression": "Name(id='redHealth', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "HealthGradationComponent.__init__", 
+      "target": "self.__yellowHealth", 
+      "value_expression": "Name(id='yellowHealth', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "HealthGradationComponent.getHealthZone", 
+      "test": "Compare(left=Name(id='health', ctx=Load()), ops=[Lt()], comparators=[BinOp(left=BinOp(left=Name(id='maxHealth', ctx=Load()), op=Mult(), right=Attribute(value=Name(id='self', ctx=Load()), attr='__redHealth', ctx=Load())), op=FloorDiv(), right=Num(n=100))])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "HealthGradationComponent.getHealthZone", 
+      "value_expression": "Attribute(value=Name(id='EHealthGradation', ctx=Load()), attr='RED_ZONE', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "HealthGradationComponent.getHealthZone", 
+      "test": "Compare(left=Name(id='health', ctx=Load()), ops=[Lt()], comparators=[BinOp(left=BinOp(left=Name(id='maxHealth', ctx=Load()), op=Mult(), right=Attribute(value=Name(id='self', ctx=Load()), attr='__yellowHealth', ctx=Load())), op=FloorDiv(), right=Num(n=100))])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "HealthGradationComponent.getHealthZone", 
+      "value_expression": "Attribute(value=Name(id='EHealthGradation', ctx=Load()), attr='YELLOW_ZONE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "HealthGradationComponent.getHealthZone", 
+      "value_expression": "Attribute(value=Name(id='EHealthGradation', ctx=Load()), attr='GREEN_ZONE', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "GenericComponents", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "HealthGradationComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "redHealth", 
+      "scope": "HealthGradationComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "HealthGradationComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "yellowHealth", 
+      "scope": "HealthGradationComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "health", 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "maxHealth", 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "EHealthGradation", 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "health", 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "maxHealth", 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "EHealthGradation", 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "EHealthGradation", 
+      "scope": "HealthGradationComponent.getHealthZone"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GenericComponents", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GenericComponents", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "GenericComponents.EHealthGradation", 
+      "target_name": "enum.Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 26, 
+      "relation_type": "INHERITS", 
+      "source_name": "GenericComponents.CyclicActivatorComponent", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 30, 
+      "relation_type": "INHERITS", 
+      "source_name": "GenericComponents.VSEComponent", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 34, 
+      "relation_type": "INHERITS", 
+      "source_name": "GenericComponents.StateSwitcherComponent", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "11de0524fba52a7bf3fb2fbb225895567c74a994", 
+  "size_bytes": 1001, 
+  "source_path": "scripts/common/GenericComponents.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COMPOSITION_ROOT_SLOT_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "COMPOSITION_ROOT_SLOT_NAME", 
+      "qualified_name": "COMPOSITION_ROOT_SLOT_NAME", 
+      "value_expression": "Str(s='compositionRootSlot')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "enum.Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EHealthGradation|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "EHealthGradation", 
+      "qualified_name": "EHealthGradation", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EHealthGradation.RED_ZONE|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "RED_ZONE", 
+      "qualified_name": "EHealthGradation.RED_ZONE", 
+      "value_expression": "Str(s='RED_ZONE')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EHealthGradation.YELLOW_ZONE|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "YELLOW_ZONE", 
+      "qualified_name": "EHealthGradation.YELLOW_ZONE", 
+      "value_expression": "Str(s='YELLOW_ZONE')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EHealthGradation.GREEN_ZONE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "GREEN_ZONE", 
+      "qualified_name": "EHealthGradation.GREEN_ZONE", 
+      "value_expression": "Str(s='GREEN_ZONE')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HealthGradationComponent|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "HealthGradationComponent", 
+      "qualified_name": "HealthGradationComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "redHealth", 
+        "yellowHealth"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HealthGradationComponent.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__init__", 
+      "qualified_name": "HealthGradationComponent.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "health", 
+        "maxHealth"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HealthGradationComponent.getHealthZone|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getHealthZone", 
+      "qualified_name": "HealthGradationComponent.getHealthZone", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CyclicActivatorComponent|class", 
+      "kind": "class", 
+      "line": 26, 
+      "name": "CyclicActivatorComponent", 
+      "qualified_name": "CyclicActivatorComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VSEComponent|class", 
+      "kind": "class", 
+      "line": 30, 
+      "name": "VSEComponent", 
+      "qualified_name": "VSEComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateSwitcherComponent|class", 
+      "kind": "class", 
+      "line": 34, 
+      "name": "StateSwitcherComponent", 
+      "qualified_name": "StateSwitcherComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateSwitcherComponent.NONE_STATE|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "NONE_STATE", 
+      "qualified_name": "StateSwitcherComponent.NONE_STATE", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateSwitcherComponent.NORMAL_STATE|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "NORMAL_STATE", 
+      "qualified_name": "StateSwitcherComponent.NORMAL_STATE", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateSwitcherComponent.DAMAGED_STATE|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "DAMAGED_STATE", 
+      "qualified_name": "StateSwitcherComponent.DAMAGED_STATE", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateSwitcherComponent.CRITICAL_STATE|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "CRITICAL_STATE", 
+      "qualified_name": "StateSwitcherComponent.CRITICAL_STATE", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

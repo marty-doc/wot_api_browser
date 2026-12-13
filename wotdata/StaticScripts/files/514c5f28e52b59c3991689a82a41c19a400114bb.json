@@ -1,0 +1,328 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "416bd4ea34c989271275a600dba627b21a62d07a", 
+  "attribute_accesses": [
+    {
+      "attribute": "vseHUDSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.sessionProvider.dynamic.vseHUDSettings", 
+      "line_number": 9, 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "attribute": "dynamic", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.sessionProvider.dynamic", 
+      "line_number": 9, 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "attribute": "sessionProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.sessionProvider", 
+      "line_number": 9, 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "attribute": "getSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settingsCtrl.getSettings", 
+      "line_number": 11, 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "attribute": "CHAT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WidgetType.CHAT", 
+      "line_number": 11, 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "attribute": "hide", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "chatSettings.hide", 
+      "line_number": 12, 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "attribute": "handleEnterPressed", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().handleEnterPressed", 
+      "line_number": 14, 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }
+  ], 
+  "bytecode_size_bytes": 1070, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PveBattleMessengerView.handleEnterPressed", 
+      "target_name": "settingsCtrl.getSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PveBattleMessengerView.handleEnterPressed", 
+      "target_name": "super().handleEnterPressed"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PveBattleMessengerView.handleEnterPressed", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "PveBattleMessengerView.handleEnterPressed", 
+      "test": "Compare(left=Name(id='settingsCtrl', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "PveBattleMessengerView.handleEnterPressed", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Name(id='chatSettings', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Attribute(value=Name(id='chatSettings', ctx=Load()), attr='hide', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "PveBattleMessengerView.handleEnterPressed", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "PveBattleMessengerView.handleEnterPressed", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_skrs9b', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\514c5f28e52b_messenger_view.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 695, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1070, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:27:01 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:27:01 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "messenger_view", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "settingsCtrl", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "settingsCtrl", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "WidgetType", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "chatSettings", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "chatSettings", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "super", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "PveBattleMessengerView", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "PveBattleMessengerView.handleEnterPressed"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "messenger_view", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WidgetType"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "messenger_view", 
+      "target_name": "pve_battle_hud"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleMessengerView"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "messenger_view", 
+      "target_name": "messenger.gui.Scaleform.view.battle.messenger_view"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "messenger_view.PveBattleMessengerView", 
+      "target_name": "BattleMessengerView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "39e170f98c73f5c262c00a9c88bdee0102e7c843", 
+  "size_bytes": 695, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/pve_base/messenger_view.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BattleMessengerView', ctx=Load())"
+      ], 
+      "bases": [
+        "BattleMessengerView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PveBattleMessengerView|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "PveBattleMessengerView", 
+      "qualified_name": "PveBattleMessengerView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PveBattleMessengerView.handleEnterPressed|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "handleEnterPressed", 
+      "qualified_name": "PveBattleMessengerView.handleEnterPressed", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PveBattleMessengerView.handleEnterPressed.settingsCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "settingsCtrl", 
+      "qualified_name": "PveBattleMessengerView.handleEnterPressed.settingsCtrl", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='sessionProvider', ctx=Load()), attr='dynamic', ctx=Load()), attr='vseHUDSettings', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PveBattleMessengerView.handleEnterPressed.chatSettings|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "chatSettings", 
+      "qualified_name": "PveBattleMessengerView.handleEnterPressed.chatSettings", 
+      "value_expression": "Call(func=Attribute(value=Name(id='settingsCtrl', ctx=Load()), attr='getSettings', ctx=Load()), args=[Attribute(value=Name(id='WidgetType', ctx=Load()), attr='CHAT', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

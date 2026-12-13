@@ -1,0 +1,180 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "_json.make_encoder|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/_json", 
+      "source_name": "_json.make_encoder", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "_json.make_scanner|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/_json", 
+      "source_name": "_json.make_scanner", 
+      "target_name": "__builtin__.object"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "d5b9ff5a602a8a18e4d778aacd87ced777d9f7b0", 
+      "source": {
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 5 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-12T22:36:57Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:36:57Z", 
+  "module": "_json", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 5 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 7, 
+        "attribute_names": [
+          "encode_basestring_ascii", 
+          "make_encoder", 
+          "make_scanner", 
+          "scanstring"
+        ]
+      }, 
+      "doc": "json speedups\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "_json", 
+      "kind": "module", 
+      "module": "_json", 
+      "name": "_json", 
+      "qualified_name": "_json", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "_json", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "encode_basestring_ascii(basestring) -> str\n\nReturn an ASCII-only JSON representation of a Python string", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "_json.encode_basestring_ascii", 
+      "kind": "function", 
+      "module": "_json", 
+      "name": "encode_basestring_ascii", 
+      "qualified_name": "_json.encode_basestring_ascii", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "_json", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 11, 
+        "attribute_names": [
+          "default", 
+          "encoder", 
+          "indent", 
+          "item_separator", 
+          "key_separator", 
+          "markers", 
+          "skipkeys", 
+          "sort_keys"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "_iterencode(obj, _current_indent_level) -> iterable", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "_json.make_encoder", 
+      "kind": "class", 
+      "module": "_json", 
+      "name": "make_encoder", 
+      "qualified_name": "_json.make_encoder", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "_json", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 10, 
+        "attribute_names": [
+          "encoding", 
+          "object_hook", 
+          "object_pairs_hook", 
+          "parse_constant", 
+          "parse_float", 
+          "parse_int", 
+          "strict"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "JSON scanner object", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "_json.make_scanner", 
+      "kind": "class", 
+      "module": "_json", 
+      "name": "make_scanner", 
+      "qualified_name": "_json.make_scanner", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "_json", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "scanstring(basestring, end, encoding, strict=True) -> (str, end)\n\nScan the string s for a JSON string. End is the index of the\ncharacter in s after the quote that started the JSON string.\nUnescapes all valid JSON string escape sequences and raises ValueError\non attempt to decode an invalid string. If strict is False then literal\ncontrol characters are allowed in the string.\n\nReturns a tuple of the decoded string and the index of the character in s\nafter the end quote.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "_json.scanstring", 
+      "kind": "function", 
+      "module": "_json", 
+      "name": "scanstring", 
+      "qualified_name": "_json.scanstring", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "_json", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "_json runtime API", 
+  "unknowns": []
+}

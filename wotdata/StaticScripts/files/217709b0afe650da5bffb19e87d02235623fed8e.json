@@ -1,0 +1,515 @@
+{
+  "analyzed_source_sha1": "af2811c95d976dff220123fab2b38efb64f34357", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 8, 
+      "scope": "IMechanicState.isTransition"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 15, 
+      "scope": "IMechanicStatesComponent.statesEvents"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 18, 
+      "scope": "IMechanicStatesComponent.getMechanicState"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 28, 
+      "scope": "IMechanicStatesEventsLogic.processStatePrepared"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 31, 
+      "scope": "IMechanicStatesEventsLogic.updateMechanicState"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "mechanic_interfaces", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "NotImplementedError", 
+      "scope": "IMechanicState.isTransition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "NotImplementedError", 
+      "scope": "IMechanicStatesComponent.statesEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "NotImplementedError", 
+      "scope": "IMechanicStatesComponent.getMechanicState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "None", 
+      "scope": "IMechanicStatesEventsLogic"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "None", 
+      "scope": "IMechanicStatesEventsLogic"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "None", 
+      "scope": "IMechanicStatesEventsLogic"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "None", 
+      "scope": "IMechanicStatesEventsLogic"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "NotImplementedError", 
+      "scope": "IMechanicStatesEventsLogic.processStatePrepared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "NotImplementedError", 
+      "scope": "IMechanicStatesEventsLogic.updateMechanicState"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_interfaces", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IClientEventsContainer"
+        }, 
+        {
+          "alias": "", 
+          "name": "IClientEventsContainerListener"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_interfaces", 
+      "target_name": "events_containers.common.containers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_interfaces.IMechanicState", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_interfaces.IMechanicStatesComponent", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 21, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_interfaces.IMechanicStatesEventsLogic", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 34, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_interfaces.IMechanicStatesEvents", 
+      "target_name": "IClientEventsContainer"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 34, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_interfaces.IMechanicStatesEvents", 
+      "target_name": "IMechanicStatesEventsLogic"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 38, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_interfaces.IMechanicStatesListenerLogic", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 53, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_interfaces.IMechanicStatesListener", 
+      "target_name": "IClientEventsContainerListener"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 53, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_interfaces.IMechanicStatesListener", 
+      "target_name": "IMechanicStatesListenerLogic"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "af2811c95d976dff220123fab2b38efb64f34357", 
+  "size_bytes": 1342, 
+  "source_path": "scripts/client/vehicles/mechanics/mechanic_states/mechanic_interfaces.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicState|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "IMechanicState", 
+      "qualified_name": "IMechanicState", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicState.isTransition|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "isTransition", 
+      "qualified_name": "IMechanicState.isTransition", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesComponent|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "IMechanicStatesComponent", 
+      "qualified_name": "IMechanicStatesComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesComponent.statesEvents|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "statesEvents", 
+      "qualified_name": "IMechanicStatesComponent.statesEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesComponent.getMechanicState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getMechanicState", 
+      "qualified_name": "IMechanicStatesComponent.getMechanicState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesEventsLogic|class", 
+      "kind": "class", 
+      "line": 21, 
+      "name": "IMechanicStatesEventsLogic", 
+      "qualified_name": "IMechanicStatesEventsLogic", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesEventsLogic.onStatePrepared|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "onStatePrepared", 
+      "qualified_name": "IMechanicStatesEventsLogic.onStatePrepared", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesEventsLogic.onStateObservation|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "onStateObservation", 
+      "qualified_name": "IMechanicStatesEventsLogic.onStateObservation", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesEventsLogic.onStateTransition|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "onStateTransition", 
+      "qualified_name": "IMechanicStatesEventsLogic.onStateTransition", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesEventsLogic.onStateTick|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "onStateTick", 
+      "qualified_name": "IMechanicStatesEventsLogic.onStateTick", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesEventsLogic.processStatePrepared|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "processStatePrepared", 
+      "qualified_name": "IMechanicStatesEventsLogic.processStatePrepared", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesEventsLogic.updateMechanicState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "updateMechanicState", 
+      "qualified_name": "IMechanicStatesEventsLogic.updateMechanicState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IClientEventsContainer', ctx=Load())", 
+        "Name(id='IMechanicStatesEventsLogic', ctx=Load())"
+      ], 
+      "bases": [
+        "IClientEventsContainer", 
+        "IMechanicStatesEventsLogic"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesEvents|class", 
+      "kind": "class", 
+      "line": 34, 
+      "name": "IMechanicStatesEvents", 
+      "qualified_name": "IMechanicStatesEvents", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesListenerLogic|class", 
+      "kind": "class", 
+      "line": 38, 
+      "name": "IMechanicStatesListenerLogic", 
+      "qualified_name": "IMechanicStatesListenerLogic", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesListenerLogic.onStatePrepared|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "onStatePrepared", 
+      "qualified_name": "IMechanicStatesListenerLogic.onStatePrepared", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesListenerLogic.onStateObservation|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 43, 
+      "name": "onStateObservation", 
+      "qualified_name": "IMechanicStatesListenerLogic.onStateObservation", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "prevState", 
+        "newState"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesListenerLogic.onStateTransition|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 46, 
+      "name": "onStateTransition", 
+      "qualified_name": "IMechanicStatesListenerLogic.onStateTransition", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesListenerLogic.onStateTick|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 49, 
+      "name": "onStateTick", 
+      "qualified_name": "IMechanicStatesListenerLogic.onStateTick", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IClientEventsContainerListener', ctx=Load())", 
+        "Name(id='IMechanicStatesListenerLogic', ctx=Load())"
+      ], 
+      "bases": [
+        "IClientEventsContainerListener", 
+        "IMechanicStatesListenerLogic"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMechanicStatesListener|class", 
+      "kind": "class", 
+      "line": 53, 
+      "name": "IMechanicStatesListener", 
+      "qualified_name": "IMechanicStatesListener", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

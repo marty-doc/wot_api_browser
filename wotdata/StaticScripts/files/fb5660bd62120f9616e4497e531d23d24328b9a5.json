@@ -1,0 +1,268 @@
+{
+  "analyzed_source_sha1": "7976ba38a98239c7127f6489e510c5333949eeda", 
+  "attribute_accesses": [
+    {
+      "attribute": "gunMarker", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.gunMarker", 
+      "line_number": 8, 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 12, 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "attribute": "updateGunMarker", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "avatar.updateGunMarker", 
+      "line_number": 13, 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "attribute": "id", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.entity.id", 
+      "line_number": 13, 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "attribute": "entity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.entity", 
+      "line_number": 13, 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "attribute": "gunPosition", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "gunMarker.gunPosition", 
+      "line_number": 13, 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "attribute": "shotVector", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "gunMarker.shotVector", 
+      "line_number": 13, 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "attribute": "dispersion", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "gunMarker.dispersion", 
+      "line_number": 13, 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GunMarkerComponent.set_gunMarker", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "GunMarkerComponent.set_gunMarker", 
+      "target_name": "avatar.updateGunMarker"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "GunMarkerComponent.set_gunMarker", 
+      "test": "Compare(left=Name(id='gunMarker', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "GunMarkerComponent.set_gunMarker", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "GunMarkerComponent.set_gunMarker", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "GunMarkerComponent", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "gunMarker", 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "None", 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "BigWorld", 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "avatar", 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "gunMarker", 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "gunMarker", 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "gunMarker", 
+      "scope": "GunMarkerComponent.set_gunMarker"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GunMarkerComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GunMarkerComponent", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "GunMarkerComponent.GunMarkerComponent", 
+      "target_name": "BigWorld.DynamicScriptComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7976ba38a98239c7127f6489e510c5333949eeda", 
+  "size_bytes": 500, 
+  "source_path": "scripts/client/GunMarkerComponent.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='BigWorld', ctx=Load()), attr='DynamicScriptComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BigWorld.DynamicScriptComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GunMarkerComponent|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "GunMarkerComponent", 
+      "qualified_name": "GunMarkerComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "_"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GunMarkerComponent.set_gunMarker|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "set_gunMarker", 
+      "qualified_name": "GunMarkerComponent.set_gunMarker", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GunMarkerComponent.set_gunMarker.gunMarker|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "gunMarker", 
+      "qualified_name": "GunMarkerComponent.set_gunMarker.gunMarker", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='gunMarker', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GunMarkerComponent.set_gunMarker.avatar|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "avatar", 
+      "qualified_name": "GunMarkerComponent.set_gunMarker.avatar", 
+      "value_expression": "Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='player', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "analyzed_source_sha1": "51c50f450aba36382bb1824e27a8c839a9dc5893", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 5, 
+      "scope": "interfaces"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "interfaces", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 13, 
+      "scope": "IMinimapPlugin.applyNewSize"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 17, 
+      "scope": "IMinimapPlugin.updateControlMode"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 21, 
+      "scope": "IMinimapPlugin.initControlMode"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 25, 
+      "scope": "IMinimapPlugin.updateSettings"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 29, 
+      "scope": "IMinimapPlugin.setSettings"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "interfaces", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "typing", 
+      "scope": "interfaces"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "NotImplementedError", 
+      "scope": "IMinimapPlugin.applyNewSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "NotImplementedError", 
+      "scope": "IMinimapPlugin.updateControlMode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "NotImplementedError", 
+      "scope": "IMinimapPlugin.initControlMode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "NotImplementedError", 
+      "scope": "IMinimapPlugin.updateSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "NotImplementedError", 
+      "scope": "IMinimapPlugin.setSettings"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "abstractmethod"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "abc"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GAME"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "account_helpers.settings_core.settings_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CTRL_MODE_NAME"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "aih_constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IMinimapPlugin", 
+      "target_name": "typing.Protocol"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "51c50f450aba36382bb1824e27a8c839a9dc5893", 
+  "size_bytes": 864, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/shared/minimap/interfaces.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='typing', ctx=Load()), attr='Protocol', ctx=Load())"
+      ], 
+      "bases": [
+        "typing.Protocol"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMinimapPlugin|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "IMinimapPlugin", 
+      "qualified_name": "IMinimapPlugin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "sizeIndex"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMinimapPlugin.applyNewSize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "applyNewSize", 
+      "qualified_name": "IMinimapPlugin.applyNewSize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "mode", 
+        "vehicleID"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMinimapPlugin.updateControlMode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "updateControlMode", 
+      "qualified_name": "IMinimapPlugin.updateControlMode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "mode", 
+        "available"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMinimapPlugin.initControlMode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "initControlMode", 
+      "qualified_name": "IMinimapPlugin.initControlMode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "diff"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMinimapPlugin.updateSettings|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "updateSettings", 
+      "qualified_name": "IMinimapPlugin.updateSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='abstractmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IMinimapPlugin.setSettings|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "setSettings", 
+      "qualified_name": "IMinimapPlugin.setSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

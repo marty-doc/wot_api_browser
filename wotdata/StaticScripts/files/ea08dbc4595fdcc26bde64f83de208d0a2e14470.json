@@ -1,0 +1,291 @@
+{
+  "analyzed_source_sha1": "8b39872e2cfd78c89c3a61f55974acd4e02f4c51", 
+  "attribute_accesses": [
+    {
+      "attribute": "postProgressionPricesOverrides", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehType.postProgressionPricesOverrides", 
+      "line_number": 6, 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "attribute": "prices", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.g_cache.postProgression().prices", 
+      "line_number": 7, 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "attribute": "postProgression", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.g_cache.postProgression", 
+      "line_number": 7, 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "attribute": "g_cache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.g_cache", 
+      "line_number": 7, 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "postProgressionPrices.get().get", 
+      "line_number": 11, 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "postProgressionPrices.get", 
+      "line_number": 11, 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "attribute": "level", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehType.level", 
+      "line_number": 11, 
+      "scope": "getPostProgressionPrice"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getPostProgressionPrice", 
+      "target_name": "vehicles.g_cache.postProgression"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getPostProgressionPrice", 
+      "target_name": "postProgressionPrices.get().get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getPostProgressionPrice", 
+      "target_name": "postProgressionPrices.get"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "getPostProgressionPrice", 
+      "test": "BoolOp(op=And(), values=[Name(id='postProgressionPricesOverrides', ctx=Load()), Compare(left=Name(id='priceTag', ctx=Load()), ops=[In()], comparators=[Name(id='postProgressionPricesOverrides', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "getPostProgressionPrice", 
+      "value_expression": "Name(id='price', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "post_progression_prices_common", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "vehType", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "priceContainer", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "priceContainer", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "vehicles", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "postProgressionPricesOverrides", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "priceTag", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "postProgressionPricesOverrides", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "postProgressionPricesOverrides", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "priceTag", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "postProgressionPrices", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "priceTag", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "vehType", 
+      "scope": "getPostProgressionPrice"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "price", 
+      "scope": "getPostProgressionPrice"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "post_progression_prices_common", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "vehicles"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "post_progression_prices_common", 
+      "target_name": "items"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "8b39872e2cfd78c89c3a61f55974acd4e02f4c51", 
+  "size_bytes": 652, 
+  "source_path": "scripts/common/post_progression_prices_common.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "priceTag", 
+        "vehType", 
+        "priceContainer"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPostProgressionPrice|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "getPostProgressionPrice", 
+      "qualified_name": "getPostProgressionPrice", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPostProgressionPrice.postProgressionPricesOverrides|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "postProgressionPricesOverrides", 
+      "qualified_name": "getPostProgressionPrice.postProgressionPricesOverrides", 
+      "value_expression": "Attribute(value=Name(id='vehType', ctx=Load()), attr='postProgressionPricesOverrides', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPostProgressionPrice.postProgressionPrices|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "postProgressionPrices", 
+      "qualified_name": "getPostProgressionPrice.postProgressionPrices", 
+      "value_expression": "IfExp(test=Name(id='priceContainer', ctx=Load()), body=Name(id='priceContainer', ctx=Load()), orelse=Attribute(value=Call(func=Attribute(value=Attribute(value=Name(id='vehicles', ctx=Load()), attr='g_cache', ctx=Load()), attr='postProgression', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='prices', ctx=Load()))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPostProgressionPrice.price|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "price", 
+      "qualified_name": "getPostProgressionPrice.price", 
+      "value_expression": "Subscript(value=Name(id='postProgressionPricesOverrides', ctx=Load()), slice=Index(value=Name(id='priceTag', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getPostProgressionPrice.price|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "price", 
+      "qualified_name": "getPostProgressionPrice.price", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='postProgressionPrices', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='priceTag', ctx=Load()), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None), attr='get', ctx=Load()), args=[Attribute(value=Name(id='vehType', ctx=Load()), attr='level', ctx=Load()), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

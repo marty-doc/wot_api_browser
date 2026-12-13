@@ -1,0 +1,434 @@
+{
+  "analyzed_source_sha1": "e6389e31a49d35ca7629e47a5dd0fffc9cd32854", 
+  "attribute_accesses": [
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "tokenName.startswith", 
+      "line_number": 16, 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 22, 
+      "scope": "makeLootboxID"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "makeLootboxTokenID", 
+      "target_name": "str"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "makeStopRerollTokenID", 
+      "target_name": "str"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "makeLootboxID", 
+      "target_name": "tokenName.startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "makeLootboxID", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "makeLootboxID", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "makeLootboxID", 
+      "target_name": "SoftException"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "makeLootboxID", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isLootboxToken", 
+      "target_name": "makeLootboxID"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "makeLootboxTokenID", 
+      "value_expression": "BinOp(left=Name(id='LOOTBOX_TOKEN_PREFIX', ctx=Load()), op=Add(), right=Call(func=Name(id='str', ctx=Load()), args=[Name(id='boxID', ctx=Load())], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "makeStopRerollTokenID", 
+      "value_expression": "BinOp(left=Name(id='REROLL_STOP_TOKEN_PREFIX', ctx=Load()), op=Add(), right=Call(func=Name(id='str', ctx=Load()), args=[Name(id='boxID', ctx=Load())], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 15, 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "makeLootboxID", 
+      "test": "Call(func=Attribute(value=Name(id='tokenName', ctx=Load()), attr='startswith', ctx=Load()), args=[Name(id='LOOTBOX_TOKEN_PREFIX', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "makeLootboxID", 
+      "value_expression": "Call(func=Name(id='int', ctx=Load()), args=[Name(id='strID', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_type": "Name(id='Exception', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 19, 
+      "scope": "makeLootboxID", 
+      "target": ""
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='SoftException', ctx=Load()), args=[Call(func=Attribute(value=Str(s='Invalid tokenName: {}'), attr='format', ctx=Load()), args=[Name(id='tokenName', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 22, 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 26, 
+      "scope": "isLootboxToken"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "isLootboxToken", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "exception_type": "Name(id='Exception', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 29, 
+      "scope": "isLootboxToken", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "isLootboxToken", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "lootboxes_common", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "LOOTBOX_TOKEN_PREFIX", 
+      "scope": "makeLootboxTokenID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "str", 
+      "scope": "makeLootboxTokenID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "boxID", 
+      "scope": "makeLootboxTokenID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "REROLL_STOP_TOKEN_PREFIX", 
+      "scope": "makeStopRerollTokenID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "str", 
+      "scope": "makeStopRerollTokenID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "boxID", 
+      "scope": "makeStopRerollTokenID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "tokenName", 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "LOOTBOX_TOKEN_PREFIX", 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "tokenName", 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "len", 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "LOOTBOX_TOKEN_PREFIX", 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "int", 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "strID", 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "Exception", 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "SoftException", 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "tokenName", 
+      "scope": "makeLootboxID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "makeLootboxID", 
+      "scope": "isLootboxToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "tokenName", 
+      "scope": "isLootboxToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "True", 
+      "scope": "isLootboxToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "Exception", 
+      "scope": "isLootboxToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "False", 
+      "scope": "isLootboxToken"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "lootboxes_common", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOOTBOX_TOKEN_PREFIX"
+        }, 
+        {
+          "alias": "", 
+          "name": "REROLL_STOP_TOKEN_PREFIX"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "lootboxes_common", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SoftException"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "lootboxes_common", 
+      "target_name": "soft_exception"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e6389e31a49d35ca7629e47a5dd0fffc9cd32854", 
+  "size_bytes": 821, 
+  "source_path": "scripts/common/lootboxes_common.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "boxID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "makeLootboxTokenID|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "makeLootboxTokenID", 
+      "qualified_name": "makeLootboxTokenID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "boxID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "makeStopRerollTokenID|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "makeStopRerollTokenID", 
+      "qualified_name": "makeStopRerollTokenID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "tokenName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "makeLootboxID|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "makeLootboxID", 
+      "qualified_name": "makeLootboxID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "makeLootboxID.strID|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "strID", 
+      "qualified_name": "makeLootboxID.strID", 
+      "value_expression": "Subscript(value=Name(id='tokenName', ctx=Load()), slice=Slice(lower=Call(func=Name(id='len', ctx=Load()), args=[Name(id='LOOTBOX_TOKEN_PREFIX', ctx=Load())], keywords=[], starargs=None, kwargs=None), upper=None, step=None), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "tokenName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isLootboxToken|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "isLootboxToken", 
+      "qualified_name": "isLootboxToken", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

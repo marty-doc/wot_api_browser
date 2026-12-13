@@ -1,0 +1,237 @@
+{
+  "analyzed_source_sha1": "15773654f6df9143867e6f4c169ecd51e78509b9", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "ConnectToSecureChannelWindowMeta.sendPassword"
+    }, 
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 10, 
+      "scope": "ConnectToSecureChannelWindowMeta.cancelPassword"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 13, 
+      "scope": "ConnectToSecureChannelWindowMeta.as_infoMessageS"
+    }, 
+    {
+      "attribute": "as_infoMessage", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_infoMessage", 
+      "line_number": 14, 
+      "scope": "ConnectToSecureChannelWindowMeta.as_infoMessageS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 14, 
+      "scope": "ConnectToSecureChannelWindowMeta.as_infoMessageS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ConnectToSecureChannelWindowMeta.sendPassword", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ConnectToSecureChannelWindowMeta.cancelPassword", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ConnectToSecureChannelWindowMeta.as_infoMessageS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ConnectToSecureChannelWindowMeta.as_infoMessageS", 
+      "target_name": "self.flashObject.as_infoMessage"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "ConnectToSecureChannelWindowMeta.as_infoMessageS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "ConnectToSecureChannelWindowMeta.as_infoMessageS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_infoMessage', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ConnectToSecureChannelWindowMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "ConnectToSecureChannelWindowMeta.sendPassword"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "ConnectToSecureChannelWindowMeta.cancelPassword"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "ConnectToSecureChannelWindowMeta.as_infoMessageS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "ConnectToSecureChannelWindowMeta.as_infoMessageS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "value", 
+      "scope": "ConnectToSecureChannelWindowMeta.as_infoMessageS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AbstractWindowView"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ConnectToSecureChannelWindowMeta", 
+      "target_name": "gui.Scaleform.framework.entities.abstract.AbstractWindowView"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ConnectToSecureChannelWindowMeta.ConnectToSecureChannelWindowMeta", 
+      "target_name": "AbstractWindowView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "15773654f6df9143867e6f4c169ecd51e78509b9", 
+  "size_bytes": 565, 
+  "source_path": "scripts/client/messenger/gui/Scaleform/meta/ConnectToSecureChannelWindowMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AbstractWindowView', ctx=Load())"
+      ], 
+      "bases": [
+        "AbstractWindowView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ConnectToSecureChannelWindowMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ConnectToSecureChannelWindowMeta", 
+      "qualified_name": "ConnectToSecureChannelWindowMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ConnectToSecureChannelWindowMeta.sendPassword|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "sendPassword", 
+      "qualified_name": "ConnectToSecureChannelWindowMeta.sendPassword", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ConnectToSecureChannelWindowMeta.cancelPassword|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "cancelPassword", 
+      "qualified_name": "ConnectToSecureChannelWindowMeta.cancelPassword", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ConnectToSecureChannelWindowMeta.as_infoMessageS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "as_infoMessageS", 
+      "qualified_name": "ConnectToSecureChannelWindowMeta.as_infoMessageS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

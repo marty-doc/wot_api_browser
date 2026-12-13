@@ -1,0 +1,326 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "6e22a7b82d4a16b77624adb0c6f7ce7a7c5976e9", 
+  "attribute_accesses": [
+    {
+      "attribute": "money", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itemsCache.items.stats.money", 
+      "line_number": 6, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "stats", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itemsCache.items.stats", 
+      "line_number": 6, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itemsCache.items", 
+      "line_number": 6, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "setCurrencyType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cur.setCurrencyType", 
+      "line_number": 10, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "setCurrencyValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cur.setCurrencyValue", 
+      "line_number": 11, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "money.get", 
+      "line_number": 11, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "currencyModelsList.append", 
+      "line_number": 12, 
+      "scope": "initBalance"
+    }
+  ], 
+  "bytecode_size_bytes": 891, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "CurrentBalanceModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "cur.setCurrencyType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "cur.setCurrencyValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "money.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "currencyModelsList.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "fillViewModelsArray"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Name(id='currencies', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 8, 
+      "scope": "initBalance", 
+      "target": "Name(id='currency', ctx=Store())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_1kag7k', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\6dcc14ed9194_balance.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 670, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 891, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:11:54 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:11:54 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "balance", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "itemsCache", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "currencies", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "CurrentBalanceModel", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "cur", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "currency", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "cur", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "money", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "currency", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "currencyModelsList", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "cur", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "fillViewModelsArray", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "currencyModelsList", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "balanceArray", 
+      "scope": "initBalance"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fillViewModelsArray"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "balance", 
+      "target_name": "frameworks.wulf.view.array"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CurrentBalanceModel"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "balance", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.tank_setup.dialogs.sub_views.current_balance_model"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "43ff1cff6a55e384efb91ba87eb3a06cb3d2b76c", 
+  "size_bytes": 670, 
+  "source_path": "scripts/client/gui/impl/lobby/tank_setup/dialogs/dialog_helpers/balance.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "balanceArray", 
+        "currencies", 
+        "itemsCache"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "initBalance|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "initBalance", 
+      "qualified_name": "initBalance", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "initBalance.money|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "money", 
+      "qualified_name": "initBalance.money", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Name(id='itemsCache', ctx=Load()), attr='items', ctx=Load()), attr='stats', ctx=Load()), attr='money', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "initBalance.currencyModelsList|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "currencyModelsList", 
+      "qualified_name": "initBalance.currencyModelsList", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "initBalance.cur|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "cur", 
+      "qualified_name": "initBalance.cur", 
+      "value_expression": "Call(func=Name(id='CurrentBalanceModel', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

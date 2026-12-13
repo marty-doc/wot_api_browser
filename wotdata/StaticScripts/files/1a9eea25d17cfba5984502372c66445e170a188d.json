@@ -1,0 +1,360 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "7f53c8389bf6b72dc01e862557676ad890e68557", 
+  "attribute_accesses": [
+    {
+      "attribute": "prbEntity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.prbEntity", 
+      "line_number": 15, 
+      "scope": "IPrbListener.startPrbListening"
+    }, 
+    {
+      "attribute": "prbEntity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.prbEntity", 
+      "line_number": 15, 
+      "scope": "IPrbListener.startPrbListening"
+    }, 
+    {
+      "attribute": "addListener", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.prbEntity.addListener", 
+      "line_number": 16, 
+      "scope": "IPrbListener.startPrbListening"
+    }, 
+    {
+      "attribute": "prbEntity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.prbEntity", 
+      "line_number": 16, 
+      "scope": "IPrbListener.startPrbListening"
+    }, 
+    {
+      "attribute": "prbEntity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.prbEntity", 
+      "line_number": 20, 
+      "scope": "IPrbListener.stopPrbListening"
+    }, 
+    {
+      "attribute": "removeListener", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.prbEntity.removeListener", 
+      "line_number": 21, 
+      "scope": "IPrbListener.stopPrbListening"
+    }, 
+    {
+      "attribute": "prbEntity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.prbEntity", 
+      "line_number": 21, 
+      "scope": "IPrbListener.stopPrbListening"
+    }
+  ], 
+  "bytecode_size_bytes": 1325, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "IPrbListener.startPrbListening", 
+      "target_name": "hasattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "IPrbListener.startPrbListening", 
+      "target_name": "self.prbEntity.addListener"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "IPrbListener.stopPrbListening", 
+      "target_name": "self.prbEntity.removeListener"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "IPrbListener.prbDispatcher", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "IPrbListener.prbEntity", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "IPrbListener.startPrbListening", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='prbEntity', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Call(func=Name(id='hasattr', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='prbEntity', ctx=Load()), Str(s='addListener')], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "IPrbListener.startPrbListening", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "IPrbListener.stopPrbListening", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='prbEntity', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "IPrbListener.stopPrbListening", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_zvaan4', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\1a9eea25d17c_listener.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 654, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1325, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:20:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:20:40 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "listener", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "None", 
+      "scope": "IPrbListener.prbDispatcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "IPrbListener.prbEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "IPrbListener.startPrbListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "IPrbListener.startPrbListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "hasattr", 
+      "scope": "IPrbListener.startPrbListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "IPrbListener.startPrbListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "IPrbListener.startPrbListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "IPrbListener.startPrbListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "IPrbListener.stopPrbListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "IPrbListener.stopPrbListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "IPrbListener.stopPrbListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "IPrbListener.stopPrbListening"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "prbDispatcherProperty"
+        }, 
+        {
+          "alias": "", 
+          "name": "prbEntityProperty"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "listener", 
+      "target_name": "gui.prb_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "listener.IPrbListener", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "04d995a9af98f8c06a7aa18d4459adc4c858a108", 
+  "size_bytes": 654, 
+  "source_path": "scripts/client/gui/prb_control/entities/base/listener.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPrbListener|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "IPrbListener", 
+      "qualified_name": "IPrbListener", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='prbDispatcherProperty', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPrbListener.prbDispatcher|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "prbDispatcher", 
+      "qualified_name": "IPrbListener.prbDispatcher", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='prbEntityProperty', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPrbListener.prbEntity|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "prbEntity", 
+      "qualified_name": "IPrbListener.prbEntity", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPrbListener.startPrbListening|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "startPrbListening", 
+      "qualified_name": "IPrbListener.startPrbListening", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IPrbListener.stopPrbListening|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "stopPrbListening", 
+      "qualified_name": "IPrbListener.stopPrbListening", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

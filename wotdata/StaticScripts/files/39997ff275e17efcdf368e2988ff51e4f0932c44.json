@@ -1,0 +1,783 @@
+{
+  "analyzed_source_sha1": "7c96b53b5a784eedb289fe3d2b40be4697d15837", 
+  "attribute_accesses": [
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itemDelimiter.join", 
+      "line_number": 8, 
+      "scope": "toRangeString"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "rangeDelimiter.join", 
+      "line_number": 8, 
+      "scope": "toRangeString"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itemDelimiter.join", 
+      "line_number": 12, 
+      "scope": "toRomanRangeString"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "rangeDelimiter.join", 
+      "line_number": 12, 
+      "scope": "toRomanRangeString"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "toRangeString", 
+      "target_name": "itemDelimiter.join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "toRangeString", 
+      "target_name": "rangeDelimiter.join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "toRangeString", 
+      "target_name": "stringRanges"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "toRomanRangeString", 
+      "target_name": "itemDelimiter.join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "toRomanRangeString", 
+      "target_name": "rangeDelimiter.join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "toRomanRangeString", 
+      "target_name": "romanStringRanges"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "stringRanges", 
+      "target_name": "numberRanges"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "stringRanges", 
+      "target_name": "lmap"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "romanStringRanges", 
+      "target_name": "numberRanges"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "romanStringRanges", 
+      "target_name": "lmap"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "numberRanges", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "numberRanges", 
+      "target_name": "sorted"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "numberRanges", 
+      "target_name": "range"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "toRangeString", 
+      "value_expression": "Call(func=Attribute(value=Name(id='itemDelimiter', ctx=Load()), attr='join', ctx=Load()), args=[GeneratorExp(elt=Call(func=Attribute(value=Name(id='rangeDelimiter', ctx=Load()), attr='join', ctx=Load()), args=[Name(id='item', ctx=Load())], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Name(id='item', ctx=Store()), iter=Call(func=Name(id='stringRanges', ctx=Load()), args=[Name(id='sequence', ctx=Load()), Name(id='step', ctx=Load())], keywords=[], starargs=None, kwargs=None), ifs=[])])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "toRomanRangeString", 
+      "value_expression": "Call(func=Attribute(value=Name(id='itemDelimiter', ctx=Load()), attr='join', ctx=Load()), args=[GeneratorExp(elt=Call(func=Attribute(value=Name(id='rangeDelimiter', ctx=Load()), attr='join', ctx=Load()), args=[Name(id='item', ctx=Load())], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Name(id='item', ctx=Store()), iter=Call(func=Name(id='romanStringRanges', ctx=Load()), args=[Name(id='sequence', ctx=Load()), Name(id='step', ctx=Load())], keywords=[], starargs=None, kwargs=None), ifs=[])])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='numberRanges', ctx=Load()), args=[Name(id='sequence', ctx=Load()), Name(id='step', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 16, 
+      "scope": "stringRanges", 
+      "target": "Name(id='item', ctx=Store())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 17, 
+      "scope": "stringRanges", 
+      "value_expression": "Call(func=Name(id='lmap', ctx=Load()), args=[Name(id='str', ctx=Load()), Name(id='item', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='numberRanges', ctx=Load()), args=[Name(id='sequence', ctx=Load()), Name(id='step', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 21, 
+      "scope": "romanStringRanges", 
+      "target": "Name(id='item', ctx=Store())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 22, 
+      "scope": "romanStringRanges", 
+      "value_expression": "Call(func=Name(id='lmap', ctx=Load()), args=[Name(id='int2roman', ctx=Load()), Name(id='item', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "numberRanges", 
+      "test": "Compare(left=Name(id='length', ctx=Load()), ops=[Gt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='range', ctx=Load()), args=[Num(n=1), Name(id='length', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 30, 
+      "scope": "numberRanges", 
+      "target": "Name(id='j', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 31, 
+      "scope": "numberRanges", 
+      "test": "Compare(left=Subscript(value=Name(id='q', ctx=Load()), slice=Index(value=Name(id='j', ctx=Load())), ctx=Load()), ops=[Gt()], comparators=[BinOp(left=Name(id='step', ctx=Load()), op=Add(), right=Subscript(value=Name(id='q', ctx=Load()), slice=Index(value=BinOp(left=Name(id='j', ctx=Load()), op=Sub(), right=Num(n=1))), ctx=Load()))])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "numberRanges", 
+      "test": "Compare(left=Name(id='i', ctx=Load()), ops=[Eq()], comparators=[BinOp(left=Name(id='j', ctx=Load()), op=Sub(), right=Num(n=1))])"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 33, 
+      "scope": "numberRanges", 
+      "value_expression": "Tuple(elts=[Subscript(value=Name(id='q', ctx=Load()), slice=Index(value=Name(id='i', ctx=Load())), ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 35, 
+      "scope": "numberRanges", 
+      "value_expression": "Tuple(elts=[Subscript(value=Name(id='q', ctx=Load()), slice=Index(value=Name(id='i', ctx=Load())), ctx=Load()), Subscript(value=Name(id='q', ctx=Load()), slice=Index(value=BinOp(left=Name(id='j', ctx=Load()), op=Sub(), right=Num(n=1))), ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 38, 
+      "scope": "numberRanges", 
+      "test": "Compare(left=Name(id='i', ctx=Load()), ops=[Eq()], comparators=[BinOp(left=Name(id='length', ctx=Load()), op=Sub(), right=Num(n=1))])"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 39, 
+      "scope": "numberRanges", 
+      "value_expression": "Tuple(elts=[Subscript(value=Name(id='q', ctx=Load()), slice=Index(value=Name(id='i', ctx=Load())), ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 41, 
+      "scope": "numberRanges", 
+      "value_expression": "Tuple(elts=[Subscript(value=Name(id='q', ctx=Load()), slice=Index(value=Name(id='i', ctx=Load())), ctx=Load()), Subscript(value=Name(id='q', ctx=Load()), slice=Index(value=Num(n=-1)), ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ranges", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "itemDelimiter", 
+      "scope": "toRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "rangeDelimiter", 
+      "scope": "toRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "item", 
+      "scope": "toRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "stringRanges", 
+      "scope": "toRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "sequence", 
+      "scope": "toRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "step", 
+      "scope": "toRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "itemDelimiter", 
+      "scope": "toRomanRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "rangeDelimiter", 
+      "scope": "toRomanRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "item", 
+      "scope": "toRomanRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "romanStringRanges", 
+      "scope": "toRomanRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "sequence", 
+      "scope": "toRomanRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "step", 
+      "scope": "toRomanRangeString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "numberRanges", 
+      "scope": "stringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "sequence", 
+      "scope": "stringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "step", 
+      "scope": "stringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "lmap", 
+      "scope": "stringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "str", 
+      "scope": "stringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "item", 
+      "scope": "stringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "numberRanges", 
+      "scope": "romanStringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "sequence", 
+      "scope": "romanStringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "step", 
+      "scope": "romanStringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "lmap", 
+      "scope": "romanStringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "int2roman", 
+      "scope": "romanStringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "item", 
+      "scope": "romanStringRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "len", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "sequence", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "length", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "sorted", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "sequence", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "range", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "length", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "q", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "j", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "step", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "q", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "j", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "i", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "j", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "q", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "i", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "q", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "i", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "q", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "j", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "j", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "i", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "length", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "q", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "i", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "q", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "i", 
+      "scope": "numberRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "q", 
+      "scope": "numberRanges"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ranges", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "range"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ranges", 
+      "target_name": "builtins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "lmap"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ranges", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "int2roman"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ranges", 
+      "target_name": "helpers"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7c96b53b5a784eedb289fe3d2b40be4697d15837", 
+  "size_bytes": 1300, 
+  "source_path": "scripts/client/gui/shared/formatters/ranges.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "sequence", 
+        "step", 
+        "itemDelimiter", 
+        "rangeDelimiter"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=1)", 
+        "Str(s=', ')", 
+        "Str(s='-')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "toRangeString|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "toRangeString", 
+      "qualified_name": "toRangeString", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "sequence", 
+        "step", 
+        "itemDelimiter", 
+        "rangeDelimiter"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=1)", 
+        "Str(s=', ')", 
+        "Str(s='-')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "toRomanRangeString|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "toRomanRangeString", 
+      "qualified_name": "toRomanRangeString", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "sequence", 
+        "step"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "stringRanges|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "stringRanges", 
+      "qualified_name": "stringRanges", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "sequence", 
+        "step"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "romanStringRanges|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "romanStringRanges", 
+      "qualified_name": "romanStringRanges", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "sequence", 
+        "step"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "numberRanges|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "numberRanges", 
+      "qualified_name": "numberRanges", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "numberRanges.length|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "length", 
+      "qualified_name": "numberRanges.length", 
+      "value_expression": "Call(func=Name(id='len', ctx=Load()), args=[Name(id='sequence', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "numberRanges.q|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "q", 
+      "qualified_name": "numberRanges.q", 
+      "value_expression": "Call(func=Name(id='sorted', ctx=Load()), args=[Name(id='sequence', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "numberRanges.i|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "i", 
+      "qualified_name": "numberRanges.i", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "numberRanges.i|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "i", 
+      "qualified_name": "numberRanges.i", 
+      "value_expression": "Name(id='j', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

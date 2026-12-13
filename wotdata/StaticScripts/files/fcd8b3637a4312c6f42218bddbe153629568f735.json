@@ -1,0 +1,549 @@
+{
+  "analyzed_source_sha1": "39aef24e581ac660ad998ad92049bad5c3425d4f", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 10, 
+      "scope": "controller"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 15, 
+      "scope": "WGNPRequestController"
+    }, 
+    {
+      "attribute": "wgnp", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.lobbyContext.getServerSettings().wgnp", 
+      "line_number": 19, 
+      "scope": "WGNPRequestController.settings"
+    }, 
+    {
+      "attribute": "getServerSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.lobbyContext.getServerSettings", 
+      "line_number": 19, 
+      "scope": "WGNPRequestController.settings"
+    }, 
+    {
+      "attribute": "lobbyContext", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.lobbyContext", 
+      "line_number": 19, 
+      "scope": "WGNPRequestController.settings"
+    }, 
+    {
+      "attribute": "isEnabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.settings.isEnabled", 
+      "line_number": 23, 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "attribute": "settings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.settings", 
+      "line_number": 23, 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "attribute": "debug", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._logger.debug", 
+      "line_number": 24, 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "attribute": "_logger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._logger", 
+      "line_number": 24, 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "attribute": "createServiceDisabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "params.response.createServiceDisabled", 
+      "line_number": 25, 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "attribute": "response", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "params.response", 
+      "line_number": 25, 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "attribute": "_request", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._request", 
+      "line_number": 27, 
+      "scope": "WGNPRequestController._request"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPRequestController", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPRequestController.settings", 
+      "target_name": "self.lobbyContext.getServerSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPRequestController._request", 
+      "target_name": "self.settings.isEnabled"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPRequestController._request", 
+      "target_name": "self._logger.debug"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPRequestController._request", 
+      "target_name": "params.response.createServiceDisabled"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "timeout", 
+        "waitingID"
+      ], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPRequestController._request", 
+      "target_name": "super()._request"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPRequestController._request", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WGNPRequestController._request", 
+      "target_name": "AsyncReturn"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "controller", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "WGNPRequestController.settings", 
+      "value_expression": "Attribute(value=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='lobbyContext', ctx=Load()), attr='getServerSettings', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='wgnp', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "WGNPRequestController._request", 
+      "test": "UnaryOp(op=Not(), operand=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='settings', ctx=Load()), attr='isEnabled', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 27, 
+      "scope": "WGNPRequestController._request", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='WGNPRequestController', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_request', ctx=Load()), args=[Name(id='params', ctx=Load())], keywords=[keyword(arg='timeout', value=Name(id='timeout', ctx=Load())), keyword(arg='waitingID', value=Name(id='waitingID', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='AsyncReturn', ctx=Load()), args=[Name(id='response', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 28, 
+      "scope": "WGNPRequestController._request"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "typing", 
+      "scope": "controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "dependency", 
+      "scope": "WGNPRequestController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ILobbyContext", 
+      "scope": "WGNPRequestController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "WGNPRequestController.settings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "params", 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "super", 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "WGNPRequestController", 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "params", 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "timeout", 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "waitingID", 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "AsyncReturn", 
+      "scope": "WGNPRequestController._request"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "response", 
+      "scope": "WGNPRequestController._request"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "wg_async"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AsyncReturn"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "BWUtil"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PlatformRequestController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "gui.platform.base.controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "REQUEST_TIMEOUT"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "gui.platform.base.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ILobbyContext"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "skeletons.gui.lobby_context"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IWGNPRequestController"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "skeletons.gui.platform.wgnp_controllers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Params"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "gui.platform.base.request"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_Wgnp"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "helpers.server_settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "controller.WGNPRequestController", 
+      "target_name": "PlatformRequestController"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "controller.WGNPRequestController", 
+      "target_name": "IWGNPRequestController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "39aef24e581ac660ad998ad92049bad5c3425d4f", 
+  "size_bytes": 1221, 
+  "source_path": "scripts/client/gui/platform/wgnp/base/controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PlatformRequestController', ctx=Load())", 
+        "Name(id='IWGNPRequestController', ctx=Load())"
+      ], 
+      "bases": [
+        "PlatformRequestController", 
+        "IWGNPRequestController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPRequestController|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "WGNPRequestController", 
+      "qualified_name": "WGNPRequestController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPRequestController.lobbyContext|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "lobbyContext", 
+      "qualified_name": "WGNPRequestController.lobbyContext", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='ILobbyContext', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPRequestController.settings|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "settings", 
+      "qualified_name": "WGNPRequestController.settings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "params", 
+        "timeout", 
+        "waitingID"
+      ], 
+      "decorators": [
+        "Attribute(value=Name(id='wg_async', ctx=Load()), attr='wg_async', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='REQUEST_TIMEOUT', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPRequestController._request|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "_request", 
+      "qualified_name": "WGNPRequestController._request", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPRequestController._request.response|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "response", 
+      "qualified_name": "WGNPRequestController._request.response", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='params', ctx=Load()), attr='response', ctx=Load()), attr='createServiceDisabled', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WGNPRequestController._request.response|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "response", 
+      "qualified_name": "WGNPRequestController._request.response", 
+      "value_expression": "Yield(value=Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='WGNPRequestController', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_request', ctx=Load()), args=[Name(id='params', ctx=Load())], keywords=[keyword(arg='timeout', value=Name(id='timeout', ctx=Load())), keyword(arg='waitingID', value=Name(id='waitingID', ctx=Load()))], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

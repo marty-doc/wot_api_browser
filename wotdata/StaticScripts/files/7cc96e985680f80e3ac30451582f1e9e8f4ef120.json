@@ -1,0 +1,360 @@
+{
+  "analyzed_source_sha1": "73c590cec59cac63e263997d8c74b2b511cf1b81", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 9, 
+      "scope": "AvatarFairplayMessageComponent"
+    }, 
+    {
+      "attribute": "debug", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.debug", 
+      "line_number": 15, 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "attribute": "FAIRPLAY_WARNING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ACTION_MESSAGE_TYPE.FAIRPLAY_WARNING", 
+      "line_number": 16, 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "attribute": "onCustomMessage", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_messengerEvents.onCustomMessage", 
+      "line_number": 17, 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "attribute": "playSound2D", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SoundGroups.g_instance.playSound2D", 
+      "line_number": 19, 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "attribute": "g_instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SoundGroups.g_instance", 
+      "line_number": 19, 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarFairplayMessageComponent", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarFairplayMessageComponent.showWarningMessage", 
+      "target_name": "_logger.debug"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarFairplayMessageComponent.showWarningMessage", 
+      "target_name": "ClientActionTemplateMessage"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarFairplayMessageComponent.showWarningMessage", 
+      "target_name": "g_messengerEvents.onCustomMessage"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarFairplayMessageComponent.showWarningMessage", 
+      "target_name": "showAFKWarningInWindowsBar"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarFairplayMessageComponent.showWarningMessage", 
+      "target_name": "SoundGroups.g_instance.playSound2D"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "AvatarFairplayMessageComponent", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "logging", 
+      "scope": "AvatarFairplayMessageComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "__name__", 
+      "scope": "AvatarFairplayMessageComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "_logger", 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "templateKey", 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ClientActionTemplateMessage", 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "templateKey", 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ACTION_MESSAGE_TYPE", 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "g_messengerEvents", 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "message", 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "showAFKWarningInWindowsBar", 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "SoundGroups", 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "AFK_WARNING_MESSAGE_SOUND", 
+      "scope": "AvatarFairplayMessageComponent.showWarningMessage"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AvatarFairplayMessageComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AvatarFairplayMessageComponent", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DynamicScriptComponent"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AvatarFairplayMessageComponent", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AvatarFairplayMessageComponent", 
+      "target_name": "SoundGroups"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "showAFKWarningInWindowsBar"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AvatarFairplayMessageComponent", 
+      "target_name": "gui.shared.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_messengerEvents"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AvatarFairplayMessageComponent", 
+      "target_name": "messenger.proto.events"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ClientActionTemplateMessage"
+        }, 
+        {
+          "alias": "", 
+          "name": "ACTION_MESSAGE_TYPE"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AvatarFairplayMessageComponent", 
+      "target_name": "messenger.proto.shared_messages"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "AvatarFairplayMessageComponent.AvatarFairplayMessageComponent", 
+      "target_name": "DynamicScriptComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "73c590cec59cac63e263997d8c74b2b511cf1b81", 
+  "size_bytes": 946, 
+  "source_path": "scripts/client/AvatarFairplayMessageComponent.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AFK_WARNING_MESSAGE_SOUND|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "AFK_WARNING_MESSAGE_SOUND", 
+      "qualified_name": "AFK_WARNING_MESSAGE_SOUND", 
+      "value_expression": "Str(s='afk_warning_message')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='DynamicScriptComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "DynamicScriptComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvatarFairplayMessageComponent|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "AvatarFairplayMessageComponent", 
+      "qualified_name": "AvatarFairplayMessageComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "templateKey"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvatarFairplayMessageComponent.showWarningMessage|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "showWarningMessage", 
+      "qualified_name": "AvatarFairplayMessageComponent.showWarningMessage", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvatarFairplayMessageComponent.showWarningMessage.message|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "message", 
+      "qualified_name": "AvatarFairplayMessageComponent.showWarningMessage.message", 
+      "value_expression": "Call(func=Name(id='ClientActionTemplateMessage', ctx=Load()), args=[Name(id='templateKey', ctx=Load()), Attribute(value=Name(id='ACTION_MESSAGE_TYPE', ctx=Load()), attr='FAIRPLAY_WARNING', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

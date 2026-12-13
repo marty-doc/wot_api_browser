@@ -1,0 +1,1617 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "0cee209b947950c95fcf56809ecbf20f4856473c", 
+  "attribute_accesses": [
+    {
+      "attribute": "VIEW_TYPE_MASK", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ViewFlags.VIEW_TYPE_MASK", 
+      "line_number": 34, 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "attribute": "OLD_STYLE_VIEW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ViewFlags.OLD_STYLE_VIEW", 
+      "line_number": 35, 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "attribute": "VIEW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WindowLayer.VIEW", 
+      "line_number": 36, 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "attribute": "LOBBY_SUB_VIEW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ViewFlags.LOBBY_SUB_VIEW", 
+      "line_number": 37, 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "attribute": "SUB_VIEW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WindowLayer.SUB_VIEW", 
+      "line_number": 38, 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "attribute": "LOBBY_TOP_SUB_VIEW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ViewFlags.LOBBY_TOP_SUB_VIEW", 
+      "line_number": 39, 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "attribute": "TOP_SUB_VIEW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WindowLayer.TOP_SUB_VIEW", 
+      "line_number": 40, 
+      "scope": "ViewFlags.getViewType"
+    }
+  ], 
+  "bytecode_size_bytes": 5381, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ViewFlags.getViewType", 
+      "target_name": "AssertionError"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 35, 
+      "scope": "ViewFlags.getViewType", 
+      "test": "Compare(left=Name(id='flags', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='ViewFlags', ctx=Load()), attr='OLD_STYLE_VIEW', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 36, 
+      "scope": "ViewFlags.getViewType", 
+      "value_expression": "Attribute(value=Name(id='WindowLayer', ctx=Load()), attr='VIEW', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 37, 
+      "scope": "ViewFlags.getViewType", 
+      "test": "Compare(left=Name(id='flags', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='ViewFlags', ctx=Load()), attr='LOBBY_SUB_VIEW', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 38, 
+      "scope": "ViewFlags.getViewType", 
+      "value_expression": "Attribute(value=Name(id='WindowLayer', ctx=Load()), attr='SUB_VIEW', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 39, 
+      "scope": "ViewFlags.getViewType", 
+      "test": "Compare(left=Name(id='flags', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='ViewFlags', ctx=Load()), attr='LOBBY_TOP_SUB_VIEW', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 40, 
+      "scope": "ViewFlags.getViewType", 
+      "value_expression": "Attribute(value=Name(id='WindowLayer', ctx=Load()), attr='TOP_SUB_VIEW', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='AssertionError', ctx=Load()), args=[Str(s='Unsupported ViewFlags value!')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 41, 
+      "scope": "ViewFlags.getViewType"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_xoc7z9', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\da02baa0db5d_gui_constants.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 3012, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 5381, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:10:39 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:10:39 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "gui_constants", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "WINDOW_DECORATOR", 
+      "scope": "ViewFlags"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "OLD_STYLE_VIEW", 
+      "scope": "ViewFlags"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "OLD_STYLE_VIEW", 
+      "scope": "ViewFlags"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "flags", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "ViewFlags", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "flags", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "ViewFlags", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "WindowLayer", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "flags", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "ViewFlags", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "WindowLayer", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "flags", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "ViewFlags", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "WindowLayer", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "AssertionError", 
+      "scope": "ViewFlags.getViewType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "GLOBAL_WINDOW", 
+      "scope": "WindowFlags"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "WINDOW", 
+      "scope": "WindowFlags"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 68, 
+      "name": "WINDOW", 
+      "scope": "WindowFlags"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 69, 
+      "name": "WINDOW", 
+      "scope": "WindowFlags"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "WINDOW", 
+      "scope": "WindowFlags"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 71, 
+      "name": "WINDOW", 
+      "scope": "WindowFlags"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 72, 
+      "name": "GLOBAL_WINDOW", 
+      "scope": "WindowFlags"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 73, 
+      "name": "GLOBAL_WINDOW", 
+      "scope": "WindowFlags"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "gui_constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enum"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "gui_constants", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CONST_CONTAINER"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "gui_constants", 
+      "target_name": "shared_utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.ViewStatus", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 15, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.ShowingStatus", 
+      "target_name": "Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 22, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.ViewFlags", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 44, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.ViewEventType", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 52, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.WindowStatus", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 61, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.WindowFlags", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 84, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.WindowLayer", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 104, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.PositionAnchor", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 111, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.NumberFormatType", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 116, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.RealFormatType", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 121, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.TimeFormatType", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 126, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.DateFormatType", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 132, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.CaseType", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 137, 
+      "relation_type": "INHERITS", 
+      "source_name": "gui_constants.ChildFlags", 
+      "target_name": "CONST_CONTAINER"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2c58562ac700db5c325016d2043d42a1d650db88", 
+  "size_bytes": 3012, 
+  "source_path": "scripts/client/frameworks/wulf/gui_constants.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewStatus|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "ViewStatus", 
+      "qualified_name": "ViewStatus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewStatus.UNDEFINED|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "UNDEFINED", 
+      "qualified_name": "ViewStatus.UNDEFINED", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewStatus.CREATED|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "CREATED", 
+      "qualified_name": "ViewStatus.CREATED", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewStatus.LOADING|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "LOADING", 
+      "qualified_name": "ViewStatus.LOADING", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewStatus.LOADED|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "LOADED", 
+      "qualified_name": "ViewStatus.LOADED", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewStatus.DESTROYING|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "DESTROYING", 
+      "qualified_name": "ViewStatus.DESTROYING", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewStatus.DESTROYED|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "DESTROYED", 
+      "qualified_name": "ViewStatus.DESTROYED", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowingStatus|class", 
+      "kind": "class", 
+      "line": 15, 
+      "name": "ShowingStatus", 
+      "qualified_name": "ShowingStatus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowingStatus.SHOWING|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "SHOWING", 
+      "qualified_name": "ShowingStatus.SHOWING", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowingStatus.SHOWN|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "SHOWN", 
+      "qualified_name": "ShowingStatus.SHOWN", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowingStatus.HIDING|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "HIDING", 
+      "qualified_name": "ShowingStatus.HIDING", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShowingStatus.HIDDEN|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "HIDDEN", 
+      "qualified_name": "ShowingStatus.HIDDEN", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags|class", 
+      "kind": "class", 
+      "line": 22, 
+      "name": "ViewFlags", 
+      "qualified_name": "ViewFlags", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags.VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "VIEW", 
+      "qualified_name": "ViewFlags.VIEW", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags.WINDOW_DECORATOR|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "WINDOW_DECORATOR", 
+      "qualified_name": "ViewFlags.WINDOW_DECORATOR", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags.POP_OVER_DECORATOR|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "POP_OVER_DECORATOR", 
+      "qualified_name": "ViewFlags.POP_OVER_DECORATOR", 
+      "value_expression": "BinOp(left=Num(n=4), op=BitOr(), right=Name(id='WINDOW_DECORATOR', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags.MAIN_VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "MAIN_VIEW", 
+      "qualified_name": "ViewFlags.MAIN_VIEW", 
+      "value_expression": "Num(n=8)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags.OLD_STYLE_VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "OLD_STYLE_VIEW", 
+      "qualified_name": "ViewFlags.OLD_STYLE_VIEW", 
+      "value_expression": "Num(n=32)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags.LOBBY_SUB_VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "LOBBY_SUB_VIEW", 
+      "qualified_name": "ViewFlags.LOBBY_SUB_VIEW", 
+      "value_expression": "BinOp(left=Num(n=4096), op=BitOr(), right=Name(id='OLD_STYLE_VIEW', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags.LOBBY_TOP_SUB_VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "LOBBY_TOP_SUB_VIEW", 
+      "qualified_name": "ViewFlags.LOBBY_TOP_SUB_VIEW", 
+      "value_expression": "BinOp(left=Num(n=4352), op=BitOr(), right=Name(id='OLD_STYLE_VIEW', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags.VIEW_TYPE_MASK|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "VIEW_TYPE_MASK", 
+      "qualified_name": "ViewFlags.VIEW_TYPE_MASK", 
+      "value_expression": "Num(n=65520)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "flags"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags.getViewType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "getViewType", 
+      "qualified_name": "ViewFlags.getViewType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewFlags.getViewType.flags|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "flags", 
+      "qualified_name": "ViewFlags.getViewType.flags", 
+      "value_expression": "BinOp(left=Name(id='flags', ctx=Load()), op=BitAnd(), right=Attribute(value=Name(id='ViewFlags', ctx=Load()), attr='VIEW_TYPE_MASK', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewEventType|class", 
+      "kind": "class", 
+      "line": 44, 
+      "name": "ViewEventType", 
+      "qualified_name": "ViewEventType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewEventType.UNDEFINED|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "UNDEFINED", 
+      "qualified_name": "ViewEventType.UNDEFINED", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewEventType.TOOLTIP|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "TOOLTIP", 
+      "qualified_name": "ViewEventType.TOOLTIP", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewEventType.POP_OVER|assignment", 
+      "kind": "assignment", 
+      "line": 47, 
+      "name": "POP_OVER", 
+      "qualified_name": "ViewEventType.POP_OVER", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewEventType.CONTEXT_MENU|assignment", 
+      "kind": "assignment", 
+      "line": 48, 
+      "name": "CONTEXT_MENU", 
+      "qualified_name": "ViewEventType.CONTEXT_MENU", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ViewEventType.DROP_DOWN|assignment", 
+      "kind": "assignment", 
+      "line": 49, 
+      "name": "DROP_DOWN", 
+      "qualified_name": "ViewEventType.DROP_DOWN", 
+      "value_expression": "Num(n=8)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowStatus|class", 
+      "kind": "class", 
+      "line": 52, 
+      "name": "WindowStatus", 
+      "qualified_name": "WindowStatus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowStatus.UNDEFINED|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "UNDEFINED", 
+      "qualified_name": "WindowStatus.UNDEFINED", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowStatus.CREATED|assignment", 
+      "kind": "assignment", 
+      "line": 54, 
+      "name": "CREATED", 
+      "qualified_name": "WindowStatus.CREATED", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowStatus.LOADING|assignment", 
+      "kind": "assignment", 
+      "line": 55, 
+      "name": "LOADING", 
+      "qualified_name": "WindowStatus.LOADING", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowStatus.LOADED|assignment", 
+      "kind": "assignment", 
+      "line": 56, 
+      "name": "LOADED", 
+      "qualified_name": "WindowStatus.LOADED", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowStatus.DESTROYING|assignment", 
+      "kind": "assignment", 
+      "line": 57, 
+      "name": "DESTROYING", 
+      "qualified_name": "WindowStatus.DESTROYING", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowStatus.DESTROYED|assignment", 
+      "kind": "assignment", 
+      "line": 58, 
+      "name": "DESTROYED", 
+      "qualified_name": "WindowStatus.DESTROYED", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags|class", 
+      "kind": "class", 
+      "line": 61, 
+      "name": "WindowFlags", 
+      "qualified_name": "WindowFlags", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.UNDEFINED|assignment", 
+      "kind": "assignment", 
+      "line": 62, 
+      "name": "UNDEFINED", 
+      "qualified_name": "WindowFlags.UNDEFINED", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.WINDOW|assignment", 
+      "kind": "assignment", 
+      "line": 63, 
+      "name": "WINDOW", 
+      "qualified_name": "WindowFlags.WINDOW", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.GLOBAL_WINDOW|assignment", 
+      "kind": "assignment", 
+      "line": 64, 
+      "name": "GLOBAL_WINDOW", 
+      "qualified_name": "WindowFlags.GLOBAL_WINDOW", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.MAIN_WINDOW|assignment", 
+      "kind": "assignment", 
+      "line": 65, 
+      "name": "MAIN_WINDOW", 
+      "qualified_name": "WindowFlags.MAIN_WINDOW", 
+      "value_expression": "BinOp(left=Num(n=4), op=BitOr(), right=Name(id='GLOBAL_WINDOW', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.SURFACE|assignment", 
+      "kind": "assignment", 
+      "line": 66, 
+      "name": "SURFACE", 
+      "qualified_name": "WindowFlags.SURFACE", 
+      "value_expression": "Num(n=8)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.DIALOG|assignment", 
+      "kind": "assignment", 
+      "line": 67, 
+      "name": "DIALOG", 
+      "qualified_name": "WindowFlags.DIALOG", 
+      "value_expression": "BinOp(left=Num(n=16), op=BitOr(), right=Name(id='WINDOW', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.POP_OVER|assignment", 
+      "kind": "assignment", 
+      "line": 68, 
+      "name": "POP_OVER", 
+      "qualified_name": "WindowFlags.POP_OVER", 
+      "value_expression": "BinOp(left=Num(n=32), op=BitOr(), right=Name(id='WINDOW', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.TOOLTIP|assignment", 
+      "kind": "assignment", 
+      "line": 69, 
+      "name": "TOOLTIP", 
+      "qualified_name": "WindowFlags.TOOLTIP", 
+      "value_expression": "BinOp(left=Num(n=48), op=BitOr(), right=Name(id='WINDOW', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.CONTEXT_MENU|assignment", 
+      "kind": "assignment", 
+      "line": 70, 
+      "name": "CONTEXT_MENU", 
+      "qualified_name": "WindowFlags.CONTEXT_MENU", 
+      "value_expression": "BinOp(left=Num(n=64), op=BitOr(), right=Name(id='WINDOW', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.DROP_DOWN|assignment", 
+      "kind": "assignment", 
+      "line": 71, 
+      "name": "DROP_DOWN", 
+      "qualified_name": "WindowFlags.DROP_DOWN", 
+      "value_expression": "BinOp(left=Num(n=80), op=BitOr(), right=Name(id='WINDOW', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.SERVICE_WINDOW|assignment", 
+      "kind": "assignment", 
+      "line": 72, 
+      "name": "SERVICE_WINDOW", 
+      "qualified_name": "WindowFlags.SERVICE_WINDOW", 
+      "value_expression": "BinOp(left=Num(n=96), op=BitOr(), right=Name(id='GLOBAL_WINDOW', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.WAITING|assignment", 
+      "kind": "assignment", 
+      "line": 73, 
+      "name": "WAITING", 
+      "qualified_name": "WindowFlags.WAITING", 
+      "value_expression": "BinOp(left=Num(n=112), op=BitOr(), right=Name(id='GLOBAL_WINDOW', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.WINDOW_TYPE_MASK|assignment", 
+      "kind": "assignment", 
+      "line": 74, 
+      "name": "WINDOW_TYPE_MASK", 
+      "qualified_name": "WindowFlags.WINDOW_TYPE_MASK", 
+      "value_expression": "Num(n=255)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.WINDOW_MINIMIZED|assignment", 
+      "kind": "assignment", 
+      "line": 75, 
+      "name": "WINDOW_MINIMIZED", 
+      "qualified_name": "WindowFlags.WINDOW_MINIMIZED", 
+      "value_expression": "Num(n=256)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.WINDOW_MAXIMIZED|assignment", 
+      "kind": "assignment", 
+      "line": 76, 
+      "name": "WINDOW_MAXIMIZED", 
+      "qualified_name": "WindowFlags.WINDOW_MAXIMIZED", 
+      "value_expression": "Num(n=512)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.WINDOW_FULLSCREEN|assignment", 
+      "kind": "assignment", 
+      "line": 77, 
+      "name": "WINDOW_FULLSCREEN", 
+      "qualified_name": "WindowFlags.WINDOW_FULLSCREEN", 
+      "value_expression": "Num(n=1024)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.WINDOW_STATE_MASK|assignment", 
+      "kind": "assignment", 
+      "line": 78, 
+      "name": "WINDOW_STATE_MASK", 
+      "qualified_name": "WindowFlags.WINDOW_STATE_MASK", 
+      "value_expression": "Num(n=3840)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.WINDOW_MODAL|assignment", 
+      "kind": "assignment", 
+      "line": 79, 
+      "name": "WINDOW_MODAL", 
+      "qualified_name": "WindowFlags.WINDOW_MODAL", 
+      "value_expression": "Num(n=4096)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.APP_MODAL|assignment", 
+      "kind": "assignment", 
+      "line": 80, 
+      "name": "APP_MODAL", 
+      "qualified_name": "WindowFlags.APP_MODAL", 
+      "value_expression": "Num(n=8192)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowFlags.WINDOW_MODALITY_MASK|assignment", 
+      "kind": "assignment", 
+      "line": 81, 
+      "name": "WINDOW_MODALITY_MASK", 
+      "qualified_name": "WindowFlags.WINDOW_MODALITY_MASK", 
+      "value_expression": "Num(n=12288)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer|class", 
+      "kind": "class", 
+      "line": 84, 
+      "name": "WindowLayer", 
+      "qualified_name": "WindowLayer", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.UNDEFINED|assignment", 
+      "kind": "assignment", 
+      "line": 85, 
+      "name": "UNDEFINED", 
+      "qualified_name": "WindowLayer.UNDEFINED", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.ROOT|assignment", 
+      "kind": "assignment", 
+      "line": 86, 
+      "name": "ROOT", 
+      "qualified_name": "WindowLayer.ROOT", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.HIDDEN_SERVICE_LAYOUT|assignment", 
+      "kind": "assignment", 
+      "line": 87, 
+      "name": "HIDDEN_SERVICE_LAYOUT", 
+      "qualified_name": "WindowLayer.HIDDEN_SERVICE_LAYOUT", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.MARKER|assignment", 
+      "kind": "assignment", 
+      "line": 88, 
+      "name": "MARKER", 
+      "qualified_name": "WindowLayer.MARKER", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 89, 
+      "name": "VIEW", 
+      "qualified_name": "WindowLayer.VIEW", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.SUB_VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 90, 
+      "name": "SUB_VIEW", 
+      "qualified_name": "WindowLayer.SUB_VIEW", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.TOP_SUB_VIEW|assignment", 
+      "kind": "assignment", 
+      "line": 91, 
+      "name": "TOP_SUB_VIEW", 
+      "qualified_name": "WindowLayer.TOP_SUB_VIEW", 
+      "value_expression": "Num(n=6)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.WINDOW|assignment", 
+      "kind": "assignment", 
+      "line": 92, 
+      "name": "WINDOW", 
+      "qualified_name": "WindowLayer.WINDOW", 
+      "value_expression": "Num(n=7)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.FULLSCREEN_WINDOW|assignment", 
+      "kind": "assignment", 
+      "line": 93, 
+      "name": "FULLSCREEN_WINDOW", 
+      "qualified_name": "WindowLayer.FULLSCREEN_WINDOW", 
+      "value_expression": "Num(n=8)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.SYSTEM_MESSAGE|assignment", 
+      "kind": "assignment", 
+      "line": 94, 
+      "name": "SYSTEM_MESSAGE", 
+      "qualified_name": "WindowLayer.SYSTEM_MESSAGE", 
+      "value_expression": "Num(n=9)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.TOP_WINDOW|assignment", 
+      "kind": "assignment", 
+      "line": 95, 
+      "name": "TOP_WINDOW", 
+      "qualified_name": "WindowLayer.TOP_WINDOW", 
+      "value_expression": "Num(n=10)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.OVERLAY|assignment", 
+      "kind": "assignment", 
+      "line": 96, 
+      "name": "OVERLAY", 
+      "qualified_name": "WindowLayer.OVERLAY", 
+      "value_expression": "Num(n=11)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.IME|assignment", 
+      "kind": "assignment", 
+      "line": 97, 
+      "name": "IME", 
+      "qualified_name": "WindowLayer.IME", 
+      "value_expression": "Num(n=12)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.SERVICE_LAYOUT|assignment", 
+      "kind": "assignment", 
+      "line": 98, 
+      "name": "SERVICE_LAYOUT", 
+      "qualified_name": "WindowLayer.SERVICE_LAYOUT", 
+      "value_expression": "Num(n=13)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.TOOLTIP|assignment", 
+      "kind": "assignment", 
+      "line": 99, 
+      "name": "TOOLTIP", 
+      "qualified_name": "WindowLayer.TOOLTIP", 
+      "value_expression": "Num(n=14)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.CURSOR|assignment", 
+      "kind": "assignment", 
+      "line": 100, 
+      "name": "CURSOR", 
+      "qualified_name": "WindowLayer.CURSOR", 
+      "value_expression": "Num(n=15)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WindowLayer.WAITING|assignment", 
+      "kind": "assignment", 
+      "line": 101, 
+      "name": "WAITING", 
+      "qualified_name": "WindowLayer.WAITING", 
+      "value_expression": "Num(n=16)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PositionAnchor|class", 
+      "kind": "class", 
+      "line": 104, 
+      "name": "PositionAnchor", 
+      "qualified_name": "PositionAnchor", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PositionAnchor.LEFT|assignment", 
+      "kind": "assignment", 
+      "line": 105, 
+      "name": "LEFT", 
+      "qualified_name": "PositionAnchor.LEFT", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PositionAnchor.RIGHT|assignment", 
+      "kind": "assignment", 
+      "line": 106, 
+      "name": "RIGHT", 
+      "qualified_name": "PositionAnchor.RIGHT", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PositionAnchor.TOP|assignment", 
+      "kind": "assignment", 
+      "line": 107, 
+      "name": "TOP", 
+      "qualified_name": "PositionAnchor.TOP", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PositionAnchor.BOTTOM|assignment", 
+      "kind": "assignment", 
+      "line": 108, 
+      "name": "BOTTOM", 
+      "qualified_name": "PositionAnchor.BOTTOM", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "NumberFormatType|class", 
+      "kind": "class", 
+      "line": 111, 
+      "name": "NumberFormatType", 
+      "qualified_name": "NumberFormatType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "NumberFormatType.INTEGRAL|assignment", 
+      "kind": "assignment", 
+      "line": 112, 
+      "name": "INTEGRAL", 
+      "qualified_name": "NumberFormatType.INTEGRAL", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "NumberFormatType.GOLD|assignment", 
+      "kind": "assignment", 
+      "line": 113, 
+      "name": "GOLD", 
+      "qualified_name": "NumberFormatType.GOLD", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RealFormatType|class", 
+      "kind": "class", 
+      "line": 116, 
+      "name": "RealFormatType", 
+      "qualified_name": "RealFormatType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RealFormatType.FRACTIONAL|assignment", 
+      "kind": "assignment", 
+      "line": 117, 
+      "name": "FRACTIONAL", 
+      "qualified_name": "RealFormatType.FRACTIONAL", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RealFormatType.WO_ZERO_DIGITS|assignment", 
+      "kind": "assignment", 
+      "line": 118, 
+      "name": "WO_ZERO_DIGITS", 
+      "qualified_name": "RealFormatType.WO_ZERO_DIGITS", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TimeFormatType|class", 
+      "kind": "class", 
+      "line": 121, 
+      "name": "TimeFormatType", 
+      "qualified_name": "TimeFormatType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TimeFormatType.SHORT_FORMAT|assignment", 
+      "kind": "assignment", 
+      "line": 122, 
+      "name": "SHORT_FORMAT", 
+      "qualified_name": "TimeFormatType.SHORT_FORMAT", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TimeFormatType.LONG_FORMAT|assignment", 
+      "kind": "assignment", 
+      "line": 123, 
+      "name": "LONG_FORMAT", 
+      "qualified_name": "TimeFormatType.LONG_FORMAT", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DateFormatType|class", 
+      "kind": "class", 
+      "line": 126, 
+      "name": "DateFormatType", 
+      "qualified_name": "DateFormatType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DateFormatType.SHORT_FORMAT|assignment", 
+      "kind": "assignment", 
+      "line": 127, 
+      "name": "SHORT_FORMAT", 
+      "qualified_name": "DateFormatType.SHORT_FORMAT", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DateFormatType.LONG_FORMAT|assignment", 
+      "kind": "assignment", 
+      "line": 128, 
+      "name": "LONG_FORMAT", 
+      "qualified_name": "DateFormatType.LONG_FORMAT", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DateFormatType.YEAR_MONTH|assignment", 
+      "kind": "assignment", 
+      "line": 129, 
+      "name": "YEAR_MONTH", 
+      "qualified_name": "DateFormatType.YEAR_MONTH", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CaseType|class", 
+      "kind": "class", 
+      "line": 132, 
+      "name": "CaseType", 
+      "qualified_name": "CaseType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CaseType.UPPERCASE|assignment", 
+      "kind": "assignment", 
+      "line": 133, 
+      "name": "UPPERCASE", 
+      "qualified_name": "CaseType.UPPERCASE", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CaseType.LOWERCASE|assignment", 
+      "kind": "assignment", 
+      "line": 134, 
+      "name": "LOWERCASE", 
+      "qualified_name": "CaseType.LOWERCASE", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChildFlags|class", 
+      "kind": "class", 
+      "line": 137, 
+      "name": "ChildFlags", 
+      "qualified_name": "ChildFlags", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChildFlags.EMPTY|assignment", 
+      "kind": "assignment", 
+      "line": 138, 
+      "name": "EMPTY", 
+      "qualified_name": "ChildFlags.EMPTY", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChildFlags.AUTO_DESTROY|assignment", 
+      "kind": "assignment", 
+      "line": 139, 
+      "name": "AUTO_DESTROY", 
+      "qualified_name": "ChildFlags.AUTO_DESTROY", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

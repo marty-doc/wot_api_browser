@@ -1,0 +1,195 @@
+{
+  "analyzed_source_sha1": "6fc895dd668ad4c90a6392cf6dd25ef7d0814ccc", 
+  "attribute_accesses": [
+    {
+      "attribute": "import_module", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "importlib.import_module", 
+      "line_number": 9, 
+      "scope": "GameObject.onEnterWorld"
+    }, 
+    {
+      "attribute": "clientScript", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.clientScript", 
+      "line_number": 9, 
+      "scope": "GameObject.onEnterWorld"
+    }, 
+    {
+      "attribute": "clientFunction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.clientFunction", 
+      "line_number": 10, 
+      "scope": "GameObject.onEnterWorld"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GameObject.onEnterWorld", 
+      "target_name": "importlib.import_module"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GameObject.onEnterWorld", 
+      "target_name": "getattr()"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GameObject.onEnterWorld", 
+      "target_name": "getattr"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "GameObject", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "importlib", 
+      "scope": "GameObject.onEnterWorld"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "GameObject.onEnterWorld"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "getattr", 
+      "scope": "GameObject.onEnterWorld"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "module", 
+      "scope": "GameObject.onEnterWorld"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "GameObject.onEnterWorld"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "GameObject.onEnterWorld"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GameObject", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GameObject", 
+      "target_name": "importlib"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GameObject", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "GameObject.GameObject", 
+      "target_name": "BigWorld.Entity"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6fc895dd668ad4c90a6392cf6dd25ef7d0814ccc", 
+  "size_bytes": 316, 
+  "source_path": "scripts/client/GameObject.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='BigWorld', ctx=Load()), attr='Entity', ctx=Load())"
+      ], 
+      "bases": [
+        "BigWorld.Entity"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameObject|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "GameObject", 
+      "qualified_name": "GameObject", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "prereqs"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameObject.onEnterWorld|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "onEnterWorld", 
+      "qualified_name": "GameObject.onEnterWorld", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameObject.onEnterWorld.module|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "module", 
+      "qualified_name": "GameObject.onEnterWorld.module", 
+      "value_expression": "Call(func=Attribute(value=Name(id='importlib', ctx=Load()), attr='import_module', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='clientScript', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

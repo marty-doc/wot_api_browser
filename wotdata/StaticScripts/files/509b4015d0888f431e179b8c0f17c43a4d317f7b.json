@@ -1,0 +1,173 @@
+{
+  "analyzed_source_sha1": "b8357367a5fb9c280d67d6749991c6a686572832", 
+  "attribute_accesses": [
+    {
+      "attribute": "CRAFTMACHINE_MODULES_INFO", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.CRAFTMACHINE_MODULES_INFO", 
+      "line_number": 8, 
+      "scope": "CraftmachineModulesInfoCtx.getRequestType"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "CraftmachineModulesInfoCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='CRAFTMACHINE_MODULES_INFO', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "CraftmachineModulesInfoCtx.isClanSyncRequired", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "CraftmachineModulesInfoCtx.isCaching", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "contexts", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "WebRequestDataType", 
+      "scope": "CraftmachineModulesInfoCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "False", 
+      "scope": "CraftmachineModulesInfoCtx.isClanSyncRequired"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "False", 
+      "scope": "CraftmachineModulesInfoCtx.isCaching"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CommonWebRequestCtx"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "gui.wgcg.base.contexts"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebRequestDataType"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "gui.wgcg.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts.CraftmachineModulesInfoCtx", 
+      "target_name": "CommonWebRequestCtx"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b8357367a5fb9c280d67d6749991c6a686572832", 
+  "size_bytes": 437, 
+  "source_path": "scripts/client/gui/wgcg/craftmachine/contexts.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CommonWebRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "CommonWebRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CraftmachineModulesInfoCtx|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "CraftmachineModulesInfoCtx", 
+      "qualified_name": "CraftmachineModulesInfoCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CraftmachineModulesInfoCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "getRequestType", 
+      "qualified_name": "CraftmachineModulesInfoCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CraftmachineModulesInfoCtx.isClanSyncRequired|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "isClanSyncRequired", 
+      "qualified_name": "CraftmachineModulesInfoCtx.isClanSyncRequired", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CraftmachineModulesInfoCtx.isCaching|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "isCaching", 
+      "qualified_name": "CraftmachineModulesInfoCtx.isCaching", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

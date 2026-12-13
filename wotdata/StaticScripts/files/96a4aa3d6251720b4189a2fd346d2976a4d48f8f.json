@@ -1,0 +1,171 @@
+{
+  "analyzed_source_sha1": "1396e7bb28f0b762c593f8301339bccf632c0503", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 7, 
+      "scope": "IEventBoardsListener.__init__"
+    }, 
+    {
+      "attribute": "_setListenerClass", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setListenerClass", 
+      "line_number": 8, 
+      "scope": "IEventBoardsListener.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "IEventBoardsListener.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "IEventBoardsListener.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "IEventBoardsListener.__init__", 
+      "target_name": "self._setListenerClass"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "listener", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "super", 
+      "scope": "IEventBoardsListener.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "IEventBoardsListener", 
+      "scope": "IEventBoardsListener.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "IEventBoardsListener.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "IEventBoardsListener.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "IEventBoardsListener", 
+      "scope": "IEventBoardsListener.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ListenersCollection"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "listener", 
+      "target_name": "gui.shared.utils.listeners_collection"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "listener.IEventBoardsListener", 
+      "target_name": "ListenersCollection"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1396e7bb28f0b762c593f8301339bccf632c0503", 
+  "size_bytes": 374, 
+  "source_path": "scripts/client/gui/event_boards/listener.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ListenersCollection', ctx=Load())"
+      ], 
+      "bases": [
+        "ListenersCollection"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IEventBoardsListener|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "IEventBoardsListener", 
+      "qualified_name": "IEventBoardsListener", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IEventBoardsListener.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "__init__", 
+      "qualified_name": "IEventBoardsListener.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IEventBoardsListener.onUpdateHangarFlag|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "onUpdateHangarFlag", 
+      "qualified_name": "IEventBoardsListener.onUpdateHangarFlag", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

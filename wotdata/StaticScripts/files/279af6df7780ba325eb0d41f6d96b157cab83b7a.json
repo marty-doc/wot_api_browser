@@ -1,0 +1,352 @@
+{
+  "analyzed_source_sha1": "8ebe887b43bb0ab462dd96526281ac9f187fc12b", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 13, 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "attribute": "__accountsToInvite", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__accountsToInvite", 
+      "line_number": 14, 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "attribute": "CREATE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "prb_settings.REQUEST_TYPE.CREATE", 
+      "line_number": 17, 
+      "scope": "SquadSettingsCtx.getRequestType"
+    }, 
+    {
+      "attribute": "REQUEST_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "prb_settings.REQUEST_TYPE", 
+      "line_number": 17, 
+      "scope": "SquadSettingsCtx.getRequestType"
+    }, 
+    {
+      "attribute": "__accountsToInvite", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__accountsToInvite", 
+      "line_number": 23, 
+      "scope": "SquadSettingsCtx.getAccountsToInvite"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "entityType", 
+        "waitingID", 
+        "flags", 
+        "isForced"
+      ], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SquadSettingsCtx.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "SquadSettingsCtx.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 14, 
+      "scope": "SquadSettingsCtx.__init__", 
+      "target": "self.__accountsToInvite", 
+      "value_expression": "BoolOp(op=Or(), values=[Name(id='accountsToInvite', ctx=Load()), List(elts=[], ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "SquadSettingsCtx.getRequestType", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='prb_settings', ctx=Load()), attr='REQUEST_TYPE', ctx=Load()), attr='CREATE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "SquadSettingsCtx.getID", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "SquadSettingsCtx.getAccountsToInvite", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__accountsToInvite', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ctx", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "SquadSettingsCtx", 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "entityType", 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "waitingID", 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "flags", 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "isForced", 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "accountsToInvite", 
+      "scope": "SquadSettingsCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "prb_settings", 
+      "scope": "SquadSettingsCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "SquadSettingsCtx.getAccountsToInvite"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PREBATTLE_TYPE"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "prb_settings", 
+          "name": "settings"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "gui.prb_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UnitRequestCtx"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "gui.prb_control.entities.base.unit.ctx"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ReprInjector"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ctx", 
+      "target_name": "gui.shared.utils.decorators"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "ctx.SquadSettingsCtx", 
+      "target_name": "UnitRequestCtx"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "8ebe887b43bb0ab462dd96526281ac9f187fc12b", 
+  "size_bytes": 1020, 
+  "source_path": "scripts/client/gui/prb_control/entities/base/squad/ctx.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='UnitRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "UnitRequestCtx"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='ReprInjector', ctx=Load()), attr='withParent', ctx=Load()), args=[Tuple(elts=[Str(s='getWaitingID'), Str(s='waitingID')], ctx=Load()), Tuple(elts=[Str(s='getFlagsToStrings'), Str(s='flags')], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadSettingsCtx|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "SquadSettingsCtx", 
+      "qualified_name": "SquadSettingsCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadSettingsCtx.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__slots__", 
+      "qualified_name": "SquadSettingsCtx.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='__accountsToInvite')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entityType", 
+        "waitingID", 
+        "flags", 
+        "accountsToInvite", 
+        "isForced"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Attribute(value=Name(id='PREBATTLE_TYPE', ctx=Load()), attr='SQUAD', ctx=Load())", 
+        "Str(s='')", 
+        "Attribute(value=Attribute(value=Name(id='prb_settings', ctx=Load()), attr='FUNCTIONAL_FLAG', ctx=Load()), attr='UNDEFINED', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadSettingsCtx.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "__init__", 
+      "qualified_name": "SquadSettingsCtx.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadSettingsCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getRequestType", 
+      "qualified_name": "SquadSettingsCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadSettingsCtx.getID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "getID", 
+      "qualified_name": "SquadSettingsCtx.getID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadSettingsCtx.getAccountsToInvite|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "getAccountsToInvite", 
+      "qualified_name": "SquadSettingsCtx.getAccountsToInvite", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

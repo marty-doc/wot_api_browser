@@ -1,0 +1,230 @@
+{
+  "analyzed_source_sha1": "87776f9e0e82b2a9794428492ae82d712ee26788", 
+  "attribute_accesses": [
+    {
+      "attribute": "total_seconds", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "timedelta().total_seconds", 
+      "line_number": 13, 
+      "scope": "constants"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "constants", 
+      "target_name": "timedelta().total_seconds"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "days"
+      ], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "constants", 
+      "target_name": "timedelta"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "constants", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "MAX_X_COORDINATE", 
+      "scope": "constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "MIN_X_COORDINATE", 
+      "scope": "constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "MAX_Y_COORDINATE", 
+      "scope": "constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "MIN_Y_COORDINATE", 
+      "scope": "constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "timedelta", 
+      "scope": "constants"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "timedelta"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "datetime"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "87776f9e0e82b2a9794428492ae82d712ee26788", 
+  "size_bytes": 670, 
+  "source_path": "scripts/common/open_bundle_common/constants.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OPEN_BUNDLE_GAME_PARAMS_KEY|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "OPEN_BUNDLE_GAME_PARAMS_KEY", 
+      "qualified_name": "OPEN_BUNDLE_GAME_PARAMS_KEY", 
+      "value_expression": "Str(s='open_bundle_config')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OPEN_BUNDLE_PDATA_KEY|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "OPEN_BUNDLE_PDATA_KEY", 
+      "qualified_name": "OPEN_BUNDLE_PDATA_KEY", 
+      "value_expression": "Str(s='openBundle')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MIN_X_COORDINATE|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "MIN_X_COORDINATE", 
+      "qualified_name": "MIN_X_COORDINATE", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MIN_Y_COORDINATE|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "MIN_Y_COORDINATE", 
+      "qualified_name": "MIN_Y_COORDINATE", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MAX_X_COORDINATE|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "MAX_X_COORDINATE", 
+      "qualified_name": "MAX_X_COORDINATE", 
+      "value_expression": "Num(n=12)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MAX_Y_COORDINATE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "MAX_Y_COORDINATE", 
+      "qualified_name": "MAX_Y_COORDINATE", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OPEN_BUNDLE_MAX_CELLS|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "OPEN_BUNDLE_MAX_CELLS", 
+      "qualified_name": "OPEN_BUNDLE_MAX_CELLS", 
+      "value_expression": "BinOp(left=BinOp(left=Name(id='MAX_X_COORDINATE', ctx=Load()), op=Sub(), right=Name(id='MIN_X_COORDINATE', ctx=Load())), op=Mult(), right=BinOp(left=Name(id='MAX_Y_COORDINATE', ctx=Load()), op=Sub(), right=Name(id='MIN_Y_COORDINATE', ctx=Load())))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OPEN_BUNDLE_CELL_TAGS|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "OPEN_BUNDLE_CELL_TAGS", 
+      "qualified_name": "OPEN_BUNDLE_CELL_TAGS", 
+      "value_expression": "Tuple(elts=[Str(s='rare'), Str(s='uniqueNotification')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OPEN_BUNDLE_TEMPLATES|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "OPEN_BUNDLE_TEMPLATES", 
+      "qualified_name": "OPEN_BUNDLE_TEMPLATES", 
+      "value_expression": "Tuple(elts=[Str(s='S1'), Str(s='S2'), Str(s='S3'), Str(s='S4'), Str(s='M1'), Str(s='M2'), Str(s='L1')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OPEN_BUNDLE_DATA_LIFETIME|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "OPEN_BUNDLE_DATA_LIFETIME", 
+      "qualified_name": "OPEN_BUNDLE_DATA_LIFETIME", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='timedelta', ctx=Load()), args=[], keywords=[keyword(arg='days', value=Num(n=60))], starargs=None, kwargs=None), attr='total_seconds', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OPEN_BUNDLE_FIXED_REWARD_LOGGING_OFFSET|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "OPEN_BUNDLE_FIXED_REWARD_LOGGING_OFFSET", 
+      "qualified_name": "OPEN_BUNDLE_FIXED_REWARD_LOGGING_OFFSET", 
+      "value_expression": "Num(n=1000)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

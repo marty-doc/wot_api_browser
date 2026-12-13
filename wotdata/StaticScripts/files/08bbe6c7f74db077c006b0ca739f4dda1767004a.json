@@ -1,0 +1,105 @@
+{
+  "analyzed_source_sha1": "e476d927da8cdded80e66d29078f934d00ac01a0", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 8, 
+      "scope": "ILSSoundController.playSoundEvent"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ls_sound_controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "NotImplementedError", 
+      "scope": "ILSSoundController.playSoundEvent"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_sound_controller", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IGameController"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_sound_controller", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "ls_sound_controller.ILSSoundController", 
+      "target_name": "IGameController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e476d927da8cdded80e66d29078f934d00ac01a0", 
+  "size_bytes": 313, 
+  "source_path": "scripts/client/last_stand/skeletons/ls_sound_controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IGameController', ctx=Load())"
+      ], 
+      "bases": [
+        "IGameController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILSSoundController|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "ILSSoundController", 
+      "qualified_name": "ILSSoundController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "audioEvent"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ILSSoundController.playSoundEvent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "playSoundEvent", 
+      "qualified_name": "ILSSoundController.playSoundEvent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

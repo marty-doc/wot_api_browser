@@ -1,0 +1,557 @@
+{
+  "analyzed_source_sha1": "2b784c1aeb6dfbf288f64e329c4787bc1cfec14d", 
+  "attribute_accesses": [
+    {
+      "attribute": "vehiclesTracking", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance().shared.vehiclesTracking", 
+      "line_number": 18, 
+      "scope": "VehiclesTrackingWatcher.getVehiclesTrackingCtrl"
+    }, 
+    {
+      "attribute": "shared", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance().shared", 
+      "line_number": 18, 
+      "scope": "VehiclesTrackingWatcher.getVehiclesTrackingCtrl"
+    }, 
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 18, 
+      "scope": "VehiclesTrackingWatcher.getVehiclesTrackingCtrl"
+    }, 
+    {
+      "attribute": "startCurrentMechanicsTracking", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehiclesTrackingCtrl.vehicleMechanicTrackers.startCurrentMechanicsTracking", 
+      "line_number": 23, 
+      "scope": "VehiclesTrackingWatcher.startCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "attribute": "vehicleMechanicTrackers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehiclesTrackingCtrl.vehicleMechanicTrackers", 
+      "line_number": 23, 
+      "scope": "VehiclesTrackingWatcher.startCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "attribute": "stopCurrentMechanicsTracking", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehiclesTrackingCtrl.vehicleMechanicTrackers.stopCurrentMechanicsTracking", 
+      "line_number": 28, 
+      "scope": "VehiclesTrackingWatcher.stopCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "attribute": "vehicleMechanicTrackers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehiclesTrackingCtrl.vehicleMechanicTrackers", 
+      "line_number": 28, 
+      "scope": "VehiclesTrackingWatcher.stopCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "attribute": "startMechanicsTracking", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehiclesTrackingCtrl.vehicleMechanicTrackers.startMechanicsTracking", 
+      "line_number": 33, 
+      "scope": "VehiclesTrackingWatcher.startVehicleMechanicsTracking"
+    }, 
+    {
+      "attribute": "vehicleMechanicTrackers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehiclesTrackingCtrl.vehicleMechanicTrackers", 
+      "line_number": 33, 
+      "scope": "VehiclesTrackingWatcher.startVehicleMechanicsTracking"
+    }, 
+    {
+      "attribute": "stopMechanicsTracking", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehiclesTrackingCtrl.vehicleMechanicTrackers.stopMechanicsTracking", 
+      "line_number": 38, 
+      "scope": "VehiclesTrackingWatcher.stopVehicleMechanicsTracking"
+    }, 
+    {
+      "attribute": "vehicleMechanicTrackers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehiclesTrackingCtrl.vehicleMechanicTrackers", 
+      "line_number": 38, 
+      "scope": "VehiclesTrackingWatcher.stopVehicleMechanicsTracking"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesTrackingWatcher.getVehiclesTrackingCtrl", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesTrackingWatcher.startCurrentVehicleMechanicsTracking", 
+      "target_name": "vehiclesTrackingCtrl.vehicleMechanicTrackers.startCurrentMechanicsTracking"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesTrackingWatcher.stopCurrentVehicleMechanicsTracking", 
+      "target_name": "vehiclesTrackingCtrl.vehicleMechanicTrackers.stopCurrentMechanicsTracking"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesTrackingWatcher.startVehicleMechanicsTracking", 
+      "target_name": "vehiclesTrackingCtrl.vehicleMechanicTrackers.startMechanicsTracking"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesTrackingWatcher.stopVehicleMechanicsTracking", 
+      "target_name": "vehiclesTrackingCtrl.vehicleMechanicTrackers.stopMechanicsTracking"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "tracking_mixins", 
+      "test": "Name(id='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "VehiclesTrackingWatcher.getVehiclesTrackingCtrl", 
+      "value_expression": "Attribute(value=Attribute(value=Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IBattleSessionProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='shared', ctx=Load()), attr='vehiclesTracking', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "tracking_mixins", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "TYPE_CHECKING", 
+      "scope": "tracking_mixins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "dependency", 
+      "scope": "VehiclesTrackingWatcher.getVehiclesTrackingCtrl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "IBattleSessionProvider", 
+      "scope": "VehiclesTrackingWatcher.getVehiclesTrackingCtrl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "vehiclesTrackingCtrl", 
+      "scope": "VehiclesTrackingWatcher.startCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "mechanics", 
+      "scope": "VehiclesTrackingWatcher.startCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "listener", 
+      "scope": "VehiclesTrackingWatcher.startCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "vehiclesTrackingCtrl", 
+      "scope": "VehiclesTrackingWatcher.stopCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "mechanics", 
+      "scope": "VehiclesTrackingWatcher.stopCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "listener", 
+      "scope": "VehiclesTrackingWatcher.stopCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "vehiclesTrackingCtrl", 
+      "scope": "VehiclesTrackingWatcher.startVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "vehicleID", 
+      "scope": "VehiclesTrackingWatcher.startVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "mechanics", 
+      "scope": "VehiclesTrackingWatcher.startVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "listener", 
+      "scope": "VehiclesTrackingWatcher.startVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "vehiclesTrackingCtrl", 
+      "scope": "VehiclesTrackingWatcher.stopVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "vehicleID", 
+      "scope": "VehiclesTrackingWatcher.stopVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "mechanics", 
+      "scope": "VehiclesTrackingWatcher.stopVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "listener", 
+      "scope": "VehiclesTrackingWatcher.stopVehicleMechanicsTracking"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracking_mixins", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TYPE_CHECKING"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracking_mixins", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IVehiclesTrackingWatcher"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracking_mixins", 
+      "target_name": "gui.battle_control.controllers.vehicles_tracking.tracking_interfaces"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "hasVehiclesTrackingCtrl"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracking_mixins", 
+      "target_name": "gui.battle_control.controllers.vehicles_tracking.tracking_wrappers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracking_mixins", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleSessionProvider"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracking_mixins", 
+      "target_name": "skeletons.gui.battle_session"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Optional"
+        }, 
+        {
+          "alias": "", 
+          "name": "Tuple"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracking_mixins", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IVehiclesTrackingController"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracking_mixins", 
+      "target_name": "gui.battle_control.controllers.vehicles_tracking.tracking_interfaces"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicKey"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracking_mixins", 
+      "target_name": "items.vehicle_mechanics_types"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IVehicleMechanicsTrackerListener"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracking_mixins", 
+      "target_name": "vehicles.mechanics.mechanic_trackers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "tracking_mixins.VehiclesTrackingWatcher", 
+      "target_name": "IVehiclesTrackingWatcher"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2b784c1aeb6dfbf288f64e329c4787bc1cfec14d", 
+  "size_bytes": 2063, 
+  "source_path": "scripts/client/gui/battle_control/controllers/vehicles_tracking/tracking_mixins.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IVehiclesTrackingWatcher', ctx=Load())"
+      ], 
+      "bases": [
+        "IVehiclesTrackingWatcher"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesTrackingWatcher|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "VehiclesTrackingWatcher", 
+      "qualified_name": "VehiclesTrackingWatcher", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesTrackingWatcher.getVehiclesTrackingCtrl|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getVehiclesTrackingCtrl", 
+      "qualified_name": "VehiclesTrackingWatcher.getVehiclesTrackingCtrl", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "mechanics", 
+        "listener", 
+        "vehiclesTrackingCtrl"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())", 
+        "Call(func=Name(id='hasVehiclesTrackingCtrl', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesTrackingWatcher.startCurrentVehicleMechanicsTracking|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "startCurrentVehicleMechanicsTracking", 
+      "qualified_name": "VehiclesTrackingWatcher.startCurrentVehicleMechanicsTracking", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "mechanics", 
+        "listener", 
+        "vehiclesTrackingCtrl"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())", 
+        "Call(func=Name(id='hasVehiclesTrackingCtrl', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesTrackingWatcher.stopCurrentVehicleMechanicsTracking|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "stopCurrentVehicleMechanicsTracking", 
+      "qualified_name": "VehiclesTrackingWatcher.stopCurrentVehicleMechanicsTracking", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "vehicleID", 
+        "mechanics", 
+        "listener", 
+        "vehiclesTrackingCtrl"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())", 
+        "Call(func=Name(id='hasVehiclesTrackingCtrl', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesTrackingWatcher.startVehicleMechanicsTracking|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "startVehicleMechanicsTracking", 
+      "qualified_name": "VehiclesTrackingWatcher.startVehicleMechanicsTracking", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "vehicleID", 
+        "mechanics", 
+        "listener", 
+        "vehiclesTrackingCtrl"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())", 
+        "Call(func=Name(id='hasVehiclesTrackingCtrl', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesTrackingWatcher.stopVehicleMechanicsTracking|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "stopVehicleMechanicsTracking", 
+      "qualified_name": "VehiclesTrackingWatcher.stopVehicleMechanicsTracking", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

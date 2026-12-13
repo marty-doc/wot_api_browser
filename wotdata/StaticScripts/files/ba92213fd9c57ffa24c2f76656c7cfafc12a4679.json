@@ -1,0 +1,331 @@
+{
+  "analyzed_source_sha1": "127f2ca92cb42724e8da7d1620bdc2ba64cc8258", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "formatInt", 
+      "target_name": "formatter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "makeStringWithThousandSymbol", 
+      "target_name": "formatter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "makeStringWithThousandSymbol", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "makeStringWithThousandSymbol", 
+      "target_name": "formatInt"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "formatInt", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Name(id='value', ctx=Load()), ops=[LtE()], comparators=[Num(n=0)]), Compare(left=Name(id='negativeOrZero', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "formatInt", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "makeStringWithThousandSymbol", 
+      "test": "Compare(left=Name(id='value', ctx=Load()), ops=[Gt()], comparators=[Name(id='limitValue', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "makeStringWithThousandSymbol", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "numbers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "value", 
+      "scope": "formatInt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "negativeOrZero", 
+      "scope": "formatInt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "None", 
+      "scope": "formatInt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "negativeOrZero", 
+      "scope": "formatInt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "formatter", 
+      "scope": "formatInt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "value", 
+      "scope": "formatInt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "result", 
+      "scope": "formatInt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "digitLimit", 
+      "scope": "makeStringWithThousandSymbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "value", 
+      "scope": "makeStringWithThousandSymbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "limitValue", 
+      "scope": "makeStringWithThousandSymbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "formatter", 
+      "scope": "makeStringWithThousandSymbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "int", 
+      "scope": "makeStringWithThousandSymbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "value", 
+      "scope": "makeStringWithThousandSymbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "formatInt", 
+      "scope": "makeStringWithThousandSymbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "value", 
+      "scope": "makeStringWithThousandSymbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "formatter", 
+      "scope": "makeStringWithThousandSymbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "result", 
+      "scope": "makeStringWithThousandSymbol"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "numbers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Optional"
+        }, 
+        {
+          "alias": "", 
+          "name": "Callable"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "numbers", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "backport"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "numbers", 
+      "target_name": "gui.impl"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "127f2ca92cb42724e8da7d1620bdc2ba64cc8258", 
+  "size_bytes": 720, 
+  "source_path": "scripts/client/gui/shared/formatters/numbers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "value", 
+        "negativeOrZero", 
+        "formatter"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Attribute(value=Name(id='backport', ctx=Load()), attr='getIntegralFormat', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "formatInt|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "formatInt", 
+      "qualified_name": "formatInt", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "formatInt.result|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "result", 
+      "qualified_name": "formatInt.result", 
+      "value_expression": "Name(id='negativeOrZero', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "formatInt.result|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "result", 
+      "qualified_name": "formatInt.result", 
+      "value_expression": "Call(func=Name(id='formatter', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "value", 
+        "digitLimit", 
+        "formatter"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=4)", 
+        "Attribute(value=Name(id='backport', ctx=Load()), attr='getIntegralFormat', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "makeStringWithThousandSymbol|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "makeStringWithThousandSymbol", 
+      "qualified_name": "makeStringWithThousandSymbol", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "makeStringWithThousandSymbol.limitValue|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "limitValue", 
+      "qualified_name": "makeStringWithThousandSymbol.limitValue", 
+      "value_expression": "BinOp(left=BinOp(left=Num(n=10), op=Pow(), right=Name(id='digitLimit', ctx=Load())), op=Sub(), right=Num(n=1))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "makeStringWithThousandSymbol.result|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "result", 
+      "qualified_name": "makeStringWithThousandSymbol.result", 
+      "value_expression": "BinOp(left=Call(func=Name(id='formatter', ctx=Load()), args=[Call(func=Name(id='int', ctx=Load()), args=[BinOp(left=Name(id='value', ctx=Load()), op=Mult(), right=Num(n=0.001))], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None), op=Add(), right=Str(s='K'))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "makeStringWithThousandSymbol.result|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "result", 
+      "qualified_name": "makeStringWithThousandSymbol.result", 
+      "value_expression": "Call(func=Name(id='formatInt', ctx=Load()), args=[Name(id='value', ctx=Load()), Str(s='-'), Name(id='formatter', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

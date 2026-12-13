@@ -1,0 +1,173 @@
+{
+  "analyzed_source_sha1": "e0d776f1a711d3c9655bd1ebbcf32ff72bde5566", 
+  "attribute_accesses": [
+    {
+      "attribute": "endswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.argv.endswith", 
+      "line_number": 3, 
+      "scope": "__main__"
+    }, 
+    {
+      "attribute": "argv", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.argv", 
+      "line_number": 3, 
+      "scope": "__main__"
+    }, 
+    {
+      "attribute": "argv", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.argv", 
+      "line_number": 4, 
+      "scope": "__main__"
+    }, 
+    {
+      "attribute": "USAGE", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TestProgram.USAGE", 
+      "line_number": 7, 
+      "scope": "__main__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 3, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "__main__", 
+      "target_name": "sys.argv.endswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "module"
+      ], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "__main__", 
+      "target_name": "main"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 3, 
+      "scope": "__main__", 
+      "test": "Call(func=Attribute(value=Subscript(value=Attribute(value=Name(id='sys', ctx=Load()), attr='argv', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load()), attr='endswith', ctx=Load()), args=[Str(s='__main__.py')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 7, 
+      "scope": "__main__", 
+      "target": "TestProgram.USAGE", 
+      "value_expression": "Name(id='USAGE_AS_MAIN', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__main__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "sys", 
+      "scope": "__main__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "sys", 
+      "scope": "__main__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "True", 
+      "scope": "__main__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "TestProgram", 
+      "scope": "__main__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "USAGE_AS_MAIN", 
+      "scope": "__main__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "main", 
+      "scope": "__main__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "None", 
+      "scope": "__main__"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__main__", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "main"
+        }, 
+        {
+          "alias": "", 
+          "name": "TestProgram"
+        }, 
+        {
+          "alias": "", 
+          "name": "USAGE_AS_MAIN"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__main__", 
+      "target_name": ".main"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e0d776f1a711d3c9655bd1ebbcf32ff72bde5566", 
+  "size_bytes": 279, 
+  "source_path": "scripts/common/Lib/unittest/__main__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__unittest|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__unittest", 
+      "qualified_name": "__unittest", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

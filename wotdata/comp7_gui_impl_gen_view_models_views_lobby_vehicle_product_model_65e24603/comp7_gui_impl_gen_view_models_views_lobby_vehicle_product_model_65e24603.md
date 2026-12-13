@@ -1,0 +1,701 @@
+# comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model runtime API
+
+- Module: comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:38:57Z
+- Symbols: 49
+- Resources: 0
+
+## Runtime symbols
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 9, 
+  "attribute_names": [
+    "BaseProductModel", 
+    "VehicleModel", 
+    "VehicleProductModel"
+  ]
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 23, 
+  "attribute_names": [
+    "_initialize", 
+    "getDescription", 
+    "getId", 
+    "getIsNew", 
+    "getLimitedQuantity", 
+    "getPriceType", 
+    "getRank", 
+    "getState", 
+    "getTooltipId", 
+    "getType", 
+    "price", 
+    "setDescription", 
+    "setId", 
+    "setIsNew", 
+    "setLimitedQuantity", 
+    "setRank", 
+    "setState", 
+    "setTooltipId", 
+    "setType"
+  ], 
+  "bases": [
+    "frameworks.wulf.view.view_model.ViewModel"
+  ]
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getDescription
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getId
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getIsNew
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getLimitedQuantity
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getPriceType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getRank
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getState
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getTooltipId
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getType
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.price
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setDescription
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setId
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setIsNew
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setLimitedQuantity
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setRank
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setState
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setTooltipId
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setType
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 47, 
+  "attribute_names": [
+    "AT_SPG", 
+    "CHINA", 
+    "COLLECTOR_VEHICLES_TAG", 
+    "CZECH", 
+    "EARN_CRYSTALS", 
+    "FRANCE", 
+    "GERMANY", 
+    "HEAVY_TANK", 
+    "ITALY", 
+    "JAPAN", 
+    "LIGHT_TANK", 
+    "MEDIUM_TANK", 
+    "POLAND", 
+    "PREMIUM_IGR_TAG", 
+    "PREMIUM_TAG", 
+    "SPECIAL", 
+    "SPG", 
+    "SWEDEN", 
+    "UK", 
+    "USA", 
+    "USSR", 
+    "WOT_PLUS_TAG", 
+    "_initialize", 
+    "getIsPremium", 
+    "getLongName", 
+    "getName", 
+    "getNation", 
+    "getRoleKey", 
+    "getTags", 
+    "getTechName", 
+    "getTier", 
+    "getType", 
+    "getVehicleCD", 
+    "setIsPremium", 
+    "setLongName", 
+    "setName", 
+    "setNation", 
+    "setRoleKey", 
+    "setTags", 
+    "setTechName", 
+    "setTier", 
+    "setType", 
+    "setVehicleCD"
+  ], 
+  "bases": [
+    "frameworks.wulf.view.view_model.ViewModel"
+  ]
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getIsPremium
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getLongName
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getName
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getNation
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getRoleKey
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getTags
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getTechName
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getTier
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getType
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getVehicleCD
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setIsPremium
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setLongName
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setName
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setNation
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setRoleKey
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setTags
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setTechName
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setTier
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setType
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setVehicleCD
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 9, 
+  "attribute_names": [
+    "_initialize", 
+    "getCanGoToHangar", 
+    "getVehicleInfoType", 
+    "setCanGoToHangar", 
+    "vehicleInfo"
+  ], 
+  "bases": [
+    "comp7.gui.impl.gen.view_models.views.lobby.base_product_model.BaseProductModel"
+  ]
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel.getCanGoToHangar
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel.getVehicleInfoType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel.setCanGoToHangar
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel"
+}
+
+### comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel.vehicleInfo
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel"
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel._initialize (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getDescription (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getId (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getIsNew (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getLimitedQuantity (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getPriceType (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getRank (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getState (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getTooltipId (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.getType (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setDescription (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setId (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setIsNew (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setLimitedQuantity (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setRank (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setState (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setTooltipId (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.setType (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — DECLARES_PROPERTY → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel.price (Runtime property descriptor)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.BaseProductModel — INHERITS → frameworks.wulf.view.view_model.ViewModel (Runtime class __bases__)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel._initialize (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getIsPremium (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getLongName (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getName (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getNation (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getRoleKey (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getTags (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getTechName (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getTier (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getType (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.getVehicleCD (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setIsPremium (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setLongName (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setName (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setNation (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setRoleKey (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setTags (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setTechName (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setTier (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setType (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel.setVehicleCD (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleModel — INHERITS → frameworks.wulf.view.view_model.ViewModel (Runtime class __bases__)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel._initialize (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel.getCanGoToHangar (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel.getVehicleInfoType (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel — DECLARES_METHOD → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel.setCanGoToHangar (Runtime class dictionary)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel — DECLARES_PROPERTY → comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel.vehicleInfo (Runtime property descriptor)
+- comp7.gui.impl.gen.view_models.views.lobby.vehicle_product_model.VehicleProductModel — INHERITS → comp7.gui.impl.gen.view_models.views.lobby.base_product_model.BaseProductModel (Runtime class __bases__)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:38:57Z | runtime_introspection | Read-only REPL inventory: 49 symbols and 48 relationships.

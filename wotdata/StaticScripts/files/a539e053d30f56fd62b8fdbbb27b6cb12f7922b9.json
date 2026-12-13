@@ -1,0 +1,254 @@
+{
+  "analyzed_source_sha1": "eaedc0ac1ea9067475fbefcfaada6241cf7db96c", 
+  "attribute_accesses": [
+    {
+      "attribute": "assertEqual", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.assertEqual", 
+      "line_number": 7, 
+      "scope": "TestDefault.test_default"
+    }, 
+    {
+      "attribute": "dumps", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.dumps", 
+      "line_number": 7, 
+      "scope": "TestDefault.test_default"
+    }, 
+    {
+      "attribute": "dumps", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.dumps", 
+      "line_number": 7, 
+      "scope": "TestDefault.test_default"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TestDefault.test_default", 
+      "target_name": "self.assertEqual"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "default"
+      ], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TestDefault.test_default", 
+      "target_name": "self.dumps"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TestDefault.test_default", 
+      "target_name": "self.dumps"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TestDefault.test_default", 
+      "target_name": "repr"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "test_default", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "TestDefault.test_default"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "TestDefault.test_default"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "type", 
+      "scope": "TestDefault.test_default"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "repr", 
+      "scope": "TestDefault.test_default"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "TestDefault.test_default"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "repr", 
+      "scope": "TestDefault.test_default"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "type", 
+      "scope": "TestDefault.test_default"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PyTest"
+        }, 
+        {
+          "alias": "", 
+          "name": "CTest"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "test_default", 
+      "target_name": "json.tests"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_default.TestDefault", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_default.TestPyDefault", 
+      "target_name": "TestDefault"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_default.TestPyDefault", 
+      "target_name": "PyTest"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_default.TestCDefault", 
+      "target_name": "TestDefault"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "test_default.TestCDefault", 
+      "target_name": "CTest"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "eaedc0ac1ea9067475fbefcfaada6241cf7db96c", 
+  "size_bytes": 360, 
+  "source_path": "scripts/common/Lib/json/tests/test_default.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestDefault|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "TestDefault", 
+      "qualified_name": "TestDefault", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestDefault.test_default|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "test_default", 
+      "qualified_name": "TestDefault.test_default", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='TestDefault', ctx=Load())", 
+        "Name(id='PyTest', ctx=Load())"
+      ], 
+      "bases": [
+        "TestDefault", 
+        "PyTest"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestPyDefault|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "TestPyDefault", 
+      "qualified_name": "TestPyDefault", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='TestDefault', ctx=Load())", 
+        "Name(id='CTest', ctx=Load())"
+      ], 
+      "bases": [
+        "TestDefault", 
+        "CTest"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TestCDefault|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "TestCDefault", 
+      "qualified_name": "TestCDefault", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

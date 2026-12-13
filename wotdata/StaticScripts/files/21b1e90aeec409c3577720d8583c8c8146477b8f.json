@@ -1,0 +1,333 @@
+{
+  "analyzed_source_sha1": "75f15253296ad22c3ea6cf81a0f38f5bf5be56cf", 
+  "attribute_accesses": [
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 12, 
+      "scope": "GunReloadBoost._sessionProvider"
+    }, 
+    {
+      "attribute": "id", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.entity.id", 
+      "line_number": 16, 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "attribute": "entity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.entity", 
+      "line_number": 16, 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "attribute": "getControllingVehicleID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._sessionProvider.shared.vehicleState.getControllingVehicleID", 
+      "line_number": 16, 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "attribute": "vehicleState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._sessionProvider.shared.vehicleState", 
+      "line_number": 16, 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "attribute": "shared", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._sessionProvider.shared", 
+      "line_number": 16, 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "attribute": "_sessionProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._sessionProvider", 
+      "line_number": 16, 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "attribute": "invalidateVehicleState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._sessionProvider.invalidateVehicleState", 
+      "line_number": 17, 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "attribute": "_sessionProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._sessionProvider", 
+      "line_number": 17, 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "attribute": "GUN_RELOAD_BOOST", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VEHICLE_VIEW_STATE.GUN_RELOAD_BOOST", 
+      "line_number": 17, 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GunReloadBoost._sessionProvider", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GunReloadBoost.onReloadBoost", 
+      "target_name": "self._sessionProvider.shared.vehicleState.getControllingVehicleID"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GunReloadBoost.onReloadBoost", 
+      "target_name": "self._sessionProvider.invalidateVehicleState"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "GunReloadBoost._sessionProvider", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IBattleSessionProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "GunReloadBoost.onReloadBoost", 
+      "test": "Compare(left=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='entity', ctx=Load()), attr='id', ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_sessionProvider', ctx=Load()), attr='shared', ctx=Load()), attr='vehicleState', ctx=Load()), attr='getControllingVehicleID', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "GunReloadBoost.onReloadBoost", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "GunReloadBoost", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "dependency", 
+      "scope": "GunReloadBoost._sessionProvider"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "IBattleSessionProvider", 
+      "scope": "GunReloadBoost._sessionProvider"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "VEHICLE_VIEW_STATE", 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "None", 
+      "scope": "GunReloadBoost.onReloadBoost"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GunReloadBoost", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "cached_property"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GunReloadBoost", 
+      "target_name": "cache"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GunReloadBoost", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleSessionProvider"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GunReloadBoost", 
+      "target_name": "skeletons.gui.battle_session"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewStateComponent"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GunReloadBoost", 
+      "target_name": "view_state_component"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "GunReloadBoost.GunReloadBoost", 
+      "target_name": "ViewStateComponent"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VEHICLE_VIEW_STATE"
+        }
+      ], 
+      "line_number": 15, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GunReloadBoost", 
+      "target_name": "gui.battle_control.battle_constants"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "75f15253296ad22c3ea6cf81a0f38f5bf5be56cf", 
+  "size_bytes": 765, 
+  "source_path": "scripts/client/GunReloadBoost.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewStateComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewStateComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GunReloadBoost|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "GunReloadBoost", 
+      "qualified_name": "GunReloadBoost", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='cached_property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GunReloadBoost._sessionProvider|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_sessionProvider", 
+      "qualified_name": "GunReloadBoost._sessionProvider", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GunReloadBoost.onReloadBoost|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "onReloadBoost", 
+      "qualified_name": "GunReloadBoost.onReloadBoost", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

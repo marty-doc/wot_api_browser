@@ -1,0 +1,262 @@
+{
+  "analyzed_source_sha1": "8be57f3f5165336a5bfbb7f80fbd972cfc6c003f", 
+  "attribute_accesses": [
+    {
+      "attribute": "_sendSlotAction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._sendSlotAction", 
+      "line_number": 13, 
+      "scope": "VehModuleItemContextMenu.showInfo"
+    }, 
+    {
+      "attribute": "SHOW_INFO_SLOT_ACTION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BaseSetupModel.SHOW_INFO_SLOT_ACTION", 
+      "line_number": 13, 
+      "scope": "VehModuleItemContextMenu.showInfo"
+    }, 
+    {
+      "attribute": "_sendSlotAction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._sendSlotAction", 
+      "line_number": 17, 
+      "scope": "VehModuleItemContextMenu.select"
+    }, 
+    {
+      "attribute": "SELECT_SLOT_ACTION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BaseSetupModel.SELECT_SLOT_ACTION", 
+      "line_number": 17, 
+      "scope": "VehModuleItemContextMenu.select"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehModuleItemContextMenu", 
+      "target_name": "SequenceIDGenerator"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehModuleItemContextMenu.showInfo", 
+      "target_name": "self._sendSlotAction"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehModuleItemContextMenu.select", 
+      "target_name": "self._sendSlotAction"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "veh_module", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "SequenceIDGenerator", 
+      "scope": "VehModuleItemContextMenu"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "VehModuleItemContextMenu.showInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "BaseSetupModel", 
+      "scope": "VehModuleItemContextMenu.showInfo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "VehModuleItemContextMenu.select"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "BaseSetupModel", 
+      "scope": "VehModuleItemContextMenu.select"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_module", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CMLabel"
+        }, 
+        {
+          "alias": "", 
+          "name": "option"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_module", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.shared.cm_handlers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseItemContextMenu"
+        }, 
+        {
+          "alias": "", 
+          "name": "TankSetupCMLabel"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_module", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.tank_setup.context_menu.base"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseSetupModel"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_module", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.tank_setup.sub_views.base_setup_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SequenceIDGenerator"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_module", 
+      "target_name": "ids_generators"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "veh_module.VehModuleItemContextMenu", 
+      "target_name": "BaseItemContextMenu"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "8be57f3f5165336a5bfbb7f80fbd972cfc6c003f", 
+  "size_bytes": 884, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/tank_setup/context_menu/veh_module.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseItemContextMenu', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseItemContextMenu"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehModuleItemContextMenu|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "VehModuleItemContextMenu", 
+      "qualified_name": "VehModuleItemContextMenu", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehModuleItemContextMenu.__sqGen|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__sqGen", 
+      "qualified_name": "VehModuleItemContextMenu.__sqGen", 
+      "value_expression": "Call(func=Name(id='SequenceIDGenerator', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='option', ctx=Load()), args=[Attribute(value=Name(id='__sqGen', ctx=Load()), attr='nextSequenceID', ctx=Load()), Attribute(value=Name(id='CMLabel', ctx=Load()), attr='INFORMATION', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehModuleItemContextMenu.showInfo|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "showInfo", 
+      "qualified_name": "VehModuleItemContextMenu.showInfo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='option', ctx=Load()), args=[Attribute(value=Name(id='__sqGen', ctx=Load()), attr='nextSequenceID', ctx=Load()), Attribute(value=Name(id='TankSetupCMLabel', ctx=Load()), attr='SELECT', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehModuleItemContextMenu.select|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "select", 
+      "qualified_name": "VehModuleItemContextMenu.select", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

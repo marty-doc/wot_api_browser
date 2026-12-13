@@ -1,0 +1,229 @@
+{
+  "analyzed_source_sha1": "8995aba57b57ed78ac5f6e11113d9cc9382b387c", 
+  "attribute_accesses": [
+    {
+      "attribute": "isStrongholdUnitFreezed", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().isStrongholdUnitFreezed", 
+      "line_number": 12, 
+      "scope": "TournamentSettings.isTournamentUnitFreezed"
+    }, 
+    {
+      "attribute": "__defaults__", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TournamentUnitStats.__new__.__defaults__", 
+      "line_number": 16, 
+      "scope": "tournament_items"
+    }, 
+    {
+      "attribute": "__new__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TournamentUnitStats.__new__", 
+      "line_number": 16, 
+      "scope": "tournament_items"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TournamentSettings.isTournamentUnitFreezed", 
+      "target_name": "super().isStrongholdUnitFreezed"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TournamentSettings.isTournamentUnitFreezed", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "tournament_items", 
+      "target_name": "namedtuple"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 6, 
+      "scope": "isEnemyBattleIndex", 
+      "value_expression": "Compare(left=Name(id='index', ctx=Load()), ops=[GtE()], comparators=[Num(n=4)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "TournamentSettings.isTournamentUnitFreezed", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='TournamentSettings', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='isStrongholdUnitFreezed', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "tournament_items", 
+      "target": "TournamentUnitStats.__new__.__defaults__", 
+      "value_expression": "Tuple(elts=[Num(n=0), Num(n=0), Num(n=0), Num(n=0), Num(n=0), Tuple(elts=[], ctx=Load()), Num(n=0), Num(n=0), Num(n=0)], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "tournament_items", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "index", 
+      "scope": "isEnemyBattleIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "super", 
+      "scope": "TournamentSettings.isTournamentUnitFreezed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "TournamentSettings", 
+      "scope": "TournamentSettings.isTournamentUnitFreezed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "TournamentSettings.isTournamentUnitFreezed"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "namedtuple", 
+      "scope": "tournament_items"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "TournamentUnitStats", 
+      "scope": "tournament_items"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_items", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StrongholdSettings"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tournament_items", 
+      "target_name": "gui.prb_control.items.stronghold_items"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "tournament_items.TournamentSettings", 
+      "target_name": "StrongholdSettings"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "8995aba57b57ed78ac5f6e11113d9cc9382b387c", 
+  "size_bytes": 730, 
+  "source_path": "scripts/client/gui/prb_control/items/tournament_items.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "index"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isEnemyBattleIndex|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "isEnemyBattleIndex", 
+      "qualified_name": "isEnemyBattleIndex", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='StrongholdSettings', ctx=Load())"
+      ], 
+      "bases": [
+        "StrongholdSettings"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TournamentSettings|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "TournamentSettings", 
+      "qualified_name": "TournamentSettings", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TournamentSettings.isTournamentUnitFreezed|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "isTournamentUnitFreezed", 
+      "qualified_name": "TournamentSettings.isTournamentUnitFreezed", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TournamentUnitStats|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "TournamentUnitStats", 
+      "qualified_name": "TournamentUnitStats", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='UnitStats'), Tuple(elts=[Str(s='readyCount'), Str(s='occupiedSlotsCount'), Str(s='openedSlotsCount'), Str(s='freeSlotsCount'), Str(s='curTotalLevel'), Str(s='levelsSeq'), Str(s='clanMembersInRoster'), Str(s='legionariesInRoster'), Str(s='playersMatchingSlotsCount')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

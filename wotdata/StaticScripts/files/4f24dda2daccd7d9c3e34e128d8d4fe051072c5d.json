@@ -1,0 +1,128 @@
+{
+  "analyzed_source_sha1": "cb1baa9c18e778728d4fa3f2fa957454a0e2e252", 
+  "attribute_accesses": [
+    {
+      "attribute": "requiresFortification", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "validators.requiresFortification", 
+      "line_number": 9, 
+      "scope": "Fortification.checkIsValid"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Fortification.checkIsValid", 
+      "target_name": "validators.requiresFortification"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "Fortification.checkIsValid", 
+      "value_expression": "Call(func=Attribute(value=Name(id='validators', ctx=Load()), attr='requiresFortification', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "Fortification", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "validators", 
+      "scope": "Fortification.checkIsValid"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "Fortification", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "validators"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "Fortification", 
+      "target_name": "gui.shared.gui_items.dossier.achievements"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "Fortification.Fortification", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "cb1baa9c18e778728d4fa3f2fa957454a0e2e252", 
+  "size_bytes": 370, 
+  "source_path": "scripts/client/gui/shared/gui_items/dossier/achievements/abstract/mixins/Fortification.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Fortification|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "Fortification", 
+      "qualified_name": "Fortification", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "block", 
+        "name", 
+        "dossier"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Fortification.checkIsValid|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "checkIsValid", 
+      "qualified_name": "Fortification.checkIsValid", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

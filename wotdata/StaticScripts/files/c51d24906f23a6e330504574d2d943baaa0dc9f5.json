@@ -1,0 +1,255 @@
+{
+  "analyzed_source_sha1": "b9aea8b9373e7eb925c285de703b8185b20146a8", 
+  "attribute_accesses": [
+    {
+      "attribute": "_vehicle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._vehicle", 
+      "line_number": 14, 
+      "scope": "HangarAmmunitionGroupsController._getGroups"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "ctx"
+      ], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "HangarAmmunitionGroupsController._createAmmunitionBlockController", 
+      "target_name": "HangarAmmunitionBlocksController"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "HangarAmmunitionGroupsController.prbDispatcher", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "HangarAmmunitionGroupsController._getGroups", 
+      "test": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='_vehicle', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "HangarAmmunitionGroupsController._getGroups", 
+      "value_expression": "List(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "HangarAmmunitionGroupsController._getGroups", 
+      "value_expression": "Name(id='RANDOM_GROUPS', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "HangarAmmunitionGroupsController._createAmmunitionBlockController", 
+      "value_expression": "Call(func=Name(id='HangarAmmunitionBlocksController', ctx=Load()), args=[Name(id='vehicle', ctx=Load())], keywords=[keyword(arg='ctx', value=Name(id='ctx', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "groups_controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "None", 
+      "scope": "HangarAmmunitionGroupsController.prbDispatcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "HangarAmmunitionGroupsController._getGroups"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "None", 
+      "scope": "HangarAmmunitionGroupsController._getGroups"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "RANDOM_GROUPS", 
+      "scope": "HangarAmmunitionGroupsController._getGroups"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "HangarAmmunitionBlocksController", 
+      "scope": "HangarAmmunitionGroupsController._createAmmunitionBlockController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "vehicle", 
+      "scope": "HangarAmmunitionGroupsController._createAmmunitionBlockController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "ctx", 
+      "scope": "HangarAmmunitionGroupsController._createAmmunitionBlockController"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HangarAmmunitionBlocksController"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "groups_controller", 
+      "target_name": "gui.impl.lobby.tank_setup.ammunition_panel.blocks_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "prbDispatcherProperty"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "groups_controller", 
+      "target_name": "gui.prb_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AmmunitionGroupsController"
+        }, 
+        {
+          "alias": "", 
+          "name": "RANDOM_GROUPS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "groups_controller", 
+      "target_name": "gui.impl.common.ammunition_panel.ammunition_groups_controller"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "groups_controller.HangarAmmunitionGroupsController", 
+      "target_name": "AmmunitionGroupsController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b9aea8b9373e7eb925c285de703b8185b20146a8", 
+  "size_bytes": 822, 
+  "source_path": "scripts/client/gui/impl/lobby/tank_setup/ammunition_panel/groups_controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AmmunitionGroupsController', ctx=Load())"
+      ], 
+      "bases": [
+        "AmmunitionGroupsController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarAmmunitionGroupsController|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "HangarAmmunitionGroupsController", 
+      "qualified_name": "HangarAmmunitionGroupsController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarAmmunitionGroupsController.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "HangarAmmunitionGroupsController.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='prbDispatcherProperty', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarAmmunitionGroupsController.prbDispatcher|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "prbDispatcher", 
+      "qualified_name": "HangarAmmunitionGroupsController.prbDispatcher", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarAmmunitionGroupsController._getGroups|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "_getGroups", 
+      "qualified_name": "HangarAmmunitionGroupsController._getGroups", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehicle", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HangarAmmunitionGroupsController._createAmmunitionBlockController|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "_createAmmunitionBlockController", 
+      "qualified_name": "HangarAmmunitionGroupsController._createAmmunitionBlockController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "analyzed_source_sha1": "c8b5c64e16b7c82b71a36b153e6005d1b271d4ef", 
+  "attribute_accesses": [
+    {
+      "attribute": "__enabled", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__enabled", 
+      "line_number": 8, 
+      "scope": "TriggersController.__init__"
+    }, 
+    {
+      "attribute": "onTrigger", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onTrigger", 
+      "line_number": 9, 
+      "scope": "TriggersController.__init__"
+    }, 
+    {
+      "attribute": "Event", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Event.Event", 
+      "line_number": 9, 
+      "scope": "TriggersController.__init__"
+    }, 
+    {
+      "attribute": "__enabled", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__enabled", 
+      "line_number": 12, 
+      "scope": "TriggersController.onBecomePlayer"
+    }, 
+    {
+      "attribute": "__enabled", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__enabled", 
+      "line_number": 15, 
+      "scope": "TriggersController.onBecomeNonPlayer"
+    }, 
+    {
+      "attribute": "__enabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__enabled", 
+      "line_number": 18, 
+      "scope": "TriggersController.externalTrigger"
+    }, 
+    {
+      "attribute": "onTrigger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onTrigger", 
+      "line_number": 20, 
+      "scope": "TriggersController.externalTrigger"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TriggersController.__init__", 
+      "target_name": "Event.Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "TriggersController.externalTrigger", 
+      "target_name": "self.onTrigger"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 8, 
+      "scope": "TriggersController.__init__", 
+      "target": "self.__enabled", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "TriggersController.__init__", 
+      "target": "self.onTrigger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='Event', ctx=Load()), attr='Event', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "TriggersController.onBecomePlayer", 
+      "target": "self.__enabled", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 15, 
+      "scope": "TriggersController.onBecomeNonPlayer", 
+      "target": "self.__enabled", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "TriggersController.externalTrigger", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='__enabled', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "TriggersController.externalTrigger", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "triggers_controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "TriggersController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "False", 
+      "scope": "TriggersController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "TriggersController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "Event", 
+      "scope": "TriggersController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "TriggersController.onBecomePlayer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "True", 
+      "scope": "TriggersController.onBecomePlayer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "TriggersController.onBecomeNonPlayer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "False", 
+      "scope": "TriggersController.onBecomeNonPlayer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "TriggersController.externalTrigger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "TriggersController.externalTrigger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "eventId", 
+      "scope": "TriggersController.externalTrigger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "extra", 
+      "scope": "TriggersController.externalTrigger"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "triggers_controller", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "triggers_controller", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "triggers_controller.TriggersController", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c8b5c64e16b7c82b71a36b153e6005d1b271d4ef", 
+  "size_bytes": 602, 
+  "source_path": "scripts/client/avatar_components/triggers_controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TriggersController|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "TriggersController", 
+      "qualified_name": "TriggersController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TriggersController.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "TriggersController.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TriggersController.onBecomePlayer|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "onBecomePlayer", 
+      "qualified_name": "TriggersController.onBecomePlayer", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TriggersController.onBecomeNonPlayer|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "onBecomeNonPlayer", 
+      "qualified_name": "TriggersController.onBecomeNonPlayer", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "eventId", 
+        "extra"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TriggersController.externalTrigger|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "externalTrigger", 
+      "qualified_name": "TriggersController.externalTrigger", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isDown", 
+        "key", 
+        "mods"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TriggersController.handleKey|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "handleKey", 
+      "qualified_name": "TriggersController.handleKey", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

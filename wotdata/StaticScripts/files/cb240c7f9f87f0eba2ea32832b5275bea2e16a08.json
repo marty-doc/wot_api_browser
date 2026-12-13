@@ -1,0 +1,282 @@
+{
+  "analyzed_source_sha1": "f4710c592774acfe31e1be1e8ef52b452477c4a3", 
+  "attribute_accesses": [
+    {
+      "attribute": "__defaults__", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EmissionParams.__new__.__defaults__", 
+      "line_number": 5, 
+      "scope": "emission_params"
+    }, 
+    {
+      "attribute": "__new__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EmissionParams.__new__", 
+      "line_number": 5, 
+      "scope": "emission_params"
+    }, 
+    {
+      "attribute": "emissionParams", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.emissionParams", 
+      "line_number": 8, 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "attribute": "emissionTexture", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.emissionParams.emissionTexture", 
+      "line_number": 8, 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "attribute": "emissionParams", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.emissionParams", 
+      "line_number": 8, 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "attribute": "emissionTexture", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.emissionParams.emissionTexture", 
+      "line_number": 9, 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "attribute": "emissionParams", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.emissionParams", 
+      "line_number": 9, 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "attribute": "emissionDeferredPower", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.emissionParams.emissionDeferredPower", 
+      "line_number": 9, 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "attribute": "emissionParams", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.emissionParams", 
+      "line_number": 9, 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "attribute": "emissionForwardPower", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.emissionParams.emissionForwardPower", 
+      "line_number": 9, 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "attribute": "emissionParams", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.emissionParams", 
+      "line_number": 9, 
+      "scope": "getEmissionParams"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 4, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "emission_params", 
+      "target_name": "namedtuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "emissionTexture", 
+        "emissionDeferredPower", 
+        "emissionForwardPower"
+      ], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getEmissionParams", 
+      "target_name": "EmissionParams"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 5, 
+      "scope": "emission_params", 
+      "target": "EmissionParams.__new__.__defaults__", 
+      "value_expression": "Tuple(elts=[Str(s=''), Num(n=1.0), Num(n=1.0)], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "getEmissionParams", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Name(id='item', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Compare(left=Attribute(value=Name(id='item', ctx=Load()), attr='emissionParams', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Attribute(value=Attribute(value=Name(id='item', ctx=Load()), attr='emissionParams', ctx=Load()), attr='emissionTexture', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "getEmissionParams", 
+      "value_expression": "Call(func=Name(id='EmissionParams', ctx=Load()), args=[], keywords=[keyword(arg='emissionTexture', value=Attribute(value=Attribute(value=Name(id='item', ctx=Load()), attr='emissionParams', ctx=Load()), attr='emissionTexture', ctx=Load())), keyword(arg='emissionDeferredPower', value=Attribute(value=Attribute(value=Name(id='item', ctx=Load()), attr='emissionParams', ctx=Load()), attr='emissionDeferredPower', ctx=Load())), keyword(arg='emissionForwardPower', value=Attribute(value=Attribute(value=Name(id='item', ctx=Load()), attr='emissionParams', ctx=Load()), attr='emissionForwardPower', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "getEmissionParams", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "emission_params", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "namedtuple", 
+      "scope": "emission_params"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "EmissionParams", 
+      "scope": "emission_params"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "item", 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "None", 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "item", 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "None", 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "item", 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "EmissionParams", 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "item", 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "item", 
+      "scope": "getEmissionParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "item", 
+      "scope": "getEmissionParams"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "emission_params", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "emission_params", 
+      "target_name": "collections"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f4710c592774acfe31e1be1e8ef52b452477c4a3", 
+  "size_bytes": 675, 
+  "source_path": "scripts/client/emission_params.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EmissionParams|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "EmissionParams", 
+      "qualified_name": "EmissionParams", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='EmissionParams'), Tuple(elts=[Str(s='emissionTexture'), Str(s='emissionDeferredPower'), Str(s='emissionForwardPower')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "item"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getEmissionParams|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "getEmissionParams", 
+      "qualified_name": "getEmissionParams", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "348ac318dc9b6a2ed8f29b689f61f4f4eb18274b", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 3, 
+      "scope": "preferences"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 11, 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "attribute": "has_key", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "preferences.has_key", 
+      "line_number": 12, 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "attribute": "write", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "preferences.write", 
+      "line_number": 13, 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "attribute": "_gameLoadingPrefs", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._gameLoadingPrefs", 
+      "line_number": 14, 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "attribute": "_gameLoadingPrefs", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._gameLoadingPrefs", 
+      "line_number": 17, 
+      "scope": "GameLoadingPreferences.getLoadingMax"
+    }, 
+    {
+      "attribute": "asInt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "loadingMax.asInt", 
+      "line_number": 21, 
+      "scope": "GameLoadingPreferences.getLoadingMax"
+    }, 
+    {
+      "attribute": "write", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._gameLoadingPrefs.write", 
+      "line_number": 24, 
+      "scope": "GameLoadingPreferences.setLoadingMax"
+    }, 
+    {
+      "attribute": "_gameLoadingPrefs", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._gameLoadingPrefs", 
+      "line_number": 24, 
+      "scope": "GameLoadingPreferences.setLoadingMax"
+    }
+  ], 
+  "bytecode_size_bytes": 1290, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GameLoadingPreferences.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GameLoadingPreferences.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GameLoadingPreferences.__init__", 
+      "target_name": "preferences.has_key"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GameLoadingPreferences.__init__", 
+      "target_name": "preferences.write"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GameLoadingPreferences.setLoadingMax", 
+      "target_name": "self._gameLoadingPrefs.write"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 3, 
+      "scope": "preferences", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "GameLoadingPreferences.__init__", 
+      "test": "UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='preferences', ctx=Load()), attr='has_key', ctx=Load()), args=[Name(id='SECTION_NAME', ctx=Load())], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 14, 
+      "scope": "GameLoadingPreferences.__init__", 
+      "target": "self._gameLoadingPrefs", 
+      "value_expression": "Subscript(value=Name(id='preferences', ctx=Load()), slice=Index(value=Name(id='SECTION_NAME', ctx=Load())), ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "GameLoadingPreferences.getLoadingMax", 
+      "test": "Compare(left=Name(id='loadingMax', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "GameLoadingPreferences.getLoadingMax", 
+      "value_expression": "Name(id='loadingMax', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "GameLoadingPreferences.getLoadingMax", 
+      "value_expression": "Attribute(value=Name(id='loadingMax', ctx=Load()), attr='asInt', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_msxqu7', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\a69a8f824ccb_preferences.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 824, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1290, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:35:38 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:35:38 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "preferences", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "typing", 
+      "scope": "preferences"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "GameLoadingPreferences", 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "preferences", 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "SECTION_NAME", 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "preferences", 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "SECTION_NAME", 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "preferences", 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "SECTION_NAME", 
+      "scope": "GameLoadingPreferences.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "GameLoadingPreferences.getLoadingMax"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "slideID", 
+      "scope": "GameLoadingPreferences.getLoadingMax"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "loadingMax", 
+      "scope": "GameLoadingPreferences.getLoadingMax"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "None", 
+      "scope": "GameLoadingPreferences.getLoadingMax"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "loadingMax", 
+      "scope": "GameLoadingPreferences.getLoadingMax"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "loadingMax", 
+      "scope": "GameLoadingPreferences.getLoadingMax"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "GameLoadingPreferences.setLoadingMax"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "slideID", 
+      "scope": "GameLoadingPreferences.setLoadingMax"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "value", 
+      "scope": "GameLoadingPreferences.setLoadingMax"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "preferences", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DataSection"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "preferences", 
+      "target_name": "ResMgr"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "preferences.GameLoadingPreferences", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fba142dd6a1defb9be15a4325d937b925a81f8b9", 
+  "size_bytes": 824, 
+  "source_path": "scripts/client/gui/game_loading/preferences.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SECTION_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "SECTION_NAME", 
+      "qualified_name": "SECTION_NAME", 
+      "value_expression": "Str(s='gameLoading')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameLoadingPreferences|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "GameLoadingPreferences", 
+      "qualified_name": "GameLoadingPreferences", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameLoadingPreferences.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__slots__", 
+      "qualified_name": "GameLoadingPreferences.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='_gameLoadingPrefs')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "preferences"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameLoadingPreferences.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "GameLoadingPreferences.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "slideID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameLoadingPreferences.getLoadingMax|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getLoadingMax", 
+      "qualified_name": "GameLoadingPreferences.getLoadingMax", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameLoadingPreferences.getLoadingMax.loadingMax|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "loadingMax", 
+      "qualified_name": "GameLoadingPreferences.getLoadingMax.loadingMax", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='self', ctx=Load()), attr='_gameLoadingPrefs', ctx=Load()), slice=Index(value=Name(id='slideID', ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "slideID", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameLoadingPreferences.setLoadingMax|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "setLoadingMax", 
+      "qualified_name": "GameLoadingPreferences.setLoadingMax", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

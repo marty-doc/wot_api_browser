@@ -1,0 +1,143 @@
+{
+  "analyzed_source_sha1": "36b0d37b4c6fc48883ab2eb623c18d87672ca941", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getTutorialGlobalStorage", 
+      "target_name": "LOG_ERROR"
+    }
+  ], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 6, 
+      "scope": "getTutorialGlobalStorage"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 8, 
+      "scope": "getTutorialGlobalStorage", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "getTutorialGlobalStorage", 
+      "value_expression": "Name(id='GlobalStorage', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "tutorial_helper", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "ImportError", 
+      "scope": "getTutorialGlobalStorage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "LOG_ERROR", 
+      "scope": "getTutorialGlobalStorage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "getTutorialGlobalStorage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "GlobalStorage", 
+      "scope": "getTutorialGlobalStorage"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tutorial_helper", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_ERROR"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tutorial_helper", 
+      "target_name": "debug_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GlobalStorage"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tutorial_helper", 
+      "target_name": "tutorial.control.context"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "36b0d37b4c6fc48883ab2eb623c18d87672ca941", 
+  "size_bytes": 381, 
+  "source_path": "scripts/client/gui/shared/tutorial_helper.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getTutorialGlobalStorage|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "getTutorialGlobalStorage", 
+      "qualified_name": "getTutorialGlobalStorage", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getTutorialGlobalStorage.GlobalStorage|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "GlobalStorage", 
+      "qualified_name": "getTutorialGlobalStorage.GlobalStorage", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

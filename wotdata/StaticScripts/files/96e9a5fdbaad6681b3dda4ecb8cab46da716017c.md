@@ -1,0 +1,185 @@
+# Static script analysis
+
+- Source: scripts/common/site-packages/Pympler-0.9/pympler/mprofile.py
+- Source type: loose
+- Package: 
+- SHA-1: 485d7ed96ee67a0c756cecdbcae6781a2bba3515
+- Status: **SOURCE_PARSED**
+- Module: mprofile
+
+Static evidence does not prove runtime loading, reachability or safety.
+
+## Module
+
+(No module docstring recorded.)
+
+## Classes, functions, methods and assignments
+
+- MProfiler — class (line 6)
+  - Bases: object
+- MProfiler.__init__ — method (line 8)
+  - Arguments: self; codepoints; events
+  - Defaults: Name(id='None', ctx=Load()); Name(id='None', ctx=Load())
+- MProfiler.codepoint_included — method (line 13)
+  - Arguments: self; codepoint
+- MProfiler.codepoint_included.mismatch — assignment (line 18)
+- MProfiler.codepoint_included.mismatch — assignment (line 21)
+- MProfiler.profile — method (line 29)
+  - Arguments: self; frame; event; arg
+- MProfiler.profile.frame_info — assignment (line 31)
+- MProfiler.profile.cp — assignment (line 32)
+- MProfiler.profile.objects — assignment (line 34)
+- MProfiler.profile.size — assignment (line 35)
+- MProfiler.run — method (line 52)
+  - Arguments: self; cmd
+- p — assignment (line 63)
+
+## Imports and inheritance
+
+- mprofile -> inspect (IMPORTS, line 2)
+- mprofile -> sys (IMPORTS, line 3)
+- mprofile -> pympler (IMPORTS, line 4)
+- mprofile.MProfiler -> object (INHERITS, line 6)
+
+## Function and method calls
+
+- MProfiler.codepoint_included -> range (line 19)
+- MProfiler.codepoint_included -> len (line 19)
+- MProfiler.profile -> inspect.getframeinfo (line 31)
+- MProfiler.profile -> self.codepoint_included (line 33)
+- MProfiler.profile -> muppy.get_objects (line 34)
+- MProfiler.profile -> muppy.get_size (line 35)
+- MProfiler.run -> sys.setprofile (line 53)
+- MProfiler.run -> sys.setprofile (line 57)
+- mprofile -> MProfiler (line 63)
+- mprofile -> p.run (line 64)
+
+## Attribute access
+
+- self.memories [STORE] (line 9)
+- self.codepoints [STORE] (line 10)
+- self.events [STORE] (line 11)
+- self.codepoints [LOAD] (line 14)
+- self.codepoints [LOAD] (line 17)
+- self.events [LOAD] (line 30)
+- self.events [LOAD] (line 30)
+- inspect.getframeinfo [LOAD] (line 31)
+- self.codepoint_included [LOAD] (line 33)
+- muppy.get_objects [LOAD] (line 34)
+- muppy.get_size [LOAD] (line 35)
+- self.memories [LOAD] (line 36)
+- self.memories [LOAD] (line 37)
+- self.memories [LOAD] (line 41)
+- self.memories [LOAD] (line 42)
+- self.memories [LOAD] (line 43)
+- self.memories [LOAD] (line 45)
+- self.memories [LOAD] (line 46)
+- self.memories [LOAD] (line 47)
+- self.memories [LOAD] (line 48)
+- self.memories [LOAD] (line 49)
+- sys.setprofile [LOAD] (line 53)
+- self.profile [LOAD] (line 53)
+- sys.setprofile [LOAD] (line 57)
+- p.run [LOAD] (line 64)
+- p.memories [LOAD] (line 65)
+
+## Control flow and exception handling
+
+- ATTRIBUTE_ASSIGNMENT in MProfiler.__init__ (line 9)
+- ATTRIBUTE_ASSIGNMENT in MProfiler.__init__ (line 10)
+- ATTRIBUTE_ASSIGNMENT in MProfiler.__init__ (line 11)
+- IF in MProfiler.codepoint_included (line 14)
+- RETURN in MProfiler.codepoint_included (line 15)
+- FOR in MProfiler.codepoint_included (line 17)
+- FOR in MProfiler.codepoint_included (line 19)
+- IF in MProfiler.codepoint_included (line 20)
+- IF in MProfiler.codepoint_included (line 24)
+- RETURN in MProfiler.codepoint_included (line 25)
+- RETURN in MProfiler.codepoint_included (line 27)
+- IF in MProfiler.profile (line 30)
+- IF in MProfiler.profile (line 33)
+- IF in MProfiler.profile (line 36)
+- AUGMENTED_ASSIGNMENT in MProfiler.profile (line 45)
+- IF in MProfiler.profile (line 46)
+- IF in MProfiler.profile (line 48)
+- RETURN in MProfiler.profile (line 50)
+- TRY_FINALLY in MProfiler.run (line 54)
+- RETURN in MProfiler.run (line 59)
+- IF in mprofile (line 62)
+
+## Name references
+
+- self in MProfiler.__init__ (line 9)
+- self in MProfiler.__init__ (line 10)
+- codepoints in MProfiler.__init__ (line 10)
+- self in MProfiler.__init__ (line 11)
+- events in MProfiler.__init__ (line 11)
+- self in MProfiler.codepoint_included (line 14)
+- None in MProfiler.codepoint_included (line 14)
+- True in MProfiler.codepoint_included (line 15)
+- self in MProfiler.codepoint_included (line 17)
+- False in MProfiler.codepoint_included (line 18)
+- range in MProfiler.codepoint_included (line 19)
+- len in MProfiler.codepoint_included (line 19)
+- cp in MProfiler.codepoint_included (line 19)
+- cp in MProfiler.codepoint_included (line 20)
+- i in MProfiler.codepoint_included (line 20)
+- None in MProfiler.codepoint_included (line 20)
+- cp in MProfiler.codepoint_included (line 20)
+- i in MProfiler.codepoint_included (line 20)
+- codepoint in MProfiler.codepoint_included (line 20)
+- i in MProfiler.codepoint_included (line 20)
+- True in MProfiler.codepoint_included (line 21)
+- mismatch in MProfiler.codepoint_included (line 24)
+- True in MProfiler.codepoint_included (line 25)
+- False in MProfiler.codepoint_included (line 27)
+- self in MProfiler.profile (line 30)
+- None in MProfiler.profile (line 30)
+- event in MProfiler.profile (line 30)
+- self in MProfiler.profile (line 30)
+- inspect in MProfiler.profile (line 31)
+- frame in MProfiler.profile (line 31)
+- frame_info in MProfiler.profile (line 32)
+- frame_info in MProfiler.profile (line 32)
+- frame_info in MProfiler.profile (line 32)
+- self in MProfiler.profile (line 33)
+- cp in MProfiler.profile (line 33)
+- muppy in MProfiler.profile (line 34)
+- muppy in MProfiler.profile (line 35)
+- objects in MProfiler.profile (line 35)
+- cp in MProfiler.profile (line 36)
+- self in MProfiler.profile (line 36)
+- self in MProfiler.profile (line 37)
+- cp in MProfiler.profile (line 37)
+- self in MProfiler.profile (line 41)
+- cp in MProfiler.profile (line 41)
+- self in MProfiler.profile (line 42)
+- cp in MProfiler.profile (line 42)
+- size in MProfiler.profile (line 42)
+- self in MProfiler.profile (line 43)
+- cp in MProfiler.profile (line 43)
+- size in MProfiler.profile (line 43)
+- self in MProfiler.profile (line 45)
+- cp in MProfiler.profile (line 45)
+- self in MProfiler.profile (line 46)
+- cp in MProfiler.profile (line 46)
+- size in MProfiler.profile (line 46)
+- self in MProfiler.profile (line 47)
+- cp in MProfiler.profile (line 47)
+- size in MProfiler.profile (line 47)
+- self in MProfiler.profile (line 48)
+- cp in MProfiler.profile (line 48)
+- size in MProfiler.profile (line 48)
+- self in MProfiler.profile (line 49)
+- cp in MProfiler.profile (line 49)
+- size in MProfiler.profile (line 49)
+- sys in MProfiler.run (line 53)
+- self in MProfiler.run (line 53)
+- cmd in MProfiler.run (line 55)
+- sys in MProfiler.run (line 57)
+- None in MProfiler.run (line 57)
+- self in MProfiler.run (line 59)
+- __name__ in mprofile (line 62)
+- MProfiler in mprofile (line 63)
+- p in mprofile (line 64)
+- p in mprofile (line 65)

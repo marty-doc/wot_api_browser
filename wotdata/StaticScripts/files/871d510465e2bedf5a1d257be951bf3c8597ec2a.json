@@ -1,0 +1,801 @@
+{
+  "analyzed_source_sha1": "470a6f6378c3a0a41a6d3895ce703ee2c5b4bb1d", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 9, 
+      "scope": "controller"
+    }, 
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 10, 
+      "scope": "controller"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 30, 
+      "scope": "WotShopController"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 31, 
+      "scope": "WotShopController"
+    }, 
+    {
+      "attribute": "reset", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__wotShopFetchController.reset", 
+      "line_number": 36, 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "attribute": "__wotShopFetchController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__wotShopFetchController", 
+      "line_number": 36, 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "attribute": "getProducts", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__wotShopFetchController.getProducts", 
+      "line_number": 37, 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "attribute": "__wotShopFetchController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__wotShopFetchController", 
+      "line_number": 37, 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "attribute": "getData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "fetchResult.getData", 
+      "line_number": 38, 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "attribute": "purchaseProduct", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__wotShopPurchaseController.purchaseProduct", 
+      "line_number": 42, 
+      "scope": "WotShopController.buyProduct"
+    }, 
+    {
+      "attribute": "__wotShopPurchaseController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__wotShopPurchaseController", 
+      "line_number": 42, 
+      "scope": "WotShopController.buyProduct"
+    }, 
+    {
+      "attribute": "fini", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__wotShopFetchController.fini", 
+      "line_number": 46, 
+      "scope": "WotShopController.fini"
+    }, 
+    {
+      "attribute": "__wotShopFetchController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__wotShopFetchController", 
+      "line_number": 46, 
+      "scope": "WotShopController.fini"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "controller", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController.fetchProducts", 
+      "target_name": "self.__wotShopFetchController.reset"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController.fetchProducts", 
+      "target_name": "wg_await"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "storefront", 
+        "showWaiting"
+      ], 
+      "line_number": 37, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController.fetchProducts", 
+      "target_name": "self.__wotShopFetchController.getProducts"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController.fetchProducts", 
+      "target_name": "AsyncReturn"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController.fetchProducts", 
+      "target_name": "fetchResult.getData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController.buyProduct", 
+      "target_name": "wg_await"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController.buyProduct", 
+      "target_name": "self.__wotShopPurchaseController.purchaseProduct"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController.buyProduct", 
+      "target_name": "AsyncReturn"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WotShopController.fini", 
+      "target_name": "self.__wotShopFetchController.fini"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "controller", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 16, 
+      "scope": "IShopController.fetchProducts"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 19, 
+      "scope": "IShopController.buyProduct"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 22, 
+      "scope": "IShopController.fini"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 35, 
+      "scope": "WotShopController.fetchProducts", 
+      "test": "Name(id='forceFetch', ctx=Load())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 37, 
+      "scope": "WotShopController.fetchProducts", 
+      "value_expression": "Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__wotShopFetchController', ctx=Load()), attr='getProducts', ctx=Load()), args=[], keywords=[keyword(arg='storefront', value=Name(id='storefront', ctx=Load())), keyword(arg='showWaiting', value=Name(id='False', ctx=Load()))], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='AsyncReturn', ctx=Load()), args=[Call(func=Attribute(value=Name(id='fetchResult', ctx=Load()), attr='getData', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 38, 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 42, 
+      "scope": "WotShopController.buyProduct", 
+      "value_expression": "Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__wotShopPurchaseController', ctx=Load()), attr='purchaseProduct', ctx=Load()), args=[Name(id='storefront', ctx=Load()), Name(id='code', ctx=Load()), Name(id='expectedPrice', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='AsyncReturn', ctx=Load()), args=[Name(id='result', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 43, 
+      "scope": "WotShopController.buyProduct"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "logging", 
+      "scope": "controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "__name__", 
+      "scope": "controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "typing", 
+      "scope": "controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "NotImplementedError", 
+      "scope": "IShopController.fetchProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "NotImplementedError", 
+      "scope": "IShopController.buyProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "NotImplementedError", 
+      "scope": "IShopController.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "dependency", 
+      "scope": "WotShopController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "IWotShopFetchController", 
+      "scope": "WotShopController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "dependency", 
+      "scope": "WotShopController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "IWotShopPurchaseController", 
+      "scope": "WotShopController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "forceFetch", 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "self", 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "wg_await", 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "self", 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "storefront", 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "False", 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "AsyncReturn", 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "fetchResult", 
+      "scope": "WotShopController.fetchProducts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "wg_await", 
+      "scope": "WotShopController.buyProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "self", 
+      "scope": "WotShopController.buyProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "storefront", 
+      "scope": "WotShopController.buyProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "code", 
+      "scope": "WotShopController.buyProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "expectedPrice", 
+      "scope": "WotShopController.buyProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "AsyncReturn", 
+      "scope": "WotShopController.buyProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "result", 
+      "scope": "WotShopController.buyProduct"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "self", 
+      "scope": "WotShopController.fini"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "logging"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AsyncReturn"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "BWUtil"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IWotShopFetchController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "skeletons.gui.platform.product_fetch_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IWotShopPurchaseController"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "skeletons.gui.platform.product_purchase_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "wg_async"
+        }, 
+        {
+          "alias": "", 
+          "name": "wg_await"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "wg_async"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WotShopFetchResult"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controller", 
+      "target_name": "gui.platform.products_fetcher.wot_shop.fetch_result"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "controller.IShopController", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 25, 
+      "relation_type": "INHERITS", 
+      "source_name": "controller.IWotShopController", 
+      "target_name": "IShopController"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 29, 
+      "relation_type": "INHERITS", 
+      "source_name": "controller.WotShopController", 
+      "target_name": "IWotShopController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "470a6f6378c3a0a41a6d3895ce703ee2c5b4bb1d", 
+  "size_bytes": 1702, 
+  "source_path": "scripts/client/gui/wgcg/wot_shop/controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IShopController|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "IShopController", 
+      "qualified_name": "IShopController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "storefront", 
+        "forceFetch"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IShopController.fetchProducts|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "fetchProducts", 
+      "qualified_name": "IShopController.fetchProducts", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "storefront", 
+        "code"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IShopController.buyProduct|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "buyProduct", 
+      "qualified_name": "IShopController.buyProduct", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IShopController.fini|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "fini", 
+      "qualified_name": "IShopController.fini", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IShopController', ctx=Load())"
+      ], 
+      "bases": [
+        "IShopController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IWotShopController|class", 
+      "kind": "class", 
+      "line": 25, 
+      "name": "IWotShopController", 
+      "qualified_name": "IWotShopController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IWotShopController', ctx=Load())"
+      ], 
+      "bases": [
+        "IWotShopController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopController|class", 
+      "kind": "class", 
+      "line": 29, 
+      "name": "WotShopController", 
+      "qualified_name": "WotShopController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopController.__wotShopFetchController|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "__wotShopFetchController", 
+      "qualified_name": "WotShopController.__wotShopFetchController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IWotShopFetchController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopController.__wotShopPurchaseController|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "__wotShopPurchaseController", 
+      "qualified_name": "WotShopController.__wotShopPurchaseController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IWotShopPurchaseController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "storefront", 
+        "forceFetch"
+      ], 
+      "decorators": [
+        "Name(id='wg_async', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopController.fetchProducts|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "fetchProducts", 
+      "qualified_name": "WotShopController.fetchProducts", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopController.fetchProducts.fetchResult|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "fetchResult", 
+      "qualified_name": "WotShopController.fetchProducts.fetchResult", 
+      "value_expression": "Yield(value=Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__wotShopFetchController', ctx=Load()), attr='getProducts', ctx=Load()), args=[], keywords=[keyword(arg='storefront', value=Name(id='storefront', ctx=Load())), keyword(arg='showWaiting', value=Name(id='False', ctx=Load()))], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "storefront", 
+        "code", 
+        "expectedPrice"
+      ], 
+      "decorators": [
+        "Name(id='wg_async', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopController.buyProduct|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "buyProduct", 
+      "qualified_name": "WotShopController.buyProduct", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopController.buyProduct.result|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "result", 
+      "qualified_name": "WotShopController.buyProduct.result", 
+      "value_expression": "Yield(value=Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__wotShopPurchaseController', ctx=Load()), attr='purchaseProduct', ctx=Load()), args=[Name(id='storefront', ctx=Load()), Name(id='code', ctx=Load()), Name(id='expectedPrice', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopController.fini|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 45, 
+      "name": "fini", 
+      "qualified_name": "WotShopController.fini", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

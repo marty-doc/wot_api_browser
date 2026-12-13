@@ -1,0 +1,383 @@
+{
+  "analyzed_source_sha1": "5a8648c514bcb7291be078ad4d17b11a31f0ccb5", 
+  "attribute_accesses": [
+    {
+      "attribute": "setDatabaseID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._injectView.setDatabaseID", 
+      "line_number": 10, 
+      "scope": "CommonPrestigeInject.setDatabaseID"
+    }, 
+    {
+      "attribute": "_injectView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._injectView", 
+      "line_number": 10, 
+      "scope": "CommonPrestigeInject.setDatabaseID"
+    }, 
+    {
+      "attribute": "setSelectedVehicleIntCD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._injectView.setSelectedVehicleIntCD", 
+      "line_number": 13, 
+      "scope": "CommonPrestigeInject.setSelectedVehicleIntCD"
+    }, 
+    {
+      "attribute": "_injectView", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._injectView", 
+      "line_number": 13, 
+      "scope": "CommonPrestigeInject.setSelectedVehicleIntCD"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CommonPrestigeInject.setDatabaseID", 
+      "target_name": "self._injectView.setDatabaseID"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "CommonPrestigeInject.setSelectedVehicleIntCD", 
+      "target_name": "self._injectView.setSelectedVehicleIntCD"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ProfileTechniquePrestigeInject._makeInjectView", 
+      "target_name": "PrestigeProfileTechniqueView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ProfileTechniquePrestigeEmblemInject._makeInjectView", 
+      "target_name": "PrestigeProfileTechniqueEmblemView"
+    }
+  ], 
+  "control_flow": [
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 16, 
+      "scope": "CommonPrestigeInject._makeInjectView"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "ProfileTechniquePrestigeInject._makeInjectView", 
+      "value_expression": "Call(func=Name(id='PrestigeProfileTechniqueView', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "ProfileTechniquePrestigeEmblemInject._makeInjectView", 
+      "value_expression": "Call(func=Name(id='PrestigeProfileTechniqueEmblemView', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "profile_technique_prestige_injects", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "CommonPrestigeInject.setDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "value", 
+      "scope": "CommonPrestigeInject.setDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "CommonPrestigeInject.setSelectedVehicleIntCD"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "value", 
+      "scope": "CommonPrestigeInject.setSelectedVehicleIntCD"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "NotImplementedError", 
+      "scope": "CommonPrestigeInject._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "PrestigeProfileTechniqueView", 
+      "scope": "ProfileTechniquePrestigeInject._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "PrestigeProfileTechniqueEmblemView", 
+      "scope": "ProfileTechniquePrestigeEmblemInject._makeInjectView"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "profile_technique_prestige_injects", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "InjectComponentAdaptor"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "profile_technique_prestige_injects", 
+      "target_name": "gui.Scaleform.framework.entities.inject_component_adaptor"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PrestigeProfileTechniqueView"
+        }, 
+        {
+          "alias": "", 
+          "name": "PrestigeProfileTechniqueEmblemView"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "profile_technique_prestige_injects", 
+      "target_name": "gui.impl.lobby.prestige.prestige_profile_technique_views"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IGlobalListener"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "profile_technique_prestige_injects", 
+      "target_name": "gui.prb_control.entities.listener"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "profile_technique_prestige_injects.CommonPrestigeInject", 
+      "target_name": "InjectComponentAdaptor"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "profile_technique_prestige_injects.CommonPrestigeInject", 
+      "target_name": "IGlobalListener"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 19, 
+      "relation_type": "INHERITS", 
+      "source_name": "profile_technique_prestige_injects.ProfileTechniquePrestigeInject", 
+      "target_name": "CommonPrestigeInject"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 25, 
+      "relation_type": "INHERITS", 
+      "source_name": "profile_technique_prestige_injects.ProfileTechniquePrestigeEmblemInject", 
+      "target_name": "CommonPrestigeInject"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5a8648c514bcb7291be078ad4d17b11a31f0ccb5", 
+  "size_bytes": 1082, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/profile/profile_technique_prestige_injects.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='InjectComponentAdaptor', ctx=Load())", 
+        "Name(id='IGlobalListener', ctx=Load())"
+      ], 
+      "bases": [
+        "InjectComponentAdaptor", 
+        "IGlobalListener"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CommonPrestigeInject|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "CommonPrestigeInject", 
+      "qualified_name": "CommonPrestigeInject", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CommonPrestigeInject.setDatabaseID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "setDatabaseID", 
+      "qualified_name": "CommonPrestigeInject.setDatabaseID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CommonPrestigeInject.setSelectedVehicleIntCD|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "setSelectedVehicleIntCD", 
+      "qualified_name": "CommonPrestigeInject.setSelectedVehicleIntCD", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CommonPrestigeInject._makeInjectView|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "_makeInjectView", 
+      "qualified_name": "CommonPrestigeInject._makeInjectView", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CommonPrestigeInject', ctx=Load())"
+      ], 
+      "bases": [
+        "CommonPrestigeInject"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileTechniquePrestigeInject|class", 
+      "kind": "class", 
+      "line": 19, 
+      "name": "ProfileTechniquePrestigeInject", 
+      "qualified_name": "ProfileTechniquePrestigeInject", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileTechniquePrestigeInject._makeInjectView|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "_makeInjectView", 
+      "qualified_name": "ProfileTechniquePrestigeInject._makeInjectView", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CommonPrestigeInject', ctx=Load())"
+      ], 
+      "bases": [
+        "CommonPrestigeInject"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileTechniquePrestigeEmblemInject|class", 
+      "kind": "class", 
+      "line": 25, 
+      "name": "ProfileTechniquePrestigeEmblemInject", 
+      "qualified_name": "ProfileTechniquePrestigeEmblemInject", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileTechniquePrestigeEmblemInject._makeInjectView|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "_makeInjectView", 
+      "qualified_name": "ProfileTechniquePrestigeEmblemInject._makeInjectView", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

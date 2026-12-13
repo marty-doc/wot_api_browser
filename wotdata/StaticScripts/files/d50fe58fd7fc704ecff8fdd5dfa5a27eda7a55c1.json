@@ -1,0 +1,232 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "313aaa389d44a19c68da383c2ff453c9dcdf2315", 
+  "attribute_accesses": [
+    {
+      "attribute": "_MAX_INDICATORS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GrinchHitDamagePull._MAX_INDICATORS", 
+      "line_number": 11, 
+      "scope": "GrinchHitDamagePull.maxIndicators"
+    }
+  ], 
+  "bytecode_size_bytes": 1494, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "GrinchHitDamagePull.maxIndicators", 
+      "value_expression": "Attribute(value=Name(id='GrinchHitDamagePull', ctx=Load()), attr='_MAX_INDICATORS', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_ed9mio', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\d50fe58fd7fc_hit_direction_control.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 712, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1494, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:19:27 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:19:27 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "hit_direction_control", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "GrinchHitDamagePull", 
+      "scope": "GrinchHitDamagePull.maxIndicators"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "GrinchHitDamagePull", 
+      "scope": "GrinchHitDirectionController"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hit_direction_control", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HitDirectionController"
+        }, 
+        {
+          "alias": "", 
+          "name": "HitDirectionControllerPlayer"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hit_direction_control", 
+      "target_name": "gui.battle_control.controllers.hit_direction_ctrl"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HitDamagePull"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "hit_direction_control", 
+      "target_name": "gui.battle_control.controllers.hit_direction_ctrl.pulls"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "hit_direction_control.GrinchHitDamagePull", 
+      "target_name": "HitDamagePull"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "hit_direction_control.GrinchHitDirectionController", 
+      "target_name": "HitDirectionController"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 18, 
+      "relation_type": "INHERITS", 
+      "source_name": "hit_direction_control.GrinchHitDirectionControllerPlayer", 
+      "target_name": "HitDirectionControllerPlayer"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "63c777395d132a6890727dbf4f5ccbb5dbc241be", 
+  "size_bytes": 712, 
+  "source_path": "scripts/client/grinch/gui/battle_control/controllers/hit_direction_control.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='HitDamagePull', ctx=Load())"
+      ], 
+      "bases": [
+        "HitDamagePull"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchHitDamagePull|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "GrinchHitDamagePull", 
+      "qualified_name": "GrinchHitDamagePull", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchHitDamagePull._MAX_INDICATORS|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_MAX_INDICATORS", 
+      "qualified_name": "GrinchHitDamagePull._MAX_INDICATORS", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchHitDamagePull.maxIndicators|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "maxIndicators", 
+      "qualified_name": "GrinchHitDamagePull.maxIndicators", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='HitDirectionController', ctx=Load())"
+      ], 
+      "bases": [
+        "HitDirectionController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchHitDirectionController|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "GrinchHitDirectionController", 
+      "qualified_name": "GrinchHitDirectionController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchHitDirectionController._DAMAGE_PULL_CLASS|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "_DAMAGE_PULL_CLASS", 
+      "qualified_name": "GrinchHitDirectionController._DAMAGE_PULL_CLASS", 
+      "value_expression": "Name(id='GrinchHitDamagePull', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='HitDirectionControllerPlayer', ctx=Load())"
+      ], 
+      "bases": [
+        "HitDirectionControllerPlayer"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchHitDirectionControllerPlayer|class", 
+      "kind": "class", 
+      "line": 18, 
+      "name": "GrinchHitDirectionControllerPlayer", 
+      "qualified_name": "GrinchHitDirectionControllerPlayer", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

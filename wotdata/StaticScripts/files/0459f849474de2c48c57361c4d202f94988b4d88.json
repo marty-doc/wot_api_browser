@@ -1,0 +1,385 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "cae713d345bf2d1c53211a0065844245fa52bfc1", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 10, 
+      "scope": "PostmortemInfoPanel"
+    }, 
+    {
+      "attribute": "getArenaGuiType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sessionProvider.arenaVisitor.getArenaGuiType", 
+      "line_number": 13, 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "attribute": "arenaVisitor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sessionProvider.arenaVisitor", 
+      "line_number": 13, 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "attribute": "__sessionProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sessionProvider", 
+      "line_number": 13, 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "attribute": "__view", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view", 
+      "line_number": 16, 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "attribute": "__view", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view", 
+      "line_number": 17, 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }
+  ], 
+  "bytecode_size_bytes": 1426, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PostmortemInfoPanel", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PostmortemInfoPanel._makeInjectView", 
+      "target_name": "self.__sessionProvider.arenaVisitor.getArenaGuiType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PostmortemInfoPanel._makeInjectView", 
+      "target_name": "collectPostmortemInfoView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PostmortemInfoPanel._makeInjectView", 
+      "target_name": "infoPanelViewCls"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "PostmortemInfoPanel._makeInjectView", 
+      "target": "self.__view", 
+      "value_expression": "Call(func=Name(id='infoPanelViewCls', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "PostmortemInfoPanel._makeInjectView", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__view', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_5sezjh', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\0459f849474d_postmortem_info_panel.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 941, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1426, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:30:34 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:30:35 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "postmortem_info_panel", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dependency", 
+      "scope": "PostmortemInfoPanel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "IBattleSessionProvider", 
+      "scope": "PostmortemInfoPanel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "collectPostmortemInfoView", 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "arenaGuiType", 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "viewCls", 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "viewCls", 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "PostmortemPanelView", 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "infoPanelViewCls", 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "PostmortemInfoPanel._makeInjectView"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "postmortem_info_panel", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PostmortemPanelView"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "postmortem_info_panel", 
+      "target_name": "gui.impl.battle.postmortem_panel.postmortem_panel_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "InjectComponentAdaptor"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "postmortem_info_panel", 
+      "target_name": "gui.Scaleform.framework.entities.inject_component_adaptor"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "collectPostmortemInfoView"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "postmortem_info_panel", 
+      "target_name": "gui.shared.system_factory"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "postmortem_info_panel", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleSessionProvider"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "postmortem_info_panel", 
+      "target_name": "skeletons.gui.battle_session"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "postmortem_info_panel.PostmortemInfoPanel", 
+      "target_name": "InjectComponentAdaptor"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "808ed909084c9a16f42c7b8c034b6b1eb74df623", 
+  "size_bytes": 941, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/shared/postmortem_info_panel.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='InjectComponentAdaptor', ctx=Load())"
+      ], 
+      "bases": [
+        "InjectComponentAdaptor"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PostmortemInfoPanel|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "PostmortemInfoPanel", 
+      "qualified_name": "PostmortemInfoPanel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PostmortemInfoPanel.__sessionProvider|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__sessionProvider", 
+      "qualified_name": "PostmortemInfoPanel.__sessionProvider", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IBattleSessionProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PostmortemInfoPanel._makeInjectView|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_makeInjectView", 
+      "qualified_name": "PostmortemInfoPanel._makeInjectView", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PostmortemInfoPanel._makeInjectView.arenaGuiType|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "arenaGuiType", 
+      "qualified_name": "PostmortemInfoPanel._makeInjectView.arenaGuiType", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__sessionProvider', ctx=Load()), attr='arenaVisitor', ctx=Load()), attr='getArenaGuiType', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PostmortemInfoPanel._makeInjectView.viewCls|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "viewCls", 
+      "qualified_name": "PostmortemInfoPanel._makeInjectView.viewCls", 
+      "value_expression": "Call(func=Name(id='collectPostmortemInfoView', ctx=Load()), args=[Name(id='arenaGuiType', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PostmortemInfoPanel._makeInjectView.infoPanelViewCls|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "infoPanelViewCls", 
+      "qualified_name": "PostmortemInfoPanel._makeInjectView.infoPanelViewCls", 
+      "value_expression": "IfExp(test=Compare(left=Name(id='viewCls', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), body=Name(id='viewCls', ctx=Load()), orelse=Name(id='PostmortemPanelView', ctx=Load()))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

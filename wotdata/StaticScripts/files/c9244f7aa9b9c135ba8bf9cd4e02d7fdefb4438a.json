@@ -1,0 +1,698 @@
+{
+  "analyzed_source_sha1": "24dfcd1710bc3ba681aa5461ec75472926ec19ef", 
+  "attribute_accesses": [
+    {
+      "attribute": "getSectionSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settingsCore.serverSettings.getSectionSettings", 
+      "line_number": 67, 
+      "scope": "_getCounter"
+    }, 
+    {
+      "attribute": "serverSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settingsCore.serverSettings", 
+      "line_number": 67, 
+      "scope": "_getCounter"
+    }, 
+    {
+      "attribute": "CONTACTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SETTINGS_SECTIONS.CONTACTS", 
+      "line_number": 67, 
+      "scope": "_getCounter"
+    }, 
+    {
+      "attribute": "ANTISPAM_MESSAGES_COUNTER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CONTACTS.ANTISPAM_MESSAGES_COUNTER", 
+      "line_number": 67, 
+      "scope": "_getCounter"
+    }, 
+    {
+      "attribute": "replace_none_kwargs", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.replace_none_kwargs", 
+      "line_number": 71, 
+      "scope": "antispam_message"
+    }, 
+    {
+      "attribute": "setSectionSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settingsCore.serverSettings.setSectionSettings", 
+      "line_number": 77, 
+      "scope": "_setCounter"
+    }, 
+    {
+      "attribute": "serverSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settingsCore.serverSettings", 
+      "line_number": 77, 
+      "scope": "_setCounter"
+    }, 
+    {
+      "attribute": "CONTACTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SETTINGS_SECTIONS.CONTACTS", 
+      "line_number": 77, 
+      "scope": "_setCounter"
+    }, 
+    {
+      "attribute": "ANTISPAM_MESSAGES_COUNTER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CONTACTS.ANTISPAM_MESSAGES_COUNTER", 
+      "line_number": 79, 
+      "scope": "_setCounter"
+    }, 
+    {
+      "attribute": "replace_none_kwargs", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.replace_none_kwargs", 
+      "line_number": 83, 
+      "scope": "antispam_message"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "isShown", 
+      "target_name": "_getCounter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "isShown", 
+      "target_name": "_getCounter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "close", 
+      "target_name": "_getCounter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "close", 
+      "target_name": "min"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 49, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "close", 
+      "target_name": "_setCounter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "default"
+      ], 
+      "line_number": 67, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_getCounter", 
+      "target_name": "settingsCore.serverSettings.getSectionSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 71, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "antispam_message", 
+      "target_name": "dependency.replace_none_kwargs()"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "settingsCore"
+      ], 
+      "line_number": 71, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "antispam_message", 
+      "target_name": "dependency.replace_none_kwargs"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 77, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_setCounter", 
+      "target_name": "settingsCore.serverSettings.setSectionSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 83, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "antispam_message", 
+      "target_name": "dependency.replace_none_kwargs()"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "settingsCore"
+      ], 
+      "line_number": 83, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "antispam_message", 
+      "target_name": "dependency.replace_none_kwargs"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "isShown", 
+      "test": "BoolOp(op=Or(), values=[Name(id='IS_CHINA', ctx=Load()), Compare(left=Call(func=Name(id='_getCounter', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ops=[Lt()], comparators=[Name(id='MAX_ANTISPAM_MESSAGES', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "isShown", 
+      "value_expression": "UnaryOp(op=Not(), operand=Name(id='_isClosed', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "isShown", 
+      "value_expression": "Compare(left=Call(func=Name(id='_getCounter', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ops=[Lt()], comparators=[Name(id='MAX_ANTISPAM_MESSAGES', ctx=Load())])"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 39, 
+      "names": [
+        "_isClosed"
+      ], 
+      "scope": "close"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 47, 
+      "scope": "close", 
+      "test": "Compare(left=Name(id='newCounter', ctx=Load()), ops=[NotEq()], comparators=[Name(id='counter', ctx=Load())])"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 57, 
+      "names": [
+        "_isClosed"
+      ], 
+      "scope": "reset"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 67, 
+      "scope": "_getCounter", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='settingsCore', ctx=Load()), attr='serverSettings', ctx=Load()), attr='getSectionSettings', ctx=Load()), args=[Attribute(value=Name(id='SETTINGS_SECTIONS', ctx=Load()), attr='CONTACTS', ctx=Load()), Attribute(value=Name(id='CONTACTS', ctx=Load()), attr='ANTISPAM_MESSAGES_COUNTER', ctx=Load())], keywords=[keyword(arg='default', value=Num(n=0))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 77, 
+      "scope": "_setCounter", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='settingsCore', ctx=Load()), attr='serverSettings', ctx=Load()), attr='setSectionSettings', ctx=Load()), args=[Attribute(value=Name(id='SETTINGS_SECTIONS', ctx=Load()), attr='CONTACTS', ctx=Load()), Dict(keys=[Attribute(value=Name(id='CONTACTS', ctx=Load()), attr='ANTISPAM_MESSAGES_COUNTER', ctx=Load())], values=[Name(id='counter', ctx=Load())])], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "antispam_message", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "False", 
+      "scope": "antispam_message"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "IS_CHINA", 
+      "scope": "isShown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "_getCounter", 
+      "scope": "isShown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "MAX_ANTISPAM_MESSAGES", 
+      "scope": "isShown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "_isClosed", 
+      "scope": "isShown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "_getCounter", 
+      "scope": "isShown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "MAX_ANTISPAM_MESSAGES", 
+      "scope": "isShown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "_getCounter", 
+      "scope": "close"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "min", 
+      "scope": "close"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "counter", 
+      "scope": "close"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "MAX_ANTISPAM_MESSAGES", 
+      "scope": "close"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "True", 
+      "scope": "close"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "newCounter", 
+      "scope": "close"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "counter", 
+      "scope": "close"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "_setCounter", 
+      "scope": "close"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "newCounter", 
+      "scope": "close"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "False", 
+      "scope": "reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "settingsCore", 
+      "scope": "_getCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "SETTINGS_SECTIONS", 
+      "scope": "_getCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "CONTACTS", 
+      "scope": "_getCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 71, 
+      "name": "dependency", 
+      "scope": "antispam_message"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 71, 
+      "name": "ISettingsCore", 
+      "scope": "antispam_message"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 71, 
+      "name": "_getCounter", 
+      "scope": "antispam_message"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 77, 
+      "name": "settingsCore", 
+      "scope": "_setCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 77, 
+      "name": "SETTINGS_SECTIONS", 
+      "scope": "_setCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 79, 
+      "name": "CONTACTS", 
+      "scope": "_setCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 79, 
+      "name": "counter", 
+      "scope": "_setCounter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 83, 
+      "name": "dependency", 
+      "scope": "antispam_message"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 83, 
+      "name": "ISettingsCore", 
+      "scope": "antispam_message"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 83, 
+      "name": "_setCounter", 
+      "scope": "antispam_message"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "antispam_message", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IS_CHINA"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "antispam_message", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SETTINGS_SECTIONS"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "antispam_message", 
+      "target_name": "account_helpers.settings_core.ServerSettingsManager"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CONTACTS"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "antispam_message", 
+      "target_name": "account_helpers.settings_core.settings_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 15, 
+      "relation_type": "IMPORTS", 
+      "source_name": "antispam_message", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ISettingsCore"
+        }
+      ], 
+      "line_number": 17, 
+      "relation_type": "IMPORTS", 
+      "source_name": "antispam_message", 
+      "target_name": "skeletons.account_helpers.settings_core"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "24dfcd1710bc3ba681aa5461ec75472926ec19ef", 
+  "size_bytes": 1486, 
+  "source_path": "scripts/client/messenger/gui/Scaleform/view/lobby/antispam_message.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MAX_ANTISPAM_MESSAGES|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "MAX_ANTISPAM_MESSAGES", 
+      "qualified_name": "MAX_ANTISPAM_MESSAGES", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_isClosed|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "_isClosed", 
+      "qualified_name": "_isClosed", 
+      "value_expression": "Name(id='False', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isShown|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "isShown", 
+      "qualified_name": "isShown", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "close|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 37, 
+      "name": "close", 
+      "qualified_name": "close", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "close.counter|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "counter", 
+      "qualified_name": "close.counter", 
+      "value_expression": "Call(func=Name(id='_getCounter', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "close.newCounter|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "newCounter", 
+      "qualified_name": "close.newCounter", 
+      "value_expression": "Call(func=Name(id='min', ctx=Load()), args=[BinOp(left=Name(id='counter', ctx=Load()), op=Add(), right=Num(n=1)), Name(id='MAX_ANTISPAM_MESSAGES', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "close._isClosed|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "_isClosed", 
+      "qualified_name": "close._isClosed", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reset|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 55, 
+      "name": "reset", 
+      "qualified_name": "reset", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reset._isClosed|assignment", 
+      "kind": "assignment", 
+      "line": 59, 
+      "name": "_isClosed", 
+      "qualified_name": "reset._isClosed", 
+      "value_expression": "Name(id='False', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "settingsCore"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_getCounter|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 65, 
+      "name": "_getCounter", 
+      "qualified_name": "_getCounter", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_getCounter|assignment", 
+      "kind": "assignment", 
+      "line": 71, 
+      "name": "_getCounter", 
+      "qualified_name": "_getCounter", 
+      "value_expression": "Call(func=Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='settingsCore', value=Name(id='ISettingsCore', ctx=Load()))], starargs=None, kwargs=None), args=[Name(id='_getCounter', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "counter", 
+        "settingsCore"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_setCounter|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 75, 
+      "name": "_setCounter", 
+      "qualified_name": "_setCounter", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_setCounter|assignment", 
+      "kind": "assignment", 
+      "line": 83, 
+      "name": "_setCounter", 
+      "qualified_name": "_setCounter", 
+      "value_expression": "Call(func=Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='settingsCore', value=Name(id='ISettingsCore', ctx=Load()))], starargs=None, kwargs=None), args=[Name(id='_setCounter', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

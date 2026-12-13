@@ -1,0 +1,139 @@
+{
+  "analyzed_source_sha1": "40676caac39cd518c94975ed8576e9874a9dbb91", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "gcd", 
+      "target_name": "_gcd"
+    }
+  ], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 4, 
+      "scope": "math"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 6, 
+      "scope": "math", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "gcd", 
+      "value_expression": "Call(func=Name(id='_gcd', ctx=Load()), args=[], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "math", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "ImportError", 
+      "scope": "math"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "_gcd", 
+      "scope": "gcd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "args", 
+      "scope": "gcd"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "math", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "math", 
+      "target_name": "math"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "_gcd", 
+          "name": "gcd"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "math", 
+      "target_name": "math"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "_gcd", 
+          "name": "gcd"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "math", 
+      "target_name": "fractions"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "40676caac39cd518c94975ed8576e9874a9dbb91", 
+  "size_bytes": 260, 
+  "source_path": "scripts/common/py2to3/moves/math.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "gcd|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "gcd", 
+      "qualified_name": "gcd", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

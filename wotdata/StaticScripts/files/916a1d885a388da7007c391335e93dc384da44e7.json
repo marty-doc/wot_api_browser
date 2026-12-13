@@ -1,0 +1,405 @@
+{
+  "analyzed_source_sha1": "228a81f20370617b87d292aa69db76034dc34618", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 4, 
+      "scope": "common"
+    }, 
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 6, 
+      "scope": "common"
+    }, 
+    {
+      "attribute": "_webHandlers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._webHandlers", 
+      "line_number": 13, 
+      "scope": "WebHandlersContainer.addWebHandler"
+    }, 
+    {
+      "attribute": "_webHandlers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._webHandlers", 
+      "line_number": 17, 
+      "scope": "WebHandlersContainer.removeWebHandler"
+    }, 
+    {
+      "attribute": "_webHandlers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._webHandlers", 
+      "line_number": 18, 
+      "scope": "WebHandlersContainer.removeWebHandler"
+    }, 
+    {
+      "attribute": "_webHandlers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._webHandlers", 
+      "line_number": 24, 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }, 
+    {
+      "attribute": "warning", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.warning", 
+      "line_number": 25, 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }, 
+    {
+      "attribute": "_webHandlers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._webHandlers", 
+      "line_number": 28, 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "common", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "WebHandlersContainer.getWebHandler", 
+      "target_name": "_logger.warning"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "common", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "WebHandlersContainer.removeWebHandler", 
+      "test": "Compare(left=Name(id='name', ctx=Load()), ops=[In()], comparators=[Attribute(value=Name(id='cls', ctx=Load()), attr='_webHandlers', ctx=Load())])"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 18, 
+      "scope": "WebHandlersContainer.removeWebHandler", 
+      "targets": [
+        "Subscript(value=Attribute(value=Name(id='cls', ctx=Load()), attr='_webHandlers', ctx=Load()), slice=Index(value=Name(id='name', ctx=Load())), ctx=Del())"
+      ]
+    }, 
+    {
+      "kind": "IF", 
+      "line": 22, 
+      "scope": "WebHandlersContainer.getWebHandler", 
+      "test": "Compare(left=Name(id='name', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "WebHandlersContainer.getWebHandler", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "WebHandlersContainer.getWebHandler", 
+      "test": "Compare(left=Name(id='name', ctx=Load()), ops=[NotIn()], comparators=[Attribute(value=Name(id='cls', ctx=Load()), attr='_webHandlers', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "WebHandlersContainer.getWebHandler", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "WebHandlersContainer.getWebHandler", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='cls', ctx=Load()), attr='_webHandlers', ctx=Load()), slice=Index(value=Name(id='name', ctx=Load())), ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "common", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "typing", 
+      "scope": "common"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "logging", 
+      "scope": "common"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "__name__", 
+      "scope": "common"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "cls", 
+      "scope": "WebHandlersContainer.addWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "name", 
+      "scope": "WebHandlersContainer.addWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "handler", 
+      "scope": "WebHandlersContainer.addWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "name", 
+      "scope": "WebHandlersContainer.removeWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "cls", 
+      "scope": "WebHandlersContainer.removeWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "cls", 
+      "scope": "WebHandlersContainer.removeWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "name", 
+      "scope": "WebHandlersContainer.removeWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "name", 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "None", 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "name", 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "cls", 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "_logger", 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "name", 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "cls", 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "name", 
+      "scope": "WebHandlersContainer.getWebHandler"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "logging"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CommandHandler"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "common.WebHandlersContainer", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "228a81f20370617b87d292aa69db76034dc34618", 
+  "size_bytes": 810, 
+  "source_path": "scripts/client/gui/wgnc/common.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebHandlersContainer|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "WebHandlersContainer", 
+      "qualified_name": "WebHandlersContainer", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebHandlersContainer._webHandlers|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_webHandlers", 
+      "qualified_name": "WebHandlersContainer._webHandlers", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "name", 
+        "handler"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebHandlersContainer.addWebHandler|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "addWebHandler", 
+      "qualified_name": "WebHandlersContainer.addWebHandler", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "name"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebHandlersContainer.removeWebHandler|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "removeWebHandler", 
+      "qualified_name": "WebHandlersContainer.removeWebHandler", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "name"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebHandlersContainer.getWebHandler|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "getWebHandler", 
+      "qualified_name": "WebHandlersContainer.getWebHandler", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

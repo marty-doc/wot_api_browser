@@ -1,0 +1,202 @@
+{
+  "analyzed_source_sha1": "bba9c7f6b6c050e26371e00bdacf74ae2de3d0d3", 
+  "attribute_accesses": [
+    {
+      "attribute": "EMPTY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "LowChargeShotReloadingState.EMPTY", 
+      "line_number": 8, 
+      "scope": "__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "__init__", 
+      "target_name": "LowChargeShotPublicMechanicState"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "createLowChargeShotPublicStatesEvents", 
+      "target_name": "LowChargeShotPublicStatesEvents"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "createLowChargeShotPublicStatesEvents", 
+      "value_expression": "Call(func=Name(id='LowChargeShotPublicStatesEvents', ctx=Load()), args=[Name(id='component', ctx=Load()), Name(id='tickInterval', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "LowChargeShotPublicMechanicState", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "LowChargeShotReloadingState", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "LowChargeShotPublicStatesEvents", 
+      "scope": "createLowChargeShotPublicStatesEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "component", 
+      "scope": "createLowChargeShotPublicStatesEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "tickInterval", 
+      "scope": "createLowChargeShotPublicStatesEvents"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SERVER_TICK_LENGTH"
+        }, 
+        {
+          "alias": "", 
+          "name": "LowChargeShotReloadingState"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "activateEventsContainer"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "events_containers.common.container_wrappers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LowChargeShotPublicMechanicState"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "vehicles.mechanics.gun_mechanics.low_charge_shot.public.mechanic_models"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LowChargeShotPublicStatesEvents"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "vehicles.mechanics.gun_mechanics.low_charge_shot.public.mechanic_events"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "bba9c7f6b6c050e26371e00bdacf74ae2de3d0d3", 
+  "size_bytes": 953, 
+  "source_path": "scripts/client/vehicles/mechanics/gun_mechanics/low_charge_shot/public/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='LowChargeShotPublicMechanicState'), Str(s='LowChargeShotPublicStatesEvents'), Str(s='createLowChargeShotPublicStatesEvents')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DEFAULT_MECHANIC_STATE|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "DEFAULT_MECHANIC_STATE", 
+      "qualified_name": "DEFAULT_MECHANIC_STATE", 
+      "value_expression": "Call(func=Name(id='LowChargeShotPublicMechanicState', ctx=Load()), args=[Attribute(value=Name(id='LowChargeShotReloadingState', ctx=Load()), attr='EMPTY', ctx=Load()), Num(n=0.0), Num(n=0.0)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "component", 
+        "tickInterval"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='activateEventsContainer', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='SERVER_TICK_LENGTH', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createLowChargeShotPublicStatesEvents|function", 
+      "kind": "function", 
+      "kwarg": "_", 
+      "line": 10, 
+      "name": "createLowChargeShotPublicStatesEvents", 
+      "qualified_name": "createLowChargeShotPublicStatesEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

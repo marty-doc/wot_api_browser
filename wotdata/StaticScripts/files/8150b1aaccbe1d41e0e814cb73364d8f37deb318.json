@@ -1,0 +1,83 @@
+{
+  "analyzed_source_sha1": "ff8255a2ae9468c0e7f653f7b6368eaccc88fad1", 
+  "attribute_accesses": [
+    {
+      "attribute": "exit", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.exit", 
+      "line_number": 4, 
+      "scope": "__main__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 4, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "__main__", 
+      "target_name": "sys.exit"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 4, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "__main__", 
+      "target_name": "main"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__main__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "sys", 
+      "scope": "__main__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "main", 
+      "scope": "__main__"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__main__", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "main"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__main__", 
+      "target_name": ".main"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ff8255a2ae9468c0e7f653f7b6368eaccc88fad1", 
+  "size_bytes": 129, 
+  "source_path": "scripts/common/Lib/lib2to3/__main__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": []
+}

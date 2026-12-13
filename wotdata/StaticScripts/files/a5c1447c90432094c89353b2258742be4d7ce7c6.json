@@ -1,0 +1,287 @@
+{
+  "analyzed_source_sha1": "bd9558938275623978ff7181a6e97eaa7eeecd35", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 8, 
+      "scope": "BattleRoyalePlatoonPresenter"
+    }, 
+    {
+      "attribute": "_getEvents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._getEvents", 
+      "line_number": 11, 
+      "scope": "BattleRoyalePlatoonPresenter._getEvents"
+    }, 
+    {
+      "attribute": "onPrimeTimeStatusUpdated", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__battleRoyaleController.onPrimeTimeStatusUpdated", 
+      "line_number": 11, 
+      "scope": "BattleRoyalePlatoonPresenter._getEvents"
+    }, 
+    {
+      "attribute": "__battleRoyaleController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__battleRoyaleController", 
+      "line_number": 11, 
+      "scope": "BattleRoyalePlatoonPresenter._getEvents"
+    }, 
+    {
+      "attribute": "__update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__update", 
+      "line_number": 11, 
+      "scope": "BattleRoyalePlatoonPresenter._getEvents"
+    }, 
+    {
+      "attribute": "_onUpdatePlatoon", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._onUpdatePlatoon", 
+      "line_number": 14, 
+      "scope": "BattleRoyalePlatoonPresenter.__update"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyalePlatoonPresenter", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyalePlatoonPresenter._getEvents", 
+      "target_name": "super()._getEvents"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyalePlatoonPresenter._getEvents", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyalePlatoonPresenter.__update", 
+      "target_name": "self._onUpdatePlatoon"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "BattleRoyalePlatoonPresenter._getEvents", 
+      "value_expression": "BinOp(left=Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='BattleRoyalePlatoonPresenter', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_getEvents', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), op=Add(), right=Tuple(elts=[Tuple(elts=[Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__battleRoyaleController', ctx=Load()), attr='onPrimeTimeStatusUpdated', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='__update', ctx=Load())], ctx=Load())], ctx=Load()))"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "battle_royale_platoon_presenter", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "dependency", 
+      "scope": "BattleRoyalePlatoonPresenter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "IBattleRoyaleController", 
+      "scope": "BattleRoyalePlatoonPresenter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "BattleRoyalePlatoonPresenter._getEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "BattleRoyalePlatoonPresenter", 
+      "scope": "BattleRoyalePlatoonPresenter._getEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "BattleRoyalePlatoonPresenter._getEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "BattleRoyalePlatoonPresenter._getEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "BattleRoyalePlatoonPresenter._getEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "BattleRoyalePlatoonPresenter.__update"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_royale_platoon_presenter", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleRoyaleController"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_royale_platoon_presenter", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PlatoonPresenter"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_royale_platoon_presenter", 
+      "target_name": "gui.impl.lobby.page.platoon_presenter"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_royale_platoon_presenter", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "battle_royale_platoon_presenter.BattleRoyalePlatoonPresenter", 
+      "target_name": "PlatoonPresenter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "bd9558938275623978ff7181a6e97eaa7eeecd35", 
+  "size_bytes": 712, 
+  "source_path": "scripts/client/battle_royale/gui/impl/lobby/views/presenters/battle_royale_platoon_presenter.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PlatoonPresenter', ctx=Load())"
+      ], 
+      "bases": [
+        "PlatoonPresenter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyalePlatoonPresenter|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "BattleRoyalePlatoonPresenter", 
+      "qualified_name": "BattleRoyalePlatoonPresenter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyalePlatoonPresenter.__battleRoyaleController|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__battleRoyaleController", 
+      "qualified_name": "BattleRoyalePlatoonPresenter.__battleRoyaleController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IBattleRoyaleController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyalePlatoonPresenter._getEvents|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_getEvents", 
+      "qualified_name": "BattleRoyalePlatoonPresenter._getEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyalePlatoonPresenter.__update|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "__update", 
+      "qualified_name": "BattleRoyalePlatoonPresenter.__update", 
+      "return_annotation": "", 
+      "vararg": "_", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

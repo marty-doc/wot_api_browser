@@ -1,0 +1,577 @@
+{
+  "analyzed_source_sha1": "9f93c17f98d329291c6e2c1d7583c0103f074b77", 
+  "attribute_accesses": [
+    {
+      "attribute": "getStatsCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance().getStatsCtrl", 
+      "line_number": 13, 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 13, 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "attribute": "arenaUniqueID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "view.arenaUniqueID", 
+      "line_number": 13, 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "attribute": "getStatsCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "battleResults.getStatsCtrl", 
+      "line_number": 31, 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "attribute": "arenaUniqueID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "view.arenaUniqueID", 
+      "line_number": 31, 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "attribute": "methodcaller", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "operator.methodcaller", 
+      "line_number": 35, 
+      "scope": "hasPresenter.decorator.wrapper"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ifPresenterAvailable.decorator.wrapper", 
+      "target_name": "dependency.instance().getStatsCtrl"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ifPresenterAvailable.decorator.wrapper", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ifPresenterAvailable.decorator.wrapper", 
+      "target_name": "method"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "hasPresenter.decorator.wrapper", 
+      "target_name": "battleResults.getStatsCtrl"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "presenter"
+      ], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "hasPresenter.decorator.wrapper", 
+      "target_name": "method"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "hasPresenter.decorator.wrapper", 
+      "target_name": "operator.methodcaller()"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "hasPresenter.decorator.wrapper", 
+      "target_name": "operator.methodcaller"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "ifPresenterAvailable.decorator.wrapper", 
+      "test": "Compare(left=Name(id='presenter', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "ifPresenterAvailable.decorator.wrapper", 
+      "value_expression": "Call(func=Name(id='method', ctx=Load()), args=[Name(id='view', ctx=Load())], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "ifPresenterAvailable.decorator.wrapper", 
+      "value_expression": "Name(id='defReturn', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "ifPresenterAvailable.decorator", 
+      "value_expression": "Name(id='wrapper', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "ifPresenterAvailable", 
+      "value_expression": "Name(id='decorator', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "hasPresenter.decorator.wrapper", 
+      "test": "Compare(left=Name(id='presenter', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "hasPresenter.decorator.wrapper", 
+      "value_expression": "Call(func=Name(id='method', ctx=Load()), args=[Name(id='view', ctx=Load())], keywords=[keyword(arg='presenter', value=Name(id='presenter', ctx=Load()))], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 34, 
+      "scope": "hasPresenter.decorator.wrapper", 
+      "test": "Compare(left=Name(id='abortAction', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 35, 
+      "scope": "hasPresenter.decorator.wrapper", 
+      "value_expression": "Call(func=Call(func=Attribute(value=Name(id='operator', ctx=Load()), attr='methodcaller', ctx=Load()), args=[Name(id='abortAction', ctx=Load())], keywords=[], starargs=None, kwargs=None), args=[Name(id='view', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "hasPresenter.decorator.wrapper", 
+      "value_expression": "Name(id='defReturn', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "hasPresenter.decorator", 
+      "value_expression": "Name(id='wrapper', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 41, 
+      "scope": "hasPresenter", 
+      "value_expression": "Name(id='decorator', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "wrappers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "dependency", 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "IBattleResultsService", 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "view", 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "presenter", 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "None", 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "method", 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "view", 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "args", 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "kwargs", 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "defReturn", 
+      "scope": "ifPresenterAvailable.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "wrapper", 
+      "scope": "ifPresenterAvailable.decorator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "decorator", 
+      "scope": "ifPresenterAvailable"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "battleResults", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "view", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "presenter", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "None", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "method", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "view", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "presenter", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "args", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "kwargs", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "abortAction", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "None", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "operator", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "abortAction", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "view", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "defReturn", 
+      "scope": "hasPresenter.decorator.wrapper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "wrapper", 
+      "scope": "hasPresenter.decorator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "decorator", 
+      "scope": "hasPresenter"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "wrappers", 
+      "target_name": "operator"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "wraps"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "wrappers", 
+      "target_name": "functools"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "wrappers", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleResultsService"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "wrappers", 
+      "target_name": "skeletons.gui.battle_results"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9f93c17f98d329291c6e2c1d7583c0103f074b77", 
+  "size_bytes": 1320, 
+  "source_path": "scripts/client/gui/battle_results/presenters/wrappers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "defReturn"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifPresenterAvailable|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "ifPresenterAvailable", 
+      "qualified_name": "ifPresenterAvailable", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "method"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifPresenterAvailable.decorator|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "decorator", 
+      "qualified_name": "ifPresenterAvailable.decorator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "view"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='wraps', ctx=Load()), args=[Name(id='method', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifPresenterAvailable.decorator.wrapper|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 11, 
+      "name": "wrapper", 
+      "qualified_name": "ifPresenterAvailable.decorator.wrapper", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ifPresenterAvailable.decorator.wrapper.presenter|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "presenter", 
+      "qualified_name": "ifPresenterAvailable.decorator.wrapper.presenter", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IBattleResultsService', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='getStatsCtrl', ctx=Load()), args=[Attribute(value=Name(id='view', ctx=Load()), attr='arenaUniqueID', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "defReturn", 
+        "abortAction"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "hasPresenter|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "hasPresenter", 
+      "qualified_name": "hasPresenter", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "method", 
+        "battleResults"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='battleResults', value=Name(id='IBattleResultsService', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "hasPresenter.decorator|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "decorator", 
+      "qualified_name": "hasPresenter.decorator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "view"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='wraps', ctx=Load()), args=[Name(id='method', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "hasPresenter.decorator.wrapper|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 29, 
+      "name": "wrapper", 
+      "qualified_name": "hasPresenter.decorator.wrapper", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "hasPresenter.decorator.wrapper.presenter|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "presenter", 
+      "qualified_name": "hasPresenter.decorator.wrapper.presenter", 
+      "value_expression": "Call(func=Attribute(value=Name(id='battleResults', ctx=Load()), attr='getStatsCtrl', ctx=Load()), args=[Attribute(value=Name(id='view', ctx=Load()), attr='arenaUniqueID', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

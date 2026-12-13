@@ -1,0 +1,254 @@
+{
+  "analyzed_source_sha1": "2c53db5f578c6274d9716d352be221bc1aef7a0c", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "comp7_core_vehicle_filters_presenter"
+    }, 
+    {
+      "attribute": "_getBaseSpecialSection", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._getBaseSpecialSection", 
+      "line_number": 13, 
+      "scope": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "specialSection.append", 
+      "line_number": 14, 
+      "scope": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection"
+    }, 
+    {
+      "attribute": "EVENT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "FILTER_KEYS.EVENT", 
+      "line_number": 14, 
+      "scope": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection", 
+      "target_name": "super()._getBaseSpecialSection"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection", 
+      "target_name": "specialSection.append"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "comp7_core_vehicle_filters_presenter", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection", 
+      "value_expression": "Name(id='specialSection', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "comp7_core_vehicle_filters_presenter", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "comp7_core_vehicle_filters_presenter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "Comp7CoreVehicleFiltersDataProvider", 
+      "scope": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "cls", 
+      "scope": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "specialSection", 
+      "scope": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "FILTER_KEYS", 
+      "scope": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "specialSection", 
+      "scope": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_core_vehicle_filters_presenter", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_core_vehicle_filters_presenter", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FILTER_KEYS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_core_vehicle_filters_presenter", 
+      "target_name": "gui.filters.carousel_filter"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleFiltersDataProvider"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_core_vehicle_filters_presenter", 
+      "target_name": "gui.impl.lobby.hangar.presenters.vehicle_filters_presenter"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "List"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_core_vehicle_filters_presenter", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "comp7_core_vehicle_filters_presenter.Comp7CoreVehicleFiltersDataProvider", 
+      "target_name": "VehicleFiltersDataProvider"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2c53db5f578c6274d9716d352be221bc1aef7a0c", 
+  "size_bytes": 705, 
+  "source_path": "scripts/client/comp7_core/gui/impl/lobby/hangar/presenters/comp7_core_vehicle_filters_presenter.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleFiltersDataProvider', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleFiltersDataProvider"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7CoreVehicleFiltersDataProvider|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "Comp7CoreVehicleFiltersDataProvider", 
+      "qualified_name": "Comp7CoreVehicleFiltersDataProvider", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "_getBaseSpecialSection", 
+      "qualified_name": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection.specialSection|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "specialSection", 
+      "qualified_name": "Comp7CoreVehicleFiltersDataProvider._getBaseSpecialSection.specialSection", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='Comp7CoreVehicleFiltersDataProvider', ctx=Load()), Name(id='cls', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_getBaseSpecialSection', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

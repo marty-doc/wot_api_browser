@@ -1,0 +1,130 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "98e6a84b1c2fc05b8b88b4214cafe0206d40674b", 
+  "attribute_accesses": [], 
+  "bytecode_size_bytes": 447, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ho_chat_shared", 
+      "target_name": "Enumeration"
+    }
+  ], 
+  "control_flow": [], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_jyplnm', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\d628350df6b1_ho_chat_shared.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 331, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 447, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:20:10 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:20:10 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "ho_chat_shared", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "SM_TYPE_HO_ERROR_NOTIFICATION", 
+      "scope": "ho_chat_shared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "Enumeration", 
+      "scope": "ho_chat_shared"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ho_chat_shared", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enumeration"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ho_chat_shared", 
+      "target_name": "enumerations"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "83fae250f3902d5d69a63d5a83c234d5407eaaba", 
+  "size_bytes": 331, 
+  "source_path": "scripts/common/holiday_ops_common/ho_chat_shared.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SM_TYPE_HO_ERROR_NOTIFICATION|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "SM_TYPE_HO_ERROR_NOTIFICATION", 
+      "qualified_name": "SM_TYPE_HO_ERROR_NOTIFICATION", 
+      "value_expression": "Str(s='hoErrorNotification')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SM_TYPES|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "SM_TYPES", 
+      "qualified_name": "SM_TYPES", 
+      "value_expression": "List(elts=[Name(id='SM_TYPE_HO_ERROR_NOTIFICATION', ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HO_ERROR_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "HO_ERROR_TYPE", 
+      "qualified_name": "HO_ERROR_TYPE", 
+      "value_expression": "Call(func=Name(id='Enumeration', ctx=Load()), args=[Str(s='hoErrorType'), List(elts=[Str(s='levelUpRewardsError')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

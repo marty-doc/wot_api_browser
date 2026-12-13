@@ -1,0 +1,541 @@
+{
+  "analyzed_source_sha1": "f7e6dd4a37b5e1a956b385337909aceaf114dba3", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 11, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "AUTO_SHOOT_GUN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.AUTO_SHOOT_GUN", 
+      "line_number": 13, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "AUTORELOADER_SURGE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.AUTORELOADER_SURGE", 
+      "line_number": 14, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "CHARGE_SHOT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.CHARGE_SHOT", 
+      "line_number": 15, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "COMBAT_THROTTLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.COMBAT_THROTTLE", 
+      "line_number": 16, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "CONCENTRATION_MODE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.CONCENTRATION_MODE", 
+      "line_number": 17, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "PROPELLANT_GUN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.PROPELLANT_GUN", 
+      "line_number": 18, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "ROCKET_ACCELERATION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.ROCKET_ACCELERATION", 
+      "line_number": 19, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "RECHARGEABLE_NITRO", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.RECHARGEABLE_NITRO", 
+      "line_number": 20, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "SIGHT_POINTER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.SIGHT_POINTER", 
+      "line_number": 21, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "STANCE_DANCE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.STANCE_DANCE", 
+      "line_number": 22, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "STATIONARY_RELOAD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.STATIONARY_RELOAD", 
+      "line_number": 23, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "SUPPORT_WEAPON", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.SUPPORT_WEAPON", 
+      "line_number": 24, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "TARGET_DESIGNATOR", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.TARGET_DESIGNATOR", 
+      "line_number": 25, 
+      "scope": "__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "createMechanicControls", 
+      "target_name": "tuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "createMechanicControls", 
+      "target_name": "VEHICLE_MECHANIC_CONTROLS"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "createMechanicControls", 
+      "target_name": "getVehicleDescrMechanics"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "__init__", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "createMechanicControls", 
+      "value_expression": "Call(func=Name(id='tuple', ctx=Load()), args=[GeneratorExp(elt=Call(func=Subscript(value=Name(id='VEHICLE_MECHANIC_CONTROLS', ctx=Load()), slice=Index(value=Name(id='mechanic', ctx=Load())), ctx=Load()), args=[Name(id='mechanic', ctx=Load())], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Name(id='mechanic', ctx=Store()), iter=Call(func=Name(id='getVehicleDescrMechanics', ctx=Load()), args=[Name(id='vehicleDescriptor', ctx=Load())], keywords=[], starargs=None, kwargs=None), ifs=[Compare(left=Name(id='mechanic', ctx=Load()), ops=[In()], comparators=[Name(id='VEHICLE_MECHANIC_CONTROLS', ctx=Load())])])])], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "typing", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "createAutoShootGunControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "createSimpleActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "createSimpleActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "createSimpleActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "createSimpleActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "createSimpleActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "createSimpleActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "createNitroActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "createSightPointerActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "createStanceDanceControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "createSimpleActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "createSimpleActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "createSimpleActivationControl", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "tuple", 
+      "scope": "createMechanicControls"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "VEHICLE_MECHANIC_CONTROLS", 
+      "scope": "createMechanicControls"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "mechanic", 
+      "scope": "createMechanicControls"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "mechanic", 
+      "scope": "createMechanicControls"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "getVehicleDescrMechanics", 
+      "scope": "createMechanicControls"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "vehicleDescriptor", 
+      "scope": "createMechanicControls"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "mechanic", 
+      "scope": "createMechanicControls"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "VEHICLE_MECHANIC_CONTROLS", 
+      "scope": "createMechanicControls"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "createAutoShootGunControl"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "AvatarInputHandler.commands.mechanic_controls.auto_shoot_gun_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "createNitroActivationControl"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "AvatarInputHandler.commands.mechanic_controls.nitro_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "createSightPointerActivationControl"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "AvatarInputHandler.commands.mechanic_controls.sight_pointer_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "createSimpleActivationControl"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "AvatarInputHandler.commands.mechanic_controls.simple_activation_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "createStanceDanceControl"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "AvatarInputHandler.commands.mechanic_controls.stance_dance_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicKeys"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "items.vehicle_mechanics_types"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getVehicleDescrMechanics"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "vehicles.mechanics.mechanic_helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleDescriptor"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "items.vehicles"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f7e6dd4a37b5e1a956b385337909aceaf114dba3", 
+  "size_bytes": 2066, 
+  "source_path": "scripts/client/AvatarInputHandler/commands/mechanic_controls/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VEHICLE_MECHANIC_CONTROLS|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "VEHICLE_MECHANIC_CONTROLS", 
+      "qualified_name": "VEHICLE_MECHANIC_CONTROLS", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='AUTO_SHOOT_GUN', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='AUTORELOADER_SURGE', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='CHARGE_SHOT', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='COMBAT_THROTTLE', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='CONCENTRATION_MODE', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='PROPELLANT_GUN', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='ROCKET_ACCELERATION', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='RECHARGEABLE_NITRO', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='SIGHT_POINTER', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='STANCE_DANCE', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='STATIONARY_RELOAD', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='SUPPORT_WEAPON', ctx=Load()), Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='TARGET_DESIGNATOR', ctx=Load())], values=[Name(id='createAutoShootGunControl', ctx=Load()), Name(id='createSimpleActivationControl', ctx=Load()), Name(id='createSimpleActivationControl', ctx=Load()), Name(id='createSimpleActivationControl', ctx=Load()), Name(id='createSimpleActivationControl', ctx=Load()), Name(id='createSimpleActivationControl', ctx=Loa", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehicleDescriptor"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createMechanicControls|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "createMechanicControls", 
+      "qualified_name": "createMechanicControls", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

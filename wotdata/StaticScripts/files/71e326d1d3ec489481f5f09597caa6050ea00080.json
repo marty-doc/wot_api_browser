@@ -1,0 +1,180 @@
+{
+  "analyzed_source_sha1": "29b68611fb28489f8df7a70d1bd724a66e4a3f05", 
+  "attribute_accesses": [
+    {
+      "attribute": "__defaults__", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleAppearanceCacheInfo.__new__.__defaults__", 
+      "line_number": 7, 
+      "scope": "common_tank_structure"
+    }, 
+    {
+      "attribute": "__new__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleAppearanceCacheInfo.__new__", 
+      "line_number": 7, 
+      "scope": "common_tank_structure"
+    }, 
+    {
+      "attribute": "INVALID_GAME_OBJECT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.GameObject.INVALID_GAME_OBJECT", 
+      "line_number": 13, 
+      "scope": "common_tank_structure"
+    }, 
+    {
+      "attribute": "GameObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.GameObject", 
+      "line_number": 13, 
+      "scope": "common_tank_structure"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "common_tank_structure", 
+      "target_name": "namedtuple"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 7, 
+      "scope": "common_tank_structure", 
+      "target": "VehicleAppearanceCacheInfo.__new__.__defaults__", 
+      "value_expression": "Tuple(elts=[Name(id='None', ctx=Load()), Num(n=0), Name(id='False', ctx=Load()), Name(id='False', ctx=Load()), Str(s=''), Name(id='False', ctx=Load()), Attribute(value=Attribute(value=Name(id='CGF', ctx=Load()), attr='GameObject', ctx=Load()), attr='INVALID_GAME_OBJECT', ctx=Load()), Name(id='UNKNOWN_RESPAWN_ID', ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "common_tank_structure", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "namedtuple", 
+      "scope": "common_tank_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "VehicleAppearanceCacheInfo", 
+      "scope": "common_tank_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "None", 
+      "scope": "common_tank_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "False", 
+      "scope": "common_tank_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "False", 
+      "scope": "common_tank_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "False", 
+      "scope": "common_tank_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "CGF", 
+      "scope": "common_tank_structure"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "UNKNOWN_RESPAWN_ID", 
+      "scope": "common_tank_structure"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common_tank_structure", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common_tank_structure", 
+      "target_name": "collections"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common_tank_structure", 
+      "target_name": "CGF"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UNKNOWN_RESPAWN_ID"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common_tank_structure", 
+      "target_name": "constants"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "29b68611fb28489f8df7a70d1bd724a66e4a3f05", 
+  "size_bytes": 560, 
+  "source_path": "scripts/client_common/common_tank_structure.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleAppearanceCacheInfo|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "VehicleAppearanceCacheInfo", 
+      "qualified_name": "VehicleAppearanceCacheInfo", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='VehicleAppearanceCacheInfo'), Tuple(elts=[Str(s='typeDescr'), Str(s='health'), Str(s='isCrewActive'), Str(s='isTurretDetached'), Str(s='outfitCD'), Str(s='forceDynAttachmentLoading'), Str(s='entityGameObject'), Str(s='respawnID')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

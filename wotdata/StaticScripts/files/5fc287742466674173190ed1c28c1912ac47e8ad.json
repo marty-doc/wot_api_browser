@@ -1,0 +1,224 @@
+{
+  "analyzed_source_sha1": "2409600ec84e37a7102a4eaa35c1776d0ff6ccfa", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 9, 
+      "scope": "MechanicSingleInput.__init__"
+    }, 
+    {
+      "attribute": "_register", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._register", 
+      "line_number": 10, 
+      "scope": "MechanicSingleInput.__init__"
+    }, 
+    {
+      "attribute": "entity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "component.entity", 
+      "line_number": 10, 
+      "scope": "MechanicSingleInput.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MechanicSingleInput.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MechanicSingleInput.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MechanicSingleInput.__init__", 
+      "target_name": "self._register"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "MechanicSingleInput.__init__", 
+      "target_name": "MechanicInputProfile"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "mechanic_single_input", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "super", 
+      "scope": "MechanicSingleInput.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "MechanicSingleInput", 
+      "scope": "MechanicSingleInput.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "MechanicSingleInput.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "MechanicSingleInput.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "MechanicInputProfile", 
+      "scope": "MechanicSingleInput.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "component", 
+      "scope": "MechanicSingleInput.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "profileName", 
+      "scope": "MechanicSingleInput.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "actionName", 
+      "scope": "MechanicSingleInput.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "inputCallback", 
+      "scope": "MechanicSingleInput.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_single_input", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseMechanicInput"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_single_input", 
+      "target_name": "vehicles.mechanics.mechanic_inputs.mechanic_base_input"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MechanicInputProfile"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_single_input", 
+      "target_name": "vehicles.mechanics.mechanic_inputs.mechanic_input_profile"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_single_input.MechanicSingleInput", 
+      "target_name": "BaseMechanicInput"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2409600ec84e37a7102a4eaa35c1776d0ff6ccfa", 
+  "size_bytes": 598, 
+  "source_path": "scripts/client/vehicles/mechanics/mechanic_inputs/mechanic_single_input.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseMechanicInput', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseMechanicInput"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MechanicSingleInput|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "MechanicSingleInput", 
+      "qualified_name": "MechanicSingleInput", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "component", 
+        "profileName", 
+        "actionName", 
+        "inputCallback"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MechanicSingleInput.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "MechanicSingleInput.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

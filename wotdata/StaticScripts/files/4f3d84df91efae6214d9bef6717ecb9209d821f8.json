@@ -1,0 +1,369 @@
+{
+  "analyzed_source_sha1": "ca04721d59ec8f5abe0f58b64d314b1dc7c71ddd", 
+  "attribute_accesses": [
+    {
+      "attribute": "invalid", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.invalid", 
+      "line_number": 30, 
+      "scope": "BRTournamentLobbyHeaderHelper.getSquadControlTooltipData"
+    }, 
+    {
+      "attribute": "invalid", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.invalid", 
+      "line_number": 30, 
+      "scope": "BRTournamentLobbyHeaderHelper.getSquadControlTooltipData"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BattleRoyaleLobbyHeaderHelper._getDisabledFightTooltipData", 
+      "target_name": "getRoyaleFightBtnTooltipData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BRTournamentLobbyHeaderHelper.getSquadControlTooltipData", 
+      "target_name": "R.invalid"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BRTournamentLobbyHeaderHelper.getSquadControlTooltipData", 
+      "target_name": "R.invalid"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "BattleRoyaleLobbyHeaderHelper._getDisabledFightTooltipData", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='getRoyaleFightBtnTooltipData', ctx=Load()), args=[Name(id='prbValidation', ctx=Load())], keywords=[], starargs=None, kwargs=None), Name(id='False', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "BattleRoyaleLobbyHeaderHelper.getFooterType", 
+      "value_expression": "Name(id='BattleRoyaleLobbyFooter', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "BRTournamentLobbyHeaderHelper.getFightControlTooltipData", 
+      "value_expression": "Tuple(elts=[Str(s=''), Name(id='False', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "BRTournamentLobbyHeaderHelper.getSquadControlTooltipData", 
+      "value_expression": "Tuple(elts=[Call(func=Attribute(value=Name(id='R', ctx=Load()), attr='invalid', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='R', ctx=Load()), attr='invalid', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Dict(keys=[], values=[])], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "controls_helpers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "getRoyaleFightBtnTooltipData", 
+      "scope": "BattleRoyaleLobbyHeaderHelper._getDisabledFightTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "prbValidation", 
+      "scope": "BattleRoyaleLobbyHeaderHelper._getDisabledFightTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "False", 
+      "scope": "BattleRoyaleLobbyHeaderHelper._getDisabledFightTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "BattleRoyaleLobbyFooter", 
+      "scope": "BattleRoyaleLobbyHeaderHelper.getFooterType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "False", 
+      "scope": "BRTournamentLobbyHeaderHelper.getFightControlTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "R", 
+      "scope": "BRTournamentLobbyHeaderHelper.getSquadControlTooltipData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "R", 
+      "scope": "BRTournamentLobbyHeaderHelper.getSquadControlTooltipData"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DefaultLobbyHeaderHelper"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.header.helpers.controls_helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getRoyaleFightBtnTooltipData"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.header.helpers.fight_btn_tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleRoyaleLobbyFooter"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "controls_helpers", 
+      "target_name": "battle_royale.gui.Scaleform.daapi.view.lobby.footer.battle_royale_lobby_footer"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "controls_helpers.BattleRoyaleLobbyHeaderHelper", 
+      "target_name": "DefaultLobbyHeaderHelper"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 21, 
+      "relation_type": "INHERITS", 
+      "source_name": "controls_helpers.BRTournamentLobbyHeaderHelper", 
+      "target_name": "DefaultLobbyHeaderHelper"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ca04721d59ec8f5abe0f58b64d314b1dc7c71ddd", 
+  "size_bytes": 1315, 
+  "source_path": "scripts/client/battle_royale/gui/Scaleform/daapi/view/lobby/header/helpers/controls_helpers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='DefaultLobbyHeaderHelper', ctx=Load())"
+      ], 
+      "bases": [
+        "DefaultLobbyHeaderHelper"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleLobbyHeaderHelper|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "BattleRoyaleLobbyHeaderHelper", 
+      "qualified_name": "BattleRoyaleLobbyHeaderHelper", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleLobbyHeaderHelper._IN_SQUAD_TOOLTIP_KEY|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_IN_SQUAD_TOOLTIP_KEY", 
+      "qualified_name": "BattleRoyaleLobbyHeaderHelper._IN_SQUAD_TOOLTIP_KEY", 
+      "value_expression": "Str(s='battleRoyaleSquad')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleLobbyHeaderHelper._OUT_SQUAD_TOOLTIP_KEY|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "_OUT_SQUAD_TOOLTIP_KEY", 
+      "qualified_name": "BattleRoyaleLobbyHeaderHelper._OUT_SQUAD_TOOLTIP_KEY", 
+      "value_expression": "Str(s='battleRoyaleSquad')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "prbValidation", 
+        "isInSquad"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleLobbyHeaderHelper._getDisabledFightTooltipData|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_getDisabledFightTooltipData", 
+      "qualified_name": "BattleRoyaleLobbyHeaderHelper._getDisabledFightTooltipData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BattleRoyaleLobbyHeaderHelper.getFooterType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "getFooterType", 
+      "qualified_name": "BattleRoyaleLobbyHeaderHelper.getFooterType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='DefaultLobbyHeaderHelper', ctx=Load())"
+      ], 
+      "bases": [
+        "DefaultLobbyHeaderHelper"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BRTournamentLobbyHeaderHelper|class", 
+      "kind": "class", 
+      "line": 21, 
+      "name": "BRTournamentLobbyHeaderHelper", 
+      "qualified_name": "BRTournamentLobbyHeaderHelper", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BRTournamentLobbyHeaderHelper.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "__slots__", 
+      "qualified_name": "BRTournamentLobbyHeaderHelper.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "prbValidation", 
+        "isInSquad", 
+        "isFightBtnDisabled", 
+        "isNavigationEnabled"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BRTournamentLobbyHeaderHelper.getFightControlTooltipData|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "getFightControlTooltipData", 
+      "qualified_name": "BRTournamentLobbyHeaderHelper.getFightControlTooltipData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "prbValidation", 
+        "isInSquad"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BRTournamentLobbyHeaderHelper.getSquadControlTooltipData|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "getSquadControlTooltipData", 
+      "qualified_name": "BRTournamentLobbyHeaderHelper.getSquadControlTooltipData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

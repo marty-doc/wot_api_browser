@@ -1,0 +1,661 @@
+{
+  "analyzed_source_sha1": "4a7153ed18be4507b5939dda910d4595b6a6aec9", 
+  "attribute_accesses": [
+    {
+      "attribute": "pop", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_exithandlers.pop", 
+      "line_number": 9, 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "attribute": "exc_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.exc_info", 
+      "line_number": 13, 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "attribute": "stderr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.stderr", 
+      "line_number": 16, 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "attribute": "print_exc", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "traceback.print_exc", 
+      "line_number": 17, 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "attribute": "exc_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.exc_info", 
+      "line_number": 18, 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_exithandlers.append", 
+      "line_number": 26, 
+      "scope": "register"
+    }, 
+    {
+      "attribute": "exitfunc", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.exitfunc", 
+      "line_number": 31, 
+      "scope": "atexit"
+    }, 
+    {
+      "attribute": "exitfunc", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.exitfunc", 
+      "line_number": 32, 
+      "scope": "atexit"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_run_exitfuncs", 
+      "target_name": "_exithandlers.pop"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_run_exitfuncs", 
+      "target_name": "func"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_run_exitfuncs", 
+      "target_name": "sys.exc_info"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_run_exitfuncs", 
+      "target_name": "traceback.print_exc"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_run_exitfuncs", 
+      "target_name": "sys.exc_info"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "register", 
+      "target_name": "_exithandlers.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "atexit", 
+      "target_name": "hasattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "atexit", 
+      "target_name": "register"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 47, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "atexit", 
+      "target_name": "register"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "atexit", 
+      "target_name": "register"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 49, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "atexit", 
+      "target_name": "register"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 50, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "atexit", 
+      "target_name": "register"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "WHILE", 
+      "line": 8, 
+      "scope": "_run_exitfuncs", 
+      "test": "Name(id='_exithandlers', ctx=Load())"
+    }, 
+    {
+      "handler_count": 2, 
+      "kind": "TRY_EXCEPT", 
+      "line": 10, 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "exception_type": "Name(id='SystemExit', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 12, 
+      "scope": "_run_exitfuncs", 
+      "target": ""
+    }, 
+    {
+      "exception_type": "", 
+      "kind": "EXCEPT", 
+      "line": 14, 
+      "scope": "_run_exitfuncs", 
+      "target": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "_run_exitfuncs", 
+      "test": "Compare(left=Name(id='exc_info', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "exception_expression": "Subscript(value=Name(id='exc_info', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 21, 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "_run_exitfuncs", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "register", 
+      "value_expression": "Name(id='func', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 30, 
+      "scope": "atexit", 
+      "test": "Call(func=Name(id='hasattr', ctx=Load()), args=[Name(id='sys', ctx=Load()), Str(s='exitfunc')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 32, 
+      "scope": "atexit", 
+      "target": "sys.exitfunc", 
+      "value_expression": "Name(id='_run_exitfuncs', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 33, 
+      "scope": "atexit", 
+      "test": "Compare(left=Name(id='__name__', ctx=Load()), ops=[Eq()], comparators=[Str(s='__main__')])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "atexit", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "None", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "_exithandlers", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "_exithandlers", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "func", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "targs", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "kargs", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "SystemExit", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "sys", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "sys", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "traceback", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "sys", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "exc_info", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "exc_info", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "exc_info", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "exc_info", 
+      "scope": "_run_exitfuncs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "_exithandlers", 
+      "scope": "register"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "func", 
+      "scope": "register"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "targs", 
+      "scope": "register"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "kargs", 
+      "scope": "register"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "func", 
+      "scope": "register"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "hasattr", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "sys", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "register", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "sys", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "sys", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "_run_exitfuncs", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "__name__", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "n", 
+      "scope": "x2"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "n", 
+      "scope": "x3"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "kwd", 
+      "scope": "x3"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "register", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "x1", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "register", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "x2", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "register", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "x3", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "register", 
+      "scope": "atexit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "x3", 
+      "scope": "atexit"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "atexit", 
+      "target_name": "sys"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 15, 
+      "relation_type": "IMPORTS", 
+      "source_name": "atexit", 
+      "target_name": "traceback"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4a7153ed18be4507b5939dda910d4595b6a6aec9", 
+  "size_bytes": 1150, 
+  "source_path": "scripts/common/Lib/atexit.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='register')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_exithandlers|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "_exithandlers", 
+      "qualified_name": "_exithandlers", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_run_exitfuncs|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "_run_exitfuncs", 
+      "qualified_name": "_run_exitfuncs", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_run_exitfuncs.exc_info|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "exc_info", 
+      "qualified_name": "_run_exitfuncs.exc_info", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_run_exitfuncs.exc_info|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "exc_info", 
+      "qualified_name": "_run_exitfuncs.exc_info", 
+      "value_expression": "Call(func=Attribute(value=Name(id='sys', ctx=Load()), attr='exc_info', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_run_exitfuncs.exc_info|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "exc_info", 
+      "qualified_name": "_run_exitfuncs.exc_info", 
+      "value_expression": "Call(func=Attribute(value=Name(id='sys', ctx=Load()), attr='exc_info', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "func"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "register|function", 
+      "kind": "function", 
+      "kwarg": "kargs", 
+      "line": 25, 
+      "name": "register", 
+      "qualified_name": "register", 
+      "return_annotation": "", 
+      "vararg": "targs", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "x1|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "x1", 
+      "qualified_name": "x1", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "n"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "x2|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "x2", 
+      "qualified_name": "x2", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "n", 
+        "kwd"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "x3|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 43, 
+      "name": "x3", 
+      "qualified_name": "x3", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

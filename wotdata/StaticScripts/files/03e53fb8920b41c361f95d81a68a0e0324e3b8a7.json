@@ -1,0 +1,685 @@
+{
+  "analyzed_source_sha1": "3489d2b43b91cb9573192e91695031a3b9be7975", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 5, 
+      "scope": "contexts"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 22, 
+      "scope": "_SpaIdCtx.__init__"
+    }, 
+    {
+      "attribute": "__spaId", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__spaId", 
+      "line_number": 23, 
+      "scope": "_SpaIdCtx.__init__"
+    }, 
+    {
+      "attribute": "__spaId", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__spaId", 
+      "line_number": 26, 
+      "scope": "_SpaIdCtx.getSpaId"
+    }, 
+    {
+      "attribute": "FRIEND_STATE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.FRIEND_STATE", 
+      "line_number": 32, 
+      "scope": "FriendStateCtx.getRequestType"
+    }, 
+    {
+      "attribute": "FRIEND_LIST", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.FRIEND_LIST", 
+      "line_number": 38, 
+      "scope": "FriendListCtx.getRequestType"
+    }, 
+    {
+      "attribute": "PUT_BEST_FRIEND", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.PUT_BEST_FRIEND", 
+      "line_number": 44, 
+      "scope": "PutBestFriendCtx.getRequestType"
+    }, 
+    {
+      "attribute": "DELETE_BEST_FRIEND", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.DELETE_BEST_FRIEND", 
+      "line_number": 50, 
+      "scope": "DeleteBestFriendCtx.getRequestType"
+    }, 
+    {
+      "attribute": "POST_GATHER_FRIEND_NY_RESOURCES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.POST_GATHER_FRIEND_NY_RESOURCES", 
+      "line_number": 56, 
+      "scope": "GatherFriendsResourcesCtx.getRequestType"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "contexts", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_SpaIdCtx.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_SpaIdCtx.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "_FriendServiceCtx.isAuthorizationRequired", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "_FriendServiceCtx.isClanSyncRequired", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "_FriendServiceCtx.isCaching", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 23, 
+      "scope": "_SpaIdCtx.__init__", 
+      "target": "self.__spaId", 
+      "value_expression": "Name(id='spaId', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "_SpaIdCtx.getSpaId", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__spaId', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "FriendStateCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='FRIEND_STATE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 38, 
+      "scope": "FriendListCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='FRIEND_LIST', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 44, 
+      "scope": "PutBestFriendCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='PUT_BEST_FRIEND', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 50, 
+      "scope": "DeleteBestFriendCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='DELETE_BEST_FRIEND', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 56, 
+      "scope": "GatherFriendsResourcesCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='POST_GATHER_FRIEND_NY_RESOURCES', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "contexts", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "logging", 
+      "scope": "contexts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "__name__", 
+      "scope": "contexts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "True", 
+      "scope": "_FriendServiceCtx.isAuthorizationRequired"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "False", 
+      "scope": "_FriendServiceCtx.isClanSyncRequired"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "False", 
+      "scope": "_FriendServiceCtx.isCaching"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "super", 
+      "scope": "_SpaIdCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "_SpaIdCtx", 
+      "scope": "_SpaIdCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "_SpaIdCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "waitingID", 
+      "scope": "_SpaIdCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "_SpaIdCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "spaId", 
+      "scope": "_SpaIdCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "_SpaIdCtx.getSpaId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "WebRequestDataType", 
+      "scope": "FriendStateCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "WebRequestDataType", 
+      "scope": "FriendListCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "WebRequestDataType", 
+      "scope": "PutBestFriendCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "WebRequestDataType", 
+      "scope": "DeleteBestFriendCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "WebRequestDataType", 
+      "scope": "GatherFriendsResourcesCtx.getRequestType"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CommonWebRequestCtx"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "gui.wgcg.base.contexts"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebRequestDataType"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "gui.wgcg.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts._FriendServiceCtx", 
+      "target_name": "CommonWebRequestCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 19, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts._SpaIdCtx", 
+      "target_name": "_FriendServiceCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 29, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts.FriendStateCtx", 
+      "target_name": "_SpaIdCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 35, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts.FriendListCtx", 
+      "target_name": "_FriendServiceCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 41, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts.PutBestFriendCtx", 
+      "target_name": "_SpaIdCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 47, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts.DeleteBestFriendCtx", 
+      "target_name": "_SpaIdCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 53, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts.GatherFriendsResourcesCtx", 
+      "target_name": "_SpaIdCtx"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3489d2b43b91cb9573192e91695031a3b9be7975", 
+  "size_bytes": 1331, 
+  "source_path": "scripts/client/gui/wgcg/friends_service/contexts.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CommonWebRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "CommonWebRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_FriendServiceCtx|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "_FriendServiceCtx", 
+      "qualified_name": "_FriendServiceCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_FriendServiceCtx.isAuthorizationRequired|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "isAuthorizationRequired", 
+      "qualified_name": "_FriendServiceCtx.isAuthorizationRequired", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_FriendServiceCtx.isClanSyncRequired|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "isClanSyncRequired", 
+      "qualified_name": "_FriendServiceCtx.isClanSyncRequired", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_FriendServiceCtx.isCaching|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "isCaching", 
+      "qualified_name": "_FriendServiceCtx.isCaching", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_FriendServiceCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_FriendServiceCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_SpaIdCtx|class", 
+      "kind": "class", 
+      "line": 19, 
+      "name": "_SpaIdCtx", 
+      "qualified_name": "_SpaIdCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "spaId", 
+        "waitingID"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_SpaIdCtx.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "__init__", 
+      "qualified_name": "_SpaIdCtx.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_SpaIdCtx.getSpaId|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "getSpaId", 
+      "qualified_name": "_SpaIdCtx.getSpaId", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_SpaIdCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_SpaIdCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FriendStateCtx|class", 
+      "kind": "class", 
+      "line": 29, 
+      "name": "FriendStateCtx", 
+      "qualified_name": "FriendStateCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FriendStateCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "getRequestType", 
+      "qualified_name": "FriendStateCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_FriendServiceCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_FriendServiceCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FriendListCtx|class", 
+      "kind": "class", 
+      "line": 35, 
+      "name": "FriendListCtx", 
+      "qualified_name": "FriendListCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FriendListCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 37, 
+      "name": "getRequestType", 
+      "qualified_name": "FriendListCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_SpaIdCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_SpaIdCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PutBestFriendCtx|class", 
+      "kind": "class", 
+      "line": 41, 
+      "name": "PutBestFriendCtx", 
+      "qualified_name": "PutBestFriendCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PutBestFriendCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 43, 
+      "name": "getRequestType", 
+      "qualified_name": "PutBestFriendCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_SpaIdCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_SpaIdCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeleteBestFriendCtx|class", 
+      "kind": "class", 
+      "line": 47, 
+      "name": "DeleteBestFriendCtx", 
+      "qualified_name": "DeleteBestFriendCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeleteBestFriendCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 49, 
+      "name": "getRequestType", 
+      "qualified_name": "DeleteBestFriendCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_SpaIdCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_SpaIdCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GatherFriendsResourcesCtx|class", 
+      "kind": "class", 
+      "line": 53, 
+      "name": "GatherFriendsResourcesCtx", 
+      "qualified_name": "GatherFriendsResourcesCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GatherFriendsResourcesCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 55, 
+      "name": "getRequestType", 
+      "qualified_name": "GatherFriendsResourcesCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

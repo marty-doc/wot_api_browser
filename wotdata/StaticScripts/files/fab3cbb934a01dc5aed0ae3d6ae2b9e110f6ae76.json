@@ -1,0 +1,327 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "dc2b630db4bea1c7b3fb6e81317b5ba53356773b", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 11, 
+      "scope": "VehPlaylistsConfigModel.__init__"
+    }, 
+    {
+      "attribute": "isVehPlaylistsEnabled", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.isVehPlaylistsEnabled", 
+      "line_number": 12, 
+      "scope": "VehPlaylistsConfigModel.__init__"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Configs.VEH_PLAYLISTS_CONFIG.value", 
+      "line_number": 15, 
+      "scope": "veh_playlists_schema"
+    }, 
+    {
+      "attribute": "VEH_PLAYLISTS_CONFIG", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Configs.VEH_PLAYLISTS_CONFIG", 
+      "line_number": 15, 
+      "scope": "veh_playlists_schema"
+    }, 
+    {
+      "attribute": "Boolean", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "d2mfields.Boolean", 
+      "line_number": 15, 
+      "scope": "veh_playlists_schema"
+    }
+  ], 
+  "bytecode_size_bytes": 1144, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehPlaylistsConfigModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehPlaylistsConfigModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "gameParamsKey", 
+        "fields", 
+        "modelClass", 
+        "checkUnknown"
+      ], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "veh_playlists_schema", 
+      "target_name": "GameParamsSchema"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "veh_playlists_schema", 
+      "target_name": "d2mfields.Boolean"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "VehPlaylistsConfigModel.__init__", 
+      "target": "self.isVehPlaylistsEnabled", 
+      "value_expression": "Name(id='isVehPlaylistsEnabled', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_sgtpxb', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\fab3cbb934a0_veh_playlists_schema.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 747, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1144, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:32:31 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:32:31 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "veh_playlists_schema", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "VehPlaylistsConfigModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "VehPlaylistsConfigModel", 
+      "scope": "VehPlaylistsConfigModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "VehPlaylistsConfigModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "VehPlaylistsConfigModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "isVehPlaylistsEnabled", 
+      "scope": "VehPlaylistsConfigModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "GameParamsSchema", 
+      "scope": "veh_playlists_schema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "VehPlaylistsConfigModel", 
+      "scope": "veh_playlists_schema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "Configs", 
+      "scope": "veh_playlists_schema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "d2mfields", 
+      "scope": "veh_playlists_schema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "VehPlaylistsConfigModel", 
+      "scope": "veh_playlists_schema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "True", 
+      "scope": "veh_playlists_schema"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_playlists_schema", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GameParamsSchema"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_playlists_schema", 
+      "target_name": "game_params_common.schema"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Configs"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_playlists_schema", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "models"
+        }, 
+        {
+          "alias": "d2mfields", 
+          "name": "fields"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "veh_playlists_schema", 
+      "target_name": "dict2model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "veh_playlists_schema.VehPlaylistsConfigModel", 
+      "target_name": "models.Model"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3079ad5dbf860078fe021e7edf24821bdb008acb", 
+  "size_bytes": 747, 
+  "source_path": "scripts/common/params_schemas/veh_playlists_schema.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='models', ctx=Load()), attr='Model', ctx=Load())"
+      ], 
+      "bases": [
+        "models.Model"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehPlaylistsConfigModel|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "VehPlaylistsConfigModel", 
+      "qualified_name": "VehPlaylistsConfigModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehPlaylistsConfigModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__slots__", 
+      "qualified_name": "VehPlaylistsConfigModel.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='isVehPlaylistsEnabled')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isVehPlaylistsEnabled"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehPlaylistsConfigModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "VehPlaylistsConfigModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "vehPlaylistsConfigSchema|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "vehPlaylistsConfigSchema", 
+      "qualified_name": "vehPlaylistsConfigSchema", 
+      "value_expression": "Call(func=Subscript(value=Name(id='GameParamsSchema', ctx=Load()), slice=Index(value=Name(id='VehPlaylistsConfigModel', ctx=Load())), ctx=Load()), args=[], keywords=[keyword(arg='gameParamsKey', value=Attribute(value=Attribute(value=Name(id='Configs', ctx=Load()), attr='VEH_PLAYLISTS_CONFIG', ctx=Load()), attr='value', ctx=Load())), keyword(arg='fields', value=Dict(keys=[Str(s='isVehPlaylistsEnabled')], values=[Call(func=Attribute(value=Name(id='d2mfields', ctx=Load()), attr='Boolean', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])), keyword(arg='modelClass', value=Name(id='VehPlaylistsConfigModel', ctx=Load())), keyword(arg='checkUnknown', value=Name(id='True', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

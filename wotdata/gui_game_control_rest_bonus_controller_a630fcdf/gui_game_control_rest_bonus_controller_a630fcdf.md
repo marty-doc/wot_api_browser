@@ -1,0 +1,2278 @@
+# gui.game_control.rest_bonus_controller runtime API
+
+- Module: gui.game_control.rest_bonus_controller
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:45:53Z
+- Symbols: 161
+- Resources: 0
+
+## Runtime symbols
+
+### gui.game_control.rest_bonus_controller
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 30, 
+  "attribute_names": [
+    "ARENA_BONUS_TYPE_TO_QUEUE_TYPE", 
+    "EVENT_CLIENT_DATA", 
+    "EVENT_TYPE", 
+    "Event", 
+    "EventInfoModel", 
+    "IEventsCache", 
+    "IGlobalListener", 
+    "IItemsCache", 
+    "ILobbyContext", 
+    "IRestBonusController", 
+    "REST_BONUS_ACCESS_TOKEN", 
+    "REST_BONUS_BASE_FACTOR", 
+    "REST_BONUS_PREFIX", 
+    "REST_BONUS_XP_FACTOR_BONUS", 
+    "RestBonusController", 
+    "SEPARATOR", 
+    "_logger", 
+    "absolute_import", 
+    "dependency", 
+    "g_clientUpdateManager", 
+    "logging", 
+    "time_utils", 
+    "typing", 
+    "viewvalues"
+  ]
+}
+
+### gui.game_control.rest_bonus_controller.EVENT_CLIENT_DATA
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 30, 
+  "attribute_names": [
+    "ACTION", 
+    "ACTION_ENTITIES", 
+    "ACTION_ENTITIES_REV", 
+    "ACTION_REV", 
+    "ANNOUNCED_ACTION_DATA", 
+    "ANNOUNCED_ACTION_DATA_REV", 
+    "DAILY_QUESTS", 
+    "DAILY_QUESTS_REV", 
+    "FALLOUT", 
+    "FALLOUT_REV", 
+    "FEATURES_SWITCH", 
+    "FEATURES_SWITCH_REV", 
+    "INGAME_EVENTS", 
+    "INGAME_EVENTS_REV", 
+    "NOTIFICATIONS", 
+    "NOTIFICATIONS_REV", 
+    "NUMBER_OF_ANNOUNCED_ACTIONS_STEPS", 
+    "OFFER", 
+    "OFFER_REV", 
+    "PERSONAL_QUEST", 
+    "PERSONAL_QUEST_REV", 
+    "QUEST", 
+    "QUEST_REV", 
+    "REVISION", 
+    "SQUAD_BONUSES", 
+    "SQUAD_BONUSES_REV", 
+    "WEEKLY_QUESTS", 
+    "WEEKLY_QUESTS_REV"
+  ], 
+  "bases": []
+}
+
+### gui.game_control.rest_bonus_controller.EVENT_CLIENT_DATA.REVISION
+
+- Kind: method
+- Signature: (id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.EVENT_CLIENT_DATA"
+}
+
+### gui.game_control.rest_bonus_controller.EVENT_TYPE
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 30, 
+  "attribute_names": [
+    "ACTION", 
+    "BATTLE_QUEST", 
+    "C11N_PROGRESSION", 
+    "ELEN_QUEST", 
+    "GROUP", 
+    "HANGAR_QUEST", 
+    "LAST", 
+    "LIKE_BATTLE_QUESTS", 
+    "LIKE_TOKEN_QUESTS", 
+    "MISC_DATA_RANGE", 
+    "MOTIVE_QUEST", 
+    "NAME_TO_TYPE", 
+    "NT_QUEST", 
+    "ONE_BONUS_QUEST", 
+    "PERSONAL_MISSION", 
+    "PERSONAL_QUEST", 
+    "POTAPOV_QUEST", 
+    "QUESTS_WITH_SHOP_BUTTON", 
+    "QUEST_RANGE", 
+    "QUEST_USE_FOR_C11N_PROGRESS", 
+    "QUEST_WITHOUT_DYNAMIC_UPDATE", 
+    "QUEST_WITH_DYNAMIC_CLIENT_DATA", 
+    "RANKED_QUEST", 
+    "REF_SYSTEM_QUEST_DEPRECATED", 
+    "SHARED_QUESTS", 
+    "TOKEN_QUEST", 
+    "TUTORIAL", 
+    "TYPE_TO_NAME"
+  ], 
+  "bases": []
+}
+
+### gui.game_control.rest_bonus_controller.EventInfoModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 14, 
+  "attribute_names": [
+    "NO_BONUS_COUNT", 
+    "_getActiveDateTimeString", 
+    "_getDailyProgressResetTimeUTC", 
+    "_getDateTimeString", 
+    "_getStatus", 
+    "_getTillTimeString", 
+    "_getWeeklyProgressResetTimeUTC", 
+    "getDailyProgressResetTimeDelta", 
+    "getTimerMsg"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.game_control.rest_bonus_controller.EventInfoModel._getActiveDateTimeString
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.EventInfoModel"
+}
+
+### gui.game_control.rest_bonus_controller.EventInfoModel._getDailyProgressResetTimeUTC
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.EventInfoModel"
+}
+
+### gui.game_control.rest_bonus_controller.EventInfoModel._getDateTimeString
+
+- Kind: method
+- Signature: (cls, timeValue)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.EventInfoModel"
+}
+
+### gui.game_control.rest_bonus_controller.EventInfoModel._getStatus
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.EventInfoModel"
+}
+
+### gui.game_control.rest_bonus_controller.EventInfoModel._getTillTimeString
+
+- Kind: method
+- Signature: (cls, timeValue)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.EventInfoModel"
+}
+
+### gui.game_control.rest_bonus_controller.EventInfoModel._getWeeklyProgressResetTimeUTC
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.EventInfoModel"
+}
+
+### gui.game_control.rest_bonus_controller.EventInfoModel.getDailyProgressResetTimeDelta
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.EventInfoModel"
+}
+
+### gui.game_control.rest_bonus_controller.EventInfoModel.getTimerMsg
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.EventInfoModel"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 67, 
+  "attribute_names": [
+    "clear", 
+    "dailyQuests", 
+    "fini", 
+    "getActionEntities", 
+    "getActions", 
+    "getActiveQuests", 
+    "getAdvisableQuests", 
+    "getAffectedAction", 
+    "getAllEvents", 
+    "getAllQuests", 
+    "getAnnouncedActions", 
+    "getBalancedSquadBounds", 
+    "getBattleQuests", 
+    "getBoosterAction", 
+    "getCompensation", 
+    "getCurrentEvents", 
+    "getDailyEpicQuest", 
+    "getDailyQuests", 
+    "getEconomicsAction", 
+    "getEvents", 
+    "getFutureEvents", 
+    "getGroups", 
+    "getHiddenQuests", 
+    "getItemAction", 
+    "getLobbyHeaderTabCounter", 
+    "getLockedPersonalMissions", 
+    "getLockedQuestTypes", 
+    "getMotiveQuests", 
+    "getPersonalMissions", 
+    "getPremiumQuests", 
+    "getProgressiveReward", 
+    "getQuestByID", 
+    "getQuests", 
+    "getQuestsByIDs", 
+    "getQuestsByTokenBonus", 
+    "getQuestsByTokenRequirement", 
+    "getQuestsDossierBonuses", 
+    "getRankedQuests", 
+    "getRentAction", 
+    "getSquadBonusLevelDistance", 
+    "getSquadPenaltyLevelDistance", 
+    "getSquadXPFactor", 
+    "getSquadZeroBonuses", 
+    "getUngroupedBasicQuestByID", 
+    "getWeeklyQuests", 
+    "hasQuestDelayedRewards", 
+    "init", 
+    "isBalancedSquadEnabled", 
+    "isSquadXpFactorsEnabled", 
+    "isStarted", 
+    "onEventsVisited", 
+    "onPMSyncCompleted", 
+    "onPersonalQuestsVisited", 
+    "onProfileVisited", 
+    "onProgressUpdated", 
+    "onSyncCompleted", 
+    "onSyncStarted", 
+    "prefetcher", 
+    "questsProgress", 
+    "start", 
+    "stop", 
+    "update", 
+    "waitForSync"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.clear
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.dailyQuests
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.fini
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getActionEntities
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getActions
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getActiveQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getAdvisableQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getAffectedAction
+
+- Kind: method
+- Signature: (self, item)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getAllEvents
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getAllQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getAnnouncedActions
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getBalancedSquadBounds
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getBattleQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getBoosterAction
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getCompensation
+
+- Kind: method
+- Signature: (self, tokenID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getCurrentEvents
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getDailyEpicQuest
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getDailyQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getEconomicsAction
+
+- Kind: method
+- Signature: (self, name)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getEvents
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getFutureEvents
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getGroups
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getHiddenQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getItemAction
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getLobbyHeaderTabCounter
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getLockedPersonalMissions
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getLockedQuestTypes
+
+- Kind: method
+- Signature: (self, branch)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getMotiveQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getPersonalMissions
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getPremiumQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getProgressiveReward
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getQuestByID
+
+- Kind: method
+- Signature: (self, qID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getQuestsByIDs
+
+- Kind: method
+- Signature: (self, qIDs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getQuestsByTokenBonus
+
+- Kind: method
+- Signature: (self, token)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getQuestsByTokenRequirement
+
+- Kind: method
+- Signature: (self, token)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getQuestsDossierBonuses
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getRankedQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getRentAction
+
+- Kind: method
+- Signature: (self, item, rentPackage)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getSquadBonusLevelDistance
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getSquadPenaltyLevelDistance
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getSquadXPFactor
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getSquadZeroBonuses
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getUngroupedBasicQuestByID
+
+- Kind: method
+- Signature: (self, qID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.getWeeklyQuests
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.hasQuestDelayedRewards
+
+- Kind: method
+- Signature: (self, questID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.init
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.isBalancedSquadEnabled
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.isSquadXpFactorsEnabled
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.isStarted
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.prefetcher
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.questsProgress
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.start
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.stop
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.update
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IEventsCache.waitForSync
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.IEventsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IGlobalListener
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 6, 
+  "attribute_names": [
+    "onPrbEntitySwitched", 
+    "onPrbEntitySwitching", 
+    "startGlobalListening", 
+    "stopGlobalListening"
+  ], 
+  "bases": [
+    "gui.prb_control.entities.base.legacy.listener.ILegacyListener", 
+    "gui.prb_control.entities.base.unit.listener.IUnitListener", 
+    "gui.prb_control.entities.base.pre_queue.listener.IPreQueueListener", 
+    "gui.prb_control.entities.base.unit.listener.IStrongholdListener", 
+    "gui.prb_control.entities.base.listener.IPrbListener"
+  ]
+}
+
+### gui.game_control.rest_bonus_controller.IGlobalListener.onPrbEntitySwitched
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IGlobalListener"
+}
+
+### gui.game_control.rest_bonus_controller.IGlobalListener.onPrbEntitySwitching
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IGlobalListener"
+}
+
+### gui.game_control.rest_bonus_controller.IGlobalListener.startGlobalListening
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IGlobalListener"
+}
+
+### gui.game_control.rest_bonus_controller.IGlobalListener.stopGlobalListening
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IGlobalListener"
+}
+
+### gui.game_control.rest_bonus_controller.IItemsCache
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 12, 
+  "attribute_names": [
+    "compatVehiclesCache", 
+    "fini", 
+    "init", 
+    "items", 
+    "onDisconnected", 
+    "onPMSyncCompleted", 
+    "onSyncCompleted", 
+    "onSyncStarted", 
+    "update", 
+    "waitForSync"
+  ], 
+  "bases": [
+    "skeletons.gui.shared.utils.requesters.IRequester"
+  ]
+}
+
+### gui.game_control.rest_bonus_controller.IItemsCache.compatVehiclesCache
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.IItemsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IItemsCache.fini
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IItemsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IItemsCache.init
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IItemsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IItemsCache.items
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.IItemsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IItemsCache.onDisconnected
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IItemsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IItemsCache.update
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IItemsCache"
+}
+
+### gui.game_control.rest_bonus_controller.IItemsCache.waitForSync
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.IItemsCache"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 38, 
+  "attribute_names": [
+    "addFightButtonConfirmator", 
+    "addHeaderNavigationConfirmator", 
+    "addPlatoonCreationConfirmator", 
+    "clear", 
+    "collectUiStats", 
+    "deleteFightButtonConfirmator", 
+    "deleteHeaderNavigationConfirmator", 
+    "deletePlatoonCreationConfirmator", 
+    "getArenaUniqueIDByClientID", 
+    "getBattlesCount", 
+    "getClanAbbrev", 
+    "getClientIDByArenaUniqueID", 
+    "getCredentials", 
+    "getGuiCtx", 
+    "getPeripheryName", 
+    "getPlayerFullName", 
+    "getRegionCode", 
+    "getServerSettings", 
+    "isAccountComplete", 
+    "isAnotherPeriphery", 
+    "isFightButtonPressPossible", 
+    "isHeaderNavigationPossible", 
+    "isPeripheryAvailable", 
+    "isPlatoonCreationPossible", 
+    "needLogUXEvents", 
+    "onAccountBecomePlayer", 
+    "onAccountShowGUI", 
+    "onServerSettingsChanged", 
+    "setAccountComplete", 
+    "setCredentials", 
+    "setServerSettings", 
+    "update", 
+    "updateBattlesCount", 
+    "updateGuiCtx"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.addFightButtonConfirmator
+
+- Kind: method
+- Signature: (self, confirmator)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.addHeaderNavigationConfirmator
+
+- Kind: method
+- Signature: (self, confirmator)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.addPlatoonCreationConfirmator
+
+- Kind: method
+- Signature: (self, confirmator)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.clear
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.collectUiStats
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.deleteFightButtonConfirmator
+
+- Kind: method
+- Signature: (self, confirmator)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.deleteHeaderNavigationConfirmator
+
+- Kind: method
+- Signature: (self, confirmator)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.deletePlatoonCreationConfirmator
+
+- Kind: method
+- Signature: (self, confirmator)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.getArenaUniqueIDByClientID
+
+- Kind: method
+- Signature: (self, clientArenaID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.getBattlesCount
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.getClanAbbrev
+
+- Kind: method
+- Signature: (self, clanInfo)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.getClientIDByArenaUniqueID
+
+- Kind: method
+- Signature: (self, arenaUniqueID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.getCredentials
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.getGuiCtx
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.getPeripheryName
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.getPlayerFullName
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.getRegionCode
+
+- Kind: method
+- Signature: (self, dbID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.getServerSettings
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.isAccountComplete
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.isAnotherPeriphery
+
+- Kind: method
+- Signature: (self, peripheryID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.isFightButtonPressPossible
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.isHeaderNavigationPossible
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.isPeripheryAvailable
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.isPlatoonCreationPossible
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.needLogUXEvents
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.onAccountBecomePlayer
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.onAccountShowGUI
+
+- Kind: method
+- Signature: (self, ctx)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.setAccountComplete
+
+- Kind: method
+- Signature: (self, isComplete)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.setCredentials
+
+- Kind: method
+- Signature: (self, login, token)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.setServerSettings
+
+- Kind: method
+- Signature: (self, serverSettings)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.update
+
+- Kind: method
+- Signature: (self, diff)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.updateBattlesCount
+
+- Kind: method
+- Signature: (self, battlesCount, epicBattlesCount)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.ILobbyContext.updateGuiCtx
+
+- Kind: method
+- Signature: (self, ctx)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.ILobbyContext"
+}
+
+### gui.game_control.rest_bonus_controller.IRestBonusController
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 11, 
+  "attribute_names": [
+    "dailyXPFactor", 
+    "getActualXPFactor", 
+    "getDailyResetTime", 
+    "getRestBonusExpiryTime", 
+    "getXpFactor", 
+    "hasActiveBattleQuest", 
+    "isRestBonusQuestID", 
+    "onUpdated", 
+    "restBonusQuests"
+  ], 
+  "bases": [
+    "skeletons.gui.game_control.IGameController"
+  ]
+}
+
+### gui.game_control.rest_bonus_controller.IRestBonusController.dailyXPFactor
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.IRestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.IRestBonusController.getActualXPFactor
+
+- Kind: method
+- Signature: (self, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IRestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.IRestBonusController.getDailyResetTime
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IRestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.IRestBonusController.getRestBonusExpiryTime
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IRestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.IRestBonusController.getXpFactor
+
+- Kind: method
+- Signature: (self, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IRestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.IRestBonusController.hasActiveBattleQuest
+
+- Kind: method
+- Signature: (self, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IRestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.IRestBonusController.isRestBonusQuestID
+
+- Kind: method
+- Signature: (self, quest)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.IRestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.IRestBonusController.restBonusQuests
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.IRestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.REST_BONUS_ACCESS_TOKEN
+
+- Kind: redacted_sensitive
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "value_collected": false, 
+  "value_type": "__builtin__.str"
+}
+
+### gui.game_control.rest_bonus_controller.REST_BONUS_BASE_FACTOR
+
+- Kind: constant
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "value_type": "__builtin__.int"
+}
+
+### gui.game_control.rest_bonus_controller.REST_BONUS_PREFIX
+
+- Kind: constant
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "value_type": "__builtin__.str"
+}
+
+### gui.game_control.rest_bonus_controller.REST_BONUS_XP_FACTOR_BONUS
+
+- Kind: constant
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "value_type": "__builtin__.str"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 36, 
+  "attribute_names": [
+    "_RestBonusController__addListeners", 
+    "_RestBonusController__clear", 
+    "_RestBonusController__eventsCache", 
+    "_RestBonusController__expiryTime", 
+    "_RestBonusController__getActiveBattleQuests", 
+    "_RestBonusController__hasQuestQueueType", 
+    "_RestBonusController__initQuestsCache", 
+    "_RestBonusController__isQuestAvailable", 
+    "_RestBonusController__itemsCache", 
+    "_RestBonusController__lobbyContext", 
+    "_RestBonusController__onItemsCacheUpdated", 
+    "_RestBonusController__onSettingsChanged", 
+    "_RestBonusController__removeListeners", 
+    "_RestBonusController__validateBattleQuests", 
+    "_questsCache", 
+    "dailyXPFactor", 
+    "fini", 
+    "getActualXPFactor", 
+    "getDailyResetTime", 
+    "getRestBonusExpiryTime", 
+    "getXpFactor", 
+    "hasActiveBattleQuest", 
+    "isRestBonusQuestID", 
+    "onAccountBecomeNonPlayer", 
+    "onAccountBecomePlayer", 
+    "onAvatarBecomePlayer", 
+    "onDisconnected", 
+    "onLobbyInited", 
+    "onLobbyStarted", 
+    "onPrbEntitySwitched", 
+    "onUpdated", 
+    "restBonusQuests"
+  ], 
+  "bases": [
+    "skeletons.gui.game_control.IRestBonusController", 
+    "gui.prb_control.entities.listener.IGlobalListener"
+  ]
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__addListeners
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__clear
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__getActiveBattleQuests
+
+- Kind: method
+- Signature: (self, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__hasQuestQueueType
+
+- Kind: method
+- Signature: (quest, queueType)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__initQuestsCache
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__isQuestAvailable
+
+- Kind: method
+- Signature: (self, quest, queueType, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__onItemsCacheUpdated
+
+- Kind: method
+- Signature: (self, reason, diff)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__onSettingsChanged
+
+- Kind: method
+- Signature: (self, diff)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__removeListeners
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__validateBattleQuests
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.dailyXPFactor
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.fini
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.getActualXPFactor
+
+- Kind: method
+- Signature: (self, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.getDailyResetTime
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.getRestBonusExpiryTime
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.getXpFactor
+
+- Kind: method
+- Signature: (self, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.hasActiveBattleQuest
+
+- Kind: method
+- Signature: (self, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.isRestBonusQuestID
+
+- Kind: method
+- Signature: (quest)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.onAccountBecomeNonPlayer
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.onAccountBecomePlayer
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.onAvatarBecomePlayer
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.onDisconnected
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.onLobbyInited
+
+- Kind: method
+- Signature: (self, event)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.onLobbyStarted
+
+- Kind: method
+- Signature: (self, ctx)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.onPrbEntitySwitched
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.RestBonusController.restBonusQuests
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.game_control.rest_bonus_controller.RestBonusController"
+}
+
+### gui.game_control.rest_bonus_controller.SEPARATOR
+
+- Kind: constant
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "value_type": "__builtin__.str"
+}
+
+### gui.game_control.rest_bonus_controller._logger
+
+- Kind: runtime_instance
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 8, 
+  "attribute_names": [
+    {
+      "name": "disabled", 
+      "type": "__builtin__.int"
+    }, 
+    {
+      "name": "manager", 
+      "type": "logging.Manager"
+    }, 
+    {
+      "name": "propagate", 
+      "type": "__builtin__.int"
+    }, 
+    {
+      "name": "name", 
+      "type": "__builtin__.str"
+    }, 
+    {
+      "name": "filters", 
+      "type": "__builtin__.list"
+    }, 
+    {
+      "name": "handlers", 
+      "type": "__builtin__.list"
+    }, 
+    {
+      "name": "parent", 
+      "type": "BWLogging.BWLogger"
+    }, 
+    {
+      "name": "level", 
+      "type": "__builtin__.int"
+    }
+  ], 
+  "class": "BWLogging.BWLogger"
+}
+
+### gui.game_control.rest_bonus_controller.g_clientUpdateManager
+
+- Kind: runtime_instance
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 2, 
+  "attribute_names": [
+    {
+      "name": "_ClientUpdateManager__handlers", 
+      "type": "__builtin__.dict"
+    }, 
+    {
+      "name": "_ClientUpdateManager__removedHandlers", 
+      "type": "__builtin__.set"
+    }
+  ], 
+  "class": "gui.ClientUpdateManager._ClientUpdateManager"
+}
+
+### gui.game_control.rest_bonus_controller.viewvalues
+
+- Kind: function
+- Signature: (obj, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.game_control.rest_bonus_controller.EVENT_CLIENT_DATA — DECLARES_METHOD → gui.game_control.rest_bonus_controller.EVENT_CLIENT_DATA.REVISION (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.EventInfoModel — DECLARES_METHOD → gui.game_control.rest_bonus_controller.EventInfoModel._getActiveDateTimeString (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.EventInfoModel — DECLARES_METHOD → gui.game_control.rest_bonus_controller.EventInfoModel._getDailyProgressResetTimeUTC (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.EventInfoModel — DECLARES_METHOD → gui.game_control.rest_bonus_controller.EventInfoModel._getDateTimeString (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.EventInfoModel — DECLARES_METHOD → gui.game_control.rest_bonus_controller.EventInfoModel._getStatus (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.EventInfoModel — DECLARES_METHOD → gui.game_control.rest_bonus_controller.EventInfoModel._getTillTimeString (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.EventInfoModel — DECLARES_METHOD → gui.game_control.rest_bonus_controller.EventInfoModel._getWeeklyProgressResetTimeUTC (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.EventInfoModel — DECLARES_METHOD → gui.game_control.rest_bonus_controller.EventInfoModel.getDailyProgressResetTimeDelta (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.EventInfoModel — DECLARES_METHOD → gui.game_control.rest_bonus_controller.EventInfoModel.getTimerMsg (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.EventInfoModel — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.clear (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.fini (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getActionEntities (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getActions (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getActiveQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getAdvisableQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getAffectedAction (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getAllEvents (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getAllQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getAnnouncedActions (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getBalancedSquadBounds (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getBattleQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getBoosterAction (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getCompensation (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getCurrentEvents (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getDailyEpicQuest (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getDailyQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getEconomicsAction (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getEvents (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getFutureEvents (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getGroups (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getHiddenQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getItemAction (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getLobbyHeaderTabCounter (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getLockedPersonalMissions (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getLockedQuestTypes (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getMotiveQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getPersonalMissions (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getPremiumQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getProgressiveReward (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getQuestByID (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getQuestsByIDs (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getQuestsByTokenBonus (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getQuestsByTokenRequirement (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getQuestsDossierBonuses (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getRankedQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getRentAction (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getSquadBonusLevelDistance (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getSquadPenaltyLevelDistance (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getSquadXPFactor (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getSquadZeroBonuses (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getUngroupedBasicQuestByID (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.getWeeklyQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.hasQuestDelayedRewards (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.init (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.isBalancedSquadEnabled (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.isSquadXpFactorsEnabled (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.start (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.stop (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IEventsCache.update (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.IEventsCache.dailyQuests (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.IEventsCache.isStarted (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.IEventsCache.prefetcher (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.IEventsCache.questsProgress (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.IEventsCache — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.IEventsCache.waitForSync (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.IEventsCache — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.IGlobalListener — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IGlobalListener.onPrbEntitySwitched (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IGlobalListener — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IGlobalListener.onPrbEntitySwitching (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IGlobalListener — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IGlobalListener.startGlobalListening (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IGlobalListener — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IGlobalListener.stopGlobalListening (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IGlobalListener — INHERITS → gui.prb_control.entities.base.legacy.listener.ILegacyListener (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.IGlobalListener — INHERITS → gui.prb_control.entities.base.listener.IPrbListener (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.IGlobalListener — INHERITS → gui.prb_control.entities.base.pre_queue.listener.IPreQueueListener (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.IGlobalListener — INHERITS → gui.prb_control.entities.base.unit.listener.IStrongholdListener (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.IGlobalListener — INHERITS → gui.prb_control.entities.base.unit.listener.IUnitListener (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.IItemsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IItemsCache.fini (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IItemsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IItemsCache.init (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IItemsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IItemsCache.onDisconnected (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IItemsCache — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IItemsCache.update (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IItemsCache — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.IItemsCache.compatVehiclesCache (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.IItemsCache — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.IItemsCache.items (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.IItemsCache — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.IItemsCache.waitForSync (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.IItemsCache — INHERITS → skeletons.gui.shared.utils.requesters.IRequester (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.addFightButtonConfirmator (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.addHeaderNavigationConfirmator (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.addPlatoonCreationConfirmator (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.clear (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.deleteFightButtonConfirmator (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.deleteHeaderNavigationConfirmator (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.deletePlatoonCreationConfirmator (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.getArenaUniqueIDByClientID (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.getBattlesCount (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.getClanAbbrev (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.getClientIDByArenaUniqueID (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.getCredentials (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.getGuiCtx (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.getPeripheryName (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.getPlayerFullName (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.getRegionCode (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.getServerSettings (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.isAccountComplete (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.isAnotherPeriphery (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.isFightButtonPressPossible (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.isHeaderNavigationPossible (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.isPeripheryAvailable (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.isPlatoonCreationPossible (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.onAccountBecomePlayer (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.onAccountShowGUI (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.setAccountComplete (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.setCredentials (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.setServerSettings (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.update (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.updateBattlesCount (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_METHOD → gui.game_control.rest_bonus_controller.ILobbyContext.updateGuiCtx (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.ILobbyContext.collectUiStats (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.ILobbyContext — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.ILobbyContext.needLogUXEvents (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.ILobbyContext — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.IRestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IRestBonusController.getActualXPFactor (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IRestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IRestBonusController.getDailyResetTime (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IRestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IRestBonusController.getRestBonusExpiryTime (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IRestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IRestBonusController.getXpFactor (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IRestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IRestBonusController.hasActiveBattleQuest (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IRestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.IRestBonusController.isRestBonusQuestID (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.IRestBonusController — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.IRestBonusController.dailyXPFactor (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.IRestBonusController — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.IRestBonusController.restBonusQuests (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.IRestBonusController — INHERITS → skeletons.gui.game_control.IGameController (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__addListeners (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__clear (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__getActiveBattleQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__hasQuestQueueType (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__initQuestsCache (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__isQuestAvailable (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__onItemsCacheUpdated (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__onSettingsChanged (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__removeListeners (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController._RestBonusController__validateBattleQuests (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.fini (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.getActualXPFactor (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.getDailyResetTime (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.getRestBonusExpiryTime (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.getXpFactor (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.hasActiveBattleQuest (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.isRestBonusQuestID (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.onAccountBecomeNonPlayer (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.onAccountBecomePlayer (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.onAvatarBecomePlayer (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.onDisconnected (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.onLobbyInited (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.onLobbyStarted (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_METHOD → gui.game_control.rest_bonus_controller.RestBonusController.onPrbEntitySwitched (Runtime class dictionary)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.RestBonusController.dailyXPFactor (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.RestBonusController — DECLARES_PROPERTY → gui.game_control.rest_bonus_controller.RestBonusController.restBonusQuests (Runtime property descriptor)
+- gui.game_control.rest_bonus_controller.RestBonusController — INHERITS → gui.prb_control.entities.listener.IGlobalListener (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller.RestBonusController — INHERITS → skeletons.gui.game_control.IRestBonusController (Runtime class __bases__)
+- gui.game_control.rest_bonus_controller — EXPOSES_RUNTIME_INSTANCE → BWLogging.BWLogger (Instance found in module global namespace)
+- gui.game_control.rest_bonus_controller — EXPOSES_RUNTIME_INSTANCE → gui.ClientUpdateManager._ClientUpdateManager (Instance found in module global namespace)
+- gui.game_control.rest_bonus_controller — IMPORTS → Event (Runtime module namespace reference)
+- gui.game_control.rest_bonus_controller — IMPORTS → helpers.dependency (Runtime module namespace reference)
+- gui.game_control.rest_bonus_controller — IMPORTS → helpers.time_utils (Runtime module namespace reference)
+- gui.game_control.rest_bonus_controller — IMPORTS → logging (Runtime module namespace reference)
+- gui.game_control.rest_bonus_controller — IMPORTS → typing (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:45:53Z | runtime_introspection | Read-only REPL inventory: 161 symbols and 162 relationships.

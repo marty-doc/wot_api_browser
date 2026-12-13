@@ -1,0 +1,156 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "434402c362124d5c65ab7a4be9d7f0097ad6f9f1", 
+  "attribute_accesses": [
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "quest.getID().startswith", 
+      "line_number": 5, 
+      "scope": "getEventNameByQuest"
+    }, 
+    {
+      "attribute": "getID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "quest.getID", 
+      "line_number": 5, 
+      "scope": "getEventNameByQuest"
+    }
+  ], 
+  "bytecode_size_bytes": 435, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getEventNameByQuest", 
+      "target_name": "quest.getID().startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getEventNameByQuest", 
+      "target_name": "quest.getID"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "getEventNameByQuest", 
+      "test": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='quest', ctx=Load()), attr='getID', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='startswith', ctx=Load()), args=[Name(id='ANNIVERSARY_EVENT_PREFIX', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 6, 
+      "scope": "getEventNameByQuest", 
+      "value_expression": "Name(id='ANNIVERSARY_EVENT_PREFIX', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "getEventNameByQuest", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_bcd9sp', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\d5a0fc539540_anniversary_helper.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 289, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 435, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:11:48 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:11:48 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "anniversary_helper", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "quest", 
+      "scope": "getEventNameByQuest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "ANNIVERSARY_EVENT_PREFIX", 
+      "scope": "getEventNameByQuest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "ANNIVERSARY_EVENT_PREFIX", 
+      "scope": "getEventNameByQuest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "None", 
+      "scope": "getEventNameByQuest"
+    }
+  ], 
+  "relationships": [], 
+  "schema_version": 2, 
+  "sha1": "391570b5d23860416be2adfcd4eb6e7c1a440b1f", 
+  "size_bytes": 289, 
+  "source_path": "scripts/client/gui/server_events/anniversary_helper.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ANNIVERSARY_EVENT_PREFIX|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "ANNIVERSARY_EVENT_PREFIX", 
+      "qualified_name": "ANNIVERSARY_EVENT_PREFIX", 
+      "value_expression": "Str(s='anniversary_ga')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "quest"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getEventNameByQuest|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 4, 
+      "name": "getEventNameByQuest", 
+      "qualified_name": "getEventNameByQuest", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

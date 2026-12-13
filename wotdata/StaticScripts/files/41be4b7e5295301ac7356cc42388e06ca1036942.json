@@ -1,0 +1,347 @@
+{
+  "analyzed_source_sha1": "7277f4e3c890cdbf7e9021282151ed269376aa16", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 10, 
+      "scope": "PrefabEffectsAvailabilityModel.__init__"
+    }, 
+    {
+      "attribute": "enabled", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.enabled", 
+      "line_number": 11, 
+      "scope": "PrefabEffectsAvailabilityModel.__init__"
+    }, 
+    {
+      "attribute": "switchEnabled", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.switchEnabled", 
+      "line_number": 12, 
+      "scope": "PrefabEffectsAvailabilityModel.__init__"
+    }, 
+    {
+      "attribute": "Boolean", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "fields.Boolean", 
+      "line_number": 15, 
+      "scope": "prefab_effects_availability"
+    }, 
+    {
+      "attribute": "Boolean", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "fields.Boolean", 
+      "line_number": 16, 
+      "scope": "prefab_effects_availability"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PrefabEffectsAvailabilityModel.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PrefabEffectsAvailabilityModel.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "gameParamsKey", 
+        "modelClass", 
+        "fields", 
+        "usedInReplay"
+      ], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "prefab_effects_availability", 
+      "target_name": "GameParamsSchema"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "default"
+      ], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "prefab_effects_availability", 
+      "target_name": "fields.Boolean"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "default"
+      ], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "prefab_effects_availability", 
+      "target_name": "fields.Boolean"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "PrefabEffectsAvailabilityModel.__init__", 
+      "target": "self.enabled", 
+      "value_expression": "Name(id='enabled', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "PrefabEffectsAvailabilityModel.__init__", 
+      "target": "self.switchEnabled", 
+      "value_expression": "Name(id='switchEnabled', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "prefab_effects_availability", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "PrefabEffectsAvailabilityModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "PrefabEffectsAvailabilityModel", 
+      "scope": "PrefabEffectsAvailabilityModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "PrefabEffectsAvailabilityModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "PrefabEffectsAvailabilityModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "enabled", 
+      "scope": "PrefabEffectsAvailabilityModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "PrefabEffectsAvailabilityModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "switchEnabled", 
+      "scope": "PrefabEffectsAvailabilityModel.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "GameParamsSchema", 
+      "scope": "prefab_effects_availability"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "PrefabEffectsAvailabilityModel", 
+      "scope": "prefab_effects_availability"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "PrefabEffectsAvailabilityModel", 
+      "scope": "prefab_effects_availability"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "fields", 
+      "scope": "prefab_effects_availability"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "False", 
+      "scope": "prefab_effects_availability"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "True", 
+      "scope": "prefab_effects_availability"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "fields", 
+      "scope": "prefab_effects_availability"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "False", 
+      "scope": "prefab_effects_availability"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "False", 
+      "scope": "prefab_effects_availability"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "True", 
+      "scope": "prefab_effects_availability"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "prefab_effects_availability", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GameParamsSchema"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "prefab_effects_availability", 
+      "target_name": "game_params_common.schema"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fields"
+        }, 
+        {
+          "alias": "", 
+          "name": "models"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "prefab_effects_availability", 
+      "target_name": "dict2model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "prefab_effects_availability.PrefabEffectsAvailabilityModel", 
+      "target_name": "models.Model"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7277f4e3c890cdbf7e9021282151ed269376aa16", 
+  "size_bytes": 843, 
+  "source_path": "scripts/common/config_schemas/prefab_effects_availability.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='models', ctx=Load()), attr='Model', ctx=Load())"
+      ], 
+      "bases": [
+        "models.Model"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PrefabEffectsAvailabilityModel|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "PrefabEffectsAvailabilityModel", 
+      "qualified_name": "PrefabEffectsAvailabilityModel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PrefabEffectsAvailabilityModel.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "PrefabEffectsAvailabilityModel.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='enabled'), Str(s='switchEnabled')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "enabled", 
+        "switchEnabled"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PrefabEffectsAvailabilityModel.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "PrefabEffectsAvailabilityModel.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "prefabEffectsAvailabilitySchema|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "prefabEffectsAvailabilitySchema", 
+      "qualified_name": "prefabEffectsAvailabilitySchema", 
+      "value_expression": "Call(func=Subscript(value=Name(id='GameParamsSchema', ctx=Load()), slice=Index(value=Name(id='PrefabEffectsAvailabilityModel', ctx=Load())), ctx=Load()), args=[], keywords=[keyword(arg='gameParamsKey', value=Str(s='prefab_effects_availability_config')), keyword(arg='modelClass', value=Name(id='PrefabEffectsAvailabilityModel', ctx=Load())), keyword(arg='fields', value=Dict(keys=[Str(s='enabled'), Str(s='switchEnabled')], values=[Call(func=Attribute(value=Name(id='fields', ctx=Load()), attr='Boolean', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='False', ctx=Load())), keyword(arg='default', value=Name(id='True', ctx=Load()))], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='fields', ctx=Load()), attr='Boolean', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='False', ctx=Load())), keyword(arg='default', value=Name(id='False', ctx=Load()))], starargs=None, kwargs=None)])), keyword(arg='usedInReplay', value=Name(id='True', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

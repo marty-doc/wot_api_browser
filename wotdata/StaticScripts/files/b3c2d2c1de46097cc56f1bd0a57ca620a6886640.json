@@ -1,0 +1,371 @@
+{
+  "analyzed_source_sha1": "d35f7cf3f534b44c10b47b741aaca8e041e796e3", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "SearchContactViewMeta.search"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "SearchContactViewMeta.as_getSearchDPS"
+    }, 
+    {
+      "attribute": "as_getSearchDP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_getSearchDP", 
+      "line_number": 11, 
+      "scope": "SearchContactViewMeta.as_getSearchDPS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "SearchContactViewMeta.as_getSearchDPS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 14, 
+      "scope": "SearchContactViewMeta.as_setSearchResultTextS"
+    }, 
+    {
+      "attribute": "as_setSearchResultText", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setSearchResultText", 
+      "line_number": 15, 
+      "scope": "SearchContactViewMeta.as_setSearchResultTextS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 15, 
+      "scope": "SearchContactViewMeta.as_setSearchResultTextS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 18, 
+      "scope": "SearchContactViewMeta.as_setSearchDisabledS"
+    }, 
+    {
+      "attribute": "as_setSearchDisabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setSearchDisabled", 
+      "line_number": 19, 
+      "scope": "SearchContactViewMeta.as_setSearchDisabledS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 19, 
+      "scope": "SearchContactViewMeta.as_setSearchDisabledS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SearchContactViewMeta.search", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SearchContactViewMeta.as_getSearchDPS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SearchContactViewMeta.as_getSearchDPS", 
+      "target_name": "self.flashObject.as_getSearchDP"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SearchContactViewMeta.as_setSearchResultTextS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SearchContactViewMeta.as_setSearchResultTextS", 
+      "target_name": "self.flashObject.as_setSearchResultText"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SearchContactViewMeta.as_setSearchDisabledS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SearchContactViewMeta.as_setSearchDisabledS", 
+      "target_name": "self.flashObject.as_setSearchDisabled"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "SearchContactViewMeta.as_getSearchDPS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "SearchContactViewMeta.as_getSearchDPS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_getSearchDP', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "SearchContactViewMeta.as_setSearchResultTextS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "SearchContactViewMeta.as_setSearchResultTextS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setSearchResultText', ctx=Load()), args=[Name(id='message', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "SearchContactViewMeta.as_setSearchDisabledS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "SearchContactViewMeta.as_setSearchDisabledS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setSearchDisabled', ctx=Load()), args=[Name(id='coolDown', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "SearchContactViewMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "SearchContactViewMeta.search"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "SearchContactViewMeta.as_getSearchDPS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "SearchContactViewMeta.as_getSearchDPS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "SearchContactViewMeta.as_setSearchResultTextS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "SearchContactViewMeta.as_setSearchResultTextS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "message", 
+      "scope": "SearchContactViewMeta.as_setSearchResultTextS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "SearchContactViewMeta.as_setSearchDisabledS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "SearchContactViewMeta.as_setSearchDisabledS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "coolDown", 
+      "scope": "SearchContactViewMeta.as_setSearchDisabledS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseContactView"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "SearchContactViewMeta", 
+      "target_name": "messenger.gui.Scaleform.view.lobby.BaseContactView"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "SearchContactViewMeta.SearchContactViewMeta", 
+      "target_name": "BaseContactView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d35f7cf3f534b44c10b47b741aaca8e041e796e3", 
+  "size_bytes": 725, 
+  "source_path": "scripts/client/messenger/gui/Scaleform/meta/SearchContactViewMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseContactView', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseContactView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SearchContactViewMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "SearchContactViewMeta", 
+      "qualified_name": "SearchContactViewMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SearchContactViewMeta.search|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "search", 
+      "qualified_name": "SearchContactViewMeta.search", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SearchContactViewMeta.as_getSearchDPS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_getSearchDPS", 
+      "qualified_name": "SearchContactViewMeta.as_getSearchDPS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "message"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SearchContactViewMeta.as_setSearchResultTextS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "as_setSearchResultTextS", 
+      "qualified_name": "SearchContactViewMeta.as_setSearchResultTextS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "coolDown"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SearchContactViewMeta.as_setSearchDisabledS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "as_setSearchDisabledS", 
+      "qualified_name": "SearchContactViewMeta.as_setSearchDisabledS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

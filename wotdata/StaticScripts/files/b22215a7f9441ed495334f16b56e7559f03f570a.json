@@ -1,0 +1,286 @@
+{
+  "analyzed_source_sha1": "f35ecfcf0601cd109fd2bc271d6bb2307f2e24ad", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "ProfileSummaryWindowMeta.openClanStatistic"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "ProfileSummaryWindowMeta.as_setClanDataS"
+    }, 
+    {
+      "attribute": "as_setClanData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setClanData", 
+      "line_number": 11, 
+      "scope": "ProfileSummaryWindowMeta.as_setClanDataS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "ProfileSummaryWindowMeta.as_setClanDataS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 14, 
+      "scope": "ProfileSummaryWindowMeta.as_setClanEmblemS"
+    }, 
+    {
+      "attribute": "as_setClanEmblem", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setClanEmblem", 
+      "line_number": 15, 
+      "scope": "ProfileSummaryWindowMeta.as_setClanEmblemS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 15, 
+      "scope": "ProfileSummaryWindowMeta.as_setClanEmblemS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ProfileSummaryWindowMeta.openClanStatistic", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ProfileSummaryWindowMeta.as_setClanDataS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ProfileSummaryWindowMeta.as_setClanDataS", 
+      "target_name": "self.flashObject.as_setClanData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ProfileSummaryWindowMeta.as_setClanEmblemS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ProfileSummaryWindowMeta.as_setClanEmblemS", 
+      "target_name": "self.flashObject.as_setClanEmblem"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "ProfileSummaryWindowMeta.as_setClanDataS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "ProfileSummaryWindowMeta.as_setClanDataS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setClanData', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "ProfileSummaryWindowMeta.as_setClanEmblemS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "ProfileSummaryWindowMeta.as_setClanEmblemS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setClanEmblem', ctx=Load()), args=[Name(id='source', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ProfileSummaryWindowMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "ProfileSummaryWindowMeta.openClanStatistic"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "ProfileSummaryWindowMeta.as_setClanDataS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "ProfileSummaryWindowMeta.as_setClanDataS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "data", 
+      "scope": "ProfileSummaryWindowMeta.as_setClanDataS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "ProfileSummaryWindowMeta.as_setClanEmblemS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "ProfileSummaryWindowMeta.as_setClanEmblemS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "source", 
+      "scope": "ProfileSummaryWindowMeta.as_setClanEmblemS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ProfileSummary"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ProfileSummaryWindowMeta", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.profile.ProfileSummary"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ProfileSummaryWindowMeta.ProfileSummaryWindowMeta", 
+      "target_name": "ProfileSummary"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f35ecfcf0601cd109fd2bc271d6bb2307f2e24ad", 
+  "size_bytes": 592, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/ProfileSummaryWindowMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ProfileSummary', ctx=Load())"
+      ], 
+      "bases": [
+        "ProfileSummary"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileSummaryWindowMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ProfileSummaryWindowMeta", 
+      "qualified_name": "ProfileSummaryWindowMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileSummaryWindowMeta.openClanStatistic|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "openClanStatistic", 
+      "qualified_name": "ProfileSummaryWindowMeta.openClanStatistic", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileSummaryWindowMeta.as_setClanDataS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_setClanDataS", 
+      "qualified_name": "ProfileSummaryWindowMeta.as_setClanDataS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "source"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ProfileSummaryWindowMeta.as_setClanEmblemS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "as_setClanEmblemS", 
+      "qualified_name": "ProfileSummaryWindowMeta.as_setClanEmblemS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "analyzed_source_sha1": "f3dd94aba4b0f7208183e0651503d65d3ecceb87", 
+  "attribute_accesses": [
+    {
+      "attribute": "webHandlers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().webHandlers", 
+      "line_number": 11, 
+      "scope": "VehicleTelecomRentalView.webHandlers"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTelecomRentalView.webHandlers", 
+      "target_name": "super().webHandlers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTelecomRentalView.webHandlers", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTelecomRentalView.webHandlers", 
+      "target_name": "replaceHandlers"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "VehicleTelecomRentalView.webHandlers", 
+      "value_expression": "Name(id='handlers', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "telecom_rentals_browser_pages", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "VEHICLE_RENTAL_SOUND_SPACE", 
+      "scope": "VehicleTelecomRentalView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "VehicleTelecomRentalView.webHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "VehicleTelecomRentalView", 
+      "scope": "VehicleTelecomRentalView.webHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "VehicleTelecomRentalView.webHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "replaceHandlers", 
+      "scope": "VehicleTelecomRentalView.webHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "handlers", 
+      "scope": "VehicleTelecomRentalView.webHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "handlers", 
+      "scope": "VehicleTelecomRentalView.webHandlers"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "telecom_rentals_browser_pages", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VEHICLE_RENTAL_SOUND_SPACE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "telecom_rentals_browser_pages", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.wot_plus.sound_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleRentalView"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "telecom_rentals_browser_pages", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.wot_plus.wot_plus_browser_pages"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "telecom_rentals_browser_pages.VehicleTelecomRentalView", 
+      "target_name": "VehicleRentalView"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "replaceHandlers"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "telecom_rentals_browser_pages", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.telecom_rentals.web_handlers"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f3dd94aba4b0f7208183e0651503d65d3ecceb87", 
+  "size_bytes": 713, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/telecom_rentals/telecom_rentals_browser_pages.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleRentalView', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleRentalView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleTelecomRentalView|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "VehicleTelecomRentalView", 
+      "qualified_name": "VehicleTelecomRentalView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleTelecomRentalView._COMMON_SOUND_SPACE|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_COMMON_SOUND_SPACE", 
+      "qualified_name": "VehicleTelecomRentalView._COMMON_SOUND_SPACE", 
+      "value_expression": "Name(id='VEHICLE_RENTAL_SOUND_SPACE', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleTelecomRentalView.webHandlers|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "webHandlers", 
+      "qualified_name": "VehicleTelecomRentalView.webHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleTelecomRentalView.webHandlers.handlers|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "handlers", 
+      "qualified_name": "VehicleTelecomRentalView.webHandlers.handlers", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='VehicleTelecomRentalView', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='webHandlers', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "analyzed_source_sha1": "faccfc3067dac83b4f5f34d5f6c98b9378d798c7", 
+  "attribute_accesses": [
+    {
+      "attribute": "__requester", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__requester", 
+      "line_number": 11, 
+      "scope": "DummyFactory.__init__"
+    }, 
+    {
+      "attribute": "__processor", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__processor", 
+      "line_number": 12, 
+      "scope": "DummyFactory.__init__"
+    }, 
+    {
+      "attribute": "__controller", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__controller", 
+      "line_number": 13, 
+      "scope": "DummyFactory.__init__"
+    }, 
+    {
+      "attribute": "__requester", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__requester", 
+      "line_number": 16, 
+      "scope": "DummyFactory.getRequester"
+    }, 
+    {
+      "attribute": "__processor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__processor", 
+      "line_number": 19, 
+      "scope": "DummyFactory.getProcessor"
+    }, 
+    {
+      "attribute": "__controller", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__controller", 
+      "line_number": 22, 
+      "scope": "DummyFactory.getController"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DummyFactory.__init__", 
+      "target_name": "DummyRequester"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DummyFactory.__init__", 
+      "target_name": "DummyCommandsProcessor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DummyFactory.__init__", 
+      "target_name": "DummyController"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "DummyFactory.__init__", 
+      "target": "self.__requester", 
+      "value_expression": "Call(func=Name(id='DummyRequester', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "DummyFactory.__init__", 
+      "target": "self.__processor", 
+      "value_expression": "Call(func=Name(id='DummyCommandsProcessor', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "DummyFactory.__init__", 
+      "target": "self.__controller", 
+      "value_expression": "Call(func=Name(id='DummyController', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "DummyFactory.getRequester", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__requester', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "DummyFactory.getProcessor", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__processor', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "DummyFactory.getController", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__controller', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "df_factory", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "DummyFactory.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "DummyRequester", 
+      "scope": "DummyFactory.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "DummyFactory.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "DummyCommandsProcessor", 
+      "scope": "DummyFactory.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "DummyFactory.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "DummyController", 
+      "scope": "DummyFactory.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "DummyFactory.getRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "DummyFactory.getProcessor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "DummyFactory.getController"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "df_factory", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DummyController"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "df_factory", 
+      "target_name": "festivity.dummy.df_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DummyCommandsProcessor"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "df_factory", 
+      "target_name": "festivity.dummy.df_processor"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DummyRequester"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "df_factory", 
+      "target_name": "festivity.dummy.df_requester"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IFestivityFactory"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "df_factory", 
+      "target_name": "skeletons.festivity_factory"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "df_factory.DummyFactory", 
+      "target_name": "IFestivityFactory"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "faccfc3067dac83b4f5f34d5f6c98b9378d798c7", 
+  "size_bytes": 754, 
+  "source_path": "scripts/client/festivity/dummy/df_factory.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IFestivityFactory', ctx=Load())"
+      ], 
+      "bases": [
+        "IFestivityFactory"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DummyFactory|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "DummyFactory", 
+      "qualified_name": "DummyFactory", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DummyFactory.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "DummyFactory.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DummyFactory.getRequester|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getRequester", 
+      "qualified_name": "DummyFactory.getRequester", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DummyFactory.getProcessor|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getProcessor", 
+      "qualified_name": "DummyFactory.getProcessor", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DummyFactory.getController|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "getController", 
+      "qualified_name": "DummyFactory.getController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

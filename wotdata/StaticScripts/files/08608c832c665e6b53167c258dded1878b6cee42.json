@@ -1,0 +1,364 @@
+{
+  "analyzed_source_sha1": "e2725dc8735346f329979cf88a266d901f403c74", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 10, 
+      "scope": "MapboxCalendarDayTooltip"
+    }, 
+    {
+      "attribute": "MAPBOX_CALENDAR_DAY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOOLTIP_TYPE.MAPBOX_CALENDAR_DAY", 
+      "line_number": 11, 
+      "scope": "MapboxCalendarDayTooltip"
+    }, 
+    {
+      "attribute": "calendarDay", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.mapbox.calendarDay", 
+      "line_number": 12, 
+      "scope": "MapboxCalendarDayTooltip"
+    }, 
+    {
+      "attribute": "mapbox", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings.mapbox", 
+      "line_number": 12, 
+      "scope": "MapboxCalendarDayTooltip"
+    }, 
+    {
+      "attribute": "strings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.strings", 
+      "line_number": 12, 
+      "scope": "MapboxCalendarDayTooltip"
+    }, 
+    {
+      "attribute": "_controller", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._controller", 
+      "line_number": 15, 
+      "scope": "MapboxCalendarDayTooltip._getController"
+    }, 
+    {
+      "attribute": "values", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "serversPeriodsMapping.values", 
+      "line_number": 18, 
+      "scope": "MapboxCalendarDayTooltip._isValidPrimeTimes"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MapboxCalendarDayTooltip", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapboxCalendarDayTooltip._isValidPrimeTimes", 
+      "target_name": "serversPeriodsMapping.values"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MapboxCalendarDayTooltip._isValidPrimeTimes", 
+      "target_name": "len"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "MapboxCalendarDayTooltip._getController", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_controller', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "MapboxCalendarDayTooltip._isValidPrimeTimes", 
+      "value_expression": "Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='allPeriods', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Gt()], comparators=[Num(n=0)])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "mapbox_calendar_day_tooltip", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dependency", 
+      "scope": "MapboxCalendarDayTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "IMapboxController", 
+      "scope": "MapboxCalendarDayTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "TOOLTIP_TYPE", 
+      "scope": "MapboxCalendarDayTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "R", 
+      "scope": "MapboxCalendarDayTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "MapboxCalendarDayTooltip._getController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "periods", 
+      "scope": "MapboxCalendarDayTooltip._isValidPrimeTimes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "serversPeriodsMapping", 
+      "scope": "MapboxCalendarDayTooltip._isValidPrimeTimes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "serverPeriods", 
+      "scope": "MapboxCalendarDayTooltip._isValidPrimeTimes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "len", 
+      "scope": "MapboxCalendarDayTooltip._isValidPrimeTimes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "allPeriods", 
+      "scope": "MapboxCalendarDayTooltip._isValidPrimeTimes"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mapbox_calendar_day_tooltip", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mapbox_calendar_day_tooltip", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TOOLTIP_TYPE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mapbox_calendar_day_tooltip", 
+      "target_name": "gui.shared.tooltips"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PeriodicCalendarDayTooltip"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mapbox_calendar_day_tooltip", 
+      "target_name": "gui.shared.tooltips.periodic.calendar_day"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mapbox_calendar_day_tooltip", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IMapboxController"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mapbox_calendar_day_tooltip", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "mapbox_calendar_day_tooltip.MapboxCalendarDayTooltip", 
+      "target_name": "PeriodicCalendarDayTooltip"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e2725dc8735346f329979cf88a266d901f403c74", 
+  "size_bytes": 904, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/mapbox/tooltips/mapbox_calendar_day_tooltip.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PeriodicCalendarDayTooltip', ctx=Load())"
+      ], 
+      "bases": [
+        "PeriodicCalendarDayTooltip"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxCalendarDayTooltip|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "MapboxCalendarDayTooltip", 
+      "qualified_name": "MapboxCalendarDayTooltip", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxCalendarDayTooltip._controller|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "_controller", 
+      "qualified_name": "MapboxCalendarDayTooltip._controller", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IMapboxController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxCalendarDayTooltip._TOOLTIP_TYPE|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_TOOLTIP_TYPE", 
+      "qualified_name": "MapboxCalendarDayTooltip._TOOLTIP_TYPE", 
+      "value_expression": "Attribute(value=Name(id='TOOLTIP_TYPE', ctx=Load()), attr='MAPBOX_CALENDAR_DAY', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxCalendarDayTooltip._RES_ROOT|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "_RES_ROOT", 
+      "qualified_name": "MapboxCalendarDayTooltip._RES_ROOT", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='strings', ctx=Load()), attr='mapbox', ctx=Load()), attr='calendarDay', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxCalendarDayTooltip._getController|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "_getController", 
+      "qualified_name": "MapboxCalendarDayTooltip._getController", 
+      "return_annotation": "", 
+      "vararg": "_", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "serversPeriodsMapping"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxCalendarDayTooltip._isValidPrimeTimes|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "_isValidPrimeTimes", 
+      "qualified_name": "MapboxCalendarDayTooltip._isValidPrimeTimes", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapboxCalendarDayTooltip._isValidPrimeTimes.allPeriods|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "allPeriods", 
+      "qualified_name": "MapboxCalendarDayTooltip._isValidPrimeTimes.allPeriods", 
+      "value_expression": "ListComp(elt=Name(id='periods', ctx=Load()), generators=[comprehension(target=Name(id='serverPeriods', ctx=Store()), iter=Call(func=Attribute(value=Name(id='serversPeriodsMapping', ctx=Load()), attr='values', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ifs=[]), comprehension(target=Name(id='periods', ctx=Store()), iter=Name(id='serverPeriods', ctx=Load()), ifs=[])])", 
+      "value_node_type": "ListComp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

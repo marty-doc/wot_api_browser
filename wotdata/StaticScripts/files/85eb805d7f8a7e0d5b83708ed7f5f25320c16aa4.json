@@ -1,0 +1,325 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "ffff5c78b32321e311634d145e197f8c882ea4ae", 
+  "attribute_accesses": [
+    {
+      "attribute": "showSingleDialogWithResultData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dialogs.showSingleDialogWithResultData", 
+      "line_number": 10, 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "attribute": "busy", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.busy", 
+      "line_number": 11, 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "attribute": "result", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.result", 
+      "line_number": 13, 
+      "scope": "showTypeParamConfirmDialog"
+    }
+  ], 
+  "bytecode_size_bytes": 1007, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "showTypeParamConfirmDialog", 
+      "target_name": "wg_await"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "layoutID", 
+        "wrappedViewClass", 
+        "dialogLayoutID", 
+        "dialogType", 
+        "dialogParams"
+      ], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "showTypeParamConfirmDialog", 
+      "target_name": "dialogs.showSingleDialogWithResultData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "showTypeParamConfirmDialog", 
+      "target_name": "AsyncReturn"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "showTypeParamConfirmDialog", 
+      "target_name": "AsyncReturn"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "YIELD", 
+      "line": 10, 
+      "scope": "showTypeParamConfirmDialog", 
+      "value_expression": "Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Attribute(value=Name(id='dialogs', ctx=Load()), attr='showSingleDialogWithResultData', ctx=Load()), args=[], keywords=[keyword(arg='layoutID', value=Name(id='layoutID', ctx=Load())), keyword(arg='wrappedViewClass', value=BoolOp(op=Or(), values=[Name(id='wrappedViewClass', ctx=Load()), Name(id='FullScreenParamDialogView', ctx=Load())])), keyword(arg='dialogLayoutID', value=Name(id='layoutID', ctx=Load())), keyword(arg='dialogType', value=Name(id='dialogType', ctx=Load())), keyword(arg='dialogParams', value=Name(id='dialogParams', ctx=Load()))], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "showTypeParamConfirmDialog", 
+      "test": "Attribute(value=Name(id='result', ctx=Load()), attr='busy', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='AsyncReturn', ctx=Load()), args=[Tuple(elts=[Name(id='False', ctx=Load()), Dict(keys=[], values=[])], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 12, 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='AsyncReturn', ctx=Load()), args=[Attribute(value=Name(id='result', ctx=Load()), attr='result', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 13, 
+      "scope": "showTypeParamConfirmDialog"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_tsnknc', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\85eb805d7f8a___init__.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 754, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1007, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:07:13 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:07:13 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "wg_await", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dialogs", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "layoutID", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "wrappedViewClass", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "FullScreenParamDialogView", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "layoutID", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dialogType", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dialogParams", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "result", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "AsyncReturn", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "False", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "AsyncReturn", 
+      "scope": "showTypeParamConfirmDialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "result", 
+      "scope": "showTypeParamConfirmDialog"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AsyncReturn"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "BWUtil"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dialogs"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.impl.dialogs"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FullScreenParamDialogView"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.impl.lobby.dialogs.full_screen_param_dialog_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "wg_async"
+        }, 
+        {
+          "alias": "", 
+          "name": "wg_await"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "wg_async"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0de2bae0902585d4cb69a3e77a95559babda5b04", 
+  "size_bytes": 754, 
+  "source_path": "scripts/client/gui/impl/lobby/hangar/dialogs/__init__.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "layoutID", 
+        "dialogType", 
+        "dialogParams", 
+        "wrappedViewClass"
+      ], 
+      "decorators": [
+        "Name(id='wg_async', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showTypeParamConfirmDialog|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "showTypeParamConfirmDialog", 
+      "qualified_name": "showTypeParamConfirmDialog", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "showTypeParamConfirmDialog.result|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "result", 
+      "qualified_name": "showTypeParamConfirmDialog.result", 
+      "value_expression": "Yield(value=Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Attribute(value=Name(id='dialogs', ctx=Load()), attr='showSingleDialogWithResultData', ctx=Load()), args=[], keywords=[keyword(arg='layoutID', value=Name(id='layoutID', ctx=Load())), keyword(arg='wrappedViewClass', value=BoolOp(op=Or(), values=[Name(id='wrappedViewClass', ctx=Load()), Name(id='FullScreenParamDialogView', ctx=Load())])), keyword(arg='dialogLayoutID', value=Name(id='layoutID', ctx=Load())), keyword(arg='dialogType', value=Name(id='dialogType', ctx=Load())), keyword(arg='dialogParams', value=Name(id='dialogParams', ctx=Load()))], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

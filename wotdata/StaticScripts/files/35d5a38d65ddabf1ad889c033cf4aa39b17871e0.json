@@ -1,0 +1,185 @@
+{
+  "analyzed_source_sha1": "5a402e770d0fb52b2a0b0fc752d4ee5ba681f12e", 
+  "attribute_accesses": [
+    {
+      "attribute": "iteritems", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "name2codepoint.iteritems", 
+      "line_number": 256, 
+      "scope": "htmlentitydefs"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 256, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "htmlentitydefs", 
+      "target_name": "name2codepoint.iteritems"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 259, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "htmlentitydefs", 
+      "target_name": "chr"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='name2codepoint', ctx=Load()), attr='iteritems', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 256, 
+      "scope": "htmlentitydefs", 
+      "target": "Tuple(elts=[Name(id='name', ctx=Store()), Name(id='codepoint', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 258, 
+      "scope": "htmlentitydefs", 
+      "test": "Compare(left=Name(id='codepoint', ctx=Load()), ops=[LtE()], comparators=[Num(n=255)])"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 263, 
+      "scope": "htmlentitydefs", 
+      "targets": [
+        "Name(id='name', ctx=Del())"
+      ]
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 264, 
+      "scope": "htmlentitydefs", 
+      "targets": [
+        "Name(id='codepoint', ctx=Del())"
+      ]
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "htmlentitydefs", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 256, 
+      "name": "name2codepoint", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 257, 
+      "name": "codepoint2name", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 257, 
+      "name": "codepoint", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 257, 
+      "name": "name", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 258, 
+      "name": "codepoint", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 259, 
+      "name": "entitydefs", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 259, 
+      "name": "name", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 259, 
+      "name": "chr", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 259, 
+      "name": "codepoint", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 261, 
+      "name": "entitydefs", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 261, 
+      "name": "name", 
+      "scope": "htmlentitydefs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 261, 
+      "name": "codepoint", 
+      "scope": "htmlentitydefs"
+    }
+  ], 
+  "relationships": [], 
+  "schema_version": 2, 
+  "sha1": "5a402e770d0fb52b2a0b0fc752d4ee5ba681f12e", 
+  "size_bytes": 4382, 
+  "source_path": "scripts/common/Lib/htmlentitydefs.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "name2codepoint|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "name2codepoint", 
+      "qualified_name": "name2codepoint", 
+      "value_expression": "Dict(keys=[Str(s='AElig'), Str(s='Aacute'), Str(s='Acirc'), Str(s='Agrave'), Str(s='Alpha'), Str(s='Aring'), Str(s='Atilde'), Str(s='Auml'), Str(s='Beta'), Str(s='Ccedil'), Str(s='Chi'), Str(s='Dagger'), Str(s='Delta'), Str(s='ETH'), Str(s='Eacute'), Str(s='Ecirc'), Str(s='Egrave'), Str(s='Epsilon'), Str(s='Eta'), Str(s='Euml'), Str(s='Gamma'), Str(s='Iacute'), Str(s='Icirc'), Str(s='Igrave'), Str(s='Iota'), Str(s='Iuml'), Str(s='Kappa'), Str(s='Lambda'), Str(s='Mu'), Str(s='Ntilde'), Str(s='Nu'), Str(s='OElig'), Str(s='Oacute'), Str(s='Ocirc'), Str(s='Ograve'), Str(s='Omega'), Str(s='Omicron'), Str(s='Oslash'), Str(s='Otilde'), Str(s='Ouml'), Str(s='Phi'), Str(s='Pi'), Str(s='Prime'), Str(s='Psi'), Str(s='Rho'), Str(s='Scaron'), Str(s='Sigma'), Str(s='THORN'), Str(s='Tau'), Str(s='Theta'), Str(s='Uacute'), Str(s='Ucirc'), Str(s='Ugrave'), Str(s='Upsilon'), Str(s='Uuml'), Str(s='Xi'), Str(s='Yacute'), Str(s='Yuml'), Str(s='Zeta'), Str(s='aacute'), Str(s='acirc'), Str(s='acute'), Str(s='aelig'), Str(s='agrave'), Str(s='alefsym'), Str(s='alpha'), Str(s='amp'), Str(s='and'), Str(s='ang'), Str(s='aring'), Str(s='asymp'), Str(s='atilde'), Str(s='auml'), Str(s='bdquo'), Str(s='beta'), Str(s='brvbar'), Str(s='bull'), Str(s='cap'), Str(s='ccedil'), Str(s='cedil'), Str(s='cent'), Str(s='chi'), Str(s='circ'), Str(s='clubs'), Str(s='cong'), Str(s='copy'), Str(s='crarr'), Str(s='cup'), Str(s='curren'), Str(s='dArr'), Str(s='dagger'), Str(s='darr'), Str(s='deg'), Str(s='delta'), Str(s='diams'), Str(s='divide'), Str(s='eacute'), Str(s='ecirc'), Str(s='egrave'), Str(s='empty'), Str(s='ems", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "codepoint2name|assignment", 
+      "kind": "assignment", 
+      "line": 254, 
+      "name": "codepoint2name", 
+      "qualified_name": "codepoint2name", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "entitydefs|assignment", 
+      "kind": "assignment", 
+      "line": 255, 
+      "name": "entitydefs", 
+      "qualified_name": "entitydefs", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

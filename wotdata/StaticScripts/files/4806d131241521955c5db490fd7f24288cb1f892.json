@@ -1,0 +1,600 @@
+{
+  "analyzed_source_sha1": "047d453efe5e70b8f2ba7f0cdbe89c026450d3ad", 
+  "attribute_accesses": [
+    {
+      "attribute": "__eTag", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eTag", 
+      "line_number": 8, 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "attribute": "normalizeVehicleRole", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.normalizeVehicleRole", 
+      "line_number": 9, 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "attribute": "__params", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__params", 
+      "line_number": 10, 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 16, 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehRole.startswith", 
+      "line_number": 20, 
+      "scope": "W2gtCtx.normalizeVehicleRole"
+    }, 
+    {
+      "attribute": "split", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehRole.split", 
+      "line_number": 21, 
+      "scope": "W2gtCtx.normalizeVehicleRole"
+    }, 
+    {
+      "attribute": "W2GT_DATA", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.W2GT_DATA", 
+      "line_number": 25, 
+      "scope": "W2gtCtx.getRequestType"
+    }, 
+    {
+      "attribute": "__params", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__params", 
+      "line_number": 37, 
+      "scope": "W2gtCtx.getParams"
+    }, 
+    {
+      "attribute": "__eTag", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eTag", 
+      "line_number": 40, 
+      "scope": "W2gtCtx.getHeaders"
+    }, 
+    {
+      "attribute": "__eTag", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eTag", 
+      "line_number": 41, 
+      "scope": "W2gtCtx.getHeaders"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "W2gtCtx.__init__", 
+      "target_name": "self.normalizeVehicleRole"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "waitingID"
+      ], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "W2gtCtx.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "W2gtCtx.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "W2gtCtx.normalizeVehicleRole", 
+      "target_name": "vehRole.startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "W2gtCtx.normalizeVehicleRole", 
+      "target_name": "vehRole.split"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 8, 
+      "scope": "W2gtCtx.__init__", 
+      "target": "self.__eTag", 
+      "value_expression": "Name(id='eTag', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "W2gtCtx.__init__", 
+      "target": "self.__params", 
+      "value_expression": "Dict(keys=[Str(s='client_version'), Str(s='map_name'), Str(s='gameplay_type'), Str(s='vehicle_role'), Str(s='level'), Str(s='team')], values=[Name(id='clientVersion', ctx=Load()), Name(id='geometryName', ctx=Load()), Name(id='gameplayType', ctx=Load()), Name(id='vehicleRole', ctx=Load()), Name(id='vehLevel', ctx=Load()), Name(id='team', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "W2gtCtx.normalizeVehicleRole", 
+      "test": "Call(func=Attribute(value=Name(id='vehRole', ctx=Load()), attr='startswith', ctx=Load()), args=[Str(s='role_')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "W2gtCtx.normalizeVehicleRole", 
+      "value_expression": "Subscript(value=Call(func=Attribute(value=Name(id='vehRole', ctx=Load()), attr='split', ctx=Load()), args=[Str(s='_'), Num(n=1)], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=-1)), ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "W2gtCtx.normalizeVehicleRole", 
+      "value_expression": "Name(id='vehRole', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "W2gtCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='W2GT_DATA', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "W2gtCtx.isAuthorizationRequired", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "W2gtCtx.isClanSyncRequired", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "W2gtCtx.isCaching", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "W2gtCtx.getParams", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__params', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 40, 
+      "scope": "W2gtCtx.getHeaders", 
+      "test": "Attribute(value=Name(id='self', ctx=Load()), attr='__eTag', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 41, 
+      "scope": "W2gtCtx.getHeaders", 
+      "value_expression": "Dict(keys=[Str(s='If-None-Match')], values=[Attribute(value=Name(id='self', ctx=Load()), attr='__eTag', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 42, 
+      "scope": "W2gtCtx.getHeaders", 
+      "value_expression": "Dict(keys=[], values=[])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "contexts", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "eTag", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "vehRole", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "clientVersion", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "geometryName", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "gameplayType", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "vehicleRole", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "vehLevel", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "team", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "super", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "W2gtCtx", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "waitingID", 
+      "scope": "W2gtCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "vehRole", 
+      "scope": "W2gtCtx.normalizeVehicleRole"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "vehRole", 
+      "scope": "W2gtCtx.normalizeVehicleRole"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "vehRole", 
+      "scope": "W2gtCtx.normalizeVehicleRole"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "WebRequestDataType", 
+      "scope": "W2gtCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "True", 
+      "scope": "W2gtCtx.isAuthorizationRequired"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "False", 
+      "scope": "W2gtCtx.isClanSyncRequired"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "False", 
+      "scope": "W2gtCtx.isCaching"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "self", 
+      "scope": "W2gtCtx.getParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "self", 
+      "scope": "W2gtCtx.getHeaders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "self", 
+      "scope": "W2gtCtx.getHeaders"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CommonWebRequestCtx"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "gui.wgcg.base.contexts"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebRequestDataType"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "gui.wgcg.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts.W2gtCtx", 
+      "target_name": "CommonWebRequestCtx"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "047d453efe5e70b8f2ba7f0cdbe89c026450d3ad", 
+  "size_bytes": 1302, 
+  "source_path": "scripts/client/gui/wgcg/w2gt/contexts.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CommonWebRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "CommonWebRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "W2gtCtx|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "W2gtCtx", 
+      "qualified_name": "W2gtCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "clientVersion", 
+        "eTag", 
+        "geometryName", 
+        "gameplayType", 
+        "vehRole", 
+        "vehLevel", 
+        "team", 
+        "waitingID"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "W2gtCtx.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "W2gtCtx.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "W2gtCtx.__init__.vehicleRole|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "vehicleRole", 
+      "qualified_name": "W2gtCtx.__init__.vehicleRole", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='normalizeVehicleRole', ctx=Load()), args=[Name(id='vehRole', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehRole"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "W2gtCtx.normalizeVehicleRole|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "normalizeVehicleRole", 
+      "qualified_name": "W2gtCtx.normalizeVehicleRole", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "W2gtCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "getRequestType", 
+      "qualified_name": "W2gtCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "W2gtCtx.isAuthorizationRequired|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "isAuthorizationRequired", 
+      "qualified_name": "W2gtCtx.isAuthorizationRequired", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "W2gtCtx.isClanSyncRequired|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "isClanSyncRequired", 
+      "qualified_name": "W2gtCtx.isClanSyncRequired", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "W2gtCtx.isCaching|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "isCaching", 
+      "qualified_name": "W2gtCtx.isCaching", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "W2gtCtx.getParams|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "getParams", 
+      "qualified_name": "W2gtCtx.getParams", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "W2gtCtx.getHeaders|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "getHeaders", 
+      "qualified_name": "W2gtCtx.getHeaders", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

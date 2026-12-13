@@ -1,0 +1,215 @@
+{
+  "analyzed_source_sha1": "9b4468607f2a5929014e429511b417bcb758a432", 
+  "attribute_accesses": [
+    {
+      "attribute": "prefix", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "name.prefix", 
+      "line_number": 11, 
+      "scope": "FixNonzero.transform"
+    }, 
+    {
+      "attribute": "replace", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "name.replace", 
+      "line_number": 12, 
+      "scope": "FixNonzero.transform"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "prefix"
+      ], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixNonzero.transform", 
+      "target_name": "Name"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixNonzero.transform", 
+      "target_name": "name.replace"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fix_nonzero", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "True", 
+      "scope": "FixNonzero"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "results", 
+      "scope": "FixNonzero.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "Name", 
+      "scope": "FixNonzero.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "name", 
+      "scope": "FixNonzero.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "name", 
+      "scope": "FixNonzero.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "new", 
+      "scope": "FixNonzero.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_nonzero", 
+      "target_name": ".."
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Name"
+        }, 
+        {
+          "alias": "", 
+          "name": "syms"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_nonzero", 
+      "target_name": "..fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_nonzero.FixNonzero", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9b4468607f2a5929014e429511b417bcb758a432", 
+  "size_bytes": 590, 
+  "source_path": "scripts/common/Lib/lib2to3/fixes/fix_nonzero.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNonzero|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "FixNonzero", 
+      "qualified_name": "FixNonzero", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNonzero.BM_compatible|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "BM_compatible", 
+      "qualified_name": "FixNonzero.BM_compatible", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNonzero.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "PATTERN", 
+      "qualified_name": "FixNonzero.PATTERN", 
+      "value_expression": "Str(s=\"\\n    classdef< 'class' any+ ':'\\n              suite< any*\\n                     funcdef< 'def' name='__nonzero__'\\n                              parameters< '(' NAME ')' > any+ >\\n                     any* > >\\n    \")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNonzero.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "transform", 
+      "qualified_name": "FixNonzero.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNonzero.transform.name|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "name", 
+      "qualified_name": "FixNonzero.transform.name", 
+      "value_expression": "Subscript(value=Name(id='results', ctx=Load()), slice=Index(value=Str(s='name')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNonzero.transform.new|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "new", 
+      "qualified_name": "FixNonzero.transform.new", 
+      "value_expression": "Call(func=Name(id='Name', ctx=Load()), args=[Str(s=u'__bool__')], keywords=[keyword(arg='prefix', value=Attribute(value=Name(id='name', ctx=Load()), attr='prefix', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

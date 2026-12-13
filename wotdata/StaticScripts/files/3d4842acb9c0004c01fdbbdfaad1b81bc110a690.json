@@ -1,0 +1,505 @@
+{
+  "analyzed_source_sha1": "a927a6c059b876b031b6f2371798da7ab6122bb4", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 13, 
+      "scope": "Comp7LightEntryPointTooltip"
+    }, 
+    {
+      "attribute": "entry_point_tooltip", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.comp7_light.mono.lobby.entry_point_tooltip", 
+      "line_number": 16, 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "attribute": "lobby", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.comp7_light.mono.lobby", 
+      "line_number": 16, 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "attribute": "mono", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.comp7_light.mono", 
+      "line_number": 16, 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "attribute": "comp7_light", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views.comp7_light", 
+      "line_number": 16, 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "attribute": "views", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.views", 
+      "line_number": 16, 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "attribute": "model", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "settings.model", 
+      "line_number": 17, 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 18, 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "attribute": "__comp7LightController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__comp7LightController", 
+      "line_number": 22, 
+      "scope": "Comp7LightEntryPointTooltip._modeController"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightEntryPointTooltip", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightEntryPointTooltip.__init__", 
+      "target_name": "ViewSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightEntryPointTooltip.__init__", 
+      "target_name": "R.views.comp7_light.mono.lobby.entry_point_tooltip"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightEntryPointTooltip.__init__", 
+      "target_name": "EntryPointTooltipModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "eventBanner"
+      ], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightEntryPointTooltip.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7LightEntryPointTooltip.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "Comp7LightEntryPointTooltip.__init__", 
+      "target": "settings.model", 
+      "value_expression": "Call(func=Name(id='EntryPointTooltipModel', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "Comp7LightEntryPointTooltip._modeController", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__comp7LightController', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "Comp7LightEntryPointTooltip._seasonStateClazz", 
+      "value_expression": "Name(id='Comp7LightSeasonState', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "Comp7LightEntryPointTooltip._seasonNameClazz", 
+      "value_expression": "Name(id='Comp7LightSeasonName', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "entry_point_tooltip", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "dependency", 
+      "scope": "Comp7LightEntryPointTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "IComp7LightController", 
+      "scope": "Comp7LightEntryPointTooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ViewSettings", 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "R", 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "settings", 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "EntryPointTooltipModel", 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "super", 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "Comp7LightEntryPointTooltip", 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "settings", 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "eventBanner", 
+      "scope": "Comp7LightEntryPointTooltip.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "Comp7LightEntryPointTooltip._modeController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "Comp7LightSeasonState", 
+      "scope": "Comp7LightEntryPointTooltip._seasonStateClazz"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "Comp7LightSeasonName", 
+      "scope": "Comp7LightEntryPointTooltip._seasonNameClazz"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entry_point_tooltip", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Comp7CoreEntryPointTooltip"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entry_point_tooltip", 
+      "target_name": "comp7_core.gui.impl.lobby.tooltips.entry_point_tooltip"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "Comp7LightSeasonName", 
+          "name": "SeasonName"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entry_point_tooltip", 
+      "target_name": "comp7_light.gui.impl.gen.view_models.views.lobby.enums"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "Comp7LightSeasonState", 
+          "name": "SeasonState"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entry_point_tooltip", 
+      "target_name": "comp7_light.gui.impl.gen.view_models.views.lobby.season_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EntryPointTooltipModel"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entry_point_tooltip", 
+      "target_name": "comp7_light.gui.impl.gen.view_models.views.lobby.tooltips.entry_point_tooltip_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewSettings"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entry_point_tooltip", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entry_point_tooltip", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entry_point_tooltip", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IComp7LightController"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entry_point_tooltip", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "entry_point_tooltip.Comp7LightEntryPointTooltip", 
+      "target_name": "Comp7CoreEntryPointTooltip"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a927a6c059b876b031b6f2371798da7ab6122bb4", 
+  "size_bytes": 1423, 
+  "source_path": "scripts/client/comp7_light/gui/impl/lobby/tooltips/entry_point_tooltip.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Comp7CoreEntryPointTooltip', ctx=Load())"
+      ], 
+      "bases": [
+        "Comp7CoreEntryPointTooltip"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightEntryPointTooltip|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "Comp7LightEntryPointTooltip", 
+      "qualified_name": "Comp7LightEntryPointTooltip", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightEntryPointTooltip.__comp7LightController|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "__comp7LightController", 
+      "qualified_name": "Comp7LightEntryPointTooltip.__comp7LightController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IComp7LightController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "eventBanner"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightEntryPointTooltip.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "__init__", 
+      "qualified_name": "Comp7LightEntryPointTooltip.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightEntryPointTooltip.__init__.settings|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "settings", 
+      "qualified_name": "Comp7LightEntryPointTooltip.__init__.settings", 
+      "value_expression": "Call(func=Name(id='ViewSettings', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Attribute(value=Name(id='R', ctx=Load()), attr='views', ctx=Load()), attr='comp7_light', ctx=Load()), attr='mono', ctx=Load()), attr='lobby', ctx=Load()), attr='entry_point_tooltip', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightEntryPointTooltip._modeController|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "_modeController", 
+      "qualified_name": "Comp7LightEntryPointTooltip._modeController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightEntryPointTooltip._seasonStateClazz|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "_seasonStateClazz", 
+      "qualified_name": "Comp7LightEntryPointTooltip._seasonStateClazz", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7LightEntryPointTooltip._seasonNameClazz|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "_seasonNameClazz", 
+      "qualified_name": "Comp7LightEntryPointTooltip._seasonNameClazz", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "analyzed_source_sha1": "b525388bd8b70577de90b8a4c5ceeea6a6453648", 
+  "attribute_accesses": [
+    {
+      "attribute": "FIRESUPPORT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SlotCategories.FIRESUPPORT", 
+      "line_number": 33, 
+      "scope": "epic_constants"
+    }, 
+    {
+      "attribute": "RECONNAISSANCE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SlotCategories.RECONNAISSANCE", 
+      "line_number": 33, 
+      "scope": "epic_constants"
+    }, 
+    {
+      "attribute": "TACTICS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SlotCategories.TACTICS", 
+      "line_number": 33, 
+      "scope": "epic_constants"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "epic_constants", 
+      "target_name": "tuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "epic_constants", 
+      "target_name": "tuple"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 34, 
+      "scope": "epic_constants", 
+      "test": "BoolOp(op=Or(), values=[Name(id='IS_CLIENT', ctx=Load()), Name(id='IS_WEB', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "epic_constants", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "OFFER_TOKEN_PREFIX", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "EPIC_TOKEN_PREFIX", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "tuple", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "EPIC_OFFER_TOKEN_PREFIX", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "oType", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "EPIC_OFFER_TYPES", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "tuple", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "EPIC_OFFER_TOKEN_PREFIX", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "oType", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "EPIC_OFFER_TYPES", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "EPIC_SKILL_TOKEN_NAME", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "SlotCategories", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "SlotCategories", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "SlotCategories", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "IS_CLIENT", 
+      "scope": "epic_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "IS_WEB", 
+      "scope": "epic_constants"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "epic_constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IS_CLIENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "OFFER_TOKEN_PREFIX"
+        }, 
+        {
+          "alias": "", 
+          "name": "IS_WEB"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "epic_constants", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SlotCategories"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "epic_constants", 
+      "target_name": "items.components.supply_slot_categories"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "epic_constants.EPIC_BATTLE_TEAM_ID", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CONST_CONTAINER"
+        }
+      ], 
+      "line_number": 35, 
+      "relation_type": "IMPORTS", 
+      "source_name": "epic_constants", 
+      "target_name": "shared_utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 37, 
+      "relation_type": "INHERITS", 
+      "source_name": "epic_constants.SECTOR_EDGE_STATE", 
+      "target_name": "CONST_CONTAINER"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b525388bd8b70577de90b8a4c5ceeea6a6453648", 
+  "size_bytes": 1499, 
+  "source_path": "scripts/common/epic_constants.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_TOKEN_PREFIX|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "EPIC_TOKEN_PREFIX", 
+      "qualified_name": "EPIC_TOKEN_PREFIX", 
+      "value_expression": "Str(s='epic:')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_OFFER_TOKEN_PREFIX|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "EPIC_OFFER_TOKEN_PREFIX", 
+      "qualified_name": "EPIC_OFFER_TOKEN_PREFIX", 
+      "value_expression": "BinOp(left=Name(id='OFFER_TOKEN_PREFIX', ctx=Load()), op=Add(), right=Name(id='EPIC_TOKEN_PREFIX', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_SELECT_BONUS_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "EPIC_SELECT_BONUS_NAME", 
+      "qualified_name": "EPIC_SELECT_BONUS_NAME", 
+      "value_expression": "Str(s='epicSelectToken')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_SKILL_TOKEN_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "EPIC_SKILL_TOKEN_NAME", 
+      "qualified_name": "EPIC_SKILL_TOKEN_NAME", 
+      "value_expression": "Str(s='abilityToken')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LEVELUP_TOKEN_TEMPLATE|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "LEVELUP_TOKEN_TEMPLATE", 
+      "qualified_name": "LEVELUP_TOKEN_TEMPLATE", 
+      "value_expression": "Str(s='epicmetagame:levelup:')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_OFFER_TYPES|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "EPIC_OFFER_TYPES", 
+      "qualified_name": "EPIC_OFFER_TYPES", 
+      "value_expression": "Tuple(elts=[Str(s='brochure'), Str(s='battleBooster'), Str(s='expequipments')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_CHOICE_REWARD_OFFER_TOKENS|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "EPIC_CHOICE_REWARD_OFFER_TOKENS", 
+      "qualified_name": "EPIC_CHOICE_REWARD_OFFER_TOKENS", 
+      "value_expression": "Call(func=Name(id='tuple', ctx=Load()), args=[GeneratorExp(elt=BinOp(left=BinOp(left=Name(id='EPIC_OFFER_TOKEN_PREFIX', ctx=Load()), op=Add(), right=Name(id='oType', ctx=Load())), op=Add(), right=Str(s=':')), generators=[comprehension(target=Name(id='oType', ctx=Store()), iter=Name(id='EPIC_OFFER_TYPES', ctx=Load()), ifs=[])])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_CHOICE_REWARD_OFFER_GIFT_TOKENS|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "EPIC_CHOICE_REWARD_OFFER_GIFT_TOKENS", 
+      "qualified_name": "EPIC_CHOICE_REWARD_OFFER_GIFT_TOKENS", 
+      "value_expression": "Call(func=Name(id='tuple', ctx=Load()), args=[GeneratorExp(elt=BinOp(left=BinOp(left=Name(id='EPIC_OFFER_TOKEN_PREFIX', ctx=Load()), op=Add(), right=Name(id='oType', ctx=Load())), op=Add(), right=Str(s='_gift:')), generators=[comprehension(target=Name(id='oType', ctx=Store()), iter=Name(id='EPIC_OFFER_TYPES', ctx=Load()), ifs=[])])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPICS_CHOICE_REWARD_OFFER_TOKEN_FREE_POSTFIX|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "EPICS_CHOICE_REWARD_OFFER_TOKEN_FREE_POSTFIX", 
+      "qualified_name": "EPICS_CHOICE_REWARD_OFFER_TOKEN_FREE_POSTFIX", 
+      "value_expression": "Str(s='free:')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_CHOICE_REWARD_OFFER_TOKEN_PAID_POSTFIX|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "EPIC_CHOICE_REWARD_OFFER_TOKEN_PAID_POSTFIX", 
+      "qualified_name": "EPIC_CHOICE_REWARD_OFFER_TOKEN_PAID_POSTFIX", 
+      "value_expression": "Str(s='paid:')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_BATTLE_TEAM_ID|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "EPIC_BATTLE_TEAM_ID", 
+      "qualified_name": "EPIC_BATTLE_TEAM_ID", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_BATTLE_TEAM_ID.TEAM_ATTACKER|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "TEAM_ATTACKER", 
+      "qualified_name": "EPIC_BATTLE_TEAM_ID.TEAM_ATTACKER", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_BATTLE_TEAM_ID.TEAM_DEFENDER|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "TEAM_DEFENDER", 
+      "qualified_name": "EPIC_BATTLE_TEAM_ID.TEAM_DEFENDER", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FRONTLINE_BONUSES_ORDER|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "FRONTLINE_BONUSES_ORDER", 
+      "qualified_name": "FRONTLINE_BONUSES_ORDER", 
+      "value_expression": "Tuple(elts=[Str(s='battlePassPoints'), Name(id='EPIC_SKILL_TOKEN_NAME', ctx=Load()), Str(s='crystal'), Str(s='epicSelectToken'), Str(s='goodies'), Str(s='crewBooks')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EPIC_BATTLE_LEVEL_IMAGE_INDEX|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "EPIC_BATTLE_LEVEL_IMAGE_INDEX", 
+      "qualified_name": "EPIC_BATTLE_LEVEL_IMAGE_INDEX", 
+      "value_expression": "Tuple(elts=[Tuple(elts=[Num(n=0)], ctx=Load()), Tuple(elts=[Num(n=1), Num(n=2), Num(n=3), Num(n=4)], ctx=Load()), Tuple(elts=[Num(n=5), Num(n=6), Num(n=7), Num(n=8), Num(n=9)], ctx=Load()), Tuple(elts=[Num(n=10), Num(n=11), Num(n=12), Num(n=13), Num(n=14)], ctx=Load()), Tuple(elts=[Num(n=15), Num(n=16), Num(n=17), Num(n=18), Num(n=19)], ctx=Load()), Tuple(elts=[Num(n=20)], ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CATEGORIES_ORDER|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "CATEGORIES_ORDER", 
+      "qualified_name": "CATEGORIES_ORDER", 
+      "value_expression": "List(elts=[Attribute(value=Name(id='SlotCategories', ctx=Load()), attr='FIRESUPPORT', ctx=Load()), Attribute(value=Name(id='SlotCategories', ctx=Load()), attr='RECONNAISSANCE', ctx=Load()), Attribute(value=Name(id='SlotCategories', ctx=Load()), attr='TACTICS', ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SECTOR_EDGE_STATE|class", 
+      "kind": "class", 
+      "line": 37, 
+      "name": "SECTOR_EDGE_STATE", 
+      "qualified_name": "SECTOR_EDGE_STATE", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SECTOR_EDGE_STATE.NONE|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "NONE", 
+      "qualified_name": "SECTOR_EDGE_STATE.NONE", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SECTOR_EDGE_STATE.SAFE|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "SAFE", 
+      "qualified_name": "SECTOR_EDGE_STATE.SAFE", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SECTOR_EDGE_STATE.DANGER|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "DANGER", 
+      "qualified_name": "SECTOR_EDGE_STATE.DANGER", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

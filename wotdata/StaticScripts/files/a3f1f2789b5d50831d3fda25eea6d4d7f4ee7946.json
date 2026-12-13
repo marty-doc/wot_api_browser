@@ -1,0 +1,386 @@
+{
+  "analyzed_source_sha1": "c199e1b403ba0ec1cac0d633e412394f82658fd1", 
+  "attribute_accesses": [
+    {
+      "attribute": "getCurrentTimestamp", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "time_utils.getCurrentTimestamp", 
+      "line_number": 7, 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "attribute": "ceil", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "math.ceil", 
+      "line_number": 9, 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "attribute": "ONE_DAY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "time_utils.ONE_DAY", 
+      "line_number": 9, 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "reward.get", 
+      "line_number": 13, 
+      "scope": "getVehicleRewardSpecialArg"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getRentDaysLeftByExpiryTime", 
+      "target_name": "time_utils.getCurrentTimestamp"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getRentDaysLeftByExpiryTime", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getRentDaysLeftByExpiryTime", 
+      "target_name": "math.ceil"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getVehicleRewardSpecialArg", 
+      "target_name": "reward.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getVehicleRewardSpecialArg", 
+      "target_name": "len"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "getRentDaysLeftByExpiryTime", 
+      "value_expression": "Call(func=Name(id='int', ctx=Load()), args=[Call(func=Attribute(value=Name(id='math', ctx=Load()), attr='ceil', ctx=Load()), args=[BinOp(left=Name(id='rentLeftTime', ctx=Load()), op=Div(), right=Attribute(value=Name(id='time_utils', ctx=Load()), attr='ONE_DAY', ctx=Load()))], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "getVehicleRewardSpecialArg", 
+      "test": "Compare(left=Name(id='value', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "getVehicleRewardSpecialArg", 
+      "value_expression": "Name(id='default', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "getVehicleRewardSpecialArg", 
+      "value_expression": "Name(id='value', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "time_utils", 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "rentExpiryTime", 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "currentTime", 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "rentExpiryTime", 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "currentTime", 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "int", 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "math", 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "rentLeftTime", 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "time_utils", 
+      "scope": "getRentDaysLeftByExpiryTime"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "reward", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "len", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "specialArgs", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "index", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "argsLen", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "specialArgs", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "index", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "value", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "None", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "default", 
+      "scope": "getVehicleRewardSpecialArg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "value", 
+      "scope": "getVehicleRewardSpecialArg"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }, 
+        {
+          "alias": "", 
+          "name": "division"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "math"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "time_utils"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "helpers"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c199e1b403ba0ec1cac0d633e412394f82658fd1", 
+  "size_bytes": 739, 
+  "source_path": "scripts/client/holiday_ops/gui/impl/lobby/gift_machine/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "rentExpiryTime"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getRentDaysLeftByExpiryTime|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "getRentDaysLeftByExpiryTime", 
+      "qualified_name": "getRentDaysLeftByExpiryTime", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getRentDaysLeftByExpiryTime.currentTime|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "currentTime", 
+      "qualified_name": "getRentDaysLeftByExpiryTime.currentTime", 
+      "value_expression": "Call(func=Attribute(value=Name(id='time_utils', ctx=Load()), attr='getCurrentTimestamp', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getRentDaysLeftByExpiryTime.rentLeftTime|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "rentLeftTime", 
+      "qualified_name": "getRentDaysLeftByExpiryTime.rentLeftTime", 
+      "value_expression": "IfExp(test=Compare(left=Name(id='rentExpiryTime', ctx=Load()), ops=[Gt()], comparators=[Name(id='currentTime', ctx=Load())]), body=BinOp(left=Name(id='rentExpiryTime', ctx=Load()), op=Sub(), right=Name(id='currentTime', ctx=Load())), orelse=Num(n=0))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "reward", 
+        "index", 
+        "default"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getVehicleRewardSpecialArg|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getVehicleRewardSpecialArg", 
+      "qualified_name": "getVehicleRewardSpecialArg", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getVehicleRewardSpecialArg.specialArgs|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "specialArgs", 
+      "qualified_name": "getVehicleRewardSpecialArg.specialArgs", 
+      "value_expression": "Call(func=Attribute(value=Name(id='reward', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='specialArgs'), List(elts=[], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getVehicleRewardSpecialArg.argsLen|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "argsLen", 
+      "qualified_name": "getVehicleRewardSpecialArg.argsLen", 
+      "value_expression": "Call(func=Name(id='len', ctx=Load()), args=[Name(id='specialArgs', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getVehicleRewardSpecialArg.value|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "value", 
+      "qualified_name": "getVehicleRewardSpecialArg.value", 
+      "value_expression": "IfExp(test=Compare(left=Name(id='index', ctx=Load()), ops=[Lt()], comparators=[Name(id='argsLen', ctx=Load())]), body=Subscript(value=Name(id='specialArgs', ctx=Load()), slice=Index(value=Name(id='index', ctx=Load())), ctx=Load()), orelse=Name(id='None', ctx=Load()))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

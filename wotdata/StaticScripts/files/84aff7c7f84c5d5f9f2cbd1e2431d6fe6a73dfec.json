@@ -1,0 +1,1158 @@
+{
+  "analyzed_source_sha1": "b9f7729baf41059d6f3cff293726995f1c756850", 
+  "attribute_accesses": [
+    {
+      "attribute": "__round__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "number.__round__", 
+      "line_number": 12, 
+      "scope": "newround"
+    }, 
+    {
+      "attribute": "from_float", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Decimal.from_float", 
+      "line_number": 20, 
+      "scope": "newround"
+    }, 
+    {
+      "attribute": "quantize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "d.quantize", 
+      "line_number": 26, 
+      "scope": "newround"
+    }, 
+    {
+      "attribute": "isinf", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_math.isinf", 
+      "line_number": 38, 
+      "scope": "from_float_26"
+    }, 
+    {
+      "attribute": "isnan", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_math.isnan", 
+      "line_number": 38, 
+      "scope": "from_float_26"
+    }, 
+    {
+      "attribute": "copysign", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_math.copysign", 
+      "line_number": 40, 
+      "scope": "from_float_26"
+    }, 
+    {
+      "attribute": "as_integer_ratio", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "abs().as_integer_ratio", 
+      "line_number": 44, 
+      "scope": "from_float_26"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "hasattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "number.__round__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "Decimal"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "repr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "type"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "float"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "Decimal.from_float"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "from_float_26"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "newround"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "rounding"
+      ], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "d.quantize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "newround", 
+      "target_name": "float"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "Decimal"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "_math.isinf"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "_math.isnan"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "Decimal"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "repr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "_math.copysign"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 44, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "abs().as_integer_ratio"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 44, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "abs"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26.bit_length", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26.bit_length", 
+      "target_name": "bin"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26.bit_length", 
+      "target_name": "abs"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "bit_length"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 53, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "_dec_from_triple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 53, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "from_float_26", 
+      "target_name": "str"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "newround", 
+      "test": "Compare(left=Name(id='ndigits', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "newround", 
+      "test": "Call(func=Name(id='hasattr', ctx=Load()), args=[Name(id='number', ctx=Load()), Str(s='__round__')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "newround", 
+      "value_expression": "Call(func=Attribute(value=Name(id='number', ctx=Load()), attr='__round__', ctx=Load()), args=[Name(id='ndigits', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "newround", 
+      "test": "Compare(left=Str(s='numpy'), ops=[In()], comparators=[Call(func=Name(id='repr', ctx=Load()), args=[Call(func=Name(id='type', ctx=Load()), args=[Name(id='number', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "newround", 
+      "test": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='number', ctx=Load()), Name(id='Decimal', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "newround", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='PY26', ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "newround", 
+      "test": "Compare(left=Name(id='ndigits', ctx=Load()), ops=[Lt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "newround", 
+      "test": "Name(id='return_int', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "newround", 
+      "value_expression": "Call(func=Name(id='int', ctx=Load()), args=[Name(id='result', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "newround", 
+      "value_expression": "Call(func=Name(id='float', ctx=Load()), args=[Name(id='result', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "newround", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 36, 
+      "scope": "from_float_26", 
+      "test": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='f', ctx=Load()), Tuple(elts=[Name(id='int', ctx=Load()), Name(id='long', ctx=Load())], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "from_float_26", 
+      "value_expression": "Call(func=Name(id='Decimal', ctx=Load()), args=[Name(id='f', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 38, 
+      "scope": "from_float_26", 
+      "test": "BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='_math', ctx=Load()), attr='isinf', ctx=Load()), args=[Name(id='f', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='_math', ctx=Load()), attr='isnan', ctx=Load()), args=[Name(id='f', ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "from_float_26", 
+      "value_expression": "Call(func=Name(id='Decimal', ctx=Load()), args=[Call(func=Name(id='repr', ctx=Load()), args=[Name(id='f', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 40, 
+      "scope": "from_float_26", 
+      "test": "Compare(left=Call(func=Attribute(value=Name(id='_math', ctx=Load()), attr='copysign', ctx=Load()), args=[Num(n=1.0), Name(id='f', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Num(n=1.0)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 47, 
+      "scope": "from_float_26.bit_length", 
+      "test": "Compare(left=Name(id='d', ctx=Load()), ops=[NotEq()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 48, 
+      "scope": "from_float_26.bit_length", 
+      "value_expression": "BinOp(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Name(id='bin', ctx=Load()), args=[Call(func=Name(id='abs', ctx=Load()), args=[Name(id='d', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None), op=Sub(), right=Num(n=2))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 50, 
+      "scope": "from_float_26.bit_length", 
+      "value_expression": "Num(n=0)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 54, 
+      "scope": "from_float_26", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "newround", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "False", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "ndigits", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "None", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "True", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "hasattr", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "number", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "number", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "ndigits", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "Decimal", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ndigits", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "repr", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "type", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "number", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "float", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "number", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "isinstance", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "number", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "Decimal", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "number", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "PY26", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "Decimal", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "number", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "from_float_26", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "number", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "ndigits", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "newround", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "d", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "exponent", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "exponent", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "d", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "exponent", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "ROUND_HALF_EVEN", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "return_int", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "int", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "result", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "float", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "result", 
+      "scope": "newround"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "isinstance", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "f", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "int", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "long", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "Decimal", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "f", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "_math", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "f", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "_math", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "f", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "Decimal", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "repr", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "f", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "_math", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "f", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "abs", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "f", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "d", 
+      "scope": "from_float_26.bit_length"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "len", 
+      "scope": "from_float_26.bit_length"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "bin", 
+      "scope": "from_float_26.bit_length"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "abs", 
+      "scope": "from_float_26.bit_length"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "d", 
+      "scope": "from_float_26.bit_length"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "bit_length", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "d", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "_dec_from_triple", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "sign", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "str", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "n", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "k", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "k", 
+      "scope": "from_float_26"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "result", 
+      "scope": "from_float_26"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "division"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "newround", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PYPY"
+        }, 
+        {
+          "alias": "", 
+          "name": "PY26"
+        }, 
+        {
+          "alias": "", 
+          "name": "bind_method"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "newround", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Decimal"
+        }, 
+        {
+          "alias": "", 
+          "name": "ROUND_HALF_EVEN"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "newround", 
+      "target_name": "decimal"
+    }, 
+    {
+      "alias": "_math", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 34, 
+      "relation_type": "IMPORTS", 
+      "source_name": "newround", 
+      "target_name": "math"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_dec_from_triple"
+        }
+      ], 
+      "line_number": 35, 
+      "relation_type": "IMPORTS", 
+      "source_name": "newround", 
+      "target_name": "decimal"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b9f7729baf41059d6f3cff293726995f1c756850", 
+  "size_bytes": 1645, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/future/builtins/newround.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "number", 
+        "ndigits"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "newround", 
+      "qualified_name": "newround", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround.return_int|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "return_int", 
+      "qualified_name": "newround.return_int", 
+      "value_expression": "Name(id='False', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround.return_int|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "return_int", 
+      "qualified_name": "newround.return_int", 
+      "value_expression": "Name(id='True', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround.ndigits|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "ndigits", 
+      "qualified_name": "newround.ndigits", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround.exponent|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "exponent", 
+      "qualified_name": "newround.exponent", 
+      "value_expression": "BinOp(left=Call(func=Name(id='Decimal', ctx=Load()), args=[Str(s='10')], keywords=[], starargs=None, kwargs=None), op=Pow(), right=UnaryOp(op=USub(), operand=Name(id='ndigits', ctx=Load())))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround.number|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "number", 
+      "qualified_name": "newround.number", 
+      "value_expression": "Call(func=Name(id='float', ctx=Load()), args=[Name(id='number', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround.d|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "d", 
+      "qualified_name": "newround.d", 
+      "value_expression": "Name(id='number', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround.d|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "d", 
+      "qualified_name": "newround.d", 
+      "value_expression": "Call(func=Attribute(value=Name(id='Decimal', ctx=Load()), attr='from_float', ctx=Load()), args=[Name(id='number', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround.d|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "d", 
+      "qualified_name": "newround.d", 
+      "value_expression": "Call(func=Name(id='from_float_26', ctx=Load()), args=[Name(id='number', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround.result|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "result", 
+      "qualified_name": "newround.result", 
+      "value_expression": "BinOp(left=Call(func=Name(id='newround', ctx=Load()), args=[BinOp(left=Name(id='d', ctx=Load()), op=Div(), right=Name(id='exponent', ctx=Load()))], keywords=[], starargs=None, kwargs=None), op=Mult(), right=Name(id='exponent', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "newround.result|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "result", 
+      "qualified_name": "newround.result", 
+      "value_expression": "Call(func=Attribute(value=Name(id='d', ctx=Load()), attr='quantize', ctx=Load()), args=[Name(id='exponent', ctx=Load())], keywords=[keyword(arg='rounding', value=Name(id='ROUND_HALF_EVEN', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "f"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "from_float_26|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "from_float_26", 
+      "qualified_name": "from_float_26", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "from_float_26.sign|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "sign", 
+      "qualified_name": "from_float_26.sign", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "from_float_26.sign|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "sign", 
+      "qualified_name": "from_float_26.sign", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "d"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "from_float_26.bit_length|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 46, 
+      "name": "bit_length", 
+      "qualified_name": "from_float_26.bit_length", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "from_float_26.k|assignment", 
+      "kind": "assignment", 
+      "line": 52, 
+      "name": "k", 
+      "qualified_name": "from_float_26.k", 
+      "value_expression": "BinOp(left=Call(func=Name(id='bit_length', ctx=Load()), args=[Name(id='d', ctx=Load())], keywords=[], starargs=None, kwargs=None), op=Sub(), right=Num(n=1))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "from_float_26.result|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "result", 
+      "qualified_name": "from_float_26.result", 
+      "value_expression": "Call(func=Name(id='_dec_from_triple', ctx=Load()), args=[Name(id='sign', ctx=Load()), Call(func=Name(id='str', ctx=Load()), args=[BinOp(left=Name(id='n', ctx=Load()), op=Mult(), right=BinOp(left=Num(n=5), op=Pow(), right=Name(id='k', ctx=Load())))], keywords=[], starargs=None, kwargs=None), UnaryOp(op=USub(), operand=Name(id='k', ctx=Load()))], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 57, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[Str(s='newround')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

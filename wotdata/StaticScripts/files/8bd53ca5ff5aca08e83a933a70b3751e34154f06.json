@@ -1,0 +1,289 @@
+{
+  "analyzed_source_sha1": "a50d77ce02c4b4a71c045440fb4cd5f5cc15ccdf", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "listener"
+    }, 
+    {
+      "attribute": "subscribeTo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().subscribeTo", 
+      "line_number": 12, 
+      "scope": "ContainersListener.subscribeTo"
+    }, 
+    {
+      "attribute": "lateSubscribe", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "events.lateSubscribe", 
+      "line_number": 16, 
+      "scope": "ContainersListener.lateSubscribeTo"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ContainersListener.subscribeTo", 
+      "target_name": "super().subscribeTo"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ContainersListener.subscribeTo", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ContainersListener.lateSubscribeTo", 
+      "target_name": "events.lateSubscribe"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "listener", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "ContainersListener.lateSubscribeTo", 
+      "test": "Compare(left=Name(id='events', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "ContainersListener.lateSubscribeTo", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "listener", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "super", 
+      "scope": "ContainersListener.subscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "ContainersListener", 
+      "scope": "ContainersListener.subscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "ContainersListener.subscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "events", 
+      "scope": "ContainersListener.subscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "raiseException", 
+      "scope": "ContainersListener.subscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "events", 
+      "scope": "ContainersListener.lateSubscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "ContainersListener.lateSubscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "events", 
+      "scope": "ContainersListener.lateSubscribeTo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "ContainersListener.lateSubscribeTo"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "listener", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "listener", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EventsHandler"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "listener", 
+      "target_name": "events_handler"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IClientEventsContainerListener"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "listener", 
+      "target_name": "events_containers.common.containers.interfaces"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IClientEventsContainer"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "listener", 
+      "target_name": "events_containers.common.containers.interfaces"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "listener.ContainersListener", 
+      "target_name": "EventsHandler"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "listener.ContainersListener", 
+      "target_name": "IClientEventsContainerListener"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a50d77ce02c4b4a71c045440fb4cd5f5cc15ccdf", 
+  "size_bytes": 730, 
+  "source_path": "scripts/client/events_containers/common/containers/listener.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='EventsHandler', ctx=Load())", 
+        "Name(id='IClientEventsContainerListener', ctx=Load())"
+      ], 
+      "bases": [
+        "EventsHandler", 
+        "IClientEventsContainerListener"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContainersListener|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "ContainersListener", 
+      "qualified_name": "ContainersListener", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "events", 
+        "raiseException"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContainersListener.subscribeTo|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "subscribeTo", 
+      "qualified_name": "ContainersListener.subscribeTo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "events"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContainersListener.lateSubscribeTo|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "lateSubscribeTo", 
+      "qualified_name": "ContainersListener.lateSubscribeTo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

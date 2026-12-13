@@ -1,0 +1,361 @@
+{
+  "analyzed_source_sha1": "86e8a075c1fe48442c30e1cde144c4d12a651a56", 
+  "attribute_accesses": [
+    {
+      "attribute": "__members__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SupportedWTRRange.__members__", 
+      "line_number": 19, 
+      "scope": "SupportedWTRRange.allRanges"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SupportedWTRRange.allRanges", 
+      "target_name": "listvalues"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "SupportedWTRRange.allRanges", 
+      "value_expression": "Call(func=Name(id='listvalues', ctx=Load()), args=[Attribute(value=Name(id='SupportedWTRRange', ctx=Load()), attr='__members__', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "constants", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "listvalues", 
+      "scope": "SupportedWTRRange.allRanges"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "SupportedWTRRange", 
+      "scope": "SupportedWTRRange.allRanges"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "listvalues"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "constants", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "constants.SupportedWotldaLoadoutType", 
+      "target_name": "enum.Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "constants.SupportedWTRRange", 
+      "target_name": "enum.Enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 49, 
+      "relation_type": "INHERITS", 
+      "source_name": "constants.OptDeviceAssistType", 
+      "target_name": "enum.Enum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "86e8a075c1fe48442c30e1cde144c4d12a651a56", 
+  "size_bytes": 1455, 
+  "source_path": "scripts/client/gui/game_control/wotlda/constants.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "enum.Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SupportedWotldaLoadoutType|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "SupportedWotldaLoadoutType", 
+      "qualified_name": "SupportedWotldaLoadoutType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SupportedWotldaLoadoutType.EASY_TANK_EQUIP|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "EASY_TANK_EQUIP", 
+      "qualified_name": "SupportedWotldaLoadoutType.EASY_TANK_EQUIP", 
+      "value_expression": "Str(s='easy_tank_equip')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SupportedWotldaLoadoutType.RANDOM|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "RANDOM", 
+      "qualified_name": "SupportedWotldaLoadoutType.RANDOM", 
+      "value_expression": "Str(s='random')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SupportedWotldaLoadoutType.ONSLAUGHT|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "ONSLAUGHT", 
+      "qualified_name": "SupportedWotldaLoadoutType.ONSLAUGHT", 
+      "value_expression": "Str(s='comp7')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SupportedWotldaLoadoutType.CREW|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "CREW", 
+      "qualified_name": "SupportedWotldaLoadoutType.CREW", 
+      "value_expression": "Str(s='crew')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "enum.Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SupportedWTRRange|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "SupportedWTRRange", 
+      "qualified_name": "SupportedWTRRange", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SupportedWTRRange.GOLD|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "GOLD", 
+      "qualified_name": "SupportedWTRRange.GOLD", 
+      "value_expression": "Str(s='gold')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SupportedWTRRange.LEGEND|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "LEGEND", 
+      "qualified_name": "SupportedWTRRange.LEGEND", 
+      "value_expression": "Str(s='legend')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SupportedWTRRange.allRanges|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "allRanges", 
+      "qualified_name": "SupportedWTRRange.allRanges", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EQUIPMENT_ARCHETYPE_1|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "EQUIPMENT_ARCHETYPE_1", 
+      "qualified_name": "EQUIPMENT_ARCHETYPE_1", 
+      "value_expression": "Str(s='equipment_archetype_id_1')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EQUIPMENT_ARCHETYPE_2|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "EQUIPMENT_ARCHETYPE_2", 
+      "qualified_name": "EQUIPMENT_ARCHETYPE_2", 
+      "value_expression": "Str(s='equipment_archetype_id_2')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EQUIPMENT_ARCHETYPE_3|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "EQUIPMENT_ARCHETYPE_3", 
+      "qualified_name": "EQUIPMENT_ARCHETYPE_3", 
+      "value_expression": "Str(s='equipment_archetype_id_3')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LOADOUT_USAGE_PERCENTAGE|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "LOADOUT_USAGE_PERCENTAGE", 
+      "qualified_name": "LOADOUT_USAGE_PERCENTAGE", 
+      "value_expression": "Str(s='usage_percentage')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LAST_UPDATE_TIMESTAMP|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "LAST_UPDATE_TIMESTAMP", 
+      "qualified_name": "LAST_UPDATE_TIMESTAMP", 
+      "value_expression": "Str(s='updated_at')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ExpectedArchetypes|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "ExpectedArchetypes", 
+      "qualified_name": "ExpectedArchetypes", 
+      "value_expression": "Set(elts=[Str(s='improvedConfiguration'), Str(s='improvedVentilation'), Str(s='tankRammer'), Str(s='coatedOptics'), Str(s='aimingStabilizer'), Str(s='enhancedAimDrives'), Str(s='antifragmentationLining'), Str(s='stereoscope'), Str(s='camouflageNet'), Str(s='grousers'), Str(s='additionalInvisibilityDevice'), Str(s='extraHealthReserve'), Str(s='improvedRadioCommunication'), Str(s='improvedRotationMechanism'), Str(s='turbocharger'), Str(s='commandersView'), Str(s='improvedSights'), Str(s='modernizedAimDrivesAimingStabilizer'), Str(s='modernizedTurbochargerRotationMechanism'), Str(s='modernizedExtraHealthReserveAntifragmentationLining'), Str(s='modernizedImprovedSightsEnhancedAimDrives')])", 
+      "value_node_type": "Set", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='enum', ctx=Load()), attr='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "enum.Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OptDeviceAssistType|class", 
+      "kind": "class", 
+      "line": 49, 
+      "name": "OptDeviceAssistType", 
+      "qualified_name": "OptDeviceAssistType", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OptDeviceAssistType.NODATA|assignment", 
+      "kind": "assignment", 
+      "line": 50, 
+      "name": "NODATA", 
+      "qualified_name": "OptDeviceAssistType.NODATA", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OptDeviceAssistType.NORMAL|assignment", 
+      "kind": "assignment", 
+      "line": 51, 
+      "name": "NORMAL", 
+      "qualified_name": "OptDeviceAssistType.NORMAL", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OptDeviceAssistType.LINKED|assignment", 
+      "kind": "assignment", 
+      "line": 52, 
+      "name": "LINKED", 
+      "qualified_name": "OptDeviceAssistType.LINKED", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "OptDeviceAssistType.COMBINED|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "COMBINED", 
+      "qualified_name": "OptDeviceAssistType.COMBINED", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

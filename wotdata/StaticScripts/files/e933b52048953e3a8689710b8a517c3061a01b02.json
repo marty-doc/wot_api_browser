@@ -1,0 +1,513 @@
+{
+  "analyzed_source_sha1": "0d0d7e45d2854738eef814d6cc9ac70d2b272a20", 
+  "attribute_accesses": [
+    {
+      "attribute": "decode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "value.decode", 
+      "line_number": 10, 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "attribute": "target", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.target", 
+      "line_number": 17, 
+      "scope": "UnicodeFileAdapter.__init__"
+    }, 
+    {
+      "attribute": "write", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.target.write", 
+      "line_number": 20, 
+      "scope": "UnicodeFileAdapter.write"
+    }, 
+    {
+      "attribute": "target", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.target", 
+      "line_number": 20, 
+      "scope": "UnicodeFileAdapter.write"
+    }, 
+    {
+      "attribute": "writelines", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.target.writelines", 
+      "line_number": 23, 
+      "scope": "UnicodeFileAdapter.writelines"
+    }, 
+    {
+      "attribute": "target", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.target", 
+      "line_number": 23, 
+      "scope": "UnicodeFileAdapter.writelines"
+    }, 
+    {
+      "attribute": "target", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.target", 
+      "line_number": 26, 
+      "scope": "UnicodeFileAdapter.__getattr__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_toUnicode", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_toUnicode", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "errors"
+      ], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_toUnicode", 
+      "target_name": "value.decode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_toUnicode", 
+      "target_name": "unicode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "UnicodeFileAdapter.write", 
+      "target_name": "self.target.write"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "UnicodeFileAdapter.write", 
+      "target_name": "_toUnicode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "UnicodeFileAdapter.writelines", 
+      "target_name": "self.target.writelines"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "UnicodeFileAdapter.writelines", 
+      "target_name": "_toUnicode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "UnicodeFileAdapter.__getattr__", 
+      "target_name": "getattr"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "_toUnicode", 
+      "test": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='value', ctx=Load()), Name(id='unicode', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "_toUnicode", 
+      "value_expression": "Name(id='value', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "_toUnicode", 
+      "test": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='value', ctx=Load()), Name(id='bytes', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "_toUnicode", 
+      "value_expression": "Call(func=Attribute(value=Name(id='value', ctx=Load()), attr='decode', ctx=Load()), args=[Str(s='utf-8')], keywords=[keyword(arg='errors', value=Name(id='errors', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "_toUnicode", 
+      "value_expression": "Call(func=Name(id='unicode', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "UnicodeFileAdapter.__init__", 
+      "target": "self.target", 
+      "value_expression": "Name(id='target', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "UnicodeFileAdapter.write", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='target', ctx=Load()), attr='write', ctx=Load()), args=[Call(func=Name(id='_toUnicode', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "UnicodeFileAdapter.writelines", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='target', ctx=Load()), attr='writelines', ctx=Load()), args=[GeneratorExp(elt=Call(func=Name(id='_toUnicode', ctx=Load()), args=[Name(id='line', ctx=Load())], keywords=[], starargs=None, kwargs=None), generators=[comprehension(target=Name(id='line', ctx=Store()), iter=Name(id='lines', ctx=Load()), ifs=[])])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "UnicodeFileAdapter.__getattr__", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='target', ctx=Load()), Name(id='name', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ioCompat", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "isinstance", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "value", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "unicode", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "value", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "isinstance", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "value", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "bytes", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "value", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "errors", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "unicode", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "value", 
+      "scope": "_toUnicode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "UnicodeFileAdapter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "target", 
+      "scope": "UnicodeFileAdapter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "UnicodeFileAdapter.write"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "_toUnicode", 
+      "scope": "UnicodeFileAdapter.write"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "data", 
+      "scope": "UnicodeFileAdapter.write"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "UnicodeFileAdapter.writelines"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "_toUnicode", 
+      "scope": "UnicodeFileAdapter.writelines"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "line", 
+      "scope": "UnicodeFileAdapter.writelines"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "lines", 
+      "scope": "UnicodeFileAdapter.writelines"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "getattr", 
+      "scope": "UnicodeFileAdapter.__getattr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "UnicodeFileAdapter.__getattr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "name", 
+      "scope": "UnicodeFileAdapter.__getattr__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ioCompat", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ioCompat", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "unicode"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ioCompat", 
+      "target_name": "past.builtins"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "ioCompat.UnicodeFileAdapter", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0d0d7e45d2854738eef814d6cc9ac70d2b272a20", 
+  "size_bytes": 748, 
+  "source_path": "scripts/common/py2to3/compat/ioCompat.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "value", 
+        "errors"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='replace')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_toUnicode|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "_toUnicode", 
+      "qualified_name": "_toUnicode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UnicodeFileAdapter|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "UnicodeFileAdapter", 
+      "qualified_name": "UnicodeFileAdapter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "target"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UnicodeFileAdapter.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "__init__", 
+      "qualified_name": "UnicodeFileAdapter.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UnicodeFileAdapter.write|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "write", 
+      "qualified_name": "UnicodeFileAdapter.write", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "lines"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UnicodeFileAdapter.writelines|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "writelines", 
+      "qualified_name": "UnicodeFileAdapter.writelines", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UnicodeFileAdapter.__getattr__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "__getattr__", 
+      "qualified_name": "UnicodeFileAdapter.__getattr__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

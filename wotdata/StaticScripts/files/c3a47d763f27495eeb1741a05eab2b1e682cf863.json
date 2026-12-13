@@ -1,0 +1,334 @@
+{
+  "analyzed_source_sha1": "aa3a26359f9b6494f280b52e59e23fc1f16cde9d", 
+  "attribute_accesses": [
+    {
+      "attribute": "entity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.entity", 
+      "line_number": 10, 
+      "scope": "BaseAccountExtensionComponent.account"
+    }, 
+    {
+      "attribute": "base", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.account.base", 
+      "line_number": 14, 
+      "scope": "BaseAccountExtensionComponent.base"
+    }, 
+    {
+      "attribute": "account", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.account", 
+      "line_number": 14, 
+      "scope": "BaseAccountExtensionComponent.base"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 18, 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "attribute": "__name__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.__name__", 
+      "line_number": 19, 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "attribute": "components", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "playerAccount.components", 
+      "line_number": 19, 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "attribute": "__name__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.__name__", 
+      "line_number": 20, 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseAccountExtensionComponent.instance", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseAccountExtensionComponent.instance", 
+      "target_name": "isPlayerAccount"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseAccountExtensionComponent.instance", 
+      "target_name": "getattr"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "BaseAccountExtensionComponent.account", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='entity', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "BaseAccountExtensionComponent.base", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='account', ctx=Load()), attr='base', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "BaseAccountExtensionComponent.instance", 
+      "test": "BoolOp(op=And(), values=[Call(func=Name(id='isPlayerAccount', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Compare(left=Attribute(value=Name(id='cls', ctx=Load()), attr='__name__', ctx=Load()), ops=[In()], comparators=[Attribute(value=Name(id='playerAccount', ctx=Load()), attr='components', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "BaseAccountExtensionComponent.instance", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='playerAccount', ctx=Load()), Attribute(value=Name(id='cls', ctx=Load()), attr='__name__', ctx=Load()), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "BaseAccountExtensionComponent.instance", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "BaseAccountExtensionComponent", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "BaseAccountExtensionComponent.account"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "BaseAccountExtensionComponent.base"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "BigWorld", 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "isPlayerAccount", 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "cls", 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "playerAccount", 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "getattr", 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "playerAccount", 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "cls", 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "None", 
+      "scope": "BaseAccountExtensionComponent.instance"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BaseAccountExtensionComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BaseAccountExtensionComponent", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "isPlayerAccount"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BaseAccountExtensionComponent", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "BaseAccountExtensionComponent.BaseAccountExtensionComponent", 
+      "target_name": "BigWorld.StaticScriptComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "aa3a26359f9b6494f280b52e59e23fc1f16cde9d", 
+  "size_bytes": 642, 
+  "source_path": "scripts/client/BaseAccountExtensionComponent.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='BigWorld', ctx=Load()), attr='StaticScriptComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "BigWorld.StaticScriptComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseAccountExtensionComponent|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "BaseAccountExtensionComponent", 
+      "qualified_name": "BaseAccountExtensionComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseAccountExtensionComponent.account|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "account", 
+      "qualified_name": "BaseAccountExtensionComponent.account", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseAccountExtensionComponent.base|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "base", 
+      "qualified_name": "BaseAccountExtensionComponent.base", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseAccountExtensionComponent.instance|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "instance", 
+      "qualified_name": "BaseAccountExtensionComponent.instance", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseAccountExtensionComponent.instance.playerAccount|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "playerAccount", 
+      "qualified_name": "BaseAccountExtensionComponent.instance.playerAccount", 
+      "value_expression": "Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='player', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

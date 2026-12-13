@@ -1,0 +1,128 @@
+{
+  "analyzed_source_sha1": "9bf4f66b903cdbd34c343c591c999abf4fc82d11", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "commondialog", 
+      "target_name": "ImportError"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "commondialog", 
+      "test": "Name(id='PY3', ctx=Load())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 7, 
+      "scope": "commondialog"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 9, 
+      "scope": "commondialog", 
+      "target": ""
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ImportError', ctx=Load()), args=[Str(s='The tkCommonDialog module is missing. Does your Py2 installation include tkinter?')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 10, 
+      "scope": "commondialog"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "commondialog", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "PY3", 
+      "scope": "commondialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "ImportError", 
+      "scope": "commondialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ImportError", 
+      "scope": "commondialog"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "commondialog", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PY3"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "commondialog", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "commondialog", 
+      "target_name": "tkinter.commondialog"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "commondialog", 
+      "target_name": "tkCommonDialog"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9bf4f66b903cdbd34c343c591c999abf4fc82d11", 
+  "size_bytes": 398, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/tkinter/commondialog.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": []
+}

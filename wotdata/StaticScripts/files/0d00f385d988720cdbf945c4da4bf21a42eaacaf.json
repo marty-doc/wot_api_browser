@@ -1,0 +1,716 @@
+{
+  "analyzed_source_sha1": "96f11444aeb5d130efae83070c527eca0e577093", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 7, 
+      "scope": "mechanic_models"
+    }, 
+    {
+      "attribute": "__lowZonePercent", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__lowZonePercent", 
+      "line_number": 15, 
+      "scope": "HeatingZonesGunComponentParams.__init__"
+    }, 
+    {
+      "attribute": "__mediumZonePercent", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__mediumZonePercent", 
+      "line_number": 16, 
+      "scope": "HeatingZonesGunComponentParams.__init__"
+    }, 
+    {
+      "attribute": "zones", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "params.zones", 
+      "line_number": 20, 
+      "scope": "HeatingZonesGunComponentParams.fromMechanicParams"
+    }, 
+    {
+      "attribute": "zones", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "params.zones", 
+      "line_number": 21, 
+      "scope": "HeatingZonesGunComponentParams.fromMechanicParams"
+    }, 
+    {
+      "attribute": "__lowZonePercent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__lowZonePercent", 
+      "line_number": 25, 
+      "scope": "HeatingZonesGunComponentParams.lowZonePercent"
+    }, 
+    {
+      "attribute": "__mediumZonePercent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__mediumZonePercent", 
+      "line_number": 29, 
+      "scope": "HeatingZonesGunComponentParams.mediumZonePercent"
+    }, 
+    {
+      "attribute": "__heatingZoneState", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__heatingZoneState", 
+      "line_number": 37, 
+      "scope": "HeatingZonesGunMechanicState.__init__"
+    }, 
+    {
+      "attribute": "__params", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__params", 
+      "line_number": 38, 
+      "scope": "HeatingZonesGunMechanicState.__init__"
+    }, 
+    {
+      "attribute": "__heatingZoneState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__heatingZoneState", 
+      "line_number": 46, 
+      "scope": "HeatingZonesGunMechanicState.isComfortZone"
+    }, 
+    {
+      "attribute": "IDLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "HEATING_ZONES_GUN_STATE.IDLE", 
+      "line_number": 46, 
+      "scope": "HeatingZonesGunMechanicState.isComfortZone"
+    }, 
+    {
+      "attribute": "LOW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "HEATING_ZONES_GUN_STATE.LOW", 
+      "line_number": 46, 
+      "scope": "HeatingZonesGunMechanicState.isComfortZone"
+    }, 
+    {
+      "attribute": "__heatingZoneState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__heatingZoneState", 
+      "line_number": 50, 
+      "scope": "HeatingZonesGunMechanicState.heatingZoneState"
+    }, 
+    {
+      "attribute": "heatingZoneState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.heatingZoneState", 
+      "line_number": 53, 
+      "scope": "HeatingZonesGunMechanicState.isTransition"
+    }, 
+    {
+      "attribute": "heatingZoneState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "other.heatingZoneState", 
+      "line_number": 53, 
+      "scope": "HeatingZonesGunMechanicState.isTransition"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "HeatingZonesGunComponentParams.fromMechanicParams", 
+      "target_name": "cls"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "HeatingZonesGunMechanicState.fromComponentStatus", 
+      "target_name": "cls"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "mechanic_models", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 15, 
+      "scope": "HeatingZonesGunComponentParams.__init__", 
+      "target": "self.__lowZonePercent", 
+      "value_expression": "Name(id='lowZonePercent', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "HeatingZonesGunComponentParams.__init__", 
+      "target": "self.__mediumZonePercent", 
+      "value_expression": "Name(id='mediumZonePercent', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "HeatingZonesGunComponentParams.fromMechanicParams", 
+      "value_expression": "Call(func=Name(id='cls', ctx=Load()), args=[], keywords=[], starargs=GeneratorExp(elt=BinOp(left=Name(id='borderValue', ctx=Load()), op=Div(), right=Name(id='maxBorderValue', ctx=Load())), generators=[comprehension(target=Tuple(elts=[Name(id='stateID', ctx=Store()), Name(id='borderValue', ctx=Store())], ctx=Store()), iter=Subscript(value=Attribute(value=Name(id='params', ctx=Load()), attr='zones', ctx=Load()), slice=Slice(lower=Num(n=1), upper=Num(n=-1), step=None), ctx=Load()), ifs=[])]), kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "HeatingZonesGunComponentParams.lowZonePercent", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__lowZonePercent', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "HeatingZonesGunComponentParams.mediumZonePercent", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__mediumZonePercent', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 37, 
+      "scope": "HeatingZonesGunMechanicState.__init__", 
+      "target": "self.__heatingZoneState", 
+      "value_expression": "Name(id='heatingZoneState', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 38, 
+      "scope": "HeatingZonesGunMechanicState.__init__", 
+      "target": "self.__params", 
+      "value_expression": "Name(id='params', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 42, 
+      "scope": "HeatingZonesGunMechanicState.fromComponentStatus", 
+      "value_expression": "Call(func=Name(id='cls', ctx=Load()), args=[Name(id='heatingZoneState', ctx=Load()), Name(id='params', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 46, 
+      "scope": "HeatingZonesGunMechanicState.isComfortZone", 
+      "value_expression": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='__heatingZoneState', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Attribute(value=Name(id='HEATING_ZONES_GUN_STATE', ctx=Load()), attr='IDLE', ctx=Load()), Attribute(value=Name(id='HEATING_ZONES_GUN_STATE', ctx=Load()), attr='LOW', ctx=Load())], ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 50, 
+      "scope": "HeatingZonesGunMechanicState.heatingZoneState", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__heatingZoneState', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 53, 
+      "scope": "HeatingZonesGunMechanicState.isTransition", 
+      "value_expression": "Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='heatingZoneState', ctx=Load()), ops=[NotEq()], comparators=[Attribute(value=Name(id='other', ctx=Load()), attr='heatingZoneState', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "mechanic_models", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "typing", 
+      "scope": "mechanic_models"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "HeatingZonesGunComponentParams.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "lowZonePercent", 
+      "scope": "HeatingZonesGunComponentParams.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "HeatingZonesGunComponentParams.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "mediumZonePercent", 
+      "scope": "HeatingZonesGunComponentParams.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "params", 
+      "scope": "HeatingZonesGunComponentParams.fromMechanicParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "cls", 
+      "scope": "HeatingZonesGunComponentParams.fromMechanicParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "borderValue", 
+      "scope": "HeatingZonesGunComponentParams.fromMechanicParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "maxBorderValue", 
+      "scope": "HeatingZonesGunComponentParams.fromMechanicParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "params", 
+      "scope": "HeatingZonesGunComponentParams.fromMechanicParams"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "HeatingZonesGunComponentParams.lowZonePercent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "HeatingZonesGunComponentParams.mediumZonePercent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "self", 
+      "scope": "HeatingZonesGunMechanicState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "heatingZoneState", 
+      "scope": "HeatingZonesGunMechanicState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "self", 
+      "scope": "HeatingZonesGunMechanicState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "params", 
+      "scope": "HeatingZonesGunMechanicState.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "cls", 
+      "scope": "HeatingZonesGunMechanicState.fromComponentStatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "heatingZoneState", 
+      "scope": "HeatingZonesGunMechanicState.fromComponentStatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "params", 
+      "scope": "HeatingZonesGunMechanicState.fromComponentStatus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "self", 
+      "scope": "HeatingZonesGunMechanicState.isComfortZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "HEATING_ZONES_GUN_STATE", 
+      "scope": "HeatingZonesGunMechanicState.isComfortZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "HEATING_ZONES_GUN_STATE", 
+      "scope": "HeatingZonesGunMechanicState.isComfortZone"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "self", 
+      "scope": "HeatingZonesGunMechanicState.heatingZoneState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "self", 
+      "scope": "HeatingZonesGunMechanicState.isTransition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "other", 
+      "scope": "HeatingZonesGunMechanicState.isTransition"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }, 
+        {
+          "alias": "", 
+          "name": "division"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_models", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_models", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HEATING_ZONES_GUN_STATE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_models", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ReprInjector"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_models", 
+      "target_name": "gui.shared.utils.decorators"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IHeatingZonesGunComponentParams"
+        }, 
+        {
+          "alias": "", 
+          "name": "IHeatingZonesGunMechanicState"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_models", 
+      "target_name": "vehicles.mechanics.gun_mechanics.temperature.heating_zones_gun.mechanic_interfaces"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HeatingZonesGunParams"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_models", 
+      "target_name": "items.components.shared_components"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_models.HeatingZonesGunComponentParams", 
+      "target_name": "IHeatingZonesGunComponentParams"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 32, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_models.HeatingZonesGunMechanicState", 
+      "target_name": "IHeatingZonesGunMechanicState"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "96f11444aeb5d130efae83070c527eca0e577093", 
+  "size_bytes": 1952, 
+  "source_path": "scripts/client/vehicles/mechanics/gun_mechanics/temperature/heating_zones_gun/mechanic_models.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IHeatingZonesGunComponentParams', ctx=Load())"
+      ], 
+      "bases": [
+        "IHeatingZonesGunComponentParams"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='ReprInjector', ctx=Load()), attr='simple', ctx=Load()), args=[Str(s='lowZonePercent'), Str(s='mediumZonePercent')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunComponentParams|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "HeatingZonesGunComponentParams", 
+      "qualified_name": "HeatingZonesGunComponentParams", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "lowZonePercent", 
+        "mediumZonePercent"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunComponentParams.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__init__", 
+      "qualified_name": "HeatingZonesGunComponentParams.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "params"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunComponentParams.fromMechanicParams|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "fromMechanicParams", 
+      "qualified_name": "HeatingZonesGunComponentParams.fromMechanicParams", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunComponentParams.fromMechanicParams.maxBorderValue|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "maxBorderValue", 
+      "qualified_name": "HeatingZonesGunComponentParams.fromMechanicParams.maxBorderValue", 
+      "value_expression": "Subscript(value=Subscript(value=Attribute(value=Name(id='params', ctx=Load()), attr='zones', ctx=Load()), slice=Index(value=Num(n=-1)), ctx=Load()), slice=Index(value=Num(n=1)), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunComponentParams.lowZonePercent|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "lowZonePercent", 
+      "qualified_name": "HeatingZonesGunComponentParams.lowZonePercent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunComponentParams.mediumZonePercent|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "mediumZonePercent", 
+      "qualified_name": "HeatingZonesGunComponentParams.mediumZonePercent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IHeatingZonesGunMechanicState', ctx=Load())"
+      ], 
+      "bases": [
+        "IHeatingZonesGunMechanicState"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='ReprInjector', ctx=Load()), attr='simple', ctx=Load()), args=[Str(s='heatingZoneState')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunMechanicState|class", 
+      "kind": "class", 
+      "line": 32, 
+      "name": "HeatingZonesGunMechanicState", 
+      "qualified_name": "HeatingZonesGunMechanicState", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "heatingZoneState", 
+        "params"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunMechanicState.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "__init__", 
+      "qualified_name": "HeatingZonesGunMechanicState.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "heatingZoneState", 
+        "params"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunMechanicState.fromComponentStatus|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "fromComponentStatus", 
+      "qualified_name": "HeatingZonesGunMechanicState.fromComponentStatus", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunMechanicState.isComfortZone|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 44, 
+      "name": "isComfortZone", 
+      "qualified_name": "HeatingZonesGunMechanicState.isComfortZone", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunMechanicState.heatingZoneState|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 48, 
+      "name": "heatingZoneState", 
+      "qualified_name": "HeatingZonesGunMechanicState.heatingZoneState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "other"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HeatingZonesGunMechanicState.isTransition|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 52, 
+      "name": "isTransition", 
+      "qualified_name": "HeatingZonesGunMechanicState.isTransition", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

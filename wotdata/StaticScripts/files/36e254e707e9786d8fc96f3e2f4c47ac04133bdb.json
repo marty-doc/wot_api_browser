@@ -1,0 +1,105 @@
+{
+  "analyzed_source_sha1": "d43782edd72f73a545d43c136dfe9c9a7adcfa82", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "settings", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ConstInjector"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings", 
+      "target_name": "constants_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UNIT_RESTRICTION"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "settings", 
+      "target_name": "gui.prb_control.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "settings.GRINCH_UNIT_RESTRICTION", 
+      "target_name": "UNIT_RESTRICTION"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "settings.GRINCH_UNIT_RESTRICTION", 
+      "target_name": "ConstInjector"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d43782edd72f73a545d43c136dfe9c9a7adcfa82", 
+  "size_bytes": 303, 
+  "source_path": "scripts/client/grinch/gui/prb_control/settings.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='UNIT_RESTRICTION', ctx=Load())", 
+        "Name(id='ConstInjector', ctx=Load())"
+      ], 
+      "bases": [
+        "UNIT_RESTRICTION", 
+        "ConstInjector"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GRINCH_UNIT_RESTRICTION|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "GRINCH_UNIT_RESTRICTION", 
+      "qualified_name": "GRINCH_UNIT_RESTRICTION", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GRINCH_UNIT_RESTRICTION.ROLE_FULL|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "ROLE_FULL", 
+      "qualified_name": "GRINCH_UNIT_RESTRICTION.ROLE_FULL", 
+      "value_expression": "Num(n=70)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

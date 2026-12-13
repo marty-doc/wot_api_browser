@@ -1,0 +1,421 @@
+{
+  "analyzed_source_sha1": "da7a489d041857933a7907f121e065e1b13aca42", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 4, 
+      "scope": "ui_logging"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "ui_logging", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 10, 
+      "scope": "IUILoggingCore.init"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 13, 
+      "scope": "IUILoggingCore.fini"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 16, 
+      "scope": "IUILoggingCore.isFeatureEnabled"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 19, 
+      "scope": "IUILoggingCore.log"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 22, 
+      "scope": "IUILoggingCore.logImmediately"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 25, 
+      "scope": "IUILoggingCore.ensureSession"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 28, 
+      "scope": "IUILoggingCore.start"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 31, 
+      "scope": "IUILoggingCore.send"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 37, 
+      "scope": "IUILoggingListener.fini"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ui_logging", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "typing", 
+      "scope": "ui_logging"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "NotImplementedError", 
+      "scope": "IUILoggingCore.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "NotImplementedError", 
+      "scope": "IUILoggingCore.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "NotImplementedError", 
+      "scope": "IUILoggingCore.isFeatureEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "NotImplementedError", 
+      "scope": "IUILoggingCore.log"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "NotImplementedError", 
+      "scope": "IUILoggingCore.logImmediately"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "NotImplementedError", 
+      "scope": "IUILoggingCore.ensureSession"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "NotImplementedError", 
+      "scope": "IUILoggingCore.start"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "NotImplementedError", 
+      "scope": "IUILoggingCore.send"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "NotImplementedError", 
+      "scope": "IUILoggingListener.fini"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ui_logging", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ui_logging", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FeatureType"
+        }, 
+        {
+          "alias": "", 
+          "name": "GroupType"
+        }, 
+        {
+          "alias": "", 
+          "name": "ActionType"
+        }, 
+        {
+          "alias": "", 
+          "name": "LogLevelType"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ui_logging", 
+      "target_name": "uilogging.types"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "ui_logging.IUILoggingCore", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 34, 
+      "relation_type": "INHERITS", 
+      "source_name": "ui_logging.IUILoggingListener", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "da7a489d041857933a7907f121e065e1b13aca42", 
+  "size_bytes": 968, 
+  "source_path": "scripts/client/skeletons/ui_logging.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingCore|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "IUILoggingCore", 
+      "qualified_name": "IUILoggingCore", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingCore.init|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "init", 
+      "qualified_name": "IUILoggingCore.init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingCore.fini|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "fini", 
+      "qualified_name": "IUILoggingCore.fini", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "feature"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingCore.isFeatureEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "isFeatureEnabled", 
+      "qualified_name": "IUILoggingCore.isFeatureEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "feature", 
+        "group", 
+        "action", 
+        "loglevel"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingCore.log|method", 
+      "kind": "method", 
+      "kwarg": "params", 
+      "line": 18, 
+      "name": "log", 
+      "qualified_name": "IUILoggingCore.log", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "feature", 
+        "group", 
+        "action", 
+        "loglevel"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingCore.logImmediately|method", 
+      "kind": "method", 
+      "kwarg": "params", 
+      "line": 21, 
+      "name": "logImmediately", 
+      "qualified_name": "IUILoggingCore.logImmediately", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingCore.ensureSession|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "ensureSession", 
+      "qualified_name": "IUILoggingCore.ensureSession", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ensureSession"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingCore.start|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "start", 
+      "qualified_name": "IUILoggingCore.start", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingCore.send|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "send", 
+      "qualified_name": "IUILoggingCore.send", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingListener|class", 
+      "kind": "class", 
+      "line": 34, 
+      "name": "IUILoggingListener", 
+      "qualified_name": "IUILoggingListener", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IUILoggingListener.fini|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "fini", 
+      "qualified_name": "IUILoggingListener.fini", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

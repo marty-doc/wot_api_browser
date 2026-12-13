@@ -1,0 +1,226 @@
+{
+  "analyzed_source_sha1": "6151781746464ef6e85d35d5ea4399fdd020e8c5", 
+  "attribute_accesses": [
+    {
+      "attribute": "TEXT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleLoadingTipSetting.OPTIONS.TEXT", 
+      "line_number": 9, 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "attribute": "OPTIONS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleLoadingTipSetting.OPTIONS", 
+      "line_number": 9, 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.update", 
+      "line_number": 10, 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.update", 
+      "line_number": 17, 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicRandomBattleLoading._getViewSettingByID", 
+      "target_name": "result.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicRandomBattleLoading._getViewSettingByID", 
+      "target_name": "result.update"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID", 
+      "test": "Compare(left=Name(id='settingID', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Attribute(value=Name(id='BattleLoadingTipSetting', ctx=Load()), attr='OPTIONS', ctx=Load()), attr='TEXT', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "battle_loading", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "settingID", 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "BattleLoadingTipSetting", 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "result", 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "True", 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "False", 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "result", 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "False", 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "True", 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "result", 
+      "scope": "EpicRandomBattleLoading._getViewSettingByID"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_loading", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleLoading"
+        }, 
+        {
+          "alias": "", 
+          "name": "BattleLoadingTipSetting"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_loading", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.battle_loading"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "battle_loading.EpicRandomBattleLoading", 
+      "target_name": "BattleLoading"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6151781746464ef6e85d35d5ea4399fdd020e8c5", 
+  "size_bytes": 964, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/epic_random/battle_loading.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BattleLoading', ctx=Load())"
+      ], 
+      "bases": [
+        "BattleLoading"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicRandomBattleLoading|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "EpicRandomBattleLoading", 
+      "qualified_name": "EpicRandomBattleLoading", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "settingID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicRandomBattleLoading._getViewSettingByID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "_getViewSettingByID", 
+      "qualified_name": "EpicRandomBattleLoading._getViewSettingByID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicRandomBattleLoading._getViewSettingByID.result|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "result", 
+      "qualified_name": "EpicRandomBattleLoading._getViewSettingByID.result", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

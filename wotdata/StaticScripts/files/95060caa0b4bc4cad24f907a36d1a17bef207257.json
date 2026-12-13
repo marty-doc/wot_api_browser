@@ -1,0 +1,332 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "4035935248bb4e6bcfc33ea4900a8fee5f1d2b44", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 10, 
+      "scope": "Comp7QuestsFlag"
+    }, 
+    {
+      "attribute": "_getQuests", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._getQuests", 
+      "line_number": 14, 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }, 
+    {
+      "attribute": "hasBonusType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "quest.hasBonusType", 
+      "line_number": 15, 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }, 
+    {
+      "attribute": "COMP7", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "constants.ARENA_BONUS_TYPE.COMP7", 
+      "line_number": 15, 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }, 
+    {
+      "attribute": "ARENA_BONUS_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "constants.ARENA_BONUS_TYPE", 
+      "line_number": 15, 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }
+  ], 
+  "bytecode_size_bytes": 1275, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7QuestsFlag", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7QuestsFlag._getQuests", 
+      "target_name": "super()._getQuests"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7QuestsFlag._getQuests", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7QuestsFlag._getQuests", 
+      "target_name": "quest.hasBonusType"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "Comp7QuestsFlag._getQuests", 
+      "value_expression": "ListComp(elt=Name(id='quest', ctx=Load()), generators=[comprehension(target=Name(id='quest', ctx=Store()), iter=Name(id='quests', ctx=Load()), ifs=[Call(func=Attribute(value=Name(id='quest', ctx=Load()), attr='hasBonusType', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='constants', ctx=Load()), attr='ARENA_BONUS_TYPE', ctx=Load()), attr='COMP7', ctx=Load())], keywords=[], starargs=None, kwargs=None)])])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_e3t5hx', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\95060caa0b4b_quest_flags.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 710, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1275, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:03:56 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:03:57 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "quest_flags", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dependency", 
+      "scope": "Comp7QuestsFlag"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "IComp7Controller", 
+      "scope": "Comp7QuestsFlag"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "super", 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "cls", 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "Comp7QuestsFlag", 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "vehicle", 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "quest", 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "quests", 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "quest", 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "constants", 
+      "scope": "Comp7QuestsFlag._getQuests"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "quest_flags", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "quest_flags", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleQuestsFlag"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "quest_flags", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.hangar.header_helpers.quest_flags"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "quest_flags", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IComp7Controller"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "quest_flags", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "quest_flags.Comp7QuestsFlag", 
+      "target_name": "BattleQuestsFlag"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "02f3249340c5f87526189c8d0138ca3f78bdd58d", 
+  "size_bytes": 710, 
+  "source_path": "scripts/client/comp7/gui/Scaleform/daapi/view/lobby/hangar/header_helpers/quest_flags.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BattleQuestsFlag', ctx=Load())"
+      ], 
+      "bases": [
+        "BattleQuestsFlag"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7QuestsFlag|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "Comp7QuestsFlag", 
+      "qualified_name": "Comp7QuestsFlag", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7QuestsFlag.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "__slots__", 
+      "qualified_name": "Comp7QuestsFlag.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7QuestsFlag.__comp7Controller|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__comp7Controller", 
+      "qualified_name": "Comp7QuestsFlag.__comp7Controller", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IComp7Controller', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "vehicle"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7QuestsFlag._getQuests|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_getQuests", 
+      "qualified_name": "Comp7QuestsFlag._getQuests", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7QuestsFlag._getQuests.quests|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "quests", 
+      "qualified_name": "Comp7QuestsFlag._getQuests.quests", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='cls', ctx=Load()), Name(id='Comp7QuestsFlag', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_getQuests', ctx=Load()), args=[Name(id='vehicle', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

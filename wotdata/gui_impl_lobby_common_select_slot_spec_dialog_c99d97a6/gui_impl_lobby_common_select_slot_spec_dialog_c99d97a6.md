@@ -1,0 +1,2664 @@
+# gui.impl.lobby.common.select_slot_spec_dialog runtime API
+
+- Module: gui.impl.lobby.common.select_slot_spec_dialog
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-12T22:55:18Z
+- Symbols: 186
+- Resources: 0
+
+## Runtime symbols
+
+### gui.impl.lobby.common.select_slot_spec_dialog
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 33, 
+  "attribute_names": [
+    "AsyncReturn", 
+    "BaseSubModelView", 
+    "BuyAndExchange", 
+    "BuyAndExchangeBottomContentType", 
+    "BuyAndExchangeStateEnum", 
+    "CACHE_SYNC_REASON", 
+    "GUI_ITEM_TYPE", 
+    "IItemsCache", 
+    "Money", 
+    "PriceModelBuilder", 
+    "R", 
+    "SelectSlotSpecDialog", 
+    "SelectSlotSpecDialogContentModel", 
+    "SelectSlotSpecDialogMainContent", 
+    "SelectSlotSpecDialogModel", 
+    "SelectSlotSpecDialogSlotModel", 
+    "SelectSlotSpecDialogSpecModel", 
+    "TContentModel", 
+    "ViewSettings", 
+    "Waiting", 
+    "dependency", 
+    "fillVehicleInfo", 
+    "showDialog", 
+    "showSingleDialogWithResultData", 
+    "typing", 
+    "wg_async", 
+    "wg_await"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.AsyncReturn
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 5, 
+  "attribute_names": [
+    "value"
+  ], 
+  "bases": [
+    "exceptions.StopIteration"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 18, 
+  "attribute_names": [
+    "_abc_cache", 
+    "_abc_negative_cache", 
+    "_abc_negative_cache_version", 
+    "_abc_registry", 
+    "_addListeners", 
+    "_isLoaded", 
+    "_removeListeners", 
+    "_viewModel", 
+    "finalize", 
+    "initialize", 
+    "isLoaded", 
+    "onLoading", 
+    "update"
+  ], 
+  "bases": [
+    "py2to3.patched_typing.Generic", 
+    "__builtin__.object"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView._addListeners
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView._removeListeners
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView.finalize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView.initialize
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView.isLoaded
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView.onLoading
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView.update
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 35, 
+  "attribute_names": [
+    "_BuyAndExchange__acceptShouldDisabled", 
+    "_BuyAndExchange__exchange", 
+    "_BuyAndExchange__getExchangePanelState", 
+    "_BuyAndExchange__price", 
+    "_BuyAndExchange__setLacksMoney", 
+    "_BuyAndExchange__stateMachine", 
+    "_abc_cache", 
+    "_abc_negative_cache", 
+    "_abc_negative_cache_version", 
+    "_abc_registry", 
+    "_buyAccept", 
+    "_buyNotRequiredAccept", 
+    "_createExchangeContent", 
+    "_exchangeComplete", 
+    "_exchangeContent", 
+    "_finalize", 
+    "_getCurrentDialogState", 
+    "_getStartStateByStats", 
+    "_initialize", 
+    "_needExchange", 
+    "_needItemsForExchange", 
+    "_onAcceptClicked", 
+    "_onInventoryResync", 
+    "_onLoading", 
+    "_skipNeedExchangeState", 
+    "_stateToContent", 
+    "_transitToExchange", 
+    "_updatePrice", 
+    "createToolTipContent", 
+    "stateChanged"
+  ], 
+  "bases": [
+    "gui.impl.lobby.dialogs.full_screen_dialog_view.FullScreenDialogView", 
+    "py2to3.patched_typing.Generic"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._BuyAndExchange__acceptShouldDisabled
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._BuyAndExchange__exchange
+
+- Kind: method
+- Signature: (*kargs, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._BuyAndExchange__getExchangePanelState
+
+- Kind: method
+- Signature: (self, stateID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._BuyAndExchange__setLacksMoney
+
+- Kind: method
+- Signature: (self, lacksMoney, currencyType)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._buyAccept
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._buyNotRequiredAccept
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._createExchangeContent
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._exchangeComplete
+
+- Kind: method
+- Signature: (self, result)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._finalize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._getCurrentDialogState
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._getStartStateByStats
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._initialize
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._needExchange
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._needItemsForExchange
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._onAcceptClicked
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._onInventoryResync
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._onLoading
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._skipNeedExchangeState
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._stateToContent
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._transitToExchange
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._updatePrice
+
+- Kind: method
+- Signature: (self, price)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange.createToolTipContent
+
+- Kind: method
+- Signature: (self, event, contentID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange.stateChanged
+
+- Kind: method
+- Signature: (self, stateID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchangeBottomContentType
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "DEAL_PANEL", 
+    "EXCHANGE_PANEL", 
+    "_initialize"
+  ], 
+  "bases": [
+    "frameworks.wulf.view.view_model.ViewModel"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchangeBottomContentType._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchangeBottomContentType"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchangeStateEnum
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 19, 
+  "attribute_names": [
+    "BUY_CONTENT", 
+    "BUY_NOT_REQUIRED", 
+    "CAN_NOT_BUY", 
+    "EXCHANGE_CONTENT", 
+    "EXCHANGE_IN_PROCESS", 
+    "EXCHANGE_NOT_REQUIRED", 
+    "GOLD_NOT_ENOUGH", 
+    "NEED_EXCHANGE", 
+    "_member_map_", 
+    "_member_names_", 
+    "_member_type_", 
+    "_value2member_map_"
+  ], 
+  "bases": [
+    "enum.Enum"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.CACHE_SYNC_REASON
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 10, 
+  "attribute_names": [
+    "CLIENT_UPDATE", 
+    "DOSSIER_RESYNC", 
+    "INVENTORY_RESYNC", 
+    "SHOP_RESYNC", 
+    "SHOW_GUI", 
+    "STATS_RESYNC"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.GUI_ITEM_TYPE
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 55, 
+  "attribute_names": [
+    "ACCOUNT_DOSSIER", 
+    "ACHIEVEMENT", 
+    "ARTEFACTS", 
+    "ATTACHMENT", 
+    "ATTACHMENT_TYPES", 
+    "BADGE", 
+    "BATTLE_ABILITY", 
+    "BATTLE_BOOSTER", 
+    "CAMOUFLAGE", 
+    "CHASSIS", 
+    "COMMON", 
+    "COMMON_C11NS", 
+    "COMMON_C11N_COMPATIBLE_WITH_3D_STYLES", 
+    "CREW_BOOKS", 
+    "CREW_SKINS", 
+    "CUSTOMIZATION", 
+    "CUSTOMIZATIONS", 
+    "CUSTOMIZATIONS_WITHOUT_STYLE", 
+    "DECAL", 
+    "DEMOUNT_KIT", 
+    "EMBLEM", 
+    "ENGINE", 
+    "EQUIPMENT", 
+    "FUEL_TANK", 
+    "GUI", 
+    "GUN", 
+    "INSCRIPTION", 
+    "INSIGNIA", 
+    "LOOT_BOX", 
+    "MENTORING_LICENSE", 
+    "MODIFICATION", 
+    "MODULE_MECHANIC", 
+    "OPTIONALDEVICE", 
+    "OUTFIT", 
+    "PAINT", 
+    "PERSONAL_NUMBER", 
+    "PROJECTION_DECAL", 
+    "RADIO", 
+    "RECERTIFICATION_FORM", 
+    "SEQUENCE", 
+    "SHELL", 
+    "SKILL", 
+    "STAT_TRACKER", 
+    "STYLE", 
+    "TANKMAN", 
+    "TANKMAN_DOSSIER", 
+    "TURRET", 
+    "VEHICLE", 
+    "VEHICLE_COMPONENTS", 
+    "VEHICLE_DOSSIER", 
+    "VEHICLE_MECHANIC", 
+    "VEHICLE_MODULES", 
+    "VEH_POST_PROGRESSION"
+  ], 
+  "bases": [
+    "shared_utils.CONST_CONTAINER"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 12, 
+  "attribute_names": [
+    "compatVehiclesCache", 
+    "fini", 
+    "init", 
+    "items", 
+    "onDisconnected", 
+    "onPMSyncCompleted", 
+    "onSyncCompleted", 
+    "onSyncStarted", 
+    "update", 
+    "waitForSync"
+  ], 
+  "bases": [
+    "skeletons.gui.shared.utils.requesters.IRequester"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.compatVehiclesCache
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.fini
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.init
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.items
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.onDisconnected
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.update
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.waitForSync
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 74, 
+  "attribute_names": [
+    "ALL", 
+    "UNDEFINED", 
+    "WEIGHT", 
+    "_Money__convert", 
+    "_Money__getCurrenciesIterator", 
+    "_copy", 
+    "_setValue", 
+    "_values", 
+    "apply", 
+    "bpcoin", 
+    "copy", 
+    "credits", 
+    "crystal", 
+    "currencies", 
+    "equipCoin", 
+    "eventCoin", 
+    "exchange", 
+    "exchange_rates_with_discount_provider", 
+    "extractMoneyDict", 
+    "get", 
+    "getCurrency", 
+    "getNegative", 
+    "getPositive", 
+    "getSetCurrencies", 
+    "getShortage", 
+    "getSignValue", 
+    "gold", 
+    "hasMoney", 
+    "isCompound", 
+    "isCurrencyDefined", 
+    "isDefined", 
+    "isSet", 
+    "items", 
+    "iterallitems", 
+    "iteritems", 
+    "makeFrom", 
+    "makeFromMoneyTuple", 
+    "makeMoney", 
+    "replace", 
+    "replaceAll", 
+    "toAbs", 
+    "toDict", 
+    "toDictsList", 
+    "toMoneyTuple", 
+    "toNonNegative", 
+    "toSignDict"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money._Money__convert
+
+- Kind: method
+- Signature: (self, function, other)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money._Money__getCurrenciesIterator
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money._copy
+
+- Kind: method
+- Signature: (cls, **values)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money._setValue
+
+- Kind: method
+- Signature: (cls, values, currency, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.apply
+
+- Kind: method
+- Signature: (self, formatter)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.bpcoin
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.copy
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.credits
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.crystal
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.currencies
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.equipCoin
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.eventCoin
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.exchange
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.extractMoneyDict
+
+- Kind: method
+- Signature: (cls, data)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.get
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.getCurrency
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.getNegative
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.getPositive
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.getSetCurrencies
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.getShortage
+
+- Kind: method
+- Signature: (self, price)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.getSignValue
+
+- Kind: method
+- Signature: (self, currency)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.gold
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.hasMoney
+
+- Kind: method
+- Signature: (cls, data)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.isCompound
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.isCurrencyDefined
+
+- Kind: method
+- Signature: (self, currency)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.isDefined
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.isSet
+
+- Kind: method
+- Signature: (self, currency)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.items
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.iterallitems
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.iteritems
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.makeFrom
+
+- Kind: method
+- Signature: (cls, currency, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.makeFromMoneyTuple
+
+- Kind: method
+- Signature: (cls, moneyTuple)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.makeMoney
+
+- Kind: method
+- Signature: (cls, data)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.replace
+
+- Kind: method
+- Signature: (self, currency, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.replaceAll
+
+- Kind: method
+- Signature: (self, values)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.toAbs
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.toDict
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.toDictsList
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.toMoneyTuple
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.toNonNegative
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Money.toSignDict
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Money"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 11, 
+  "attribute_names": [
+    "_createPriceItemModel", 
+    "_getCurrencyIterator", 
+    "clearPriceModel", 
+    "fillPriceItemModel", 
+    "fillPriceModel", 
+    "fillPriceModelByItemPrice", 
+    "getPriceModel"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder._createPriceItemModel
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder._getCurrencyIterator
+
+- Kind: method
+- Signature: (cls, price)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder.clearPriceModel
+
+- Kind: method
+- Signature: (cls, priceModel)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder.fillPriceItemModel
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder.fillPriceModel
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder.fillPriceModelByItemPrice
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder.getPriceModel
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 25, 
+  "attribute_names": [
+    "_SelectSlotSpecDialog__itemsCache", 
+    "_abc_cache", 
+    "_abc_negative_cache", 
+    "_abc_negative_cache_version", 
+    "_abc_registry", 
+    "_buyNotRequiredAccept", 
+    "_finalize", 
+    "_freeChange", 
+    "_getAdditionalData", 
+    "_initialize", 
+    "_mainContent", 
+    "_onAcceptClicked", 
+    "_onInventoryResync", 
+    "_onLoaded", 
+    "_onLoading", 
+    "_price", 
+    "_skipNeedExchangeState", 
+    "_slotIdx", 
+    "_stateToContent", 
+    "_vehicle"
+  ], 
+  "bases": [
+    "gui.impl.lobby.dialogs.buy_and_exchange.BuyAndExchange"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._buyNotRequiredAccept
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._finalize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._getAdditionalData
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._initialize
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._onAcceptClicked
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._onInventoryResync
+
+- Kind: method
+- Signature: (self, reason, diff)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._onLoaded
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._onLoading
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._skipNeedExchangeState
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._stateToContent
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 17, 
+  "attribute_names": [
+    "_initialize", 
+    "getAvailableSpecs", 
+    "getAvailableSpecsType", 
+    "getSelectedSpecIdx", 
+    "getSlots", 
+    "getSlotsType", 
+    "getTargetSlotIdx", 
+    "getVehicleInfoType", 
+    "setAvailableSpecs", 
+    "setSelectedSpecIdx", 
+    "setSlots", 
+    "setTargetSlotIdx", 
+    "vehicleInfo"
+  ], 
+  "bases": [
+    "frameworks.wulf.view.view_model.ViewModel"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getAvailableSpecs
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getAvailableSpecsType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getSelectedSpecIdx
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getSlots
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getSlotsType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getTargetSlotIdx
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getVehicleInfoType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.setAvailableSpecs
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.setSelectedSpecIdx
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.setSlots
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.setTargetSlotIdx
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.vehicleInfo
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 18, 
+  "attribute_names": [
+    "_SelectSlotSpecDialogMainContent__setSelectedSpecIdx", 
+    "_abc_cache", 
+    "_abc_negative_cache", 
+    "_abc_negative_cache_version", 
+    "_abc_registry", 
+    "_fillSpecsModel", 
+    "_slotIdx", 
+    "_startIdx", 
+    "_vehicle", 
+    "getSelectedSlot", 
+    "onLoading", 
+    "setAvailableSpecs", 
+    "setSlots"
+  ], 
+  "bases": [
+    "gui.impl.common.base_sub_model_view.BaseSubModelView"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent._SelectSlotSpecDialogMainContent__setSelectedSpecIdx
+
+- Kind: method
+- Signature: (self, model, slotData)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent._fillSpecsModel
+
+- Kind: method
+- Signature: (model, categories)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent.getSelectedSlot
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent.onLoading
+
+- Kind: method
+- Signature: (self, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent.setAvailableSpecs
+
+- Kind: method
+- Signature: (self, model, optDevices)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent.setSlots
+
+- Kind: method
+- Signature: (self, model, optDevices)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 10, 
+  "attribute_names": [
+    "BUY_NOT_REQUIRED_PANEL", 
+    "_initialize", 
+    "changePrice", 
+    "getChangePriceType", 
+    "getMainContentType", 
+    "mainContent"
+  ], 
+  "bases": [
+    "gui.impl.gen.view_models.views.lobby.common.dialog_with_exchange.DialogWithExchange"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel.changePrice
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel.getChangePriceType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel.getMainContentType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel.mainContent
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "_initialize", 
+    "getSpecialization", 
+    "setSpecialization"
+  ], 
+  "bases": [
+    "frameworks.wulf.view.view_model.ViewModel"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel.getSpecialization
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel.setSpecialization
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "_initialize", 
+    "getId", 
+    "setId"
+  ], 
+  "bases": [
+    "gui.impl.gen.view_models.views.lobby.common.select_slot_spec_dialog_slot_model.SelectSlotSpecDialogSlotModel"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel.getId
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel.setId
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 17, 
+  "attribute_names": [
+    "_initialize", 
+    "getAvailableSpecs", 
+    "getAvailableSpecsType", 
+    "getSelectedSpecIdx", 
+    "getSlots", 
+    "getSlotsType", 
+    "getTargetSlotIdx", 
+    "getVehicleInfoType", 
+    "setAvailableSpecs", 
+    "setSelectedSpecIdx", 
+    "setSlots", 
+    "setTargetSlotIdx", 
+    "vehicleInfo"
+  ], 
+  "bases": [
+    "frameworks.wulf.view.view_model.ViewModel"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getAvailableSpecs
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getAvailableSpecsType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getSelectedSpecIdx
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getSlots
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getSlotsType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getTargetSlotIdx
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getVehicleInfoType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.setAvailableSpecs
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.setSelectedSpecIdx
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.setSlots
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.setTargetSlotIdx
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.vehicleInfo
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.TContentModel"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 18, 
+  "attribute_names": [
+    "_ViewSettings__proxy", 
+    "_abc_cache", 
+    "_abc_negative_cache", 
+    "_abc_negative_cache_version", 
+    "_abc_registry", 
+    "args", 
+    "clear", 
+    "flags", 
+    "kwargs", 
+    "layoutID", 
+    "model", 
+    "proxy", 
+    "sharedLayoutID"
+  ], 
+  "bases": [
+    "py2to3.patched_typing.Generic"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.clear
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.flags
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": true, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.layoutID
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": true, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.model
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": true, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.proxy
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.sharedLayoutID
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": true, 
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 21, 
+  "attribute_names": [
+    "_Waiting__appLoader", 
+    "_Waiting__getWaiting", 
+    "cancelCallback", 
+    "close", 
+    "getSuspendedWaiting", 
+    "getWaiting", 
+    "getWaitingView", 
+    "hide", 
+    "isOpened", 
+    "isResumeLocked", 
+    "isSuspended", 
+    "isVisible", 
+    "resume", 
+    "rollback", 
+    "show", 
+    "snapshort", 
+    "suspend"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting._Waiting__getWaiting
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.cancelCallback
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.close
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.getSuspendedWaiting
+
+- Kind: method
+- Signature: (cls, msg)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.getWaiting
+
+- Kind: method
+- Signature: (cls, msg)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.getWaitingView
+
+- Kind: method
+- Signature: (cls, overlapsUI)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.hide
+
+- Kind: method
+- Signature: (cls, message)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.isOpened
+
+- Kind: method
+- Signature: (cls, msg)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.isResumeLocked
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.isSuspended
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.isVisible
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.resume
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.rollback
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.show
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.snapshort
+
+- Kind: method
+- Signature: (cls)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.Waiting.suspend
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.impl.lobby.common.select_slot_spec_dialog.Waiting"
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.fillVehicleInfo
+
+- Kind: function
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.showDialog
+
+- Kind: function
+- Signature: (*args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.showSingleDialogWithResultData
+
+- Kind: function
+- Signature: (*args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.wg_async
+
+- Kind: function
+- Signature: (func)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.impl.lobby.common.select_slot_spec_dialog.wg_await
+
+- Kind: function
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.impl.lobby.common.select_slot_spec_dialog.AsyncReturn — INHERITS → exceptions.StopIteration (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView._addListeners (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView._removeListeners (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView.finalize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView.initialize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView.isLoaded (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView.onLoading (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView.update (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.BaseSubModelView — INHERITS → py2to3.patched_typing.Generic (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchangeBottomContentType — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchangeBottomContentType._initialize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchangeBottomContentType — INHERITS → frameworks.wulf.view.view_model.ViewModel (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchangeStateEnum — INHERITS → enum.Enum (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._BuyAndExchange__acceptShouldDisabled (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._BuyAndExchange__exchange (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._BuyAndExchange__getExchangePanelState (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._BuyAndExchange__setLacksMoney (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._buyAccept (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._buyNotRequiredAccept (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._createExchangeContent (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._exchangeComplete (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._finalize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._getCurrentDialogState (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._getStartStateByStats (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._initialize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._needExchange (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._needItemsForExchange (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._onAcceptClicked (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._onInventoryResync (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._onLoading (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._skipNeedExchangeState (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._stateToContent (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._transitToExchange (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange._updatePrice (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange.createToolTipContent (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange.stateChanged (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — INHERITS → gui.impl.lobby.dialogs.full_screen_dialog_view.FullScreenDialogView (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.BuyAndExchange — INHERITS → py2to3.patched_typing.Generic (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.CACHE_SYNC_REASON — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.GUI_ITEM_TYPE — INHERITS → shared_utils.CONST_CONTAINER (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.fini (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.init (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.onDisconnected (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.update (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.compatVehiclesCache (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.items (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache.waitForSync (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.IItemsCache — INHERITS → skeletons.gui.shared.utils.requesters.IRequester (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money._Money__convert (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money._Money__getCurrenciesIterator (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money._copy (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money._setValue (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.apply (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.copy (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.exchange (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.extractMoneyDict (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.get (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.getCurrency (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.getNegative (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.getPositive (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.getSetCurrencies (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.getShortage (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.getSignValue (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.hasMoney (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.isCompound (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.isCurrencyDefined (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.isDefined (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.isSet (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.items (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.iterallitems (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.iteritems (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.makeFrom (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.makeFromMoneyTuple (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.makeMoney (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.replace (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.replaceAll (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.toAbs (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.toDict (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.toDictsList (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.toMoneyTuple (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.toNonNegative (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Money.toSignDict (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.Money.bpcoin (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.Money.credits (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.Money.crystal (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.Money.currencies (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.Money.equipCoin (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.Money.eventCoin (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.Money.gold (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.Money — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder._createPriceItemModel (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder._getCurrencyIterator (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder.clearPriceModel (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder.fillPriceItemModel (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder.fillPriceModel (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder.fillPriceModelByItemPrice (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder.getPriceModel (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.PriceModelBuilder — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel._initialize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getAvailableSpecs (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getAvailableSpecsType (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getSelectedSpecIdx (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getSlots (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getSlotsType (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getTargetSlotIdx (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.getVehicleInfoType (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.setAvailableSpecs (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.setSelectedSpecIdx (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.setSlots (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.setTargetSlotIdx (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel.vehicleInfo (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogContentModel — INHERITS → frameworks.wulf.view.view_model.ViewModel (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent._SelectSlotSpecDialogMainContent__setSelectedSpecIdx (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent._fillSpecsModel (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent.getSelectedSlot (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent.onLoading (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent.setAvailableSpecs (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent.setSlots (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogMainContent — INHERITS → gui.impl.common.base_sub_model_view.BaseSubModelView (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel._initialize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel.getChangePriceType (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel.getMainContentType (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel.changePrice (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel.mainContent (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogModel — INHERITS → gui.impl.gen.view_models.views.lobby.common.dialog_with_exchange.DialogWithExchange (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel._initialize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel.getSpecialization (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel.setSpecialization (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSlotModel — INHERITS → frameworks.wulf.view.view_model.ViewModel (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel._initialize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel.getId (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel.setId (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialogSpecModel — INHERITS → gui.impl.gen.view_models.views.lobby.common.select_slot_spec_dialog_slot_model.SelectSlotSpecDialogSlotModel (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._buyNotRequiredAccept (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._finalize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._getAdditionalData (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._initialize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._onAcceptClicked (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._onInventoryResync (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._onLoaded (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._onLoading (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._skipNeedExchangeState (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog._stateToContent (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.SelectSlotSpecDialog — INHERITS → gui.impl.lobby.dialogs.buy_and_exchange.BuyAndExchange (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel._initialize (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getAvailableSpecs (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getAvailableSpecsType (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getSelectedSpecIdx (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getSlots (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getSlotsType (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getTargetSlotIdx (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.getVehicleInfoType (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.setAvailableSpecs (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.setSelectedSpecIdx (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.setSlots (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.setTargetSlotIdx (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.TContentModel.vehicleInfo (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.TContentModel — INHERITS → frameworks.wulf.view.view_model.ViewModel (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.clear (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.flags (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.layoutID (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.model (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.proxy (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings — DECLARES_PROPERTY → gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings.sharedLayoutID (Runtime property descriptor)
+- gui.impl.lobby.common.select_slot_spec_dialog.ViewSettings — INHERITS → py2to3.patched_typing.Generic (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting._Waiting__getWaiting (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.cancelCallback (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.close (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.getSuspendedWaiting (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.getWaiting (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.getWaitingView (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.hide (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.isOpened (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.isResumeLocked (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.isSuspended (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.isVisible (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.resume (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.rollback (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.show (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.snapshort (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — DECLARES_METHOD → gui.impl.lobby.common.select_slot_spec_dialog.Waiting.suspend (Runtime class dictionary)
+- gui.impl.lobby.common.select_slot_spec_dialog.Waiting — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.impl.lobby.common.select_slot_spec_dialog — IMPORTS → helpers.dependency (Runtime module namespace reference)
+- gui.impl.lobby.common.select_slot_spec_dialog — IMPORTS → typing (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-12T22:55:18Z | runtime_introspection | Read-only REPL inventory: 186 symbols and 184 relationships.

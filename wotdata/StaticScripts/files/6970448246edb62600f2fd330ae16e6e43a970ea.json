@@ -1,0 +1,265 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "400110ea784f03998ae548abbea6a5e7ab8c259c", 
+  "attribute_accesses": [], 
+  "bytecode_size_bytes": 1441, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "Stage.vs_name", 
+      "value_expression": "Str(s='EquipmentStagesT')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "Stage.vs_enum", 
+      "value_expression": "Name(id='EQUIPMENT_STAGES', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "EquipmentErrorState.vs_name", 
+      "value_expression": "Str(s='EquipmentErrorStatesT')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "EquipmentErrorState.vs_enum", 
+      "value_expression": "Name(id='EQUIPMENT_ERROR_STATES', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_lhyigq', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\6970448246ed_ability_common.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 624, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1441, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:36:20 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:36:20 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "ability_common", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "EQUIPMENT_STAGES", 
+      "scope": "Stage.vs_enum"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "EQUIPMENT_ERROR_STATES", 
+      "scope": "EquipmentErrorState.vs_enum"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_common", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_common", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EQUIPMENT_STAGES"
+        }, 
+        {
+          "alias": "", 
+          "name": "EQUIPMENT_ERROR_STATES"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_common", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VScriptEnum"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_common", 
+      "target_name": "visual_script.type"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "ability_common.Stage", 
+      "target_name": "VScriptEnum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 18, 
+      "relation_type": "INHERITS", 
+      "source_name": "ability_common.EquipmentErrorState", 
+      "target_name": "VScriptEnum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "34ea7cf946b646c2ef901d5fb0c04a723f49eb6b", 
+  "size_bytes": 624, 
+  "source_path": "scripts/common/visual_script/ability_common.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VScriptEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "VScriptEnum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Stage|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "Stage", 
+      "qualified_name": "Stage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Stage.vs_name|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "vs_name", 
+      "qualified_name": "Stage.vs_name", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Stage.vs_enum|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "vs_enum", 
+      "qualified_name": "Stage.vs_enum", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='VScriptEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "VScriptEnum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EquipmentErrorState|class", 
+      "kind": "class", 
+      "line": 18, 
+      "name": "EquipmentErrorState", 
+      "qualified_name": "EquipmentErrorState", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EquipmentErrorState.vs_name|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "vs_name", 
+      "qualified_name": "EquipmentErrorState.vs_name", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EquipmentErrorState.vs_enum|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "vs_enum", 
+      "qualified_name": "EquipmentErrorState.vs_enum", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

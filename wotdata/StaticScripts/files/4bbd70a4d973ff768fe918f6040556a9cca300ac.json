@@ -1,0 +1,46 @@
+{
+  "attribute_accesses": [], 
+  "bytecode_version": "Python 2.7", 
+  "calls": [], 
+  "control_flow": [], 
+  "decompilation": {
+    "code": "DECOMPILATION_FAILED", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_q4omiz', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\4bbd70a4d973_multifile.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_failure_artifacts": [
+        "4bbd70a4d973_multifile.pyc_dis_failed"
+      ], 
+      "decompiler_failure_output": "=== 4bbd70a4d973_multifile.pyc_dis_failed ===\n# Embedded file name: scripts/common/Lib/multifile.py\r\nfrom warnings import warn\r\nwarn('the multifile module has been deprecated since Python 2.5', DeprecationWarning, stacklevel=2)\r\ndel warn\r\n__all__ = ['MultiFile', 'Error']\r\n\r\nclass Error(Exception):\r\n    pass\r\n\r\n\r\nclass MultiFile:\r\n    seekable = 0\r\n\r\n    def __init__(self, fp, seekable = 1):\r\n        self.fp = fp\r\n        self.stack = []\r\n        self.level = 0\r\n        self.last = 0\r\n        if seekable:\r\n            self.seekable = 1\r\n            self.start = self.fp.tell()\r\n            self.posstack = []\r\n\r\n    def tell(self):\r\n        if self.level > 0:\r\n            return self.lastpos\r\n        return self.fp.tell() - self.start\r\n\r\n    def seek(self, pos, whence = 0):\r\n        here = self.tell()\r\n        if whence:\r\n            if whence == 1:\r\n                pos = pos + here\r\n            elif whence == 2:\r\n                if self.level > 0:\r\n                    pos = pos + self.lastpos\r\n                else:\r\n                    raise Error, \"can't use whence=2 yet\"\r\n        if not 0 <= pos <= here or self.level > 0 and pos > self.lastpos:\r\n            raise Error, 'bad MultiFile.seek() call'\r\n        self.fp.seek(pos + self.start)\r\n        self.level = 0\r\n        self.last = 0\r\n\r\n    def readline(self):\r\n        if self.level > 0:\r\n            return ''\r\n        line = self.fp.readline()\r\n        if not line:\r\n            self.level = len(self.stack)\r\n            self.last = self.level > 0\r\n            if self.last:\r\n                raise Error, 'sudden EOF in MultiFile.readline()'\r\n            return ''\r\n        if self.is_data(line):\r\n            return line\r\n        marker = line.rstrip()\r\n        for i, sep in enumerate(reversed(self.stack)):\r\n            if marker == self.section_divider(sep):\r\n                self.last = 0\r\n                break\r\n            elif marker == self.end_marker(sep):\r\n                self.last = 1\r\n                break\r\n        else:\r\n            return line\r\n\r\n        if self.seekable:\r\n            self.lastpos = self.tell() - len(line)\r\n        self.level = i + 1\r\n        if self.level > 1:\r\n            raise Error, 'Missing endmarker in MultiFile.readline()'\r\n        return ''\r\n\r\n    def readlines--- This code section failed: ---\r\n\r\n0\tBUILD_LIST_0      None\r\n3\tSTORE_FAST        'list'\r\n\r\n6\tSETUP_LOOP        '48'\r\n\r\n9\tLOAD_FAST         'self'\r\n12\tLOAD_ATTR         'readline'\r\n15\tCALL_FUNCTION_0   None\r\n18\tSTORE_FAST        'line'\r\n\r\n21\tLOAD_FAST         'line'\r\n24\tPOP_JUMP_IF_TRUE  '31'\r\n27\tBREAK_LOOP        None\r\n28\tJUMP_FORWARD      '31'\r\n31_0\tCOME_FROM         '28'\r\n\r\n31\tLOAD_FAST         'list'\r\n34\tLOAD_ATTR         'append'\r\n37\tLOAD_FAST         'line'\r\n40\tCALL_FUNCTION_1   None\r\n43\tPOP_TOP           None\r\n44\tJUMP_BACK         '9'\r\n47\tPOP_BLOCK         None\r\n48_0\tCOME_FROM         '6'\r\n\r\n48\tLOAD_FAST         'list'\r\n51\tRETURN_VALUE      None\r\n-1\tRETURN_LAST       None\r\n\r\nSyntax error at or near `POP_BLOCK' token at offset 47\r\n\r\n    def read(self):\r\n        return ''.join(self.readlines())\r\n\r\n    def next(self):\r\n        while self.readline():\r\n            pass\r\n\r\n        if self.level > 1 or self.last:\r\n            return 0\r\n        self.level = 0\r\n        self.last = 0\r\n        if self.seekable:\r\n            self.start = self.fp.tell()\r\n        return 1\r\n\r\n    def push(self, sep):\r\n        if self.level > 0:\r\n            raise Error, 'bad MultiFile.push() call'\r\n        self.stack.append(sep)\r\n        if self.seekable:\r\n            self.posstack.append(self.start)\r\n            self.start = self.fp.tell()\r\n\r\n    def pop(self):\r\n        if self.stack == []:\r\n            raise Error, 'bad MultiFile.pop() call'\r\n        if self.level <= 1:\r\n            self.last = 0\r\n        else:\r\n            abslastpos = self.lastpos + self.start\r\n        self.level = max(0, self.level - 1)\r\n        self.stack.pop()\r\n        if self.seekable:\r\n            self.start = self.posstack.pop()\r\n            if self.level > 0:\r\n                self.lastpos = abslastpos - self.start\r\n\r\n    def is_data(self, line):\r\n        return line[:2] != '--'\r\n\r\n    def section_divider(self, str):\r\n        return '--' + str\r\n\r\n    def end_marker(self, str):\r\n        return '--' + str + '--'", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "exception_type": "RuntimeError", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 4382, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:30:06 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 0 files: 0 okay, 1 failed, 0 verify failed\r\r\n# decompiled 0 files: 0 okay, 1 failed, 0 verify failed\r\n# 2026.12.13 00:30:06 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": true, 
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Denis\\github\\wot_api_browser\\wot_api_browser\\include\\pyc_decompiler_worker.py\", line 233, in run_worker\n    ' _failed artifact(s)')\nRuntimeError: uncompyle2 reported a parser/decompilation failure; diagnostic captured from 1 _failed artifact(s)\n"
+    }, 
+    "input_path": "D:\\Denis\\github\\wot_api_browser\\wot_api_browser\\temp\\static_pyc\\4bbd70a4d973_multifile.pyc", 
+    "message": "uncompyle2 reported a parser/decompilation failure; diagnostic captured from 1 _failed artifact(s)", 
+    "status": "error"
+  }, 
+  "errors": [], 
+  "module_name": "multifile", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [], 
+  "relationships": [], 
+  "schema_version": 2, 
+  "sha1": "17f7afa3b23ced0b113fb6aa51ef64f49ad931d1", 
+  "size_bytes": 4382, 
+  "source_path": "scripts/common/Lib/multifile.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILATION_ERROR", 
+  "symbols": []
+}

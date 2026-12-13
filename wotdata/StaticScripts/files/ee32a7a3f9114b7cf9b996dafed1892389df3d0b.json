@@ -1,0 +1,288 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "27fc319a71aa64c9750697e2ff8fa0067433554f", 
+  "attribute_accesses": [
+    {
+      "attribute": "selectMode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ctrl.selectMode", 
+      "line_number": 10, 
+      "scope": "_switchGrinch"
+    }, 
+    {
+      "attribute": "MESSAGE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "NOTIFICATION_TYPE.MESSAGE", 
+      "line_number": 20, 
+      "scope": "GrinchSwitchPrbActionHandler.getNotType"
+    }
+  ], 
+  "bytecode_size_bytes": 1639, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_switchGrinch", 
+      "target_name": "ctrl.selectMode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchSwitchPrbActionHandler.doAction", 
+      "target_name": "_switchGrinch"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "GrinchSwitchPrbActionHandler.getNotType", 
+      "value_expression": "Attribute(value=Name(id='NOTIFICATION_TYPE', ctx=Load()), attr='MESSAGE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "GrinchSwitchPrbActionHandler.getActions", 
+      "value_expression": "Tuple(elts=[Str(s='grinchSwitchPrb')], ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc__6koid', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\ee32a7a3f911_action_handlers.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 786, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1639, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:21:55 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:21:55 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "action_handlers", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ctrl", 
+      "scope": "_switchGrinch"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "_switchGrinch", 
+      "scope": "GrinchSwitchPrbActionHandler.doAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "NOTIFICATION_TYPE", 
+      "scope": "GrinchSwitchPrbActionHandler.getNotType"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handlers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handlers", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NavigationDisabledActionHandler"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handlers", 
+      "target_name": "notification.actions_handlers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NOTIFICATION_TYPE"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handlers", 
+      "target_name": "notification.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IGrinchController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handlers", 
+      "target_name": "grinch.skeletons.battle_controller"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "action_handlers.GrinchSwitchPrbActionHandler", 
+      "target_name": "NavigationDisabledActionHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9698d0b04375d87f789138a3a07e7dd0b2f7259d", 
+  "size_bytes": 786, 
+  "source_path": "scripts/client/grinch/notifications/action_handlers.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "ctrl"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='ctrl', value=Name(id='IGrinchController', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_switchGrinch|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "_switchGrinch", 
+      "qualified_name": "_switchGrinch", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='NavigationDisabledActionHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "NavigationDisabledActionHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchSwitchPrbActionHandler|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "GrinchSwitchPrbActionHandler", 
+      "qualified_name": "GrinchSwitchPrbActionHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model", 
+        "entityID", 
+        "action"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchSwitchPrbActionHandler.doAction|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "doAction", 
+      "qualified_name": "GrinchSwitchPrbActionHandler.doAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchSwitchPrbActionHandler.getNotType|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getNotType", 
+      "qualified_name": "GrinchSwitchPrbActionHandler.getNotType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchSwitchPrbActionHandler.getActions|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "getActions", 
+      "qualified_name": "GrinchSwitchPrbActionHandler.getActions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

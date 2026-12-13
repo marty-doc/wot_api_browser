@@ -1,0 +1,168 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "3ff6fc85816c5bc9ab19909d13aef68216b55526", 
+  "attribute_accesses": [], 
+  "bytecode_size_bytes": 947, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "grinchCreateDamageIndicator", 
+      "target_name": "GrinchDamageIndicator"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "grinchCreateDamageIndicator", 
+      "value_expression": "Call(func=Name(id='GrinchDamageIndicator', ctx=Load()), args=[Name(id='HIT_INDICATOR_MAX_ON_SCREEN', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_fezjpz', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\297326f6f642_indicators.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 519, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 947, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:21:18 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:21:18 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "indicators", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "GrinchDamageIndicator", 
+      "scope": "grinchCreateDamageIndicator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "HIT_INDICATOR_MAX_ON_SCREEN", 
+      "scope": "grinchCreateDamageIndicator"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "indicators", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HIT_INDICATOR_MAX_ON_SCREEN"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "indicators", 
+      "target_name": "gui.battle_control.battle_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_DamageIndicator"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "indicators", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.indicators"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "indicators.GrinchDamageIndicator", 
+      "target_name": "_DamageIndicator"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0fc607b2e0f53d1ade8d9577bafebbf566f79441", 
+  "size_bytes": 519, 
+  "source_path": "scripts/client/grinch/gui/Scaleform/daapi/view/battle/indicators.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='_DamageIndicator', ctx=Load())"
+      ], 
+      "bases": [
+        "_DamageIndicator"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchDamageIndicator|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "GrinchDamageIndicator", 
+      "qualified_name": "GrinchDamageIndicator", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchDamageIndicator._DAMAGE_INDICATOR_SWF|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_DAMAGE_INDICATOR_SWF", 
+      "qualified_name": "GrinchDamageIndicator._DAMAGE_INDICATOR_SWF", 
+      "value_expression": "Str(s='grinch|grinchBattleDamageIndicatorApp.swf')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "grinchCreateDamageIndicator|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "grinchCreateDamageIndicator", 
+      "qualified_name": "grinchCreateDamageIndicator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

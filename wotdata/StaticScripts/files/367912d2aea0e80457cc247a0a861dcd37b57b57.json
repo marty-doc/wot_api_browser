@@ -1,0 +1,177 @@
+{
+  "analyzed_source_sha1": "dcd00f359596f03c3fef9cb4510b1adaab43e989", 
+  "attribute_accesses": [
+    {
+      "attribute": "registerStates", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "hangar.registerStates", 
+      "line_number": 7, 
+      "scope": "registerStates"
+    }, 
+    {
+      "attribute": "registerStates", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "playlists.registerStates", 
+      "line_number": 8, 
+      "scope": "registerStates"
+    }, 
+    {
+      "attribute": "registerTransitions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "hangar.registerTransitions", 
+      "line_number": 12, 
+      "scope": "registerTransitions"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerStates", 
+      "target_name": "hangar.registerStates"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerStates", 
+      "target_name": "playlists.registerStates"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerTransitions", 
+      "target_name": "hangar.registerTransitions"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "states_registration", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "hangar", 
+      "scope": "registerStates"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "machine", 
+      "scope": "registerStates"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "playlists", 
+      "scope": "registerStates"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "machine", 
+      "scope": "registerStates"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "hangar", 
+      "scope": "registerTransitions"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "machine", 
+      "scope": "registerTransitions"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "states_registration", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "hangar", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "states_registration", 
+      "target_name": "gui.impl.lobby.hangar.states"
+    }, 
+    {
+      "alias": "playlists", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "states_registration", 
+      "target_name": "gui.impl.lobby.hangar.playlists_states"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "dcd00f359596f03c3fef9cb4510b1adaab43e989", 
+  "size_bytes": 415, 
+  "source_path": "scripts/client/gui/impl/lobby/hangar/states_registration.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "machine"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerStates|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "registerStates", 
+      "qualified_name": "registerStates", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "machine"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerTransitions|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "registerTransitions", 
+      "qualified_name": "registerTransitions", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

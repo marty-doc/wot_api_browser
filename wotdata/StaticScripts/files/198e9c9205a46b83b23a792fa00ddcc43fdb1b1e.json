@@ -1,0 +1,205 @@
+{
+  "analyzed_source_sha1": "9bff3a3e368705ddc7dd3fc49ae6c489698ace94", 
+  "attribute_accesses": [
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "name2codepoint.items", 
+      "line_number": 2489, 
+      "scope": "entities"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 2489, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "entities", 
+      "target_name": "name2codepoint.items"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 2491, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "entities", 
+      "target_name": "chr"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='name2codepoint', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 2489, 
+      "scope": "entities", 
+      "target": "Tuple(elts=[Name(id='name', ctx=Store()), Name(id='codepoint', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 2493, 
+      "scope": "entities", 
+      "targets": [
+        "Name(id='name', ctx=Del())"
+      ]
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 2494, 
+      "scope": "entities", 
+      "targets": [
+        "Name(id='codepoint', ctx=Del())"
+      ]
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "entities", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 2489, 
+      "name": "name2codepoint", 
+      "scope": "entities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 2490, 
+      "name": "codepoint2name", 
+      "scope": "entities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 2490, 
+      "name": "codepoint", 
+      "scope": "entities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 2490, 
+      "name": "name", 
+      "scope": "entities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 2491, 
+      "name": "entitydefs", 
+      "scope": "entities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 2491, 
+      "name": "name", 
+      "scope": "entities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 2491, 
+      "name": "chr", 
+      "scope": "entities"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 2491, 
+      "name": "codepoint", 
+      "scope": "entities"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }, 
+        {
+          "alias": "", 
+          "name": "division"
+        }, 
+        {
+          "alias": "", 
+          "name": "print_function"
+        }, 
+        {
+          "alias": "", 
+          "name": "unicode_literals"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entities", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "entities", 
+      "target_name": "future.builtins"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9bff3a3e368705ddc7dd3fc49ae6c489698ace94", 
+  "size_bytes": 61883, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/future/backports/html/entities.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "name2codepoint|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "name2codepoint", 
+      "qualified_name": "name2codepoint", 
+      "value_expression": "Dict(keys=[Str(s=u'AElig'), Str(s=u'Aacute'), Str(s=u'Acirc'), Str(s=u'Agrave'), Str(s=u'Alpha'), Str(s=u'Aring'), Str(s=u'Atilde'), Str(s=u'Auml'), Str(s=u'Beta'), Str(s=u'Ccedil'), Str(s=u'Chi'), Str(s=u'Dagger'), Str(s=u'Delta'), Str(s=u'ETH'), Str(s=u'Eacute'), Str(s=u'Ecirc'), Str(s=u'Egrave'), Str(s=u'Epsilon'), Str(s=u'Eta'), Str(s=u'Euml'), Str(s=u'Gamma'), Str(s=u'Iacute'), Str(s=u'Icirc'), Str(s=u'Igrave'), Str(s=u'Iota'), Str(s=u'Iuml'), Str(s=u'Kappa'), Str(s=u'Lambda'), Str(s=u'Mu'), Str(s=u'Ntilde'), Str(s=u'Nu'), Str(s=u'OElig'), Str(s=u'Oacute'), Str(s=u'Ocirc'), Str(s=u'Ograve'), Str(s=u'Omega'), Str(s=u'Omicron'), Str(s=u'Oslash'), Str(s=u'Otilde'), Str(s=u'Ouml'), Str(s=u'Phi'), Str(s=u'Pi'), Str(s=u'Prime'), Str(s=u'Psi'), Str(s=u'Rho'), Str(s=u'Scaron'), Str(s=u'Sigma'), Str(s=u'THORN'), Str(s=u'Tau'), Str(s=u'Theta'), Str(s=u'Uacute'), Str(s=u'Ucirc'), Str(s=u'Ugrave'), Str(s=u'Upsilon'), Str(s=u'Uuml'), Str(s=u'Xi'), Str(s=u'Yacute'), Str(s=u'Yuml'), Str(s=u'Zeta'), Str(s=u'aacute'), Str(s=u'acirc'), Str(s=u'acute'), Str(s=u'aelig'), Str(s=u'agrave'), Str(s=u'alefsym'), Str(s=u'alpha'), Str(s=u'amp'), Str(s=u'and'), Str(s=u'ang'), Str(s=u'aring'), Str(s=u'asymp'), Str(s=u'atilde'), Str(s=u'auml'), Str(s=u'bdquo'), Str(s=u'beta'), Str(s=u'brvbar'), Str(s=u'bull'), Str(s=u'cap'), Str(s=u'ccedil'), Str(s=u'cedil'), Str(s=u'cent'), Str(s=u'chi'), Str(s=u'circ'), Str(s=u'clubs'), Str(s=u'cong'), Str(s=u'copy'), Str(s=u'crarr'), Str(s=u'cup'), Str(s=u'curren'), Str(s=u'dArr'), Str(s=u'dagger'), Str(s=u'darr'), Str(s=u'deg'), Str(s=u'delta'), Str(s=u'diams')", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "html5|assignment", 
+      "kind": "assignment", 
+      "line": 256, 
+      "name": "html5", 
+      "qualified_name": "html5", 
+      "value_expression": "Dict(keys=[Str(s=u'Aacute'), Str(s=u'aacute'), Str(s=u'Aacute;'), Str(s=u'aacute;'), Str(s=u'Abreve;'), Str(s=u'abreve;'), Str(s=u'ac;'), Str(s=u'acd;'), Str(s=u'acE;'), Str(s=u'Acirc'), Str(s=u'acirc'), Str(s=u'Acirc;'), Str(s=u'acirc;'), Str(s=u'acute'), Str(s=u'acute;'), Str(s=u'Acy;'), Str(s=u'acy;'), Str(s=u'AElig'), Str(s=u'aelig'), Str(s=u'AElig;'), Str(s=u'aelig;'), Str(s=u'af;'), Str(s=u'Afr;'), Str(s=u'afr;'), Str(s=u'Agrave'), Str(s=u'agrave'), Str(s=u'Agrave;'), Str(s=u'agrave;'), Str(s=u'alefsym;'), Str(s=u'aleph;'), Str(s=u'Alpha;'), Str(s=u'alpha;'), Str(s=u'Amacr;'), Str(s=u'amacr;'), Str(s=u'amalg;'), Str(s=u'AMP'), Str(s=u'amp'), Str(s=u'AMP;'), Str(s=u'amp;'), Str(s=u'And;'), Str(s=u'and;'), Str(s=u'andand;'), Str(s=u'andd;'), Str(s=u'andslope;'), Str(s=u'andv;'), Str(s=u'ang;'), Str(s=u'ange;'), Str(s=u'angle;'), Str(s=u'angmsd;'), Str(s=u'angmsdaa;'), Str(s=u'angmsdab;'), Str(s=u'angmsdac;'), Str(s=u'angmsdad;'), Str(s=u'angmsdae;'), Str(s=u'angmsdaf;'), Str(s=u'angmsdag;'), Str(s=u'angmsdah;'), Str(s=u'angrt;'), Str(s=u'angrtvb;'), Str(s=u'angrtvbd;'), Str(s=u'angsph;'), Str(s=u'angst;'), Str(s=u'angzarr;'), Str(s=u'Aogon;'), Str(s=u'aogon;'), Str(s=u'Aopf;'), Str(s=u'aopf;'), Str(s=u'ap;'), Str(s=u'apacir;'), Str(s=u'apE;'), Str(s=u'ape;'), Str(s=u'apid;'), Str(s=u'apos;'), Str(s=u'ApplyFunction;'), Str(s=u'approx;'), Str(s=u'approxeq;'), Str(s=u'Aring'), Str(s=u'aring'), Str(s=u'Aring;'), Str(s=u'aring;'), Str(s=u'Ascr;'), Str(s=u'ascr;'), Str(s=u'Assign;'), Str(s=u'ast;'), Str(s=u'asymp;'), Str(s=u'asympeq;'), Str(s=u'Atilde'), Str(s=u'atilde'), Str", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "codepoint2name|assignment", 
+      "kind": "assignment", 
+      "line": 2487, 
+      "name": "codepoint2name", 
+      "qualified_name": "codepoint2name", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "entitydefs|assignment", 
+      "kind": "assignment", 
+      "line": 2488, 
+      "name": "entitydefs", 
+      "qualified_name": "entitydefs", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

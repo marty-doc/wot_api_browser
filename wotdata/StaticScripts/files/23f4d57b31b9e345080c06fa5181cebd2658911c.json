@@ -1,0 +1,113 @@
+{
+  "analyzed_source_sha1": "2f2222df9f28858691d2f45c9741386cb7cf1070", 
+  "attribute_accesses": [
+    {
+      "attribute": "UNKNOWN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SoundSystems.UNKNOWN", 
+      "line_number": 8, 
+      "scope": "NoSoundSystem.getID"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "NoSoundSystem.getID", 
+      "value_expression": "Attribute(value=Name(id='SoundSystems', ctx=Load()), attr='UNKNOWN', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "no_system", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "SoundSystems", 
+      "scope": "NoSoundSystem.getID"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SoundSystemAbstract"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "no_system", 
+      "target_name": "gui.sounds.abstract"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SoundSystems"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "no_system", 
+      "target_name": "gui.sounds.sound_constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "no_system.NoSoundSystem", 
+      "target_name": "SoundSystemAbstract"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2f2222df9f28858691d2f45c9741386cb7cf1070", 
+  "size_bytes": 286, 
+  "source_path": "scripts/client/gui/sounds/sound_systems/no_system.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SoundSystemAbstract', ctx=Load())"
+      ], 
+      "bases": [
+        "SoundSystemAbstract"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "NoSoundSystem|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "NoSoundSystem", 
+      "qualified_name": "NoSoundSystem", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "NoSoundSystem.getID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "getID", 
+      "qualified_name": "NoSoundSystem.getID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "analyzed_source_sha1": "16976e24eda34f70d69d92c4b7a79b189d2b36de", 
+  "attribute_accesses": [
+    {
+      "attribute": "split", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sizeStr.split", 
+      "line_number": 7, 
+      "scope": "parseSize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "parseSize", 
+      "target_name": "tuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "parseSize", 
+      "target_name": "map"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "parseSize", 
+      "target_name": "sizeStr.split"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "parseSize", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "parseSize", 
+      "target_name": "LOG_ERROR"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "parseSize", 
+      "test": "Name(id='sizeStr', ctx=Load())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 6, 
+      "scope": "parseSize"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "parseSize", 
+      "test": "Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='size', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[NotEq()], comparators=[Num(n=2)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "parseSize", 
+      "value_expression": ""
+    }, 
+    {
+      "exception_type": "Name(id='ValueError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 10, 
+      "scope": "parseSize", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "parseSize", 
+      "value_expression": "Name(id='size', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "wgnc_helpers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "sizeStr", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "tuple", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "map", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "int", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "sizeStr", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "len", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "size", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ValueError", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "LOG_ERROR", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "sizeStr", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "parseSize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "size", 
+      "scope": "parseSize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_ERROR"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "wgnc_helpers", 
+      "target_name": "debug_utils"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "16976e24eda34f70d69d92c4b7a79b189d2b36de", 
+  "size_bytes": 431, 
+  "source_path": "scripts/client/gui/wgnc/wgnc_helpers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "sizeStr"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "parseSize|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 4, 
+      "name": "parseSize", 
+      "qualified_name": "parseSize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "parseSize.size|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "size", 
+      "qualified_name": "parseSize.size", 
+      "value_expression": "Call(func=Name(id='tuple', ctx=Load()), args=[Call(func=Name(id='map', ctx=Load()), args=[Name(id='int', ctx=Load()), Call(func=Attribute(value=Name(id='sizeStr', ctx=Load()), attr='split', ctx=Load()), args=[Str(s='x')], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "parseSize.size|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "size", 
+      "qualified_name": "parseSize.size", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "parseSize.size|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "size", 
+      "qualified_name": "parseSize.size", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

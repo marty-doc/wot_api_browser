@@ -1,0 +1,471 @@
+{
+  "analyzed_source_sha1": "e244bed20c316e0e30edcc4a57e4ba9c43f4f934", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 13, 
+      "scope": "PveProgressCounter.__init__"
+    }, 
+    {
+      "attribute": "PROGRESS_COUNTER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WidgetType.PROGRESS_COUNTER", 
+      "line_number": 13, 
+      "scope": "PveProgressCounter.__init__"
+    }, 
+    {
+      "attribute": "state", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "serverSettings.state", 
+      "line_number": 16, 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "attribute": "HIDDEN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ProgressCounterState.HIDDEN", 
+      "line_number": 17, 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "attribute": "APPEARANCE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ProgressCounterState.APPEARANCE", 
+      "line_number": 19, 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "attribute": "REGULAR", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ProgressCounterState.REGULAR", 
+      "line_number": 19, 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "attribute": "REGULAR", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ProgressCounterState.REGULAR", 
+      "line_number": 20, 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "attribute": "isPlaying", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleReplay.isPlaying", 
+      "line_number": 25, 
+      "scope": "PveProgressCounter._onPrebattlePeriod"
+    }, 
+    {
+      "attribute": "as_setDataS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.as_setDataS", 
+      "line_number": 26, 
+      "scope": "PveProgressCounter._onPrebattlePeriod"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "widgetType", 
+        "stateMachineClass", 
+        "serverSettingsModel"
+      ], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PveProgressCounter.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PveProgressCounter.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PveProgressCounter._onPrebattlePeriod", 
+      "target_name": "BattleReplay.isPlaying"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "PveProgressCounter._onPrebattlePeriod", 
+      "target_name": "self.as_setDataS"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "PveProgressCounter._getStateToRestore", 
+      "test": "Compare(left=Name(id='serverState', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='ProgressCounterState', ctx=Load()), attr='HIDDEN', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "PveProgressCounter._getStateToRestore", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "PveProgressCounter._getStateToRestore", 
+      "test": "Compare(left=Name(id='serverState', ctx=Load()), ops=[In()], comparators=[List(elts=[Attribute(value=Name(id='ProgressCounterState', ctx=Load()), attr='APPEARANCE', ctx=Load()), Attribute(value=Name(id='ProgressCounterState', ctx=Load()), attr='REGULAR', ctx=Load())], ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "PveProgressCounter._getStateToRestore", 
+      "value_expression": "Attribute(value=Name(id='ProgressCounterState', ctx=Load()), attr='REGULAR', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "PveProgressCounter._getStateToRestore", 
+      "value_expression": "Name(id='serverState', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "PveProgressCounter._onPrebattlePeriod", 
+      "test": "Call(func=Attribute(value=Name(id='BattleReplay', ctx=Load()), attr='isPlaying', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "progress_counter", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "PveProgressCounter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "PveProgressCounter", 
+      "scope": "PveProgressCounter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "PveProgressCounter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "WidgetType", 
+      "scope": "PveProgressCounter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ProgressCounterStateMachine", 
+      "scope": "PveProgressCounter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ProgressCounterServerModel", 
+      "scope": "PveProgressCounter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "serverSettings", 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "serverState", 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "ProgressCounterState", 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "None", 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "serverState", 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ProgressCounterState", 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ProgressCounterState", 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "ProgressCounterState", 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "serverState", 
+      "scope": "PveProgressCounter._getStateToRestore"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "BattleReplay", 
+      "scope": "PveProgressCounter._onPrebattlePeriod"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "PveProgressCounter._onPrebattlePeriod"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "False", 
+      "scope": "PveProgressCounter._onPrebattlePeriod"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "progress_counter", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "progress_counter", 
+      "target_name": "BattleReplay"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SingleItemPveHudWidget"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "progress_counter", 
+      "target_name": "gui.Scaleform.daapi.view.battle.pve_base.base.pve_hud_widget"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ProgressCounterServerModel"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "progress_counter", 
+      "target_name": "gui.Scaleform.daapi.view.battle.pve_base.progress_counter.settings_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ProgressCounterStateMachine"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "progress_counter", 
+      "target_name": "gui.Scaleform.daapi.view.battle.pve_base.progress_counter.state_machine.machine"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PveProgressCounterMeta"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "progress_counter", 
+      "target_name": "gui.Scaleform.daapi.view.meta.PveProgressCounterMeta"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WidgetType"
+        }, 
+        {
+          "alias": "", 
+          "name": "ProgressCounterState"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "progress_counter", 
+      "target_name": "pve_battle_hud"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "progress_counter.PveProgressCounter", 
+      "target_name": "SingleItemPveHudWidget"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 10, 
+      "relation_type": "INHERITS", 
+      "source_name": "progress_counter.PveProgressCounter", 
+      "target_name": "PveProgressCounterMeta"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e244bed20c316e0e30edcc4a57e4ba9c43f4f934", 
+  "size_bytes": 1433, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/pve_base/progress_counter/progress_counter.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SingleItemPveHudWidget', ctx=Load())", 
+        "Name(id='PveProgressCounterMeta', ctx=Load())"
+      ], 
+      "bases": [
+        "SingleItemPveHudWidget", 
+        "PveProgressCounterMeta"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PveProgressCounter|class", 
+      "kind": "class", 
+      "line": 10, 
+      "name": "PveProgressCounter", 
+      "qualified_name": "PveProgressCounter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PveProgressCounter.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "__init__", 
+      "qualified_name": "PveProgressCounter.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "serverSettings"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PveProgressCounter._getStateToRestore|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "_getStateToRestore", 
+      "qualified_name": "PveProgressCounter._getStateToRestore", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PveProgressCounter._getStateToRestore.serverState|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "serverState", 
+      "qualified_name": "PveProgressCounter._getStateToRestore.serverState", 
+      "value_expression": "Attribute(value=Name(id='serverSettings', ctx=Load()), attr='state', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PveProgressCounter._onPrebattlePeriod|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "_onPrebattlePeriod", 
+      "qualified_name": "PveProgressCounter._onPrebattlePeriod", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

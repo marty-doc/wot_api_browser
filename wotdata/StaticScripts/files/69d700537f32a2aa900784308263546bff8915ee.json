@@ -1,0 +1,220 @@
+{
+  "analyzed_source_sha1": "7b1278e63944ad7ff3e34d44cd3c6e008e8fc309", 
+  "attribute_accesses": [
+    {
+      "attribute": "LS_MAX_HEALTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VEHICLE_VIEW_STATE.LS_MAX_HEALTH", 
+      "line_number": 9, 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }, 
+    {
+      "attribute": "_setMaxHealth", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._setMaxHealth", 
+      "line_number": 10, 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }, 
+    {
+      "attribute": "_onVehicleStateUpdated", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._onVehicleStateUpdated", 
+      "line_number": 11, 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "LSVehicleStatePlugin._onVehicleStateUpdated", 
+      "target_name": "self._setMaxHealth"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LSVehicleStatePlugin._onVehicleStateUpdated", 
+      "target_name": "super()._onVehicleStateUpdated"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LSVehicleStatePlugin._onVehicleStateUpdated", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated", 
+      "test": "Compare(left=Name(id='state', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='VEHICLE_VIEW_STATE', ctx=Load()), attr='LS_MAX_HEALTH', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "plugins", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "state", 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "VEHICLE_VIEW_STATE", 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "value", 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "LSVehicleStatePlugin", 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "state", 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "value", 
+      "scope": "LSVehicleStatePlugin._onVehicleStateUpdated"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "plugins", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleStatePlugin"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "plugins", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.crosshair.plugins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VEHICLE_VIEW_STATE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "plugins", 
+      "target_name": "last_stand.gui.battle_control.ls_battle_constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "plugins.LSVehicleStatePlugin", 
+      "target_name": "VehicleStatePlugin"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7b1278e63944ad7ff3e34d44cd3c6e008e8fc309", 
+  "size_bytes": 609, 
+  "source_path": "scripts/client/last_stand/gui/scaleform/daapi/view/battle/shared/crosshair/plugins.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleStatePlugin', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleStatePlugin"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSVehicleStatePlugin|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "LSVehicleStatePlugin", 
+      "qualified_name": "LSVehicleStatePlugin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSVehicleStatePlugin._onVehicleStateUpdated|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "_onVehicleStateUpdated", 
+      "qualified_name": "LSVehicleStatePlugin._onVehicleStateUpdated", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

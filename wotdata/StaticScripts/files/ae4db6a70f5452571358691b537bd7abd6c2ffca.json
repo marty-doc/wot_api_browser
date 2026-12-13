@@ -1,0 +1,701 @@
+{
+  "analyzed_source_sha1": "e20c5e178951e0669d027ed60c95ec6910a779fa", 
+  "attribute_accesses": [
+    {
+      "attribute": "SHELLS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ShellTabs.SHELLS", 
+      "line_number": 15, 
+      "scope": "ShellTabsController.getDefaultTab"
+    }, 
+    {
+      "attribute": "SHELLS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ShellTabs.SHELLS", 
+      "line_number": 22, 
+      "scope": "ShellTabsController._getAllProviders"
+    }, 
+    {
+      "attribute": "setupLayouts", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.shells.setupLayouts", 
+      "line_number": 31, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "shells", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicle.shells", 
+      "line_number": 31, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "intCD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "shell.intCD", 
+      "line_number": 32, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "count", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "shell.count", 
+      "line_number": 33, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "getItemByCD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._itemsCache.items.getItemByCD", 
+      "line_number": 37, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._itemsCache.items", 
+      "line_number": 37, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "_itemsCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._itemsCache", 
+      "line_number": 37, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "inventoryCount", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "inventoryItem.inventoryCount", 
+      "line_number": 39, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "_IN_STORAGE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._IN_STORAGE", 
+      "line_number": 40, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "_MONEY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls._MONEY", 
+      "line_number": 43, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "price", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "inventoryItem.getBuyPrice().price", 
+      "line_number": 43, 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "attribute": "getBuyPrice", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "inventoryItem.getBuyPrice", 
+      "line_number": 43, 
+      "scope": "ShellDealPanel.addItem"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellDealPanel.addItem", 
+      "target_name": "max"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellDealPanel.addItem", 
+      "target_name": "cls._itemsCache.items.getItemByCD"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellDealPanel.addItem", 
+      "target_name": "min"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellDealPanel.addItem", 
+      "target_name": "inventoryItem.getBuyPrice"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "ShellTabsController.getDefaultTab", 
+      "value_expression": "Attribute(value=Name(id='ShellTabs', ctx=Load()), attr='SHELLS', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "ShellTabsController._getAllProviders", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='ShellTabs', ctx=Load()), attr='SHELLS', ctx=Load())], values=[Name(id='ShellProvider', ctx=Load())])"
+    }, 
+    {
+      "iterator": "Attribute(value=Attribute(value=Name(id='vehicle', ctx=Load()), attr='shells', ctx=Load()), attr='setupLayouts', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 31, 
+      "scope": "ShellDealPanel.addItem", 
+      "target": "Name(id='shell', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "ShellDealPanel.addItem", 
+      "test": "Compare(left=Attribute(value=Name(id='shell', ctx=Load()), attr='intCD', ctx=Load()), ops=[Eq()], comparators=[Name(id='intCD', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 35, 
+      "scope": "ShellDealPanel.addItem", 
+      "test": "Compare(left=Name(id='inTankCount', ctx=Load()), ops=[GtE()], comparators=[Name(id='currentCount', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 36, 
+      "scope": "ShellDealPanel.addItem", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 40, 
+      "operator": "Add", 
+      "scope": "ShellDealPanel.addItem", 
+      "target": "prices", 
+      "value_expression": "Name(id='storageDelta', ctx=Load())"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 41, 
+      "operator": "Sub", 
+      "scope": "ShellDealPanel.addItem", 
+      "target": "delta", 
+      "value_expression": "Name(id='storageDelta', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 42, 
+      "scope": "ShellDealPanel.addItem", 
+      "test": "Name(id='delta', ctx=Load())"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 43, 
+      "operator": "Add", 
+      "scope": "ShellDealPanel.addItem", 
+      "target": "prices", 
+      "value_expression": "BinOp(left=Attribute(value=Call(func=Attribute(value=Name(id='inventoryItem', ctx=Load()), attr='getBuyPrice', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='price', ctx=Load()), op=Mult(), right=Name(id='delta', ctx=Load()))"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "shell", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "SHELLS", 
+      "scope": "ShellTabs"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ShellTabs", 
+      "scope": "ShellTabsController.getDefaultTab"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "ShellTabs", 
+      "scope": "ShellTabsController._getAllProviders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "ShellProvider", 
+      "scope": "ShellTabsController._getAllProviders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "item", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "vehicle", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "shell", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "intCD", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "max", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "inTankCount", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "shell", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "inTankCount", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "currentCount", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "cls", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "intCD", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "currentCount", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "inTankCount", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "min", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "delta", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "inventoryItem", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "prices", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "cls", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "storageDelta", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "storageDelta", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "delta", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "prices", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "cls", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "inventoryItem", 
+      "scope": "ShellDealPanel.addItem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "delta", 
+      "scope": "ShellDealPanel.addItem"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "tabUpdateFunc"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell", 
+      "target_name": "gui.impl.common.tabs_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ShellProvider"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell", 
+      "target_name": "gui.impl.lobby.tank_setup.array_providers.shell"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseTankSetupTabsController"
+        }, 
+        {
+          "alias": "", 
+          "name": "BaseDealPanel"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell", 
+      "target_name": "gui.impl.lobby.tank_setup.configurations.base"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "shell.ShellTabs", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "shell.ShellTabsController", 
+      "target_name": "BaseTankSetupTabsController"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 25, 
+      "relation_type": "INHERITS", 
+      "source_name": "shell.ShellDealPanel", 
+      "target_name": "BaseDealPanel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e20c5e178951e0669d027ed60c95ec6910a779fa", 
+  "size_bytes": 1474, 
+  "source_path": "scripts/client/gui/impl/lobby/tank_setup/configurations/shell.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellTabs|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "ShellTabs", 
+      "qualified_name": "ShellTabs", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellTabs.SHELLS|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "SHELLS", 
+      "qualified_name": "ShellTabs.SHELLS", 
+      "value_expression": "Str(s='shells')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellTabs.ALL|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "ALL", 
+      "qualified_name": "ShellTabs.ALL", 
+      "value_expression": "Tuple(elts=[Name(id='SHELLS', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='BaseTankSetupTabsController', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseTankSetupTabsController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellTabsController|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "ShellTabsController", 
+      "qualified_name": "ShellTabsController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellTabsController.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "__slots__", 
+      "qualified_name": "ShellTabsController.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellTabsController.getDefaultTab|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "getDefaultTab", 
+      "qualified_name": "ShellTabsController.getDefaultTab", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "viewModel", 
+        "isFirst"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='tabUpdateFunc', ctx=Load()), args=[Attribute(value=Name(id='ShellTabs', ctx=Load()), attr='SHELLS', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellTabsController._updateDefault|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "_updateDefault", 
+      "qualified_name": "ShellTabsController._updateDefault", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellTabsController._getAllProviders|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "_getAllProviders", 
+      "qualified_name": "ShellTabsController._getAllProviders", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='BaseDealPanel', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseDealPanel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellDealPanel|class", 
+      "kind": "class", 
+      "line": 25, 
+      "name": "ShellDealPanel", 
+      "qualified_name": "ShellDealPanel", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "vehicle", 
+        "item", 
+        "prices"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellDealPanel.addItem|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "addItem", 
+      "qualified_name": "ShellDealPanel.addItem", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellDealPanel.addItem.inTankCount|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "inTankCount", 
+      "qualified_name": "ShellDealPanel.addItem.inTankCount", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellDealPanel.addItem.inTankCount|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "inTankCount", 
+      "qualified_name": "ShellDealPanel.addItem.inTankCount", 
+      "value_expression": "Call(func=Name(id='max', ctx=Load()), args=[Name(id='inTankCount', ctx=Load()), Attribute(value=Name(id='shell', ctx=Load()), attr='count', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellDealPanel.addItem.inventoryItem|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "inventoryItem", 
+      "qualified_name": "ShellDealPanel.addItem.inventoryItem", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='cls', ctx=Load()), attr='_itemsCache', ctx=Load()), attr='items', ctx=Load()), attr='getItemByCD', ctx=Load()), args=[Name(id='intCD', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellDealPanel.addItem.delta|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "delta", 
+      "qualified_name": "ShellDealPanel.addItem.delta", 
+      "value_expression": "BinOp(left=Name(id='currentCount', ctx=Load()), op=Sub(), right=Name(id='inTankCount', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellDealPanel.addItem.storageDelta|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "storageDelta", 
+      "qualified_name": "ShellDealPanel.addItem.storageDelta", 
+      "value_expression": "Call(func=Name(id='min', ctx=Load()), args=[Name(id='delta', ctx=Load()), Attribute(value=Name(id='inventoryItem', ctx=Load()), attr='inventoryCount', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

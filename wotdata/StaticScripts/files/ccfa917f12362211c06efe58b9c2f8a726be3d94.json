@@ -1,0 +1,417 @@
+{
+  "analyzed_source_sha1": "172c58ce14744b8aa98ca8290d83133b83878afa", 
+  "attribute_accesses": [
+    {
+      "attribute": "TRAINING_CREATOR", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "PREBATTLE_ROLE.TRAINING_CREATOR", 
+      "line_number": 16, 
+      "scope": "EpicBattleTrainingPermissions.isCreator"
+    }, 
+    {
+      "attribute": "canChangeComment", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.canChangeComment", 
+      "line_number": 19, 
+      "scope": "EpicBattleTrainingPermissions.canChangeSetting"
+    }, 
+    {
+      "attribute": "canChangeArena", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.canChangeArena", 
+      "line_number": 19, 
+      "scope": "EpicBattleTrainingPermissions.canChangeSetting"
+    }, 
+    {
+      "attribute": "canMakeOpenedClosed", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.canMakeOpenedClosed", 
+      "line_number": 19, 
+      "scope": "EpicBattleTrainingPermissions.canChangeSetting"
+    }, 
+    {
+      "attribute": "canSetTeamState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.canSetTeamState", 
+      "line_number": 22, 
+      "scope": "EpicBattleTrainingPermissions.canStartBattle"
+    }, 
+    {
+      "attribute": "canSetTeamState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.canSetTeamState", 
+      "line_number": 22, 
+      "scope": "EpicBattleTrainingPermissions.canStartBattle"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicBattleTrainingPermissions.canChangeSetting", 
+      "target_name": "self.canChangeComment"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicBattleTrainingPermissions.canChangeSetting", 
+      "target_name": "self.canChangeArena"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicBattleTrainingPermissions.canChangeSetting", 
+      "target_name": "self.canMakeOpenedClosed"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicBattleTrainingPermissions.canStartBattle", 
+      "target_name": "self.canSetTeamState"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EpicBattleTrainingPermissions.canStartBattle", 
+      "target_name": "self.canSetTeamState"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "EpicBattleTrainingPermissions.canChangeVehicle", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "EpicBattleTrainingPermissions.canCreateSquad", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "EpicBattleTrainingPermissions.isCreator", 
+      "value_expression": "Compare(left=Name(id='roles', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='PREBATTLE_ROLE', ctx=Load()), attr='TRAINING_CREATOR', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "EpicBattleTrainingPermissions.canChangeSetting", 
+      "value_expression": "BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='canChangeComment', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='canChangeArena', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='canMakeOpenedClosed', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "EpicBattleTrainingPermissions.canStartBattle", 
+      "value_expression": "BoolOp(op=And(), values=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='canSetTeamState', ctx=Load()), args=[Num(n=1)], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='canSetTeamState', ctx=Load()), args=[Num(n=2)], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "EpicBattleTrainingIntroPermissions.canCreateSquad", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "permissions", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "True", 
+      "scope": "EpicBattleTrainingPermissions.canChangeVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "False", 
+      "scope": "EpicBattleTrainingPermissions.canCreateSquad"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "roles", 
+      "scope": "EpicBattleTrainingPermissions.isCreator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "PREBATTLE_ROLE", 
+      "scope": "EpicBattleTrainingPermissions.isCreator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "EpicBattleTrainingPermissions.canChangeSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "EpicBattleTrainingPermissions.canChangeSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "EpicBattleTrainingPermissions.canChangeSetting"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "EpicBattleTrainingPermissions.canStartBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "EpicBattleTrainingPermissions.canStartBattle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "False", 
+      "scope": "EpicBattleTrainingIntroPermissions.canCreateSquad"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "permissions", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PREBATTLE_ROLE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "permissions", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LegacyPermissions"
+        }, 
+        {
+          "alias": "", 
+          "name": "ILegacyPermissions"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "permissions", 
+      "target_name": "gui.prb_control.entities.base.legacy.permissions"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "permissions.EpicBattleTrainingPermissions", 
+      "target_name": "LegacyPermissions"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 25, 
+      "relation_type": "INHERITS", 
+      "source_name": "permissions.EpicBattleTrainingIntroPermissions", 
+      "target_name": "ILegacyPermissions"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "172c58ce14744b8aa98ca8290d83133b83878afa", 
+  "size_bytes": 927, 
+  "source_path": "scripts/client/frontline/gui/prb_control/entities/epic_battle_training/permissions.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='LegacyPermissions', ctx=Load())"
+      ], 
+      "bases": [
+        "LegacyPermissions"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicBattleTrainingPermissions|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "EpicBattleTrainingPermissions", 
+      "qualified_name": "EpicBattleTrainingPermissions", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicBattleTrainingPermissions.canChangeVehicle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "canChangeVehicle", 
+      "qualified_name": "EpicBattleTrainingPermissions.canChangeVehicle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicBattleTrainingPermissions.canCreateSquad|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "canCreateSquad", 
+      "qualified_name": "EpicBattleTrainingPermissions.canCreateSquad", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "roles"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicBattleTrainingPermissions.isCreator|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "isCreator", 
+      "qualified_name": "EpicBattleTrainingPermissions.isCreator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicBattleTrainingPermissions.canChangeSetting|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "canChangeSetting", 
+      "qualified_name": "EpicBattleTrainingPermissions.canChangeSetting", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicBattleTrainingPermissions.canStartBattle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "canStartBattle", 
+      "qualified_name": "EpicBattleTrainingPermissions.canStartBattle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ILegacyPermissions', ctx=Load())"
+      ], 
+      "bases": [
+        "ILegacyPermissions"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicBattleTrainingIntroPermissions|class", 
+      "kind": "class", 
+      "line": 25, 
+      "name": "EpicBattleTrainingIntroPermissions", 
+      "qualified_name": "EpicBattleTrainingIntroPermissions", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EpicBattleTrainingIntroPermissions.canCreateSquad|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "canCreateSquad", 
+      "qualified_name": "EpicBattleTrainingIntroPermissions.canCreateSquad", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "analyzed_source_sha1": "46a62bedb7cf589176c0be10b11c82b2ec7cfc91", 
+  "attribute_accesses": [
+    {
+      "attribute": "serverSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().serverSettings", 
+      "line_number": 11, 
+      "scope": "getStartOfNewGameDayOffset"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 11, 
+      "scope": "getStartOfNewGameDayOffset"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getServerGameDay", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getServerGameDay", 
+      "target_name": "getServerUTCTime"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getServerGameDay", 
+      "target_name": "getStartOfNewGameDayOffset"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getStartOfNewGameDayOffset", 
+      "target_name": "BigWorld.player"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "getServerGameDay", 
+      "value_expression": "BinOp(left=Call(func=Name(id='int', ctx=Load()), args=[BinOp(left=Call(func=Name(id='getServerUTCTime', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), op=Sub(), right=Call(func=Name(id='getStartOfNewGameDayOffset', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None))], keywords=[], starargs=None, kwargs=None), op=FloorDiv(), right=Name(id='ONE_DAY', ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "getStartOfNewGameDayOffset", 
+      "test": "Compare(left=Str(s='starting_time_of_a_new_game_day'), ops=[In()], comparators=[Name(id='regionalSettings', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "getStartOfNewGameDayOffset", 
+      "value_expression": "Name(id='dayStartOffset', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ho_time_utils", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "int", 
+      "scope": "getServerGameDay"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "getServerUTCTime", 
+      "scope": "getServerGameDay"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "getStartOfNewGameDayOffset", 
+      "scope": "getServerGameDay"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "ONE_DAY", 
+      "scope": "getServerGameDay"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "BigWorld", 
+      "scope": "getStartOfNewGameDayOffset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "regionalSettings", 
+      "scope": "getStartOfNewGameDayOffset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "regionalSettings", 
+      "scope": "getStartOfNewGameDayOffset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "dayStartOffset", 
+      "scope": "getStartOfNewGameDayOffset"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ho_time_utils", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ho_time_utils", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getServerUTCTime"
+        }, 
+        {
+          "alias": "", 
+          "name": "ONE_DAY"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ho_time_utils", 
+      "target_name": "helpers.time_utils"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "46a62bedb7cf589176c0be10b11c82b2ec7cfc91", 
+  "size_bytes": 614, 
+  "source_path": "scripts/client/holiday_ops/helpers/ho_time_utils.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getServerGameDay|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "getServerGameDay", 
+      "qualified_name": "getServerGameDay", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getStartOfNewGameDayOffset|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getStartOfNewGameDayOffset", 
+      "qualified_name": "getStartOfNewGameDayOffset", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getStartOfNewGameDayOffset.regionalSettings|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "regionalSettings", 
+      "qualified_name": "getStartOfNewGameDayOffset.regionalSettings", 
+      "value_expression": "Subscript(value=Attribute(value=Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='player', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='serverSettings', ctx=Load()), slice=Index(value=Str(s='regional_settings')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getStartOfNewGameDayOffset.dayStartOffset|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "dayStartOffset", 
+      "qualified_name": "getStartOfNewGameDayOffset.dayStartOffset", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getStartOfNewGameDayOffset.dayStartOffset|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "dayStartOffset", 
+      "qualified_name": "getStartOfNewGameDayOffset.dayStartOffset", 
+      "value_expression": "Subscript(value=Name(id='regionalSettings', ctx=Load()), slice=Index(value=Str(s='starting_time_of_a_new_game_day')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

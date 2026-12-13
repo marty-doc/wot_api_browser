@@ -1,0 +1,383 @@
+{
+  "analyzed_source_sha1": "c906b586208b652202b8a825df9024b373ff48ce", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 7, 
+      "scope": "client"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 9, 
+      "scope": "client", 
+      "target": ""
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 12, 
+      "scope": "client"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 14, 
+      "scope": "client", 
+      "target": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "client", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "ImportError", 
+      "scope": "client"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ImportError", 
+      "scope": "client"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "httplib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HTTPMessage"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "httplib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HTTP_PORT"
+        }, 
+        {
+          "alias": "", 
+          "name": "HTTPS_PORT"
+        }, 
+        {
+          "alias": "", 
+          "name": "CONTINUE"
+        }, 
+        {
+          "alias": "", 
+          "name": "SWITCHING_PROTOCOLS"
+        }, 
+        {
+          "alias": "", 
+          "name": "PROCESSING"
+        }, 
+        {
+          "alias": "", 
+          "name": "OK"
+        }, 
+        {
+          "alias": "", 
+          "name": "CREATED"
+        }, 
+        {
+          "alias": "", 
+          "name": "ACCEPTED"
+        }, 
+        {
+          "alias": "", 
+          "name": "NON_AUTHORITATIVE_INFORMATION"
+        }, 
+        {
+          "alias": "", 
+          "name": "NO_CONTENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "RESET_CONTENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "PARTIAL_CONTENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "MULTI_STATUS"
+        }, 
+        {
+          "alias": "", 
+          "name": "IM_USED"
+        }, 
+        {
+          "alias": "", 
+          "name": "MULTIPLE_CHOICES"
+        }, 
+        {
+          "alias": "", 
+          "name": "MOVED_PERMANENTLY"
+        }, 
+        {
+          "alias": "", 
+          "name": "FOUND"
+        }, 
+        {
+          "alias": "", 
+          "name": "SEE_OTHER"
+        }, 
+        {
+          "alias": "", 
+          "name": "NOT_MODIFIED"
+        }, 
+        {
+          "alias": "", 
+          "name": "USE_PROXY"
+        }, 
+        {
+          "alias": "", 
+          "name": "TEMPORARY_REDIRECT"
+        }, 
+        {
+          "alias": "", 
+          "name": "BAD_REQUEST"
+        }, 
+        {
+          "alias": "", 
+          "name": "UNAUTHORIZED"
+        }, 
+        {
+          "alias": "", 
+          "name": "PAYMENT_REQUIRED"
+        }, 
+        {
+          "alias": "", 
+          "name": "FORBIDDEN"
+        }, 
+        {
+          "alias": "", 
+          "name": "NOT_FOUND"
+        }, 
+        {
+          "alias": "", 
+          "name": "METHOD_NOT_ALLOWED"
+        }, 
+        {
+          "alias": "", 
+          "name": "NOT_ACCEPTABLE"
+        }, 
+        {
+          "alias": "", 
+          "name": "PROXY_AUTHENTICATION_REQUIRED"
+        }, 
+        {
+          "alias": "", 
+          "name": "REQUEST_TIMEOUT"
+        }, 
+        {
+          "alias": "", 
+          "name": "CONFLICT"
+        }, 
+        {
+          "alias": "", 
+          "name": "GONE"
+        }, 
+        {
+          "alias": "", 
+          "name": "LENGTH_REQUIRED"
+        }, 
+        {
+          "alias": "", 
+          "name": "PRECONDITION_FAILED"
+        }, 
+        {
+          "alias": "", 
+          "name": "REQUEST_ENTITY_TOO_LARGE"
+        }, 
+        {
+          "alias": "", 
+          "name": "REQUEST_URI_TOO_LONG"
+        }, 
+        {
+          "alias": "", 
+          "name": "UNSUPPORTED_MEDIA_TYPE"
+        }, 
+        {
+          "alias": "", 
+          "name": "REQUESTED_RANGE_NOT_SATISFIABLE"
+        }, 
+        {
+          "alias": "", 
+          "name": "EXPECTATION_FAILED"
+        }, 
+        {
+          "alias": "", 
+          "name": "UNPROCESSABLE_ENTITY"
+        }, 
+        {
+          "alias": "", 
+          "name": "LOCKED"
+        }, 
+        {
+          "alias": "", 
+          "name": "FAILED_DEPENDENCY"
+        }, 
+        {
+          "alias": "", 
+          "name": "UPGRADE_REQUIRED"
+        }, 
+        {
+          "alias": "", 
+          "name": "INTERNAL_SERVER_ERROR"
+        }, 
+        {
+          "alias": "", 
+          "name": "NOT_IMPLEMENTED"
+        }, 
+        {
+          "alias": "", 
+          "name": "BAD_GATEWAY"
+        }, 
+        {
+          "alias": "", 
+          "name": "SERVICE_UNAVAILABLE"
+        }, 
+        {
+          "alias": "", 
+          "name": "GATEWAY_TIMEOUT"
+        }, 
+        {
+          "alias": "", 
+          "name": "HTTP_VERSION_NOT_SUPPORTED"
+        }, 
+        {
+          "alias": "", 
+          "name": "INSUFFICIENT_STORAGE"
+        }, 
+        {
+          "alias": "", 
+          "name": "NOT_EXTENDED"
+        }, 
+        {
+          "alias": "", 
+          "name": "MAXAMOUNT"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "httplib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LineTooLong"
+        }, 
+        {
+          "alias": "", 
+          "name": "LineAndFileWrapper"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "httplib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_CS_IDLE"
+        }, 
+        {
+          "alias": "", 
+          "name": "_CS_REQ_STARTED"
+        }, 
+        {
+          "alias": "", 
+          "name": "_CS_REQ_SENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "_MAXLINE"
+        }, 
+        {
+          "alias": "", 
+          "name": "_MAXHEADERS"
+        }, 
+        {
+          "alias": "", 
+          "name": "_is_legal_header_name"
+        }, 
+        {
+          "alias": "", 
+          "name": "_is_illegal_header_value"
+        }, 
+        {
+          "alias": "", 
+          "name": "_METHODS_EXPECTING_BODY"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "httplib"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c906b586208b652202b8a825df9024b373ff48ce", 
+  "size_bytes": 1351, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/http/client.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": []
+}

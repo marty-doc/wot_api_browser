@@ -1,0 +1,569 @@
+{
+  "analyzed_source_sha1": "d908916754ab71abf2305d9f5ceec7879236a25f", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 8, 
+      "scope": "lobby_constants"
+    }, 
+    {
+      "attribute": "SETTINGS_WINDOW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.SETTINGS_WINDOW", 
+      "line_number": 34, 
+      "scope": "lobby_constants"
+    }, 
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 41, 
+      "scope": "getSettingsWindowAlias"
+    }, 
+    {
+      "attribute": "getPrbEntityType", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "platoonController.getPrbEntityType", 
+      "line_number": 42, 
+      "scope": "getSettingsWindowAlias"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SETTINGS_WINDOWS_MAP.get", 
+      "line_number": 43, 
+      "scope": "getSettingsWindowAlias"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getSettingsWindowAlias", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getSettingsWindowAlias", 
+      "target_name": "platoonController.getPrbEntityType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getSettingsWindowAlias", 
+      "target_name": "SETTINGS_WINDOWS_MAP.get"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "lobby_constants", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 43, 
+      "scope": "getSettingsWindowAlias", 
+      "value_expression": "Call(func=Attribute(value=Name(id='SETTINGS_WINDOWS_MAP', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='arenaBonusCaps', ctx=Load()), Name(id='DEFAULT_SETTINGS_ALIAS', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "lobby_constants", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "typing", 
+      "scope": "lobby_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "VIEW_ALIAS", 
+      "scope": "lobby_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "SETTINGS_WINDOWS_MAP", 
+      "scope": "registerSettingsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "arenaBonusType", 
+      "scope": "registerSettingsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "viewAlias", 
+      "scope": "registerSettingsWindow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "dependency", 
+      "scope": "getSettingsWindowAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "IPlatoonController", 
+      "scope": "getSettingsWindowAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "platoonController", 
+      "scope": "getSettingsWindowAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "SETTINGS_WINDOWS_MAP", 
+      "scope": "getSettingsWindowAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "arenaBonusCaps", 
+      "scope": "getSettingsWindowAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "DEFAULT_SETTINGS_ALIAS", 
+      "scope": "getSettingsWindowAlias"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "lobby_constants", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "lobby_constants", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ARENA_BONUS_TYPE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "lobby_constants", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VIEW_ALIAS"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "lobby_constants", 
+      "target_name": "gui.Scaleform.daapi.settings.views"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "lobby_constants", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IPlatoonController"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "lobby_constants", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Dict"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "lobby_constants", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "lobby_constants.USER", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d908916754ab71abf2305d9f5ceec7879236a25f", 
+  "size_bytes": 1597, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/lobby_constants.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "USER", 
+      "qualified_name": "USER", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.INFO|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "INFO", 
+      "qualified_name": "USER.INFO", 
+      "value_expression": "Str(s='userInfo')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.CLAN_INFO|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "CLAN_INFO", 
+      "qualified_name": "USER.CLAN_INFO", 
+      "value_expression": "Str(s='clanInfo')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.SEND_CLAN_INVITE|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "SEND_CLAN_INVITE", 
+      "qualified_name": "USER.SEND_CLAN_INVITE", 
+      "value_expression": "Str(s='sendClanInvite')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.CREATE_PRIVATE_CHANNEL|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "CREATE_PRIVATE_CHANNEL", 
+      "qualified_name": "USER.CREATE_PRIVATE_CHANNEL", 
+      "value_expression": "Str(s='createPrivateChannel')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.ADD_TO_FRIENDS|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "ADD_TO_FRIENDS", 
+      "qualified_name": "USER.ADD_TO_FRIENDS", 
+      "value_expression": "Str(s='addToFriends')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.REQUEST_FRIENDSHIP|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "REQUEST_FRIENDSHIP", 
+      "qualified_name": "USER.REQUEST_FRIENDSHIP", 
+      "value_expression": "Str(s='requestFriendship')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.REMOVE_FROM_FRIENDS|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "REMOVE_FROM_FRIENDS", 
+      "qualified_name": "USER.REMOVE_FROM_FRIENDS", 
+      "value_expression": "Str(s='removeFromFriends')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.ADD_TO_IGNORED|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "ADD_TO_IGNORED", 
+      "qualified_name": "USER.ADD_TO_IGNORED", 
+      "value_expression": "Str(s='addToIgnored')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.REMOVE_FROM_IGNORED|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "REMOVE_FROM_IGNORED", 
+      "qualified_name": "USER.REMOVE_FROM_IGNORED", 
+      "value_expression": "Str(s='removeFromIgnored')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.COPY_TO_CLIPBOARD|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "COPY_TO_CLIPBOARD", 
+      "qualified_name": "USER.COPY_TO_CLIPBOARD", 
+      "value_expression": "Str(s='copyToClipBoard')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.SET_MUTED|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "SET_MUTED", 
+      "qualified_name": "USER.SET_MUTED", 
+      "value_expression": "Str(s='setMuted')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.UNSET_MUTED|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "UNSET_MUTED", 
+      "qualified_name": "USER.UNSET_MUTED", 
+      "value_expression": "Str(s='unsetMuted')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.CREATE_SQUAD|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "CREATE_SQUAD", 
+      "qualified_name": "USER.CREATE_SQUAD", 
+      "value_expression": "Str(s='createSquad')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.CREATE_EVENT_SQUAD|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "CREATE_EVENT_SQUAD", 
+      "qualified_name": "USER.CREATE_EVENT_SQUAD", 
+      "value_expression": "Str(s='createEventSquad')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.CREATE_BATTLE_ROYALE_SQUAD|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "CREATE_BATTLE_ROYALE_SQUAD", 
+      "qualified_name": "USER.CREATE_BATTLE_ROYALE_SQUAD", 
+      "value_expression": "Str(s='createBattleRoyaleSquad')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.INVITE|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "INVITE", 
+      "qualified_name": "USER.INVITE", 
+      "value_expression": "Str(s='invite')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.VEHICLE_INFO|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "VEHICLE_INFO", 
+      "qualified_name": "USER.VEHICLE_INFO", 
+      "value_expression": "Str(s='vehicleInfoEx')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.END_REFERRAL_COMPANY|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "END_REFERRAL_COMPANY", 
+      "qualified_name": "USER.END_REFERRAL_COMPANY", 
+      "value_expression": "Str(s='endReferralCompany')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "USER.CREATE_MAPBOX_SQUAD|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "CREATE_MAPBOX_SQUAD", 
+      "qualified_name": "USER.CREATE_MAPBOX_SQUAD", 
+      "value_expression": "Str(s='createMapboxSquad')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SETTINGS_WINDOWS_MAP|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "SETTINGS_WINDOWS_MAP", 
+      "qualified_name": "SETTINGS_WINDOWS_MAP", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DEFAULT_SETTINGS_ALIAS|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "DEFAULT_SETTINGS_ALIAS", 
+      "qualified_name": "DEFAULT_SETTINGS_ALIAS", 
+      "value_expression": "Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='SETTINGS_WINDOW', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "arenaBonusType", 
+        "viewAlias"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerSettingsWindow|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "registerSettingsWindow", 
+      "qualified_name": "registerSettingsWindow", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSettingsWindowAlias|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "getSettingsWindowAlias", 
+      "qualified_name": "getSettingsWindowAlias", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSettingsWindowAlias.platoonController|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "platoonController", 
+      "qualified_name": "getSettingsWindowAlias.platoonController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IPlatoonController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSettingsWindowAlias.arenaBonusCaps|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "arenaBonusCaps", 
+      "qualified_name": "getSettingsWindowAlias.arenaBonusCaps", 
+      "value_expression": "Call(func=Attribute(value=Name(id='platoonController', ctx=Load()), attr='getPrbEntityType', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

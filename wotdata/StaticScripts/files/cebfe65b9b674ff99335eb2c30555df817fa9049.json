@@ -1,0 +1,500 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "2972ab8c95296423a46249edf85333f62d779397", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 10, 
+      "scope": "AmmunitionSetupViewAdaptor"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 13, 
+      "scope": "AmmunitionSetupViewAdaptor.__init__"
+    }, 
+    {
+      "attribute": "__ctx", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__ctx", 
+      "line_number": 14, 
+      "scope": "AmmunitionSetupViewAdaptor.__init__"
+    }, 
+    {
+      "attribute": "currentPresetGetter", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__hangarGuiCtrl.sfController.currentPresetGetter", 
+      "line_number": 17, 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "attribute": "sfController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__hangarGuiCtrl.sfController", 
+      "line_number": 17, 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "attribute": "__hangarGuiCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__hangarGuiCtrl", 
+      "line_number": 17, 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "attribute": "getAmmoSetupViewAlias", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "currentPresetGetter.getAmmoSetupViewAlias", 
+      "line_number": 18, 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "attribute": "__ctx", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__ctx", 
+      "line_number": 20, 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "attribute": "__ctx", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__ctx", 
+      "line_number": 21, 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }
+  ], 
+  "bytecode_size_bytes": 1774, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionSetupViewAdaptor", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionSetupViewAdaptor.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionSetupViewAdaptor.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionSetupViewAdaptor._makeInjectView", 
+      "target_name": "collectAmmunitionSetupView"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionSetupViewAdaptor._makeInjectView", 
+      "target_name": "currentPresetGetter.getAmmoSetupViewAlias"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionSetupViewAdaptor._makeInjectView", 
+      "target_name": "injectViewCls"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 14, 
+      "scope": "AmmunitionSetupViewAdaptor.__init__", 
+      "target": "self.__ctx", 
+      "value_expression": "Name(id='ctx', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 21, 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView", 
+      "target": "self.__ctx", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView", 
+      "value_expression": "Name(id='injectView', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_w0al6w', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\cebfe65b9b67_ammunition_setup_view_adaptor.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1176, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1774, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:42:30 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:42:30 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "ammunition_setup_view_adaptor", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "dependency", 
+      "scope": "AmmunitionSetupViewAdaptor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "IHangarGuiController", 
+      "scope": "AmmunitionSetupViewAdaptor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "AmmunitionSetupViewAdaptor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "AmmunitionSetupViewAdaptor", 
+      "scope": "AmmunitionSetupViewAdaptor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "AmmunitionSetupViewAdaptor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "AmmunitionSetupViewAdaptor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ctx", 
+      "scope": "AmmunitionSetupViewAdaptor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "collectAmmunitionSetupView", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "currentPresetGetter", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ammunitionPanelSetupCls", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ammunitionPanelSetupCls", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "HangarAmmunitionSetupView", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "injectViewCls", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "None", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "injectView", 
+      "scope": "AmmunitionSetupViewAdaptor._makeInjectView"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ammunition_setup_view_adaptor", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "InjectComponentAdaptor"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ammunition_setup_view_adaptor", 
+      "target_name": "gui.Scaleform.framework.entities.inject_component_adaptor"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HangarAmmunitionSetupView"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ammunition_setup_view_adaptor", 
+      "target_name": "gui.impl.lobby.tank_setup.ammunition_setup.hangar"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "collectAmmunitionSetupView"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ammunition_setup_view_adaptor", 
+      "target_name": "gui.shared.system_factory"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ammunition_setup_view_adaptor", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IHangarGuiController"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ammunition_setup_view_adaptor", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "ammunition_setup_view_adaptor.AmmunitionSetupViewAdaptor", 
+      "target_name": "InjectComponentAdaptor"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "7aa5668ac5be920d2ac11fc033f8bc6cf7e91cb6", 
+  "size_bytes": 1176, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/tank_setup/ammunition_setup_view_adaptor.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='InjectComponentAdaptor', ctx=Load())"
+      ], 
+      "bases": [
+        "InjectComponentAdaptor"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionSetupViewAdaptor|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "AmmunitionSetupViewAdaptor", 
+      "qualified_name": "AmmunitionSetupViewAdaptor", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionSetupViewAdaptor.__hangarGuiCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__hangarGuiCtrl", 
+      "qualified_name": "AmmunitionSetupViewAdaptor.__hangarGuiCtrl", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IHangarGuiController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ctx"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionSetupViewAdaptor.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "__init__", 
+      "qualified_name": "AmmunitionSetupViewAdaptor.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionSetupViewAdaptor._makeInjectView|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "_makeInjectView", 
+      "qualified_name": "AmmunitionSetupViewAdaptor._makeInjectView", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionSetupViewAdaptor._makeInjectView.currentPresetGetter|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "currentPresetGetter", 
+      "qualified_name": "AmmunitionSetupViewAdaptor._makeInjectView.currentPresetGetter", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__hangarGuiCtrl', ctx=Load()), attr='sfController', ctx=Load()), attr='currentPresetGetter', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionSetupViewAdaptor._makeInjectView.ammunitionPanelSetupCls|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "ammunitionPanelSetupCls", 
+      "qualified_name": "AmmunitionSetupViewAdaptor._makeInjectView.ammunitionPanelSetupCls", 
+      "value_expression": "Call(func=Name(id='collectAmmunitionSetupView', ctx=Load()), args=[Call(func=Attribute(value=Name(id='currentPresetGetter', ctx=Load()), attr='getAmmoSetupViewAlias', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionSetupViewAdaptor._makeInjectView.injectViewCls|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "injectViewCls", 
+      "qualified_name": "AmmunitionSetupViewAdaptor._makeInjectView.injectViewCls", 
+      "value_expression": "IfExp(test=Name(id='ammunitionPanelSetupCls', ctx=Load()), body=Name(id='ammunitionPanelSetupCls', ctx=Load()), orelse=Name(id='HangarAmmunitionSetupView', ctx=Load()))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionSetupViewAdaptor._makeInjectView.injectView|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "injectView", 
+      "qualified_name": "AmmunitionSetupViewAdaptor._makeInjectView.injectView", 
+      "value_expression": "Call(func=Name(id='injectViewCls', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=Attribute(value=Name(id='self', ctx=Load()), attr='__ctx', ctx=Load()))", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

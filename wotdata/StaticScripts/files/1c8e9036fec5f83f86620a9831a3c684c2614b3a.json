@@ -1,0 +1,291 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "855a5a9058c741d51505141938504770ef5aadd4", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 8, 
+      "scope": "LSPrbInviteHtmlTextFormatter"
+    }, 
+    {
+      "attribute": "canAcceptInvite", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().canAcceptInvite", 
+      "line_number": 11, 
+      "scope": "LSPrbInviteHtmlTextFormatter.canAcceptInvite"
+    }, 
+    {
+      "attribute": "isAvailable", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.lsCtrl.isAvailable", 
+      "line_number": 12, 
+      "scope": "LSPrbInviteHtmlTextFormatter.canAcceptInvite"
+    }, 
+    {
+      "attribute": "lsCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.lsCtrl", 
+      "line_number": 12, 
+      "scope": "LSPrbInviteHtmlTextFormatter.canAcceptInvite"
+    }
+  ], 
+  "bytecode_size_bytes": 1032, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "LSPrbInviteHtmlTextFormatter", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "LSPrbInviteHtmlTextFormatter.canAcceptInvite", 
+      "target_name": "super().canAcceptInvite"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LSPrbInviteHtmlTextFormatter.canAcceptInvite", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LSPrbInviteHtmlTextFormatter.canAcceptInvite", 
+      "target_name": "self.lsCtrl.isAvailable"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "LSPrbInviteHtmlTextFormatter.canAcceptInvite", 
+      "value_expression": "BoolOp(op=And(), values=[Name(id='canAccept', ctx=Load()), Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='lsCtrl', ctx=Load()), attr='isAvailable', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_gzgh64', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\1c8e9036fec5_invites.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 602, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1032, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:38:30 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:38:30 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "invites", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "dependency", 
+      "scope": "LSPrbInviteHtmlTextFormatter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "ILSController", 
+      "scope": "LSPrbInviteHtmlTextFormatter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "LSPrbInviteHtmlTextFormatter.canAcceptInvite"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "LSPrbInviteHtmlTextFormatter", 
+      "scope": "LSPrbInviteHtmlTextFormatter.canAcceptInvite"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "LSPrbInviteHtmlTextFormatter.canAcceptInvite"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "invite", 
+      "scope": "LSPrbInviteHtmlTextFormatter.canAcceptInvite"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "canAccept", 
+      "scope": "LSPrbInviteHtmlTextFormatter.canAcceptInvite"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "LSPrbInviteHtmlTextFormatter.canAcceptInvite"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "invites", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PrbInviteHtmlTextFormatter"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "invites", 
+      "target_name": "gui.prb_control.formatters.invites"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ILSController"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "invites", 
+      "target_name": "last_stand.skeletons.ls_controller"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "invites", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "invites.LSPrbInviteHtmlTextFormatter", 
+      "target_name": "PrbInviteHtmlTextFormatter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "87ecd69dc6ed2549a9a11687a8ecfe567d8980f4", 
+  "size_bytes": 602, 
+  "source_path": "scripts/client/last_stand/messenger/formatters/invites.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PrbInviteHtmlTextFormatter', ctx=Load())"
+      ], 
+      "bases": [
+        "PrbInviteHtmlTextFormatter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSPrbInviteHtmlTextFormatter|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "LSPrbInviteHtmlTextFormatter", 
+      "qualified_name": "LSPrbInviteHtmlTextFormatter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSPrbInviteHtmlTextFormatter.lsCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "lsCtrl", 
+      "qualified_name": "LSPrbInviteHtmlTextFormatter.lsCtrl", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='ILSController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "invite"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSPrbInviteHtmlTextFormatter.canAcceptInvite|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "canAcceptInvite", 
+      "qualified_name": "LSPrbInviteHtmlTextFormatter.canAcceptInvite", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSPrbInviteHtmlTextFormatter.canAcceptInvite.canAccept|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "canAccept", 
+      "qualified_name": "LSPrbInviteHtmlTextFormatter.canAcceptInvite.canAccept", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='LSPrbInviteHtmlTextFormatter', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='canAcceptInvite', ctx=Load()), args=[Name(id='invite', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

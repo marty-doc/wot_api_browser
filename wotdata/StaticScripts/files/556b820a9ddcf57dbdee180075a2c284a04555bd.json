@@ -1,0 +1,522 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "7b4195b0a9c1ec788fd2431e5c709a914a67e709", 
+  "attribute_accesses": [
+    {
+      "attribute": "insert_child", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.insert_child", 
+      "line_number": 7, 
+      "scope": "insert_object"
+    }, 
+    {
+      "attribute": "insert_child", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.insert_child", 
+      "line_number": 8, 
+      "scope": "insert_object"
+    }, 
+    {
+      "attribute": "insert_child", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.insert_child", 
+      "line_number": 9, 
+      "scope": "insert_object"
+    }, 
+    {
+      "attribute": "index", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.children.index", 
+      "line_number": 17, 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "attribute": "children", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.children", 
+      "line_number": 17, 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.children.value", 
+      "line_number": 18, 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "attribute": "children", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.children", 
+      "line_number": 18, 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.children.value", 
+      "line_number": 18, 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "attribute": "children", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.children", 
+      "line_number": 18, 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "attribute": "children", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "node.children", 
+      "line_number": 19, 
+      "scope": "FixNewstyle.transform"
+    }
+  ], 
+  "bytecode_size_bytes": 1485, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "insert_object", 
+      "target_name": "node.insert_child"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "insert_object", 
+      "target_name": "RParen"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "insert_object", 
+      "target_name": "node.insert_child"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "insert_object", 
+      "target_name": "Name"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "insert_object", 
+      "target_name": "node.insert_child"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "insert_object", 
+      "target_name": "LParen"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FixNewstyle.transform", 
+      "target_name": "node.children.index"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FixNewstyle.transform", 
+      "target_name": "insert_object"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "FixNewstyle.transform", 
+      "target_name": "touch_import_top"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "FixNewstyle.transform", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Attribute(value=Subscript(value=Attribute(value=Name(id='node', ctx=Load()), attr='children', ctx=Load()), slice=Index(value=BinOp(left=Name(id='idx', ctx=Load()), op=Sub(), right=Num(n=2))), ctx=Load()), attr='value', ctx=Load()), ops=[Eq()], comparators=[Str(s='(')]), Compare(left=Attribute(value=Subscript(value=Attribute(value=Name(id='node', ctx=Load()), attr='children', ctx=Load()), slice=Index(value=BinOp(left=Name(id='idx', ctx=Load()), op=Sub(), right=Num(n=1))), ctx=Load()), attr='value', ctx=Load()), ops=[Eq()], comparators=[Str(s=')')])])"
+    }, 
+    {
+      "kind": "DELETE", 
+      "line": 19, 
+      "scope": "FixNewstyle.transform", 
+      "targets": [
+        "Subscript(value=Attribute(value=Name(id='node', ctx=Load()), attr='children', ctx=Load()), slice=Slice(lower=BinOp(left=Name(id='idx', ctx=Load()), op=Sub(), right=Num(n=2)), upper=Name(id='idx', ctx=Load()), step=None), ctx=Del())"
+      ]
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 20, 
+      "operator": "Sub", 
+      "scope": "FixNewstyle.transform", 
+      "target": "idx", 
+      "value_expression": "Num(n=2)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_3xq34v', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\556b820a9ddc_fix_newstyle.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 866, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1485, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:35:25 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:35:25 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "fix_newstyle", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "node", 
+      "scope": "insert_object"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "idx", 
+      "scope": "insert_object"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "RParen", 
+      "scope": "insert_object"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "node", 
+      "scope": "insert_object"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "idx", 
+      "scope": "insert_object"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "Name", 
+      "scope": "insert_object"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "node", 
+      "scope": "insert_object"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "idx", 
+      "scope": "insert_object"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "LParen", 
+      "scope": "insert_object"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "results", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "node", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "colon", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "node", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "idx", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "node", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "idx", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "node", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "idx", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "idx", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "insert_object", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "node", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "idx", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "touch_import_top", 
+      "scope": "FixNewstyle.transform"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "node", 
+      "scope": "FixNewstyle.transform"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fixer_base"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_newstyle", 
+      "target_name": "lib2to3"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LParen"
+        }, 
+        {
+          "alias": "", 
+          "name": "RParen"
+        }, 
+        {
+          "alias": "", 
+          "name": "Name"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_newstyle", 
+      "target_name": "lib2to3.fixer_util"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "touch_import_top"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fix_newstyle", 
+      "target_name": "libfuturize.fixer_util"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "fix_newstyle.FixNewstyle", 
+      "target_name": "fixer_base.BaseFix"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a9038031ab964a93eda7bbe4a782abb6b380a4fb", 
+  "size_bytes": 866, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/libpasteurize/fixes/fix_newstyle.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "node", 
+        "idx"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "insert_object|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "insert_object", 
+      "qualified_name": "insert_object", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='fixer_base', ctx=Load()), attr='BaseFix', ctx=Load())"
+      ], 
+      "bases": [
+        "fixer_base.BaseFix"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNewstyle|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "FixNewstyle", 
+      "qualified_name": "FixNewstyle", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNewstyle.PATTERN|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "PATTERN", 
+      "qualified_name": "FixNewstyle.PATTERN", 
+      "value_expression": "Str(s=u\"classdef< 'class' NAME ['(' ')'] colon=':' any >\")", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "node", 
+        "results"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNewstyle.transform|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "transform", 
+      "qualified_name": "FixNewstyle.transform", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNewstyle.transform.colon|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "colon", 
+      "qualified_name": "FixNewstyle.transform.colon", 
+      "value_expression": "Subscript(value=Name(id='results', ctx=Load()), slice=Index(value=Str(s=u'colon')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FixNewstyle.transform.idx|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "idx", 
+      "qualified_name": "FixNewstyle.transform.idx", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='node', ctx=Load()), attr='children', ctx=Load()), attr='index', ctx=Load()), args=[Name(id='colon', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "analyzed_source_sha1": "679a287bc340456c5b4563eb15728784ff71f0af", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 11, 
+      "scope": "getLogger"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 11, 
+      "scope": "getLogger"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "join", 
+      "line_number": 11, 
+      "scope": "getLogger"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getLogger", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getLogger", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getLogger", 
+      "target_name": "join"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "getLogger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Call(func=Attribute(value=Str(s='{}'), attr='format', ctx=Load()), args=[Call(func=Attribute(value=Str(s=':'), attr='join', ctx=Load()), args=[BinOp(left=Tuple(elts=[Name(id='DEFAULT_LOGGER_NAME', ctx=Load())], ctx=Load()), op=Add(), right=Name(id='names', ctx=Load()))], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "common", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "MAX_PRIORITY", 
+      "scope": "common"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "logging", 
+      "scope": "getLogger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "DEFAULT_LOGGER_NAME", 
+      "scope": "getLogger"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "names", 
+      "scope": "getLogger"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MAX_PRIORITY"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "hints_common.battle.schemas.const"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "679a287bc340456c5b4563eb15728784ff71f0af", 
+  "size_bytes": 449, 
+  "source_path": "scripts/client/gui/battle_control/controllers/battle_hints/common.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DEFAULT_LOGGER_NAME|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "DEFAULT_LOGGER_NAME", 
+      "qualified_name": "DEFAULT_LOGGER_NAME", 
+      "value_expression": "Str(s='BattleHints')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HIGHEST_PRIORITY|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "HIGHEST_PRIORITY", 
+      "qualified_name": "HIGHEST_PRIORITY", 
+      "value_expression": "BinOp(left=Name(id='MAX_PRIORITY', ctx=Load()), op=Add(), right=Num(n=1))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HIDE_ANIMATION_TIMEOUT|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "HIDE_ANIMATION_TIMEOUT", 
+      "qualified_name": "HIDE_ANIMATION_TIMEOUT", 
+      "value_expression": "Num(n=2.0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "QUEUE_HINTS_MAX_SIZE|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "QUEUE_HINTS_MAX_SIZE", 
+      "qualified_name": "QUEUE_HINTS_MAX_SIZE", 
+      "value_expression": "Num(n=200)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getLogger|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getLogger", 
+      "qualified_name": "getLogger", 
+      "return_annotation": "", 
+      "vararg": "names", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

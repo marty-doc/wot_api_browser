@@ -1,0 +1,273 @@
+{
+  "analyzed_source_sha1": "747ab7af30afe3a2b2621c46af4526eef7223cac", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "BrowserWindowMeta.as_configureS"
+    }, 
+    {
+      "attribute": "as_configure", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_configure", 
+      "line_number": 8, 
+      "scope": "BrowserWindowMeta.as_configureS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "BrowserWindowMeta.as_configureS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 11, 
+      "scope": "BrowserWindowMeta.as_setSizeS"
+    }, 
+    {
+      "attribute": "as_setSize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setSize", 
+      "line_number": 12, 
+      "scope": "BrowserWindowMeta.as_setSizeS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 12, 
+      "scope": "BrowserWindowMeta.as_setSizeS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BrowserWindowMeta.as_configureS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "BrowserWindowMeta.as_configureS", 
+      "target_name": "self.flashObject.as_configure"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BrowserWindowMeta.as_setSizeS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BrowserWindowMeta.as_setSizeS", 
+      "target_name": "self.flashObject.as_setSize"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "BrowserWindowMeta.as_configureS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "BrowserWindowMeta.as_configureS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_configure', ctx=Load()), args=[Name(id='title', ctx=Load()), Name(id='showActionBtn', ctx=Load()), Name(id='showCloseBtn', ctx=Load()), Name(id='isSolidBorder', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "BrowserWindowMeta.as_setSizeS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "BrowserWindowMeta.as_setSizeS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setSize', ctx=Load()), args=[Name(id='width', ctx=Load()), Name(id='height', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "BrowserWindowMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "BrowserWindowMeta.as_configureS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "BrowserWindowMeta.as_configureS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "title", 
+      "scope": "BrowserWindowMeta.as_configureS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "showActionBtn", 
+      "scope": "BrowserWindowMeta.as_configureS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "showCloseBtn", 
+      "scope": "BrowserWindowMeta.as_configureS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "isSolidBorder", 
+      "scope": "BrowserWindowMeta.as_configureS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "BrowserWindowMeta.as_setSizeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "BrowserWindowMeta.as_setSizeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "width", 
+      "scope": "BrowserWindowMeta.as_setSizeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "height", 
+      "scope": "BrowserWindowMeta.as_setSizeS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AbstractWindowView"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "BrowserWindowMeta", 
+      "target_name": "gui.Scaleform.framework.entities.abstract.AbstractWindowView"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "BrowserWindowMeta.BrowserWindowMeta", 
+      "target_name": "AbstractWindowView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "747ab7af30afe3a2b2621c46af4526eef7223cac", 
+  "size_bytes": 590, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/BrowserWindowMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AbstractWindowView', ctx=Load())"
+      ], 
+      "bases": [
+        "AbstractWindowView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BrowserWindowMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "BrowserWindowMeta", 
+      "qualified_name": "BrowserWindowMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "title", 
+        "showActionBtn", 
+        "showCloseBtn", 
+        "isSolidBorder"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BrowserWindowMeta.as_configureS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_configureS", 
+      "qualified_name": "BrowserWindowMeta.as_configureS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "width", 
+        "height"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BrowserWindowMeta.as_setSizeS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "as_setSizeS", 
+      "qualified_name": "BrowserWindowMeta.as_setSizeS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

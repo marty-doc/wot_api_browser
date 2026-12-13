@@ -1,0 +1,239 @@
+{
+  "analyzed_source_sha1": "3df8116ab5229646f4891ed6d24109fc98d66b66", 
+  "attribute_accesses": [
+    {
+      "attribute": "__view", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view", 
+      "line_number": 9, 
+      "scope": "GrinchBannerEntryPoint.isSingle"
+    }, 
+    {
+      "attribute": "setIsSingle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view.setIsSingle", 
+      "line_number": 10, 
+      "scope": "GrinchBannerEntryPoint.isSingle"
+    }, 
+    {
+      "attribute": "__view", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view", 
+      "line_number": 10, 
+      "scope": "GrinchBannerEntryPoint.isSingle"
+    }, 
+    {
+      "attribute": "__view", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view", 
+      "line_number": 13, 
+      "scope": "GrinchBannerEntryPoint._makeInjectView"
+    }, 
+    {
+      "attribute": "__view", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__view", 
+      "line_number": 14, 
+      "scope": "GrinchBannerEntryPoint._makeInjectView"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchBannerEntryPoint.isSingle", 
+      "target_name": "self.__view.setIsSingle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchBannerEntryPoint._makeInjectView", 
+      "target_name": "GrinchBannerEntryPointView"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "GrinchBannerEntryPoint.isSingle", 
+      "test": "Attribute(value=Name(id='self', ctx=Load()), attr='__view', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "GrinchBannerEntryPoint._makeInjectView", 
+      "target": "self.__view", 
+      "value_expression": "Call(func=Name(id='GrinchBannerEntryPointView', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "GrinchBannerEntryPoint._makeInjectView", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__view', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "grinch_banner_entry_point", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "GrinchBannerEntryPoint.isSingle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "GrinchBannerEntryPoint.isSingle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "value", 
+      "scope": "GrinchBannerEntryPoint.isSingle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "GrinchBannerEntryPoint._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "GrinchBannerEntryPointView", 
+      "scope": "GrinchBannerEntryPoint._makeInjectView"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "GrinchBannerEntryPoint._makeInjectView"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_banner_entry_point", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "GrinchBannerEntryPointView", 
+          "name": "GrinchBannerEntryPoint"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_banner_entry_point", 
+      "target_name": "grinch.gui.impl.lobby.banner_entry_point.grinch_banner_entry_point"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GrinchBannerEntryPointMeta"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "grinch_banner_entry_point", 
+      "target_name": "grinch.gui.Scaleform.daapi.view.meta.GrinchBannerEntryPointMeta"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "grinch_banner_entry_point.GrinchBannerEntryPoint", 
+      "target_name": "GrinchBannerEntryPointMeta"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3df8116ab5229646f4891ed6d24109fc98d66b66", 
+  "size_bytes": 672, 
+  "source_path": "scripts/client/grinch/gui/Scaleform/daapi/view/lobby/header/grinch_banner_entry_point.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='GrinchBannerEntryPointMeta', ctx=Load())"
+      ], 
+      "bases": [
+        "GrinchBannerEntryPointMeta"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchBannerEntryPoint|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "GrinchBannerEntryPoint", 
+      "qualified_name": "GrinchBannerEntryPoint", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchBannerEntryPoint.isSingle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "isSingle", 
+      "qualified_name": "GrinchBannerEntryPoint.isSingle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchBannerEntryPoint._makeInjectView|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_makeInjectView", 
+      "qualified_name": "GrinchBannerEntryPoint._makeInjectView", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "analyzed_source_sha1": "fd3f1b9725d41a45a6d8416c180244180cd5e03f", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "WheeledDashWidgetMeta.as_setPreparingProgressS"
+    }, 
+    {
+      "attribute": "as_setPreparingProgress", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setPreparingProgress", 
+      "line_number": 8, 
+      "scope": "WheeledDashWidgetMeta.as_setPreparingProgressS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "WheeledDashWidgetMeta.as_setPreparingProgressS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 11, 
+      "scope": "WheeledDashWidgetMeta.as_setActiveProgressS"
+    }, 
+    {
+      "attribute": "as_setActiveProgress", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setActiveProgress", 
+      "line_number": 12, 
+      "scope": "WheeledDashWidgetMeta.as_setActiveProgressS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 12, 
+      "scope": "WheeledDashWidgetMeta.as_setActiveProgressS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 15, 
+      "scope": "WheeledDashWidgetMeta.as_isReducedCooldownS"
+    }, 
+    {
+      "attribute": "as_isReducedCooldown", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_isReducedCooldown", 
+      "line_number": 16, 
+      "scope": "WheeledDashWidgetMeta.as_isReducedCooldownS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 16, 
+      "scope": "WheeledDashWidgetMeta.as_isReducedCooldownS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WheeledDashWidgetMeta.as_setPreparingProgressS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WheeledDashWidgetMeta.as_setPreparingProgressS", 
+      "target_name": "self.flashObject.as_setPreparingProgress"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WheeledDashWidgetMeta.as_setActiveProgressS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WheeledDashWidgetMeta.as_setActiveProgressS", 
+      "target_name": "self.flashObject.as_setActiveProgress"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "WheeledDashWidgetMeta.as_isReducedCooldownS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WheeledDashWidgetMeta.as_isReducedCooldownS", 
+      "target_name": "self.flashObject.as_isReducedCooldown"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "WheeledDashWidgetMeta.as_setPreparingProgressS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "WheeledDashWidgetMeta.as_setPreparingProgressS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setPreparingProgress', ctx=Load()), args=[Name(id='progress', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "WheeledDashWidgetMeta.as_setActiveProgressS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "WheeledDashWidgetMeta.as_setActiveProgressS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setActiveProgress', ctx=Load()), args=[Name(id='progress', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "WheeledDashWidgetMeta.as_isReducedCooldownS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "WheeledDashWidgetMeta.as_isReducedCooldownS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_isReducedCooldown', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "WheeledDashWidgetMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "WheeledDashWidgetMeta.as_setPreparingProgressS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "WheeledDashWidgetMeta.as_setPreparingProgressS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "progress", 
+      "scope": "WheeledDashWidgetMeta.as_setPreparingProgressS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "WheeledDashWidgetMeta.as_setActiveProgressS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "WheeledDashWidgetMeta.as_setActiveProgressS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "progress", 
+      "scope": "WheeledDashWidgetMeta.as_setActiveProgressS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "WheeledDashWidgetMeta.as_isReducedCooldownS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "WheeledDashWidgetMeta.as_isReducedCooldownS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "value", 
+      "scope": "WheeledDashWidgetMeta.as_isReducedCooldownS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicWidget"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "WheeledDashWidgetMeta", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.vehicle_mechanics.mechanic_widgets.vehicle_mechanic_widget"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "WheeledDashWidgetMeta.WheeledDashWidgetMeta", 
+      "target_name": "VehicleMechanicWidget"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fd3f1b9725d41a45a6d8416c180244180cd5e03f", 
+  "size_bytes": 738, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/WheeledDashWidgetMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleMechanicWidget', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleMechanicWidget"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WheeledDashWidgetMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "WheeledDashWidgetMeta", 
+      "qualified_name": "WheeledDashWidgetMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "progress"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WheeledDashWidgetMeta.as_setPreparingProgressS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_setPreparingProgressS", 
+      "qualified_name": "WheeledDashWidgetMeta.as_setPreparingProgressS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "progress"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WheeledDashWidgetMeta.as_setActiveProgressS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "as_setActiveProgressS", 
+      "qualified_name": "WheeledDashWidgetMeta.as_setActiveProgressS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WheeledDashWidgetMeta.as_isReducedCooldownS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "as_isReducedCooldownS", 
+      "qualified_name": "WheeledDashWidgetMeta.as_isReducedCooldownS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "c906b586208b652202b8a825df9024b373ff48ce", 
+  "attribute_accesses": [], 
+  "bytecode_size_bytes": 2328, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [], 
+  "control_flow": [
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 7, 
+      "scope": "client"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 9, 
+      "scope": "client", 
+      "target": ""
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 12, 
+      "scope": "client"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 14, 
+      "scope": "client", 
+      "target": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_sxcjwa', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\9908b605cd06_client.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1351, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2328, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:35:06 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:35:06 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "client", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "ImportError", 
+      "scope": "client"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ImportError", 
+      "scope": "client"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "httplib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HTTPMessage"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "httplib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HTTP_PORT"
+        }, 
+        {
+          "alias": "", 
+          "name": "HTTPS_PORT"
+        }, 
+        {
+          "alias": "", 
+          "name": "CONTINUE"
+        }, 
+        {
+          "alias": "", 
+          "name": "SWITCHING_PROTOCOLS"
+        }, 
+        {
+          "alias": "", 
+          "name": "PROCESSING"
+        }, 
+        {
+          "alias": "", 
+          "name": "OK"
+        }, 
+        {
+          "alias": "", 
+          "name": "CREATED"
+        }, 
+        {
+          "alias": "", 
+          "name": "ACCEPTED"
+        }, 
+        {
+          "alias": "", 
+          "name": "NON_AUTHORITATIVE_INFORMATION"
+        }, 
+        {
+          "alias": "", 
+          "name": "NO_CONTENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "RESET_CONTENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "PARTIAL_CONTENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "MULTI_STATUS"
+        }, 
+        {
+          "alias": "", 
+          "name": "IM_USED"
+        }, 
+        {
+          "alias": "", 
+          "name": "MULTIPLE_CHOICES"
+        }, 
+        {
+          "alias": "", 
+          "name": "MOVED_PERMANENTLY"
+        }, 
+        {
+          "alias": "", 
+          "name": "FOUND"
+        }, 
+        {
+          "alias": "", 
+          "name": "SEE_OTHER"
+        }, 
+        {
+          "alias": "", 
+          "name": "NOT_MODIFIED"
+        }, 
+        {
+          "alias": "", 
+          "name": "USE_PROXY"
+        }, 
+        {
+          "alias": "", 
+          "name": "TEMPORARY_REDIRECT"
+        }, 
+        {
+          "alias": "", 
+          "name": "BAD_REQUEST"
+        }, 
+        {
+          "alias": "", 
+          "name": "UNAUTHORIZED"
+        }, 
+        {
+          "alias": "", 
+          "name": "PAYMENT_REQUIRED"
+        }, 
+        {
+          "alias": "", 
+          "name": "FORBIDDEN"
+        }, 
+        {
+          "alias": "", 
+          "name": "NOT_FOUND"
+        }, 
+        {
+          "alias": "", 
+          "name": "METHOD_NOT_ALLOWED"
+        }, 
+        {
+          "alias": "", 
+          "name": "NOT_ACCEPTABLE"
+        }, 
+        {
+          "alias": "", 
+          "name": "PROXY_AUTHENTICATION_REQUIRED"
+        }, 
+        {
+          "alias": "", 
+          "name": "REQUEST_TIMEOUT"
+        }, 
+        {
+          "alias": "", 
+          "name": "CONFLICT"
+        }, 
+        {
+          "alias": "", 
+          "name": "GONE"
+        }, 
+        {
+          "alias": "", 
+          "name": "LENGTH_REQUIRED"
+        }, 
+        {
+          "alias": "", 
+          "name": "PRECONDITION_FAILED"
+        }, 
+        {
+          "alias": "", 
+          "name": "REQUEST_ENTITY_TOO_LARGE"
+        }, 
+        {
+          "alias": "", 
+          "name": "REQUEST_URI_TOO_LONG"
+        }, 
+        {
+          "alias": "", 
+          "name": "UNSUPPORTED_MEDIA_TYPE"
+        }, 
+        {
+          "alias": "", 
+          "name": "REQUESTED_RANGE_NOT_SATISFIABLE"
+        }, 
+        {
+          "alias": "", 
+          "name": "EXPECTATION_FAILED"
+        }, 
+        {
+          "alias": "", 
+          "name": "UNPROCESSABLE_ENTITY"
+        }, 
+        {
+          "alias": "", 
+          "name": "LOCKED"
+        }, 
+        {
+          "alias": "", 
+          "name": "FAILED_DEPENDENCY"
+        }, 
+        {
+          "alias": "", 
+          "name": "UPGRADE_REQUIRED"
+        }, 
+        {
+          "alias": "", 
+          "name": "INTERNAL_SERVER_ERROR"
+        }, 
+        {
+          "alias": "", 
+          "name": "NOT_IMPLEMENTED"
+        }, 
+        {
+          "alias": "", 
+          "name": "BAD_GATEWAY"
+        }, 
+        {
+          "alias": "", 
+          "name": "SERVICE_UNAVAILABLE"
+        }, 
+        {
+          "alias": "", 
+          "name": "GATEWAY_TIMEOUT"
+        }, 
+        {
+          "alias": "", 
+          "name": "HTTP_VERSION_NOT_SUPPORTED"
+        }, 
+        {
+          "alias": "", 
+          "name": "INSUFFICIENT_STORAGE"
+        }, 
+        {
+          "alias": "", 
+          "name": "NOT_EXTENDED"
+        }, 
+        {
+          "alias": "", 
+          "name": "MAXAMOUNT"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "httplib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LineTooLong"
+        }, 
+        {
+          "alias": "", 
+          "name": "LineAndFileWrapper"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "httplib"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_CS_IDLE"
+        }, 
+        {
+          "alias": "", 
+          "name": "_CS_REQ_STARTED"
+        }, 
+        {
+          "alias": "", 
+          "name": "_CS_REQ_SENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "_MAXLINE"
+        }, 
+        {
+          "alias": "", 
+          "name": "_MAXHEADERS"
+        }, 
+        {
+          "alias": "", 
+          "name": "_is_legal_header_name"
+        }, 
+        {
+          "alias": "", 
+          "name": "_is_illegal_header_value"
+        }, 
+        {
+          "alias": "", 
+          "name": "_METHODS_EXPECTING_BODY"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "client", 
+      "target_name": "httplib"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "42772fb99613260111b308ab36611b01653cde5f", 
+  "size_bytes": 1351, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/http/client.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": []
+}

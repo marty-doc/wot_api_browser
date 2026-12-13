@@ -1,0 +1,1012 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Instance found in module global namespace", 
+      "id": "BattleRoyalePersonality|EXPOSES_RUNTIME_INSTANCE|PlayerEvents._PlayerEvents", 
+      "line_number": 0, 
+      "relation_type": "EXPOSES_RUNTIME_INSTANCE", 
+      "source_file": "REPL://module/BattleRoyalePersonality", 
+      "source_name": "BattleRoyalePersonality", 
+      "target_name": "PlayerEvents._PlayerEvents"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "BattleRoyalePersonality|IMPORTS|BigWorld", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/BattleRoyalePersonality", 
+      "source_name": "BattleRoyalePersonality", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "BattleRoyalePersonality|IMPORTS|battle_royale.gui.Scaleform.daapi.view.lobby.hangar_constants", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/BattleRoyalePersonality", 
+      "source_name": "BattleRoyalePersonality", 
+      "target_name": "battle_royale.gui.Scaleform.daapi.view.lobby.hangar_constants"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "BattleRoyalePersonality|IMPORTS|gui", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/BattleRoyalePersonality", 
+      "source_name": "BattleRoyalePersonality", 
+      "target_name": "gui"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "268483d014d57673e48c8c7a0e58a58fcf866f5b", 
+      "source": {
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 26 symbols and 4 relationships.", 
+      "timestamp_utc": "2026-12-12T22:38:17Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:38:17Z", 
+  "module": "BattleRoyalePersonality", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 26 runtime symbols and 4 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 35, 
+        "attribute_names": [
+          "ARENA_BONUS_TYPE", 
+          "BigWorld", 
+          "HAS_DEV_RESOURCES", 
+          "_onAvatarReadyBR", 
+          "absolute_import", 
+          "fini", 
+          "finiBRInput", 
+          "g_playerEvents", 
+          "gui", 
+          "hangar_constants", 
+          "init", 
+          "initBRInput", 
+          "initHangarGuiConsts", 
+          "initProgression", 
+          "preInit", 
+          "registerBRBattlePackages", 
+          "registerBRBattleQueueProvider", 
+          "registerBRBattleRepo", 
+          "registerBRBattleResultsComposer", 
+          "registerBREquipmentsItems", 
+          "registerBRGameControllers", 
+          "registerBRHangarPresetGetter", 
+          "registerBRLobbyPackages", 
+          "registerBRPrebattles", 
+          "registerBRSeasonProviderHandler", 
+          "registerBRTooltipsBuilders", 
+          "registerCustomSwf", 
+          "registerQuestFlags", 
+          "start"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality", 
+      "kind": "module", 
+      "module": "BattleRoyalePersonality", 
+      "name": "BattleRoyalePersonality", 
+      "qualified_name": "BattleRoyalePersonality", 
+      "representation": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 58, 
+        "attribute_names": [
+          "BATTLE_ROYALE_RANGE", 
+          "BATTLE_ROYALE_REGULAR_RANGE", 
+          "BATTLE_ROYALE_SOLO", 
+          "BATTLE_ROYALE_SQUAD", 
+          "BATTLE_ROYALE_SQUAD_RANGE", 
+          "BATTLE_ROYALE_TRN_SOLO", 
+          "BATTLE_ROYALE_TRN_SQUAD", 
+          "BOB", 
+          "CLAN", 
+          "COMP7", 
+          "COMP7_LIGHT", 
+          "CYBERSPORT", 
+          "EPIC_BATTLE", 
+          "EPIC_BATTLE_TRAINING", 
+          "EPIC_RANDOM", 
+          "EPIC_RANDOM_TRAINING", 
+          "EVENT_BATTLES", 
+          "EVENT_BATTLES_2", 
+          "EVENT_RANDOM", 
+          "EXTERNAL_RANGE", 
+          "FALLOUT_CLASSIC", 
+          "FALLOUT_MULTITEAM", 
+          "FALLOUT_RANGE", 
+          "FORT_BATTLE_2", 
+          "FUN_RANDOM", 
+          "GLOBAL_MAP", 
+          "GRINCH", 
+          "LAST_STAND", 
+          "LAST_STAND_HARD", 
+          "LAST_STAND_MEDIUM", 
+          "MAPBOX", 
+          "MAPS_TRAINING", 
+          "RANDOM_NP2", 
+          "RANDOM_RANGE", 
+          "RANGE", 
+          "RANKED", 
+          "REGULAR", 
+          "RTS", 
+          "RTS_1x1", 
+          "RTS_BATTLES", 
+          "RTS_BOOTCAMP", 
+          "RTS_RANGE", 
+          "SORTIE_2", 
+          "STORY_MODE_ONBOARDING", 
+          "STORY_MODE_REGULAR", 
+          "TOURNAMENT", 
+          "TOURNAMENT_CLAN", 
+          "TOURNAMENT_COMP7", 
+          "TOURNAMENT_EVENT", 
+          "TOURNAMENT_RANGE", 
+          "TOURNAMENT_REGULAR", 
+          "TRAINING", 
+          "TRAINING_COMP7", 
+          "UNKNOWN", 
+          "WEEKEND_BRAWL", 
+          "WINBACK"
+        ], 
+        "bases": []
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.ARENA_BONUS_TYPE", 
+      "kind": "class", 
+      "module": "BattleRoyalePersonality", 
+      "name": "ARENA_BONUS_TYPE", 
+      "qualified_name": "BattleRoyalePersonality.ARENA_BONUS_TYPE", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.HAS_DEV_RESOURCES", 
+      "kind": "constant", 
+      "module": "BattleRoyalePersonality", 
+      "name": "HAS_DEV_RESOURCES", 
+      "qualified_name": "BattleRoyalePersonality.HAS_DEV_RESOURCES", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality._onAvatarReadyBR", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "_onAvatarReadyBR", 
+      "qualified_name": "BattleRoyalePersonality._onAvatarReadyBR", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.fini", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "fini", 
+      "qualified_name": "BattleRoyalePersonality.fini", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.finiBRInput", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "finiBRInput", 
+      "qualified_name": "BattleRoyalePersonality.finiBRInput", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 83, 
+        "attribute_names": [
+          {
+            "name": "onPlayerEntityChangeCanceled", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onAccountGlobalRatingChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onServerStatsReceived", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onVehicleLockChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onEmptyBattleHintsQueue", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattleJoined", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattleRosterReceived", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onDisconnected", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onObservedByEnemy", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onAccountComponentsSynced", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattleLeft", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onAccountBecomePlayer", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onHideBattleHint", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onArenaJoinFailure", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onInventoryResync", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onNotification", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onKickedFromArena", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onCollectPrebattleInvites", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattleJoinFailure", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onAvatarObserverVehicleChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattleInvitationAccepted", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onKickedFromUnitsQueue", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onLoadingMilestoneReached", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onAvatarReady", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onAvatarBecomeNonPlayer", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onVehicleBecomeElite", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onAccountShowGUI", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onShowBattleHint", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattleInvitationsError", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onTracerReceived", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onOffersResync", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onUILoggingStarted", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onEnqueued", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattleInvitesStatus", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPlatformBlueprintsConvertSaleLimits", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onEventNotificationsChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onAvatarVehicleLeaveWorld", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onGuiCacheSyncCompleted", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onKickWhileLoginReceived", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onShopResyncStarted", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "crosshairPanelInitialized", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onStatsResync", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onSightPointerEnemySpotted", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onTeamChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onKickedFromPrebattle", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onLoginQueueNumberReceived", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPlayerEntityChanging", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattlesListReceived", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onEnqueueFailure", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onIGRTypeChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onAccountBecomeNonPlayer", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onArenaPeriodChange", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onRenewableSubscriptionStatusChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattleInvitesChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onRoundFinished", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onVehicleEntityCreated", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onDossiersResync", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrbDispatcherCreated", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "isPlayerEntityChanging", 
+            "type": "__builtin__.bool"
+          }, 
+          {
+            "name": "onClientUpdated", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onCenterIsLongDisconnected", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onQueueInfoReceived", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onDequeued", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onArenaListReceived", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onEventsDataChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onConfigModelUpdated", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onArenaCreated", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPMLocksChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattleAutoInvitesChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onWeeklyQuestsInfoChange", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onClanMembersListChanged", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onDailyQuestsInfoChange", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onBattleResultsReceived", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onServerReplayEntering", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onShopResync", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onShowDevelopmentInfo", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onUpdateSpecBattlesWindow", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onServerReplayExiting", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onAvatarBecomePlayer", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onKickedFromQueue", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onClientSynchronize", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPeripheryRoutingGroupReceived", 
+            "type": "Event.SafeEvent"
+          }, 
+          {
+            "name": "onPrebattleInvitationsChanged", 
+            "type": "Event.SafeEvent"
+          }
+        ], 
+        "class": "PlayerEvents._PlayerEvents"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.g_playerEvents", 
+      "kind": "runtime_instance", 
+      "module": "BattleRoyalePersonality", 
+      "name": "g_playerEvents", 
+      "qualified_name": "BattleRoyalePersonality.g_playerEvents", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.init", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "init", 
+      "qualified_name": "BattleRoyalePersonality.init", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.initBRInput", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "initBRInput", 
+      "qualified_name": "BattleRoyalePersonality.initBRInput", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.initHangarGuiConsts", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "initHangarGuiConsts", 
+      "qualified_name": "BattleRoyalePersonality.initHangarGuiConsts", 
+      "representation": "", 
+      "signature": "(guiConstants, personality)", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.initProgression", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "initProgression", 
+      "qualified_name": "BattleRoyalePersonality.initProgression", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.preInit", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "preInit", 
+      "qualified_name": "BattleRoyalePersonality.preInit", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBRBattlePackages", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBRBattlePackages", 
+      "qualified_name": "BattleRoyalePersonality.registerBRBattlePackages", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBRBattleQueueProvider", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBRBattleQueueProvider", 
+      "qualified_name": "BattleRoyalePersonality.registerBRBattleQueueProvider", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBRBattleRepo", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBRBattleRepo", 
+      "qualified_name": "BattleRoyalePersonality.registerBRBattleRepo", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBRBattleResultsComposer", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBRBattleResultsComposer", 
+      "qualified_name": "BattleRoyalePersonality.registerBRBattleResultsComposer", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBREquipmentsItems", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBREquipmentsItems", 
+      "qualified_name": "BattleRoyalePersonality.registerBREquipmentsItems", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBRGameControllers", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBRGameControllers", 
+      "qualified_name": "BattleRoyalePersonality.registerBRGameControllers", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBRHangarPresetGetter", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBRHangarPresetGetter", 
+      "qualified_name": "BattleRoyalePersonality.registerBRHangarPresetGetter", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBRLobbyPackages", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBRLobbyPackages", 
+      "qualified_name": "BattleRoyalePersonality.registerBRLobbyPackages", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBRPrebattles", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBRPrebattles", 
+      "qualified_name": "BattleRoyalePersonality.registerBRPrebattles", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBRSeasonProviderHandler", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBRSeasonProviderHandler", 
+      "qualified_name": "BattleRoyalePersonality.registerBRSeasonProviderHandler", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerBRTooltipsBuilders", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerBRTooltipsBuilders", 
+      "qualified_name": "BattleRoyalePersonality.registerBRTooltipsBuilders", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerCustomSwf", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerCustomSwf", 
+      "qualified_name": "BattleRoyalePersonality.registerCustomSwf", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.registerQuestFlags", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "registerQuestFlags", 
+      "qualified_name": "BattleRoyalePersonality.registerQuestFlags", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "BattleRoyalePersonality.start", 
+      "kind": "function", 
+      "module": "BattleRoyalePersonality", 
+      "name": "start", 
+      "qualified_name": "BattleRoyalePersonality.start", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "BattleRoyalePersonality", 
+        "path": "battle_royale/scripts/client/BattleRoyalePersonality.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "BattleRoyalePersonality runtime API", 
+  "unknowns": []
+}

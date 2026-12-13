@@ -1,0 +1,368 @@
+{
+  "analyzed_source_sha1": "ca6ae8124b2771f14f05c937afdec3c5f7301e41", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "ReceivedInviteWindowMeta.acceptInvite"
+    }, 
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 10, 
+      "scope": "ReceivedInviteWindowMeta.declineInvite"
+    }, 
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 13, 
+      "scope": "ReceivedInviteWindowMeta.cancelInvite"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 16, 
+      "scope": "ReceivedInviteWindowMeta.as_setTitleS"
+    }, 
+    {
+      "attribute": "as_setTitle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setTitle", 
+      "line_number": 17, 
+      "scope": "ReceivedInviteWindowMeta.as_setTitleS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 17, 
+      "scope": "ReceivedInviteWindowMeta.as_setTitleS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 20, 
+      "scope": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS"
+    }, 
+    {
+      "attribute": "as_setReceivedInviteInfo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setReceivedInviteInfo", 
+      "line_number": 21, 
+      "scope": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 21, 
+      "scope": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ReceivedInviteWindowMeta.acceptInvite", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ReceivedInviteWindowMeta.declineInvite", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ReceivedInviteWindowMeta.cancelInvite", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ReceivedInviteWindowMeta.as_setTitleS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ReceivedInviteWindowMeta.as_setTitleS", 
+      "target_name": "self.flashObject.as_setTitle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS", 
+      "target_name": "self.flashObject.as_setReceivedInviteInfo"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "ReceivedInviteWindowMeta.as_setTitleS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "ReceivedInviteWindowMeta.as_setTitleS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setTitle', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setReceivedInviteInfo', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ReceivedInviteWindowMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "ReceivedInviteWindowMeta.acceptInvite"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "ReceivedInviteWindowMeta.declineInvite"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "ReceivedInviteWindowMeta.cancelInvite"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "ReceivedInviteWindowMeta.as_setTitleS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "ReceivedInviteWindowMeta.as_setTitleS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "value", 
+      "scope": "ReceivedInviteWindowMeta.as_setTitleS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "value", 
+      "scope": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AbstractWindowView"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ReceivedInviteWindowMeta", 
+      "target_name": "gui.Scaleform.framework.entities.abstract.AbstractWindowView"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ReceivedInviteWindowMeta.ReceivedInviteWindowMeta", 
+      "target_name": "AbstractWindowView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ca6ae8124b2771f14f05c937afdec3c5f7301e41", 
+  "size_bytes": 771, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/ReceivedInviteWindowMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AbstractWindowView', ctx=Load())"
+      ], 
+      "bases": [
+        "AbstractWindowView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ReceivedInviteWindowMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ReceivedInviteWindowMeta", 
+      "qualified_name": "ReceivedInviteWindowMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ReceivedInviteWindowMeta.acceptInvite|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "acceptInvite", 
+      "qualified_name": "ReceivedInviteWindowMeta.acceptInvite", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ReceivedInviteWindowMeta.declineInvite|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "declineInvite", 
+      "qualified_name": "ReceivedInviteWindowMeta.declineInvite", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ReceivedInviteWindowMeta.cancelInvite|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "cancelInvite", 
+      "qualified_name": "ReceivedInviteWindowMeta.cancelInvite", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ReceivedInviteWindowMeta.as_setTitleS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "as_setTitleS", 
+      "qualified_name": "ReceivedInviteWindowMeta.as_setTitleS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "as_setReceivedInviteInfoS", 
+      "qualified_name": "ReceivedInviteWindowMeta.as_setReceivedInviteInfoS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

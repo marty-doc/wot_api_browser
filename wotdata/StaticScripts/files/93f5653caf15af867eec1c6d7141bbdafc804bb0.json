@@ -1,0 +1,647 @@
+{
+  "analyzed_source_sha1": "1b0a8b36f68ac198ce4287db793da6a0485bfc3a", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 12, 
+      "scope": "BaseEventBanner.__init__"
+    }, 
+    {
+      "attribute": "_isVisible", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isVisible", 
+      "line_number": 13, 
+      "scope": "BaseEventBanner.__init__"
+    }, 
+    {
+      "attribute": "_isVisible", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isVisible", 
+      "line_number": 17, 
+      "scope": "BaseEventBanner.isVisible"
+    }, 
+    {
+      "attribute": "ONE_HOUR", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "time_utils.ONE_HOUR", 
+      "line_number": 22, 
+      "scope": "BaseEventBanner.showTimerBeforeEventEnd"
+    }, 
+    {
+      "attribute": "setName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.setName", 
+      "line_number": 29, 
+      "scope": "BaseEventBanner.fillModel"
+    }, 
+    {
+      "attribute": "NAME", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.NAME", 
+      "line_number": 29, 
+      "scope": "BaseEventBanner.fillModel"
+    }, 
+    {
+      "attribute": "setShowTimerBeforeEventEnd", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.setShowTimerBeforeEventEnd", 
+      "line_number": 30, 
+      "scope": "BaseEventBanner.fillModel"
+    }, 
+    {
+      "attribute": "showTimerBeforeEventEnd", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.showTimerBeforeEventEnd", 
+      "line_number": 30, 
+      "scope": "BaseEventBanner.fillModel"
+    }, 
+    {
+      "attribute": "_isVisible", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isVisible", 
+      "line_number": 45, 
+      "scope": "BaseEventBanner.onAppear"
+    }, 
+    {
+      "attribute": "_isVisible", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isVisible", 
+      "line_number": 48, 
+      "scope": "BaseEventBanner.onDisappear"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseEventBanner.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseEventBanner.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseEventBanner.fillModel", 
+      "target_name": "model.setName"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BaseEventBanner.fillModel", 
+      "target_name": "model.setShowTimerBeforeEventEnd"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "base_event_banner", 
+      "test": "Name(id='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "BaseEventBanner.__init__", 
+      "target": "self._isVisible", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "BaseEventBanner.isVisible", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_isVisible', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "BaseEventBanner.showTimerBeforeEventEnd", 
+      "value_expression": "BinOp(left=Name(id='hoursBeforeEnd', ctx=Load()), op=Mult(), right=Attribute(value=Name(id='time_utils', ctx=Load()), attr='ONE_HOUR', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "BaseEventBanner.playAppearAnim", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "BaseEventBanner.createToolTipContent", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 45, 
+      "scope": "BaseEventBanner.onAppear", 
+      "target": "self._isVisible", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 48, 
+      "scope": "BaseEventBanner.onDisappear", 
+      "target": "self._isVisible", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "base_event_banner", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "TYPE_CHECKING", 
+      "scope": "base_event_banner"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "super", 
+      "scope": "BaseEventBanner.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "BaseEventBanner", 
+      "scope": "BaseEventBanner.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "BaseEventBanner.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "BaseEventBanner.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "False", 
+      "scope": "BaseEventBanner.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "BaseEventBanner.isVisible"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "hoursBeforeEnd", 
+      "scope": "BaseEventBanner.showTimerBeforeEventEnd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "time_utils", 
+      "scope": "BaseEventBanner.showTimerBeforeEventEnd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "False", 
+      "scope": "BaseEventBanner.playAppearAnim"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "model", 
+      "scope": "BaseEventBanner.fillModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "BaseEventBanner.fillModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "model", 
+      "scope": "BaseEventBanner.fillModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "BaseEventBanner.fillModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "None", 
+      "scope": "BaseEventBanner.createToolTipContent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "self", 
+      "scope": "BaseEventBanner.onAppear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "True", 
+      "scope": "BaseEventBanner.onAppear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "self", 
+      "scope": "BaseEventBanner.onDisappear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "False", 
+      "scope": "BaseEventBanner.onDisappear"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_event_banner", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TYPE_CHECKING"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_event_banner", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "time_utils"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_event_banner", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EventBannerModel"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_event_banner", 
+      "target_name": "gui.impl.gen.view_models.views.lobby.user_missions.widget.event_banner_model"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "base_event_banner.BaseEventBanner", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1b0a8b36f68ac198ce4287db793da6a0485bfc3a", 
+  "size_bytes": 1371, 
+  "source_path": "scripts/client/gui/impl/lobby/user_missions/hangar_widget/event_banners/base_event_banner.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "BaseEventBanner", 
+      "qualified_name": "BaseEventBanner", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.NAME|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "NAME", 
+      "qualified_name": "BaseEventBanner.NAME", 
+      "value_expression": "Str(s='')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "__init__", 
+      "qualified_name": "BaseEventBanner.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.isVisible|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "isVisible", 
+      "qualified_name": "BaseEventBanner.isVisible", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.showTimerBeforeEventEnd|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "showTimerBeforeEventEnd", 
+      "qualified_name": "BaseEventBanner.showTimerBeforeEventEnd", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.showTimerBeforeEventEnd.hoursBeforeEnd|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "hoursBeforeEnd", 
+      "qualified_name": "BaseEventBanner.showTimerBeforeEventEnd.hoursBeforeEnd", 
+      "value_expression": "Num(n=72)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.playAppearAnim|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "playAppearAnim", 
+      "qualified_name": "BaseEventBanner.playAppearAnim", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "model"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.fillModel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "fillModel", 
+      "qualified_name": "BaseEventBanner.fillModel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "event"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.createToolTipContent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "createToolTipContent", 
+      "qualified_name": "BaseEventBanner.createToolTipContent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.onClick|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "onClick", 
+      "qualified_name": "BaseEventBanner.onClick", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.onAppearAnimationPlayed|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 38, 
+      "name": "onAppearAnimationPlayed", 
+      "qualified_name": "BaseEventBanner.onAppearAnimationPlayed", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.prepare|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 41, 
+      "name": "prepare", 
+      "qualified_name": "BaseEventBanner.prepare", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.onAppear|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 44, 
+      "name": "onAppear", 
+      "qualified_name": "BaseEventBanner.onAppear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.onDisappear|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 47, 
+      "name": "onDisappear", 
+      "qualified_name": "BaseEventBanner.onDisappear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.startPersistentListening|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 50, 
+      "name": "startPersistentListening", 
+      "qualified_name": "BaseEventBanner.startPersistentListening", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BaseEventBanner.stopPersistentListening|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 53, 
+      "name": "stopPersistentListening", 
+      "qualified_name": "BaseEventBanner.stopPersistentListening", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

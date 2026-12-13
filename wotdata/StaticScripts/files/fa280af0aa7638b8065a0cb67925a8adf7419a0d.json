@@ -1,0 +1,659 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "c6cb9b3879311fc546d458dd91a8f705dbc958a6", 
+  "attribute_accesses": [
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "battleType.startswith", 
+      "line_number": 10, 
+      "scope": "isComp7Archive"
+    }, 
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "battleType.startswith", 
+      "line_number": 14, 
+      "scope": "isComp7Season"
+    }, 
+    {
+      "attribute": "rpartition", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "battleType.rpartition", 
+      "line_number": 18, 
+      "scope": "getArchiveName"
+    }, 
+    {
+      "attribute": "rpartition", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "battleType.rpartition", 
+      "line_number": 23, 
+      "scope": "getSeasonName"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 28, 
+      "scope": "getDropdownKeyByArchiveName"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 32, 
+      "scope": "getDropdownKeyBySeason"
+    }
+  ], 
+  "bytecode_size_bytes": 2534, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isComp7Archive", 
+      "target_name": "battleType.startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isComp7Season", 
+      "target_name": "battleType.startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getArchiveName", 
+      "target_name": "battleType.rpartition"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getSeasonName", 
+      "target_name": "battleType.rpartition"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getDropdownKeyByArchiveName", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "getDropdownKeyBySeason", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getBattleHandlers", 
+      "target_name": "getDropdownKeyByArchiveName"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getBattleHandlers", 
+      "target_name": "DropdownData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getBattleHandlers", 
+      "target_name": "getDropdownKeyBySeason"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 43, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getBattleHandlers", 
+      "target_name": "DropdownData"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "isComp7Archive", 
+      "value_expression": "Call(func=Attribute(value=Name(id='battleType', ctx=Load()), attr='startswith', ctx=Load()), args=[Name(id='COMP7_ARCHIVE_DROPDOWN_KEY_PREFIX', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "isComp7Season", 
+      "value_expression": "Call(func=Attribute(value=Name(id='battleType', ctx=Load()), attr='startswith', ctx=Load()), args=[Name(id='COMP7_SEASON_DROPDOWN_KEY_PREFIX', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "getArchiveName", 
+      "value_expression": "Name(id='archiveName', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "getSeasonName", 
+      "value_expression": "Name(id='seasonName', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "getDropdownKeyByArchiveName", 
+      "value_expression": "Call(func=Attribute(value=Str(s='{}{}'), attr='format', ctx=Load()), args=[Name(id='COMP7_ARCHIVE_DROPDOWN_KEY_PREFIX', ctx=Load()), Name(id='archiveName', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "getDropdownKeyBySeason", 
+      "value_expression": "Call(func=Attribute(value=Str(s='{}{}'), attr='format', ctx=Load()), args=[Name(id='COMP7_SEASON_DROPDOWN_KEY_PREFIX', ctx=Load()), Name(id='season', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Name(id='COMP7_ARCHIVE_NAMES', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 37, 
+      "scope": "getBattleHandlers", 
+      "target": "Name(id='archiveName', ctx=Store())"
+    }, 
+    {
+      "iterator": "Name(id='COMP7_SEASON_NUMBERS', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 41, 
+      "scope": "getBattleHandlers", 
+      "target": "Name(id='season', ctx=Store())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 45, 
+      "scope": "getBattleHandlers", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_767_69', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\fa280af0aa76_comp7_profile_helper.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1617, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2534, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:04:08 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:04:08 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "comp7_profile_helper", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "battleType", 
+      "scope": "isComp7Archive"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "COMP7_ARCHIVE_DROPDOWN_KEY_PREFIX", 
+      "scope": "isComp7Archive"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "battleType", 
+      "scope": "isComp7Season"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "COMP7_SEASON_DROPDOWN_KEY_PREFIX", 
+      "scope": "isComp7Season"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "battleType", 
+      "scope": "getArchiveName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "COMP7_ARCHIVE_DROPDOWN_KEY_PREFIX", 
+      "scope": "getArchiveName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "archiveName", 
+      "scope": "getArchiveName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "battleType", 
+      "scope": "getSeasonName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "COMP7_SEASON_DROPDOWN_KEY_PREFIX", 
+      "scope": "getSeasonName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "seasonName", 
+      "scope": "getSeasonName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "COMP7_ARCHIVE_DROPDOWN_KEY_PREFIX", 
+      "scope": "getDropdownKeyByArchiveName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "archiveName", 
+      "scope": "getDropdownKeyByArchiveName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "COMP7_SEASON_DROPDOWN_KEY_PREFIX", 
+      "scope": "getDropdownKeyBySeason"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "season", 
+      "scope": "getDropdownKeyBySeason"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "COMP7_ARCHIVE_NAMES", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "getDropdownKeyByArchiveName", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "archiveName", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "result", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "dropdownKey", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "DropdownData", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "False", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "archiveName", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "COMP7_SEASON_NUMBERS", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "getDropdownKeyBySeason", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "season", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "result", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "dropdownKey", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "DropdownData", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "False", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "season", 
+      "scope": "getBattleHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "result", 
+      "scope": "getBattleHandlers"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_profile_helper", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DropdownData"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "comp7_profile_helper", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.profile.ProfileSection"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b901ab014a7dc6e5a154e731394d1d921c9c7a24", 
+  "size_bytes": 1617, 
+  "source_path": "scripts/client/comp7/gui/Scaleform/daapi/view/lobby/profile/comp7_profile_helper.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COMP7_SEASON_NUMBERS|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "COMP7_SEASON_NUMBERS", 
+      "qualified_name": "COMP7_SEASON_NUMBERS", 
+      "value_expression": "Tuple(elts=[Num(n=1)], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COMP7_ARCHIVE_NAMES|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "COMP7_ARCHIVE_NAMES", 
+      "qualified_name": "COMP7_ARCHIVE_NAMES", 
+      "value_expression": "Tuple(elts=[Str(s='Griffin'), Str(s='Pegasus'), Str(s='Manticore'), Str(s='Dragon')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COMP7_ARCHIVE_DROPDOWN_KEY_PREFIX|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "COMP7_ARCHIVE_DROPDOWN_KEY_PREFIX", 
+      "qualified_name": "COMP7_ARCHIVE_DROPDOWN_KEY_PREFIX", 
+      "value_expression": "Str(s='comp7_archive_')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "COMP7_SEASON_DROPDOWN_KEY_PREFIX|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "COMP7_SEASON_DROPDOWN_KEY_PREFIX", 
+      "qualified_name": "COMP7_SEASON_DROPDOWN_KEY_PREFIX", 
+      "value_expression": "Str(s='comp7_season_')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "battleType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isComp7Archive|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "isComp7Archive", 
+      "qualified_name": "isComp7Archive", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "battleType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isComp7Season|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "isComp7Season", 
+      "qualified_name": "isComp7Season", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "battleType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getArchiveName|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getArchiveName", 
+      "qualified_name": "getArchiveName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "battleType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSeasonName|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "getSeasonName", 
+      "qualified_name": "getSeasonName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "archiveName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getDropdownKeyByArchiveName|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "getDropdownKeyByArchiveName", 
+      "qualified_name": "getDropdownKeyByArchiveName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "season"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getDropdownKeyBySeason|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "getDropdownKeyBySeason", 
+      "qualified_name": "getDropdownKeyBySeason", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBattleHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "getBattleHandlers", 
+      "qualified_name": "getBattleHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBattleHandlers.result|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "result", 
+      "qualified_name": "getBattleHandlers.result", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBattleHandlers.dropdownKey|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "dropdownKey", 
+      "qualified_name": "getBattleHandlers.dropdownKey", 
+      "value_expression": "Call(func=Name(id='getDropdownKeyByArchiveName', ctx=Load()), args=[Name(id='archiveName', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBattleHandlers.dropdownKey|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "dropdownKey", 
+      "qualified_name": "getBattleHandlers.dropdownKey", 
+      "value_expression": "Call(func=Name(id='getDropdownKeyBySeason', ctx=Load()), args=[Name(id='season', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

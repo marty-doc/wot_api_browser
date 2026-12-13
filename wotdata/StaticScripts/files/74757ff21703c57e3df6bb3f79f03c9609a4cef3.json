@@ -1,0 +1,130 @@
+{
+  "analyzed_source_sha1": "434402c362124d5c65ab7a4be9d7f0097ad6f9f1", 
+  "attribute_accesses": [
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "quest.getID().startswith", 
+      "line_number": 5, 
+      "scope": "getEventNameByQuest"
+    }, 
+    {
+      "attribute": "getID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "quest.getID", 
+      "line_number": 5, 
+      "scope": "getEventNameByQuest"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getEventNameByQuest", 
+      "target_name": "quest.getID().startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getEventNameByQuest", 
+      "target_name": "quest.getID"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "getEventNameByQuest", 
+      "test": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='quest', ctx=Load()), attr='getID', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='startswith', ctx=Load()), args=[Name(id='ANNIVERSARY_EVENT_PREFIX', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 6, 
+      "scope": "getEventNameByQuest", 
+      "value_expression": "Name(id='ANNIVERSARY_EVENT_PREFIX', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "getEventNameByQuest", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "anniversary_helper", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "quest", 
+      "scope": "getEventNameByQuest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "ANNIVERSARY_EVENT_PREFIX", 
+      "scope": "getEventNameByQuest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "ANNIVERSARY_EVENT_PREFIX", 
+      "scope": "getEventNameByQuest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "None", 
+      "scope": "getEventNameByQuest"
+    }
+  ], 
+  "relationships": [], 
+  "schema_version": 2, 
+  "sha1": "434402c362124d5c65ab7a4be9d7f0097ad6f9f1", 
+  "size_bytes": 289, 
+  "source_path": "scripts/client/gui/server_events/anniversary_helper.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ANNIVERSARY_EVENT_PREFIX|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "ANNIVERSARY_EVENT_PREFIX", 
+      "qualified_name": "ANNIVERSARY_EVENT_PREFIX", 
+      "value_expression": "Str(s='anniversary_ga')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "quest"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getEventNameByQuest|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 4, 
+      "name": "getEventNameByQuest", 
+      "qualified_name": "getEventNameByQuest", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

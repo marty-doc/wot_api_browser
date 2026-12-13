@@ -1,0 +1,437 @@
+{
+  "analyzed_source_sha1": "883e731c08421d0de71e25afd310f0d5c114a5b0", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 12, 
+      "scope": "AbilityBinderCommand"
+    }, 
+    {
+      "attribute": "isFiredList", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CommandMapping.g_instance.isFiredList", 
+      "line_number": 15, 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "attribute": "g_instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CommandMapping.g_instance", 
+      "line_number": 15, 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "attribute": "isKeyDown", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.isKeyDown", 
+      "line_number": 17, 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "attribute": "KEY_CAPSLOCK", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Keys.KEY_CAPSLOCK", 
+      "line_number": 17, 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "attribute": "ammo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.guiSessionProvider.shared.ammo", 
+      "line_number": 19, 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "attribute": "shared", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.guiSessionProvider.shared", 
+      "line_number": 19, 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "attribute": "guiSessionProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.guiSessionProvider", 
+      "line_number": 19, 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "attribute": "handleAmmoChoice", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ammoCtrl.handleAmmoChoice", 
+      "line_number": 21, 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AbilityBinderCommand", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AbilityBinderCommand.handleKeyEvent", 
+      "target_name": "CommandMapping.g_instance.isFiredList"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AbilityBinderCommand.handleKeyEvent", 
+      "target_name": "BigWorld.isKeyDown"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AbilityBinderCommand.handleKeyEvent", 
+      "target_name": "ammoCtrl.handleAmmoChoice"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "AbilityBinderCommand.handleKeyEvent", 
+      "test": "BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Name(id='isDown', ctx=Load())), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Attribute(value=Name(id='CommandMapping', ctx=Load()), attr='g_instance', ctx=Load()), attr='isFiredList', ctx=Load()), args=[Name(id='ABILITY_COMMANDS', ctx=Load()), Name(id='key', ctx=Load())], keywords=[], starargs=None, kwargs=None))])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "AbilityBinderCommand.handleKeyEvent", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "AbilityBinderCommand.handleKeyEvent", 
+      "test": "BoolOp(op=Or(), values=[Name(id='mods', ctx=Load()), Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='isKeyDown', ctx=Load()), args=[Attribute(value=Name(id='Keys', ctx=Load()), attr='KEY_CAPSLOCK', ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "AbilityBinderCommand.handleKeyEvent", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "AbilityBinderCommand.handleKeyEvent", 
+      "test": "Name(id='ammoCtrl', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "AbilityBinderCommand.handleKeyEvent", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "AbilityBinderCommand.handleKeyEvent", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ability_binder", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "dependency", 
+      "scope": "AbilityBinderCommand"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "IBattleSessionProvider", 
+      "scope": "AbilityBinderCommand"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "isDown", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "CommandMapping", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ABILITY_COMMANDS", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "key", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "False", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "mods", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "BigWorld", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "Keys", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "False", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "ammoCtrl", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "ammoCtrl", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "key", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "True", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "False", 
+      "scope": "AbilityBinderCommand.handleKeyEvent"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_binder", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_binder", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_binder", 
+      "target_name": "Keys"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_binder", 
+      "target_name": "CommandMapping"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "InputHandlerCommand"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_binder", 
+      "target_name": "AvatarInputHandler.commands.input_handler_command"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ABILITY_COMMANDS"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_binder", 
+      "target_name": "grinch.gui.grinch_gui_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_binder", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleSessionProvider"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ability_binder", 
+      "target_name": "skeletons.gui.battle_session"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "ability_binder.AbilityBinderCommand", 
+      "target_name": "InputHandlerCommand"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "883e731c08421d0de71e25afd310f0d5c114a5b0", 
+  "size_bytes": 995, 
+  "source_path": "scripts/client/grinch/avatar_input_handler/commands/ability_binder.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='InputHandlerCommand', ctx=Load())"
+      ], 
+      "bases": [
+        "InputHandlerCommand"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AbilityBinderCommand|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "AbilityBinderCommand", 
+      "qualified_name": "AbilityBinderCommand", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AbilityBinderCommand.guiSessionProvider|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "guiSessionProvider", 
+      "qualified_name": "AbilityBinderCommand.guiSessionProvider", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IBattleSessionProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isDown", 
+        "key", 
+        "mods", 
+        "event"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AbilityBinderCommand.handleKeyEvent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "handleKeyEvent", 
+      "qualified_name": "AbilityBinderCommand.handleKeyEvent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AbilityBinderCommand.handleKeyEvent.ammoCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "ammoCtrl", 
+      "qualified_name": "AbilityBinderCommand.handleKeyEvent.ammoCtrl", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='guiSessionProvider', ctx=Load()), attr='shared', ctx=Load()), attr='ammo', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

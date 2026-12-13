@@ -1,0 +1,543 @@
+{
+  "analyzed_source_sha1": "1145b41ac6dfc8512ea240a55be0bdbb497855d3", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 8, 
+      "scope": "DAAPIEntity.__init__"
+    }, 
+    {
+      "attribute": "__flashObject", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__flashObject", 
+      "line_number": 9, 
+      "scope": "DAAPIEntity.__init__"
+    }, 
+    {
+      "attribute": "__isDAAPIInited", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "DAAPIEntity.__init__"
+    }, 
+    {
+      "attribute": "__flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__flashObject", 
+      "line_number": 15, 
+      "scope": "DAAPIEntity.flashObject"
+    }, 
+    {
+      "attribute": "__isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__isDAAPIInited", 
+      "line_number": 18, 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "attribute": "__flashObject", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__flashObject", 
+      "line_number": 19, 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "attribute": "script", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__flashObject.script", 
+      "line_number": 21, 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "attribute": "__flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__flashObject", 
+      "line_number": 21, 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "attribute": "__isDAAPIInited", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__isDAAPIInited", 
+      "line_number": 22, 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "attribute": "script", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__flashObject.script", 
+      "line_number": 26, 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "attribute": "__flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__flashObject", 
+      "line_number": 26, 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "attribute": "__isDAAPIInited", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__isDAAPIInited", 
+      "line_number": 27, 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "attribute": "__flashObject", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__flashObject", 
+      "line_number": 28, 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "attribute": "__isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__isDAAPIInited", 
+      "line_number": 32, 
+      "scope": "DAAPIEntity._isDAAPIInited"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DAAPIEntity.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DAAPIEntity.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "DAAPIEntity.__init__", 
+      "target": "self.__flashObject", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "DAAPIEntity.__init__", 
+      "target": "self.__isDAAPIInited", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "DAAPIEntity.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "DAAPIEntity.flashObject", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__flashObject', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "DAAPIEntity.turnDAAPIon", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='__isDAAPIInited', ctx=Load()))"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 19, 
+      "scope": "DAAPIEntity.turnDAAPIon", 
+      "target": "self.__flashObject", 
+      "value_expression": "Name(id='movieClip', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "DAAPIEntity.turnDAAPIon", 
+      "test": "Name(id='setScript', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 21, 
+      "scope": "DAAPIEntity.turnDAAPIon", 
+      "target": "self.__flashObject.script", 
+      "value_expression": "Name(id='self', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 22, 
+      "scope": "DAAPIEntity.turnDAAPIon", 
+      "target": "self.__isDAAPIInited", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "DAAPIEntity.turnDAAPIoff", 
+      "test": "Name(id='isScriptSet', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 26, 
+      "scope": "DAAPIEntity.turnDAAPIoff", 
+      "target": "self.__flashObject.script", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 27, 
+      "scope": "DAAPIEntity.turnDAAPIoff", 
+      "target": "self.__isDAAPIInited", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 28, 
+      "scope": "DAAPIEntity.turnDAAPIoff", 
+      "target": "self.__flashObject", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "DAAPIEntity.turnDAAPIoff", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "DAAPIEntity._isDAAPIInited", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__isDAAPIInited', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "DAAPIEntity", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "super", 
+      "scope": "DAAPIEntity.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "DAAPIEntity", 
+      "scope": "DAAPIEntity.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "DAAPIEntity.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "DAAPIEntity.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "None", 
+      "scope": "DAAPIEntity.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "DAAPIEntity.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "False", 
+      "scope": "DAAPIEntity.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "DAAPIEntity.flashObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "movieClip", 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "setScript", 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "True", 
+      "scope": "DAAPIEntity.turnDAAPIon"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "isScriptSet", 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "None", 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "False", 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "None", 
+      "scope": "DAAPIEntity.turnDAAPIoff"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "self", 
+      "scope": "DAAPIEntity._isDAAPIInited"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DAAPIEntity", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EventSystemEntity"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "DAAPIEntity", 
+      "target_name": "gui.Scaleform.framework.entities.EventSystemEntity"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "DAAPIEntity.DAAPIEntity", 
+      "target_name": "EventSystemEntity"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1145b41ac6dfc8512ea240a55be0bdbb497855d3", 
+  "size_bytes": 1022, 
+  "source_path": "scripts/client/gui/Scaleform/framework/entities/DAAPIEntity.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='EventSystemEntity', ctx=Load())"
+      ], 
+      "bases": [
+        "EventSystemEntity"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DAAPIEntity|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "DAAPIEntity", 
+      "qualified_name": "DAAPIEntity", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DAAPIEntity.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "DAAPIEntity.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DAAPIEntity.flashObject|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "flashObject", 
+      "qualified_name": "DAAPIEntity.flashObject", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "setScript", 
+        "movieClip"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DAAPIEntity.turnDAAPIon|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "turnDAAPIon", 
+      "qualified_name": "DAAPIEntity.turnDAAPIon", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isScriptSet"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DAAPIEntity.turnDAAPIoff|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "turnDAAPIoff", 
+      "qualified_name": "DAAPIEntity.turnDAAPIoff", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DAAPIEntity._isDAAPIInited|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "_isDAAPIInited", 
+      "qualified_name": "DAAPIEntity._isDAAPIInited", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "analyzed_source_sha1": "a475e3f694dc6c53302944624aa3e9c54a3393fe", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS"
+    }, 
+    {
+      "attribute": "as_setPlatoonTitle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setPlatoonTitle", 
+      "line_number": 8, 
+      "scope": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 11, 
+      "scope": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS"
+    }, 
+    {
+      "attribute": "as_setMaxDisplayedInviteMessages", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setMaxDisplayedInviteMessages", 
+      "line_number": 12, 
+      "scope": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 12, 
+      "scope": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS", 
+      "target_name": "self.flashObject.as_setPlatoonTitle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS", 
+      "target_name": "self.flashObject.as_setMaxDisplayedInviteMessages"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setPlatoonTitle', ctx=Load()), args=[Name(id='title', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setMaxDisplayedInviteMessages', ctx=Load()), args=[Name(id='maxInvites', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "FrontlinePlatoonPanelMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "title", 
+      "scope": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "maxInvites", 
+      "scope": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PlayersPanel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FrontlinePlatoonPanelMeta", 
+      "target_name": "gui.Scaleform.daapi.view.battle.classic.players_panel"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "FrontlinePlatoonPanelMeta.FrontlinePlatoonPanelMeta", 
+      "target_name": "PlayersPanel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a475e3f694dc6c53302944624aa3e9c54a3393fe", 
+  "size_bytes": 569, 
+  "source_path": "scripts/client/frontline/gui/Scaleform/daapi/view/meta/FrontlinePlatoonPanelMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PlayersPanel', ctx=Load())"
+      ], 
+      "bases": [
+        "PlayersPanel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlinePlatoonPanelMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "FrontlinePlatoonPanelMeta", 
+      "qualified_name": "FrontlinePlatoonPanelMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "title"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_setPlatoonTitleS", 
+      "qualified_name": "FrontlinePlatoonPanelMeta.as_setPlatoonTitleS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "maxInvites"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "as_setMaxDisplayedInviteMessagesS", 
+      "qualified_name": "FrontlinePlatoonPanelMeta.as_setMaxDisplayedInviteMessagesS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

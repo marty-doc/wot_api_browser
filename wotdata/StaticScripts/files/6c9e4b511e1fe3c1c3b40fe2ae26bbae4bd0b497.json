@@ -1,0 +1,753 @@
+{
+  "analyzed_source_sha1": "99c8672fcc821bdca862e9ee8fcc54f0fa2c58a4", 
+  "attribute_accesses": [
+    {
+      "attribute": "LOBBY_STORE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.LOBBY_STORE", 
+      "line_number": 26, 
+      "scope": "_OpenTabWebApi._getVehiclePreviewReturnAlias"
+    }, 
+    {
+      "attribute": "__getReturnCallback", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__getReturnCallback", 
+      "line_number": 29, 
+      "scope": "_OpenTabWebApi._getVehiclePreviewReturnCallback"
+    }, 
+    {
+      "attribute": "back_url", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.back_url", 
+      "line_number": 29, 
+      "scope": "_OpenTabWebApi._getVehiclePreviewReturnCallback"
+    }, 
+    {
+      "attribute": "__getReturnCallback", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__getReturnCallback", 
+      "line_number": 32, 
+      "scope": "_OpenTabWebApi._getVehicleStylePreviewCallback"
+    }, 
+    {
+      "attribute": "back_url", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.back_url", 
+      "line_number": 32, 
+      "scope": "_OpenTabWebApi._getVehicleStylePreviewCallback"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_OpenTabWebApi._getVehiclePreviewReturnCallback", 
+      "target_name": "self.__getReturnCallback"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_OpenTabWebApi._getVehicleStylePreviewCallback", 
+      "target_name": "self.__getReturnCallback"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_OpenTabWebApi.__getReturnCallback", 
+      "target_name": "showShop"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 65, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "createShopWebHandlers", 
+      "target_name": "webApiCollection"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "_OpenTabWebApi._getVehiclePreviewReturnAlias", 
+      "value_expression": "Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='LOBBY_STORE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "_OpenTabWebApi._getVehiclePreviewReturnCallback", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='__getReturnCallback', ctx=Load()), args=[Attribute(value=Name(id='cmd', ctx=Load()), attr='back_url', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "_OpenTabWebApi._getVehicleStylePreviewCallback", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='__getReturnCallback', ctx=Load()), args=[Attribute(value=Name(id='cmd', ctx=Load()), attr='back_url', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 35, 
+      "scope": "_OpenTabWebApi.__getReturnCallback", 
+      "test": "Compare(left=Name(id='backUrl', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 36, 
+      "scope": "_OpenTabWebApi.__getReturnCallback", 
+      "value_expression": "Lambda(args=arguments(args=[], vararg=None, kwarg=None, defaults=[]), body=Call(func=Name(id='showShop', ctx=Load()), args=[Name(id='backUrl', ctx=Load())], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 38, 
+      "scope": "_OpenTabWebApi.__getReturnCallback", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 65, 
+      "scope": "createShopWebHandlers", 
+      "value_expression": "Call(func=Name(id='webApiCollection', ctx=Load()), args=[], keywords=[], starargs=Name(id='_SHOP_HANDLERS', ctx=Load()), kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "web_handlers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "VIEW_ALIAS", 
+      "scope": "_OpenTabWebApi._getVehiclePreviewReturnAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "_OpenTabWebApi._getVehiclePreviewReturnCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "cmd", 
+      "scope": "_OpenTabWebApi._getVehiclePreviewReturnCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "self", 
+      "scope": "_OpenTabWebApi._getVehicleStylePreviewCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "cmd", 
+      "scope": "_OpenTabWebApi._getVehicleStylePreviewCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "backUrl", 
+      "scope": "_OpenTabWebApi.__getReturnCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "None", 
+      "scope": "_OpenTabWebApi.__getReturnCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "showShop", 
+      "scope": "_OpenTabWebApi.__getReturnCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "backUrl", 
+      "scope": "_OpenTabWebApi.__getReturnCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "CloseWindowWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "OpenWindowWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "NotificationWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "_OpenTabWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "RequestWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "ShopWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 47, 
+      "name": "SoundWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "SoundStateWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "HangarSoundWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "UtilWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "FrontLineWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "HeroTankWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "BattlePassWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "ClansWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "RankedBattlesWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 56, 
+      "name": "BlueprintsConvertSaleWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "PlatformWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "QuestsWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "UILoggingWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 60, 
+      "name": "SeniorityAwardsWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 61, 
+      "name": "PersonalExchangeRatesDiscountsWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "LootBoxSystemWebApi", 
+      "scope": "web_handlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "webApiCollection", 
+      "scope": "createShopWebHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "_SHOP_HANDLERS", 
+      "scope": "createShopWebHandlers"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "showShop"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "gui.shared.event_dispatcher"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VIEW_ALIAS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "gui.Scaleform.daapi.settings.views"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "webApiCollection"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ClansWebApi"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.clans"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PersonalExchangeRatesDiscountsWebApi"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.exchange"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PlatformWebApi"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.platform"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "QuestsWebApi"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.quests"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LootBoxSystemWebApi"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.loot_boxes_system"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RankedBattlesWebApi"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.ranked_battles"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RequestWebApi"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.request"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SeniorityAwardsWebApi"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.seniority_awards"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SoundWebApi"
+        }, 
+        {
+          "alias": "", 
+          "name": "SoundStateWebApi"
+        }, 
+        {
+          "alias": "", 
+          "name": "HangarSoundWebApi"
+        }
+      ], 
+      "line_number": 14, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.sound"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ShopWebApi"
+        }
+      ], 
+      "line_number": 15, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.shop"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HeroTankWebApi"
+        }
+      ], 
+      "line_number": 16, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.hero_tank"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattlePassWebApi"
+        }
+      ], 
+      "line_number": 17, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.battle_pass"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NotificationWebApi"
+        }, 
+        {
+          "alias": "", 
+          "name": "OpenWindowWebApi"
+        }, 
+        {
+          "alias": "", 
+          "name": "OpenTabWebApi"
+        }, 
+        {
+          "alias": "", 
+          "name": "CloseWindowWebApi"
+        }, 
+        {
+          "alias": "", 
+          "name": "UtilWebApi"
+        }
+      ], 
+      "line_number": 18, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.ui"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FrontLineWebApi"
+        }
+      ], 
+      "line_number": 19, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.frontline"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BlueprintsConvertSaleWebApi"
+        }
+      ], 
+      "line_number": 20, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.blueprints_convert_sale"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UILoggingWebApi"
+        }
+      ], 
+      "line_number": 21, 
+      "relation_type": "IMPORTS", 
+      "source_name": "web_handlers", 
+      "target_name": "web.web_client_api.uilogging"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 23, 
+      "relation_type": "INHERITS", 
+      "source_name": "web_handlers._OpenTabWebApi", 
+      "target_name": "OpenTabWebApi"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "99c8672fcc821bdca862e9ee8fcc54f0fa2c58a4", 
+  "size_bytes": 2427, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/store/browser/web_handlers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='OpenTabWebApi', ctx=Load())"
+      ], 
+      "bases": [
+        "OpenTabWebApi"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_OpenTabWebApi|class", 
+      "kind": "class", 
+      "line": 23, 
+      "name": "_OpenTabWebApi", 
+      "qualified_name": "_OpenTabWebApi", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_OpenTabWebApi._getVehiclePreviewReturnAlias|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "_getVehiclePreviewReturnAlias", 
+      "qualified_name": "_OpenTabWebApi._getVehiclePreviewReturnAlias", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_OpenTabWebApi._getVehiclePreviewReturnCallback|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "_getVehiclePreviewReturnCallback", 
+      "qualified_name": "_OpenTabWebApi._getVehiclePreviewReturnCallback", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_OpenTabWebApi._getVehicleStylePreviewCallback|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "_getVehicleStylePreviewCallback", 
+      "qualified_name": "_OpenTabWebApi._getVehicleStylePreviewCallback", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "backUrl"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_OpenTabWebApi.__getReturnCallback|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "__getReturnCallback", 
+      "qualified_name": "_OpenTabWebApi.__getReturnCallback", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_SHOP_HANDLERS|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "_SHOP_HANDLERS", 
+      "qualified_name": "_SHOP_HANDLERS", 
+      "value_expression": "List(elts=[Name(id='CloseWindowWebApi', ctx=Load()), Name(id='OpenWindowWebApi', ctx=Load()), Name(id='NotificationWebApi', ctx=Load()), Name(id='_OpenTabWebApi', ctx=Load()), Name(id='RequestWebApi', ctx=Load()), Name(id='ShopWebApi', ctx=Load()), Name(id='SoundWebApi', ctx=Load()), Name(id='SoundStateWebApi', ctx=Load()), Name(id='HangarSoundWebApi', ctx=Load()), Name(id='UtilWebApi', ctx=Load()), Name(id='FrontLineWebApi', ctx=Load()), Name(id='HeroTankWebApi', ctx=Load()), Name(id='BattlePassWebApi', ctx=Load()), Name(id='ClansWebApi', ctx=Load()), Name(id='RankedBattlesWebApi', ctx=Load()), Name(id='BlueprintsConvertSaleWebApi', ctx=Load()), Name(id='PlatformWebApi', ctx=Load()), Name(id='QuestsWebApi', ctx=Load()), Name(id='UILoggingWebApi', ctx=Load()), Name(id='SeniorityAwardsWebApi', ctx=Load()), Name(id='PersonalExchangeRatesDiscountsWebApi', ctx=Load()), Name(id='LootBoxSystemWebApi', ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createShopWebHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 64, 
+      "name": "createShopWebHandlers", 
+      "qualified_name": "createShopWebHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

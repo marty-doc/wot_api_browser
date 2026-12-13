@@ -1,0 +1,287 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "c255a714e7af7ff173d5a46dc3ef46543b9d20df", 
+  "attribute_accesses": [
+    {
+      "attribute": "parseIntCompactDescr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.parseIntCompactDescr", 
+      "line_number": 7, 
+      "scope": "getVehicleNationID"
+    }, 
+    {
+      "attribute": "parseIntCompactDescr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.parseIntCompactDescr", 
+      "line_number": 11, 
+      "scope": "isVehicleSPG"
+    }, 
+    {
+      "attribute": "tags", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.g_list.getList().tags", 
+      "line_number": 12, 
+      "scope": "isVehicleSPG"
+    }, 
+    {
+      "attribute": "getList", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.g_list.getList", 
+      "line_number": 12, 
+      "scope": "isVehicleSPG"
+    }, 
+    {
+      "attribute": "g_list", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicles.g_list", 
+      "line_number": 12, 
+      "scope": "isVehicleSPG"
+    }, 
+    {
+      "attribute": "INBATTLE_SERIES_INDICES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "arena_achievements.INBATTLE_SERIES_INDICES", 
+      "line_number": 16, 
+      "scope": "getInBattleSeriesIndex"
+    }
+  ], 
+  "bytecode_size_bytes": 983, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getVehicleNationID", 
+      "target_name": "vehicles.parseIntCompactDescr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isVehicleSPG", 
+      "target_name": "vehicles.parseIntCompactDescr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "isVehicleSPG", 
+      "target_name": "vehicles.g_list.getList"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "getVehicleNationID", 
+      "value_expression": "Subscript(value=Call(func=Attribute(value=Name(id='vehicles', ctx=Load()), attr='parseIntCompactDescr', ctx=Load()), args=[Name(id='vehTypeCompDescr', ctx=Load())], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=1)), ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "isVehicleSPG", 
+      "value_expression": "Compare(left=Str(s='SPG'), ops=[In()], comparators=[Attribute(value=Subscript(value=Call(func=Attribute(value=Attribute(value=Name(id='vehicles', ctx=Load()), attr='g_list', ctx=Load()), attr='getList', ctx=Load()), args=[Name(id='nationID', ctx=Load())], keywords=[], starargs=None, kwargs=None), slice=Index(value=Name(id='vehicleID', ctx=Load())), ctx=Load()), attr='tags', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "getInBattleSeriesIndex", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='arena_achievements', ctx=Load()), attr='INBATTLE_SERIES_INDICES', ctx=Load()), slice=Index(value=Name(id='seriesName', ctx=Load())), ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_xatvfh', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\cd39e2365b1d_utils.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 567, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 983, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:18:14 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:18:14 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "utils", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "vehicles", 
+      "scope": "getVehicleNationID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "vehTypeCompDescr", 
+      "scope": "getVehicleNationID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "vehicles", 
+      "scope": "isVehicleSPG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "vehTypeCompDescr", 
+      "scope": "isVehicleSPG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "vehicles", 
+      "scope": "isVehicleSPG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "nationID", 
+      "scope": "isVehicleSPG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "vehicleID", 
+      "scope": "isVehicleSPG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "arena_achievements", 
+      "scope": "getInBattleSeriesIndex"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "seriesName", 
+      "scope": "getInBattleSeriesIndex"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "vehicles"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "items"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "arena_achievements"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c76812bf96feac0ad37dab49eadf2c6746ce7429", 
+  "size_bytes": 567, 
+  "source_path": "scripts/common/dossiers2/custom/utils.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "vehTypeCompDescr"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getVehicleNationID|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "getVehicleNationID", 
+      "qualified_name": "getVehicleNationID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehTypeCompDescr"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isVehicleSPG|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "isVehicleSPG", 
+      "qualified_name": "isVehicleSPG", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "seriesName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getInBattleSeriesIndex|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getInBattleSeriesIndex", 
+      "qualified_name": "getInBattleSeriesIndex", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "d745c5b48481536714935e825bd74b9cd195272f", 
+  "attribute_accesses": [
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "value.value", 
+      "line_number": 22, 
+      "scope": "convertEnum"
+    }
+  ], 
+  "bytecode_size_bytes": 1151, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "force"
+      ], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getClientBuildVersion", 
+      "target_name": "getClientVersion"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "grouper", 
+      "target_name": "iter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "fillvalue"
+      ], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "grouper", 
+      "target_name": "zip_longest"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "convertEnum", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "convertEnum", 
+      "target_name": "hasattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "convertEnum", 
+      "target_name": "int"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 9, 
+      "scope": "getClientBuildVersion", 
+      "value_expression": "Call(func=Name(id='getClientVersion', ctx=Load()), args=[], keywords=[keyword(arg='force', value=Name(id='False', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='zip_longest', ctx=Load()), args=[], keywords=[keyword(arg='fillvalue', value=Name(id='None', ctx=Load()))], starargs=Name(id='args', ctx=Load()), kwargs=None)", 
+      "kind": "FOR", 
+      "line": 14, 
+      "scope": "grouper", 
+      "target": "Name(id='parts', ctx=Store())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 15, 
+      "scope": "grouper", 
+      "value_expression": "ListComp(elt=Name(id='part', ctx=Load()), generators=[comprehension(target=Name(id='part', ctx=Store()), iter=Name(id='parts', ctx=Load()), ifs=[Compare(left=Name(id='part', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "grouper", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "convertEnum", 
+      "test": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='value', ctx=Load()), Name(id='Enum', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "convertEnum", 
+      "value_expression": "Attribute(value=Name(id='value', ctx=Load()), attr='value', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "convertEnum", 
+      "test": "Call(func=Name(id='hasattr', ctx=Load()), args=[Name(id='value', ctx=Load()), Str(s='__enum__')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "convertEnum", 
+      "value_expression": "Call(func=Name(id='int', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "convertEnum", 
+      "value_expression": "Name(id='value', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_6ac4yy', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\b05bc37d6a58_common.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 672, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1151, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:59:37 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:59:37 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "common", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "getClientVersion", 
+      "scope": "getClientBuildVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "False", 
+      "scope": "getClientBuildVersion"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "iter", 
+      "scope": "grouper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "iterable", 
+      "scope": "grouper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "batch", 
+      "scope": "grouper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "zip_longest", 
+      "scope": "grouper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "None", 
+      "scope": "grouper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "args", 
+      "scope": "grouper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "part", 
+      "scope": "grouper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "parts", 
+      "scope": "grouper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "part", 
+      "scope": "grouper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "grouper"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "isinstance", 
+      "scope": "convertEnum"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "value", 
+      "scope": "convertEnum"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "Enum", 
+      "scope": "convertEnum"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "value", 
+      "scope": "convertEnum"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "hasattr", 
+      "scope": "convertEnum"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "value", 
+      "scope": "convertEnum"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "int", 
+      "scope": "convertEnum"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "value", 
+      "scope": "convertEnum"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "value", 
+      "scope": "convertEnum"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enum"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "zip_longest"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "future.moves.itertools"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getClientVersion"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "common", 
+      "target_name": "helpers"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3b8394107d7a0bde00223eaac27958a21335bd92", 
+  "size_bytes": 672, 
+  "source_path": "scripts/client/uilogging/core/common.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getClientBuildVersion|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "getClientBuildVersion", 
+      "qualified_name": "getClientBuildVersion", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "iterable", 
+        "batch"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "grouper|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "grouper", 
+      "qualified_name": "grouper", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "grouper.args|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "args", 
+      "qualified_name": "grouper.args", 
+      "value_expression": "BinOp(left=List(elts=[Call(func=Name(id='iter', ctx=Load()), args=[Name(id='iterable', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load()), op=Mult(), right=Name(id='batch', ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "convertEnum|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "convertEnum", 
+      "qualified_name": "convertEnum", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

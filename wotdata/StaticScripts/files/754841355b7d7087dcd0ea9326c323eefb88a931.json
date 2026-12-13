@@ -1,0 +1,91 @@
+{
+  "analyzed_source_sha1": "f59a4abb003f88397070d60e6a9125585dad292c", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "RankedPermissions.canCreateSquad", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "permissions", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "False", 
+      "scope": "RankedPermissions.canCreateSquad"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PreQueuePermissions"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "permissions", 
+      "target_name": "gui.prb_control.entities.base.pre_queue.permissions"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "permissions.RankedPermissions", 
+      "target_name": "PreQueuePermissions"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f59a4abb003f88397070d60e6a9125585dad292c", 
+  "size_bytes": 282, 
+  "source_path": "scripts/client/gui/prb_control/entities/ranked/pre_queue/permissions.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='PreQueuePermissions', ctx=Load())"
+      ], 
+      "bases": [
+        "PreQueuePermissions"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankedPermissions|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "RankedPermissions", 
+      "qualified_name": "RankedPermissions", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RankedPermissions.canCreateSquad|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "canCreateSquad", 
+      "qualified_name": "RankedPermissions.canCreateSquad", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

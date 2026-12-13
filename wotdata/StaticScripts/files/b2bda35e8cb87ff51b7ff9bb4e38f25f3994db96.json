@@ -1,0 +1,175 @@
+{
+  "analyzed_source_sha1": "a14c6f170420f4f8be225f5f5a6fb8ef10427332", 
+  "attribute_accesses": [
+    {
+      "attribute": "_clearTimeoutBwCbId", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._clearTimeoutBwCbId", 
+      "line_number": 8, 
+      "scope": "UserSubscriptionFetchResult.stop"
+    }, 
+    {
+      "attribute": "status", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.status", 
+      "line_number": 9, 
+      "scope": "UserSubscriptionFetchResult.stop"
+    }, 
+    {
+      "attribute": "UNDEFINED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ResponseStatus.UNDEFINED", 
+      "line_number": 9, 
+      "scope": "UserSubscriptionFetchResult.stop"
+    }, 
+    {
+      "attribute": "products", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.products", 
+      "line_number": 10, 
+      "scope": "UserSubscriptionFetchResult.stop"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "UserSubscriptionFetchResult.stop", 
+      "target_name": "self._clearTimeoutBwCbId"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "UserSubscriptionFetchResult.stop", 
+      "target": "self.status", 
+      "value_expression": "Attribute(value=Name(id='ResponseStatus', ctx=Load()), attr='UNDEFINED', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "UserSubscriptionFetchResult.stop", 
+      "target": "self.products", 
+      "value_expression": "List(elts=[], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fetch_result", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "UserSubscriptionFetchResult.stop"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "UserSubscriptionFetchResult.stop"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "ResponseStatus", 
+      "scope": "UserSubscriptionFetchResult.stop"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "UserSubscriptionFetchResult.stop"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FetchResult"
+        }, 
+        {
+          "alias": "", 
+          "name": "ResponseStatus"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fetch_result", 
+      "target_name": "gui.platform.products_fetcher.fetch_result"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "fetch_result.UserSubscriptionFetchResult", 
+      "target_name": "FetchResult"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a14c6f170420f4f8be225f5f5a6fb8ef10427332", 
+  "size_bytes": 393, 
+  "source_path": "scripts/client/gui/platform/products_fetcher/user_subscriptions/fetch_result.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='FetchResult', ctx=Load())"
+      ], 
+      "bases": [
+        "FetchResult"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UserSubscriptionFetchResult|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "UserSubscriptionFetchResult", 
+      "qualified_name": "UserSubscriptionFetchResult", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UserSubscriptionFetchResult._CACHE_TTL|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "_CACHE_TTL", 
+      "qualified_name": "UserSubscriptionFetchResult._CACHE_TTL", 
+      "value_expression": "Num(n=600)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UserSubscriptionFetchResult.stop|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "stop", 
+      "qualified_name": "UserSubscriptionFetchResult.stop", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

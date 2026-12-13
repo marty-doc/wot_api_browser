@@ -1,0 +1,180 @@
+{
+  "analyzed_source_sha1": "4dda9d7840552a5ab2abaf2e3d62fa919e53ce0d", 
+  "attribute_accesses": [
+    {
+      "attribute": "VOIP_CONNECTED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "LSKeys.VOIP_CONNECTED", 
+      "line_number": 11, 
+      "scope": "LSKeys.getKeys"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "LSKeys.getKeys", 
+      "test": "Name(id='static', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "LSKeys.getKeys", 
+      "value_expression": "List(elts=[Tuple(elts=[Attribute(value=Name(id='LSKeys', ctx=Load()), attr='VOIP_CONNECTED', ctx=Load()), Name(id='False', ctx=Load())], ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "LSKeys.getKeys", 
+      "value_expression": "List(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "LSKeys.getSortingKeys", 
+      "value_expression": "List(elts=[], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "arena_vos", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "static", 
+      "scope": "LSKeys.getKeys"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "LSKeys", 
+      "scope": "LSKeys.getKeys"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "False", 
+      "scope": "LSKeys.getKeys"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_vos", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Enum"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "arena_vos", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "arena_vos.LSKeys", 
+      "target_name": "Enum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "4dda9d7840552a5ab2abaf2e3d62fa919e53ce0d", 
+  "size_bytes": 451, 
+  "source_path": "scripts/client/last_stand/gui/battle_control/arena_info/arena_vos.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Enum', ctx=Load())"
+      ], 
+      "bases": [
+        "Enum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSKeys|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "LSKeys", 
+      "qualified_name": "LSKeys", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSKeys.VOIP_CONNECTED|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "VOIP_CONNECTED", 
+      "qualified_name": "LSKeys.VOIP_CONNECTED", 
+      "value_expression": "Str(s='voipConnected')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "static"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='True', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSKeys.getKeys|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "getKeys", 
+      "qualified_name": "LSKeys.getKeys", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "static"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [
+        "Name(id='True', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSKeys.getSortingKeys|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "getSortingKeys", 
+      "qualified_name": "LSKeys.getSortingKeys", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

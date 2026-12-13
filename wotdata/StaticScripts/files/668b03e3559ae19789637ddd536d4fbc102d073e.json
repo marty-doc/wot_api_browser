@@ -1,0 +1,287 @@
+{
+  "analyzed_source_sha1": "052a2a3f9b39417bb8369567484970f1a912998f", 
+  "attribute_accesses": [
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 7, 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS"
+    }, 
+    {
+      "attribute": "as_setInitialTime", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setInitialTime", 
+      "line_number": 8, 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 8, 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 11, 
+      "scope": "LowChargeShotWidgetMeta.as_setTimeLeftS"
+    }, 
+    {
+      "attribute": "as_setTimeLeft", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setTimeLeft", 
+      "line_number": 12, 
+      "scope": "LowChargeShotWidgetMeta.as_setTimeLeftS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 12, 
+      "scope": "LowChargeShotWidgetMeta.as_setTimeLeftS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LowChargeShotWidgetMeta.as_setInitialTimeS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 5, 
+      "relation_type": "CALLS", 
+      "source_name": "LowChargeShotWidgetMeta.as_setInitialTimeS", 
+      "target_name": "self.flashObject.as_setInitialTime"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LowChargeShotWidgetMeta.as_setTimeLeftS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "LowChargeShotWidgetMeta.as_setTimeLeftS", 
+      "target_name": "self.flashObject.as_setTimeLeft"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 8, 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setInitialTime', ctx=Load()), args=[Name(id='baseTime', ctx=Load()), Name(id='lowChargeTime', ctx=Load()), Name(id='almostFinishedTime', ctx=Load()), Name(id='lowChargeCap', ctx=Load()), Name(id='shellChangeTime', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "LowChargeShotWidgetMeta.as_setTimeLeftS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "LowChargeShotWidgetMeta.as_setTimeLeftS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setTimeLeft', ctx=Load()), args=[Name(id='timeLeft', ctx=Load()), Name(id='state', ctx=Load()), Name(id='isReplay', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "LowChargeShotWidgetMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "baseTime", 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "lowChargeTime", 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "almostFinishedTime", 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "lowChargeCap", 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "shellChangeTime", 
+      "scope": "LowChargeShotWidgetMeta.as_setInitialTimeS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "LowChargeShotWidgetMeta.as_setTimeLeftS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "LowChargeShotWidgetMeta.as_setTimeLeftS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "timeLeft", 
+      "scope": "LowChargeShotWidgetMeta.as_setTimeLeftS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "state", 
+      "scope": "LowChargeShotWidgetMeta.as_setTimeLeftS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "isReplay", 
+      "scope": "LowChargeShotWidgetMeta.as_setTimeLeftS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicWidget"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "LowChargeShotWidgetMeta", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.vehicle_mechanics.mechanic_widgets.vehicle_mechanic_widget"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "LowChargeShotWidgetMeta.LowChargeShotWidgetMeta", 
+      "target_name": "VehicleMechanicWidget"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "052a2a3f9b39417bb8369567484970f1a912998f", 
+  "size_bytes": 737, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/LowChargeShotWidgetMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleMechanicWidget', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleMechanicWidget"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LowChargeShotWidgetMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "LowChargeShotWidgetMeta", 
+      "qualified_name": "LowChargeShotWidgetMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "baseTime", 
+        "lowChargeTime", 
+        "almostFinishedTime", 
+        "lowChargeCap", 
+        "shellChangeTime"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LowChargeShotWidgetMeta.as_setInitialTimeS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "as_setInitialTimeS", 
+      "qualified_name": "LowChargeShotWidgetMeta.as_setInitialTimeS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "timeLeft", 
+        "state", 
+        "isReplay"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LowChargeShotWidgetMeta.as_setTimeLeftS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "as_setTimeLeftS", 
+      "qualified_name": "LowChargeShotWidgetMeta.as_setTimeLeftS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "analyzed_source_sha1": "42cf49e2a898651c368e337d4e212be5a168a55e", 
+  "attribute_accesses": [
+    {
+      "attribute": "__actions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.__actions", 
+      "line_number": 9, 
+      "scope": "CustomActionsKeeper.registerAction"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.__actions.get", 
+      "line_number": 13, 
+      "scope": "CustomActionsKeeper.getAction"
+    }, 
+    {
+      "attribute": "__actions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.__actions", 
+      "line_number": 13, 
+      "scope": "CustomActionsKeeper.getAction"
+    }, 
+    {
+      "attribute": "invoke", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "actor.invoke", 
+      "line_number": 21, 
+      "scope": "CustomActionsKeeper.invoke"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CustomActionsKeeper.getAction", 
+      "target_name": "cls.__actions.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "CustomActionsKeeper.invoke", 
+      "target_name": "hasattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CustomActionsKeeper.invoke", 
+      "target_name": "actor.invoke"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "CustomActionsKeeper.invoke", 
+      "target_name": "actor"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "CustomActionsKeeper.getAction", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='cls', ctx=Load()), attr='__actions', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='actionId', ctx=Load()), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "CustomActionsKeeper.invoke", 
+      "test": "Compare(left=Name(id='actor', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "CustomActionsKeeper.invoke", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "CustomActionsKeeper.invoke", 
+      "test": "Call(func=Name(id='hasattr', ctx=Load()), args=[Name(id='actor', ctx=Load()), Str(s='invoke')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "CustomActionsKeeper.invoke", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "custom_actions_keeper", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "cls", 
+      "scope": "CustomActionsKeeper.registerAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "actionId", 
+      "scope": "CustomActionsKeeper.registerAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "actionHandler", 
+      "scope": "CustomActionsKeeper.registerAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "cls", 
+      "scope": "CustomActionsKeeper.getAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "actionId", 
+      "scope": "CustomActionsKeeper.getAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "None", 
+      "scope": "CustomActionsKeeper.getAction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "actor", 
+      "scope": "CustomActionsKeeper.invoke"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "None", 
+      "scope": "CustomActionsKeeper.invoke"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "hasattr", 
+      "scope": "CustomActionsKeeper.invoke"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "actor", 
+      "scope": "CustomActionsKeeper.invoke"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "actor", 
+      "scope": "CustomActionsKeeper.invoke"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "kwargs", 
+      "scope": "CustomActionsKeeper.invoke"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "actor", 
+      "scope": "CustomActionsKeeper.invoke"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "kwargs", 
+      "scope": "CustomActionsKeeper.invoke"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "custom_actions_keeper.CustomActionsKeeper", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "42cf49e2a898651c368e337d4e212be5a168a55e", 
+  "size_bytes": 634, 
+  "source_path": "scripts/client/gui/wgnc/custom_actions_keeper.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CustomActionsKeeper|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "CustomActionsKeeper", 
+      "qualified_name": "CustomActionsKeeper", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CustomActionsKeeper.__actions|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__actions", 
+      "qualified_name": "CustomActionsKeeper.__actions", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "actionId", 
+        "actionHandler"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CustomActionsKeeper.registerAction|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "registerAction", 
+      "qualified_name": "CustomActionsKeeper.registerAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "actionId"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CustomActionsKeeper.getAction|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "getAction", 
+      "qualified_name": "CustomActionsKeeper.getAction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "actor"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CustomActionsKeeper.invoke|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": "kwargs", 
+      "line": 15, 
+      "name": "invoke", 
+      "qualified_name": "CustomActionsKeeper.invoke", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "analyzed_source_sha1": "b35316b808f63a7f9b15669431946f7ea66bd117", 
+  "attribute_accesses": [
+    {
+      "attribute": "readLoreConfig", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "tankmen_readers.readLoreConfig", 
+      "line_number": 15, 
+      "scope": "getLoreConfig"
+    }, 
+    {
+      "attribute": "readAutoFillConfig", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "skills_readers.readAutoFillConfig", 
+      "line_number": 22, 
+      "scope": "getAutoFillConfig"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getLoreConfig", 
+      "target_name": "tankmen_readers.readLoreConfig"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getAutoFillConfig", 
+      "target_name": "skills_readers.readAutoFillConfig"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "tankmen_cfg", 
+      "test": "Name(id='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 13, 
+      "names": [
+        "_g_loreConfig"
+      ], 
+      "scope": "getLoreConfig"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "getLoreConfig", 
+      "test": "Compare(left=Name(id='_g_loreConfig', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "getLoreConfig", 
+      "value_expression": "Name(id='_g_loreConfig', ctx=Load())"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 20, 
+      "names": [
+        "_g_autoFillConfig"
+      ], 
+      "scope": "getAutoFillConfig"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "getAutoFillConfig", 
+      "test": "Compare(left=Name(id='_g_autoFillConfig', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "getAutoFillConfig", 
+      "value_expression": "Name(id='_g_autoFillConfig', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "tankmen_cfg", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "TYPE_CHECKING", 
+      "scope": "tankmen_cfg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "None", 
+      "scope": "tankmen_cfg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "tankmen_cfg"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_g_loreConfig", 
+      "scope": "getLoreConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "None", 
+      "scope": "getLoreConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "tankmen_readers", 
+      "scope": "getLoreConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ITEM_DEFS_PATH", 
+      "scope": "getLoreConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "_g_loreConfig", 
+      "scope": "getLoreConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "_g_autoFillConfig", 
+      "scope": "getAutoFillConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "None", 
+      "scope": "getAutoFillConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "skills_readers", 
+      "scope": "getAutoFillConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "ITEM_DEFS_PATH", 
+      "scope": "getAutoFillConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "_g_autoFillConfig", 
+      "scope": "getAutoFillConfig"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tankmen_cfg", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TYPE_CHECKING"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tankmen_cfg", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ITEM_DEFS_PATH"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tankmen_cfg", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "skills_readers"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tankmen_cfg", 
+      "target_name": "items.readers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "tankmen_readers"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tankmen_cfg", 
+      "target_name": "items.readers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "tankmen_components"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tankmen_cfg", 
+      "target_name": "items.components"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b35316b808f63a7f9b15669431946f7ea66bd117", 
+  "size_bytes": 817, 
+  "source_path": "scripts/common/items/tankmen_cfg.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_g_loreConfig|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_g_loreConfig", 
+      "qualified_name": "_g_loreConfig", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_g_autoFillConfig|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "_g_autoFillConfig", 
+      "qualified_name": "_g_autoFillConfig", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getLoreConfig|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "getLoreConfig", 
+      "qualified_name": "getLoreConfig", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getLoreConfig._g_loreConfig|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "_g_loreConfig", 
+      "qualified_name": "getLoreConfig._g_loreConfig", 
+      "value_expression": "Call(func=Attribute(value=Name(id='tankmen_readers', ctx=Load()), attr='readLoreConfig', ctx=Load()), args=[BinOp(left=Name(id='ITEM_DEFS_PATH', ctx=Load()), op=Add(), right=Str(s='tankmen/common/lore.xml'))], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAutoFillConfig|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "getAutoFillConfig", 
+      "qualified_name": "getAutoFillConfig", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAutoFillConfig._g_autoFillConfig|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "_g_autoFillConfig", 
+      "qualified_name": "getAutoFillConfig._g_autoFillConfig", 
+      "value_expression": "Call(func=Attribute(value=Name(id='skills_readers', ctx=Load()), attr='readAutoFillConfig', ctx=Load()), args=[BinOp(left=Name(id='ITEM_DEFS_PATH', ctx=Load()), op=Add(), right=Str(s='tankmen/common/autofill.xml'))], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

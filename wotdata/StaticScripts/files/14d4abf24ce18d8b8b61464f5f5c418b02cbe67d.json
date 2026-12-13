@@ -1,0 +1,212 @@
+{
+  "analyzed_source_sha1": "c2596498c0d65975cba299b2c58148224bb530a1", 
+  "attribute_accesses": [
+    {
+      "attribute": "CLIENT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ASPECT.CLIENT", 
+      "line_number": 20, 
+      "scope": "MissileLauncherStateEnum.vs_aspects"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "MissileLauncherStateEnum.vs_name", 
+      "value_expression": "Str(s='EMissileLauncherState')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "MissileLauncherStateEnum.vs_enum", 
+      "value_expression": "Name(id='MissileLauncherStatuses', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "MissileLauncherStateEnum.vs_aspects", 
+      "value_expression": "List(elts=[Attribute(value=Name(id='ASPECT', ctx=Load()), attr='CLIENT', ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "enum_types", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "MissileLauncherStatuses", 
+      "scope": "MissileLauncherStateEnum.vs_enum"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "ASPECT", 
+      "scope": "MissileLauncherStateEnum.vs_aspects"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "enum_types", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Any"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "enum_types", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VScriptEnum"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "enum_types", 
+      "target_name": "visual_script.type"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MissileLauncherStatuses"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "enum_types", 
+      "target_name": "grinch_common.grinch_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ASPECT"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "enum_types", 
+      "target_name": "visual_script.misc"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "enum_types.MissileLauncherStateEnum", 
+      "target_name": "VScriptEnum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c2596498c0d65975cba299b2c58148224bb530a1", 
+  "size_bytes": 592, 
+  "source_path": "scripts/client/grinch/visual_script_client/enum_types.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VScriptEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "VScriptEnum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MissileLauncherStateEnum|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "MissileLauncherStateEnum", 
+      "qualified_name": "MissileLauncherStateEnum", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MissileLauncherStateEnum.vs_name|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "vs_name", 
+      "qualified_name": "MissileLauncherStateEnum.vs_name", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MissileLauncherStateEnum.vs_enum|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "vs_enum", 
+      "qualified_name": "MissileLauncherStateEnum.vs_enum", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MissileLauncherStateEnum.vs_aspects|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "vs_aspects", 
+      "qualified_name": "MissileLauncherStateEnum.vs_aspects", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

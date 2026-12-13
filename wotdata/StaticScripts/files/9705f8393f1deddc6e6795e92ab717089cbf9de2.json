@@ -1,0 +1,805 @@
+{
+  "analyzed_source_sha1": "5621831d9fe32fc6be603624437a854aa7cfc291", 
+  "attribute_accesses": [
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 45, 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "attribute": "isFullCompleted", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "quest.isFullCompleted", 
+      "line_number": 48, 
+      "scope": "getCompletedPersonalMissionsCount._filter"
+    }, 
+    {
+      "attribute": "classificationAttr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "quest.getQuestClassifier().classificationAttr", 
+      "line_number": 48, 
+      "scope": "getCompletedPersonalMissionsCount._filter"
+    }, 
+    {
+      "attribute": "getQuestClassifier", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "quest.getQuestClassifier", 
+      "line_number": 48, 
+      "scope": "getCompletedPersonalMissionsCount._filter"
+    }, 
+    {
+      "attribute": "getOperationsForBranch", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "eventsCache.getPersonalMissions().getOperationsForBranch", 
+      "line_number": 51, 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "attribute": "getPersonalMissions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "eventsCache.getPersonalMissions", 
+      "line_number": 51, 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "attribute": "getQuestsByFilter", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "operation.getQuestsByFilter", 
+      "line_number": 52, 
+      "scope": "getCompletedPersonalMissionsCount"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "isRareAchievement", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "isSeriesAchievement", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "achievementHasVehiclesList", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 45, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getCompletedPersonalMissionsCount", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getCompletedPersonalMissionsCount._filter", 
+      "target_name": "quest.isFullCompleted"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getCompletedPersonalMissionsCount._filter", 
+      "target_name": "quest.getQuestClassifier"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 51, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getCompletedPersonalMissionsCount", 
+      "target_name": "viewvalues"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 51, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getCompletedPersonalMissionsCount", 
+      "target_name": "eventsCache.getPersonalMissions().getOperationsForBranch"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 51, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getCompletedPersonalMissionsCount", 
+      "target_name": "eventsCache.getPersonalMissions"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getCompletedPersonalMissionsCount", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getCompletedPersonalMissionsCount", 
+      "target_name": "operation.getQuestsByFilter"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "isRareAchievement", 
+      "value_expression": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='achievement', ctx=Load()), Name(id='RareAchievement', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "isSeriesAchievement", 
+      "value_expression": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='achievement', ctx=Load()), Name(id='SeriesAchievement', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 41, 
+      "scope": "achievementHasVehiclesList", 
+      "value_expression": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='achievement', ctx=Load()), Name(id='_HasVehiclesList', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 48, 
+      "scope": "getCompletedPersonalMissionsCount._filter", 
+      "value_expression": "BoolOp(op=And(), values=[Call(func=Attribute(value=Name(id='quest', ctx=Load()), attr='isFullCompleted', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Compare(left=Attribute(value=Call(func=Attribute(value=Name(id='quest', ctx=Load()), attr='getQuestClassifier', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='classificationAttr', ctx=Load()), ops=[In()], comparators=[Name(id='classifiers', ctx=Load())])])"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='viewvalues', ctx=Load()), args=[Call(func=Attribute(value=Call(func=Attribute(value=Name(id='eventsCache', ctx=Load()), attr='getPersonalMissions', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='getOperationsForBranch', ctx=Load()), args=[Name(id='branch', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 51, 
+      "scope": "getCompletedPersonalMissionsCount", 
+      "target": "Name(id='operation', ctx=Store())"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 52, 
+      "operator": "Add", 
+      "scope": "getCompletedPersonalMissionsCount", 
+      "target": "result", 
+      "value_expression": "Call(func=Name(id='len', ctx=Load()), args=[Call(func=Attribute(value=Name(id='operation', ctx=Load()), attr='getQuestsByFilter', ctx=Load()), args=[Name(id='_filter', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 54, 
+      "scope": "getCompletedPersonalMissionsCount", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "isinstance", 
+      "scope": "isRareAchievement"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "achievement", 
+      "scope": "isRareAchievement"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "RareAchievement", 
+      "scope": "isRareAchievement"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "isinstance", 
+      "scope": "isSeriesAchievement"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "achievement", 
+      "scope": "isSeriesAchievement"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "SeriesAchievement", 
+      "scope": "isSeriesAchievement"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "isinstance", 
+      "scope": "achievementHasVehiclesList"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "achievement", 
+      "scope": "achievementHasVehiclesList"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "_HasVehiclesList", 
+      "scope": "achievementHasVehiclesList"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "dependency", 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "IEventsCache", 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "quest", 
+      "scope": "getCompletedPersonalMissionsCount._filter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "quest", 
+      "scope": "getCompletedPersonalMissionsCount._filter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "classifiers", 
+      "scope": "getCompletedPersonalMissionsCount._filter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "viewvalues", 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "eventsCache", 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "branch", 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "len", 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "operation", 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "_filter", 
+      "scope": "getCompletedPersonalMissionsCount"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "result", 
+      "scope": "getCompletedPersonalMissionsCount"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "viewvalues"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IEventsCache"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "skeletons.gui.server_events"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Deprecated"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".mixins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Quest"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".mixins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "_HasVehiclesList", 
+          "name": "HasVehiclesList"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".mixins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NoProgressBar"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".mixins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ClassProgressAchievement"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".class_progress"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HistoricalAchievement"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".historical"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NationSpecificAchievement"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".nation_specific"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RareAchievement"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".rare"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RegularAchievement"
+        }
+      ], 
+      "line_number": 14, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".regular"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SeriesAchievement"
+        }
+      ], 
+      "line_number": 15, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".series"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RegularExtAchievement"
+        }
+      ], 
+      "line_number": 16, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".regular_ext"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SimpleProgressAchievement"
+        }
+      ], 
+      "line_number": 17, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".simple_progress"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StageAchievement"
+        }
+      ], 
+      "line_number": 18, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": ".stage"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 20, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.DeprecatedAchievement", 
+      "target_name": "Deprecated"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 20, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.DeprecatedAchievement", 
+      "target_name": "RegularAchievement"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 24, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.QuestAchievement", 
+      "target_name": "Quest"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 24, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.QuestAchievement", 
+      "target_name": "RegularAchievement"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 28, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.DeprecatedClassAchievement", 
+      "target_name": "Deprecated"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 28, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.DeprecatedClassAchievement", 
+      "target_name": "NoProgressBar"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 28, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.DeprecatedClassAchievement", 
+      "target_name": "ClassProgressAchievement"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5621831d9fe32fc6be603624437a854aa7cfc291", 
+  "size_bytes": 2167, 
+  "source_path": "scripts/client/gui/shared/gui_items/dossier/achievements/abstract/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Deprecated', ctx=Load())", 
+        "Name(id='RegularAchievement', ctx=Load())"
+      ], 
+      "bases": [
+        "Deprecated", 
+        "RegularAchievement"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeprecatedAchievement|class", 
+      "kind": "class", 
+      "line": 20, 
+      "name": "DeprecatedAchievement", 
+      "qualified_name": "DeprecatedAchievement", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Quest', ctx=Load())", 
+        "Name(id='RegularAchievement', ctx=Load())"
+      ], 
+      "bases": [
+        "Quest", 
+        "RegularAchievement"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "QuestAchievement|class", 
+      "kind": "class", 
+      "line": 24, 
+      "name": "QuestAchievement", 
+      "qualified_name": "QuestAchievement", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Deprecated', ctx=Load())", 
+        "Name(id='NoProgressBar', ctx=Load())", 
+        "Name(id='ClassProgressAchievement', ctx=Load())"
+      ], 
+      "bases": [
+        "Deprecated", 
+        "NoProgressBar", 
+        "ClassProgressAchievement"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DeprecatedClassAchievement|class", 
+      "kind": "class", 
+      "line": 28, 
+      "name": "DeprecatedClassAchievement", 
+      "qualified_name": "DeprecatedClassAchievement", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "achievement"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isRareAchievement|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "isRareAchievement", 
+      "qualified_name": "isRareAchievement", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "achievement"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isSeriesAchievement|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "isSeriesAchievement", 
+      "qualified_name": "isSeriesAchievement", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "achievement"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "achievementHasVehiclesList|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 40, 
+      "name": "achievementHasVehiclesList", 
+      "qualified_name": "achievementHasVehiclesList", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "branch", 
+        "classifiers"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCompletedPersonalMissionsCount|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 44, 
+      "name": "getCompletedPersonalMissionsCount", 
+      "qualified_name": "getCompletedPersonalMissionsCount", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCompletedPersonalMissionsCount.eventsCache|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "eventsCache", 
+      "qualified_name": "getCompletedPersonalMissionsCount.eventsCache", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IEventsCache', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "quest"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCompletedPersonalMissionsCount._filter|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 47, 
+      "name": "_filter", 
+      "qualified_name": "getCompletedPersonalMissionsCount._filter", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCompletedPersonalMissionsCount.result|assignment", 
+      "kind": "assignment", 
+      "line": 50, 
+      "name": "result", 
+      "qualified_name": "getCompletedPersonalMissionsCount.result", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 57, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='ClassProgressAchievement'), Str(s='HistoricalAchievement'), Str(s='NationSpecificAchievement'), Str(s='RareAchievement'), Str(s='RegularAchievement'), Str(s='RegularExtAchievement'), Str(s='SeriesAchievement'), Str(s='SimpleProgressAchievement'), Str(s='DeprecatedAchievement'), Str(s='QuestAchievement'), Str(s='isRareAchievement'), Str(s='isSeriesAchievement'), Str(s='achievementHasVehiclesList'), Str(s='StageAchievement')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "analyzed_source_sha1": "76bb03a481b0dc7d1f38aa407c685b03ce1ca592", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 11, 
+      "scope": "VehicleHubCharacteristicsPresenter.__init__"
+    }, 
+    {
+      "attribute": "none", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.aliases.common.none", 
+      "line_number": 11, 
+      "scope": "VehicleHubCharacteristicsPresenter.__init__"
+    }, 
+    {
+      "attribute": "common", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.aliases.common", 
+      "line_number": 11, 
+      "scope": "VehicleHubCharacteristicsPresenter.__init__"
+    }, 
+    {
+      "attribute": "aliases", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "R.aliases", 
+      "line_number": 11, 
+      "scope": "VehicleHubCharacteristicsPresenter.__init__"
+    }, 
+    {
+      "attribute": "_getVehicle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getVehicle", 
+      "line_number": 14, 
+      "scope": "VehicleHubCharacteristicsPresenter._getComparator"
+    }, 
+    {
+      "attribute": "tankSetupVehiclesComparator", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "params_helper.tankSetupVehiclesComparator", 
+      "line_number": 15, 
+      "scope": "VehicleHubCharacteristicsPresenter._getComparator"
+    }, 
+    {
+      "attribute": "_getParamTooltips", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._getParamTooltips", 
+      "line_number": 27, 
+      "scope": "VehicleHubCharacteristicsPresenter._getParamTooltips"
+    }, 
+    {
+      "attribute": "VEHICLE_PREVIEW_ADVANCED_PARAMETERS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOOLTIPS_CONSTANTS.VEHICLE_PREVIEW_ADVANCED_PARAMETERS", 
+      "line_number": 28, 
+      "scope": "VehicleHubCharacteristicsPresenter._getParamTooltips"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "layoutID", 
+        "applyFormatting"
+      ], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleHubCharacteristicsPresenter.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleHubCharacteristicsPresenter.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleHubCharacteristicsPresenter.__init__", 
+      "target_name": "R.aliases.common.none"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleHubCharacteristicsPresenter._getComparator", 
+      "target_name": "self._getVehicle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleHubCharacteristicsPresenter._getComparator", 
+      "target_name": "params_helper.tankSetupVehiclesComparator"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleHubCharacteristicsPresenter._getParamTooltips", 
+      "target_name": "super()._getParamTooltips"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleHubCharacteristicsPresenter._getParamTooltips", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "VehicleHubCharacteristicsPresenter._getComparator", 
+      "value_expression": "Call(func=Attribute(value=Name(id='params_helper', ctx=Load()), attr='tankSetupVehiclesComparator', ctx=Load()), args=[Name(id='vehicle', ctx=Load()), Name(id='vehicle', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "VehicleHubCharacteristicsPresenter._isExtraParamEnabled", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "VehicleHubCharacteristicsPresenter._isAdditionalValueEnabled", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "VehicleHubCharacteristicsPresenter._getIsOpened", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "VehicleHubCharacteristicsPresenter._getParamTooltips", 
+      "value_expression": "BinOp(left=Name(id='parentTooltips', ctx=Load()), op=BitOr(), right=Set(elts=[Attribute(value=Name(id='TOOLTIPS_CONSTANTS', ctx=Load()), attr='VEHICLE_PREVIEW_ADVANCED_PARAMETERS', ctx=Load())]))"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "vehicle_hub_characteristics_presenter", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "VehicleHubCharacteristicsPresenter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "VehicleHubCharacteristicsPresenter", 
+      "scope": "VehicleHubCharacteristicsPresenter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "VehicleHubCharacteristicsPresenter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "vehIntCD", 
+      "scope": "VehicleHubCharacteristicsPresenter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "R", 
+      "scope": "VehicleHubCharacteristicsPresenter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "False", 
+      "scope": "VehicleHubCharacteristicsPresenter.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "VehicleHubCharacteristicsPresenter._getComparator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "params_helper", 
+      "scope": "VehicleHubCharacteristicsPresenter._getComparator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "vehicle", 
+      "scope": "VehicleHubCharacteristicsPresenter._getComparator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "vehicle", 
+      "scope": "VehicleHubCharacteristicsPresenter._getComparator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "True", 
+      "scope": "VehicleHubCharacteristicsPresenter._isExtraParamEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "True", 
+      "scope": "VehicleHubCharacteristicsPresenter._isAdditionalValueEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "True", 
+      "scope": "VehicleHubCharacteristicsPresenter._getIsOpened"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "super", 
+      "scope": "VehicleHubCharacteristicsPresenter._getParamTooltips"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "VehicleHubCharacteristicsPresenter", 
+      "scope": "VehicleHubCharacteristicsPresenter._getParamTooltips"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "VehicleHubCharacteristicsPresenter._getParamTooltips"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "parentTooltips", 
+      "scope": "VehicleHubCharacteristicsPresenter._getParamTooltips"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "TOOLTIPS_CONSTANTS", 
+      "scope": "VehicleHubCharacteristicsPresenter._getParamTooltips"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_hub_characteristics_presenter", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleParamsPresenter"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_hub_characteristics_presenter", 
+      "target_name": "gui.impl.lobby.hangar.sub_views.vehicle_params_view"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "R"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_hub_characteristics_presenter", 
+      "target_name": "gui.impl.gen"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TOOLTIPS_CONSTANTS"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_hub_characteristics_presenter", 
+      "target_name": "gui.Scaleform.genConsts.TOOLTIPS_CONSTANTS"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "params_helper"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "vehicle_hub_characteristics_presenter", 
+      "target_name": "gui.shared.items_parameters"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "vehicle_hub_characteristics_presenter.VehicleHubCharacteristicsPresenter", 
+      "target_name": "VehicleParamsPresenter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "76bb03a481b0dc7d1f38aa407c685b03ce1ca592", 
+  "size_bytes": 1184, 
+  "source_path": "scripts/client/gui/impl/lobby/vehicle_hub/vehicle_hub_characteristics_presenter.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleParamsPresenter', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleParamsPresenter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleHubCharacteristicsPresenter|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "VehicleHubCharacteristicsPresenter", 
+      "qualified_name": "VehicleHubCharacteristicsPresenter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehIntCD"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleHubCharacteristicsPresenter.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "VehicleHubCharacteristicsPresenter.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleHubCharacteristicsPresenter._getComparator|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "_getComparator", 
+      "qualified_name": "VehicleHubCharacteristicsPresenter._getComparator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleHubCharacteristicsPresenter._getComparator.vehicle|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "vehicle", 
+      "qualified_name": "VehicleHubCharacteristicsPresenter._getComparator.vehicle", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getVehicle', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleHubCharacteristicsPresenter._isExtraParamEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "_isExtraParamEnabled", 
+      "qualified_name": "VehicleHubCharacteristicsPresenter._isExtraParamEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleHubCharacteristicsPresenter._isAdditionalValueEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "_isAdditionalValueEnabled", 
+      "qualified_name": "VehicleHubCharacteristicsPresenter._isAdditionalValueEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "groupName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleHubCharacteristicsPresenter._getIsOpened|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "_getIsOpened", 
+      "qualified_name": "VehicleHubCharacteristicsPresenter._getIsOpened", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleHubCharacteristicsPresenter._getParamTooltips|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "_getParamTooltips", 
+      "qualified_name": "VehicleHubCharacteristicsPresenter._getParamTooltips", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleHubCharacteristicsPresenter._getParamTooltips.parentTooltips|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "parentTooltips", 
+      "qualified_name": "VehicleHubCharacteristicsPresenter._getParamTooltips.parentTooltips", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='VehicleHubCharacteristicsPresenter', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_getParamTooltips', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "analyzed_source_sha1": "26ec2061af1f1f13f2810575fea456a2851a70ed", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "AmmunitionPanelInjectMeta.onHangarSwitchAnimComplete"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "AmmunitionPanelInjectMeta.as_setHelpLayoutS"
+    }, 
+    {
+      "attribute": "as_setHelpLayout", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setHelpLayout", 
+      "line_number": 11, 
+      "scope": "AmmunitionPanelInjectMeta.as_setHelpLayoutS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "AmmunitionPanelInjectMeta.as_setHelpLayoutS"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 14, 
+      "scope": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS"
+    }, 
+    {
+      "attribute": "as_clearHelpLayout", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_clearHelpLayout", 
+      "line_number": 15, 
+      "scope": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 15, 
+      "scope": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionPanelInjectMeta.onHangarSwitchAnimComplete", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionPanelInjectMeta.as_setHelpLayoutS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionPanelInjectMeta.as_setHelpLayoutS", 
+      "target_name": "self.flashObject.as_setHelpLayout"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS", 
+      "target_name": "self.flashObject.as_clearHelpLayout"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "AmmunitionPanelInjectMeta.as_setHelpLayoutS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "AmmunitionPanelInjectMeta.as_setHelpLayoutS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setHelpLayout', ctx=Load()), args=[Name(id='helpLayoutData', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_clearHelpLayout', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "AmmunitionPanelInjectMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "AmmunitionPanelInjectMeta.onHangarSwitchAnimComplete"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "AmmunitionPanelInjectMeta.as_setHelpLayoutS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "AmmunitionPanelInjectMeta.as_setHelpLayoutS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "helpLayoutData", 
+      "scope": "AmmunitionPanelInjectMeta.as_setHelpLayoutS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "InjectComponentAdaptor"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AmmunitionPanelInjectMeta", 
+      "target_name": "gui.Scaleform.framework.entities.inject_component_adaptor"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "AmmunitionPanelInjectMeta.AmmunitionPanelInjectMeta", 
+      "target_name": "InjectComponentAdaptor"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "26ec2061af1f1f13f2810575fea456a2851a70ed", 
+  "size_bytes": 658, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/AmmunitionPanelInjectMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='InjectComponentAdaptor', ctx=Load())"
+      ], 
+      "bases": [
+        "InjectComponentAdaptor"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionPanelInjectMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "AmmunitionPanelInjectMeta", 
+      "qualified_name": "AmmunitionPanelInjectMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isComplete"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionPanelInjectMeta.onHangarSwitchAnimComplete|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "onHangarSwitchAnimComplete", 
+      "qualified_name": "AmmunitionPanelInjectMeta.onHangarSwitchAnimComplete", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "helpLayoutData"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionPanelInjectMeta.as_setHelpLayoutS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_setHelpLayoutS", 
+      "qualified_name": "AmmunitionPanelInjectMeta.as_setHelpLayoutS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "as_clearHelpLayoutS", 
+      "qualified_name": "AmmunitionPanelInjectMeta.as_clearHelpLayoutS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "283a843665fbda37b06cce7c4a8c219a72d8c1fc", 
+  "attribute_accesses": [
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.entity.dynamicComponents.get", 
+      "line_number": 11, 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }, 
+    {
+      "attribute": "dynamicComponents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.entity.dynamicComponents", 
+      "line_number": 11, 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }, 
+    {
+      "attribute": "entity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.entity", 
+      "line_number": 11, 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }, 
+    {
+      "attribute": "_sendEvent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "capturablePoint._sendEvent", 
+      "line_number": 13, 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }
+  ], 
+  "bytecode_size_bytes": 1146, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchCapturePointOccupancyComponent.set_occupancyState", 
+      "target_name": "self.entity.dynamicComponents.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchCapturePointOccupancyComponent.set_occupancyState", 
+      "target_name": "nextTick()"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchCapturePointOccupancyComponent.set_occupancyState", 
+      "target_name": "nextTick"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchCapturePointOccupancyComponent.set_occupancyState", 
+      "target_name": "makeCallbackWeak"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState", 
+      "test": "Compare(left=Name(id='capturablePoint', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_ctlqj7', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\f758551ba0fd_GrinchCapturePointOccupancyComponent.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 729, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1146, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:23:27 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:23:27 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "GrinchCapturePointOccupancyComponent", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "GRINCH_CAPTURABLE_POINT_COMPONENT", 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "capturablePoint", 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "nextTick", 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "makeCallbackWeak", 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "capturablePoint", 
+      "scope": "GrinchCapturePointOccupancyComponent.set_occupancyState"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchCapturePointOccupancyComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ReplicableDynamicScriptComponent"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchCapturePointOccupancyComponent", 
+      "target_name": "cgf_client_common.entity_dyn_components"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GRINCH_CAPTURABLE_POINT_COMPONENT"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchCapturePointOccupancyComponent", 
+      "target_name": "grinch_common.grinch_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "nextTick"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchCapturePointOccupancyComponent", 
+      "target_name": "shared_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "makeCallbackWeak"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "GrinchCapturePointOccupancyComponent", 
+      "target_name": "vehicle_systems.stricted_loading"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "GrinchCapturePointOccupancyComponent.GrinchCapturePointOccupancyComponent", 
+      "target_name": "ReplicableDynamicScriptComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d57692a7ec7536eb0a15f576202e7fc03c128c2a", 
+  "size_bytes": 729, 
+  "source_path": "scripts/client/GrinchCapturePointOccupancyComponent.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ReplicableDynamicScriptComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "ReplicableDynamicScriptComponent"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchCapturePointOccupancyComponent|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "GrinchCapturePointOccupancyComponent", 
+      "qualified_name": "GrinchCapturePointOccupancyComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "_"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchCapturePointOccupancyComponent.set_occupancyState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "set_occupancyState", 
+      "qualified_name": "GrinchCapturePointOccupancyComponent.set_occupancyState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchCapturePointOccupancyComponent.set_occupancyState.capturablePoint|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "capturablePoint", 
+      "qualified_name": "GrinchCapturePointOccupancyComponent.set_occupancyState.capturablePoint", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='entity', ctx=Load()), attr='dynamicComponents', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='GRINCH_CAPTURABLE_POINT_COMPONENT', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

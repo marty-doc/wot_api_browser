@@ -1,0 +1,2884 @@
+{
+  "analyzed_source_sha1": "92705d57d8b1fbc8991244e449f31651c0b166f7", 
+  "attribute_accesses": [
+    {
+      "attribute": "platform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.platform", 
+      "line_number": 13, 
+      "scope": "reduction"
+    }, 
+    {
+      "attribute": "platform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.platform", 
+      "line_number": 15, 
+      "scope": "reduction"
+    }, 
+    {
+      "attribute": "OpenProcess", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "win32.OpenProcess", 
+      "line_number": 20, 
+      "scope": "send_handle"
+    }, 
+    {
+      "attribute": "PROCESS_ALL_ACCESS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "win32.PROCESS_ALL_ACCESS", 
+      "line_number": 20, 
+      "scope": "send_handle"
+    }, 
+    {
+      "attribute": "send", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.send", 
+      "line_number": 23, 
+      "scope": "send_handle"
+    }, 
+    {
+      "attribute": "recv", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.recv", 
+      "line_number": 29, 
+      "scope": "recv_handle"
+    }, 
+    {
+      "attribute": "sendfd", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_multiprocessing.sendfd", 
+      "line_number": 35, 
+      "scope": "send_handle"
+    }, 
+    {
+      "attribute": "fileno", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.fileno", 
+      "line_number": 35, 
+      "scope": "send_handle"
+    }, 
+    {
+      "attribute": "recvfd", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_multiprocessing.recvfd", 
+      "line_number": 39, 
+      "scope": "recv_handle"
+    }, 
+    {
+      "attribute": "fileno", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.fileno", 
+      "line_number": 39, 
+      "scope": "recv_handle"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_cache.clear", 
+      "line_number": 51, 
+      "scope": "_reset"
+    }, 
+    {
+      "attribute": "Lock", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "threading.Lock", 
+      "line_number": 52, 
+      "scope": "_reset"
+    }, 
+    {
+      "attribute": "acquire", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_lock.acquire", 
+      "line_number": 63, 
+      "scope": "_get_listener"
+    }, 
+    {
+      "attribute": "authkey", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "current_process().authkey", 
+      "line_number": 67, 
+      "scope": "_get_listener"
+    }, 
+    {
+      "attribute": "Thread", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "threading.Thread", 
+      "line_number": 68, 
+      "scope": "_get_listener"
+    }, 
+    {
+      "attribute": "daemon", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "t.daemon", 
+      "line_number": 69, 
+      "scope": "_get_listener"
+    }, 
+    {
+      "attribute": "start", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "t.start", 
+      "line_number": 70, 
+      "scope": "_get_listener"
+    }, 
+    {
+      "attribute": "release", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_lock.release", 
+      "line_number": 72, 
+      "scope": "_get_listener"
+    }, 
+    {
+      "attribute": "accept", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_listener.accept", 
+      "line_number": 81, 
+      "scope": "_serve"
+    }, 
+    {
+      "attribute": "recv", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.recv", 
+      "line_number": 82, 
+      "scope": "_serve"
+    }, 
+    {
+      "attribute": "remove", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_cache.remove", 
+      "line_number": 83, 
+      "scope": "_serve"
+    }, 
+    {
+      "attribute": "close", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.close", 
+      "line_number": 86, 
+      "scope": "_serve"
+    }, 
+    {
+      "attribute": "format_exc", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "traceback.format_exc", 
+      "line_number": 90, 
+      "scope": "_serve"
+    }, 
+    {
+      "attribute": "thread_is_spawning", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Popen.thread_is_spawning", 
+      "line_number": 94, 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "attribute": "duplicate_for_child", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Popen.duplicate_for_child", 
+      "line_number": 95, 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "attribute": "add", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_cache.add", 
+      "line_number": 98, 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "attribute": "address", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_get_listener().address", 
+      "line_number": 100, 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "attribute": "authkey", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "current_process().authkey", 
+      "line_number": 108, 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "attribute": "send", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.send", 
+      "line_number": 109, 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "attribute": "getpid", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.getpid", 
+      "line_number": 109, 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "attribute": "close", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.close", 
+      "line_number": 111, 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "attribute": "fileno", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.fileno", 
+      "line_number": 116, 
+      "scope": "reduce_connection"
+    }, 
+    {
+      "attribute": "readable", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.readable", 
+      "line_number": 117, 
+      "scope": "reduce_connection"
+    }, 
+    {
+      "attribute": "writable", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.writable", 
+      "line_number": 117, 
+      "scope": "reduce_connection"
+    }, 
+    {
+      "attribute": "Connection", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_multiprocessing.Connection", 
+      "line_number": 122, 
+      "scope": "rebuild_connection"
+    }, 
+    {
+      "attribute": "register", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ForkingPickler.register", 
+      "line_number": 125, 
+      "scope": "reduction"
+    }, 
+    {
+      "attribute": "Connection", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_multiprocessing.Connection", 
+      "line_number": 125, 
+      "scope": "reduction"
+    }, 
+    {
+      "attribute": "fromfd", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "socket.fromfd", 
+      "line_number": 128, 
+      "scope": "fromfd"
+    }, 
+    {
+      "attribute": "__class__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "s.__class__", 
+      "line_number": 129, 
+      "scope": "fromfd"
+    }, 
+    {
+      "attribute": "socket", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "socket.socket", 
+      "line_number": 129, 
+      "scope": "fromfd"
+    }, 
+    {
+      "attribute": "socket", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "socket.socket", 
+      "line_number": 130, 
+      "scope": "fromfd"
+    }, 
+    {
+      "attribute": "fileno", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "s.fileno", 
+      "line_number": 135, 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "attribute": "family", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "s.family", 
+      "line_number": 137, 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "attribute": "type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "s.type", 
+      "line_number": 138, 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "attribute": "proto", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "s.proto", 
+      "line_number": 139, 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "attribute": "register", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ForkingPickler.register", 
+      "line_number": 149, 
+      "scope": "reduction"
+    }, 
+    {
+      "attribute": "socket", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "socket.socket", 
+      "line_number": 149, 
+      "scope": "reduction"
+    }, 
+    {
+      "attribute": "platform", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.platform", 
+      "line_number": 150, 
+      "scope": "reduction"
+    }, 
+    {
+      "attribute": "fileno", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.fileno", 
+      "line_number": 153, 
+      "scope": "reduce_pipe_connection"
+    }, 
+    {
+      "attribute": "readable", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.readable", 
+      "line_number": 154, 
+      "scope": "reduce_pipe_connection"
+    }, 
+    {
+      "attribute": "writable", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "conn.writable", 
+      "line_number": 154, 
+      "scope": "reduce_pipe_connection"
+    }, 
+    {
+      "attribute": "PipeConnection", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_multiprocessing.PipeConnection", 
+      "line_number": 159, 
+      "scope": "rebuild_pipe_connection"
+    }, 
+    {
+      "attribute": "register", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ForkingPickler.register", 
+      "line_number": 162, 
+      "scope": "reduction"
+    }, 
+    {
+      "attribute": "PipeConnection", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_multiprocessing.PipeConnection", 
+      "line_number": 162, 
+      "scope": "reduction"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "reduction", 
+      "target_name": "hasattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "reduction", 
+      "target_name": "ImportError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "send_handle", 
+      "target_name": "win32.OpenProcess"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "send_handle", 
+      "target_name": "duplicate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "send_handle", 
+      "target_name": "conn.send"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "send_handle", 
+      "target_name": "close"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 29, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "recv_handle", 
+      "target_name": "conn.recv"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "send_handle", 
+      "target_name": "_multiprocessing.sendfd"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "send_handle", 
+      "target_name": "conn.fileno"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "recv_handle", 
+      "target_name": "_multiprocessing.recvfd"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "recv_handle", 
+      "target_name": "conn.fileno"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "reduction", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 49, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_reset", 
+      "target_name": "close"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 51, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_reset", 
+      "target_name": "_cache.clear"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_reset", 
+      "target_name": "threading.Lock"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 57, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "reduction", 
+      "target_name": "_reset"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 58, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "reduction", 
+      "target_name": "register_after_fork"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 63, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_get_listener", 
+      "target_name": "_lock.acquire"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 66, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_get_listener", 
+      "target_name": "debug"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "authkey"
+      ], 
+      "line_number": 67, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_get_listener", 
+      "target_name": "Listener"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 67, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_get_listener", 
+      "target_name": "current_process"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "target"
+      ], 
+      "line_number": 68, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_get_listener", 
+      "target_name": "threading.Thread"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 70, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_get_listener", 
+      "target_name": "t.start"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 72, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_get_listener", 
+      "target_name": "_lock.release"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 81, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_serve", 
+      "target_name": "_listener.accept"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 82, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_serve", 
+      "target_name": "conn.recv"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 83, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_serve", 
+      "target_name": "_cache.remove"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 84, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "_serve", 
+      "target_name": "send_handle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 85, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_serve", 
+      "target_name": "close"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 86, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_serve", 
+      "target_name": "conn.close"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 88, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_serve", 
+      "target_name": "is_exiting"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 90, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_serve", 
+      "target_name": "sub_warning"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 90, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_serve", 
+      "target_name": "traceback.format_exc"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 94, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_handle", 
+      "target_name": "Popen.thread_is_spawning"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 95, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_handle", 
+      "target_name": "Popen.duplicate_for_child"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 97, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_handle", 
+      "target_name": "duplicate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 98, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_handle", 
+      "target_name": "_cache.add"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 99, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_handle", 
+      "target_name": "sub_debug"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 100, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_handle", 
+      "target_name": "_get_listener"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 107, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_handle", 
+      "target_name": "sub_debug"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "authkey"
+      ], 
+      "line_number": 108, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_handle", 
+      "target_name": "Client"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 108, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_handle", 
+      "target_name": "current_process"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 109, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_handle", 
+      "target_name": "conn.send"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 109, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_handle", 
+      "target_name": "os.getpid"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 110, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_handle", 
+      "target_name": "recv_handle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 111, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_handle", 
+      "target_name": "conn.close"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 116, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_connection", 
+      "target_name": "reduce_handle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 116, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_connection", 
+      "target_name": "conn.fileno"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 121, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_connection", 
+      "target_name": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "readable", 
+        "writable"
+      ], 
+      "line_number": 122, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_connection", 
+      "target_name": "_multiprocessing.Connection"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 125, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "reduction", 
+      "target_name": "ForkingPickler.register"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 128, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "fromfd", 
+      "target_name": "socket.fromfd"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "_sock"
+      ], 
+      "line_number": 130, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "fromfd", 
+      "target_name": "socket.socket"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 135, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_socket", 
+      "target_name": "reduce_handle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 135, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_socket", 
+      "target_name": "s.fileno"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 143, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_socket", 
+      "target_name": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 144, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_socket", 
+      "target_name": "fromfd"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 145, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_socket", 
+      "target_name": "close"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 149, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "reduction", 
+      "target_name": "ForkingPickler.register"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 153, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_pipe_connection", 
+      "target_name": "reduce_handle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 153, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "reduce_pipe_connection", 
+      "target_name": "conn.fileno"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 158, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_pipe_connection", 
+      "target_name": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "readable", 
+        "writable"
+      ], 
+      "line_number": 159, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "rebuild_pipe_connection", 
+      "target_name": "_multiprocessing.PipeConnection"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 162, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "reduction", 
+      "target_name": "ForkingPickler.register"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "reduction", 
+      "test": "UnaryOp(op=Not(), operand=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='sys', ctx=Load()), attr='platform', ctx=Load()), ops=[Eq()], comparators=[Str(s='win32')]), Call(func=Name(id='hasattr', ctx=Load()), args=[Name(id='_multiprocessing', ctx=Load()), Str(s='recvfd')], keywords=[], starargs=None, kwargs=None)]))"
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ImportError', ctx=Load()), args=[Str(s='pickling of connections not supported')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 14, 
+      "scope": "reduction"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "reduction", 
+      "test": "Compare(left=Attribute(value=Name(id='sys', ctx=Load()), attr='platform', ctx=Load()), ops=[Eq()], comparators=[Str(s='win32')])"
+    }, 
+    {
+      "kind": "TRY_FINALLY", 
+      "line": 21, 
+      "scope": "send_handle"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "recv_handle", 
+      "value_expression": "Call(func=Attribute(value=Name(id='conn', ctx=Load()), attr='recv', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "recv_handle", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_multiprocessing', ctx=Load()), attr='recvfd', ctx=Load()), args=[Call(func=Attribute(value=Name(id='conn', ctx=Load()), attr='fileno', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 45, 
+      "names": [
+        "_cache"
+      ], 
+      "scope": "_reset"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 46, 
+      "names": [
+        "_listener"
+      ], 
+      "scope": "_reset"
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 47, 
+      "names": [
+        "_lock"
+      ], 
+      "scope": "_reset"
+    }, 
+    {
+      "iterator": "Name(id='_cache', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 48, 
+      "scope": "_reset", 
+      "target": "Name(id='h', ctx=Store())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 54, 
+      "scope": "_reset", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "GLOBAL", 
+      "line": 61, 
+      "names": [
+        "_listener"
+      ], 
+      "scope": "_get_listener"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 62, 
+      "scope": "_get_listener", 
+      "test": "Compare(left=Name(id='_listener', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "TRY_FINALLY", 
+      "line": 64, 
+      "scope": "_get_listener"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 65, 
+      "scope": "_get_listener", 
+      "test": "Compare(left=Name(id='_listener', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 69, 
+      "scope": "_get_listener", 
+      "target": "t.daemon", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 74, 
+      "scope": "_get_listener", 
+      "value_expression": "Name(id='_listener', ctx=Load())"
+    }, 
+    {
+      "kind": "WHILE", 
+      "line": 79, 
+      "scope": "_serve", 
+      "test": "Num(n=1)"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 80, 
+      "scope": "_serve"
+    }, 
+    {
+      "exception_type": "", 
+      "kind": "EXCEPT", 
+      "line": 87, 
+      "scope": "_serve", 
+      "target": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 88, 
+      "scope": "_serve", 
+      "test": "UnaryOp(op=Not(), operand=Call(func=Name(id='is_exiting', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 94, 
+      "scope": "reduce_handle", 
+      "test": "Call(func=Attribute(value=Name(id='Popen', ctx=Load()), attr='thread_is_spawning', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 95, 
+      "scope": "reduce_handle", 
+      "value_expression": "Tuple(elts=[Name(id='None', ctx=Load()), Call(func=Attribute(value=Name(id='Popen', ctx=Load()), attr='duplicate_for_child', ctx=Load()), args=[Name(id='handle', ctx=Load())], keywords=[], starargs=None, kwargs=None), Name(id='True', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 100, 
+      "scope": "reduce_handle", 
+      "value_expression": "Tuple(elts=[Attribute(value=Call(func=Name(id='_get_listener', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='address', ctx=Load()), Name(id='dup_handle', ctx=Load()), Name(id='False', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 105, 
+      "scope": "rebuild_handle", 
+      "test": "Name(id='inherited', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 106, 
+      "scope": "rebuild_handle", 
+      "value_expression": "Name(id='handle', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 112, 
+      "scope": "rebuild_handle", 
+      "value_expression": "Name(id='new_handle', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 117, 
+      "scope": "reduce_connection", 
+      "value_expression": "Tuple(elts=[Name(id='rebuild_connection', ctx=Load()), Tuple(elts=[Name(id='rh', ctx=Load()), Attribute(value=Name(id='conn', ctx=Load()), attr='readable', ctx=Load()), Attribute(value=Name(id='conn', ctx=Load()), attr='writable', ctx=Load())], ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 122, 
+      "scope": "rebuild_connection", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_multiprocessing', ctx=Load()), attr='Connection', ctx=Load()), args=[Name(id='handle', ctx=Load())], keywords=[keyword(arg='readable', value=Name(id='readable', ctx=Load())), keyword(arg='writable', value=Name(id='writable', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 129, 
+      "scope": "fromfd", 
+      "test": "Compare(left=Attribute(value=Name(id='s', ctx=Load()), attr='__class__', ctx=Load()), ops=[IsNot()], comparators=[Attribute(value=Name(id='socket', ctx=Load()), attr='socket', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 131, 
+      "scope": "fromfd", 
+      "value_expression": "Name(id='s', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 136, 
+      "scope": "reduce_socket", 
+      "value_expression": "Tuple(elts=[Name(id='rebuild_socket', ctx=Load()), Tuple(elts=[Name(id='reduced_handle', ctx=Load()), Attribute(value=Name(id='s', ctx=Load()), attr='family', ctx=Load()), Attribute(value=Name(id='s', ctx=Load()), attr='type', ctx=Load()), Attribute(value=Name(id='s', ctx=Load()), attr='proto', ctx=Load())], ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 146, 
+      "scope": "rebuild_socket", 
+      "value_expression": "Name(id='_sock', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 150, 
+      "scope": "reduction", 
+      "test": "Compare(left=Attribute(value=Name(id='sys', ctx=Load()), attr='platform', ctx=Load()), ops=[Eq()], comparators=[Str(s='win32')])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 154, 
+      "scope": "reduce_pipe_connection", 
+      "value_expression": "Tuple(elts=[Name(id='rebuild_pipe_connection', ctx=Load()), Tuple(elts=[Name(id='rh', ctx=Load()), Attribute(value=Name(id='conn', ctx=Load()), attr='readable', ctx=Load()), Attribute(value=Name(id='conn', ctx=Load()), attr='writable', ctx=Load())], ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 159, 
+      "scope": "rebuild_pipe_connection", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_multiprocessing', ctx=Load()), attr='PipeConnection', ctx=Load()), args=[Name(id='handle', ctx=Load())], keywords=[keyword(arg='readable', value=Name(id='readable', ctx=Load())), keyword(arg='writable', value=Name(id='writable', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "reduction", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "sys", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "hasattr", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "_multiprocessing", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ImportError", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "sys", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "win32", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "win32", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "False", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "destination_pid", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "duplicate", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "handle", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "process_handle", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "conn", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "new_handle", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "close", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "process_handle", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "conn", 
+      "scope": "recv_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "_multiprocessing", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "conn", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "handle", 
+      "scope": "send_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "_multiprocessing", 
+      "scope": "recv_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "conn", 
+      "scope": "recv_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "set", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "_cache", 
+      "scope": "_reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "close", 
+      "scope": "_reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "h", 
+      "scope": "_reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 51, 
+      "name": "_cache", 
+      "scope": "_reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "threading", 
+      "scope": "_reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 53, 
+      "name": "None", 
+      "scope": "_reset"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "_reset", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 57, 
+      "name": "None", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "register_after_fork", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "_reset", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "_reset", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "_listener", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 62, 
+      "name": "None", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 63, 
+      "name": "_lock", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "_listener", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 65, 
+      "name": "None", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 66, 
+      "name": "debug", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "Listener", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 67, 
+      "name": "current_process", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 68, 
+      "name": "threading", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 68, 
+      "name": "_serve", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 69, 
+      "name": "t", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 69, 
+      "name": "True", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 70, 
+      "name": "t", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 72, 
+      "name": "_lock", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 74, 
+      "name": "_listener", 
+      "scope": "_get_listener"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 81, 
+      "name": "_listener", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 82, 
+      "name": "conn", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 83, 
+      "name": "_cache", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 83, 
+      "name": "handle_wanted", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 84, 
+      "name": "send_handle", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 84, 
+      "name": "conn", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 84, 
+      "name": "handle_wanted", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 84, 
+      "name": "destination_pid", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 85, 
+      "name": "close", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 85, 
+      "name": "handle_wanted", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 86, 
+      "name": "conn", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 88, 
+      "name": "is_exiting", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 90, 
+      "name": "sub_warning", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 90, 
+      "name": "traceback", 
+      "scope": "_serve"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 94, 
+      "name": "Popen", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 95, 
+      "name": "None", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 95, 
+      "name": "Popen", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 95, 
+      "name": "handle", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 95, 
+      "name": "True", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 97, 
+      "name": "duplicate", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 97, 
+      "name": "handle", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 98, 
+      "name": "_cache", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 98, 
+      "name": "dup_handle", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 99, 
+      "name": "sub_debug", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 99, 
+      "name": "handle", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 100, 
+      "name": "_get_listener", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 100, 
+      "name": "dup_handle", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 100, 
+      "name": "False", 
+      "scope": "reduce_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 104, 
+      "name": "pickled_data", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 105, 
+      "name": "inherited", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 106, 
+      "name": "handle", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 107, 
+      "name": "sub_debug", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 107, 
+      "name": "handle", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 108, 
+      "name": "Client", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 108, 
+      "name": "address", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 108, 
+      "name": "current_process", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 109, 
+      "name": "conn", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 109, 
+      "name": "handle", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 109, 
+      "name": "os", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 110, 
+      "name": "recv_handle", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 110, 
+      "name": "conn", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 111, 
+      "name": "conn", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 112, 
+      "name": "new_handle", 
+      "scope": "rebuild_handle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 116, 
+      "name": "reduce_handle", 
+      "scope": "reduce_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 116, 
+      "name": "conn", 
+      "scope": "reduce_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 117, 
+      "name": "rebuild_connection", 
+      "scope": "reduce_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 117, 
+      "name": "rh", 
+      "scope": "reduce_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 117, 
+      "name": "conn", 
+      "scope": "reduce_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 117, 
+      "name": "conn", 
+      "scope": "reduce_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 121, 
+      "name": "rebuild_handle", 
+      "scope": "rebuild_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 121, 
+      "name": "reduced_handle", 
+      "scope": "rebuild_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 122, 
+      "name": "_multiprocessing", 
+      "scope": "rebuild_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 122, 
+      "name": "handle", 
+      "scope": "rebuild_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 122, 
+      "name": "readable", 
+      "scope": "rebuild_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 122, 
+      "name": "writable", 
+      "scope": "rebuild_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 125, 
+      "name": "ForkingPickler", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 125, 
+      "name": "_multiprocessing", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 125, 
+      "name": "reduce_connection", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 128, 
+      "name": "socket", 
+      "scope": "fromfd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 128, 
+      "name": "fd", 
+      "scope": "fromfd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 128, 
+      "name": "family", 
+      "scope": "fromfd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 128, 
+      "name": "type_", 
+      "scope": "fromfd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 128, 
+      "name": "proto", 
+      "scope": "fromfd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 129, 
+      "name": "s", 
+      "scope": "fromfd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 129, 
+      "name": "socket", 
+      "scope": "fromfd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 130, 
+      "name": "socket", 
+      "scope": "fromfd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 130, 
+      "name": "s", 
+      "scope": "fromfd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 131, 
+      "name": "s", 
+      "scope": "fromfd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 135, 
+      "name": "reduce_handle", 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 135, 
+      "name": "s", 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 136, 
+      "name": "rebuild_socket", 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 136, 
+      "name": "reduced_handle", 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 137, 
+      "name": "s", 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 138, 
+      "name": "s", 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 139, 
+      "name": "s", 
+      "scope": "reduce_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 143, 
+      "name": "rebuild_handle", 
+      "scope": "rebuild_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 143, 
+      "name": "reduced_handle", 
+      "scope": "rebuild_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 144, 
+      "name": "fromfd", 
+      "scope": "rebuild_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 144, 
+      "name": "fd", 
+      "scope": "rebuild_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 144, 
+      "name": "family", 
+      "scope": "rebuild_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 144, 
+      "name": "type_", 
+      "scope": "rebuild_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 144, 
+      "name": "proto", 
+      "scope": "rebuild_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 145, 
+      "name": "close", 
+      "scope": "rebuild_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 145, 
+      "name": "fd", 
+      "scope": "rebuild_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 146, 
+      "name": "_sock", 
+      "scope": "rebuild_socket"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 149, 
+      "name": "ForkingPickler", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 149, 
+      "name": "socket", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 149, 
+      "name": "reduce_socket", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 150, 
+      "name": "sys", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 153, 
+      "name": "reduce_handle", 
+      "scope": "reduce_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 153, 
+      "name": "conn", 
+      "scope": "reduce_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 154, 
+      "name": "rebuild_pipe_connection", 
+      "scope": "reduce_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 154, 
+      "name": "rh", 
+      "scope": "reduce_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 154, 
+      "name": "conn", 
+      "scope": "reduce_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 154, 
+      "name": "conn", 
+      "scope": "reduce_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 158, 
+      "name": "rebuild_handle", 
+      "scope": "rebuild_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 158, 
+      "name": "reduced_handle", 
+      "scope": "rebuild_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 159, 
+      "name": "_multiprocessing", 
+      "scope": "rebuild_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 159, 
+      "name": "handle", 
+      "scope": "rebuild_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 159, 
+      "name": "readable", 
+      "scope": "rebuild_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 159, 
+      "name": "writable", 
+      "scope": "rebuild_pipe_connection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 162, 
+      "name": "ForkingPickler", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 162, 
+      "name": "_multiprocessing", 
+      "scope": "reduction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 162, 
+      "name": "reduce_pipe_connection", 
+      "scope": "reduction"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "os"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "sys"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "socket"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "threading"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "_multiprocessing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "current_process"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "multiprocessing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Popen"
+        }, 
+        {
+          "alias": "", 
+          "name": "duplicate"
+        }, 
+        {
+          "alias": "", 
+          "name": "close"
+        }, 
+        {
+          "alias": "", 
+          "name": "ForkingPickler"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "multiprocessing.forking"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "register_after_fork"
+        }, 
+        {
+          "alias": "", 
+          "name": "debug"
+        }, 
+        {
+          "alias": "", 
+          "name": "sub_debug"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "multiprocessing.util"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Client"
+        }, 
+        {
+          "alias": "", 
+          "name": "Listener"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "multiprocessing.connection"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 16, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "_subprocess"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "win32"
+        }
+      ], 
+      "line_number": 17, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "_multiprocessing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "is_exiting"
+        }, 
+        {
+          "alias": "", 
+          "name": "sub_warning"
+        }
+      ], 
+      "line_number": 78, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": ".util"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 89, 
+      "relation_type": "IMPORTS", 
+      "source_name": "reduction", 
+      "target_name": "traceback"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "92705d57d8b1fbc8991244e449f31651c0b166f7", 
+  "size_bytes": 4801, 
+  "source_path": "scripts/common/Lib/multiprocessing/reduction.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 3, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "conn", 
+        "handle", 
+        "destination_pid"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "send_handle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "send_handle", 
+      "qualified_name": "send_handle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "send_handle.process_handle|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "process_handle", 
+      "qualified_name": "send_handle.process_handle", 
+      "value_expression": "Call(func=Attribute(value=Name(id='win32', ctx=Load()), attr='OpenProcess', ctx=Load()), args=[Attribute(value=Name(id='win32', ctx=Load()), attr='PROCESS_ALL_ACCESS', ctx=Load()), Name(id='False', ctx=Load()), Name(id='destination_pid', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "send_handle.new_handle|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "new_handle", 
+      "qualified_name": "send_handle.new_handle", 
+      "value_expression": "Call(func=Name(id='duplicate', ctx=Load()), args=[Name(id='handle', ctx=Load()), Name(id='process_handle', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "conn"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "recv_handle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "recv_handle", 
+      "qualified_name": "recv_handle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "conn", 
+        "handle", 
+        "destination_pid"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "send_handle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "send_handle", 
+      "qualified_name": "send_handle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "conn"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "recv_handle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 38, 
+      "name": "recv_handle", 
+      "qualified_name": "recv_handle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_cache|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "_cache", 
+      "qualified_name": "_cache", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "obj"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_reset|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 44, 
+      "name": "_reset", 
+      "qualified_name": "_reset", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_reset._lock|assignment", 
+      "kind": "assignment", 
+      "line": 52, 
+      "name": "_lock", 
+      "qualified_name": "_reset._lock", 
+      "value_expression": "Call(func=Attribute(value=Name(id='threading', ctx=Load()), attr='Lock', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_reset._listener|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "_listener", 
+      "qualified_name": "_reset._listener", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_get_listener|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 60, 
+      "name": "_get_listener", 
+      "qualified_name": "_get_listener", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_get_listener._listener|assignment", 
+      "kind": "assignment", 
+      "line": 67, 
+      "name": "_listener", 
+      "qualified_name": "_get_listener._listener", 
+      "value_expression": "Call(func=Name(id='Listener', ctx=Load()), args=[], keywords=[keyword(arg='authkey', value=Attribute(value=Call(func=Name(id='current_process', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='authkey', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_get_listener.t|assignment", 
+      "kind": "assignment", 
+      "line": 68, 
+      "name": "t", 
+      "qualified_name": "_get_listener.t", 
+      "value_expression": "Call(func=Attribute(value=Name(id='threading', ctx=Load()), attr='Thread', ctx=Load()), args=[], keywords=[keyword(arg='target', value=Name(id='_serve', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_serve|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 77, 
+      "name": "_serve", 
+      "qualified_name": "_serve", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_serve.conn|assignment", 
+      "kind": "assignment", 
+      "line": 81, 
+      "name": "conn", 
+      "qualified_name": "_serve.conn", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_listener', ctx=Load()), attr='accept', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "handle"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reduce_handle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 93, 
+      "name": "reduce_handle", 
+      "qualified_name": "reduce_handle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reduce_handle.dup_handle|assignment", 
+      "kind": "assignment", 
+      "line": 97, 
+      "name": "dup_handle", 
+      "qualified_name": "reduce_handle.dup_handle", 
+      "value_expression": "Call(func=Name(id='duplicate', ctx=Load()), args=[Name(id='handle', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "pickled_data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "rebuild_handle|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 103, 
+      "name": "rebuild_handle", 
+      "qualified_name": "rebuild_handle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "rebuild_handle.conn|assignment", 
+      "kind": "assignment", 
+      "line": 108, 
+      "name": "conn", 
+      "qualified_name": "rebuild_handle.conn", 
+      "value_expression": "Call(func=Name(id='Client', ctx=Load()), args=[Name(id='address', ctx=Load())], keywords=[keyword(arg='authkey', value=Attribute(value=Call(func=Name(id='current_process', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='authkey', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "rebuild_handle.new_handle|assignment", 
+      "kind": "assignment", 
+      "line": 110, 
+      "name": "new_handle", 
+      "qualified_name": "rebuild_handle.new_handle", 
+      "value_expression": "Call(func=Name(id='recv_handle', ctx=Load()), args=[Name(id='conn', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "conn"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reduce_connection|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 115, 
+      "name": "reduce_connection", 
+      "qualified_name": "reduce_connection", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reduce_connection.rh|assignment", 
+      "kind": "assignment", 
+      "line": 116, 
+      "name": "rh", 
+      "qualified_name": "reduce_connection.rh", 
+      "value_expression": "Call(func=Name(id='reduce_handle', ctx=Load()), args=[Call(func=Attribute(value=Name(id='conn', ctx=Load()), attr='fileno', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "reduced_handle", 
+        "readable", 
+        "writable"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "rebuild_connection|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 120, 
+      "name": "rebuild_connection", 
+      "qualified_name": "rebuild_connection", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "rebuild_connection.handle|assignment", 
+      "kind": "assignment", 
+      "line": 121, 
+      "name": "handle", 
+      "qualified_name": "rebuild_connection.handle", 
+      "value_expression": "Call(func=Name(id='rebuild_handle', ctx=Load()), args=[Name(id='reduced_handle', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "fd", 
+        "family", 
+        "type_", 
+        "proto"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "fromfd|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 127, 
+      "name": "fromfd", 
+      "qualified_name": "fromfd", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "fromfd.s|assignment", 
+      "kind": "assignment", 
+      "line": 128, 
+      "name": "s", 
+      "qualified_name": "fromfd.s", 
+      "value_expression": "Call(func=Attribute(value=Name(id='socket', ctx=Load()), attr='fromfd', ctx=Load()), args=[Name(id='fd', ctx=Load()), Name(id='family', ctx=Load()), Name(id='type_', ctx=Load()), Name(id='proto', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "fromfd.s|assignment", 
+      "kind": "assignment", 
+      "line": 130, 
+      "name": "s", 
+      "qualified_name": "fromfd.s", 
+      "value_expression": "Call(func=Attribute(value=Name(id='socket', ctx=Load()), attr='socket', ctx=Load()), args=[], keywords=[keyword(arg='_sock', value=Name(id='s', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "s"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reduce_socket|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 134, 
+      "name": "reduce_socket", 
+      "qualified_name": "reduce_socket", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reduce_socket.reduced_handle|assignment", 
+      "kind": "assignment", 
+      "line": 135, 
+      "name": "reduced_handle", 
+      "qualified_name": "reduce_socket.reduced_handle", 
+      "value_expression": "Call(func=Name(id='reduce_handle', ctx=Load()), args=[Call(func=Attribute(value=Name(id='s', ctx=Load()), attr='fileno', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "reduced_handle", 
+        "family", 
+        "type_", 
+        "proto"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "rebuild_socket|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 142, 
+      "name": "rebuild_socket", 
+      "qualified_name": "rebuild_socket", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "rebuild_socket.fd|assignment", 
+      "kind": "assignment", 
+      "line": 143, 
+      "name": "fd", 
+      "qualified_name": "rebuild_socket.fd", 
+      "value_expression": "Call(func=Name(id='rebuild_handle', ctx=Load()), args=[Name(id='reduced_handle', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "rebuild_socket._sock|assignment", 
+      "kind": "assignment", 
+      "line": 144, 
+      "name": "_sock", 
+      "qualified_name": "rebuild_socket._sock", 
+      "value_expression": "Call(func=Name(id='fromfd', ctx=Load()), args=[Name(id='fd', ctx=Load()), Name(id='family', ctx=Load()), Name(id='type_', ctx=Load()), Name(id='proto', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "conn"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reduce_pipe_connection|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 152, 
+      "name": "reduce_pipe_connection", 
+      "qualified_name": "reduce_pipe_connection", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "reduce_pipe_connection.rh|assignment", 
+      "kind": "assignment", 
+      "line": 153, 
+      "name": "rh", 
+      "qualified_name": "reduce_pipe_connection.rh", 
+      "value_expression": "Call(func=Name(id='reduce_handle', ctx=Load()), args=[Call(func=Attribute(value=Name(id='conn', ctx=Load()), attr='fileno', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "reduced_handle", 
+        "readable", 
+        "writable"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "rebuild_pipe_connection|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 157, 
+      "name": "rebuild_pipe_connection", 
+      "qualified_name": "rebuild_pipe_connection", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "rebuild_pipe_connection.handle|assignment", 
+      "kind": "assignment", 
+      "line": 158, 
+      "name": "handle", 
+      "qualified_name": "rebuild_pipe_connection.handle", 
+      "value_expression": "Call(func=Name(id='rebuild_handle', ctx=Load()), args=[Name(id='reduced_handle', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

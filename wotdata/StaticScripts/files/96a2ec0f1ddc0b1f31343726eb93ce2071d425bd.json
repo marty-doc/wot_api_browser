@@ -1,0 +1,422 @@
+{
+  "analyzed_source_sha1": "a301ab3ad0be928be6b356a694b879c8aa05bf22", 
+  "attribute_accesses": [
+    {
+      "attribute": "IterateReaction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.IterateReaction", 
+      "line_number": 15, 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "attribute": "ActiveOnly", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.ActiveOnly", 
+      "line_number": 15, 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "attribute": "Rw", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.Rw", 
+      "line_number": 15, 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "attribute": "Ro", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.Ro", 
+      "line_number": 15, 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "attribute": "Reactions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CGF.Reactions", 
+      "line_number": 16, 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "attribute": "reaction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.reaction", 
+      "line_number": 19, 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }, 
+    {
+      "attribute": "StateMachineIterate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.StateMachineIterate", 
+      "line_number": 19, 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }, 
+    {
+      "attribute": "replicableStateIndex", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "networkSync.replicableStateIndex", 
+      "line_number": 20, 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }, 
+    {
+      "attribute": "replicatedActiveStateIndex", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "stateMachineComponent.replicatedActiveStateIndex", 
+      "line_number": 21, 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }, 
+    {
+      "attribute": "replicableStateIndex", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "networkSync.replicableStateIndex", 
+      "line_number": 21, 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "StateMachineNetworkSyncSystem", 
+      "target_name": "CGF.IterateReaction"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StateMachineNetworkSyncSystem", 
+      "target_name": "CGF.Rw"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StateMachineNetworkSyncSystem", 
+      "target_name": "CGF.Ro"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StateMachineNetworkSyncSystem", 
+      "target_name": "CGF.Reactions"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StateMachineNetworkSyncSystem.update", 
+      "target_name": "self.reaction"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='reaction', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='StateMachineIterate', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 19, 
+      "scope": "StateMachineNetworkSyncSystem.update", 
+      "target": "Tuple(elts=[Name(id='stateMachineComponent', ctx=Store()), Name(id='networkSync', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "StateMachineNetworkSyncSystem.update", 
+      "test": "Compare(left=Attribute(value=Name(id='networkSync', ctx=Load()), attr='replicableStateIndex', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 21, 
+      "scope": "StateMachineNetworkSyncSystem.update", 
+      "target": "stateMachineComponent.replicatedActiveStateIndex", 
+      "value_expression": "Attribute(value=Name(id='networkSync', ctx=Load()), attr='replicableStateIndex', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "StateMachineNetworkSyncSystem.update", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "StateMachineNetworkSync", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "CGF", 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "CGF", 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "CGF", 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "StateMachineComponent", 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "CGF", 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "StateMachineNetworkSync", 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "CGF", 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "StateMachineIterate", 
+      "scope": "StateMachineNetworkSyncSystem"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "networkSync", 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "None", 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "stateMachineComponent", 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "networkSync", 
+      "scope": "StateMachineNetworkSyncSystem.update"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StateMachineNetworkSync", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StateMachineNetworkSync", 
+      "target_name": "CGF"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ReplicableDynamicScriptComponent"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StateMachineNetworkSync", 
+      "target_name": "cgf_client_common.entity_dyn_components"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "registerReplicableComponent"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StateMachineNetworkSync", 
+      "target_name": "cgf_script.registration"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StateMachineComponent"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StateMachineNetworkSync", 
+      "target_name": "CgfStateMachine"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "StateMachineNetworkSync.StateMachineNetworkSync", 
+      "target_name": "ReplicableDynamicScriptComponent"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "StateMachineNetworkSync.StateMachineNetworkSyncSystem", 
+      "target_name": "CGF.System"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a301ab3ad0be928be6b356a694b879c8aa05bf22", 
+  "size_bytes": 1000, 
+  "source_path": "scripts/client/StateMachineNetworkSync.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ReplicableDynamicScriptComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "ReplicableDynamicScriptComponent"
+      ], 
+      "decorators": [
+        "Name(id='registerReplicableComponent', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateMachineNetworkSync|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "StateMachineNetworkSync", 
+      "qualified_name": "StateMachineNetworkSync", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateMachineNetworkSync.editorTitle|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "editorTitle", 
+      "qualified_name": "StateMachineNetworkSync.editorTitle", 
+      "value_expression": "Str(s='CGF State Machine Network Sync')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='CGF', ctx=Load()), attr='System', ctx=Load())"
+      ], 
+      "bases": [
+        "CGF.System"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateMachineNetworkSyncSystem|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "StateMachineNetworkSyncSystem", 
+      "qualified_name": "StateMachineNetworkSyncSystem", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateMachineNetworkSyncSystem.StateMachineIterate|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "StateMachineIterate", 
+      "qualified_name": "StateMachineNetworkSyncSystem.StateMachineIterate", 
+      "value_expression": "Call(func=Attribute(value=Name(id='CGF', ctx=Load()), attr='IterateReaction', ctx=Load()), args=[Attribute(value=Name(id='CGF', ctx=Load()), attr='ActiveOnly', ctx=Load()), Call(func=Attribute(value=Name(id='CGF', ctx=Load()), attr='Rw', ctx=Load()), args=[Name(id='StateMachineComponent', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='CGF', ctx=Load()), attr='Ro', ctx=Load()), args=[Name(id='StateMachineNetworkSync', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateMachineNetworkSyncSystem.Reactions|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "Reactions", 
+      "qualified_name": "StateMachineNetworkSyncSystem.Reactions", 
+      "value_expression": "Call(func=Attribute(value=Name(id='CGF', ctx=Load()), attr='Reactions', ctx=Load()), args=[Name(id='StateMachineIterate', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StateMachineNetworkSyncSystem.update|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "update", 
+      "qualified_name": "StateMachineNetworkSyncSystem.update", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

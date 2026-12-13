@@ -1,0 +1,614 @@
+{
+  "analyzed_source_sha1": "fc571a6f9db2ba1961b9716dfc13179da0deb95b", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 13, 
+      "scope": "shell_calibration_widget"
+    }, 
+    {
+      "attribute": "__invalidateState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__invalidateState", 
+      "line_number": 20, 
+      "scope": "ShellCalibrationMechanicWidget.onStatePrepared"
+    }, 
+    {
+      "attribute": "__invalidateState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__invalidateState", 
+      "line_number": 24, 
+      "scope": "ShellCalibrationMechanicWidget.onStateTransition"
+    }, 
+    {
+      "attribute": "SHELL_CALIBRATION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.SHELL_CALIBRATION", 
+      "line_number": 27, 
+      "scope": "ShellCalibrationMechanicWidget._getViewUpdaters"
+    }, 
+    {
+      "attribute": "SHELL_CALIBRATION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VehicleMechanicKeys.SHELL_CALIBRATION", 
+      "line_number": 27, 
+      "scope": "ShellCalibrationMechanicWidget._getViewUpdaters"
+    }, 
+    {
+      "attribute": "NO_BONUS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SHELL_CALIBRATION_WIDGET_CONSTS.NO_BONUS", 
+      "line_number": 30, 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "attribute": "isPenBonusActive", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "state.isPenBonusActive", 
+      "line_number": 31, 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "attribute": "DAMAGE_BONUS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SHELL_CALIBRATION_WIDGET_CONSTS.DAMAGE_BONUS", 
+      "line_number": 32, 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "attribute": "isNonPenBonusActive", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "state.isNonPenBonusActive", 
+      "line_number": 33, 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "attribute": "PENETRATION_BONUS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SHELL_CALIBRATION_WIDGET_CONSTS.PENETRATION_BONUS", 
+      "line_number": 34, 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "attribute": "as_setStateS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.as_setStateS", 
+      "line_number": 35, 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "isInstantly"
+      ], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellCalibrationMechanicWidget.onStatePrepared", 
+      "target_name": "self.__invalidateState"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellCalibrationMechanicWidget.onStateTransition", 
+      "target_name": "self.__invalidateState"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellCalibrationMechanicWidget._getViewUpdaters", 
+      "target_name": "VehicleMechanicPassengerUpdater"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellCalibrationMechanicWidget._getViewUpdaters", 
+      "target_name": "VehicleMechanicStatesUpdater"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ShellCalibrationMechanicWidget.__invalidateState", 
+      "target_name": "self.as_setStateS"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "shell_calibration_widget", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "ShellCalibrationMechanicWidget._getViewUpdaters", 
+      "value_expression": "List(elts=[Call(func=Name(id='VehicleMechanicPassengerUpdater', ctx=Load()), args=[Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='SHELL_CALIBRATION', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='VehicleMechanicStatesUpdater', ctx=Load()), args=[Attribute(value=Name(id='VehicleMechanicKeys', ctx=Load()), attr='SHELL_CALIBRATION', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 31, 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState", 
+      "test": "Attribute(value=Name(id='state', ctx=Load()), attr='isPenBonusActive', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 33, 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState", 
+      "test": "Attribute(value=Name(id='state', ctx=Load()), attr='isNonPenBonusActive', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "shell_calibration_widget", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "typing", 
+      "scope": "shell_calibration_widget"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "ShellCalibrationMechanicWidget.onStatePrepared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "state", 
+      "scope": "ShellCalibrationMechanicWidget.onStatePrepared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "True", 
+      "scope": "ShellCalibrationMechanicWidget.onStatePrepared"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "ShellCalibrationMechanicWidget.onStateTransition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "newState", 
+      "scope": "ShellCalibrationMechanicWidget.onStateTransition"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "VehicleMechanicPassengerUpdater", 
+      "scope": "ShellCalibrationMechanicWidget._getViewUpdaters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "ShellCalibrationMechanicWidget._getViewUpdaters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "ShellCalibrationMechanicWidget._getViewUpdaters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "VehicleMechanicStatesUpdater", 
+      "scope": "ShellCalibrationMechanicWidget._getViewUpdaters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "VehicleMechanicKeys", 
+      "scope": "ShellCalibrationMechanicWidget._getViewUpdaters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "ShellCalibrationMechanicWidget._getViewUpdaters"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "SHELL_CALIBRATION_WIDGET_CONSTS", 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "state", 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "SHELL_CALIBRATION_WIDGET_CONSTS", 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "state", 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "SHELL_CALIBRATION_WIDGET_CONSTS", 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "self", 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "widgetState", 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "isInstantly", 
+      "scope": "ShellCalibrationMechanicWidget.__invalidateState"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ShellCalibrationModeState"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "ShellCalibrationController"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ContainersListener"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "events_containers.common.containers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "eventHandler"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "events_handler"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicWidget"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.vehicle_mechanics.mechanic_widgets.vehicle_mechanic_widget"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SHELL_CALIBRATION_WIDGET_CONSTS"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "gui.Scaleform.genConsts.SHELL_CALIBRATION_WIDGET_CONSTS"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicPassengerUpdater"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "gui.veh_mechanics.battle.updaters.mechanics.mechanic_passenger_updater"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicStatesUpdater"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "gui.veh_mechanics.battle.updaters.mechanics.mechanic_states_updater"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicKeys"
+        }
+      ], 
+      "line_number": 11, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "items.vehicle_mechanics_types"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IMechanicStatesListenerLogic"
+        }
+      ], 
+      "line_number": 12, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "vehicles.mechanics.mechanic_states"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IViewUpdater"
+        }
+      ], 
+      "line_number": 14, 
+      "relation_type": "IMPORTS", 
+      "source_name": "shell_calibration_widget", 
+      "target_name": "gui.veh_mechanics.battle.updaters.updaters_common"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "shell_calibration_widget.ShellCalibrationMechanicWidget", 
+      "target_name": "VehicleMechanicWidget"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "shell_calibration_widget.ShellCalibrationMechanicWidget", 
+      "target_name": "ContainersListener"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "shell_calibration_widget.ShellCalibrationMechanicWidget", 
+      "target_name": "IMechanicStatesListenerLogic"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fc571a6f9db2ba1961b9716dfc13179da0deb95b", 
+  "size_bytes": 2035, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/shared/vehicle_mechanics/mechanic_widgets/shell_calibration_widget.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleMechanicWidget', ctx=Load())", 
+        "Name(id='ContainersListener', ctx=Load())", 
+        "Name(id='IMechanicStatesListenerLogic', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleMechanicWidget", 
+        "ContainersListener", 
+        "IMechanicStatesListenerLogic"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellCalibrationMechanicWidget|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "ShellCalibrationMechanicWidget", 
+      "qualified_name": "ShellCalibrationMechanicWidget", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state"
+      ], 
+      "decorators": [
+        "Name(id='eventHandler', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellCalibrationMechanicWidget.onStatePrepared|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "onStatePrepared", 
+      "qualified_name": "ShellCalibrationMechanicWidget.onStatePrepared", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "prevState", 
+        "newState"
+      ], 
+      "decorators": [
+        "Name(id='eventHandler', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellCalibrationMechanicWidget.onStateTransition|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "onStateTransition", 
+      "qualified_name": "ShellCalibrationMechanicWidget.onStateTransition", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellCalibrationMechanicWidget._getViewUpdaters|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "_getViewUpdaters", 
+      "qualified_name": "ShellCalibrationMechanicWidget._getViewUpdaters", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state", 
+        "isInstantly"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellCalibrationMechanicWidget.__invalidateState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "__invalidateState", 
+      "qualified_name": "ShellCalibrationMechanicWidget.__invalidateState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellCalibrationMechanicWidget.__invalidateState.widgetState|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "widgetState", 
+      "qualified_name": "ShellCalibrationMechanicWidget.__invalidateState.widgetState", 
+      "value_expression": "Attribute(value=Name(id='SHELL_CALIBRATION_WIDGET_CONSTS', ctx=Load()), attr='NO_BONUS', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellCalibrationMechanicWidget.__invalidateState.widgetState|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "widgetState", 
+      "qualified_name": "ShellCalibrationMechanicWidget.__invalidateState.widgetState", 
+      "value_expression": "Attribute(value=Name(id='SHELL_CALIBRATION_WIDGET_CONSTS', ctx=Load()), attr='DAMAGE_BONUS', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ShellCalibrationMechanicWidget.__invalidateState.widgetState|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "widgetState", 
+      "qualified_name": "ShellCalibrationMechanicWidget.__invalidateState.widgetState", 
+      "value_expression": "Attribute(value=Name(id='SHELL_CALIBRATION_WIDGET_CONSTS', ctx=Load()), attr='PENETRATION_BONUS', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

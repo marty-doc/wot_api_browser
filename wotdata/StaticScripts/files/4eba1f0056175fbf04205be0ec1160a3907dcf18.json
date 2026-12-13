@@ -1,0 +1,317 @@
+{
+  "analyzed_source_sha1": "5f752900f0175779eaff4333fcdbd55f00616865", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 9, 
+      "scope": "__init__"
+    }, 
+    {
+      "attribute": "NOT_CHARGED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SHELL_PARAMS_SWITCHER_STATE.NOT_CHARGED", 
+      "line_number": 13, 
+      "scope": "__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "__init__", 
+      "target_name": "ShellParamsSwitcherComponentParams"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "state", 
+        "endTime", 
+        "isActive", 
+        "lastActiveShotTimestamp", 
+        "params", 
+        "shellCD"
+      ], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "__init__", 
+      "target_name": "ShellParamsSwitcherMechanicState"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "createShellParamsSwitcherStatesEvents", 
+      "target_name": "ShellParamsSwitcherStatesEvents"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "__init__", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "createShellParamsSwitcherStatesEvents", 
+      "value_expression": "Call(func=Name(id='ShellParamsSwitcherStatesEvents', ctx=Load()), args=[Name(id='component', ctx=Load()), Name(id='tickInterval', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "typing", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "ShellParamsSwitcherComponentParams", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "ShellParamsSwitcherMechanicState", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "SHELL_PARAMS_SWITCHER_STATE", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "False", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "DEFAULT_SHELL_PARAMS_SWITCHER_PARAMS", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "ShellParamsSwitcherStatesEvents", 
+      "scope": "createShellParamsSwitcherStatesEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "component", 
+      "scope": "createShellParamsSwitcherStatesEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "tickInterval", 
+      "scope": "createShellParamsSwitcherStatesEvents"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SERVER_TICK_LENGTH"
+        }, 
+        {
+          "alias": "", 
+          "name": "SHELL_PARAMS_SWITCHER_STATE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "activateEventsContainer"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "events_containers.common.container_wrappers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IShellParamsSwitcherMechanicState"
+        }, 
+        {
+          "alias": "", 
+          "name": "IShellParamsSwitcherComponentParams"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "vehicles.mechanics.gun_mechanics.shell_params_switcher.mechanic_interfaces"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ShellParamsSwitcherMechanicState"
+        }, 
+        {
+          "alias": "", 
+          "name": "ShellParamsSwitcherComponentParams"
+        }, 
+        {
+          "alias": "", 
+          "name": "ShellParamsSwitcherAmmoState"
+        }, 
+        {
+          "alias": "", 
+          "name": "ShellParamsSwitcherAmmoMode"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "vehicles.mechanics.gun_mechanics.shell_params_switcher.mechanic_models"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ShellParamsSwitcherStatesEvents"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "vehicles.mechanics.gun_mechanics.shell_params_switcher.mechanic_events"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IMechanicStatesComponent"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "vehicles.mechanics.mechanic_states"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5f752900f0175779eaff4333fcdbd55f00616865", 
+  "size_bytes": 1786, 
+  "source_path": "scripts/client/vehicles/mechanics/gun_mechanics/shell_params_switcher/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='IShellParamsSwitcherComponentParams'), Str(s='IShellParamsSwitcherMechanicState'), Str(s='ShellParamsSwitcherComponentParams'), Str(s='ShellParamsSwitcherMechanicState'), Str(s='ShellParamsSwitcherStatesEvents'), Str(s='DEFAULT_SHELL_PARAMS_SWITCHER_PARAMS'), Str(s='DEFAULT_SHELL_PARAMS_SWITCHER_STATE'), Str(s='createShellParamsSwitcherStatesEvents'), Str(s='ShellParamsSwitcherAmmoMode'), Str(s='ShellParamsSwitcherAmmoState')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DEFAULT_SHELL_PARAMS_SWITCHER_PARAMS|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "DEFAULT_SHELL_PARAMS_SWITCHER_PARAMS", 
+      "qualified_name": "DEFAULT_SHELL_PARAMS_SWITCHER_PARAMS", 
+      "value_expression": "Call(func=Name(id='ShellParamsSwitcherComponentParams', ctx=Load()), args=[Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DEFAULT_SHELL_PARAMS_SWITCHER_STATE|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "DEFAULT_SHELL_PARAMS_SWITCHER_STATE", 
+      "qualified_name": "DEFAULT_SHELL_PARAMS_SWITCHER_STATE", 
+      "value_expression": "Call(func=Name(id='ShellParamsSwitcherMechanicState', ctx=Load()), args=[], keywords=[keyword(arg='state', value=Attribute(value=Name(id='SHELL_PARAMS_SWITCHER_STATE', ctx=Load()), attr='NOT_CHARGED', ctx=Load())), keyword(arg='endTime', value=Num(n=0.0)), keyword(arg='isActive', value=Name(id='False', ctx=Load())), keyword(arg='lastActiveShotTimestamp', value=Num(n=0.0)), keyword(arg='params', value=Name(id='DEFAULT_SHELL_PARAMS_SWITCHER_PARAMS', ctx=Load())), keyword(arg='shellCD', value=Num(n=0))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "component", 
+        "tickInterval"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='activateEventsContainer', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='SERVER_TICK_LENGTH', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createShellParamsSwitcherStatesEvents|function", 
+      "kind": "function", 
+      "kwarg": "_", 
+      "line": 15, 
+      "name": "createShellParamsSwitcherStatesEvents", 
+      "qualified_name": "createShellParamsSwitcherStatesEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

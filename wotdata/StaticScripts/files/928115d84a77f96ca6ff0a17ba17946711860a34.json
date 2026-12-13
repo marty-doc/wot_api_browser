@@ -1,0 +1,533 @@
+{
+  "analyzed_source_sha1": "16d476658095095351ac52069b4de18c7db11e40", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 10, 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "attribute": "__stats", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__stats", 
+      "line_number": 11, 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "attribute": "__eManager", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eManager", 
+      "line_number": 12, 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "attribute": "EventManager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Event.EventManager", 
+      "line_number": 12, 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "attribute": "onUpdated", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onUpdated", 
+      "line_number": 13, 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "attribute": "Event", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Event.Event", 
+      "line_number": 13, 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "attribute": "__eManager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eManager", 
+      "line_number": 13, 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "attribute": "AVATAR_PRIVATE_STATS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BATTLE_CTRL_ID.AVATAR_PRIVATE_STATS", 
+      "line_number": 16, 
+      "scope": "AvatarStatsController.getControllerID"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eManager.clear", 
+      "line_number": 22, 
+      "scope": "AvatarStatsController.stopControl"
+    }, 
+    {
+      "attribute": "__eManager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eManager", 
+      "line_number": 22, 
+      "scope": "AvatarStatsController.stopControl"
+    }, 
+    {
+      "attribute": "__eManager", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__eManager", 
+      "line_number": 23, 
+      "scope": "AvatarStatsController.stopControl"
+    }, 
+    {
+      "attribute": "__stats", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__stats", 
+      "line_number": 27, 
+      "scope": "AvatarStatsController.getStats"
+    }, 
+    {
+      "attribute": "__stats", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__stats", 
+      "line_number": 30, 
+      "scope": "AvatarStatsController.update"
+    }, 
+    {
+      "attribute": "onUpdated", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onUpdated", 
+      "line_number": 31, 
+      "scope": "AvatarStatsController.update"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarStatsController.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarStatsController.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarStatsController.__init__", 
+      "target_name": "Event.EventManager"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarStatsController.__init__", 
+      "target_name": "Event.Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarStatsController.stopControl", 
+      "target_name": "self.__eManager.clear"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AvatarStatsController.update", 
+      "target_name": "self.onUpdated"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "AvatarStatsController.__init__", 
+      "target": "self.__stats", 
+      "value_expression": "Dict(keys=[], values=[])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "AvatarStatsController.__init__", 
+      "target": "self.__eManager", 
+      "value_expression": "Call(func=Attribute(value=Name(id='Event', ctx=Load()), attr='EventManager', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "AvatarStatsController.__init__", 
+      "target": "self.onUpdated", 
+      "value_expression": "Call(func=Attribute(value=Name(id='Event', ctx=Load()), attr='Event', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='__eManager', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "AvatarStatsController.getControllerID", 
+      "value_expression": "Attribute(value=Name(id='BATTLE_CTRL_ID', ctx=Load()), attr='AVATAR_PRIVATE_STATS', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 23, 
+      "scope": "AvatarStatsController.stopControl", 
+      "target": "self.__eManager", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "AvatarStatsController.stopControl", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "AvatarStatsController.getStats", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__stats', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 30, 
+      "scope": "AvatarStatsController.update", 
+      "target": "self.__stats", 
+      "value_expression": "Name(id='stats', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "avatar_stats_ctrl", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "AvatarStatsController", 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "Event", 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "Event", 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "AvatarStatsController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "BATTLE_CTRL_ID", 
+      "scope": "AvatarStatsController.getControllerID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "AvatarStatsController.stopControl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "AvatarStatsController.stopControl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "None", 
+      "scope": "AvatarStatsController.stopControl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "AvatarStatsController.getStats"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "AvatarStatsController.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "stats", 
+      "scope": "AvatarStatsController.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "self", 
+      "scope": "AvatarStatsController.update"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "stats", 
+      "scope": "AvatarStatsController.update"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "avatar_stats_ctrl", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "avatar_stats_ctrl", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BATTLE_CTRL_ID"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "avatar_stats_ctrl", 
+      "target_name": "gui.battle_control.battle_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "avatar_stats_ctrl", 
+      "target_name": "gui.battle_control.controllers.interfaces"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "avatar_stats_ctrl.AvatarStatsController", 
+      "target_name": "IBattleController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "16d476658095095351ac52069b4de18c7db11e40", 
+  "size_bytes": 933, 
+  "source_path": "scripts/client/gui/battle_control/controllers/avatar_stats_ctrl.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IBattleController', ctx=Load())"
+      ], 
+      "bases": [
+        "IBattleController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvatarStatsController|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "AvatarStatsController", 
+      "qualified_name": "AvatarStatsController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvatarStatsController.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "AvatarStatsController.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvatarStatsController.getControllerID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getControllerID", 
+      "qualified_name": "AvatarStatsController.getControllerID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvatarStatsController.startControl|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "startControl", 
+      "qualified_name": "AvatarStatsController.startControl", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvatarStatsController.stopControl|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "stopControl", 
+      "qualified_name": "AvatarStatsController.stopControl", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvatarStatsController.getStats|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "getStats", 
+      "qualified_name": "AvatarStatsController.getStats", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "stats"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AvatarStatsController.update|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "update", 
+      "qualified_name": "AvatarStatsController.update", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

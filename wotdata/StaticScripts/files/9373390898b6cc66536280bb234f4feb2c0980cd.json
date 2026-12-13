@@ -1,0 +1,817 @@
+{
+  "analyzed_source_sha1": "049a87d105c641552ee6e391bcc88f900ede213c", 
+  "attribute_accesses": [
+    {
+      "attribute": "GUI_ALL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "Currency.GUI_ALL", 
+      "line_number": 11, 
+      "scope": "resources_sort"
+    }, 
+    {
+      "attribute": "FREE_XP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CURRENCIES_CONSTANTS.FREE_XP", 
+      "line_number": 11, 
+      "scope": "resources_sort"
+    }, 
+    {
+      "attribute": "CURRENCY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ResourceType.CURRENCY", 
+      "line_number": 12, 
+      "scope": "resources_sort"
+    }, 
+    {
+      "attribute": "BLUEPRINTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ResourceType.BLUEPRINTS", 
+      "line_number": 12, 
+      "scope": "resources_sort"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_CURRENCY_ORDER.get", 
+      "line_number": 15, 
+      "scope": "sortCurrencyResource"
+    }, 
+    {
+      "attribute": "guiName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "resource.guiName", 
+      "line_number": 15, 
+      "scope": "sortCurrencyResource"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_NATIONS_ORDER.get", 
+      "line_number": 19, 
+      "scope": "sortBlueprintsResource"
+    }, 
+    {
+      "attribute": "nation", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "resource.nation", 
+      "line_number": 19, 
+      "scope": "sortBlueprintsResource"
+    }, 
+    {
+      "attribute": "BLUEPRINTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ResourceType.BLUEPRINTS", 
+      "line_number": 22, 
+      "scope": "resources_sort"
+    }, 
+    {
+      "attribute": "CURRENCY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ResourceType.CURRENCY", 
+      "line_number": 23, 
+      "scope": "resources_sort"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_RESOURCE_SORTERS.get", 
+      "line_number": 26, 
+      "scope": "getSorterByResourceType"
+    }, 
+    {
+      "attribute": "getMember", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ResourceType.getMember", 
+      "line_number": 30, 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "attribute": "type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "resource.type", 
+      "line_number": 30, 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "attribute": "index", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_RESOURCE_TYPE_ORDER.index", 
+      "line_number": 39, 
+      "scope": "sortByResourceType"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "resources_sort", 
+      "target_name": "enumerate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "resources_sort", 
+      "target_name": "enumerate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "sortCurrencyResource", 
+      "target_name": "_CURRENCY_ORDER.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "sortCurrencyResource", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "sortBlueprintsResource", 
+      "target_name": "_NATIONS_ORDER.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "sortBlueprintsResource", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getSorterByResourceType", 
+      "target_name": "_RESOURCE_SORTERS.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "sortAnyResource", 
+      "target_name": "ResourceType.getMember"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "sortAnyResource", 
+      "target_name": "getSorterByResourceType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "sortAnyResource", 
+      "target_name": "sortByResourceType"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "sortAnyResource", 
+      "target_name": "sorter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "sortByResourceType", 
+      "target_name": "_RESOURCE_TYPE_ORDER.index"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "sortByResourceType", 
+      "target_name": "len"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "sortCurrencyResource", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_CURRENCY_ORDER', ctx=Load()), attr='get', ctx=Load()), args=[Attribute(value=Name(id='resource', ctx=Load()), attr='guiName', ctx=Load()), Call(func=Name(id='len', ctx=Load()), args=[Name(id='_CURRENCY_ORDER', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "sortBlueprintsResource", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_NATIONS_ORDER', ctx=Load()), attr='get', ctx=Load()), args=[Attribute(value=Name(id='resource', ctx=Load()), attr='nation', ctx=Load()), Call(func=Name(id='len', ctx=Load()), args=[Name(id='_NATIONS_ORDER', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "getSorterByResourceType", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_RESOURCE_SORTERS', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='resourceType', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "sortAnyResource", 
+      "test": "BoolOp(op=And(), values=[Name(id='resourceType', ctx=Load()), Name(id='sorter', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "sortAnyResource", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='sortByResourceType', ctx=Load()), args=[Name(id='resourceType', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='sorter', ctx=Load()), args=[Name(id='resource', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "sortAnyResource", 
+      "value_expression": "Tuple(elts=[Num(n=0), Num(n=0)], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 38, 
+      "scope": "sortByResourceType", 
+      "test": "Compare(left=Name(id='resourceType', ctx=Load()), ops=[In()], comparators=[Name(id='_RESOURCE_TYPE_ORDER', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "sortByResourceType", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_RESOURCE_TYPE_ORDER', ctx=Load()), attr='index', ctx=Load()), args=[Name(id='resourceType', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 40, 
+      "scope": "sortByResourceType", 
+      "value_expression": "Call(func=Name(id='len', ctx=Load()), args=[Name(id='_RESOURCE_TYPE_ORDER', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "resources_sort", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "name", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "idx", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "enumerate", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "GUI_NATIONS", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "_NATIONS_ORDER", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "NONE_NATION_NAME", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "_NO_NATION_INDEX", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "name", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "idx", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "enumerate", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "Currency", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "CURRENCIES_CONSTANTS", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "ResourceType", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "ResourceType", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "_CURRENCY_ORDER", 
+      "scope": "sortCurrencyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "resource", 
+      "scope": "sortCurrencyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "len", 
+      "scope": "sortCurrencyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "_CURRENCY_ORDER", 
+      "scope": "sortCurrencyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "_NATIONS_ORDER", 
+      "scope": "sortBlueprintsResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "resource", 
+      "scope": "sortBlueprintsResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "len", 
+      "scope": "sortBlueprintsResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "_NATIONS_ORDER", 
+      "scope": "sortBlueprintsResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "ResourceType", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "ResourceType", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "sortBlueprintsResource", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "sortCurrencyResource", 
+      "scope": "resources_sort"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "_RESOURCE_SORTERS", 
+      "scope": "getSorterByResourceType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "resourceType", 
+      "scope": "getSorterByResourceType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "ResourceType", 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "resource", 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "getSorterByResourceType", 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "resourceType", 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "resourceType", 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "sorter", 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "sortByResourceType", 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "resourceType", 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "sorter", 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "resource", 
+      "scope": "sortAnyResource"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "resourceType", 
+      "scope": "sortByResourceType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "_RESOURCE_TYPE_ORDER", 
+      "scope": "sortByResourceType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "_RESOURCE_TYPE_ORDER", 
+      "scope": "sortByResourceType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "resourceType", 
+      "scope": "sortByResourceType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "len", 
+      "scope": "sortByResourceType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "_RESOURCE_TYPE_ORDER", 
+      "scope": "sortByResourceType"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resources_sort", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resources_sort", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GUI_NATIONS"
+        }, 
+        {
+          "alias": "", 
+          "name": "NONE_NATION_NAME"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resources_sort", 
+      "target_name": "gui"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CURRENCIES_CONSTANTS"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resources_sort", 
+      "target_name": "gui.Scaleform.genConsts.CURRENCIES_CONSTANTS"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Currency"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resources_sort", 
+      "target_name": "gui.shared.money"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ResourceType"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "resources_sort", 
+      "target_name": "resource_well.gui.feature.constants"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "049a87d105c641552ee6e391bcc88f900ede213c", 
+  "size_bytes": 1595, 
+  "source_path": "scripts/client/resource_well/gui/feature/resources_sort.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_NO_NATION_INDEX|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_NO_NATION_INDEX", 
+      "qualified_name": "_NO_NATION_INDEX", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_NATIONS_ORDER|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "_NATIONS_ORDER", 
+      "qualified_name": "_NATIONS_ORDER", 
+      "value_expression": "DictComp(key=Name(id='name', ctx=Load()), value=Name(id='idx', ctx=Load()), generators=[comprehension(target=Tuple(elts=[Name(id='idx', ctx=Store()), Name(id='name', ctx=Store())], ctx=Store()), iter=Call(func=Name(id='enumerate', ctx=Load()), args=[Name(id='GUI_NATIONS', ctx=Load()), Num(n=1)], keywords=[], starargs=None, kwargs=None), ifs=[])])", 
+      "value_node_type": "DictComp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_CURRENCY_ORDER|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_CURRENCY_ORDER", 
+      "qualified_name": "_CURRENCY_ORDER", 
+      "value_expression": "DictComp(key=Name(id='name', ctx=Load()), value=Name(id='idx', ctx=Load()), generators=[comprehension(target=Tuple(elts=[Name(id='idx', ctx=Store()), Name(id='name', ctx=Store())], ctx=Store()), iter=Call(func=Name(id='enumerate', ctx=Load()), args=[BinOp(left=Attribute(value=Name(id='Currency', ctx=Load()), attr='GUI_ALL', ctx=Load()), op=Add(), right=Tuple(elts=[Attribute(value=Name(id='CURRENCIES_CONSTANTS', ctx=Load()), attr='FREE_XP', ctx=Load())], ctx=Load()))], keywords=[], starargs=None, kwargs=None), ifs=[])])", 
+      "value_node_type": "DictComp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_RESOURCE_TYPE_ORDER|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "_RESOURCE_TYPE_ORDER", 
+      "qualified_name": "_RESOURCE_TYPE_ORDER", 
+      "value_expression": "Tuple(elts=[Attribute(value=Name(id='ResourceType', ctx=Load()), attr='CURRENCY', ctx=Load()), Attribute(value=Name(id='ResourceType', ctx=Load()), attr='BLUEPRINTS', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "resource"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "sortCurrencyResource|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "sortCurrencyResource", 
+      "qualified_name": "sortCurrencyResource", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "resource"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "sortBlueprintsResource|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "sortBlueprintsResource", 
+      "qualified_name": "sortBlueprintsResource", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_RESOURCE_SORTERS|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "_RESOURCE_SORTERS", 
+      "qualified_name": "_RESOURCE_SORTERS", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='ResourceType', ctx=Load()), attr='BLUEPRINTS', ctx=Load()), Attribute(value=Name(id='ResourceType', ctx=Load()), attr='CURRENCY', ctx=Load())], values=[Name(id='sortBlueprintsResource', ctx=Load()), Name(id='sortCurrencyResource', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "resourceType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSorterByResourceType|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "getSorterByResourceType", 
+      "qualified_name": "getSorterByResourceType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "resource"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "sortAnyResource|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "sortAnyResource", 
+      "qualified_name": "sortAnyResource", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "sortAnyResource.resourceType|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "resourceType", 
+      "qualified_name": "sortAnyResource.resourceType", 
+      "value_expression": "Call(func=Attribute(value=Name(id='ResourceType', ctx=Load()), attr='getMember', ctx=Load()), args=[Attribute(value=Name(id='resource', ctx=Load()), attr='type', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "sortAnyResource.sorter|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "sorter", 
+      "qualified_name": "sortAnyResource.sorter", 
+      "value_expression": "Call(func=Name(id='getSorterByResourceType', ctx=Load()), args=[Name(id='resourceType', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "resourceType"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "sortByResourceType|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 37, 
+      "name": "sortByResourceType", 
+      "qualified_name": "sortByResourceType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

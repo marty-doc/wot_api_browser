@@ -1,0 +1,443 @@
+{
+  "analyzed_source_sha1": "cb4f06a8b8b3883dec35fbda3cc97eb7a25ef76b", 
+  "attribute_accesses": [
+    {
+      "attribute": "_cipher", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._cipher", 
+      "line_number": 8, 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "attribute": "new", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_XOR.new", 
+      "line_number": 8, 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "attribute": "block_size", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.block_size", 
+      "line_number": 9, 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "attribute": "block_size", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._cipher.block_size", 
+      "line_number": 9, 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "attribute": "_cipher", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._cipher", 
+      "line_number": 9, 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "attribute": "key_size", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.key_size", 
+      "line_number": 10, 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "attribute": "key_size", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._cipher.key_size", 
+      "line_number": 10, 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "attribute": "_cipher", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._cipher", 
+      "line_number": 10, 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "attribute": "encrypt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._cipher.encrypt", 
+      "line_number": 13, 
+      "scope": "XORCipher.encrypt"
+    }, 
+    {
+      "attribute": "_cipher", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._cipher", 
+      "line_number": 13, 
+      "scope": "XORCipher.encrypt"
+    }, 
+    {
+      "attribute": "decrypt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._cipher.decrypt", 
+      "line_number": 16, 
+      "scope": "XORCipher.decrypt"
+    }, 
+    {
+      "attribute": "_cipher", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._cipher", 
+      "line_number": 16, 
+      "scope": "XORCipher.decrypt"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "XORCipher.__init__", 
+      "target_name": "_XOR.new"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "XORCipher.encrypt", 
+      "target_name": "self._cipher.encrypt"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "XORCipher.decrypt", 
+      "target_name": "self._cipher.decrypt"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "new", 
+      "target_name": "XORCipher"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "XOR", 
+      "target_name": "xrange"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 8, 
+      "scope": "XORCipher.__init__", 
+      "target": "self._cipher", 
+      "value_expression": "Call(func=Attribute(value=Name(id='_XOR', ctx=Load()), attr='new', ctx=Load()), args=[Name(id='key', ctx=Load())], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "XORCipher.__init__", 
+      "target": "self.block_size", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_cipher', ctx=Load()), attr='block_size', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "XORCipher.__init__", 
+      "target": "self.key_size", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_cipher', ctx=Load()), attr='key_size', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "XORCipher.encrypt", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_cipher', ctx=Load()), attr='encrypt', ctx=Load()), args=[Name(id='plaintext', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "XORCipher.decrypt", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_cipher', ctx=Load()), attr='decrypt', ctx=Load()), args=[Name(id='ciphertext', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "new", 
+      "value_expression": "Call(func=Name(id='XORCipher', ctx=Load()), args=[Name(id='key', ctx=Load())], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "XOR", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "self", 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "_XOR", 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "key", 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "args", 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "kwargs", 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "XORCipher.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "XORCipher.encrypt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "plaintext", 
+      "scope": "XORCipher.encrypt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "XORCipher.decrypt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "ciphertext", 
+      "scope": "XORCipher.decrypt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "XORCipher", 
+      "scope": "new"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "key", 
+      "scope": "new"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "args", 
+      "scope": "new"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "kwargs", 
+      "scope": "new"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "xrange", 
+      "scope": "XOR"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "XOR", 
+      "target_name": "_XOR"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "cb4f06a8b8b3883dec35fbda3cc97eb7a25ef76b", 
+  "size_bytes": 617, 
+  "source_path": "scripts/common/Lib/Crypto/Cipher/XOR.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__revision__|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "__revision__", 
+      "qualified_name": "__revision__", 
+      "value_expression": "Str(s='$Id$')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "XORCipher|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "XORCipher", 
+      "qualified_name": "XORCipher", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "key"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "XORCipher.__init__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 7, 
+      "name": "__init__", 
+      "qualified_name": "XORCipher.__init__", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "plaintext"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "XORCipher.encrypt|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "encrypt", 
+      "qualified_name": "XORCipher.encrypt", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "ciphertext"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "XORCipher.decrypt|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "decrypt", 
+      "qualified_name": "XORCipher.decrypt", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "key"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "new|function", 
+      "kind": "function", 
+      "kwarg": "kwargs", 
+      "line": 19, 
+      "name": "new", 
+      "qualified_name": "new", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "block_size|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "block_size", 
+      "qualified_name": "block_size", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "key_size|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "key_size", 
+      "qualified_name": "key_size", 
+      "value_expression": "Call(func=Name(id='xrange', ctx=Load()), args=[Num(n=1), Num(n=33)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

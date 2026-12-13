@@ -1,0 +1,289 @@
+{
+  "analyzed_source_sha1": "f3c835ad0c27f8e04d39193711d2bd40bd4b940c", 
+  "attribute_accesses": [
+    {
+      "attribute": "findVehicleGroup", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_settings.findVehicleGroup", 
+      "line_number": 16, 
+      "scope": "findVehicleNationGroupId"
+    }, 
+    {
+      "attribute": "ID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "group.ID", 
+      "line_number": 20, 
+      "scope": "findVehicleNationGroupId"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "init", 
+      "target_name": "NationChangeSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "findVehicleNationGroupId", 
+      "target_name": "g_settings.findVehicleGroup"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "GLOBAL", 
+      "line": 11, 
+      "names": [
+        "g_settings"
+      ], 
+      "scope": "init"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "findVehicleNationGroupId", 
+      "test": "Compare(left=Name(id='group', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "findVehicleNationGroupId", 
+      "value_expression": "Name(id='UNDEFINED_ID', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "findVehicleNationGroupId", 
+      "value_expression": "Attribute(value=Name(id='group', ctx=Load()), attr='ID', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "None", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "ITEM_DEFS_PATH", 
+      "scope": "__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "NationChangeSettings", 
+      "scope": "init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "settingsXml", 
+      "scope": "init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "g_settings", 
+      "scope": "findVehicleNationGroupId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "vehicleTypeName", 
+      "scope": "findVehicleNationGroupId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "group", 
+      "scope": "findVehicleNationGroupId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "None", 
+      "scope": "findVehicleNationGroupId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "UNDEFINED_ID", 
+      "scope": "findVehicleNationGroupId"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "group", 
+      "scope": "findVehicleNationGroupId"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ITEM_DEFS_PATH"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NationChangeSettings"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "nation_change.NationChangeSettings"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f3c835ad0c27f8e04d39193711d2bd40bd4b940c", 
+  "size_bytes": 692, 
+  "source_path": "scripts/common/nation_change/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "g_settings|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "g_settings", 
+      "qualified_name": "g_settings", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PDATA_NATION_CHANGE_VEHICLE_DOSSIER_KEY|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "PDATA_NATION_CHANGE_VEHICLE_DOSSIER_KEY", 
+      "qualified_name": "PDATA_NATION_CHANGE_VEHICLE_DOSSIER_KEY", 
+      "value_expression": "Str(s='nationChangeVehicleDossier')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CONFIG_XML_PATH|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "CONFIG_XML_PATH", 
+      "qualified_name": "CONFIG_XML_PATH", 
+      "value_expression": "BinOp(left=Name(id='ITEM_DEFS_PATH', ctx=Load()), op=Add(), right=Str(s='nation_change.xml'))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UNDEFINED_ID|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "UNDEFINED_ID", 
+      "qualified_name": "UNDEFINED_ID", 
+      "value_expression": "Num(n=-1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "settingsXml"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='CONFIG_XML_PATH', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "init|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "init", 
+      "qualified_name": "init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "init.g_settings|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "g_settings", 
+      "qualified_name": "init.g_settings", 
+      "value_expression": "Call(func=Name(id='NationChangeSettings', ctx=Load()), args=[Name(id='settingsXml', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehicleTypeName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "findVehicleNationGroupId|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "findVehicleNationGroupId", 
+      "qualified_name": "findVehicleNationGroupId", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "findVehicleNationGroupId.group|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "group", 
+      "qualified_name": "findVehicleNationGroupId.group", 
+      "value_expression": "Call(func=Attribute(value=Name(id='g_settings', ctx=Load()), attr='findVehicleGroup', ctx=Load()), args=[Name(id='vehicleTypeName', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

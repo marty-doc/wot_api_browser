@@ -1,0 +1,142 @@
+{
+  "analyzed_source_sha1": "b89ed3060a17b66d69b633e0224f295f1c38ed7a", 
+  "attribute_accesses": [
+    {
+      "attribute": "BATTLE_ROYALE_RANGE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_BONUS_TYPE.BATTLE_ROYALE_RANGE", 
+      "line_number": 8, 
+      "scope": "registerBRBattleResultsComposer"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "registerBRBattleResultsComposer", 
+      "target_name": "registerBattleResultStatsCtrl"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Attribute(value=Name(id='ARENA_BONUS_TYPE', ctx=Load()), attr='BATTLE_ROYALE_RANGE', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 8, 
+      "scope": "registerBRBattleResultsComposer", 
+      "target": "Name(id='arenaBonusType', ctx=Store())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "ARENA_BONUS_TYPE", 
+      "scope": "registerBRBattleResultsComposer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "registerBattleResultStatsCtrl", 
+      "scope": "registerBRBattleResultsComposer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "arenaBonusType", 
+      "scope": "registerBRBattleResultsComposer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "BattleRoyaleStatsComposer", 
+      "scope": "registerBRBattleResultsComposer"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ARENA_BONUS_TYPE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleRoyaleStatsComposer"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "battle_royale.gui.battle_results.composer"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "registerBattleResultStatsCtrl"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.shared.system_factory"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b89ed3060a17b66d69b633e0224f295f1c38ed7a", 
+  "size_bytes": 518, 
+  "source_path": "scripts/client/battle_royale/gui/battle_results/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerBRBattleResultsComposer|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "registerBRBattleResultsComposer", 
+      "qualified_name": "registerBRBattleResultsComposer", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

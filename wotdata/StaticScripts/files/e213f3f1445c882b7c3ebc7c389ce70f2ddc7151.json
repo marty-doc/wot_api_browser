@@ -1,0 +1,362 @@
+{
+  "analyzed_source_sha1": "5bd438a8cfaabdd9951c0885ba89431321e9d19b", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.UserDataObject.__init__", 
+      "line_number": 9, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "UserDataObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.UserDataObject", 
+      "line_number": 9, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "__id", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__id", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "addTrigger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TriggersManager.g_manager.addTrigger", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "g_manager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TriggersManager.g_manager", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "AREA", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TriggersManager.TRIGGER_TYPE.AREA", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "TRIGGER_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TriggersManager.TRIGGER_TYPE", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.name", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "position", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.position", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "radius", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.radius", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "scale", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.scale", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "exitInterval", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.exitInterval", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "direction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.direction", 
+      "line_number": 10, 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "attribute": "delTrigger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TriggersManager.g_manager.delTrigger", 
+      "line_number": 13, 
+      "scope": "AreaTrigger.destroy"
+    }, 
+    {
+      "attribute": "g_manager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TriggersManager.g_manager", 
+      "line_number": 13, 
+      "scope": "AreaTrigger.destroy"
+    }, 
+    {
+      "attribute": "__id", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__id", 
+      "line_number": 13, 
+      "scope": "AreaTrigger.destroy"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AreaTrigger.__init__", 
+      "target_name": "BigWorld.UserDataObject.__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "name", 
+        "position", 
+        "radius", 
+        "scale", 
+        "exitInterval", 
+        "direction"
+      ], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AreaTrigger.__init__", 
+      "target_name": "TriggersManager.g_manager.addTrigger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AreaTrigger.destroy", 
+      "target_name": "TriggersManager.g_manager.delTrigger"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "AreaTrigger.__init__", 
+      "target": "self.__id", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='TriggersManager', ctx=Load()), attr='g_manager', ctx=Load()), attr='addTrigger', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='TriggersManager', ctx=Load()), attr='TRIGGER_TYPE', ctx=Load()), attr='AREA', ctx=Load())], keywords=[keyword(arg='name', value=Attribute(value=Name(id='self', ctx=Load()), attr='name', ctx=Load())), keyword(arg='position', value=Attribute(value=Name(id='self', ctx=Load()), attr='position', ctx=Load())), keyword(arg='radius', value=Attribute(value=Name(id='self', ctx=Load()), attr='radius', ctx=Load())), keyword(arg='scale', value=Attribute(value=Name(id='self', ctx=Load()), attr='scale', ctx=Load())), keyword(arg='exitInterval', value=Attribute(value=Name(id='self', ctx=Load()), attr='exitInterval', ctx=Load())), keyword(arg='direction', value=Attribute(value=Name(id='self', ctx=Load()), attr='direction', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "AreaTrigger", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "BigWorld", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "TriggersManager", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "TriggersManager", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "AreaTrigger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "TriggersManager", 
+      "scope": "AreaTrigger.destroy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "AreaTrigger.destroy"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AreaTrigger", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AreaTrigger", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "AreaTrigger", 
+      "target_name": "TriggersManager"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "AreaTrigger.AreaTrigger", 
+      "target_name": "BigWorld.UserDataObject"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5bd438a8cfaabdd9951c0885ba89431321e9d19b", 
+  "size_bytes": 566, 
+  "source_path": "scripts/client/AreaTrigger.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='BigWorld', ctx=Load()), attr='UserDataObject', ctx=Load())"
+      ], 
+      "bases": [
+        "BigWorld.UserDataObject"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AreaTrigger|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "AreaTrigger", 
+      "qualified_name": "AreaTrigger", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AreaTrigger.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "AreaTrigger.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AreaTrigger.destroy|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "destroy", 
+      "qualified_name": "AreaTrigger.destroy", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

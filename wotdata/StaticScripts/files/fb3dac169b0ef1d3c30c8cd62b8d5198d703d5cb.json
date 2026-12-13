@@ -1,0 +1,395 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "08c3d462f6d7d5772d3605a1e26701dc5599e8a5", 
+  "attribute_accesses": [
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getCacheValue().get", 
+      "line_number": 11, 
+      "scope": "ChallengesRequester.getUsedFreeRestarts"
+    }, 
+    {
+      "attribute": "getCacheValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getCacheValue", 
+      "line_number": 11, 
+      "scope": "ChallengesRequester.getUsedFreeRestarts"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "data.get", 
+      "line_number": 14, 
+      "scope": "ChallengesRequester._preprocessValidData"
+    }, 
+    {
+      "attribute": "getCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().challenges.getCache", 
+      "line_number": 17, 
+      "scope": "ChallengesRequester._requestCache"
+    }, 
+    {
+      "attribute": "challenges", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().challenges", 
+      "line_number": 17, 
+      "scope": "ChallengesRequester._requestCache"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 17, 
+      "scope": "ChallengesRequester._requestCache"
+    }, 
+    {
+      "attribute": "_response", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._response", 
+      "line_number": 17, 
+      "scope": "ChallengesRequester._requestCache"
+    }
+  ], 
+  "bytecode_size_bytes": 1651, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesRequester.getUsedFreeRestarts", 
+      "target_name": "self.getCacheValue().get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesRequester.getUsedFreeRestarts", 
+      "target_name": "self.getCacheValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesRequester._preprocessValidData", 
+      "target_name": "dict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesRequester._preprocessValidData", 
+      "target_name": "data.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesRequester._requestCache", 
+      "target_name": "BigWorld.player().challenges.getCache"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesRequester._requestCache", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "ChallengesRequester._requestCache", 
+      "target_name": "self._response"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "ChallengesRequester.getUsedFreeRestarts", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getCacheValue', ctx=Load()), args=[Name(id='challengeID', ctx=Load()), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None), attr='get', ctx=Load()), args=[Str(s='restartsUsed'), Num(n=0)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "ChallengesRequester._preprocessValidData", 
+      "value_expression": "Call(func=Name(id='dict', ctx=Load()), args=[Call(func=Attribute(value=Name(id='data', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='CHALLENGES_PDATA_KEY', ctx=Load()), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_hv1fub', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\fb3dac169b0e_challenges_requester.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 796, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1651, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:31:25 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:31:25 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "challenges_requester", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "ChallengesRequester.getUsedFreeRestarts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "challengeID", 
+      "scope": "ChallengesRequester.getUsedFreeRestarts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "dict", 
+      "scope": "ChallengesRequester._preprocessValidData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "data", 
+      "scope": "ChallengesRequester._preprocessValidData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "CHALLENGES_PDATA_KEY", 
+      "scope": "ChallengesRequester._preprocessValidData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "BigWorld", 
+      "scope": "ChallengesRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "ChallengesRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "resID", 
+      "scope": "ChallengesRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "value", 
+      "scope": "ChallengesRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "callback", 
+      "scope": "ChallengesRequester._requestCache"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "challenges_requester", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "challenges_requester", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CHALLENGES_PDATA_KEY"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "challenges_requester", 
+      "target_name": "challenges_common"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AbstractSyncDataRequester"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "challenges_requester", 
+      "target_name": "gui.shared.utils.requesters.abstract"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IChallengesRequester"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "challenges_requester", 
+      "target_name": "skeletons.gui.shared.utils.requesters"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "challenges_requester.ChallengesRequester", 
+      "target_name": "AbstractSyncDataRequester"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "challenges_requester.ChallengesRequester", 
+      "target_name": "IChallengesRequester"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "80ca1ce76911f1d7913677a272a8274a44793788", 
+  "size_bytes": 796, 
+  "source_path": "scripts/client/gui/challenges/challenges_requester.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AbstractSyncDataRequester', ctx=Load())", 
+        "Name(id='IChallengesRequester', ctx=Load())"
+      ], 
+      "bases": [
+        "AbstractSyncDataRequester", 
+        "IChallengesRequester"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChallengesRequester|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "ChallengesRequester", 
+      "qualified_name": "ChallengesRequester", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "challengeID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChallengesRequester.getUsedFreeRestarts|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getUsedFreeRestarts", 
+      "qualified_name": "ChallengesRequester.getUsedFreeRestarts", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChallengesRequester._preprocessValidData|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "_preprocessValidData", 
+      "qualified_name": "ChallengesRequester._preprocessValidData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ChallengesRequester._requestCache|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "_requestCache", 
+      "qualified_name": "ChallengesRequester._requestCache", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,1223 @@
+{
+  "analyzed_source_sha1": "3e7f1d91d089ea2675978d88d493ca6bcc029b8b", 
+  "attribute_accesses": [
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "globals().items", 
+      "line_number": 88, 
+      "scope": "symbol"
+    }, 
+    {
+      "attribute": "argv", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.argv", 
+      "line_number": 95, 
+      "scope": "main"
+    }, 
+    {
+      "attribute": "argv", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.argv", 
+      "line_number": 96, 
+      "scope": "main"
+    }, 
+    {
+      "attribute": "argv", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.argv", 
+      "line_number": 96, 
+      "scope": "main"
+    }, 
+    {
+      "attribute": "main", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "token.main", 
+      "line_number": 97, 
+      "scope": "main"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 88, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "symbol", 
+      "target_name": "globals().items"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 88, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "symbol", 
+      "target_name": "globals"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 89, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "symbol", 
+      "target_name": "type"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 89, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "symbol", 
+      "target_name": "type"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 95, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "main", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 97, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "main", 
+      "target_name": "token.main"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 101, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "symbol", 
+      "target_name": "main"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Call(func=Attribute(value=Call(func=Name(id='globals', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='items', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 88, 
+      "scope": "symbol", 
+      "target": "Tuple(elts=[Name(id='_name', ctx=Store()), Name(id='_value', ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 89, 
+      "scope": "symbol", 
+      "test": "Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='_value', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Is()], comparators=[Call(func=Name(id='type', ctx=Load()), args=[Num(n=0)], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 95, 
+      "scope": "main", 
+      "test": "Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Attribute(value=Name(id='sys', ctx=Load()), attr='argv', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Num(n=1)])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 96, 
+      "scope": "main", 
+      "target": "sys.argv", 
+      "value_expression": "BinOp(left=Attribute(value=Name(id='sys', ctx=Load()), attr='argv', ctx=Load()), op=Add(), right=List(elts=[Str(s='Include/graminit.h'), Str(s='Lib/symbol.py')], ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 100, 
+      "scope": "symbol", 
+      "test": "Compare(left=Name(id='__name__', ctx=Load()), ops=[Eq()], comparators=[Str(s='__main__')])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "symbol", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 88, 
+      "name": "globals", 
+      "scope": "symbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 89, 
+      "name": "type", 
+      "scope": "symbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 89, 
+      "name": "_value", 
+      "scope": "symbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 89, 
+      "name": "type", 
+      "scope": "symbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 90, 
+      "name": "sym_name", 
+      "scope": "symbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 90, 
+      "name": "_value", 
+      "scope": "symbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 90, 
+      "name": "_name", 
+      "scope": "symbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 95, 
+      "name": "len", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 95, 
+      "name": "sys", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 96, 
+      "name": "sys", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 96, 
+      "name": "sys", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 97, 
+      "name": "token", 
+      "scope": "main"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 100, 
+      "name": "__name__", 
+      "scope": "symbol"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 101, 
+      "name": "main", 
+      "scope": "symbol"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 93, 
+      "relation_type": "IMPORTS", 
+      "source_name": "symbol", 
+      "target_name": "sys"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 94, 
+      "relation_type": "IMPORTS", 
+      "source_name": "symbol", 
+      "target_name": "token"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3e7f1d91d089ea2675978d88d493ca6bcc029b8b", 
+  "size_bytes": 1843, 
+  "source_path": "scripts/common/Lib/symbol.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "single_input|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "single_input", 
+      "qualified_name": "single_input", 
+      "value_expression": "Num(n=256)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "file_input|assignment", 
+      "kind": "assignment", 
+      "line": 3, 
+      "name": "file_input", 
+      "qualified_name": "file_input", 
+      "value_expression": "Num(n=257)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "eval_input|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "eval_input", 
+      "qualified_name": "eval_input", 
+      "value_expression": "Num(n=258)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "decorator|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "decorator", 
+      "qualified_name": "decorator", 
+      "value_expression": "Num(n=259)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "decorators|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "decorators", 
+      "qualified_name": "decorators", 
+      "value_expression": "Num(n=260)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "decorated|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "decorated", 
+      "qualified_name": "decorated", 
+      "value_expression": "Num(n=261)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "funcdef|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "funcdef", 
+      "qualified_name": "funcdef", 
+      "value_expression": "Num(n=262)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "parameters|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "parameters", 
+      "qualified_name": "parameters", 
+      "value_expression": "Num(n=263)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "varargslist|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "varargslist", 
+      "qualified_name": "varargslist", 
+      "value_expression": "Num(n=264)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "fpdef|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "fpdef", 
+      "qualified_name": "fpdef", 
+      "value_expression": "Num(n=265)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "fplist|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "fplist", 
+      "qualified_name": "fplist", 
+      "value_expression": "Num(n=266)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "stmt|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "stmt", 
+      "qualified_name": "stmt", 
+      "value_expression": "Num(n=267)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "simple_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "simple_stmt", 
+      "qualified_name": "simple_stmt", 
+      "value_expression": "Num(n=268)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "small_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "small_stmt", 
+      "qualified_name": "small_stmt", 
+      "value_expression": "Num(n=269)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "expr_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "expr_stmt", 
+      "qualified_name": "expr_stmt", 
+      "value_expression": "Num(n=270)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "augassign|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "augassign", 
+      "qualified_name": "augassign", 
+      "value_expression": "Num(n=271)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "print_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "print_stmt", 
+      "qualified_name": "print_stmt", 
+      "value_expression": "Num(n=272)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "del_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "del_stmt", 
+      "qualified_name": "del_stmt", 
+      "value_expression": "Num(n=273)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pass_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "pass_stmt", 
+      "qualified_name": "pass_stmt", 
+      "value_expression": "Num(n=274)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "flow_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "flow_stmt", 
+      "qualified_name": "flow_stmt", 
+      "value_expression": "Num(n=275)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "break_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "break_stmt", 
+      "qualified_name": "break_stmt", 
+      "value_expression": "Num(n=276)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "continue_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "continue_stmt", 
+      "qualified_name": "continue_stmt", 
+      "value_expression": "Num(n=277)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "return_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "return_stmt", 
+      "qualified_name": "return_stmt", 
+      "value_expression": "Num(n=278)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "yield_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "yield_stmt", 
+      "qualified_name": "yield_stmt", 
+      "value_expression": "Num(n=279)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "raise_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "raise_stmt", 
+      "qualified_name": "raise_stmt", 
+      "value_expression": "Num(n=280)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "import_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "import_stmt", 
+      "qualified_name": "import_stmt", 
+      "value_expression": "Num(n=281)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "import_name|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "import_name", 
+      "qualified_name": "import_name", 
+      "value_expression": "Num(n=282)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "import_from|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "import_from", 
+      "qualified_name": "import_from", 
+      "value_expression": "Num(n=283)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "import_as_name|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "import_as_name", 
+      "qualified_name": "import_as_name", 
+      "value_expression": "Num(n=284)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "dotted_as_name|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "dotted_as_name", 
+      "qualified_name": "dotted_as_name", 
+      "value_expression": "Num(n=285)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "import_as_names|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "import_as_names", 
+      "qualified_name": "import_as_names", 
+      "value_expression": "Num(n=286)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "dotted_as_names|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "dotted_as_names", 
+      "qualified_name": "dotted_as_names", 
+      "value_expression": "Num(n=287)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "dotted_name|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "dotted_name", 
+      "qualified_name": "dotted_name", 
+      "value_expression": "Num(n=288)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "global_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "global_stmt", 
+      "qualified_name": "global_stmt", 
+      "value_expression": "Num(n=289)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "exec_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 36, 
+      "name": "exec_stmt", 
+      "qualified_name": "exec_stmt", 
+      "value_expression": "Num(n=290)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "assert_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 37, 
+      "name": "assert_stmt", 
+      "qualified_name": "assert_stmt", 
+      "value_expression": "Num(n=291)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "compound_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "compound_stmt", 
+      "qualified_name": "compound_stmt", 
+      "value_expression": "Num(n=292)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "if_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "if_stmt", 
+      "qualified_name": "if_stmt", 
+      "value_expression": "Num(n=293)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "while_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "while_stmt", 
+      "qualified_name": "while_stmt", 
+      "value_expression": "Num(n=294)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "for_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "for_stmt", 
+      "qualified_name": "for_stmt", 
+      "value_expression": "Num(n=295)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "try_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "try_stmt", 
+      "qualified_name": "try_stmt", 
+      "value_expression": "Num(n=296)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "with_stmt|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "with_stmt", 
+      "qualified_name": "with_stmt", 
+      "value_expression": "Num(n=297)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "with_item|assignment", 
+      "kind": "assignment", 
+      "line": 44, 
+      "name": "with_item", 
+      "qualified_name": "with_item", 
+      "value_expression": "Num(n=298)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "except_clause|assignment", 
+      "kind": "assignment", 
+      "line": 45, 
+      "name": "except_clause", 
+      "qualified_name": "except_clause", 
+      "value_expression": "Num(n=299)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "suite|assignment", 
+      "kind": "assignment", 
+      "line": 46, 
+      "name": "suite", 
+      "qualified_name": "suite", 
+      "value_expression": "Num(n=300)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "testlist_safe|assignment", 
+      "kind": "assignment", 
+      "line": 47, 
+      "name": "testlist_safe", 
+      "qualified_name": "testlist_safe", 
+      "value_expression": "Num(n=301)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "old_test|assignment", 
+      "kind": "assignment", 
+      "line": 48, 
+      "name": "old_test", 
+      "qualified_name": "old_test", 
+      "value_expression": "Num(n=302)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "old_lambdef|assignment", 
+      "kind": "assignment", 
+      "line": 49, 
+      "name": "old_lambdef", 
+      "qualified_name": "old_lambdef", 
+      "value_expression": "Num(n=303)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "test|assignment", 
+      "kind": "assignment", 
+      "line": 50, 
+      "name": "test", 
+      "qualified_name": "test", 
+      "value_expression": "Num(n=304)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "or_test|assignment", 
+      "kind": "assignment", 
+      "line": 51, 
+      "name": "or_test", 
+      "qualified_name": "or_test", 
+      "value_expression": "Num(n=305)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "and_test|assignment", 
+      "kind": "assignment", 
+      "line": 52, 
+      "name": "and_test", 
+      "qualified_name": "and_test", 
+      "value_expression": "Num(n=306)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "not_test|assignment", 
+      "kind": "assignment", 
+      "line": 53, 
+      "name": "not_test", 
+      "qualified_name": "not_test", 
+      "value_expression": "Num(n=307)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "comparison|assignment", 
+      "kind": "assignment", 
+      "line": 54, 
+      "name": "comparison", 
+      "qualified_name": "comparison", 
+      "value_expression": "Num(n=308)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "comp_op|assignment", 
+      "kind": "assignment", 
+      "line": 55, 
+      "name": "comp_op", 
+      "qualified_name": "comp_op", 
+      "value_expression": "Num(n=309)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "expr|assignment", 
+      "kind": "assignment", 
+      "line": 56, 
+      "name": "expr", 
+      "qualified_name": "expr", 
+      "value_expression": "Num(n=310)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "xor_expr|assignment", 
+      "kind": "assignment", 
+      "line": 57, 
+      "name": "xor_expr", 
+      "qualified_name": "xor_expr", 
+      "value_expression": "Num(n=311)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "and_expr|assignment", 
+      "kind": "assignment", 
+      "line": 58, 
+      "name": "and_expr", 
+      "qualified_name": "and_expr", 
+      "value_expression": "Num(n=312)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "shift_expr|assignment", 
+      "kind": "assignment", 
+      "line": 59, 
+      "name": "shift_expr", 
+      "qualified_name": "shift_expr", 
+      "value_expression": "Num(n=313)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "arith_expr|assignment", 
+      "kind": "assignment", 
+      "line": 60, 
+      "name": "arith_expr", 
+      "qualified_name": "arith_expr", 
+      "value_expression": "Num(n=314)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "term|assignment", 
+      "kind": "assignment", 
+      "line": 61, 
+      "name": "term", 
+      "qualified_name": "term", 
+      "value_expression": "Num(n=315)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "factor|assignment", 
+      "kind": "assignment", 
+      "line": 62, 
+      "name": "factor", 
+      "qualified_name": "factor", 
+      "value_expression": "Num(n=316)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "power|assignment", 
+      "kind": "assignment", 
+      "line": 63, 
+      "name": "power", 
+      "qualified_name": "power", 
+      "value_expression": "Num(n=317)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "atom|assignment", 
+      "kind": "assignment", 
+      "line": 64, 
+      "name": "atom", 
+      "qualified_name": "atom", 
+      "value_expression": "Num(n=318)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "listmaker|assignment", 
+      "kind": "assignment", 
+      "line": 65, 
+      "name": "listmaker", 
+      "qualified_name": "listmaker", 
+      "value_expression": "Num(n=319)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "testlist_comp|assignment", 
+      "kind": "assignment", 
+      "line": 66, 
+      "name": "testlist_comp", 
+      "qualified_name": "testlist_comp", 
+      "value_expression": "Num(n=320)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "lambdef|assignment", 
+      "kind": "assignment", 
+      "line": 67, 
+      "name": "lambdef", 
+      "qualified_name": "lambdef", 
+      "value_expression": "Num(n=321)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "trailer|assignment", 
+      "kind": "assignment", 
+      "line": 68, 
+      "name": "trailer", 
+      "qualified_name": "trailer", 
+      "value_expression": "Num(n=322)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "subscriptlist|assignment", 
+      "kind": "assignment", 
+      "line": 69, 
+      "name": "subscriptlist", 
+      "qualified_name": "subscriptlist", 
+      "value_expression": "Num(n=323)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "subscript|assignment", 
+      "kind": "assignment", 
+      "line": 70, 
+      "name": "subscript", 
+      "qualified_name": "subscript", 
+      "value_expression": "Num(n=324)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "sliceop|assignment", 
+      "kind": "assignment", 
+      "line": 71, 
+      "name": "sliceop", 
+      "qualified_name": "sliceop", 
+      "value_expression": "Num(n=325)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "exprlist|assignment", 
+      "kind": "assignment", 
+      "line": 72, 
+      "name": "exprlist", 
+      "qualified_name": "exprlist", 
+      "value_expression": "Num(n=326)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "testlist|assignment", 
+      "kind": "assignment", 
+      "line": 73, 
+      "name": "testlist", 
+      "qualified_name": "testlist", 
+      "value_expression": "Num(n=327)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "dictorsetmaker|assignment", 
+      "kind": "assignment", 
+      "line": 74, 
+      "name": "dictorsetmaker", 
+      "qualified_name": "dictorsetmaker", 
+      "value_expression": "Num(n=328)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "classdef|assignment", 
+      "kind": "assignment", 
+      "line": 75, 
+      "name": "classdef", 
+      "qualified_name": "classdef", 
+      "value_expression": "Num(n=329)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "arglist|assignment", 
+      "kind": "assignment", 
+      "line": 76, 
+      "name": "arglist", 
+      "qualified_name": "arglist", 
+      "value_expression": "Num(n=330)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "argument|assignment", 
+      "kind": "assignment", 
+      "line": 77, 
+      "name": "argument", 
+      "qualified_name": "argument", 
+      "value_expression": "Num(n=331)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "list_iter|assignment", 
+      "kind": "assignment", 
+      "line": 78, 
+      "name": "list_iter", 
+      "qualified_name": "list_iter", 
+      "value_expression": "Num(n=332)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "list_for|assignment", 
+      "kind": "assignment", 
+      "line": 79, 
+      "name": "list_for", 
+      "qualified_name": "list_for", 
+      "value_expression": "Num(n=333)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "list_if|assignment", 
+      "kind": "assignment", 
+      "line": 80, 
+      "name": "list_if", 
+      "qualified_name": "list_if", 
+      "value_expression": "Num(n=334)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "comp_iter|assignment", 
+      "kind": "assignment", 
+      "line": 81, 
+      "name": "comp_iter", 
+      "qualified_name": "comp_iter", 
+      "value_expression": "Num(n=335)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "comp_for|assignment", 
+      "kind": "assignment", 
+      "line": 82, 
+      "name": "comp_for", 
+      "qualified_name": "comp_for", 
+      "value_expression": "Num(n=336)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "comp_if|assignment", 
+      "kind": "assignment", 
+      "line": 83, 
+      "name": "comp_if", 
+      "qualified_name": "comp_if", 
+      "value_expression": "Num(n=337)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "testlist1|assignment", 
+      "kind": "assignment", 
+      "line": 84, 
+      "name": "testlist1", 
+      "qualified_name": "testlist1", 
+      "value_expression": "Num(n=338)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "encoding_decl|assignment", 
+      "kind": "assignment", 
+      "line": 85, 
+      "name": "encoding_decl", 
+      "qualified_name": "encoding_decl", 
+      "value_expression": "Num(n=339)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "yield_expr|assignment", 
+      "kind": "assignment", 
+      "line": 86, 
+      "name": "yield_expr", 
+      "qualified_name": "yield_expr", 
+      "value_expression": "Num(n=340)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "sym_name|assignment", 
+      "kind": "assignment", 
+      "line": 87, 
+      "name": "sym_name", 
+      "qualified_name": "sym_name", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "main|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 92, 
+      "name": "main", 
+      "qualified_name": "main", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

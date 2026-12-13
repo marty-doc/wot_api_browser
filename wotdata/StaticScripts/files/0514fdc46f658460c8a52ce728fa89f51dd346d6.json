@@ -1,0 +1,640 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "cd39fdb45fba2fde81bd1fa1740107c841bfc40a", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 9, 
+      "scope": "passenger_mixins"
+    }, 
+    {
+      "attribute": "vehiclePassenger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance().shared.vehiclePassenger", 
+      "line_number": 16, 
+      "scope": "VehiclePassengerInfoWatcher.getVehiclePassengerCtrl"
+    }, 
+    {
+      "attribute": "shared", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance().shared", 
+      "line_number": 16, 
+      "scope": "VehiclePassengerInfoWatcher.getVehiclePassengerCtrl"
+    }, 
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 16, 
+      "scope": "VehiclePassengerInfoWatcher.getVehiclePassengerCtrl"
+    }, 
+    {
+      "attribute": "currentVehicleID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "passengerCtrl.currentVehicleID", 
+      "line_number": 21, 
+      "scope": "VehiclePassengerInfoWatcher.getVehiclePassengerCurrentVehicleID"
+    }, 
+    {
+      "attribute": "lateAdd", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "passengerCtrl.onVehiclePassengerUpdate.lateAdd", 
+      "line_number": 26, 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening"
+    }, 
+    {
+      "attribute": "onVehiclePassengerUpdate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "passengerCtrl.onVehiclePassengerUpdate", 
+      "line_number": 26, 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening"
+    }, 
+    {
+      "attribute": "onVehiclePassengerUpdating", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "passengerCtrl.onVehiclePassengerUpdating", 
+      "line_number": 28, 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening"
+    }, 
+    {
+      "attribute": "onVehiclePassengerUpdate", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "passengerCtrl.onVehiclePassengerUpdate", 
+      "line_number": 34, 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening"
+    }, 
+    {
+      "attribute": "onVehiclePassengerUpdating", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "passengerCtrl.onVehiclePassengerUpdating", 
+      "line_number": 36, 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening"
+    }, 
+    {
+      "attribute": "onVehiclePassengerUpdate", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "passengerCtrl.onVehiclePassengerUpdate", 
+      "line_number": 42, 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening"
+    }, 
+    {
+      "attribute": "onVehiclePassengerUpdating", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "passengerCtrl.onVehiclePassengerUpdating", 
+      "line_number": 44, 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening"
+    }
+  ], 
+  "bytecode_size_bytes": 2706, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclePassengerInfoWatcher.getVehiclePassengerCtrl", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening", 
+      "target_name": "passengerCtrl.onVehiclePassengerUpdate.lateAdd"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "passenger_mixins", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "VehiclePassengerInfoWatcher.getVehiclePassengerCtrl", 
+      "value_expression": "Attribute(value=Attribute(value=Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IBattleSessionProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='shared', ctx=Load()), attr='vehiclePassenger', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "VehiclePassengerInfoWatcher.getVehiclePassengerCurrentVehicleID", 
+      "value_expression": "Attribute(value=Name(id='passengerCtrl', ctx=Load()), attr='currentVehicleID', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening", 
+      "test": "Compare(left=Name(id='updatingListener', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 28, 
+      "operator": "Add", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening", 
+      "target": "passengerCtrl.onVehiclePassengerUpdating", 
+      "value_expression": "Name(id='updatingListener', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 34, 
+      "operator": "Add", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening", 
+      "target": "passengerCtrl.onVehiclePassengerUpdate", 
+      "value_expression": "Name(id='updateListener', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 35, 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening", 
+      "test": "Compare(left=Name(id='updatingListener', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 36, 
+      "operator": "Add", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening", 
+      "target": "passengerCtrl.onVehiclePassengerUpdating", 
+      "value_expression": "Name(id='updatingListener', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 42, 
+      "operator": "Sub", 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening", 
+      "target": "passengerCtrl.onVehiclePassengerUpdate", 
+      "value_expression": "Name(id='updateListener', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 43, 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening", 
+      "test": "Compare(left=Name(id='updatingListener', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 44, 
+      "operator": "Sub", 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening", 
+      "target": "passengerCtrl.onVehiclePassengerUpdating", 
+      "value_expression": "Name(id='updatingListener', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 45, 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening", 
+      "value_expression": ""
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_owc7ky', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\0514fdc46f65_passenger_mixins.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 2146, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2706, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:27:56 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:27:57 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "passenger_mixins", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "typing", 
+      "scope": "passenger_mixins"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "dependency", 
+      "scope": "VehiclePassengerInfoWatcher.getVehiclePassengerCtrl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "IBattleSessionProvider", 
+      "scope": "VehiclePassengerInfoWatcher.getVehiclePassengerCtrl"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "passengerCtrl", 
+      "scope": "VehiclePassengerInfoWatcher.getVehiclePassengerCurrentVehicleID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "passengerCtrl", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "updateListener", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "updatingListener", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "None", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "passengerCtrl", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "updatingListener", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "passengerCtrl", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "updateListener", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "updatingListener", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "None", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "passengerCtrl", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "updatingListener", 
+      "scope": "VehiclePassengerInfoWatcher.startVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "passengerCtrl", 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "updateListener", 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "updatingListener", 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "None", 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "passengerCtrl", 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "updatingListener", 
+      "scope": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "passenger_mixins", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "passenger_mixins", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UNKNOWN_VEHICLE_ID"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "passenger_mixins", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IVehiclePassengerWatcher"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "passenger_mixins", 
+      "target_name": "gui.battle_control.controllers.vehicle_passenger.passenger_interfaces"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "hasVehiclePassengerCtrl"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "passenger_mixins", 
+      "target_name": "gui.battle_control.controllers.vehicle_passenger.passenger_wrappers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "passenger_mixins", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleSessionProvider"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "passenger_mixins", 
+      "target_name": "skeletons.gui.battle_session"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IVehiclePassengerController"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "passenger_mixins", 
+      "target_name": "gui.battle_control.controllers.vehicle_passenger.passenger_interfaces"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "passenger_mixins.VehiclePassengerInfoWatcher", 
+      "target_name": "IVehiclePassengerWatcher"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "65ad3eb921b465cf5d58696a7fe52c4a78c96d85", 
+  "size_bytes": 2146, 
+  "source_path": "scripts/client/gui/battle_control/controllers/vehicle_passenger/passenger_mixins.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IVehiclePassengerWatcher', ctx=Load())"
+      ], 
+      "bases": [
+        "IVehiclePassengerWatcher"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePassengerInfoWatcher|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "VehiclePassengerInfoWatcher", 
+      "qualified_name": "VehiclePassengerInfoWatcher", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePassengerInfoWatcher.getVehiclePassengerCtrl|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "getVehiclePassengerCtrl", 
+      "qualified_name": "VehiclePassengerInfoWatcher.getVehiclePassengerCtrl", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "passengerCtrl"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())", 
+        "Call(func=Name(id='hasVehiclePassengerCtrl', ctx=Load()), args=[], keywords=[keyword(arg='defReturn', value=Name(id='UNKNOWN_VEHICLE_ID', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePassengerInfoWatcher.getVehiclePassengerCurrentVehicleID|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getVehiclePassengerCurrentVehicleID", 
+      "qualified_name": "VehiclePassengerInfoWatcher.getVehiclePassengerCurrentVehicleID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "updateListener", 
+        "updatingListener", 
+        "passengerCtrl"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())", 
+        "Call(func=Name(id='hasVehiclePassengerCtrl', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "startVehiclePassengerLateListening", 
+      "qualified_name": "VehiclePassengerInfoWatcher.startVehiclePassengerLateListening", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "updateListener", 
+        "updatingListener", 
+        "passengerCtrl"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())", 
+        "Call(func=Name(id='hasVehiclePassengerCtrl', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePassengerInfoWatcher.startVehiclePassengerListening|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "startVehiclePassengerListening", 
+      "qualified_name": "VehiclePassengerInfoWatcher.startVehiclePassengerListening", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "updateListener", 
+        "updatingListener", 
+        "passengerCtrl"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())", 
+        "Call(func=Name(id='hasVehiclePassengerCtrl', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "stopVehiclePassengerListening", 
+      "qualified_name": "VehiclePassengerInfoWatcher.stopVehiclePassengerListening", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

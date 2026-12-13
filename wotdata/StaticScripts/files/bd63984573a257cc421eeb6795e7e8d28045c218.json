@@ -1,0 +1,413 @@
+{
+  "analyzed_source_sha1": "efb5b26c4549be9b3f25dbea25fb0dcea2bcb282", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 12, 
+      "scope": "LSLootVisualComponent.__init__"
+    }, 
+    {
+      "attribute": "_stateParam", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._stateParam", 
+      "line_number": 13, 
+      "scope": "LSLootVisualComponent.__init__"
+    }, 
+    {
+      "attribute": "_onChangeLootState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._onChangeLootState", 
+      "line_number": 16, 
+      "scope": "LSLootVisualComponent.set_lootState"
+    }, 
+    {
+      "attribute": "_onAvatarReady", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._onAvatarReady", 
+      "line_number": 19, 
+      "scope": "LSLootVisualComponent._onAvatarReady"
+    }, 
+    {
+      "attribute": "_onChangeLootState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._onChangeLootState", 
+      "line_number": 20, 
+      "scope": "LSLootVisualComponent._onAvatarReady"
+    }, 
+    {
+      "attribute": "_animators", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._animators", 
+      "line_number": 23, 
+      "scope": "LSLootVisualComponent._onChangeLootState"
+    }, 
+    {
+      "attribute": "setFloatParam", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "animator.setFloatParam", 
+      "line_number": 24, 
+      "scope": "LSLootVisualComponent._onChangeLootState"
+    }, 
+    {
+      "attribute": "_stateParam", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._stateParam", 
+      "line_number": 24, 
+      "scope": "LSLootVisualComponent._onChangeLootState"
+    }, 
+    {
+      "attribute": "lootState", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.lootState", 
+      "line_number": 24, 
+      "scope": "LSLootVisualComponent._onChangeLootState"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LSLootVisualComponent.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LSLootVisualComponent.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LSLootVisualComponent.set_lootState", 
+      "target_name": "self._onChangeLootState"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LSLootVisualComponent._onAvatarReady", 
+      "target_name": "super()._onAvatarReady"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LSLootVisualComponent._onAvatarReady", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LSLootVisualComponent._onAvatarReady", 
+      "target_name": "self._onChangeLootState"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LSLootVisualComponent._onChangeLootState", 
+      "target_name": "animator.setFloatParam"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "LSLootVisualComponent.__init__", 
+      "target": "self._stateParam", 
+      "value_expression": "Name(id='stateParam', ctx=Load())"
+    }, 
+    {
+      "iterator": "Attribute(value=Name(id='self', ctx=Load()), attr='_animators', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 23, 
+      "scope": "LSLootVisualComponent._onChangeLootState", 
+      "target": "Name(id='animator', ctx=Store())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "LSLootVisualComponent", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "super", 
+      "scope": "LSLootVisualComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "LSLootVisualComponent", 
+      "scope": "LSLootVisualComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "LSLootVisualComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "LSLootVisualComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "stateParam", 
+      "scope": "LSLootVisualComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "LSLootVisualComponent.set_lootState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "super", 
+      "scope": "LSLootVisualComponent._onAvatarReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "LSLootVisualComponent", 
+      "scope": "LSLootVisualComponent._onAvatarReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "LSLootVisualComponent._onAvatarReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "LSLootVisualComponent._onAvatarReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "LSLootVisualComponent._onChangeLootState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "animator", 
+      "scope": "LSLootVisualComponent._onChangeLootState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "LSLootVisualComponent._onChangeLootState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "LSLootVisualComponent._onChangeLootState"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "LSLootVisualComponent", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LSBuffSequencesComponent"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "LSLootVisualComponent", 
+      "target_name": "LSBuffSequencesComponent"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "groupComponent"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "LSLootVisualComponent", 
+      "target_name": "dyn_components_groups"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StrParam"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "LSLootVisualComponent", 
+      "target_name": "xml_config_specs"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "LSLootVisualComponent.LSLootVisualComponent", 
+      "target_name": "LSBuffSequencesComponent"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "efb5b26c4549be9b3f25dbea25fb0dcea2bcb282", 
+  "size_bytes": 873, 
+  "source_path": "scripts/client/LSLootVisualComponent.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='LSBuffSequencesComponent', ctx=Load())"
+      ], 
+      "bases": [
+        "LSBuffSequencesComponent"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='groupComponent', ctx=Load()), args=[], keywords=[keyword(arg='stateParam', value=Call(func=Name(id='StrParam', ctx=Load()), args=[], keywords=[keyword(arg='default', value=Str(s='state'))], starargs=None, kwargs=None))], starargs=None, kwargs=None)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSLootVisualComponent|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "LSLootVisualComponent", 
+      "qualified_name": "LSLootVisualComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "stateParam"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='state')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSLootVisualComponent.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "__init__", 
+      "qualified_name": "LSLootVisualComponent.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "prev"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSLootVisualComponent.set_lootState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "set_lootState", 
+      "qualified_name": "LSLootVisualComponent.set_lootState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSLootVisualComponent._onAvatarReady|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "_onAvatarReady", 
+      "qualified_name": "LSLootVisualComponent._onAvatarReady", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSLootVisualComponent._onChangeLootState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "_onChangeLootState", 
+      "qualified_name": "LSLootVisualComponent._onChangeLootState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

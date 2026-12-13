@@ -1,0 +1,910 @@
+{
+  "analyzed_source_sha1": "d79266d066d37950eac661977d7ab25a1a32626d", 
+  "attribute_accesses": [
+    {
+      "attribute": "strip", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "name.strip", 
+      "line_number": 10, 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "attribute": "NAME_MIN_LENGTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CHANNEL_LIMIT.NAME_MIN_LENGTH", 
+      "line_number": 11, 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "attribute": "NAME_MAX_LENGTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CHANNEL_LIMIT.NAME_MAX_LENGTH", 
+      "line_number": 11, 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "attribute": "CLIENT_ERROR_LIMIT_CHANNEL_INVALID_LENGTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MESSENGER.CLIENT_ERROR_LIMIT_CHANNEL_INVALID_LENGTH", 
+      "line_number": 12, 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "attribute": "NAME_MIN_LENGTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CHANNEL_LIMIT.NAME_MIN_LENGTH", 
+      "line_number": 12, 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "attribute": "NAME_MAX_LENGTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CHANNEL_LIMIT.NAME_MAX_LENGTH", 
+      "line_number": 12, 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "attribute": "CLIENT_ERROR_CHANNEL_RETYPE_EMPTY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MESSENGER.CLIENT_ERROR_CHANNEL_RETYPE_EMPTY", 
+      "line_number": 21, 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "attribute": "CLIENT_ERROR_CHANNEL_PASSWORD_EMPTY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MESSENGER.CLIENT_ERROR_CHANNEL_PASSWORD_EMPTY", 
+      "line_number": 23, 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "attribute": "PWD_MIN_LENGTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CHANNEL_LIMIT.PWD_MIN_LENGTH", 
+      "line_number": 26, 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "attribute": "PWD_MAX_LENGTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CHANNEL_LIMIT.PWD_MAX_LENGTH", 
+      "line_number": 26, 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "attribute": "CLIENT_ERROR_LIMIT_PWD_INVALID_LENGTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MESSENGER.CLIENT_ERROR_LIMIT_PWD_INVALID_LENGTH", 
+      "line_number": 28, 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "attribute": "PWD_MIN_LENGTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CHANNEL_LIMIT.PWD_MIN_LENGTH", 
+      "line_number": 28, 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "attribute": "PWD_MAX_LENGTH", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CHANNEL_LIMIT.PWD_MAX_LENGTH", 
+      "line_number": 28, 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "attribute": "CLIENT_ERROR_CHANNEL_PASSWORDS_NOT_EQUALS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "MESSENGER.CLIENT_ERROR_CHANNEL_PASSWORDS_NOT_EQUALS", 
+      "line_number": 41, 
+      "scope": "validateUserRoomPwdPair"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomName", 
+      "target_name": "name.strip"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomName", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomName", 
+      "target_name": "unicode_from_utf8"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomName", 
+      "target_name": "range"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "int32Arg1", 
+        "int32Arg2"
+      ], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomName", 
+      "target_name": "I18nError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomPwd", 
+      "target_name": "I18nError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomPwd", 
+      "target_name": "range"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomPwd", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomPwd", 
+      "target_name": "unicode_from_utf8"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "int32Arg1", 
+        "int32Arg2"
+      ], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomPwd", 
+      "target_name": "I18nError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "isRetype"
+      ], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomPwdPair", 
+      "target_name": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "isRetype"
+      ], 
+      "line_number": 37, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomPwdPair", 
+      "target_name": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 41, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "validateUserRoomPwdPair", 
+      "target_name": "I18nError"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "validateUserRoomName", 
+      "test": "BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Name(id='name', ctx=Load())), Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Subscript(value=Call(func=Name(id='unicode_from_utf8', ctx=Load()), args=[Name(id='name', ctx=Load())], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=0)), ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[NotIn()], comparators=[Call(func=Name(id='range', ctx=Load()), args=[Attribute(value=Name(id='CHANNEL_LIMIT', ctx=Load()), attr='NAME_MIN_LENGTH', ctx=Load()), BinOp(left=Attribute(value=Name(id='CHANNEL_LIMIT', ctx=Load()), attr='NAME_MAX_LENGTH', ctx=Load()), op=Add(), right=Num(n=1))], keywords=[], starargs=None, kwargs=None)])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "validateUserRoomName", 
+      "value_expression": "Tuple(elts=[Name(id='name', ctx=Load()), Name(id='error', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "validateUserRoomName", 
+      "value_expression": "Tuple(elts=[Name(id='name', ctx=Load()), Name(id='None', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "validateUserRoomPwd", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='password', ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "validateUserRoomPwd", 
+      "test": "Name(id='isRetype', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "validateUserRoomPwd", 
+      "value_expression": "Tuple(elts=[Str(s=''), Call(func=Name(id='I18nError', ctx=Load()), args=[Name(id='key', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "validateUserRoomPwd", 
+      "test": "BoolOp(op=And(), values=[UnaryOp(op=Not(), operand=Name(id='isRetype', ctx=Load())), Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Subscript(value=Call(func=Name(id='unicode_from_utf8', ctx=Load()), args=[Name(id='password', ctx=Load())], keywords=[], starargs=None, kwargs=None), slice=Index(value=Num(n=0)), ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[NotIn()], comparators=[Name(id='pwdRange', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "validateUserRoomPwd", 
+      "value_expression": "Tuple(elts=[Str(s=''), Name(id='error', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "validateUserRoomPwd", 
+      "value_expression": "Tuple(elts=[Name(id='password', ctx=Load()), Name(id='None', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 35, 
+      "scope": "validateUserRoomPwdPair", 
+      "test": "Compare(left=Name(id='error', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 36, 
+      "scope": "validateUserRoomPwdPair", 
+      "value_expression": "Tuple(elts=[Str(s=''), Name(id='error', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 38, 
+      "scope": "validateUserRoomPwdPair", 
+      "test": "Compare(left=Name(id='error', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "validateUserRoomPwdPair", 
+      "value_expression": "Tuple(elts=[Str(s=''), Name(id='error', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 40, 
+      "scope": "validateUserRoomPwdPair", 
+      "test": "Compare(left=Name(id='password', ctx=Load()), ops=[NotEq()], comparators=[Name(id='retype', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 42, 
+      "scope": "validateUserRoomPwdPair", 
+      "value_expression": "Tuple(elts=[Str(s=''), Name(id='error', ctx=Load())], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 44, 
+      "scope": "validateUserRoomPwdPair", 
+      "value_expression": "Tuple(elts=[Name(id='password', ctx=Load()), Name(id='None', ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "bw_chat_string_utils", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "name", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "name", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "len", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "unicode_from_utf8", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "name", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "range", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "CHANNEL_LIMIT", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "CHANNEL_LIMIT", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "I18nError", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "MESSENGER", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "CHANNEL_LIMIT", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "CHANNEL_LIMIT", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "name", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "error", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "name", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "None", 
+      "scope": "validateUserRoomName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "password", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "isRetype", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "MESSENGER", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "MESSENGER", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "I18nError", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "key", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "range", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "CHANNEL_LIMIT", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "CHANNEL_LIMIT", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "isRetype", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "len", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "unicode_from_utf8", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "password", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "pwdRange", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "I18nError", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "MESSENGER", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "CHANNEL_LIMIT", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "CHANNEL_LIMIT", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "error", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "password", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "None", 
+      "scope": "validateUserRoomPwd"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "validateUserRoomPwd", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "password", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "False", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "error", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "None", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "error", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "validateUserRoomPwd", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "retype", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "True", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "error", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "None", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "error", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "password", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "retype", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "I18nError", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 41, 
+      "name": "MESSENGER", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "error", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "password", 
+      "scope": "validateUserRoomPwdPair"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "None", 
+      "scope": "validateUserRoomPwdPair"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bw_chat_string_utils", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "range"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bw_chat_string_utils", 
+      "target_name": "builtins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "unicode_from_utf8"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bw_chat_string_utils", 
+      "target_name": "external_strings_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MESSENGER"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bw_chat_string_utils", 
+      "target_name": "gui.Scaleform.locale.MESSENGER"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "I18nError"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bw_chat_string_utils", 
+      "target_name": "messenger.proto.bw.errors"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CHANNEL_LIMIT"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bw_chat_string_utils", 
+      "target_name": "messenger.proto.bw.limits"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d79266d066d37950eac661977d7ab25a1a32626d", 
+  "size_bytes": 1948, 
+  "source_path": "scripts/client/messenger/proto/bw/bw_chat_string_utils.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "name"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateUserRoomName|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "validateUserRoomName", 
+      "qualified_name": "validateUserRoomName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateUserRoomName.name|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "name", 
+      "qualified_name": "validateUserRoomName.name", 
+      "value_expression": "Call(func=Attribute(value=Name(id='name', ctx=Load()), attr='strip', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateUserRoomName.error|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "error", 
+      "qualified_name": "validateUserRoomName.error", 
+      "value_expression": "Call(func=Name(id='I18nError', ctx=Load()), args=[Attribute(value=Name(id='MESSENGER', ctx=Load()), attr='CLIENT_ERROR_LIMIT_CHANNEL_INVALID_LENGTH', ctx=Load())], keywords=[keyword(arg='int32Arg1', value=Attribute(value=Name(id='CHANNEL_LIMIT', ctx=Load()), attr='NAME_MIN_LENGTH', ctx=Load())), keyword(arg='int32Arg2', value=Attribute(value=Name(id='CHANNEL_LIMIT', ctx=Load()), attr='NAME_MAX_LENGTH', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "password", 
+        "isRetype"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateUserRoomPwd|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "validateUserRoomPwd", 
+      "qualified_name": "validateUserRoomPwd", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateUserRoomPwd.key|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "key", 
+      "qualified_name": "validateUserRoomPwd.key", 
+      "value_expression": "Attribute(value=Name(id='MESSENGER', ctx=Load()), attr='CLIENT_ERROR_CHANNEL_RETYPE_EMPTY', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateUserRoomPwd.key|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "key", 
+      "qualified_name": "validateUserRoomPwd.key", 
+      "value_expression": "Attribute(value=Name(id='MESSENGER', ctx=Load()), attr='CLIENT_ERROR_CHANNEL_PASSWORD_EMPTY', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateUserRoomPwd.pwdRange|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "pwdRange", 
+      "qualified_name": "validateUserRoomPwd.pwdRange", 
+      "value_expression": "Call(func=Name(id='range', ctx=Load()), args=[Attribute(value=Name(id='CHANNEL_LIMIT', ctx=Load()), attr='PWD_MIN_LENGTH', ctx=Load()), BinOp(left=Attribute(value=Name(id='CHANNEL_LIMIT', ctx=Load()), attr='PWD_MAX_LENGTH', ctx=Load()), op=Add(), right=Num(n=1))], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateUserRoomPwd.error|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "error", 
+      "qualified_name": "validateUserRoomPwd.error", 
+      "value_expression": "Call(func=Name(id='I18nError', ctx=Load()), args=[Attribute(value=Name(id='MESSENGER', ctx=Load()), attr='CLIENT_ERROR_LIMIT_PWD_INVALID_LENGTH', ctx=Load())], keywords=[keyword(arg='int32Arg1', value=Attribute(value=Name(id='CHANNEL_LIMIT', ctx=Load()), attr='PWD_MIN_LENGTH', ctx=Load())), keyword(arg='int32Arg2', value=Attribute(value=Name(id='CHANNEL_LIMIT', ctx=Load()), attr='PWD_MAX_LENGTH', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "password", 
+        "retype"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateUserRoomPwdPair|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "validateUserRoomPwdPair", 
+      "qualified_name": "validateUserRoomPwdPair", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "validateUserRoomPwdPair.error|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "error", 
+      "qualified_name": "validateUserRoomPwdPair.error", 
+      "value_expression": "Call(func=Name(id='I18nError', ctx=Load()), args=[Attribute(value=Name(id='MESSENGER', ctx=Load()), attr='CLIENT_ERROR_CHANNEL_PASSWORDS_NOT_EQUALS', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

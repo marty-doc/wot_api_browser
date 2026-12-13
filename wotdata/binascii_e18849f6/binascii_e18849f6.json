@@ -1,0 +1,457 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "binascii.Error|INHERITS|exceptions.Exception", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/binascii", 
+      "source_name": "binascii.Error", 
+      "target_name": "exceptions.Exception"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "binascii.Incomplete|INHERITS|exceptions.Exception", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/binascii", 
+      "source_name": "binascii.Incomplete", 
+      "target_name": "exceptions.Exception"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "dd8d2666fe76536f7382ceec46ce6d8e520132cb", 
+      "source": {
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 19 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-12T22:38:18Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:38:18Z", 
+  "module": "binascii", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 19 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 21, 
+        "attribute_names": [
+          "Error", 
+          "Incomplete", 
+          "a2b_base64", 
+          "a2b_hex", 
+          "a2b_hqx", 
+          "a2b_qp", 
+          "a2b_uu", 
+          "b2a_base64", 
+          "b2a_hex", 
+          "b2a_hqx", 
+          "b2a_qp", 
+          "b2a_uu", 
+          "crc32", 
+          "crc_hqx", 
+          "hexlify", 
+          "rlecode_hqx", 
+          "rledecode_hqx", 
+          "unhexlify"
+        ]
+      }, 
+      "doc": "Conversion between binary data and ASCII", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii", 
+      "kind": "module", 
+      "module": "binascii", 
+      "name": "binascii", 
+      "qualified_name": "binascii", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 3, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.Exception"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.Error", 
+      "kind": "class", 
+      "module": "binascii", 
+      "name": "Error", 
+      "qualified_name": "binascii.Error", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 3, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.Exception"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.Incomplete", 
+      "kind": "class", 
+      "module": "binascii", 
+      "name": "Incomplete", 
+      "qualified_name": "binascii.Incomplete", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "(ascii) -> bin. Decode a line of base64 data", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.a2b_base64", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "a2b_base64", 
+      "qualified_name": "binascii.a2b_base64", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "a2b_hex(hexstr) -> s; Binary data of hexadecimal representation.\n\nhexstr must contain an even number of hex digits (upper or lower case).\nThis function is also available as \"unhexlify()\"", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.a2b_hex", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "a2b_hex", 
+      "qualified_name": "binascii.a2b_hex", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "ascii -> bin, done. Decode .hqx coding", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.a2b_hqx", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "a2b_hqx", 
+      "qualified_name": "binascii.a2b_hqx", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Decode a string of qp-encoded data", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.a2b_qp", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "a2b_qp", 
+      "qualified_name": "binascii.a2b_qp", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "(ascii) -> bin. Decode a line of uuencoded data", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.a2b_uu", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "a2b_uu", 
+      "qualified_name": "binascii.a2b_uu", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "(bin) -> ascii. Base64-code line of data", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.b2a_base64", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "b2a_base64", 
+      "qualified_name": "binascii.b2a_base64", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "b2a_hex(data) -> s; Hexadecimal representation of binary data.\n\nThis function is also available as \"hexlify()\".", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.b2a_hex", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "b2a_hex", 
+      "qualified_name": "binascii.b2a_hex", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Encode .hqx data", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.b2a_hqx", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "b2a_hqx", 
+      "qualified_name": "binascii.b2a_hqx", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "b2a_qp(data, quotetabs=0, istext=1, header=0) -> s; \n Encode a string using quoted-printable encoding. \n\nOn encoding, when istext is set, newlines are not encoded, and white \nspace at end of lines is.  When istext is not set, \\r and \\n (CR/LF) are \nboth encoded.  When quotetabs is set, space and tabs are encoded.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.b2a_qp", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "b2a_qp", 
+      "qualified_name": "binascii.b2a_qp", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "(bin) -> ascii. Uuencode line of data", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.b2a_uu", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "b2a_uu", 
+      "qualified_name": "binascii.b2a_uu", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "(data, oldcrc = 0) -> newcrc. Compute CRC-32 incrementally", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.crc32", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "crc32", 
+      "qualified_name": "binascii.crc32", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "(data, oldcrc) -> newcrc. Compute CRC-CCITT incrementally", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.crc_hqx", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "crc_hqx", 
+      "qualified_name": "binascii.crc_hqx", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "b2a_hex(data) -> s; Hexadecimal representation of binary data.\n\nThis function is also available as \"hexlify()\".", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.hexlify", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "hexlify", 
+      "qualified_name": "binascii.hexlify", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Binhex RLE-code binary data", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.rlecode_hqx", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "rlecode_hqx", 
+      "qualified_name": "binascii.rlecode_hqx", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Decode hexbin RLE-coded string", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.rledecode_hqx", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "rledecode_hqx", 
+      "qualified_name": "binascii.rledecode_hqx", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "a2b_hex(hexstr) -> s; Binary data of hexadecimal representation.\n\nhexstr must contain an even number of hex digits (upper or lower case).\nThis function is also available as \"unhexlify()\"", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "binascii.unhexlify", 
+      "kind": "function", 
+      "module": "binascii", 
+      "name": "unhexlify", 
+      "qualified_name": "binascii.unhexlify", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "binascii", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "binascii runtime API", 
+  "unknowns": []
+}

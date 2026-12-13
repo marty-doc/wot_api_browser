@@ -1,0 +1,262 @@
+{
+  "analyzed_source_sha1": "e3d571263cf4038174b68b15a3ef28716e306570", 
+  "attribute_accesses": [
+    {
+      "attribute": "STOP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "COUNTDOWN_STATE.STOP", 
+      "line_number": 12, 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "attribute": "setCountdown", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().setCountdown", 
+      "line_number": 13, 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7StartTimerSoundPlayer.setCountdown", 
+      "target_name": "super().setCountdown"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7StartTimerSoundPlayer.setCountdown", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown", 
+      "test": "Compare(left=Name(id='correctedTimeLeft', ctx=Load()), ops=[Lt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "start_countdown_sound_player", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "timeLeft", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "timeLeft", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "VEHICLE_SELECTION_BLOCK_DELAY", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "timeLeft", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "correctedTimeLeft", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "COUNTDOWN_STATE", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "super", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "Comp7StartTimerSoundPlayer", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "state", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "correctedTimeLeft", 
+      "scope": "Comp7StartTimerSoundPlayer.setCountdown"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VEHICLE_SELECTION_BLOCK_DELAY"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StartCountdownSoundPlayer"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.start_countdown_sound_player"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "COUNTDOWN_STATE"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "gui.battle_control.battle_constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "start_countdown_sound_player.Comp7StartTimerSoundPlayer", 
+      "target_name": "StartCountdownSoundPlayer"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e3d571263cf4038174b68b15a3ef28716e306570", 
+  "size_bytes": 788, 
+  "source_path": "scripts/client/comp7_core/gui/Scaleform/daapi/view/battle/start_countdown_sound_player.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='StartCountdownSoundPlayer', ctx=Load())"
+      ], 
+      "bases": [
+        "StartCountdownSoundPlayer"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7StartTimerSoundPlayer|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "Comp7StartTimerSoundPlayer", 
+      "qualified_name": "Comp7StartTimerSoundPlayer", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state", 
+        "timeLeft"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7StartTimerSoundPlayer.setCountdown|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "setCountdown", 
+      "qualified_name": "Comp7StartTimerSoundPlayer.setCountdown", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7StartTimerSoundPlayer.setCountdown.correctedTimeLeft|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "correctedTimeLeft", 
+      "qualified_name": "Comp7StartTimerSoundPlayer.setCountdown.correctedTimeLeft", 
+      "value_expression": "IfExp(test=Compare(left=Name(id='timeLeft', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), body=BinOp(left=Name(id='timeLeft', ctx=Load()), op=Sub(), right=Name(id='VEHICLE_SELECTION_BLOCK_DELAY', ctx=Load())), orelse=Name(id='timeLeft', ctx=Load()))", 
+      "value_node_type": "IfExp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7StartTimerSoundPlayer.setCountdown.state|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "state", 
+      "qualified_name": "Comp7StartTimerSoundPlayer.setCountdown.state", 
+      "value_expression": "Attribute(value=Name(id='COUNTDOWN_STATE', ctx=Load()), attr='STOP', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "analyzed_source_sha1": "2fd3dfc83d337c1f709ae5582c30cc53f42ab4a1", 
+  "attribute_accesses": [
+    {
+      "attribute": "_createTankmanModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._createTankmanModel", 
+      "line_number": 11, 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "attribute": "isPresent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_currentVehicle.isPresent", 
+      "line_number": 12, 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "attribute": "tags", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_currentVehicle.item.tags", 
+      "line_number": 12, 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "attribute": "item", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_currentVehicle.item", 
+      "line_number": 12, 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "attribute": "setNewPerksCount", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.setNewPerksCount", 
+      "line_number": 13, 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "attribute": "setNewBonusPerksCount", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.setNewBonusPerksCount", 
+      "line_number": 14, 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "attribute": "setTrainingProgress", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "model.setTrainingProgress", 
+      "line_number": 15, 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 6, 
+      "relation_type": "CALLS", 
+      "source_name": "LSCrewPresenter._createTankmanModel", 
+      "target_name": "super()._createTankmanModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LSCrewPresenter._createTankmanModel", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LSCrewPresenter._createTankmanModel", 
+      "target_name": "g_currentVehicle.isPresent"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LSCrewPresenter._createTankmanModel", 
+      "target_name": "checkForTags"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "LSCrewPresenter._createTankmanModel", 
+      "target_name": "model.setNewPerksCount"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "LSCrewPresenter._createTankmanModel", 
+      "target_name": "model.setNewBonusPerksCount"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "LSCrewPresenter._createTankmanModel", 
+      "target_name": "model.setTrainingProgress"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "LSCrewPresenter._createTankmanModel", 
+      "test": "BoolOp(op=And(), values=[Call(func=Attribute(value=Name(id='g_currentVehicle', ctx=Load()), attr='isPresent', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='checkForTags', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='g_currentVehicle', ctx=Load()), attr='item', ctx=Load()), attr='tags', ctx=Load()), Str(s='lockCrewSkills')], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "LSCrewPresenter._createTankmanModel", 
+      "value_expression": "Name(id='model', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ls_crew_presenter", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "LSCrewPresenter", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "tman", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "battleBoosterBonus", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "isQuickTrainingEnabled", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "vehicleBonusDetails", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "vehicleCrewBoosterBonusDetails", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "optDeviceBonuses", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "g_currentVehicle", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "checkForTags", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "g_currentVehicle", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "model", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "model", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "model", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "MAX_SKILL_LEVEL", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "model", 
+      "scope": "LSCrewPresenter._createTankmanModel"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_crew_presenter", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_currentVehicle"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_crew_presenter", 
+      "target_name": "CurrentVehicle"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "checkForTags"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_crew_presenter", 
+      "target_name": "gui.shared.gui_items"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CrewPresenter"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_crew_presenter", 
+      "target_name": "gui.impl.lobby.hangar.presenters.crew_presenter"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MAX_SKILL_LEVEL"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_crew_presenter", 
+      "target_name": "items.tankmen"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "ls_crew_presenter.LSCrewPresenter", 
+      "target_name": "CrewPresenter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2fd3dfc83d337c1f709ae5582c30cc53f42ab4a1", 
+  "size_bytes": 1002, 
+  "source_path": "scripts/client/last_stand/gui/impl/lobby/crew/ls_crew_presenter.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CrewPresenter', ctx=Load())"
+      ], 
+      "bases": [
+        "CrewPresenter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSCrewPresenter|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "LSCrewPresenter", 
+      "qualified_name": "LSCrewPresenter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "tman", 
+        "battleBoosterBonus", 
+        "isQuickTrainingEnabled", 
+        "vehicleBonusDetails", 
+        "vehicleCrewBoosterBonusDetails", 
+        "optDeviceBonuses"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSCrewPresenter._createTankmanModel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_createTankmanModel", 
+      "qualified_name": "LSCrewPresenter._createTankmanModel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSCrewPresenter._createTankmanModel.model|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "model", 
+      "qualified_name": "LSCrewPresenter._createTankmanModel.model", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='LSCrewPresenter', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_createTankmanModel', ctx=Load()), args=[Name(id='tman', ctx=Load()), Name(id='battleBoosterBonus', ctx=Load()), Name(id='isQuickTrainingEnabled', ctx=Load()), Name(id='vehicleBonusDetails', ctx=Load()), Name(id='vehicleCrewBoosterBonusDetails', ctx=Load()), Name(id='optDeviceBonuses', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

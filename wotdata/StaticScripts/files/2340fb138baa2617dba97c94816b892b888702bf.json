@@ -1,0 +1,376 @@
+{
+  "analyzed_source_sha1": "6b2e8477eb98dea1de87d5224fd6fdd2b35b6b62", 
+  "attribute_accesses": [
+    {
+      "attribute": "DESTROYED_DEVICES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CRIT_MASK_SUB_TYPES.DESTROYED_DEVICES", 
+      "line_number": 16, 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "attribute": "CRITICAL_DEVICES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CRIT_MASK_SUB_TYPES.CRITICAL_DEVICES", 
+      "line_number": 17, 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "attribute": "DESTROYED_TANKMENS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CRIT_MASK_SUB_TYPES.DESTROYED_TANKMENS", 
+      "line_number": 18, 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "attribute": "iterateInt64SetBitsIndexes", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BitmaskHelper.iterateInt64SetBitsIndexes", 
+      "line_number": 21, 
+      "scope": "critsParserGenerator"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "critsParserGenerator", 
+      "target_name": "viewitems"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "critsParserGenerator", 
+      "target_name": "BitmaskHelper.iterateInt64SetBitsIndexes"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Call(func=Name(id='viewitems', ctx=Load()), args=[Name(id='maskMap', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 19, 
+      "scope": "critsParserGenerator", 
+      "target": "Tuple(elts=[Name(id='subType', ctx=Store()), Tuple(elts=[Name(id='subMask', ctx=Store()), Name(id='types', ctx=Store())], ctx=Store())], ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "critsParserGenerator", 
+      "test": "Compare(left=Name(id='subMask', ctx=Load()), ops=[Gt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='BitmaskHelper', ctx=Load()), attr='iterateInt64SetBitsIndexes', ctx=Load()), args=[Name(id='subMask', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 21, 
+      "scope": "critsParserGenerator", 
+      "target": "Name(id='index', ctx=Store())"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 22, 
+      "scope": "critsParserGenerator", 
+      "value_expression": "Tuple(elts=[Name(id='subType', ctx=Load()), Subscript(value=Name(id='types', ctx=Load()), slice=Index(value=Name(id='index', ctx=Load())), ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "crits_mask_parser", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "mask", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "CRIT_MASK_SUB_TYPES", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "CRIT_MASK_SUB_TYPES", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "CRIT_MASK_SUB_TYPES", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "mask", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "VEHICLE_DEVICE_TYPE_NAMES", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "mask", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "VEHICLE_DEVICE_TYPE_NAMES", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "mask", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "VEHICLE_TANKMAN_TYPE_NAMES", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "viewitems", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "maskMap", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "subMask", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "BitmaskHelper", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "subMask", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "subType", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "types", 
+      "scope": "critsParserGenerator"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "index", 
+      "scope": "critsParserGenerator"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "crits_mask_parser", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "viewitems"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "crits_mask_parser", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BitmaskHelper"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "crits_mask_parser", 
+      "target_name": "shared_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CONST_CONTAINER"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "crits_mask_parser", 
+      "target_name": "shared_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VEHICLE_DEVICE_TYPE_NAMES"
+        }, 
+        {
+          "alias": "", 
+          "name": "VEHICLE_TANKMAN_TYPE_NAMES"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "crits_mask_parser", 
+      "target_name": "items.vehicles"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "crits_mask_parser.CRIT_MASK_SUB_TYPES", 
+      "target_name": "CONST_CONTAINER"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6b2e8477eb98dea1de87d5224fd6fdd2b35b6b62", 
+  "size_bytes": 1037, 
+  "source_path": "scripts/client/gui/shared/crits_mask_parser.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CRIT_MASK_SUB_TYPES|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "CRIT_MASK_SUB_TYPES", 
+      "qualified_name": "CRIT_MASK_SUB_TYPES", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CRIT_MASK_SUB_TYPES.DESTROYED_DEVICES|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "DESTROYED_DEVICES", 
+      "qualified_name": "CRIT_MASK_SUB_TYPES.DESTROYED_DEVICES", 
+      "value_expression": "Str(s='destroyedDevices')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CRIT_MASK_SUB_TYPES.CRITICAL_DEVICES|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "CRITICAL_DEVICES", 
+      "qualified_name": "CRIT_MASK_SUB_TYPES.CRITICAL_DEVICES", 
+      "value_expression": "Str(s='criticalDevices')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CRIT_MASK_SUB_TYPES.DESTROYED_TANKMENS|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "DESTROYED_TANKMENS", 
+      "qualified_name": "CRIT_MASK_SUB_TYPES.DESTROYED_TANKMENS", 
+      "value_expression": "Str(s='destroyedTankmen')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mask"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "critsParserGenerator|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "critsParserGenerator", 
+      "qualified_name": "critsParserGenerator", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "critsParserGenerator.mask|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "mask", 
+      "qualified_name": "critsParserGenerator.mask", 
+      "value_expression": "BinOp(left=Name(id='mask', ctx=Load()), op=BitAnd(), right=Num(n=-257))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "critsParserGenerator.maskMap|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "maskMap", 
+      "qualified_name": "critsParserGenerator.maskMap", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='CRIT_MASK_SUB_TYPES', ctx=Load()), attr='DESTROYED_DEVICES', ctx=Load()), Attribute(value=Name(id='CRIT_MASK_SUB_TYPES', ctx=Load()), attr='CRITICAL_DEVICES', ctx=Load()), Attribute(value=Name(id='CRIT_MASK_SUB_TYPES', ctx=Load()), attr='DESTROYED_TANKMENS', ctx=Load())], values=[Tuple(elts=[BinOp(left=BinOp(left=Name(id='mask', ctx=Load()), op=RShift(), right=Num(n=12)), op=BitAnd(), right=Num(n=4095)), Name(id='VEHICLE_DEVICE_TYPE_NAMES', ctx=Load())], ctx=Load()), Tuple(elts=[BinOp(left=Name(id='mask', ctx=Load()), op=BitAnd(), right=Num(n=4095)), Name(id='VEHICLE_DEVICE_TYPE_NAMES', ctx=Load())], ctx=Load()), Tuple(elts=[BinOp(left=BinOp(left=Name(id='mask', ctx=Load()), op=RShift(), right=Num(n=24)), op=BitAnd(), right=Num(n=255)), Name(id='VEHICLE_TANKMAN_TYPE_NAMES', ctx=Load())], ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

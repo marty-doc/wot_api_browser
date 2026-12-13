@@ -1,0 +1,549 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "dcb93ea04939d5d4b7fcbcf42095c1c887058b05", 
+  "attribute_accesses": [
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_errors.append", 
+      "line_number": 22, 
+      "scope": "anydbm"
+    }, 
+    {
+      "attribute": "error", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_mod.error", 
+      "line_number": 22, 
+      "scope": "anydbm"
+    }, 
+    {
+      "attribute": "open", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "mod.open", 
+      "line_number": 40, 
+      "scope": "open"
+    }
+  ], 
+  "bytecode_size_bytes": 1160, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "anydbm", 
+      "target_name": "__import__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "anydbm", 
+      "target_name": "_errors.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "anydbm", 
+      "target_name": "tuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "open", 
+      "target_name": "whichdb"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "open", 
+      "target_name": "__import__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "open", 
+      "target_name": "mod.open"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Name(id='_names', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 14, 
+      "scope": "anydbm", 
+      "target": "Name(id='_name', ctx=Store())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 15, 
+      "scope": "anydbm"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 17, 
+      "scope": "anydbm", 
+      "target": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "anydbm", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='_defaultmod', ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "anydbm", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='_defaultmod', ctx=Load()))"
+    }, 
+    {
+      "exception_expression": "Name(id='ImportError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 25, 
+      "scope": "anydbm"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 31, 
+      "scope": "open", 
+      "test": "Compare(left=Name(id='result', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "open", 
+      "test": "BoolOp(op=Or(), values=[Compare(left=Str(s='c'), ops=[In()], comparators=[Name(id='flag', ctx=Load())]), Compare(left=Str(s='n'), ops=[In()], comparators=[Name(id='flag', ctx=Load())])])"
+    }, 
+    {
+      "exception_expression": "Name(id='error', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 35, 
+      "scope": "open"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 36, 
+      "scope": "open", 
+      "test": "Compare(left=Name(id='result', ctx=Load()), ops=[Eq()], comparators=[Str(s='')])"
+    }, 
+    {
+      "exception_expression": "Name(id='error', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 37, 
+      "scope": "open"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 40, 
+      "scope": "open", 
+      "value_expression": "Call(func=Attribute(value=Name(id='mod', ctx=Load()), attr='open', ctx=Load()), args=[Name(id='file', ctx=Load()), Name(id='flag', ctx=Load()), Name(id='mode', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_gke5wn', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\b86d0fbc85c8_anydbm.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 934, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1160, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:21:33 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:21:33 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "anydbm", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "error", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "None", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "_names", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "__import__", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "_name", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "ImportError", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "_defaultmod", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "_mod", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "_errors", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "_mod", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "_defaultmod", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "ImportError", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "_names", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "tuple", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "_errors", 
+      "scope": "anydbm"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "whichdb", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "file", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "result", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "None", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "flag", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "flag", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "_defaultmod", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "error", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "result", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "error", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "__import__", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "result", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "mod", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "file", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "flag", 
+      "scope": "open"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "mode", 
+      "scope": "open"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "anydbm.error", 
+      "target_name": "Exception"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "whichdb"
+        }
+      ], 
+      "line_number": 29, 
+      "relation_type": "IMPORTS", 
+      "source_name": "anydbm", 
+      "target_name": "whichdb"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3601ad63118c6c3f36eb148a9e3768cbf475037d", 
+  "size_bytes": 934, 
+  "source_path": "scripts/common/Lib/anydbm.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Exception', ctx=Load())"
+      ], 
+      "bases": [
+        "Exception"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "error|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "error", 
+      "qualified_name": "error", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_names|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_names", 
+      "qualified_name": "_names", 
+      "value_expression": "List(elts=[Str(s='dbhash'), Str(s='gdbm'), Str(s='dbm'), Str(s='dumbdbm')], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_errors|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "_errors", 
+      "qualified_name": "_errors", 
+      "value_expression": "List(elts=[Name(id='error', ctx=Load())], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_defaultmod|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "_defaultmod", 
+      "qualified_name": "_defaultmod", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_mod|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "_mod", 
+      "qualified_name": "_mod", 
+      "value_expression": "Call(func=Name(id='__import__', ctx=Load()), args=[Name(id='_name', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_defaultmod|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "_defaultmod", 
+      "qualified_name": "_defaultmod", 
+      "value_expression": "Name(id='_mod', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "error|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "error", 
+      "qualified_name": "error", 
+      "value_expression": "Call(func=Name(id='tuple', ctx=Load()), args=[Name(id='_errors', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "file", 
+        "flag", 
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='r')", 
+        "Num(n=438)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "open|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "open", 
+      "qualified_name": "open", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "open.result|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "result", 
+      "qualified_name": "open.result", 
+      "value_expression": "Call(func=Name(id='whichdb', ctx=Load()), args=[Name(id='file', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "open.mod|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "mod", 
+      "qualified_name": "open.mod", 
+      "value_expression": "Name(id='_defaultmod', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "open.mod|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "mod", 
+      "qualified_name": "open.mod", 
+      "value_expression": "Call(func=Name(id='__import__', ctx=Load()), args=[Name(id='result', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

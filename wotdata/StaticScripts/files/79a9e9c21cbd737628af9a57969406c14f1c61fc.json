@@ -1,0 +1,548 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "c03373bc7febc11cd804e61bc5ccf70f54bb3479", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 15, 
+      "scope": "ClanSupplyEventLogger.__init__"
+    }, 
+    {
+      "attribute": "dumps", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "json.dumps", 
+      "line_number": 18, 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "attribute": "clanDBID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_clanCache.clanDBID", 
+      "line_number": 18, 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "info.value", 
+      "line_number": 19, 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "attribute": "stopAction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.stopAction", 
+      "line_number": 20, 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "attribute": "CLOSE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ClanSupplyLogAction.CLOSE", 
+      "line_number": 20, 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "attribute": "startAction", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.startAction", 
+      "line_number": 23, 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "attribute": "CLOSE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ClanSupplyLogAction.CLOSE", 
+      "line_number": 23, 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "attribute": "log", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.log", 
+      "line_number": 24, 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "attribute": "OPEN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ClanSupplyLogAction.OPEN", 
+      "line_number": 24, 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "attribute": "dumps", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "json.dumps", 
+      "line_number": 24, 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "attribute": "clanDBID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_clanCache.clanDBID", 
+      "line_number": 24, 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }
+  ], 
+  "bytecode_size_bytes": 1840, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanSupplyEventLogger.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanSupplyEventLogger.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanSupplyEventLogger.logCloseEvent", 
+      "target_name": "json.dumps"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "action", 
+        "item", 
+        "info"
+      ], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanSupplyEventLogger.logCloseEvent", 
+      "target_name": "self.stopAction"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanSupplyEventLogger.logOpenEvent", 
+      "target_name": "self.startAction"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "action", 
+        "item", 
+        "parentScreen", 
+        "info"
+      ], 
+      "line_number": 24, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanSupplyEventLogger.logOpenEvent", 
+      "target_name": "self.log"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanSupplyEventLogger.logOpenEvent", 
+      "target_name": "json.dumps"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 8, 
+      "scope": "loggers", 
+      "test": "Name(id='TYPE_CHECKING', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_620jb7', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\79a9e9c21cbd_loggers.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1062, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1840, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:59:35 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:59:35 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "loggers", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "TYPE_CHECKING", 
+      "scope": "loggers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "super", 
+      "scope": "ClanSupplyEventLogger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ClanSupplyEventLogger", 
+      "scope": "ClanSupplyEventLogger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "ClanSupplyEventLogger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "FEATURE", 
+      "scope": "ClanSupplyEventLogger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "json", 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "g_clanCache", 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "info", 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "ClanSupplyLogAction", 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "item", 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "infoStr", 
+      "scope": "ClanSupplyEventLogger.logCloseEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "ClanSupplyLogAction", 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "ClanSupplyLogAction", 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "item", 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "parentScreen", 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "json", 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "g_clanCache", 
+      "scope": "ClanSupplyEventLogger.logOpenEvent"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "loggers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "loggers", 
+      "target_name": "json"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TYPE_CHECKING"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "loggers", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_clanCache"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "loggers", 
+      "target_name": "gui.clans.clan_cache"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MetricsLogger"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "loggers", 
+      "target_name": "uilogging.base.logger"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FEATURE"
+        }, 
+        {
+          "alias": "", 
+          "name": "ClanSupplyLogAction"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "loggers", 
+      "target_name": "uilogging.clan_supply.constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ItemType"
+        }, 
+        {
+          "alias": "", 
+          "name": "ParentScreenType"
+        }, 
+        {
+          "alias": "", 
+          "name": "InfoType"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "loggers", 
+      "target_name": "uilogging.types"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "loggers.ClanSupplyEventLogger", 
+      "target_name": "MetricsLogger"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c222de2a38782c2fac773d8dfe795bd81c657080", 
+  "size_bytes": 1062, 
+  "source_path": "scripts/client/uilogging/clan_supply/loggers.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='MetricsLogger', ctx=Load())"
+      ], 
+      "bases": [
+        "MetricsLogger"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanSupplyEventLogger|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "ClanSupplyEventLogger", 
+      "qualified_name": "ClanSupplyEventLogger", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanSupplyEventLogger.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "__slots__", 
+      "qualified_name": "ClanSupplyEventLogger.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='_eventParent')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanSupplyEventLogger.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__init__", 
+      "qualified_name": "ClanSupplyEventLogger.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "item", 
+        "info"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanSupplyEventLogger.logCloseEvent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "logCloseEvent", 
+      "qualified_name": "ClanSupplyEventLogger.logCloseEvent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanSupplyEventLogger.logCloseEvent.infoStr|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "infoStr", 
+      "qualified_name": "ClanSupplyEventLogger.logCloseEvent.infoStr", 
+      "value_expression": "Call(func=Attribute(value=Name(id='json', ctx=Load()), attr='dumps', ctx=Load()), args=[Dict(keys=[Str(s='clan_id'), Str(s='event_trigger')], values=[Attribute(value=Name(id='g_clanCache', ctx=Load()), attr='clanDBID', ctx=Load()), Attribute(value=Name(id='info', ctx=Load()), attr='value', ctx=Load())])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "item", 
+        "parentScreen"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanSupplyEventLogger.logOpenEvent|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "logOpenEvent", 
+      "qualified_name": "ClanSupplyEventLogger.logOpenEvent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

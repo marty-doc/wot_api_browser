@@ -1,0 +1,196 @@
+{
+  "analyzed_source_sha1": "095850adbaef10a3a9e7eaee95f1b3f2715a23f8", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "TankgirlsPopoverMeta.onRecruitClick"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "TankgirlsPopoverMeta.as_setListDataProviderS"
+    }, 
+    {
+      "attribute": "as_setListDataProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setListDataProvider", 
+      "line_number": 11, 
+      "scope": "TankgirlsPopoverMeta.as_setListDataProviderS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "TankgirlsPopoverMeta.as_setListDataProviderS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TankgirlsPopoverMeta.onRecruitClick", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TankgirlsPopoverMeta.as_setListDataProviderS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "TankgirlsPopoverMeta.as_setListDataProviderS", 
+      "target_name": "self.flashObject.as_setListDataProvider"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "TankgirlsPopoverMeta.as_setListDataProviderS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "TankgirlsPopoverMeta.as_setListDataProviderS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setListDataProvider', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "TankgirlsPopoverMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "TankgirlsPopoverMeta.onRecruitClick"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "TankgirlsPopoverMeta.as_setListDataProviderS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "TankgirlsPopoverMeta.as_setListDataProviderS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "data", 
+      "scope": "TankgirlsPopoverMeta.as_setListDataProviderS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SmartPopOverView"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "TankgirlsPopoverMeta", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.popover.SmartPopOverView"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "TankgirlsPopoverMeta.TankgirlsPopoverMeta", 
+      "target_name": "SmartPopOverView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "095850adbaef10a3a9e7eaee95f1b3f2715a23f8", 
+  "size_bytes": 464, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/meta/TankgirlsPopoverMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SmartPopOverView', ctx=Load())"
+      ], 
+      "bases": [
+        "SmartPopOverView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TankgirlsPopoverMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "TankgirlsPopoverMeta", 
+      "qualified_name": "TankgirlsPopoverMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "idx"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TankgirlsPopoverMeta.onRecruitClick|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "onRecruitClick", 
+      "qualified_name": "TankgirlsPopoverMeta.onRecruitClick", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TankgirlsPopoverMeta.as_setListDataProviderS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_setListDataProviderS", 
+      "qualified_name": "TankgirlsPopoverMeta.as_setListDataProviderS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

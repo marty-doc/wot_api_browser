@@ -1,0 +1,533 @@
+{
+  "analyzed_source_sha1": "2368fdb0d829ecb722c94c1d4aca13ed9f364c22", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 13, 
+      "scope": "AccessTokenWebApiMixin"
+    }, 
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 14, 
+      "scope": "AccessTokenWebApiMixin"
+    }, 
+    {
+      "attribute": "getAccessTokenData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._webCtrl.getAccessTokenData", 
+      "line_number": 18, 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "attribute": "_webCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._webCtrl", 
+      "line_number": 18, 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "attribute": "force", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cmd.force", 
+      "line_number": 18, 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "attribute": "databaseID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._connectionMgr.databaseID", 
+      "line_number": 20, 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "attribute": "_connectionMgr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._connectionMgr", 
+      "line_number": 20, 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "attribute": "accessToken", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "accessTokenData.accessToken", 
+      "line_number": 21, 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "attribute": "expiresAt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "accessTokenData.expiresAt", 
+      "line_number": 22, 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "attribute": "getCurrentTimestamp", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "time_utils.getCurrentTimestamp", 
+      "line_number": 22, 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "attribute": "peripheryID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._connectionMgr.peripheryID", 
+      "line_number": 23, 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "attribute": "_connectionMgr", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._connectionMgr", 
+      "line_number": 23, 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "required", 
+        "type"
+      ], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_RequestAccessTokenSchema", 
+      "target_name": "Field"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AccessTokenWebApiMixin", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AccessTokenWebApiMixin", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "force"
+      ], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AccessTokenWebApiMixin.accessToken", 
+      "target_name": "self._webCtrl.getAccessTokenData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AccessTokenWebApiMixin.accessToken", 
+      "target_name": "str"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AccessTokenWebApiMixin.accessToken", 
+      "target_name": "str"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AccessTokenWebApiMixin.accessToken", 
+      "target_name": "time_utils.getCurrentTimestamp"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AccessTokenWebApiMixin.accessToken", 
+      "target_name": "str"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "YIELD", 
+      "line": 18, 
+      "scope": "AccessTokenWebApiMixin.accessToken", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_webCtrl', ctx=Load()), attr='getAccessTokenData', ctx=Load()), args=[], keywords=[keyword(arg='force', value=Attribute(value=Name(id='cmd', ctx=Load()), attr='force', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "AccessTokenWebApiMixin.accessToken", 
+      "test": "Compare(left=Name(id='accessTokenData', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 20, 
+      "scope": "AccessTokenWebApiMixin.accessToken", 
+      "value_expression": "Dict(keys=[Str(s='spa_id'), Str(s='access_token'), Str(s='expires_in'), Str(s='periphery_id')], values=[Call(func=Name(id='str', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_connectionMgr', ctx=Load()), attr='databaseID', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='str', ctx=Load()), args=[Attribute(value=Name(id='accessTokenData', ctx=Load()), attr='accessToken', ctx=Load())], keywords=[], starargs=None, kwargs=None), BinOp(left=Attribute(value=Name(id='accessTokenData', ctx=Load()), attr='expiresAt', ctx=Load()), op=Sub(), right=Call(func=Attribute(value=Name(id='time_utils', ctx=Load()), attr='getCurrentTimestamp', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)), Call(func=Name(id='str', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_connectionMgr', ctx=Load()), attr='peripheryID', ctx=Load())], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 25, 
+      "scope": "AccessTokenWebApiMixin.accessToken", 
+      "value_expression": "Dict(keys=[Str(s='error')], values=[Str(s='Unable to obtain access token.')])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "AccessTokenWebApiMixin.accessToken", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "access_token", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "Field", 
+      "scope": "_RequestAccessTokenSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "False", 
+      "scope": "_RequestAccessTokenSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "bool", 
+      "scope": "_RequestAccessTokenSchema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "dependency", 
+      "scope": "AccessTokenWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "IConnectionManager", 
+      "scope": "AccessTokenWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "dependency", 
+      "scope": "AccessTokenWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "IWebController", 
+      "scope": "AccessTokenWebApiMixin"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "cmd", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "accessTokenData", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "None", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "str", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "str", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "accessTokenData", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "accessTokenData", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "time_utils", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "str", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "AccessTokenWebApiMixin.accessToken"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "access_token", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }, 
+        {
+          "alias": "", 
+          "name": "time_utils"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "access_token", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IConnectionManager"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "access_token", 
+      "target_name": "skeletons.connection_mgr"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IWebController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "access_token", 
+      "target_name": "skeletons.gui.web"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "w2c"
+        }, 
+        {
+          "alias": "", 
+          "name": "W2CSchema"
+        }, 
+        {
+          "alias": "", 
+          "name": "Field"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "access_token", 
+      "target_name": "web.web_client_api"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "access_token._RequestAccessTokenSchema", 
+      "target_name": "W2CSchema"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "access_token.AccessTokenWebApiMixin", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2368fdb0d829ecb722c94c1d4aca13ed9f364c22", 
+  "size_bytes": 1169, 
+  "source_path": "scripts/client/web/web_client_api/request/access_token.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='W2CSchema', ctx=Load())"
+      ], 
+      "bases": [
+        "W2CSchema"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_RequestAccessTokenSchema|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "_RequestAccessTokenSchema", 
+      "qualified_name": "_RequestAccessTokenSchema", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_RequestAccessTokenSchema.force|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "force", 
+      "qualified_name": "_RequestAccessTokenSchema.force", 
+      "value_expression": "Call(func=Name(id='Field', ctx=Load()), args=[], keywords=[keyword(arg='required', value=Name(id='False', ctx=Load())), keyword(arg='type', value=Name(id='bool', ctx=Load()))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccessTokenWebApiMixin|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "AccessTokenWebApiMixin", 
+      "qualified_name": "AccessTokenWebApiMixin", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccessTokenWebApiMixin._connectionMgr|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "_connectionMgr", 
+      "qualified_name": "AccessTokenWebApiMixin._connectionMgr", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IConnectionManager', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccessTokenWebApiMixin._webCtrl|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "_webCtrl", 
+      "qualified_name": "AccessTokenWebApiMixin._webCtrl", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IWebController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "cmd"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='w2c', ctx=Load()), args=[Name(id='_RequestAccessTokenSchema', ctx=Load()), Str(s='access_token')], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccessTokenWebApiMixin.accessToken|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "accessToken", 
+      "qualified_name": "AccessTokenWebApiMixin.accessToken", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AccessTokenWebApiMixin.accessToken.accessTokenData|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "accessTokenData", 
+      "qualified_name": "AccessTokenWebApiMixin.accessToken.accessTokenData", 
+      "value_expression": "Yield(value=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_webCtrl', ctx=Load()), attr='getAccessTokenData', ctx=Load()), args=[], keywords=[keyword(arg='force', value=Attribute(value=Name(id='cmd', ctx=Load()), attr='force', ctx=Load()))], starargs=None, kwargs=None))", 
+      "value_node_type": "Yield", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

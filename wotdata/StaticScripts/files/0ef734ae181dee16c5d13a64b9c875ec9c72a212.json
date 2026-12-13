@@ -1,0 +1,390 @@
+{
+  "analyzed_source_sha1": "9ab6da752f2775bb4fb1521a262d6c059e2f2e31", 
+  "attribute_accesses": [
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 8, 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "attribute": "vehicles", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "arena.vehicles", 
+      "line_number": 12, 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "attribute": "vehicles", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "arena.vehicles", 
+      "line_number": 13, 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 18, 
+      "scope": "getAvatarSessionID"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getAvatarDatabaseID", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getAvatarDatabaseID", 
+      "target_name": "getattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getAvatarDatabaseID", 
+      "target_name": "getattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getAvatarSessionID", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getAvatarSessionID", 
+      "target_name": "getattr"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "getAvatarDatabaseID", 
+      "test": "Compare(left=Name(id='arena', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "getAvatarDatabaseID", 
+      "test": "BoolOp(op=And(), values=[Compare(left=Name(id='vehID', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Compare(left=Name(id='vehID', ctx=Load()), ops=[In()], comparators=[Attribute(value=Name(id='arena', ctx=Load()), attr='vehicles', ctx=Load())])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "getAvatarDatabaseID", 
+      "value_expression": "Name(id='dbID', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "getAvatarSessionID", 
+      "value_expression": "Name(id='avatarSessionID', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "BigWorld", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "getattr", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "player", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "None", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "arena", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "getattr", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "player", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "None", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "vehID", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "None", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "vehID", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "arena", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "arena", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "vehID", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "dbID", 
+      "scope": "getAvatarDatabaseID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "BigWorld", 
+      "scope": "getAvatarSessionID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "getattr", 
+      "scope": "getAvatarSessionID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "player", 
+      "scope": "getAvatarSessionID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "avatarSessionID", 
+      "scope": "getAvatarSessionID"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleTelemetry"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "shared_utils.avatar_helpers"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9ab6da752f2775bb4fb1521a262d6c059e2f2e31", 
+  "size_bytes": 663, 
+  "source_path": "scripts/client/avatar_helpers/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAvatarDatabaseID|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "getAvatarDatabaseID", 
+      "qualified_name": "getAvatarDatabaseID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAvatarDatabaseID.dbID|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "dbID", 
+      "qualified_name": "getAvatarDatabaseID.dbID", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAvatarDatabaseID.player|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "player", 
+      "qualified_name": "getAvatarDatabaseID.player", 
+      "value_expression": "Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='player', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAvatarDatabaseID.arena|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "arena", 
+      "qualified_name": "getAvatarDatabaseID.arena", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='player', ctx=Load()), Str(s='arena'), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAvatarDatabaseID.vehID|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "vehID", 
+      "qualified_name": "getAvatarDatabaseID.vehID", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='player', ctx=Load()), Str(s='playerVehicleID'), Name(id='None', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAvatarDatabaseID.dbID|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "dbID", 
+      "qualified_name": "getAvatarDatabaseID.dbID", 
+      "value_expression": "Subscript(value=Subscript(value=Attribute(value=Name(id='arena', ctx=Load()), attr='vehicles', ctx=Load()), slice=Index(value=Name(id='vehID', ctx=Load())), ctx=Load()), slice=Index(value=Str(s='accountDBID')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAvatarSessionID|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getAvatarSessionID", 
+      "qualified_name": "getAvatarSessionID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAvatarSessionID.player|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "player", 
+      "qualified_name": "getAvatarSessionID.player", 
+      "value_expression": "Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='player', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getAvatarSessionID.avatarSessionID|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "avatarSessionID", 
+      "qualified_name": "getAvatarSessionID.avatarSessionID", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='player', ctx=Load()), Str(s='sessionID'), Str(s='')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

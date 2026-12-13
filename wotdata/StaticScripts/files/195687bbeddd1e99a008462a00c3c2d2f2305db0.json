@@ -1,0 +1,566 @@
+{
+  "analyzed_source_sha1": "3df508fc04fb4d4c5cd85d2738837fb1443b9467", 
+  "attribute_accesses": [
+    {
+      "attribute": "startswith", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "name.startswith", 
+      "line_number": 6, 
+      "scope": "_iterEventNames"
+    }, 
+    {
+      "attribute": "_iterEventNames", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._iterEventNames", 
+      "line_number": 12, 
+      "scope": "EventsDebugger.__init__"
+    }, 
+    {
+      "attribute": "_getDebugPrefix", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getDebugPrefix", 
+      "line_number": 21, 
+      "scope": "EventsDebugger._buildDebugString"
+    }, 
+    {
+      "attribute": "_shouldHandle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._shouldHandle", 
+      "line_number": 24, 
+      "scope": "EventsDebugger._iterEventNames"
+    }, 
+    {
+      "attribute": "_buildDebugString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._buildDebugString", 
+      "line_number": 30, 
+      "scope": "EventsDebugger.__getattr__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_iterEventNames", 
+      "target_name": "dir"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_iterEventNames", 
+      "target_name": "name.startswith"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsDebugger.__init__", 
+      "target_name": "self._iterEventNames"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsDebugger.__init__", 
+      "target_name": "getattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsDebugger.__init__", 
+      "target_name": "getattr"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsDebugger._buildDebugString", 
+      "target_name": "self._getDebugPrefix"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsDebugger._iterEventNames", 
+      "target_name": "_iterEventNames"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsDebugger._iterEventNames", 
+      "target_name": "self._shouldHandle"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsDebugger.__getattr__", 
+      "target_name": "LOG_DEBUG_DEV"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EventsDebugger.__getattr__", 
+      "target_name": "self._buildDebugString"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 6, 
+      "scope": "_iterEventNames", 
+      "value_expression": "GeneratorExp(elt=Name(id='name', ctx=Load()), generators=[comprehension(target=Name(id='name', ctx=Store()), iter=Call(func=Name(id='dir', ctx=Load()), args=[Name(id='events', ctx=Load())], keywords=[], starargs=None, kwargs=None), ifs=[Call(func=Attribute(value=Name(id='name', ctx=Load()), attr='startswith', ctx=Load()), args=[Str(s='on')], keywords=[], starargs=None, kwargs=None)])])"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_iterEventNames', ctx=Load()), args=[Name(id='events', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 12, 
+      "scope": "EventsDebugger.__init__", 
+      "target": "Name(id='eventName', ctx=Store())"
+    }, 
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 15, 
+      "operator": "Add", 
+      "scope": "EventsDebugger.__init__", 
+      "target": "event", 
+      "value_expression": "Name(id='processor', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "EventsDebugger._getDebugPrefix", 
+      "value_expression": "Str(s='[EVENT]')"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "EventsDebugger._buildDebugString", 
+      "value_expression": "BinOp(left=Str(s='%s %s'), op=Mod(), right=Tuple(elts=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_getDebugPrefix', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Name(id='item', ctx=Load())], ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "EventsDebugger._iterEventNames", 
+      "value_expression": "GeneratorExp(elt=Name(id='eventName', ctx=Load()), generators=[comprehension(target=Name(id='eventName', ctx=Store()), iter=Call(func=Name(id='_iterEventNames', ctx=Load()), args=[Name(id='events', ctx=Load())], keywords=[], starargs=None, kwargs=None), ifs=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_shouldHandle', ctx=Load()), args=[Name(id='eventName', ctx=Load())], keywords=[], starargs=None, kwargs=None)])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "EventsDebugger._shouldHandle", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "EventsDebugger.__getattr__", 
+      "value_expression": "Lambda(args=arguments(args=[], vararg='args', kwarg='kwargs', defaults=[]), body=Call(func=Name(id='LOG_DEBUG_DEV', ctx=Load()), args=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_buildDebugString', ctx=Load()), args=[Name(id='item', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load())))"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "events_debugger", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "name", 
+      "scope": "_iterEventNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "dir", 
+      "scope": "_iterEventNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "events", 
+      "scope": "_iterEventNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "name", 
+      "scope": "_iterEventNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "EventsDebugger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "events", 
+      "scope": "EventsDebugger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "getattr", 
+      "scope": "EventsDebugger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "events", 
+      "scope": "EventsDebugger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "eventName", 
+      "scope": "EventsDebugger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "getattr", 
+      "scope": "EventsDebugger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "EventsDebugger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "eventName", 
+      "scope": "EventsDebugger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "processor", 
+      "scope": "EventsDebugger.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "EventsDebugger._buildDebugString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "item", 
+      "scope": "EventsDebugger._buildDebugString"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "eventName", 
+      "scope": "EventsDebugger._iterEventNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "_iterEventNames", 
+      "scope": "EventsDebugger._iterEventNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "events", 
+      "scope": "EventsDebugger._iterEventNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "EventsDebugger._iterEventNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "eventName", 
+      "scope": "EventsDebugger._iterEventNames"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "True", 
+      "scope": "EventsDebugger._shouldHandle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "LOG_DEBUG_DEV", 
+      "scope": "EventsDebugger.__getattr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "EventsDebugger.__getattr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "item", 
+      "scope": "EventsDebugger.__getattr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "args", 
+      "scope": "EventsDebugger.__getattr__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "kwargs", 
+      "scope": "EventsDebugger.__getattr__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events_debugger", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_DEBUG_DEV"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "events_debugger", 
+      "target_name": "debug_utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "events_debugger.EventsDebugger", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3df508fc04fb4d4c5cd85d2738837fb1443b9467", 
+  "size_bytes": 994, 
+  "source_path": "scripts/common/events_debugger.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "events"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_iterEventNames|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "_iterEventNames", 
+      "qualified_name": "_iterEventNames", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsDebugger|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "EventsDebugger", 
+      "qualified_name": "EventsDebugger", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "events"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsDebugger.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "__init__", 
+      "qualified_name": "EventsDebugger.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsDebugger.__init__.event|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "event", 
+      "qualified_name": "EventsDebugger.__init__.event", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='events', ctx=Load()), Name(id='eventName', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsDebugger.__init__.processor|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "processor", 
+      "qualified_name": "EventsDebugger.__init__.processor", 
+      "value_expression": "Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='self', ctx=Load()), Name(id='eventName', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsDebugger._getDebugPrefix|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "_getDebugPrefix", 
+      "qualified_name": "EventsDebugger._getDebugPrefix", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "item"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsDebugger._buildDebugString|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "_buildDebugString", 
+      "qualified_name": "EventsDebugger._buildDebugString", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "events"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsDebugger._iterEventNames|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "_iterEventNames", 
+      "qualified_name": "EventsDebugger._iterEventNames", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "eventName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsDebugger._shouldHandle|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "_shouldHandle", 
+      "qualified_name": "EventsDebugger._shouldHandle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "item"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EventsDebugger.__getattr__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "__getattr__", 
+      "qualified_name": "EventsDebugger.__getattr__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

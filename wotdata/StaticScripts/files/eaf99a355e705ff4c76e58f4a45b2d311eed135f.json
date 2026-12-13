@@ -1,0 +1,446 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "63e7c665647b32e115b61f915451bc951b623d61", 
+  "attribute_accesses": [
+    {
+      "attribute": "COMMANDER_VEHICLE_NOT_SELECTED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "UNIT_RESTRICTION.COMMANDER_VEHICLE_NOT_SELECTED", 
+      "line_number": 6, 
+      "scope": "squad_action_button_state_vo"
+    }, 
+    {
+      "attribute": "UNIT_NOT_FULL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "UNIT_RESTRICTION.UNIT_NOT_FULL", 
+      "line_number": 6, 
+      "scope": "squad_action_button_state_vo"
+    }, 
+    {
+      "attribute": "NOT_READY_IN_SLOTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "UNIT_RESTRICTION.NOT_READY_IN_SLOTS", 
+      "line_number": 6, 
+      "scope": "squad_action_button_state_vo"
+    }, 
+    {
+      "attribute": "isReady", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._playerInfo.isReady", 
+      "line_number": 14, 
+      "scope": "SquadActionButtonStateVO._getLabel"
+    }, 
+    {
+      "attribute": "_playerInfo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._playerInfo", 
+      "line_number": 14, 
+      "scope": "SquadActionButtonStateVO._getLabel"
+    }, 
+    {
+      "attribute": "WINDOW_UNIT_NOTREADY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CYBERSPORT.WINDOW_UNIT_NOTREADY", 
+      "line_number": 15, 
+      "scope": "SquadActionButtonStateVO._getLabel"
+    }, 
+    {
+      "attribute": "WINDOW_UNIT_READY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CYBERSPORT.WINDOW_UNIT_READY", 
+      "line_number": 17, 
+      "scope": "SquadActionButtonStateVO._getLabel"
+    }, 
+    {
+      "attribute": "WINDOW_UNIT_MESSAGE_SQUADINBATTLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CYBERSPORT.WINDOW_UNIT_MESSAGE_SQUADINBATTLE", 
+      "line_number": 21, 
+      "scope": "SquadActionButtonStateVO._getArenaStateStr"
+    }, 
+    {
+      "attribute": "WINDOW_UNIT_MESSAGE_GETNOTREADY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CYBERSPORT.WINDOW_UNIT_MESSAGE_GETNOTREADY", 
+      "line_number": 24, 
+      "scope": "SquadActionButtonStateVO._getReadyValidInSlotStateStr"
+    }, 
+    {
+      "attribute": "SQUADWINDOW_WAITINGFORBATTLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CYBERSPORT.SQUADWINDOW_WAITINGFORBATTLE", 
+      "line_number": 27, 
+      "scope": "SquadActionButtonStateVO._getIdleStateStr"
+    }
+  ], 
+  "bytecode_size_bytes": 2216, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "SquadActionButtonStateVO._isEnabled", 
+      "value_expression": "BoolOp(op=Or(), values=[Name(id='isValid', ctx=Load()), Compare(left=Name(id='restriction', ctx=Load()), ops=[In()], comparators=[Name(id='_VALID_RESTRICTIONS', ctx=Load())])])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 14, 
+      "scope": "SquadActionButtonStateVO._getLabel", 
+      "test": "Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_playerInfo', ctx=Load()), attr='isReady', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "SquadActionButtonStateVO._getLabel", 
+      "value_expression": "Name(id='label', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "SquadActionButtonStateVO._getArenaStateStr", 
+      "value_expression": "Tuple(elts=[Attribute(value=Name(id='CYBERSPORT', ctx=Load()), attr='WINDOW_UNIT_MESSAGE_SQUADINBATTLE', ctx=Load()), Dict(keys=[], values=[])], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "SquadActionButtonStateVO._getReadyValidInSlotStateStr", 
+      "value_expression": "Tuple(elts=[Attribute(value=Name(id='CYBERSPORT', ctx=Load()), attr='WINDOW_UNIT_MESSAGE_GETNOTREADY', ctx=Load()), Dict(keys=[], values=[])], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "SquadActionButtonStateVO._getIdleStateStr", 
+      "value_expression": "Tuple(elts=[Attribute(value=Name(id='CYBERSPORT', ctx=Load()), attr='SQUADWINDOW_WAITINGFORBATTLE', ctx=Load()), Dict(keys=[], values=[])], ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_3t2gze', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\eaf99a355e70_squad_action_button_state_vo.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1184, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2216, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:39:27 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:39:27 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "squad_action_button_state_vo", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "UNIT_RESTRICTION", 
+      "scope": "squad_action_button_state_vo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "UNIT_RESTRICTION", 
+      "scope": "squad_action_button_state_vo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "UNIT_RESTRICTION", 
+      "scope": "squad_action_button_state_vo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "isValid", 
+      "scope": "SquadActionButtonStateVO._isEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "restriction", 
+      "scope": "SquadActionButtonStateVO._isEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "_VALID_RESTRICTIONS", 
+      "scope": "SquadActionButtonStateVO._isEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "SquadActionButtonStateVO._getLabel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "CYBERSPORT", 
+      "scope": "SquadActionButtonStateVO._getLabel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "CYBERSPORT", 
+      "scope": "SquadActionButtonStateVO._getLabel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "label", 
+      "scope": "SquadActionButtonStateVO._getLabel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "CYBERSPORT", 
+      "scope": "SquadActionButtonStateVO._getArenaStateStr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "CYBERSPORT", 
+      "scope": "SquadActionButtonStateVO._getReadyValidInSlotStateStr"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "CYBERSPORT", 
+      "scope": "SquadActionButtonStateVO._getIdleStateStr"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "squad_action_button_state_vo", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ActionButtonStateVO"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "squad_action_button_state_vo", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.rally.action_button_state_vo"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CYBERSPORT"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "squad_action_button_state_vo", 
+      "target_name": "gui.Scaleform.locale.CYBERSPORT"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UNIT_RESTRICTION"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "squad_action_button_state_vo", 
+      "target_name": "gui.prb_control.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "squad_action_button_state_vo.SquadActionButtonStateVO", 
+      "target_name": "ActionButtonStateVO"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "29290fb808cc83b68afbaa52c30bec0a497dc175", 
+  "size_bytes": 1184, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/prb_windows/squad_action_button_state_vo.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_VALID_RESTRICTIONS|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "_VALID_RESTRICTIONS", 
+      "qualified_name": "_VALID_RESTRICTIONS", 
+      "value_expression": "Tuple(elts=[Attribute(value=Name(id='UNIT_RESTRICTION', ctx=Load()), attr='COMMANDER_VEHICLE_NOT_SELECTED', ctx=Load()), Attribute(value=Name(id='UNIT_RESTRICTION', ctx=Load()), attr='UNIT_NOT_FULL', ctx=Load()), Attribute(value=Name(id='UNIT_RESTRICTION', ctx=Load()), attr='NOT_READY_IN_SLOTS', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ActionButtonStateVO', ctx=Load())"
+      ], 
+      "bases": [
+        "ActionButtonStateVO"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadActionButtonStateVO|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "SquadActionButtonStateVO", 
+      "qualified_name": "SquadActionButtonStateVO", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isValid", 
+        "restriction"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadActionButtonStateVO._isEnabled|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_isEnabled", 
+      "qualified_name": "SquadActionButtonStateVO._isEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadActionButtonStateVO._getLabel|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "_getLabel", 
+      "qualified_name": "SquadActionButtonStateVO._getLabel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadActionButtonStateVO._getLabel.label|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "label", 
+      "qualified_name": "SquadActionButtonStateVO._getLabel.label", 
+      "value_expression": "Attribute(value=Name(id='CYBERSPORT', ctx=Load()), attr='WINDOW_UNIT_NOTREADY', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadActionButtonStateVO._getLabel.label|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "label", 
+      "qualified_name": "SquadActionButtonStateVO._getLabel.label", 
+      "value_expression": "Attribute(value=Name(id='CYBERSPORT', ctx=Load()), attr='WINDOW_UNIT_READY', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadActionButtonStateVO._getArenaStateStr|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "_getArenaStateStr", 
+      "qualified_name": "SquadActionButtonStateVO._getArenaStateStr", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadActionButtonStateVO._getReadyValidInSlotStateStr|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "_getReadyValidInSlotStateStr", 
+      "qualified_name": "SquadActionButtonStateVO._getReadyValidInSlotStateStr", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SquadActionButtonStateVO._getIdleStateStr|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "_getIdleStateStr", 
+      "qualified_name": "SquadActionButtonStateVO._getIdleStateStr", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

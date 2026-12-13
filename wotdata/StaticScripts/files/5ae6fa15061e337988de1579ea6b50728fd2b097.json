@@ -1,0 +1,975 @@
+{
+  "analyzed_source_sha1": "6b1ad73cd21c9f8475a4f309ed1428f1b849aa71", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "S_ISDIR", 
+      "target_name": "S_IFMT"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "S_ISCHR", 
+      "target_name": "S_IFMT"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "S_ISBLK", 
+      "target_name": "S_IFMT"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 42, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "S_ISREG", 
+      "target_name": "S_IFMT"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "S_ISFIFO", 
+      "target_name": "S_IFMT"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 50, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "S_ISLNK", 
+      "target_name": "S_IFMT"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 54, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "S_ISSOCK", 
+      "target_name": "S_IFMT"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "S_IMODE", 
+      "value_expression": "BinOp(left=Name(id='mode', ctx=Load()), op=BitAnd(), right=Num(n=4095))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "S_IFMT", 
+      "value_expression": "BinOp(left=Name(id='mode', ctx=Load()), op=BitAnd(), right=Num(n=61440))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "S_ISDIR", 
+      "value_expression": "Compare(left=Call(func=Name(id='S_IFMT', ctx=Load()), args=[Name(id='mode', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Name(id='S_IFDIR', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "S_ISCHR", 
+      "value_expression": "Compare(left=Call(func=Name(id='S_IFMT', ctx=Load()), args=[Name(id='mode', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Name(id='S_IFCHR', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 38, 
+      "scope": "S_ISBLK", 
+      "value_expression": "Compare(left=Call(func=Name(id='S_IFMT', ctx=Load()), args=[Name(id='mode', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Name(id='S_IFBLK', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 42, 
+      "scope": "S_ISREG", 
+      "value_expression": "Compare(left=Call(func=Name(id='S_IFMT', ctx=Load()), args=[Name(id='mode', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Name(id='S_IFREG', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 46, 
+      "scope": "S_ISFIFO", 
+      "value_expression": "Compare(left=Call(func=Name(id='S_IFMT', ctx=Load()), args=[Name(id='mode', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Name(id='S_IFIFO', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 50, 
+      "scope": "S_ISLNK", 
+      "value_expression": "Compare(left=Call(func=Name(id='S_IFMT', ctx=Load()), args=[Name(id='mode', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Name(id='S_IFLNK', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 54, 
+      "scope": "S_ISSOCK", 
+      "value_expression": "Compare(left=Call(func=Name(id='S_IFMT', ctx=Load()), args=[Name(id='mode', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Name(id='S_IFSOCK', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "stat", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "mode", 
+      "scope": "S_IMODE"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "mode", 
+      "scope": "S_IFMT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "S_IFMT", 
+      "scope": "S_ISDIR"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "mode", 
+      "scope": "S_ISDIR"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "S_IFDIR", 
+      "scope": "S_ISDIR"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "S_IFMT", 
+      "scope": "S_ISCHR"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "mode", 
+      "scope": "S_ISCHR"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "S_IFCHR", 
+      "scope": "S_ISCHR"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "S_IFMT", 
+      "scope": "S_ISBLK"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "mode", 
+      "scope": "S_ISBLK"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "S_IFBLK", 
+      "scope": "S_ISBLK"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "S_IFMT", 
+      "scope": "S_ISREG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "mode", 
+      "scope": "S_ISREG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "S_IFREG", 
+      "scope": "S_ISREG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "S_IFMT", 
+      "scope": "S_ISFIFO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "mode", 
+      "scope": "S_ISFIFO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "S_IFIFO", 
+      "scope": "S_ISFIFO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "S_IFMT", 
+      "scope": "S_ISLNK"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "mode", 
+      "scope": "S_ISLNK"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 50, 
+      "name": "S_IFLNK", 
+      "scope": "S_ISLNK"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "S_IFMT", 
+      "scope": "S_ISSOCK"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "mode", 
+      "scope": "S_ISSOCK"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 54, 
+      "name": "S_IFSOCK", 
+      "scope": "S_ISSOCK"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 59, 
+      "name": "S_ISGID", 
+      "scope": "stat"
+    }
+  ], 
+  "relationships": [], 
+  "schema_version": 2, 
+  "sha1": "6b1ad73cd21c9f8475a4f309ed1428f1b849aa71", 
+  "size_bytes": 1326, 
+  "source_path": "scripts/common/Lib/stat.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ST_MODE|assignment", 
+      "kind": "assignment", 
+      "line": 2, 
+      "name": "ST_MODE", 
+      "qualified_name": "ST_MODE", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ST_INO|assignment", 
+      "kind": "assignment", 
+      "line": 3, 
+      "name": "ST_INO", 
+      "qualified_name": "ST_INO", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ST_DEV|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "ST_DEV", 
+      "qualified_name": "ST_DEV", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ST_NLINK|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "ST_NLINK", 
+      "qualified_name": "ST_NLINK", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ST_UID|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "ST_UID", 
+      "qualified_name": "ST_UID", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ST_GID|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "ST_GID", 
+      "qualified_name": "ST_GID", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ST_SIZE|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "ST_SIZE", 
+      "qualified_name": "ST_SIZE", 
+      "value_expression": "Num(n=6)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ST_ATIME|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "ST_ATIME", 
+      "qualified_name": "ST_ATIME", 
+      "value_expression": "Num(n=7)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ST_MTIME|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "ST_MTIME", 
+      "qualified_name": "ST_MTIME", 
+      "value_expression": "Num(n=8)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ST_CTIME|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "ST_CTIME", 
+      "qualified_name": "ST_CTIME", 
+      "value_expression": "Num(n=9)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IMODE|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "S_IMODE", 
+      "qualified_name": "S_IMODE", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IFMT|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "S_IFMT", 
+      "qualified_name": "S_IFMT", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IFDIR|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "S_IFDIR", 
+      "qualified_name": "S_IFDIR", 
+      "value_expression": "Num(n=16384)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IFCHR|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "S_IFCHR", 
+      "qualified_name": "S_IFCHR", 
+      "value_expression": "Num(n=8192)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IFBLK|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "S_IFBLK", 
+      "qualified_name": "S_IFBLK", 
+      "value_expression": "Num(n=24576)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IFREG|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "S_IFREG", 
+      "qualified_name": "S_IFREG", 
+      "value_expression": "Num(n=32768)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IFIFO|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "S_IFIFO", 
+      "qualified_name": "S_IFIFO", 
+      "value_expression": "Num(n=4096)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IFLNK|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "S_IFLNK", 
+      "qualified_name": "S_IFLNK", 
+      "value_expression": "Num(n=40960)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IFSOCK|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "S_IFSOCK", 
+      "qualified_name": "S_IFSOCK", 
+      "value_expression": "Num(n=49152)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ISDIR|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "S_ISDIR", 
+      "qualified_name": "S_ISDIR", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ISCHR|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "S_ISCHR", 
+      "qualified_name": "S_ISCHR", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ISBLK|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 37, 
+      "name": "S_ISBLK", 
+      "qualified_name": "S_ISBLK", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ISREG|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 41, 
+      "name": "S_ISREG", 
+      "qualified_name": "S_ISREG", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ISFIFO|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 45, 
+      "name": "S_ISFIFO", 
+      "qualified_name": "S_ISFIFO", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ISLNK|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 49, 
+      "name": "S_ISLNK", 
+      "qualified_name": "S_ISLNK", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "mode"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ISSOCK|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 53, 
+      "name": "S_ISSOCK", 
+      "qualified_name": "S_ISSOCK", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ISUID|assignment", 
+      "kind": "assignment", 
+      "line": 57, 
+      "name": "S_ISUID", 
+      "qualified_name": "S_ISUID", 
+      "value_expression": "Num(n=2048)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ISGID|assignment", 
+      "kind": "assignment", 
+      "line": 58, 
+      "name": "S_ISGID", 
+      "qualified_name": "S_ISGID", 
+      "value_expression": "Num(n=1024)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ENFMT|assignment", 
+      "kind": "assignment", 
+      "line": 59, 
+      "name": "S_ENFMT", 
+      "qualified_name": "S_ENFMT", 
+      "value_expression": "Name(id='S_ISGID', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_ISVTX|assignment", 
+      "kind": "assignment", 
+      "line": 60, 
+      "name": "S_ISVTX", 
+      "qualified_name": "S_ISVTX", 
+      "value_expression": "Num(n=512)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IREAD|assignment", 
+      "kind": "assignment", 
+      "line": 61, 
+      "name": "S_IREAD", 
+      "qualified_name": "S_IREAD", 
+      "value_expression": "Num(n=256)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IWRITE|assignment", 
+      "kind": "assignment", 
+      "line": 62, 
+      "name": "S_IWRITE", 
+      "qualified_name": "S_IWRITE", 
+      "value_expression": "Num(n=128)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IEXEC|assignment", 
+      "kind": "assignment", 
+      "line": 63, 
+      "name": "S_IEXEC", 
+      "qualified_name": "S_IEXEC", 
+      "value_expression": "Num(n=64)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IRWXU|assignment", 
+      "kind": "assignment", 
+      "line": 64, 
+      "name": "S_IRWXU", 
+      "qualified_name": "S_IRWXU", 
+      "value_expression": "Num(n=448)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IRUSR|assignment", 
+      "kind": "assignment", 
+      "line": 65, 
+      "name": "S_IRUSR", 
+      "qualified_name": "S_IRUSR", 
+      "value_expression": "Num(n=256)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IWUSR|assignment", 
+      "kind": "assignment", 
+      "line": 66, 
+      "name": "S_IWUSR", 
+      "qualified_name": "S_IWUSR", 
+      "value_expression": "Num(n=128)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IXUSR|assignment", 
+      "kind": "assignment", 
+      "line": 67, 
+      "name": "S_IXUSR", 
+      "qualified_name": "S_IXUSR", 
+      "value_expression": "Num(n=64)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IRWXG|assignment", 
+      "kind": "assignment", 
+      "line": 68, 
+      "name": "S_IRWXG", 
+      "qualified_name": "S_IRWXG", 
+      "value_expression": "Num(n=56)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IRGRP|assignment", 
+      "kind": "assignment", 
+      "line": 69, 
+      "name": "S_IRGRP", 
+      "qualified_name": "S_IRGRP", 
+      "value_expression": "Num(n=32)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IWGRP|assignment", 
+      "kind": "assignment", 
+      "line": 70, 
+      "name": "S_IWGRP", 
+      "qualified_name": "S_IWGRP", 
+      "value_expression": "Num(n=16)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IXGRP|assignment", 
+      "kind": "assignment", 
+      "line": 71, 
+      "name": "S_IXGRP", 
+      "qualified_name": "S_IXGRP", 
+      "value_expression": "Num(n=8)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IRWXO|assignment", 
+      "kind": "assignment", 
+      "line": 72, 
+      "name": "S_IRWXO", 
+      "qualified_name": "S_IRWXO", 
+      "value_expression": "Num(n=7)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IROTH|assignment", 
+      "kind": "assignment", 
+      "line": 73, 
+      "name": "S_IROTH", 
+      "qualified_name": "S_IROTH", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IWOTH|assignment", 
+      "kind": "assignment", 
+      "line": 74, 
+      "name": "S_IWOTH", 
+      "qualified_name": "S_IWOTH", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "S_IXOTH|assignment", 
+      "kind": "assignment", 
+      "line": 75, 
+      "name": "S_IXOTH", 
+      "qualified_name": "S_IXOTH", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UF_NODUMP|assignment", 
+      "kind": "assignment", 
+      "line": 76, 
+      "name": "UF_NODUMP", 
+      "qualified_name": "UF_NODUMP", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UF_IMMUTABLE|assignment", 
+      "kind": "assignment", 
+      "line": 77, 
+      "name": "UF_IMMUTABLE", 
+      "qualified_name": "UF_IMMUTABLE", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UF_APPEND|assignment", 
+      "kind": "assignment", 
+      "line": 78, 
+      "name": "UF_APPEND", 
+      "qualified_name": "UF_APPEND", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UF_OPAQUE|assignment", 
+      "kind": "assignment", 
+      "line": 79, 
+      "name": "UF_OPAQUE", 
+      "qualified_name": "UF_OPAQUE", 
+      "value_expression": "Num(n=8)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UF_NOUNLINK|assignment", 
+      "kind": "assignment", 
+      "line": 80, 
+      "name": "UF_NOUNLINK", 
+      "qualified_name": "UF_NOUNLINK", 
+      "value_expression": "Num(n=16)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UF_COMPRESSED|assignment", 
+      "kind": "assignment", 
+      "line": 81, 
+      "name": "UF_COMPRESSED", 
+      "qualified_name": "UF_COMPRESSED", 
+      "value_expression": "Num(n=32)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "UF_HIDDEN|assignment", 
+      "kind": "assignment", 
+      "line": 82, 
+      "name": "UF_HIDDEN", 
+      "qualified_name": "UF_HIDDEN", 
+      "value_expression": "Num(n=32768)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SF_ARCHIVED|assignment", 
+      "kind": "assignment", 
+      "line": 83, 
+      "name": "SF_ARCHIVED", 
+      "qualified_name": "SF_ARCHIVED", 
+      "value_expression": "Num(n=65536)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SF_IMMUTABLE|assignment", 
+      "kind": "assignment", 
+      "line": 84, 
+      "name": "SF_IMMUTABLE", 
+      "qualified_name": "SF_IMMUTABLE", 
+      "value_expression": "Num(n=131072)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SF_APPEND|assignment", 
+      "kind": "assignment", 
+      "line": 85, 
+      "name": "SF_APPEND", 
+      "qualified_name": "SF_APPEND", 
+      "value_expression": "Num(n=262144)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SF_NOUNLINK|assignment", 
+      "kind": "assignment", 
+      "line": 86, 
+      "name": "SF_NOUNLINK", 
+      "qualified_name": "SF_NOUNLINK", 
+      "value_expression": "Num(n=1048576)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SF_SNAPSHOT|assignment", 
+      "kind": "assignment", 
+      "line": 87, 
+      "name": "SF_SNAPSHOT", 
+      "qualified_name": "SF_SNAPSHOT", 
+      "value_expression": "Num(n=2097152)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

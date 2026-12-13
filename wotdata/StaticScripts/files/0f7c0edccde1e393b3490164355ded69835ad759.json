@@ -1,0 +1,497 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "0f8449e58dc5cee8cdd392e806ea9a12a2930959", 
+  "attribute_accesses": [
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "defaults.update", 
+      "line_number": 10, 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "attribute": "__new__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__new__", 
+      "line_number": 11, 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "attribute": "_asdict", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._asdict", 
+      "line_number": 14, 
+      "scope": "GrinchProgressionConfig.asDict"
+    }, 
+    {
+      "attribute": "_fields", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._fields", 
+      "line_number": 17, 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "data.items", 
+      "line_number": 18, 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "attribute": "_replace", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._replace", 
+      "line_number": 19, 
+      "scope": "GrinchProgressionConfig.replace"
+    }
+  ], 
+  "bytecode_size_bytes": 1894, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "progressionTokenID", 
+        "seasons"
+      ], 
+      "line_number": 9, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchProgressionConfig.__new__", 
+      "target_name": "dict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchProgressionConfig.__new__", 
+      "target_name": "defaults.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchProgressionConfig.__new__", 
+      "target_name": "super().__new__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchProgressionConfig.__new__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchProgressionConfig.asDict", 
+      "target_name": "self._asdict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchProgressionConfig.replace", 
+      "target_name": "dict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchProgressionConfig.replace", 
+      "target_name": "data.items"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchProgressionConfig.replace", 
+      "target_name": "self._replace"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchProgressionConfig.defaults", 
+      "target_name": "cls"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "GrinchProgressionConfig.__new__", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='GrinchProgressionConfig', ctx=Load()), Name(id='cls', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='__new__', ctx=Load()), args=[Name(id='cls', ctx=Load())], keywords=[], starargs=None, kwargs=Name(id='defaults', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "GrinchProgressionConfig.asDict", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_asdict', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "GrinchProgressionConfig.replace", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_replace', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=Name(id='dataToUpdate', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "GrinchProgressionConfig.defaults", 
+      "value_expression": "Call(func=Name(id='cls', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_fkqtam', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\0f7c0edccde1_server_settings.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 835, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1894, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 21:23:14 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 21:23:14 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "server_settings", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "dict", 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "str", 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "defaults", 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "kwargs", 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "GrinchProgressionConfig", 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "cls", 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "cls", 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "defaults", 
+      "scope": "GrinchProgressionConfig.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "GrinchProgressionConfig.asDict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "dict", 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "k", 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "v", 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "data", 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "k", 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "allowedFields", 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "dataToUpdate", 
+      "scope": "GrinchProgressionConfig.replace"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "cls", 
+      "scope": "GrinchProgressionConfig.defaults"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "server_settings", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "server_settings", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "server_settings.GrinchProgressionConfig", 
+      "target_name": "namedtuple()"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d435dcb3b3d557b19db0008759e2d947a33c0baa", 
+  "size_bytes": 835, 
+  "source_path": "scripts/client/grinch_progression/helpers/server_settings.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='GrinchProgressionConfig'), Tuple(elts=[Str(s='progressionTokenID'), Str(s='seasons')], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "bases": [
+        "namedtuple()"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchProgressionConfig|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "GrinchProgressionConfig", 
+      "qualified_name": "GrinchProgressionConfig", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchProgressionConfig.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "__slots__", 
+      "qualified_name": "GrinchProgressionConfig.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchProgressionConfig.__new__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 8, 
+      "name": "__new__", 
+      "qualified_name": "GrinchProgressionConfig.__new__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchProgressionConfig.__new__.defaults|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "defaults", 
+      "qualified_name": "GrinchProgressionConfig.__new__.defaults", 
+      "value_expression": "Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='progressionTokenID', value=Name(id='str', ctx=Load())), keyword(arg='seasons', value=Dict(keys=[], values=[]))], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchProgressionConfig.asDict|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "asDict", 
+      "qualified_name": "GrinchProgressionConfig.asDict", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchProgressionConfig.replace|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "replace", 
+      "qualified_name": "GrinchProgressionConfig.replace", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchProgressionConfig.replace.allowedFields|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "allowedFields", 
+      "qualified_name": "GrinchProgressionConfig.replace.allowedFields", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_fields', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchProgressionConfig.replace.dataToUpdate|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "dataToUpdate", 
+      "qualified_name": "GrinchProgressionConfig.replace.dataToUpdate", 
+      "value_expression": "Call(func=Name(id='dict', ctx=Load()), args=[GeneratorExp(elt=Tuple(elts=[Name(id='k', ctx=Load()), Name(id='v', ctx=Load())], ctx=Load()), generators=[comprehension(target=Tuple(elts=[Name(id='k', ctx=Store()), Name(id='v', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='data', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ifs=[Compare(left=Name(id='k', ctx=Load()), ops=[In()], comparators=[Name(id='allowedFields', ctx=Load())])])])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchProgressionConfig.defaults|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "defaults", 
+      "qualified_name": "GrinchProgressionConfig.defaults", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

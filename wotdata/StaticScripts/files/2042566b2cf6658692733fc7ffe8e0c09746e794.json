@@ -1,0 +1,206 @@
+{
+  "analyzed_source_sha1": "849d2f4826febb1083ac4c32b4dd7b4dbadfd73d", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "isLifeCycleComponent", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "createComponentLifeCycleEvents", 
+      "target_name": "ComponentLifeCycleEvents"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "isLifeCycleComponent", 
+      "value_expression": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='component', ctx=Load()), Name(id='ILifeCycleComponent', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "createComponentLifeCycleEvents", 
+      "value_expression": "Call(func=Name(id='ComponentLifeCycleEvents', ctx=Load()), args=[Name(id='component', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "isinstance", 
+      "scope": "isLifeCycleComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "component", 
+      "scope": "isLifeCycleComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ILifeCycleComponent", 
+      "scope": "isLifeCycleComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ComponentLifeCycleEvents", 
+      "scope": "createComponentLifeCycleEvents"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "component", 
+      "scope": "createComponentLifeCycleEvents"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "activateEventsContainer"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "events_containers.common.container_wrappers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ComponentLifeCycleEvents"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "events_containers.components.life_cycle.events"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ILifeCycleComponent"
+        }, 
+        {
+          "alias": "", 
+          "name": "IComponentLifeCycleEvents"
+        }, 
+        {
+          "alias": "", 
+          "name": "IComponentLifeCycleListener"
+        }, 
+        {
+          "alias": "", 
+          "name": "IComponentLifeCycleListenerLogic"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "events_containers.components.life_cycle.interfaces"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "849d2f4826febb1083ac4c32b4dd7b4dbadfd73d", 
+  "size_bytes": 928, 
+  "source_path": "scripts/client/events_containers/components/life_cycle/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='ILifeCycleComponent'), Str(s='IComponentLifeCycleEvents'), Str(s='IComponentLifeCycleListener'), Str(s='IComponentLifeCycleListenerLogic'), Str(s='ComponentLifeCycleEvents'), Str(s='isLifeCycleComponent'), Str(s='createComponentLifeCycleEvents')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "component"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isLifeCycleComponent|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "isLifeCycleComponent", 
+      "qualified_name": "isLifeCycleComponent", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "component"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='activateEventsContainer', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createComponentLifeCycleEvents|function", 
+      "kind": "function", 
+      "kwarg": "_", 
+      "line": 13, 
+      "name": "createComponentLifeCycleEvents", 
+      "qualified_name": "createComponentLifeCycleEvents", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

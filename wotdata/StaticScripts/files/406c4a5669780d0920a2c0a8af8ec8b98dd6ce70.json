@@ -1,0 +1,285 @@
+{
+  "analyzed_source_sha1": "d3a5831175b4b3edfaae73a7d283b84502b3996d", 
+  "attribute_accesses": [
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 16, 
+      "scope": "EVENT.all"
+    }, 
+    {
+      "attribute": "ALL_ENUM", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.ALL_ENUM", 
+      "line_number": 17, 
+      "scope": "EVENT.all"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "format", 
+      "line_number": 18, 
+      "scope": "EVENT.all"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EVENT.all", 
+      "target_name": "format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EVENT.all", 
+      "target_name": "LOG_WARNING"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "EVENT.all", 
+      "target_name": "format"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 17, 
+      "scope": "EVENT.all", 
+      "test": "Compare(left=Name(id='outcome', ctx=Load()), ops=[NotIn()], comparators=[Attribute(value=Name(id='cls', ctx=Load()), attr='ALL_ENUM', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "EVENT.all", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "EVENT.all", 
+      "value_expression": "Name(id='outcome', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "EVENT", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "PUNISHMENTWINDOW_REASON_EVENT_DESERTER", 
+      "scope": "EVENT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "PUNISHMENTWINDOW_REASON_EVENT_AFK", 
+      "scope": "EVENT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "BATTLEHINTS_TESTMESSAGE", 
+      "scope": "EVENT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "BATTLEHINTS_TESTMESSAGEWITHPARAMS", 
+      "scope": "EVENT"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "key0", 
+      "scope": "EVENT.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "outcome", 
+      "scope": "EVENT.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "cls", 
+      "scope": "EVENT.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "LOG_WARNING", 
+      "scope": "EVENT.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "outcome", 
+      "scope": "EVENT.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "None", 
+      "scope": "EVENT.all"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "outcome", 
+      "scope": "EVENT.all"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_WARNING"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "EVENT", 
+      "target_name": "debug_utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "EVENT.EVENT", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d3a5831175b4b3edfaae73a7d283b84502b3996d", 
+  "size_bytes": 897, 
+  "source_path": "scripts/client/gui/Scaleform/locale/EVENT.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EVENT|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "EVENT", 
+      "qualified_name": "EVENT", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EVENT.PUNISHMENTWINDOW_REASON_EVENT_DESERTER|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "PUNISHMENTWINDOW_REASON_EVENT_DESERTER", 
+      "qualified_name": "EVENT.PUNISHMENTWINDOW_REASON_EVENT_DESERTER", 
+      "value_expression": "Str(s='#event:punishmentWindow/reason/event_deserter')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EVENT.PUNISHMENTWINDOW_REASON_EVENT_AFK|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "PUNISHMENTWINDOW_REASON_EVENT_AFK", 
+      "qualified_name": "EVENT.PUNISHMENTWINDOW_REASON_EVENT_AFK", 
+      "value_expression": "Str(s='#event:punishmentWindow/reason/event_afk')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EVENT.BATTLEHINTS_TESTMESSAGE|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "BATTLEHINTS_TESTMESSAGE", 
+      "qualified_name": "EVENT.BATTLEHINTS_TESTMESSAGE", 
+      "value_expression": "Str(s='#event:battleHints/testMessage')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EVENT.BATTLEHINTS_TESTMESSAGEWITHPARAMS|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "BATTLEHINTS_TESTMESSAGEWITHPARAMS", 
+      "qualified_name": "EVENT.BATTLEHINTS_TESTMESSAGEWITHPARAMS", 
+      "value_expression": "Str(s='#event:battleHints/testMessageWithParams')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EVENT.ALL_ENUM|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "ALL_ENUM", 
+      "qualified_name": "EVENT.ALL_ENUM", 
+      "value_expression": "Tuple(elts=[Name(id='PUNISHMENTWINDOW_REASON_EVENT_DESERTER', ctx=Load()), Name(id='PUNISHMENTWINDOW_REASON_EVENT_AFK', ctx=Load()), Name(id='BATTLEHINTS_TESTMESSAGE', ctx=Load()), Name(id='BATTLEHINTS_TESTMESSAGEWITHPARAMS', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "key0"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EVENT.all|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "all", 
+      "qualified_name": "EVENT.all", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EVENT.all.outcome|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "outcome", 
+      "qualified_name": "EVENT.all.outcome", 
+      "value_expression": "Call(func=Attribute(value=Str(s='#event:{}'), attr='format', ctx=Load()), args=[Name(id='key0', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

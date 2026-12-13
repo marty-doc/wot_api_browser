@@ -1,0 +1,327 @@
+{
+  "analyzed_source_sha1": "793ce80a4731d9715c392322c2e71a09d5377b88", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 18, 
+      "scope": "DialogPresets.__init__"
+    }, 
+    {
+      "attribute": "_initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._initialize", 
+      "line_number": 21, 
+      "scope": "DialogPresets._initialize"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "properties", 
+        "commands"
+      ], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogPresets.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogPresets.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogPresets._initialize", 
+      "target_name": "super()._initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DialogPresets._initialize", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "dialog_presets", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "super", 
+      "scope": "DialogPresets.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "DialogPresets", 
+      "scope": "DialogPresets.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "DialogPresets.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "properties", 
+      "scope": "DialogPresets.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "commands", 
+      "scope": "DialogPresets.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "super", 
+      "scope": "DialogPresets._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "DialogPresets", 
+      "scope": "DialogPresets._initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "DialogPresets._initialize"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewModel"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dialog_presets", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "dialog_presets.DialogPresets", 
+      "target_name": "ViewModel"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "793ce80a4731d9715c392322c2e71a09d5377b88", 
+  "size_bytes": 768, 
+  "source_path": "scripts/client/gui/impl/gen/view_models/constants/dialog_presets.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ViewModel', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewModel"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "DialogPresets", 
+      "qualified_name": "DialogPresets", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "__slots__", 
+      "qualified_name": "DialogPresets.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.QUIT_GAME|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "QUIT_GAME", 
+      "qualified_name": "DialogPresets.QUIT_GAME", 
+      "value_expression": "Str(s='quitGame')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.ERROR|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "ERROR", 
+      "qualified_name": "DialogPresets.ERROR", 
+      "value_expression": "Str(s='error')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.WARNING|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "WARNING", 
+      "qualified_name": "DialogPresets.WARNING", 
+      "value_expression": "Str(s='warning')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.INFO|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "INFO", 
+      "qualified_name": "DialogPresets.INFO", 
+      "value_expression": "Str(s='info')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.BLUEPRINTS_CONVERSION|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "BLUEPRINTS_CONVERSION", 
+      "qualified_name": "DialogPresets.BLUEPRINTS_CONVERSION", 
+      "value_expression": "Str(s='blueprintsConversion')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.MAPS_BLACKLIST|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "MAPS_BLACKLIST", 
+      "qualified_name": "DialogPresets.MAPS_BLACKLIST", 
+      "value_expression": "Str(s='mapsBlacklist')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.TROPHY_DEVICE_UPGRADE|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "TROPHY_DEVICE_UPGRADE", 
+      "qualified_name": "DialogPresets.TROPHY_DEVICE_UPGRADE", 
+      "value_expression": "Str(s='trophyDeviceUpgrade')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.BUY_BATTLE_PASS|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "BUY_BATTLE_PASS", 
+      "qualified_name": "DialogPresets.BUY_BATTLE_PASS", 
+      "value_expression": "Str(s='buyBattlePass')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.CUSTOMIZATION_INSTALL_BOUND|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "CUSTOMIZATION_INSTALL_BOUND", 
+      "qualified_name": "DialogPresets.CUSTOMIZATION_INSTALL_BOUND", 
+      "value_expression": "Str(s='customizationInstallBound')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.DEFAULT|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "DEFAULT", 
+      "qualified_name": "DialogPresets.DEFAULT", 
+      "value_expression": "Str(s='default')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "properties", 
+        "commands"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)", 
+        "Num(n=0)"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "__init__", 
+      "qualified_name": "DialogPresets.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DialogPresets._initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "_initialize", 
+      "qualified_name": "DialogPresets._initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

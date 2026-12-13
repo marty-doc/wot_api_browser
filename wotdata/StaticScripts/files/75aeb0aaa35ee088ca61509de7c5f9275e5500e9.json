@@ -1,0 +1,262 @@
+{
+  "analyzed_source_sha1": "e21fef71b4de1b4d4c9a72a5cf5580fc312c20d4", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "mechanic_life_cycle_updater"
+    }, 
+    {
+      "attribute": "lateSubscribe", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "component.lifeCycleEvents.lateSubscribe", 
+      "line_number": 13, 
+      "scope": "VehicleMechanicLifeCycleUpdater.onMechanicComponentCatching"
+    }, 
+    {
+      "attribute": "lifeCycleEvents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "component.lifeCycleEvents", 
+      "line_number": 13, 
+      "scope": "VehicleMechanicLifeCycleUpdater.onMechanicComponentCatching"
+    }, 
+    {
+      "attribute": "view", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.view", 
+      "line_number": 13, 
+      "scope": "VehicleMechanicLifeCycleUpdater.onMechanicComponentCatching"
+    }, 
+    {
+      "attribute": "unsubscribeFrom", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.view.unsubscribeFrom", 
+      "line_number": 17, 
+      "scope": "VehicleMechanicLifeCycleUpdater.onMechanicComponentReleasing"
+    }, 
+    {
+      "attribute": "view", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.view", 
+      "line_number": 17, 
+      "scope": "VehicleMechanicLifeCycleUpdater.onMechanicComponentReleasing"
+    }, 
+    {
+      "attribute": "lifeCycleEvents", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "component.lifeCycleEvents", 
+      "line_number": 17, 
+      "scope": "VehicleMechanicLifeCycleUpdater.onMechanicComponentReleasing"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMechanicLifeCycleUpdater.onMechanicComponentCatching", 
+      "target_name": "component.lifeCycleEvents.lateSubscribe"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleMechanicLifeCycleUpdater.onMechanicComponentReleasing", 
+      "target_name": "self.view.unsubscribeFrom"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "mechanic_life_cycle_updater", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "mechanic_life_cycle_updater", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "mechanic_life_cycle_updater"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "component", 
+      "scope": "VehicleMechanicLifeCycleUpdater.onMechanicComponentCatching"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "VehicleMechanicLifeCycleUpdater.onMechanicComponentCatching"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "VehicleMechanicLifeCycleUpdater.onMechanicComponentReleasing"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "component", 
+      "scope": "VehicleMechanicLifeCycleUpdater.onMechanicComponentReleasing"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_life_cycle_updater", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_life_cycle_updater", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "eventHandler"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_life_cycle_updater", 
+      "target_name": "events_handler"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicUpdater"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_life_cycle_updater", 
+      "target_name": "gui.veh_mechanics.battle.updaters.mechanics.mechanics_common"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ILifeCycleComponent"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "mechanic_life_cycle_updater", 
+      "target_name": "events_containers.components.life_cycle"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "mechanic_life_cycle_updater.VehicleMechanicLifeCycleUpdater", 
+      "target_name": "VehicleMechanicUpdater"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e21fef71b4de1b4d4c9a72a5cf5580fc312c20d4", 
+  "size_bytes": 748, 
+  "source_path": "scripts/client/gui/veh_mechanics/battle/updaters/mechanics/mechanic_life_cycle_updater.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='VehicleMechanicUpdater', ctx=Load())"
+      ], 
+      "bases": [
+        "VehicleMechanicUpdater"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMechanicLifeCycleUpdater|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "VehicleMechanicLifeCycleUpdater", 
+      "qualified_name": "VehicleMechanicLifeCycleUpdater", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "component"
+      ], 
+      "decorators": [
+        "Name(id='eventHandler', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMechanicLifeCycleUpdater.onMechanicComponentCatching|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "onMechanicComponentCatching", 
+      "qualified_name": "VehicleMechanicLifeCycleUpdater.onMechanicComponentCatching", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "component"
+      ], 
+      "decorators": [
+        "Name(id='eventHandler', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleMechanicLifeCycleUpdater.onMechanicComponentReleasing|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "onMechanicComponentReleasing", 
+      "qualified_name": "VehicleMechanicLifeCycleUpdater.onMechanicComponentReleasing", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

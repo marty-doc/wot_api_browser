@@ -1,0 +1,322 @@
+{
+  "analyzed_source_sha1": "737b50d3b93e1d689e26184c9fcc5f175fb0a175", 
+  "attribute_accesses": [
+    {
+      "attribute": "FUN_RANDOM", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ARENA_BONUS_TYPE.FUN_RANDOM", 
+      "line_number": 12, 
+      "scope": "FunRandomHangarDynamicGuiProvider"
+    }, 
+    {
+      "attribute": "getModifiers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getDesiredSubMode().getModifiersDataProvider().getModifiers", 
+      "line_number": 19, 
+      "scope": "FunRandomHangarDynamicGuiProvider.getBattleModifiers"
+    }, 
+    {
+      "attribute": "getModifiersDataProvider", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getDesiredSubMode().getModifiersDataProvider", 
+      "line_number": 19, 
+      "scope": "FunRandomHangarDynamicGuiProvider.getBattleModifiers"
+    }, 
+    {
+      "attribute": "getDesiredSubMode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getDesiredSubMode", 
+      "line_number": 19, 
+      "scope": "FunRandomHangarDynamicGuiProvider.getBattleModifiers"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomHangarDynamicGuiProvider.getBattleModifiers", 
+      "target_name": "self.getDesiredSubMode().getModifiersDataProvider().getModifiers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomHangarDynamicGuiProvider.getBattleModifiers", 
+      "target_name": "self.getDesiredSubMode().getModifiersDataProvider"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FunRandomHangarDynamicGuiProvider.getBattleModifiers", 
+      "target_name": "self.getDesiredSubMode"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "FunRandomHangarDynamicGuiProvider.getBattleModifiers", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getDesiredSubMode', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='getModifiersDataProvider', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='getModifiers', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "fun_hangar_dynamic_gui_provider", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "ARENA_BONUS_TYPE", 
+      "scope": "FunRandomHangarDynamicGuiProvider"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "FunRandomLobbyHeaderHelper", 
+      "scope": "FunRandomHangarDynamicGuiProvider"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "DefaultMissionsGuiHelper", 
+      "scope": "FunRandomHangarDynamicGuiProvider"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "FunRandomHangarVehicleMenuHelper", 
+      "scope": "FunRandomHangarDynamicGuiProvider"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "FunRandomHangarDynamicGuiProvider.getBattleModifiers"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_hangar_dynamic_gui_provider", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ARENA_BONUS_TYPE"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_hangar_dynamic_gui_provider", 
+      "target_name": "fun_random_common.fun_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "hasDesiredSubMode"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_hangar_dynamic_gui_provider", 
+      "target_name": "fun_random.gui.feature.util.fun_wrappers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FunSubModesWatcher"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_hangar_dynamic_gui_provider", 
+      "target_name": "fun_random.gui.feature.util.fun_mixins"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FunRandomLobbyHeaderHelper"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_hangar_dynamic_gui_provider", 
+      "target_name": "fun_random.gui.Scaleform.daapi.view.lobby.header.helpers.controls_helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "FunRandomHangarVehicleMenuHelper"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_hangar_dynamic_gui_provider", 
+      "target_name": "fun_random.gui.impl.lobby.hangar.presenters.fun_random_vehicle_menu_helper"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseHangarDynamicGuiProvider"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_hangar_dynamic_gui_provider", 
+      "target_name": "gui.hangar_presets.providers.base_dynamic_gui_provider"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DefaultMissionsGuiHelper"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "fun_hangar_dynamic_gui_provider", 
+      "target_name": "gui.impl.lobby.missions.missions_helpers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "fun_hangar_dynamic_gui_provider.FunRandomHangarDynamicGuiProvider", 
+      "target_name": "BaseHangarDynamicGuiProvider"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "fun_hangar_dynamic_gui_provider.FunRandomHangarDynamicGuiProvider", 
+      "target_name": "FunSubModesWatcher"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "737b50d3b93e1d689e26184c9fcc5f175fb0a175", 
+  "size_bytes": 1263, 
+  "source_path": "scripts/client/fun_random/gui/hangar_presets/fun_hangar_dynamic_gui_provider.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseHangarDynamicGuiProvider', ctx=Load())", 
+        "Name(id='FunSubModesWatcher', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseHangarDynamicGuiProvider", 
+        "FunSubModesWatcher"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomHangarDynamicGuiProvider|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "FunRandomHangarDynamicGuiProvider", 
+      "qualified_name": "FunRandomHangarDynamicGuiProvider", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomHangarDynamicGuiProvider._BONUS_TYPES|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "_BONUS_TYPES", 
+      "qualified_name": "FunRandomHangarDynamicGuiProvider._BONUS_TYPES", 
+      "value_expression": "Tuple(elts=[Attribute(value=Name(id='ARENA_BONUS_TYPE', ctx=Load()), attr='FUN_RANDOM', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomHangarDynamicGuiProvider._LOBBY_HEADER_HELPER|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "_LOBBY_HEADER_HELPER", 
+      "qualified_name": "FunRandomHangarDynamicGuiProvider._LOBBY_HEADER_HELPER", 
+      "value_expression": "Name(id='FunRandomLobbyHeaderHelper', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomHangarDynamicGuiProvider._MISSIONS_HELPER|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "_MISSIONS_HELPER", 
+      "qualified_name": "FunRandomHangarDynamicGuiProvider._MISSIONS_HELPER", 
+      "value_expression": "Name(id='DefaultMissionsGuiHelper', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomHangarDynamicGuiProvider._VEHICLE_MENU_HELPER|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "_VEHICLE_MENU_HELPER", 
+      "qualified_name": "FunRandomHangarDynamicGuiProvider._VEHICLE_MENU_HELPER", 
+      "value_expression": "Name(id='FunRandomHangarVehicleMenuHelper', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Call(func=Name(id='hasDesiredSubMode', ctx=Load()), args=[], keywords=[keyword(arg='abortAction', value=Str(s='getDefaultBattleModifiers'))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FunRandomHangarDynamicGuiProvider.getBattleModifiers|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getBattleModifiers", 
+      "qualified_name": "FunRandomHangarDynamicGuiProvider.getBattleModifiers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

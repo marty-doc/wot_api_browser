@@ -1,0 +1,578 @@
+{
+  "analyzed_source_sha1": "62908e07304a70474df11bd4b9bcac395c70d49a", 
+  "attribute_accesses": [
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 11, 
+      "scope": "LoadoutsAssistantCtx.__init__"
+    }, 
+    {
+      "attribute": "_clientCacheUpdatedAt", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._clientCacheUpdatedAt", 
+      "line_number": 12, 
+      "scope": "LoadoutsAssistantCtx.__init__"
+    }, 
+    {
+      "attribute": "WOTLDA_GET_LOADOUTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.WOTLDA_GET_LOADOUTS", 
+      "line_number": 15, 
+      "scope": "LoadoutsAssistantCtx.getRequestType"
+    }, 
+    {
+      "attribute": "_clientCacheUpdatedAt", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._clientCacheUpdatedAt", 
+      "line_number": 18, 
+      "scope": "LoadoutsAssistantCtx.getClientCacheUpdatedAt"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "type_.value", 
+      "line_number": 21, 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypes"
+    }, 
+    {
+      "attribute": "_LOADOUT_TYPES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._LOADOUT_TYPES", 
+      "line_number": 21, 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypes"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "join", 
+      "line_number": 24, 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypesForRequest"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "type_.value", 
+      "line_number": 24, 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypesForRequest"
+    }, 
+    {
+      "attribute": "_LOADOUT_TYPES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._LOADOUT_TYPES", 
+      "line_number": 24, 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypesForRequest"
+    }, 
+    {
+      "attribute": "EASY_TANK_EQUIP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SupportedWotldaLoadoutType.EASY_TANK_EQUIP", 
+      "line_number": 31, 
+      "scope": "EasyTankEquipCtx"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._LOADOUT_TYPES.update", 
+      "line_number": 37, 
+      "scope": "GenericLoadoutAssistanceCtx.addLoadoutTypes"
+    }, 
+    {
+      "attribute": "_LOADOUT_TYPES", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._LOADOUT_TYPES", 
+      "line_number": 37, 
+      "scope": "GenericLoadoutAssistanceCtx.addLoadoutTypes"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LoadoutsAssistantCtx", 
+      "target_name": "set"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "LoadoutsAssistantCtx.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "LoadoutsAssistantCtx.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "LoadoutsAssistantCtx.getLoadoutTypesForRequest", 
+      "target_name": "join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GenericLoadoutAssistanceCtx.addLoadoutTypes", 
+      "target_name": "self._LOADOUT_TYPES.update"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 12, 
+      "scope": "LoadoutsAssistantCtx.__init__", 
+      "target": "self._clientCacheUpdatedAt", 
+      "value_expression": "Name(id='clientCacheUpdatedAt', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "LoadoutsAssistantCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='WOTLDA_GET_LOADOUTS', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "LoadoutsAssistantCtx.getClientCacheUpdatedAt", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_clientCacheUpdatedAt', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypes", 
+      "value_expression": "ListComp(elt=Attribute(value=Name(id='type_', ctx=Load()), attr='value', ctx=Load()), generators=[comprehension(target=Name(id='type_', ctx=Store()), iter=Attribute(value=Name(id='self', ctx=Load()), attr='_LOADOUT_TYPES', ctx=Load()), ifs=[])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypesForRequest", 
+      "value_expression": "Call(func=Attribute(value=Str(s=','), attr='join', ctx=Load()), args=[ListComp(elt=Attribute(value=Name(id='type_', ctx=Load()), attr='value', ctx=Load()), generators=[comprehension(target=Name(id='type_', ctx=Store()), iter=Attribute(value=Name(id='self', ctx=Load()), attr='_LOADOUT_TYPES', ctx=Load()), ifs=[])])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "LoadoutsAssistantCtx.isAuthorizationRequired", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "context", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "set", 
+      "scope": "LoadoutsAssistantCtx"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "super", 
+      "scope": "LoadoutsAssistantCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "LoadoutsAssistantCtx", 
+      "scope": "LoadoutsAssistantCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "LoadoutsAssistantCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "LoadoutsAssistantCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "clientCacheUpdatedAt", 
+      "scope": "LoadoutsAssistantCtx.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "WebRequestDataType", 
+      "scope": "LoadoutsAssistantCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "LoadoutsAssistantCtx.getClientCacheUpdatedAt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "type_", 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "type_", 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypesForRequest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "LoadoutsAssistantCtx.getLoadoutTypesForRequest"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "True", 
+      "scope": "LoadoutsAssistantCtx.isAuthorizationRequired"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "SupportedWotldaLoadoutType", 
+      "scope": "EasyTankEquipCtx"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "self", 
+      "scope": "GenericLoadoutAssistanceCtx.addLoadoutTypes"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "types", 
+      "scope": "GenericLoadoutAssistanceCtx.addLoadoutTypes"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "List"
+        }, 
+        {
+          "alias": "", 
+          "name": "Set"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "context", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CommonWebRequestCtx"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "context", 
+      "target_name": "gui.wgcg.base.contexts"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebRequestDataType"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "context", 
+      "target_name": "gui.wgcg.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SupportedWotldaLoadoutType"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "context", 
+      "target_name": "gui.game_control.wotlda.constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "context.LoadoutsAssistantCtx", 
+      "target_name": "CommonWebRequestCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 30, 
+      "relation_type": "INHERITS", 
+      "source_name": "context.EasyTankEquipCtx", 
+      "target_name": "LoadoutsAssistantCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 34, 
+      "relation_type": "INHERITS", 
+      "source_name": "context.GenericLoadoutAssistanceCtx", 
+      "target_name": "LoadoutsAssistantCtx"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "62908e07304a70474df11bd4b9bcac395c70d49a", 
+  "size_bytes": 1245, 
+  "source_path": "scripts/client/gui/wgcg/loadouts_assistant/context.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CommonWebRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "CommonWebRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoadoutsAssistantCtx|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "LoadoutsAssistantCtx", 
+      "qualified_name": "LoadoutsAssistantCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoadoutsAssistantCtx._LOADOUT_TYPES|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "_LOADOUT_TYPES", 
+      "qualified_name": "LoadoutsAssistantCtx._LOADOUT_TYPES", 
+      "value_expression": "Call(func=Name(id='set', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "clientCacheUpdatedAt"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoadoutsAssistantCtx.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "LoadoutsAssistantCtx.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoadoutsAssistantCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "getRequestType", 
+      "qualified_name": "LoadoutsAssistantCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoadoutsAssistantCtx.getClientCacheUpdatedAt|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getClientCacheUpdatedAt", 
+      "qualified_name": "LoadoutsAssistantCtx.getClientCacheUpdatedAt", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoadoutsAssistantCtx.getLoadoutTypes|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "getLoadoutTypes", 
+      "qualified_name": "LoadoutsAssistantCtx.getLoadoutTypes", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoadoutsAssistantCtx.getLoadoutTypesForRequest|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "getLoadoutTypesForRequest", 
+      "qualified_name": "LoadoutsAssistantCtx.getLoadoutTypesForRequest", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LoadoutsAssistantCtx.isAuthorizationRequired|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "isAuthorizationRequired", 
+      "qualified_name": "LoadoutsAssistantCtx.isAuthorizationRequired", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='LoadoutsAssistantCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "LoadoutsAssistantCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EasyTankEquipCtx|class", 
+      "kind": "class", 
+      "line": 30, 
+      "name": "EasyTankEquipCtx", 
+      "qualified_name": "EasyTankEquipCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EasyTankEquipCtx._LOADOUT_TYPES|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "_LOADOUT_TYPES", 
+      "qualified_name": "EasyTankEquipCtx._LOADOUT_TYPES", 
+      "value_expression": "Set(elts=[Attribute(value=Name(id='SupportedWotldaLoadoutType', ctx=Load()), attr='EASY_TANK_EQUIP', ctx=Load())])", 
+      "value_node_type": "Set", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='LoadoutsAssistantCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "LoadoutsAssistantCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GenericLoadoutAssistanceCtx|class", 
+      "kind": "class", 
+      "line": 34, 
+      "name": "GenericLoadoutAssistanceCtx", 
+      "qualified_name": "GenericLoadoutAssistanceCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "types"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GenericLoadoutAssistanceCtx.addLoadoutTypes|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "addLoadoutTypes", 
+      "qualified_name": "GenericLoadoutAssistanceCtx.addLoadoutTypes", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

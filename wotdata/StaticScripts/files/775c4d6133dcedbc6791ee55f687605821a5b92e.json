@@ -1,0 +1,506 @@
+{
+  "analyzed_source_sha1": "eec279289f38174962900c35921431435fadb7c2", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 9, 
+      "scope": "tracked_mechanics_updater"
+    }, 
+    {
+      "attribute": "initialize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().initialize", 
+      "line_number": 21, 
+      "scope": "VehicleTrackedMechanicsUpdater.initialize"
+    }, 
+    {
+      "attribute": "startCurrentVehicleMechanicsTracking", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.startCurrentVehicleMechanicsTracking", 
+      "line_number": 22, 
+      "scope": "VehicleTrackedMechanicsUpdater.initialize"
+    }, 
+    {
+      "attribute": "stopCurrentVehicleMechanicsTracking", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.stopCurrentVehicleMechanicsTracking", 
+      "line_number": 25, 
+      "scope": "VehicleTrackedMechanicsUpdater.finalize"
+    }, 
+    {
+      "attribute": "finalize", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().finalize", 
+      "line_number": 26, 
+      "scope": "VehicleTrackedMechanicsUpdater.finalize"
+    }, 
+    {
+      "attribute": "onTrackedMechanicsUpdate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.view.onTrackedMechanicsUpdate", 
+      "line_number": 30, 
+      "scope": "VehicleTrackedMechanicsUpdater.onMechanicComponentsUpdate"
+    }, 
+    {
+      "attribute": "view", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.view", 
+      "line_number": 30, 
+      "scope": "VehicleTrackedMechanicsUpdater.onMechanicComponentsUpdate"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTrackedMechanicsUpdater.initialize", 
+      "target_name": "super().initialize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTrackedMechanicsUpdater.initialize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTrackedMechanicsUpdater.initialize", 
+      "target_name": "self.startCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTrackedMechanicsUpdater.finalize", 
+      "target_name": "self.stopCurrentVehicleMechanicsTracking"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTrackedMechanicsUpdater.finalize", 
+      "target_name": "super().finalize"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTrackedMechanicsUpdater.finalize", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTrackedMechanicsUpdater.onMechanicComponentsUpdate", 
+      "target_name": "self.view.onTrackedMechanicsUpdate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleTrackedMechanicsUpdater.onMechanicComponentsUpdate", 
+      "target_name": "set"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "tracked_mechanics_updater", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 15, 
+      "scope": "IVehicleTrackedMechanicsView.onTrackedMechanicsUpdate"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "tracked_mechanics_updater", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "typing", 
+      "scope": "tracked_mechanics_updater"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "NotImplementedError", 
+      "scope": "IVehicleTrackedMechanicsView.onTrackedMechanicsUpdate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "super", 
+      "scope": "VehicleTrackedMechanicsUpdater.initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "VehicleTrackedMechanicsUpdater", 
+      "scope": "VehicleTrackedMechanicsUpdater.initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "VehicleTrackedMechanicsUpdater.initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "VehicleTrackedMechanicsUpdater.initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "VehicleTrackedMechanicsUpdater.initialize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "VehicleTrackedMechanicsUpdater.finalize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "VehicleTrackedMechanicsUpdater.finalize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "super", 
+      "scope": "VehicleTrackedMechanicsUpdater.finalize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "VehicleTrackedMechanicsUpdater", 
+      "scope": "VehicleTrackedMechanicsUpdater.finalize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "VehicleTrackedMechanicsUpdater.finalize"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "VehicleTrackedMechanicsUpdater.onMechanicComponentsUpdate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "set", 
+      "scope": "VehicleTrackedMechanicsUpdater.onMechanicComponentsUpdate"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "components", 
+      "scope": "VehicleTrackedMechanicsUpdater.onMechanicComponentsUpdate"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracked_mechanics_updater", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracked_mechanics_updater", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ContainersListener"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracked_mechanics_updater", 
+      "target_name": "events_containers.common.containers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "eventHandler"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracked_mechanics_updater", 
+      "target_name": "events_handler"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehiclesTrackingWatcher"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracked_mechanics_updater", 
+      "target_name": "gui.battle_control.controllers.vehicles_tracking"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ViewUpdater"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracked_mechanics_updater", 
+      "target_name": "gui.veh_mechanics.battle.updaters.updaters_common"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IVehicleMechanicsTrackerListenerLogic"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracked_mechanics_updater", 
+      "target_name": "vehicles.mechanics.mechanic_trackers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VehicleMechanicKey"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "tracked_mechanics_updater", 
+      "target_name": "items.vehicle_mechanics_types"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "tracked_mechanics_updater.IVehicleTrackedMechanicsView", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 18, 
+      "relation_type": "INHERITS", 
+      "source_name": "tracked_mechanics_updater.VehicleTrackedMechanicsUpdater", 
+      "target_name": "ViewUpdater"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 18, 
+      "relation_type": "INHERITS", 
+      "source_name": "tracked_mechanics_updater.VehicleTrackedMechanicsUpdater", 
+      "target_name": "ContainersListener"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 18, 
+      "relation_type": "INHERITS", 
+      "source_name": "tracked_mechanics_updater.VehicleTrackedMechanicsUpdater", 
+      "target_name": "VehiclesTrackingWatcher"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 18, 
+      "relation_type": "INHERITS", 
+      "source_name": "tracked_mechanics_updater.VehicleTrackedMechanicsUpdater", 
+      "target_name": "IVehicleMechanicsTrackerListenerLogic"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "eec279289f38174962900c35921431435fadb7c2", 
+  "size_bytes": 1334, 
+  "source_path": "scripts/client/gui/veh_mechanics/battle/updaters/mechanics/tracked_mechanics_updater.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleTrackedMechanicsView|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "IVehicleTrackedMechanicsView", 
+      "qualified_name": "IVehicleTrackedMechanicsView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "mechanics"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleTrackedMechanicsView.onTrackedMechanicsUpdate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "onTrackedMechanicsUpdate", 
+      "qualified_name": "IVehicleTrackedMechanicsView.onTrackedMechanicsUpdate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ViewUpdater', ctx=Load())", 
+        "Name(id='ContainersListener', ctx=Load())", 
+        "Name(id='VehiclesTrackingWatcher', ctx=Load())", 
+        "Name(id='IVehicleMechanicsTrackerListenerLogic', ctx=Load())"
+      ], 
+      "bases": [
+        "ViewUpdater", 
+        "ContainersListener", 
+        "VehiclesTrackingWatcher", 
+        "IVehicleMechanicsTrackerListenerLogic"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleTrackedMechanicsUpdater|class", 
+      "kind": "class", 
+      "line": 18, 
+      "name": "VehicleTrackedMechanicsUpdater", 
+      "qualified_name": "VehicleTrackedMechanicsUpdater", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleTrackedMechanicsUpdater.initialize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "initialize", 
+      "qualified_name": "VehicleTrackedMechanicsUpdater.initialize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleTrackedMechanicsUpdater.finalize|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "finalize", 
+      "qualified_name": "VehicleTrackedMechanicsUpdater.finalize", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "components"
+      ], 
+      "decorators": [
+        "Name(id='eventHandler', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleTrackedMechanicsUpdater.onMechanicComponentsUpdate|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 28, 
+      "name": "onMechanicComponentsUpdate", 
+      "qualified_name": "VehicleTrackedMechanicsUpdater.onMechanicComponentsUpdate", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

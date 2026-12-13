@@ -1,0 +1,560 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "cd923146b2eacfb58d253a8d0a7b9d39d52fb48e", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 7, 
+      "scope": "schema"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 15, 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "attribute": "readers", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.readers", 
+      "line_number": 16, 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "attribute": "usedInReplay", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.usedInReplay", 
+      "line_number": 17, 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "attribute": "_gameParamsKey", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._gameParamsKey", 
+      "line_number": 18, 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "attribute": "_gameParamsKey", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._gameParamsKey", 
+      "line_number": 22, 
+      "scope": "GameParamsSchema.gpKey"
+    }, 
+    {
+      "attribute": "getModel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "getSchemaManager().getModel", 
+      "line_number": 28, 
+      "scope": "GameParamsSchema.getModel"
+    }
+  ], 
+  "bytecode_size_bytes": 1953, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "fields", 
+        "modelClass", 
+        "checkUnknown", 
+        "serializedValidators", 
+        "deserializedValidators"
+      ], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GameParamsSchema.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GameParamsSchema.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GameParamsSchema.getModel", 
+      "target_name": "getSchemaManager().getModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GameParamsSchema.getModel", 
+      "target_name": "getSchemaManager"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "schema", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "GameParamsSchema.__init__", 
+      "target": "self.readers", 
+      "value_expression": "Name(id='readers', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "GameParamsSchema.__init__", 
+      "target": "self.usedInReplay", 
+      "value_expression": "Name(id='usedInReplay', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "GameParamsSchema.__init__", 
+      "target": "self._gameParamsKey", 
+      "value_expression": "Name(id='gameParamsKey', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "GameParamsSchema.gpKey", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='_gameParamsKey', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "GameParamsSchema.getModel", 
+      "test": "BoolOp(op=And(), values=[UnaryOp(op=Not(), operand=Name(id='IS_CLIENT', ctx=Load())), UnaryOp(op=Not(), operand=Name(id='IS_BASEAPP', ctx=Load())), UnaryOp(op=Not(), operand=Name(id='IS_CELLAPP', ctx=Load()))])"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 26, 
+      "scope": "GameParamsSchema.getModel"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "GameParamsSchema.getModel", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='getSchemaManager', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='getModel', ctx=Load()), args=[Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=Name(id='kwargs', ctx=Load()))"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_hhkp6s', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\7d48acfe130d_schema.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1362, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1953, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:19:19 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:19:19 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "schema", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "typing", 
+      "scope": "schema"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "super", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "GameParamsSchema", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "self", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "fields", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "modelClass", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "checkUnknown", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "serializedValidators", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "deserializedValidators", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "readers", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "usedInReplay", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "gameParamsKey", 
+      "scope": "GameParamsSchema.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "GameParamsSchema.gpKey"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "IS_CLIENT", 
+      "scope": "GameParamsSchema.getModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "IS_BASEAPP", 
+      "scope": "GameParamsSchema.getModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "IS_CELLAPP", 
+      "scope": "GameParamsSchema.getModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "NotImplementedError", 
+      "scope": "GameParamsSchema.getModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "getSchemaManager", 
+      "scope": "GameParamsSchema.getModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "GameParamsSchema.getModel"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "kwargs", 
+      "scope": "GameParamsSchema.getModel"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "schema", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "schema", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IS_CLIENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "IS_BASEAPP"
+        }, 
+        {
+          "alias": "", 
+          "name": "IS_CELLAPP"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "schema", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Schema"
+        }, 
+        {
+          "alias": "", 
+          "name": "SchemaModelType"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "schema", 
+      "target_name": "dict2model.schemas"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SchemaModelClassesType"
+        }, 
+        {
+          "alias": "", 
+          "name": "ValidatorsType"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "schema", 
+      "target_name": "dict2model.types"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Field"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "schema", 
+      "target_name": "dict2model.fields"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TReaders"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "schema", 
+      "target_name": "section2dict"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 11, 
+      "relation_type": "INHERITS", 
+      "source_name": "schema.GameParamsSchema", 
+      "target_name": "Schema"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getSchemaManager"
+        }
+      ], 
+      "line_number": 27, 
+      "relation_type": "IMPORTS", 
+      "source_name": "schema", 
+      "target_name": "schema_manager"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "bd3accddced658265cde5c5f11e9e0710fbefce2", 
+  "size_bytes": 1362, 
+  "source_path": "scripts/common/game_params_common/schema.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Subscript(value=Name(id='Schema', ctx=Load()), slice=Index(value=Name(id='SchemaModelType', ctx=Load())), ctx=Load())"
+      ], 
+      "bases": [
+        "Schema"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameParamsSchema|class", 
+      "kind": "class", 
+      "line": 11, 
+      "name": "GameParamsSchema", 
+      "qualified_name": "GameParamsSchema", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameParamsSchema.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "__slots__", 
+      "qualified_name": "GameParamsSchema.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='readers'), Str(s='usedInReplay'), Str(s='_gameParamsKey')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "gameParamsKey", 
+        "fields", 
+        "modelClass", 
+        "checkUnknown", 
+        "serializedValidators", 
+        "deserializedValidators", 
+        "readers", 
+        "usedInReplay"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='dict', ctx=Load())", 
+        "Name(id='True', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Name(id='None', ctx=Load())", 
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameParamsSchema.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "__init__", 
+      "qualified_name": "GameParamsSchema.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameParamsSchema.gpKey|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "gpKey", 
+      "qualified_name": "GameParamsSchema.gpKey", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameParamsSchema.getModel|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 24, 
+      "name": "getModel", 
+      "qualified_name": "GameParamsSchema.getModel", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

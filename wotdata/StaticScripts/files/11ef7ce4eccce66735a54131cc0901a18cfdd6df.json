@@ -1,0 +1,244 @@
+{
+  "analyzed_source_sha1": "1fcb9e7afa8b5e35bdc385d52f0148aabcf3b492", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SynchronousEvent.__call__", 
+      "target_name": "wg_await"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SynchronousEvent.__call__", 
+      "target_name": "forwardAsFuture"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SynchronousEvent.__call__", 
+      "target_name": "delegate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SynchronousEvent.__call__", 
+      "target_name": "LOG_CURRENT_EXCEPTION"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Subscript(value=Name(id='self', ctx=Load()), slice=Slice(lower=None, upper=None, step=None), ctx=Load())", 
+      "kind": "FOR", 
+      "line": 12, 
+      "scope": "SynchronousEvent.__call__", 
+      "target": "Name(id='delegate', ctx=Store())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 13, 
+      "scope": "SynchronousEvent.__call__"
+    }, 
+    {
+      "kind": "YIELD", 
+      "line": 14, 
+      "scope": "SynchronousEvent.__call__", 
+      "value_expression": "Call(func=Name(id='wg_await', ctx=Load()), args=[Call(func=Name(id='forwardAsFuture', ctx=Load()), args=[Call(func=Name(id='delegate', ctx=Load()), args=[], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_type": "", 
+      "kind": "EXCEPT", 
+      "line": 15, 
+      "scope": "SynchronousEvent.__call__", 
+      "target": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "synchronous_event", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "SynchronousEvent.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "wg_await", 
+      "scope": "SynchronousEvent.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "forwardAsFuture", 
+      "scope": "SynchronousEvent.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "delegate", 
+      "scope": "SynchronousEvent.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "args", 
+      "scope": "SynchronousEvent.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "kwargs", 
+      "scope": "SynchronousEvent.__call__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "LOG_CURRENT_EXCEPTION", 
+      "scope": "SynchronousEvent.__call__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "synchronous_event", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "wg_async"
+        }, 
+        {
+          "alias": "", 
+          "name": "forwardAsFuture"
+        }, 
+        {
+          "alias": "", 
+          "name": "wg_await"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "synchronous_event", 
+      "target_name": "wg_async"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_CURRENT_EXCEPTION"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "synchronous_event", 
+      "target_name": "debug_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Event"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "synchronous_event", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "synchronous_event.SynchronousEvent", 
+      "target_name": "Event"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1fcb9e7afa8b5e35bdc385d52f0148aabcf3b492", 
+  "size_bytes": 530, 
+  "source_path": "scripts/common/synchronous_event.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Event', ctx=Load())"
+      ], 
+      "bases": [
+        "Event"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SynchronousEvent|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "SynchronousEvent", 
+      "qualified_name": "SynchronousEvent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SynchronousEvent.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__slots__", 
+      "qualified_name": "SynchronousEvent.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='wg_async', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SynchronousEvent.__call__|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 10, 
+      "name": "__call__", 
+      "qualified_name": "SynchronousEvent.__call__", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

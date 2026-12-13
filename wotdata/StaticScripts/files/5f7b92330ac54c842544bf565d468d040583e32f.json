@@ -1,0 +1,117 @@
+{
+  "analyzed_source_sha1": "06df7ee218d28e60774272b50223ad9380e3551f", 
+  "attribute_accesses": [
+    {
+      "attribute": "isInBattle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_currentVehicle.item.isInBattle", 
+      "line_number": 6, 
+      "scope": "isVehicleUnavailable"
+    }, 
+    {
+      "attribute": "item", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_currentVehicle.item", 
+      "line_number": 6, 
+      "scope": "isVehicleUnavailable"
+    }, 
+    {
+      "attribute": "isInPrebattle", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_currentVehicle.item.isInPrebattle", 
+      "line_number": 6, 
+      "scope": "isVehicleUnavailable"
+    }, 
+    {
+      "attribute": "item", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_currentVehicle.item", 
+      "line_number": 6, 
+      "scope": "isVehicleUnavailable"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 6, 
+      "scope": "isVehicleUnavailable", 
+      "value_expression": "BoolOp(op=Or(), values=[Attribute(value=Attribute(value=Name(id='g_currentVehicle', ctx=Load()), attr='item', ctx=Load()), attr='isInBattle', ctx=Load()), Attribute(value=Attribute(value=Name(id='g_currentVehicle', ctx=Load()), attr='item', ctx=Load()), attr='isInPrebattle', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "g_currentVehicle", 
+      "scope": "isVehicleUnavailable"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "g_currentVehicle", 
+      "scope": "isVehicleUnavailable"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_currentVehicle"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "CurrentVehicle"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "06df7ee218d28e60774272b50223ad9380e3551f", 
+  "size_bytes": 302, 
+  "source_path": "scripts/client/gui/impl/lobby/hangar/presenters/vehicle_menu_entries/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "isVehicleUnavailable|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "isVehicleUnavailable", 
+      "qualified_name": "isVehicleUnavailable", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

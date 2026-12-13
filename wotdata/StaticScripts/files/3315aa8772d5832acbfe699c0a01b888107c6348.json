@@ -1,0 +1,275 @@
+{
+  "analyzed_source_sha1": "80e56a391dffb95d87b0f1a43c6cfe0492e518bd", 
+  "attribute_accesses": [
+    {
+      "attribute": "descriptor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.descriptor", 
+      "line_number": 7, 
+      "scope": "MapsTrainingStorage"
+    }, 
+    {
+      "attribute": "isModeSelected", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().isModeSelected", 
+      "line_number": 10, 
+      "scope": "MapsTrainingStorage.isModeSelected"
+    }, 
+    {
+      "attribute": "isMapsTrainingEnabled", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.mapsTrainingController.isMapsTrainingEnabled", 
+      "line_number": 10, 
+      "scope": "MapsTrainingStorage.isModeSelected"
+    }, 
+    {
+      "attribute": "mapsTrainingController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.mapsTrainingController", 
+      "line_number": 10, 
+      "scope": "MapsTrainingStorage.isModeSelected"
+    }, 
+    {
+      "attribute": "isMapsTraining", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "arenaVisitor.gui.isMapsTraining", 
+      "line_number": 13, 
+      "scope": "MapsTrainingStorage._determineSelection"
+    }, 
+    {
+      "attribute": "gui", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "arenaVisitor.gui", 
+      "line_number": 13, 
+      "scope": "MapsTrainingStorage._determineSelection"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "MapsTrainingStorage", 
+      "target_name": "dependency.descriptor"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapsTrainingStorage.isModeSelected", 
+      "target_name": "super().isModeSelected"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "MapsTrainingStorage.isModeSelected", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "MapsTrainingStorage._determineSelection", 
+      "target_name": "arenaVisitor.gui.isMapsTraining"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "MapsTrainingStorage.isModeSelected", 
+      "value_expression": "BoolOp(op=And(), values=[Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='MapsTrainingStorage', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='isModeSelected', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='mapsTrainingController', ctx=Load()), attr='isMapsTrainingEnabled', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "MapsTrainingStorage._determineSelection", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='arenaVisitor', ctx=Load()), attr='gui', ctx=Load()), attr='isMapsTraining', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "maps_training_storage", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "dependency", 
+      "scope": "MapsTrainingStorage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "IMapsTrainingController", 
+      "scope": "MapsTrainingStorage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "super", 
+      "scope": "MapsTrainingStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "MapsTrainingStorage", 
+      "scope": "MapsTrainingStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "MapsTrainingStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "MapsTrainingStorage.isModeSelected"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "arenaVisitor", 
+      "scope": "MapsTrainingStorage._determineSelection"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SessionStorage"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "maps_training_storage", 
+      "target_name": "gui.prb_control.storages.local_storage"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "maps_training_storage", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IMapsTrainingController"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "maps_training_storage", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "maps_training_storage.MapsTrainingStorage", 
+      "target_name": "SessionStorage"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "80e56a391dffb95d87b0f1a43c6cfe0492e518bd", 
+  "size_bytes": 627, 
+  "source_path": "scripts/client/gui/prb_control/storages/maps_training_storage.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SessionStorage', ctx=Load())"
+      ], 
+      "bases": [
+        "SessionStorage"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingStorage|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "MapsTrainingStorage", 
+      "qualified_name": "MapsTrainingStorage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingStorage.mapsTrainingController|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "mapsTrainingController", 
+      "qualified_name": "MapsTrainingStorage.mapsTrainingController", 
+      "value_expression": "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='descriptor', ctx=Load()), args=[Name(id='IMapsTrainingController', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingStorage.isModeSelected|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "isModeSelected", 
+      "qualified_name": "MapsTrainingStorage.isModeSelected", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "arenaVisitor"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "MapsTrainingStorage._determineSelection|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "_determineSelection", 
+      "qualified_name": "MapsTrainingStorage._determineSelection", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

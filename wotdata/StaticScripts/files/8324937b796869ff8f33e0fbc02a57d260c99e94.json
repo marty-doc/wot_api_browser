@@ -1,0 +1,196 @@
+{
+  "analyzed_source_sha1": "645387184c24a62bfab89e4bd0d22e7dd879ae22", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "ContactNoteManageViewMeta.sendData"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "ContactNoteManageViewMeta.as_setUserPropsS"
+    }, 
+    {
+      "attribute": "as_setUserProps", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_setUserProps", 
+      "line_number": 11, 
+      "scope": "ContactNoteManageViewMeta.as_setUserPropsS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "ContactNoteManageViewMeta.as_setUserPropsS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ContactNoteManageViewMeta.sendData", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "ContactNoteManageViewMeta.as_setUserPropsS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ContactNoteManageViewMeta.as_setUserPropsS", 
+      "target_name": "self.flashObject.as_setUserProps"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "ContactNoteManageViewMeta.as_setUserPropsS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "ContactNoteManageViewMeta.as_setUserPropsS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_setUserProps', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "ContactNoteManageViewMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "ContactNoteManageViewMeta.sendData"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "ContactNoteManageViewMeta.as_setUserPropsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "ContactNoteManageViewMeta.as_setUserPropsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "value", 
+      "scope": "ContactNoteManageViewMeta.as_setUserPropsS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseManageContactViewMeta"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ContactNoteManageViewMeta", 
+      "target_name": "messenger.gui.Scaleform.meta.BaseManageContactViewMeta"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "ContactNoteManageViewMeta.ContactNoteManageViewMeta", 
+      "target_name": "BaseManageContactViewMeta"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "645387184c24a62bfab89e4bd0d22e7dd879ae22", 
+  "size_bytes": 467, 
+  "source_path": "scripts/client/messenger/gui/Scaleform/meta/ContactNoteManageViewMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseManageContactViewMeta', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseManageContactViewMeta"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContactNoteManageViewMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "ContactNoteManageViewMeta", 
+      "qualified_name": "ContactNoteManageViewMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "data"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContactNoteManageViewMeta.sendData|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "sendData", 
+      "qualified_name": "ContactNoteManageViewMeta.sendData", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ContactNoteManageViewMeta.as_setUserPropsS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_setUserPropsS", 
+      "qualified_name": "ContactNoteManageViewMeta.as_setUserPropsS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

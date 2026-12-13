@@ -1,0 +1,937 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "675fa16690076545249b698eb7be16368c891d33", 
+  "attribute_accesses": [
+    {
+      "attribute": "fetchURL", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.fetchURL", 
+      "line_number": 10, 
+      "scope": "_webUrlFetcher"
+    }, 
+    {
+      "attribute": "create_requester", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequester.create_requester", 
+      "line_number": 31, 
+      "scope": "WebFactory.createWebRequester"
+    }, 
+    {
+      "attribute": "WGNI_JWT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOKEN_TYPE.WGNI_JWT", 
+      "line_number": 34, 
+      "scope": "WebFactory.createTokenRequester"
+    }, 
+    {
+      "attribute": "create_requester", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequester.create_requester", 
+      "line_number": 46, 
+      "scope": "FakeWebFactory.createWebRequester"
+    }, 
+    {
+      "attribute": "WGNI", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "TOKEN_TYPE.WGNI", 
+      "line_number": 49, 
+      "scope": "FakeWebFactory.createTokenRequester"
+    }
+  ], 
+  "bytecode_size_bytes": 3520, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 6, 
+      "relation_type": "CALLS", 
+      "source_name": "_webUrlFetcher", 
+      "target_name": "BigWorld.fetchURL"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "WebFactory.createWebRequester", 
+      "target_name": "WebRequester.create_requester"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebFactory.createTokenRequester", 
+      "target_name": "getTokenRequester"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 37, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "WebFactory.createWgcgRequester", 
+      "target_name": "WgcgRequester"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 40, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "WebFactory.createWgcgRequestsController", 
+      "target_name": "WgcgRequestsController"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FakeWebFactory.createWebRequester", 
+      "target_name": "WebRequester.create_requester"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 46, 
+      "positional_argument_count": 5, 
+      "relation_type": "CALLS", 
+      "source_name": "FakeWebFactory.createWebRequester", 
+      "target_name": "_Wgcg"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "cache"
+      ], 
+      "line_number": 49, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FakeWebFactory.createTokenRequester", 
+      "target_name": "TokenRequester"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 52, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FakeWebFactory.createWgcgRequester", 
+      "target_name": "WgcgRequester"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 55, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "FakeWebFactory.createWgcgRequestsController", 
+      "target_name": "WgcgRequestsController"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 58, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "factory", 
+      "target_name": "WebFactory"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "_webUrlFetcher", 
+      "value_expression": "Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='fetchURL', ctx=Load()), args=[Name(id='url', ctx=Load()), Name(id='callback', ctx=Load()), Name(id='headers', ctx=Load()), Name(id='timeout', ctx=Load()), Name(id='method', ctx=Load()), Name(id='postData', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 16, 
+      "scope": "_WebFactory.createWebRequester"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 19, 
+      "scope": "_WebFactory.createTokenRequester"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 22, 
+      "scope": "_WebFactory.createWgcgRequester"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 25, 
+      "scope": "_WebFactory.createWgcgRequestsController"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "WebFactory.createWebRequester", 
+      "value_expression": "Call(func=Attribute(value=Name(id='WebRequester', ctx=Load()), attr='create_requester', ctx=Load()), args=[Name(id='_webUrlFetcher', ctx=Load()), Name(id='settings', ctx=Load())], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "WebFactory.createTokenRequester", 
+      "value_expression": "Call(func=Name(id='getTokenRequester', ctx=Load()), args=[Attribute(value=Name(id='TOKEN_TYPE', ctx=Load()), attr='WGNI_JWT', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 37, 
+      "scope": "WebFactory.createWgcgRequester", 
+      "value_expression": "Call(func=Name(id='WgcgRequester', ctx=Load()), args=[Name(id='webRequester', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 40, 
+      "scope": "WebFactory.createWgcgRequestsController", 
+      "value_expression": "Call(func=Name(id='WgcgRequestsController', ctx=Load()), args=[Name(id='webCtrl', ctx=Load()), Name(id='clanRequester', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 46, 
+      "scope": "FakeWebFactory.createWebRequester", 
+      "value_expression": "Call(func=Attribute(value=Name(id='WebRequester', ctx=Load()), attr='create_requester', ctx=Load()), args=[Name(id='_webUrlFetcher', ctx=Load()), Call(func=Name(id='_Wgcg', ctx=Load()), args=[Name(id='True', ctx=Load()), Name(id='None', ctx=Load()), Str(s='fake'), Name(id='False', ctx=Load()), Name(id='False', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=Name(id='args', ctx=Load()), kwargs=Name(id='kwargs', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 49, 
+      "scope": "FakeWebFactory.createTokenRequester", 
+      "value_expression": "Call(func=Name(id='TokenRequester', ctx=Load()), args=[Attribute(value=Name(id='TOKEN_TYPE', ctx=Load()), attr='WGNI', ctx=Load())], keywords=[keyword(arg='cache', value=Name(id='False', ctx=Load()))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 52, 
+      "scope": "FakeWebFactory.createWgcgRequester", 
+      "value_expression": "Call(func=Name(id='WgcgRequester', ctx=Load()), args=[Name(id='webRequester', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 55, 
+      "scope": "FakeWebFactory.createWgcgRequestsController", 
+      "value_expression": "Call(func=Name(id='WgcgRequestsController', ctx=Load()), args=[Name(id='webCtrl', ctx=Load()), Name(id='clanRequester', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_jgezdx', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\1c717f8769c7_factory.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 2042, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 3520, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:22:28 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:22:28 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "factory", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "BigWorld", 
+      "scope": "_webUrlFetcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "url", 
+      "scope": "_webUrlFetcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "callback", 
+      "scope": "_webUrlFetcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "headers", 
+      "scope": "_webUrlFetcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "timeout", 
+      "scope": "_webUrlFetcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "method", 
+      "scope": "_webUrlFetcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "postData", 
+      "scope": "_webUrlFetcher"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "NotImplementedError", 
+      "scope": "_WebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "NotImplementedError", 
+      "scope": "_WebFactory.createTokenRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "NotImplementedError", 
+      "scope": "_WebFactory.createWgcgRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "NotImplementedError", 
+      "scope": "_WebFactory.createWgcgRequestsController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "WebRequester", 
+      "scope": "WebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "_webUrlFetcher", 
+      "scope": "WebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "settings", 
+      "scope": "WebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "args", 
+      "scope": "WebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "kwargs", 
+      "scope": "WebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "getTokenRequester", 
+      "scope": "WebFactory.createTokenRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "TOKEN_TYPE", 
+      "scope": "WebFactory.createTokenRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "WgcgRequester", 
+      "scope": "WebFactory.createWgcgRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "webRequester", 
+      "scope": "WebFactory.createWgcgRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "WgcgRequestsController", 
+      "scope": "WebFactory.createWgcgRequestsController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "webCtrl", 
+      "scope": "WebFactory.createWgcgRequestsController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 40, 
+      "name": "clanRequester", 
+      "scope": "WebFactory.createWgcgRequestsController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "WebRequester", 
+      "scope": "FakeWebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "_webUrlFetcher", 
+      "scope": "FakeWebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "_Wgcg", 
+      "scope": "FakeWebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "True", 
+      "scope": "FakeWebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "None", 
+      "scope": "FakeWebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "False", 
+      "scope": "FakeWebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "False", 
+      "scope": "FakeWebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "args", 
+      "scope": "FakeWebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "kwargs", 
+      "scope": "FakeWebFactory.createWebRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "TokenRequester", 
+      "scope": "FakeWebFactory.createTokenRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "TOKEN_TYPE", 
+      "scope": "FakeWebFactory.createTokenRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 49, 
+      "name": "False", 
+      "scope": "FakeWebFactory.createTokenRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "WgcgRequester", 
+      "scope": "FakeWebFactory.createWgcgRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 52, 
+      "name": "webRequester", 
+      "scope": "FakeWebFactory.createWgcgRequester"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "WgcgRequestsController", 
+      "scope": "FakeWebFactory.createWgcgRequestsController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "webCtrl", 
+      "scope": "FakeWebFactory.createWgcgRequestsController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 55, 
+      "name": "clanRequester", 
+      "scope": "FakeWebFactory.createWgcgRequestsController"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 58, 
+      "name": "WebFactory", 
+      "scope": "factory"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "factory", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "WebRequester", 
+          "name": "Requester"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "factory", 
+      "target_name": "client_request_lib.requester"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TOKEN_TYPE"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "factory", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TokenRequester"
+        }, 
+        {
+          "alias": "", 
+          "name": "getTokenRequester"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "factory", 
+      "target_name": "gui.shared.utils.requesters"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WgcgRequester"
+        }, 
+        {
+          "alias": "", 
+          "name": "WgcgRequestsController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "factory", 
+      "target_name": "gui.wgcg.requests"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_Wgcg"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "factory", 
+      "target_name": "helpers.server_settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "factory._WebFactory", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 28, 
+      "relation_type": "INHERITS", 
+      "source_name": "factory.WebFactory", 
+      "target_name": "_WebFactory"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 43, 
+      "relation_type": "INHERITS", 
+      "source_name": "factory.FakeWebFactory", 
+      "target_name": "_WebFactory"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "b6ace0d929b12756da037f630083ed112b0e5119", 
+  "size_bytes": 2042, 
+  "source_path": "scripts/client/gui/wgcg/factory.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [
+        "url", 
+        "callback", 
+        "headers", 
+        "timeout", 
+        "method", 
+        "postData"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Num(n=30.0)", 
+        "Str(s='GET')", 
+        "Str(s='')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_webUrlFetcher|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "_webUrlFetcher", 
+      "qualified_name": "_webUrlFetcher", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_WebFactory|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "_WebFactory", 
+      "qualified_name": "_WebFactory", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "settings"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_WebFactory.createWebRequester|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 15, 
+      "name": "createWebRequester", 
+      "qualified_name": "_WebFactory.createWebRequester", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_WebFactory.createTokenRequester|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "createTokenRequester", 
+      "qualified_name": "_WebFactory.createTokenRequester", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "webRequester"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_WebFactory.createWgcgRequester|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "createWgcgRequester", 
+      "qualified_name": "_WebFactory.createWgcgRequester", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "webCtrl", 
+        "clanRequester"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_WebFactory.createWgcgRequestsController|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "createWgcgRequestsController", 
+      "qualified_name": "_WebFactory.createWgcgRequestsController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_WebFactory', ctx=Load())"
+      ], 
+      "bases": [
+        "_WebFactory"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebFactory|class", 
+      "kind": "class", 
+      "line": 28, 
+      "name": "WebFactory", 
+      "qualified_name": "WebFactory", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "settings"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebFactory.createWebRequester|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 30, 
+      "name": "createWebRequester", 
+      "qualified_name": "WebFactory.createWebRequester", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebFactory.createTokenRequester|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "createTokenRequester", 
+      "qualified_name": "WebFactory.createTokenRequester", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "webRequester"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebFactory.createWgcgRequester|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "createWgcgRequester", 
+      "qualified_name": "WebFactory.createWgcgRequester", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "webCtrl", 
+        "clanRequester"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WebFactory.createWgcgRequestsController|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 39, 
+      "name": "createWgcgRequestsController", 
+      "qualified_name": "WebFactory.createWgcgRequestsController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_WebFactory', ctx=Load())"
+      ], 
+      "bases": [
+        "_WebFactory"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FakeWebFactory|class", 
+      "kind": "class", 
+      "line": 43, 
+      "name": "FakeWebFactory", 
+      "qualified_name": "FakeWebFactory", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "settings"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FakeWebFactory.createWebRequester|method", 
+      "kind": "method", 
+      "kwarg": "kwargs", 
+      "line": 45, 
+      "name": "createWebRequester", 
+      "qualified_name": "FakeWebFactory.createWebRequester", 
+      "return_annotation": "", 
+      "vararg": "args", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FakeWebFactory.createTokenRequester|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 48, 
+      "name": "createTokenRequester", 
+      "qualified_name": "FakeWebFactory.createTokenRequester", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "webRequester"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FakeWebFactory.createWgcgRequester|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 51, 
+      "name": "createWgcgRequester", 
+      "qualified_name": "FakeWebFactory.createWgcgRequester", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "webCtrl", 
+        "clanRequester"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FakeWebFactory.createWgcgRequestsController|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 54, 
+      "name": "createWgcgRequestsController", 
+      "qualified_name": "FakeWebFactory.createWgcgRequestsController", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "g_webFactory|assignment", 
+      "kind": "assignment", 
+      "line": 58, 
+      "name": "g_webFactory", 
+      "qualified_name": "g_webFactory", 
+      "value_expression": "Call(func=Name(id='WebFactory', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

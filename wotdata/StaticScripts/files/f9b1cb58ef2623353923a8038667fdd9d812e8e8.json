@@ -1,0 +1,382 @@
+{
+  "analyzed_source_sha1": "19572ec75c50ec4bb5300f5cb33ff1e07204e83b", 
+  "attribute_accesses": [
+    {
+      "attribute": "GRINCH_ENTRY_POINT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GRINCH_HANGAR_ALIASES.GRINCH_ENTRY_POINT", 
+      "line_number": 15, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "DEFAULT_SCOPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ScopeTemplates.DEFAULT_SCOPE", 
+      "line_number": 15, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 26, 
+      "scope": "GrinchLobbyBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "SF_LOBBY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "APP_NAME_SPACE.SF_LOBBY", 
+      "line_number": 26, 
+      "scope": "GrinchLobbyBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "LOBBY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EVENT_BUS_SCOPE.LOBBY", 
+      "line_number": 26, 
+      "scope": "GrinchLobbyBusinessHandler.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getViewSettings", 
+      "target_name": "ComponentSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getBusinessHandlers", 
+      "target_name": "GrinchLobbyBusinessHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchLobbyBusinessHandler.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GrinchLobbyBusinessHandler.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "getContextMenuHandlers", 
+      "value_expression": "Tuple(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "getViewSettings", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='ComponentSettings', ctx=Load()), args=[Attribute(value=Name(id='GRINCH_HANGAR_ALIASES', ctx=Load()), attr='GRINCH_ENTRY_POINT', ctx=Load()), Name(id='GrinchBannerEntryPoint', ctx=Load()), Attribute(value=Name(id='ScopeTemplates', ctx=Load()), attr='DEFAULT_SCOPE', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 19, 
+      "scope": "getBusinessHandlers", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='GrinchLobbyBusinessHandler', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ComponentSettings", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "GRINCH_HANGAR_ALIASES", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "GrinchBannerEntryPoint", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ScopeTemplates", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "GrinchLobbyBusinessHandler", 
+      "scope": "getBusinessHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "super", 
+      "scope": "GrinchLobbyBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "GrinchLobbyBusinessHandler", 
+      "scope": "GrinchLobbyBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "GrinchLobbyBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "listeners", 
+      "scope": "GrinchLobbyBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "APP_NAME_SPACE", 
+      "scope": "GrinchLobbyBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "EVENT_BUS_SCOPE", 
+      "scope": "GrinchLobbyBusinessHandler.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GRINCH_HANGAR_ALIASES"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "grinch.gui.Scaleform.genConsts.GRINCH_HANGAR_ALIASES"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ComponentSettings"
+        }, 
+        {
+          "alias": "", 
+          "name": "ScopeTemplates"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.framework"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PackageBusinessHandler"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.framework.package_layout"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "APP_NAME_SPACE"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.app_loader.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EVENT_BUS_SCOPE"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.shared.event_bus"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GrinchBannerEntryPoint"
+        }
+      ], 
+      "line_number": 14, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "grinch.gui.Scaleform.daapi.view.lobby.header.grinch_banner_entry_point"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 22, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.GrinchLobbyBusinessHandler", 
+      "target_name": "PackageBusinessHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "19572ec75c50ec4bb5300f5cb33ff1e07204e83b", 
+  "size_bytes": 1092, 
+  "source_path": "scripts/client/grinch/gui/Scaleform/daapi/view/lobby/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getContextMenuHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "getContextMenuHandlers", 
+      "qualified_name": "getContextMenuHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getViewSettings|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "getViewSettings", 
+      "qualified_name": "getViewSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBusinessHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "getBusinessHandlers", 
+      "qualified_name": "getBusinessHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='PackageBusinessHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "PackageBusinessHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchLobbyBusinessHandler|class", 
+      "kind": "class", 
+      "line": 22, 
+      "name": "GrinchLobbyBusinessHandler", 
+      "qualified_name": "GrinchLobbyBusinessHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchLobbyBusinessHandler.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "__init__", 
+      "qualified_name": "GrinchLobbyBusinessHandler.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GrinchLobbyBusinessHandler.__init__.listeners|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "listeners", 
+      "qualified_name": "GrinchLobbyBusinessHandler.__init__.listeners", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "analyzed_source_sha1": "2a1cb3a6f564b5cc1301b8f8818d0448bf933173", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 4, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "product_purchase_controller", 
+      "target_name": "namedtuple"
+    }
+  ], 
+  "control_flow": [
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 9, 
+      "scope": "IWotShopPurchaseController.purchaseProduct"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "product_purchase_controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "namedtuple", 
+      "scope": "product_purchase_controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "NotImplementedError", 
+      "scope": "IWotShopPurchaseController.purchaseProduct"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "product_purchase_controller", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "product_purchase_controller", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "product_purchase_controller.IWotShopPurchaseController", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2a1cb3a6f564b5cc1301b8f8818d0448bf933173", 
+  "size_bytes": 385, 
+  "source_path": "scripts/client/skeletons/gui/platform/product_purchase_controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "WotShopPrice|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "WotShopPrice", 
+      "qualified_name": "WotShopPrice", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='WotShopPrice'), Tuple(elts=[Str(s='currency'), Str(s='value')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IWotShopPurchaseController|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "IWotShopPurchaseController", 
+      "qualified_name": "IWotShopPurchaseController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "storefront", 
+        "productCode", 
+        "productPrice"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IWotShopPurchaseController.purchaseProduct|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "purchaseProduct", 
+      "qualified_name": "IWotShopPurchaseController.purchaseProduct", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

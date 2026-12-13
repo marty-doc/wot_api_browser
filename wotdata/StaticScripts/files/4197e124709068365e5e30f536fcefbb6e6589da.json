@@ -1,0 +1,181 @@
+{
+  "analyzed_source_sha1": "0a99a505196b2d2f2b5b4e903ce155a544f78f68", 
+  "attribute_accesses": [], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "filedialog", 
+      "target_name": "ImportError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "filedialog", 
+      "target_name": "ImportError"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "filedialog", 
+      "test": "Name(id='PY3', ctx=Load())"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 7, 
+      "scope": "filedialog"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 9, 
+      "scope": "filedialog", 
+      "target": ""
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ImportError', ctx=Load()), args=[Str(s='The FileDialog module is missing. Does your Py2 installation include tkinter?')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 10, 
+      "scope": "filedialog"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 12, 
+      "scope": "filedialog"
+    }, 
+    {
+      "exception_type": "Name(id='ImportError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 14, 
+      "scope": "filedialog", 
+      "target": ""
+    }, 
+    {
+      "exception_expression": "Call(func=Name(id='ImportError', ctx=Load()), args=[Str(s='The tkFileDialog module is missing. Does your Py2 installation include tkinter?')], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "RAISE", 
+      "line": 15, 
+      "scope": "filedialog"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "filedialog", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "PY3", 
+      "scope": "filedialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "ImportError", 
+      "scope": "filedialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ImportError", 
+      "scope": "filedialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "ImportError", 
+      "scope": "filedialog"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ImportError", 
+      "scope": "filedialog"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "filedialog", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PY3"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "filedialog", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "filedialog", 
+      "target_name": "tkinter.filedialog"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "filedialog", 
+      "target_name": "FileDialog"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "*"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "filedialog", 
+      "target_name": "tkFileDialog"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0a99a505196b2d2f2b5b4e903ce155a544f78f68", 
+  "size_bytes": 569, 
+  "source_path": "scripts/common/site-packages/future-1.0.0/tkinter/filedialog.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": []
+}

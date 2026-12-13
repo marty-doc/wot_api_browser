@@ -1,0 +1,553 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "bcd385ae49ca2b21159667af00162d899f284836", 
+  "attribute_accesses": [
+    {
+      "attribute": "ENABLED_DEFAULT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.ENABLED_DEFAULT", 
+      "line_number": 11, 
+      "scope": "EnabledStatus.isEnabled"
+    }, 
+    {
+      "attribute": "ENABLED_BY_USER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.ENABLED_BY_USER", 
+      "line_number": 11, 
+      "scope": "EnabledStatus.isEnabled"
+    }, 
+    {
+      "attribute": "getKeyByValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.getKeyByValue", 
+      "line_number": 23, 
+      "scope": "SoundSystems.getUserName"
+    }, 
+    {
+      "attribute": "UNKNOWN", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cls.UNKNOWN", 
+      "line_number": 23, 
+      "scope": "SoundSystems.getUserName"
+    }
+  ], 
+  "bytecode_size_bytes": 2078, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SoundSystems.getUserName", 
+      "target_name": "cls.getKeyByValue"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "EnabledStatus.isEnabled", 
+      "value_expression": "Compare(left=Name(id='status', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Attribute(value=Name(id='cls', ctx=Load()), attr='ENABLED_DEFAULT', ctx=Load()), Attribute(value=Name(id='cls', ctx=Load()), attr='ENABLED_BY_USER', ctx=Load())], ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "SoundSystems.getUserName", 
+      "value_expression": "BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='cls', ctx=Load()), attr='getKeyByValue', ctx=Load()), args=[Name(id='sysID', ctx=Load())], keywords=[], starargs=None, kwargs=None), Attribute(value=Name(id='cls', ctx=Load()), attr='UNKNOWN', ctx=Load())])"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_wvxabr', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\e7a0bb2033a6_sound_constants.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1128, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2078, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:21:04 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:21:05 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "sound_constants", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "status", 
+      "scope": "EnabledStatus.isEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "cls", 
+      "scope": "EnabledStatus.isEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "cls", 
+      "scope": "EnabledStatus.isEnabled"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "False", 
+      "scope": "sound_constants"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "cls", 
+      "scope": "SoundSystems.getUserName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "sysID", 
+      "scope": "SoundSystems.getUserName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "cls", 
+      "scope": "SoundSystems.getUserName"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 43, 
+      "name": "AUTO_DETECTION", 
+      "scope": "SPEAKERS_CONFIG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "SPEAKER_SETUP_2_0", 
+      "scope": "SPEAKERS_CONFIG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 45, 
+      "name": "SPEAKER_SETUP_5_1", 
+      "scope": "SPEAKERS_CONFIG"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "SPEAKER_SETUP_7_1", 
+      "scope": "SPEAKERS_CONFIG"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CONST_CONTAINER"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "sound_constants", 
+      "target_name": "shared_utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "sound_constants.EnabledStatus", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 17, 
+      "relation_type": "INHERITS", 
+      "source_name": "sound_constants.SoundSystems", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 26, 
+      "relation_type": "INHERITS", 
+      "source_name": "sound_constants.SoundFilters", 
+      "target_name": "CONST_CONTAINER"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 38, 
+      "relation_type": "INHERITS", 
+      "source_name": "sound_constants.SPEAKERS_CONFIG", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "8c8fd66801899d08a793155f18b7932861538411", 
+  "size_bytes": 1128, 
+  "source_path": "scripts/client/gui/sounds/sound_constants.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledStatus|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "EnabledStatus", 
+      "qualified_name": "EnabledStatus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledStatus.ENABLED_DEFAULT|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "ENABLED_DEFAULT", 
+      "qualified_name": "EnabledStatus.ENABLED_DEFAULT", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledStatus.ENABLED_BY_USER|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "ENABLED_BY_USER", 
+      "qualified_name": "EnabledStatus.ENABLED_BY_USER", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledStatus.DISABLED|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "DISABLED", 
+      "qualified_name": "EnabledStatus.DISABLED", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "status"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EnabledStatus.isEnabled|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "isEnabled", 
+      "qualified_name": "EnabledStatus.isEnabled", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PLAYING_SOUND_CHECK_PERIOD|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "PLAYING_SOUND_CHECK_PERIOD", 
+      "qualified_name": "PLAYING_SOUND_CHECK_PERIOD", 
+      "value_expression": "Num(n=1.0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IS_ADVANCED_LOGGING|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "IS_ADVANCED_LOGGING", 
+      "qualified_name": "IS_ADVANCED_LOGGING", 
+      "value_expression": "Name(id='False', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundSystems|class", 
+      "kind": "class", 
+      "line": 17, 
+      "name": "SoundSystems", 
+      "qualified_name": "SoundSystems", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundSystems.UNKNOWN|assignment", 
+      "kind": "assignment", 
+      "line": 18, 
+      "name": "UNKNOWN", 
+      "qualified_name": "SoundSystems.UNKNOWN", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundSystems.WWISE|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "WWISE", 
+      "qualified_name": "SoundSystems.WWISE", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "sysID"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundSystems.getUserName|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "getUserName", 
+      "qualified_name": "SoundSystems.getUserName", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CONST_CONTAINER', ctx=Load())"
+      ], 
+      "bases": [
+        "CONST_CONTAINER"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundFilters|class", 
+      "kind": "class", 
+      "line": 26, 
+      "name": "SoundFilters", 
+      "qualified_name": "SoundFilters", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundFilters.EMPTY|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "EMPTY", 
+      "qualified_name": "SoundFilters.EMPTY", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundFilters.FILTERED_HANGAR|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "FILTERED_HANGAR", 
+      "qualified_name": "SoundFilters.FILTERED_HANGAR", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundFilters.FORT_FILTER|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "FORT_FILTER", 
+      "qualified_name": "SoundFilters.FORT_FILTER", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundFilters.HANGAR_OVERLAY|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "HANGAR_OVERLAY", 
+      "qualified_name": "SoundFilters.HANGAR_OVERLAY", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundFilters.MARATHON_FILTER|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "MARATHON_FILTER", 
+      "qualified_name": "SoundFilters.MARATHON_FILTER", 
+      "value_expression": "Num(n=6)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundFilters.HANGAR_PLACE_TASKS_DAILY|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "HANGAR_PLACE_TASKS_DAILY", 
+      "qualified_name": "SoundFilters.HANGAR_PLACE_TASKS_DAILY", 
+      "value_expression": "Num(n=7)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundFilters.HANGAR_PLACE_TASKS_MISSIONS|assignment", 
+      "kind": "assignment", 
+      "line": 33, 
+      "name": "HANGAR_PLACE_TASKS_MISSIONS", 
+      "qualified_name": "SoundFilters.HANGAR_PLACE_TASKS_MISSIONS", 
+      "value_expression": "Num(n=8)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundFilters.HANGAR_PLACE_TASKS_EVENTS|assignment", 
+      "kind": "assignment", 
+      "line": 34, 
+      "name": "HANGAR_PLACE_TASKS_EVENTS", 
+      "qualified_name": "SoundFilters.HANGAR_PLACE_TASKS_EVENTS", 
+      "value_expression": "Num(n=10)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SoundFilters.HANGAR_PLACE_TASKS_BATTLE_MATTERS|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "HANGAR_PLACE_TASKS_BATTLE_MATTERS", 
+      "qualified_name": "SoundFilters.HANGAR_PLACE_TASKS_BATTLE_MATTERS", 
+      "value_expression": "Num(n=11)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SPEAKERS_CONFIG|class", 
+      "kind": "class", 
+      "line": 38, 
+      "name": "SPEAKERS_CONFIG", 
+      "qualified_name": "SPEAKERS_CONFIG", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SPEAKERS_CONFIG.AUTO_DETECTION|assignment", 
+      "kind": "assignment", 
+      "line": 39, 
+      "name": "AUTO_DETECTION", 
+      "qualified_name": "SPEAKERS_CONFIG.AUTO_DETECTION", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SPEAKERS_CONFIG.SPEAKER_SETUP_2_0|assignment", 
+      "kind": "assignment", 
+      "line": 40, 
+      "name": "SPEAKER_SETUP_2_0", 
+      "qualified_name": "SPEAKERS_CONFIG.SPEAKER_SETUP_2_0", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SPEAKERS_CONFIG.SPEAKER_SETUP_5_1|assignment", 
+      "kind": "assignment", 
+      "line": 41, 
+      "name": "SPEAKER_SETUP_5_1", 
+      "qualified_name": "SPEAKERS_CONFIG.SPEAKER_SETUP_5_1", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SPEAKERS_CONFIG.SPEAKER_SETUP_7_1|assignment", 
+      "kind": "assignment", 
+      "line": 42, 
+      "name": "SPEAKER_SETUP_7_1", 
+      "qualified_name": "SPEAKERS_CONFIG.SPEAKER_SETUP_7_1", 
+      "value_expression": "Num(n=7)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SPEAKERS_CONFIG.RANGE|assignment", 
+      "kind": "assignment", 
+      "line": 43, 
+      "name": "RANGE", 
+      "qualified_name": "SPEAKERS_CONFIG.RANGE", 
+      "value_expression": "Tuple(elts=[Name(id='AUTO_DETECTION', ctx=Load()), Name(id='SPEAKER_SETUP_2_0', ctx=Load()), Name(id='SPEAKER_SETUP_5_1', ctx=Load()), Name(id='SPEAKER_SETUP_7_1', ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

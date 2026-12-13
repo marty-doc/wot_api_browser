@@ -1,0 +1,495 @@
+{
+  "analyzed_source_sha1": "c0f7ccd6f13034b01ffdcc4f919d0c84ab521bd3", 
+  "attribute_accesses": [
+    {
+      "attribute": "request", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.prbEntity.request", 
+      "line_number": 16, 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "attribute": "prbEntity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.prbEntity", 
+      "line_number": 16, 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "attribute": "__sendInvitesCallback", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__sendInvitesCallback", 
+      "line_number": 16, 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "attribute": "getCode", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "response.getCode", 
+      "line_number": 19, 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "attribute": "NO_ERRORS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ResponseCodes.NO_ERRORS", 
+      "line_number": 19, 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "attribute": "pushI18nMessage", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SystemMessages.pushI18nMessage", 
+      "line_number": 21, 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "attribute": "STRONGHOLD_INVITE_SENDINVITETOUSERNAME", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "INVITES.STRONGHOLD_INVITE_SENDINVITETOUSERNAME", 
+      "line_number": 21, 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "attribute": "Information", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SystemMessages.SM_TYPE.Information", 
+      "line_number": 21, 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "attribute": "SM_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "SystemMessages.SM_TYPE", 
+      "line_number": 21, 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "attribute": "getUserName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getUserName", 
+      "line_number": 21, 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdSendInvitesWindow.sendInvites", 
+      "target_name": "self.prbEntity.request"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdSendInvitesWindow.sendInvites", 
+      "target_name": "SendInvitesExternalBattleUnitCtx"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdSendInvitesWindow.sendInvites", 
+      "target_name": "partial"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdSendInvitesWindow.__sendInvitesCallback", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdSendInvitesWindow.__sendInvitesCallback", 
+      "target_name": "response.getCode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "type", 
+        "name"
+      ], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdSendInvitesWindow.__sendInvitesCallback", 
+      "target_name": "SystemMessages.pushI18nMessage"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StrongholdSendInvitesWindow.__sendInvitesCallback", 
+      "target_name": "self.getUserName"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "StrongholdSendInvitesWindow.sendInvites", 
+      "test": "Name(id='accountsToInvite', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback", 
+      "test": "BoolOp(op=And(), values=[Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='response', ctx=Load()), Name(id='Response', ctx=Load())], keywords=[], starargs=None, kwargs=None), Compare(left=Call(func=Attribute(value=Name(id='response', ctx=Load()), attr='getCode', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), ops=[Eq()], comparators=[Attribute(value=Name(id='ResponseCodes', ctx=Load()), attr='NO_ERRORS', ctx=Load())])])"
+    }, 
+    {
+      "iterator": "Name(id='accountsToInvite', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 20, 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback", 
+      "target": "Name(id='userId', ctx=Store())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "StrongholdSendInvitesWindow", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "accountsToInvite", 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "SendInvitesExternalBattleUnitCtx", 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "accountsToInvite", 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "comment", 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "partial", 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "accountsToInvite", 
+      "scope": "StrongholdSendInvitesWindow.sendInvites"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "isinstance", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "response", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "Response", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "response", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "ResponseCodes", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "accountsToInvite", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "SystemMessages", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "INVITES", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "SystemMessages", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "userId", 
+      "scope": "StrongholdSendInvitesWindow.__sendInvitesCallback"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StrongholdSendInvitesWindow", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "partial"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StrongholdSendInvitesWindow", 
+      "target_name": "functools"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SendInvitesExternalBattleUnitCtx"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StrongholdSendInvitesWindow", 
+      "target_name": "gui.prb_control.entities.base.external_battle_unit.base_external_battle_ctx"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SendInvitesWindow"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StrongholdSendInvitesWindow", 
+      "target_name": "gui.Scaleform.daapi.view.lobby.SendInvitesWindow"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Response"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StrongholdSendInvitesWindow", 
+      "target_name": "gui.shared.utils.requesters.abstract"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UsersInfoHelper"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StrongholdSendInvitesWindow", 
+      "target_name": "gui.shared.view_helpers.UsersInfoHelper"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ResponseCodes"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StrongholdSendInvitesWindow", 
+      "target_name": "client_request_lib.exceptions"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SystemMessages"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StrongholdSendInvitesWindow", 
+      "target_name": "gui"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "INVITES"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "StrongholdSendInvitesWindow", 
+      "target_name": "gui.Scaleform.locale.INVITES"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "StrongholdSendInvitesWindow.StrongholdSendInvitesWindow", 
+      "target_name": "SendInvitesWindow"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "StrongholdSendInvitesWindow.StrongholdSendInvitesWindow", 
+      "target_name": "UsersInfoHelper"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "c0f7ccd6f13034b01ffdcc4f919d0c84ab521bd3", 
+  "size_bytes": 1341, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/fortifications/StrongholdSendInvitesWindow.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='SendInvitesWindow', ctx=Load())", 
+        "Name(id='UsersInfoHelper', ctx=Load())"
+      ], 
+      "bases": [
+        "SendInvitesWindow", 
+        "UsersInfoHelper"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdSendInvitesWindow|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "StrongholdSendInvitesWindow", 
+      "qualified_name": "StrongholdSendInvitesWindow", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "accountsToInvite", 
+        "comment"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdSendInvitesWindow.sendInvites|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "sendInvites", 
+      "qualified_name": "StrongholdSendInvitesWindow.sendInvites", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "accountsToInvite", 
+        "response"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StrongholdSendInvitesWindow.__sendInvitesCallback|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "__sendInvitesCallback", 
+      "qualified_name": "StrongholdSendInvitesWindow.__sendInvitesCallback", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

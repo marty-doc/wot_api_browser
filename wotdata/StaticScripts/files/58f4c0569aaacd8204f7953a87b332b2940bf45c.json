@@ -1,0 +1,396 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "0783b8526fdc927d2909750cb3aba3112dec8c1e", 
+  "attribute_accesses": [
+    {
+      "attribute": "bonusType", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.bonusType", 
+      "line_number": 17, 
+      "scope": "CellArenaScopeContext.__init__"
+    }, 
+    {
+      "attribute": "bonusCapsOverrides", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.bonusCapsOverrides", 
+      "line_number": 18, 
+      "scope": "CellArenaScopeContext.__init__"
+    }, 
+    {
+      "attribute": "gameplayID", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.gameplayID", 
+      "line_number": 19, 
+      "scope": "CellArenaScopeContext.__init__"
+    }, 
+    {
+      "attribute": "CLIENT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GameParamsScopeFlags.CLIENT", 
+      "line_number": 23, 
+      "scope": "clientFilter"
+    }, 
+    {
+      "attribute": "CELL_ARENA", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "GameParamsScopeFlags.CELL_ARENA", 
+      "line_number": 27, 
+      "scope": "cellArenaFilter"
+    }
+  ], 
+  "bytecode_size_bytes": 1406, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "clientFilter", 
+      "target_name": "bool"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "cellArenaFilter", 
+      "target_name": "bool"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 17, 
+      "scope": "CellArenaScopeContext.__init__", 
+      "target": "self.bonusType", 
+      "value_expression": "Name(id='bonusType', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "CellArenaScopeContext.__init__", 
+      "target": "self.bonusCapsOverrides", 
+      "value_expression": "Name(id='bonusCapsOverrides', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 19, 
+      "scope": "CellArenaScopeContext.__init__", 
+      "target": "self.gameplayID", 
+      "value_expression": "Name(id='gameplayID', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "clientFilter", 
+      "value_expression": "Call(func=Name(id='bool', ctx=Load()), args=[BinOp(left=Name(id='params', ctx=Load()), op=BitAnd(), right=Attribute(value=Name(id='GameParamsScopeFlags', ctx=Load()), attr='CLIENT', ctx=Load()))], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "cellArenaFilter", 
+      "value_expression": "Call(func=Name(id='bool', ctx=Load()), args=[BinOp(left=Name(id='params', ctx=Load()), op=BitAnd(), right=Attribute(value=Name(id='GameParamsScopeFlags', ctx=Load()), attr='CELL_ARENA', ctx=Load()))], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_jgnh0w', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\58f4c0569aaa_scope.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 725, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1406, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:19:20 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:19:20 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "scope", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "CellArenaScopeContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "bonusType", 
+      "scope": "CellArenaScopeContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "CellArenaScopeContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "bonusCapsOverrides", 
+      "scope": "CellArenaScopeContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "CellArenaScopeContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "gameplayID", 
+      "scope": "CellArenaScopeContext.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "bool", 
+      "scope": "clientFilter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "params", 
+      "scope": "clientFilter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "GameParamsScopeFlags", 
+      "scope": "clientFilter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "bool", 
+      "scope": "cellArenaFilter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "params", 
+      "scope": "cellArenaFilter"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "GameParamsScopeFlags", 
+      "scope": "cellArenaFilter"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "scope", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IntEnum"
+        }, 
+        {
+          "alias": "", 
+          "name": "unique"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "scope", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "scope.GameParamsScopeFlags", 
+      "target_name": "IntEnum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "scope.CellArenaScopeContext", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5207af65af7bc9ce31fc47427f16dfd740580a75", 
+  "size_bytes": 725, 
+  "source_path": "scripts/common/game_params_common/scope.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IntEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "IntEnum"
+      ], 
+      "decorators": [
+        "Name(id='unique', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameParamsScopeFlags|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "GameParamsScopeFlags", 
+      "qualified_name": "GameParamsScopeFlags", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameParamsScopeFlags.BASE|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "BASE", 
+      "qualified_name": "GameParamsScopeFlags.BASE", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameParamsScopeFlags.CLIENT|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "CLIENT", 
+      "qualified_name": "GameParamsScopeFlags.CLIENT", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameParamsScopeFlags.CELL_ARENA|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "CELL_ARENA", 
+      "qualified_name": "GameParamsScopeFlags.CELL_ARENA", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CellArenaScopeContext|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "CellArenaScopeContext", 
+      "qualified_name": "CellArenaScopeContext", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CellArenaScopeContext.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "__slots__", 
+      "qualified_name": "CellArenaScopeContext.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='bonusType'), Str(s='bonusCapsOverrides'), Str(s='gameplayID')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "bonusType", 
+        "bonusCapsOverrides", 
+        "gameplayID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CellArenaScopeContext.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "__init__", 
+      "qualified_name": "CellArenaScopeContext.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "params"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "clientFilter|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "clientFilter", 
+      "qualified_name": "clientFilter", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "params"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "cellArenaFilter|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "cellArenaFilter", 
+      "qualified_name": "cellArenaFilter", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

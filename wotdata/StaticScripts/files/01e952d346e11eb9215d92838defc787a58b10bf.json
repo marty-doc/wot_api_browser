@@ -1,0 +1,311 @@
+{
+  "analyzed_source_sha1": "6fb75daf964cd2cde493a41037c79d34d11fa4e9", 
+  "attribute_accesses": [
+    {
+      "attribute": "ARENA_GUI_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "fun_constants.ARENA_GUI_TYPE", 
+      "line_number": 8, 
+      "scope": "injectConsts"
+    }, 
+    {
+      "attribute": "ARENA_BONUS_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "fun_constants.ARENA_BONUS_TYPE", 
+      "line_number": 9, 
+      "scope": "injectConsts"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "constants.INBATTLE_CONFIGS.append", 
+      "line_number": 10, 
+      "scope": "injectConsts"
+    }, 
+    {
+      "attribute": "INBATTLE_CONFIGS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "constants.INBATTLE_CONFIGS", 
+      "line_number": 10, 
+      "scope": "injectConsts"
+    }, 
+    {
+      "attribute": "FUN_GAME_PARAMS_KEY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "fun_constants.FUN_GAME_PARAMS_KEY", 
+      "line_number": 10, 
+      "scope": "injectConsts"
+    }, 
+    {
+      "attribute": "TYPES_WITH_EXTRA_DATA", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "constants.INVITATION_TYPE.TYPES_WITH_EXTRA_DATA", 
+      "line_number": 15, 
+      "scope": "injectSquadConsts"
+    }, 
+    {
+      "attribute": "INVITATION_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "constants.INVITATION_TYPE", 
+      "line_number": 15, 
+      "scope": "injectSquadConsts"
+    }, 
+    {
+      "attribute": "FUN_RANDOM", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "fun_constants.INVITATION_TYPE.FUN_RANDOM", 
+      "line_number": 15, 
+      "scope": "injectSquadConsts"
+    }, 
+    {
+      "attribute": "INVITATION_TYPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "fun_constants.INVITATION_TYPE", 
+      "line_number": 15, 
+      "scope": "injectSquadConsts"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "injectConsts", 
+      "target_name": "addArenaGuiTypesFromExtension"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "injectConsts", 
+      "target_name": "addArenaBonusTypesFromExtension"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "injectConsts", 
+      "target_name": "constants.INBATTLE_CONFIGS.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "injectSquadConsts", 
+      "target_name": "initSquadCommonTypes"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "AUGMENTED_ASSIGNMENT", 
+      "line": 15, 
+      "operator": "Add", 
+      "scope": "injectSquadConsts", 
+      "target": "constants.INVITATION_TYPE.TYPES_WITH_EXTRA_DATA", 
+      "value_expression": "Tuple(elts=[Attribute(value=Attribute(value=Name(id='fun_constants', ctx=Load()), attr='INVITATION_TYPE', ctx=Load()), attr='FUN_RANDOM', ctx=Load())], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "addArenaGuiTypesFromExtension", 
+      "scope": "injectConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "fun_constants", 
+      "scope": "injectConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "personality", 
+      "scope": "injectConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "addArenaBonusTypesFromExtension", 
+      "scope": "injectConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "fun_constants", 
+      "scope": "injectConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "personality", 
+      "scope": "injectConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "constants", 
+      "scope": "injectConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "fun_constants", 
+      "scope": "injectConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "initSquadCommonTypes", 
+      "scope": "injectSquadConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "fun_constants", 
+      "scope": "injectSquadConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "personality", 
+      "scope": "injectSquadConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "constants", 
+      "scope": "injectSquadConsts"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "fun_constants", 
+      "scope": "injectSquadConsts"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "addArenaGuiTypesFromExtension"
+        }, 
+        {
+          "alias": "", 
+          "name": "initSquadCommonTypes"
+        }, 
+        {
+          "alias": "", 
+          "name": "addArenaBonusTypesFromExtension"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "constants_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fun_constants"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "fun_random_common"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6fb75daf964cd2cde493a41037c79d34d11fa4e9", 
+  "size_bytes": 757, 
+  "source_path": "scripts/common/fun_random_common/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "personality"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "injectConsts|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "injectConsts", 
+      "qualified_name": "injectConsts", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "personality"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "injectSquadConsts|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "injectSquadConsts", 
+      "qualified_name": "injectSquadConsts", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "analyzed_source_sha1": "bf97243d118b45f98f86385c4963f3db3dfc1e3a", 
+  "attribute_accesses": [
+    {
+      "attribute": "encodestring", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "base64.encodestring", 
+      "line_number": 5, 
+      "scope": "base64_encode"
+    }, 
+    {
+      "attribute": "decodestring", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "base64.decodestring", 
+      "line_number": 10, 
+      "scope": "base64_decode"
+    }, 
+    {
+      "attribute": "encodestring", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "base64.encodestring", 
+      "line_number": 26, 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "attribute": "decodestring", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "base64.decodestring", 
+      "line_number": 32, 
+      "scope": "IncrementalDecoder.decode"
+    }, 
+    {
+      "attribute": "CodecInfo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "codecs.CodecInfo", 
+      "line_number": 44, 
+      "scope": "getregentry"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 5, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "base64_encode", 
+      "target_name": "base64.encodestring"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 6, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "base64_encode", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "base64_decode", 
+      "target_name": "base64.decodestring"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "base64_decode", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Codec.encode", 
+      "target_name": "base64_encode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Codec.decode", 
+      "target_name": "base64_decode"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "IncrementalEncoder.encode", 
+      "target_name": "base64.encodestring"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "IncrementalDecoder.decode", 
+      "target_name": "base64.decodestring"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "name", 
+        "encode", 
+        "decode", 
+        "incrementalencoder", 
+        "incrementaldecoder", 
+        "streamwriter", 
+        "streamreader", 
+        "_is_text_encoding"
+      ], 
+      "line_number": 44, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getregentry", 
+      "target_name": "codecs.CodecInfo"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 6, 
+      "scope": "base64_encode", 
+      "value_expression": "Tuple(elts=[Name(id='output', ctx=Load()), Call(func=Name(id='len', ctx=Load()), args=[Name(id='input', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "base64_decode", 
+      "value_expression": "Tuple(elts=[Name(id='output', ctx=Load()), Call(func=Name(id='len', ctx=Load()), args=[Name(id='input', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "Codec.encode", 
+      "value_expression": "Call(func=Name(id='base64_encode', ctx=Load()), args=[Name(id='input', ctx=Load()), Name(id='errors', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "Codec.decode", 
+      "value_expression": "Call(func=Name(id='base64_decode', ctx=Load()), args=[Name(id='input', ctx=Load()), Name(id='errors', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "IncrementalEncoder.encode", 
+      "value_expression": "Call(func=Attribute(value=Name(id='base64', ctx=Load()), attr='encodestring', ctx=Load()), args=[Name(id='input', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "IncrementalDecoder.decode", 
+      "value_expression": "Call(func=Attribute(value=Name(id='base64', ctx=Load()), attr='decodestring', ctx=Load()), args=[Name(id='input', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 44, 
+      "scope": "getregentry", 
+      "value_expression": "Call(func=Attribute(value=Name(id='codecs', ctx=Load()), attr='CodecInfo', ctx=Load()), args=[], keywords=[keyword(arg='name', value=Str(s='base64')), keyword(arg='encode', value=Name(id='base64_encode', ctx=Load())), keyword(arg='decode', value=Name(id='base64_decode', ctx=Load())), keyword(arg='incrementalencoder', value=Name(id='IncrementalEncoder', ctx=Load())), keyword(arg='incrementaldecoder', value=Name(id='IncrementalDecoder', ctx=Load())), keyword(arg='streamwriter', value=Name(id='StreamWriter', ctx=Load())), keyword(arg='streamreader', value=Name(id='StreamReader', ctx=Load())), keyword(arg='_is_text_encoding', value=Name(id='False', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "base64_codec", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "base64", 
+      "scope": "base64_encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "input", 
+      "scope": "base64_encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "output", 
+      "scope": "base64_encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "len", 
+      "scope": "base64_encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "input", 
+      "scope": "base64_encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "base64", 
+      "scope": "base64_decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "input", 
+      "scope": "base64_decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "output", 
+      "scope": "base64_decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "len", 
+      "scope": "base64_decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "input", 
+      "scope": "base64_decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "base64_encode", 
+      "scope": "Codec.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "input", 
+      "scope": "Codec.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "errors", 
+      "scope": "Codec.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "base64_decode", 
+      "scope": "Codec.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "input", 
+      "scope": "Codec.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "errors", 
+      "scope": "Codec.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "base64", 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "input", 
+      "scope": "IncrementalEncoder.encode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "base64", 
+      "scope": "IncrementalDecoder.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "input", 
+      "scope": "IncrementalDecoder.decode"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "codecs", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "base64_encode", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "base64_decode", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "IncrementalEncoder", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "IncrementalDecoder", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "StreamWriter", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "StreamReader", 
+      "scope": "getregentry"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 44, 
+      "name": "False", 
+      "scope": "getregentry"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base64_codec", 
+      "target_name": "codecs"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base64_codec", 
+      "target_name": "base64"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "base64_codec.Codec", 
+      "target_name": "codecs.Codec"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 23, 
+      "relation_type": "INHERITS", 
+      "source_name": "base64_codec.IncrementalEncoder", 
+      "target_name": "codecs.IncrementalEncoder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 29, 
+      "relation_type": "INHERITS", 
+      "source_name": "base64_codec.IncrementalDecoder", 
+      "target_name": "codecs.IncrementalDecoder"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 35, 
+      "relation_type": "INHERITS", 
+      "source_name": "base64_codec.StreamWriter", 
+      "target_name": "Codec"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 35, 
+      "relation_type": "INHERITS", 
+      "source_name": "base64_codec.StreamWriter", 
+      "target_name": "codecs.StreamWriter"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 39, 
+      "relation_type": "INHERITS", 
+      "source_name": "base64_codec.StreamReader", 
+      "target_name": "Codec"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 39, 
+      "relation_type": "INHERITS", 
+      "source_name": "base64_codec.StreamReader", 
+      "target_name": "codecs.StreamReader"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "bf97243d118b45f98f86385c4963f3db3dfc1e3a", 
+  "size_bytes": 1250, 
+  "source_path": "scripts/common/Lib/encodings/base64_codec.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "input", 
+        "errors"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='strict')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "base64_encode|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 4, 
+      "name": "base64_encode", 
+      "qualified_name": "base64_encode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "base64_encode.output|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "output", 
+      "qualified_name": "base64_encode.output", 
+      "value_expression": "Call(func=Attribute(value=Name(id='base64', ctx=Load()), attr='encodestring', ctx=Load()), args=[Name(id='input', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "input", 
+        "errors"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='strict')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "base64_decode|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "base64_decode", 
+      "qualified_name": "base64_decode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "base64_decode.output|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "output", 
+      "qualified_name": "base64_decode.output", 
+      "value_expression": "Call(func=Attribute(value=Name(id='base64', ctx=Load()), attr='decodestring', ctx=Load()), args=[Name(id='input', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='Codec', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.Codec"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Codec|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "Codec", 
+      "qualified_name": "Codec", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "input", 
+        "errors"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='strict')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Codec.encode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "encode", 
+      "qualified_name": "Codec.encode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "input", 
+        "errors"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Str(s='strict')"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Codec.decode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "decode", 
+      "qualified_name": "Codec.decode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='IncrementalEncoder', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.IncrementalEncoder"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalEncoder|class", 
+      "kind": "class", 
+      "line": 23, 
+      "name": "IncrementalEncoder", 
+      "qualified_name": "IncrementalEncoder", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "input", 
+        "final"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalEncoder.encode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "encode", 
+      "qualified_name": "IncrementalEncoder.encode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='IncrementalDecoder', ctx=Load())"
+      ], 
+      "bases": [
+        "codecs.IncrementalDecoder"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalDecoder|class", 
+      "kind": "class", 
+      "line": 29, 
+      "name": "IncrementalDecoder", 
+      "qualified_name": "IncrementalDecoder", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "input", 
+        "final"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IncrementalDecoder.decode|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "decode", 
+      "qualified_name": "IncrementalDecoder.decode", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Codec', ctx=Load())", 
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='StreamWriter', ctx=Load())"
+      ], 
+      "bases": [
+        "Codec", 
+        "codecs.StreamWriter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamWriter|class", 
+      "kind": "class", 
+      "line": 35, 
+      "name": "StreamWriter", 
+      "qualified_name": "StreamWriter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='Codec', ctx=Load())", 
+        "Attribute(value=Name(id='codecs', ctx=Load()), attr='StreamReader', ctx=Load())"
+      ], 
+      "bases": [
+        "Codec", 
+        "codecs.StreamReader"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StreamReader|class", 
+      "kind": "class", 
+      "line": 39, 
+      "name": "StreamReader", 
+      "qualified_name": "StreamReader", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getregentry|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 43, 
+      "name": "getregentry", 
+      "qualified_name": "getregentry", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+{
+  "analyzed_source_sha1": "10952110a6a4079f94b54136f41fd91d704118d5", 
+  "attribute_accesses": [
+    {
+      "attribute": "NOTIFICATIONS_LIST", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.NOTIFICATIONS_LIST", 
+      "line_number": 17, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "WINDOW", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WindowLayer.WINDOW", 
+      "line_number": 17, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "NOTIFICATIONS_LIST", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.NOTIFICATIONS_LIST", 
+      "line_number": 17, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "WINDOW_VIEWED_MULTISCOPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ScopeTemplates.WINDOW_VIEWED_MULTISCOPE", 
+      "line_number": 17, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "NOTIFICATION_VIEWER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.NOTIFICATION_VIEWER", 
+      "line_number": 17, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "DEFAULT_SCOPE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ScopeTemplates.DEFAULT_SCOPE", 
+      "line_number": 17, 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "attribute": "NOTIFICATIONS_LIST", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "VIEW_ALIAS.NOTIFICATIONS_LIST", 
+      "line_number": 27, 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "loadViewByCtxEvent", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.loadViewByCtxEvent", 
+      "line_number": 27, 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 28, 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "SF_LOBBY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "app_settings.APP_NAME_SPACE.SF_LOBBY", 
+      "line_number": 28, 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "APP_NAME_SPACE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "app_settings.APP_NAME_SPACE", 
+      "line_number": 28, 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "attribute": "LOBBY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "EVENT_BUS_SCOPE.LOBBY", 
+      "line_number": 28, 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 7, 
+      "relation_type": "CALLS", 
+      "source_name": "getViewSettings", 
+      "target_name": "GroupedViewSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "getViewSettings", 
+      "target_name": "ComponentSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getBusinessHandlers", 
+      "target_name": "NotificationsBusinessHandler"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "NotificationsBusinessHandler.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "NotificationsBusinessHandler.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "getContextMenuHandlers", 
+      "value_expression": "Tuple(elts=[], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "getViewSettings", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='GroupedViewSettings', ctx=Load()), args=[Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='NOTIFICATIONS_LIST', ctx=Load()), Name(id='NotificationListView', ctx=Load()), Str(s='notificationsList.swf'), Attribute(value=Name(id='WindowLayer', ctx=Load()), attr='WINDOW', ctx=Load()), Str(s='notificationsList'), Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='NOTIFICATIONS_LIST', ctx=Load()), Attribute(value=Name(id='ScopeTemplates', ctx=Load()), attr='WINDOW_VIEWED_MULTISCOPE', ctx=Load())], keywords=[], starargs=None, kwargs=None), Call(func=Name(id='ComponentSettings', ctx=Load()), args=[Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='NOTIFICATION_VIEWER', ctx=Load()), Name(id='NotificationPopUpViewer', ctx=Load()), Attribute(value=Name(id='ScopeTemplates', ctx=Load()), attr='DEFAULT_SCOPE', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "getBusinessHandlers", 
+      "value_expression": "Tuple(elts=[Call(func=Name(id='NotificationsBusinessHandler', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "__init__", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "GroupedViewSettings", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "VIEW_ALIAS", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "NotificationListView", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "WindowLayer", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "VIEW_ALIAS", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "ScopeTemplates", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "ComponentSettings", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "VIEW_ALIAS", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "NotificationPopUpViewer", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "ScopeTemplates", 
+      "scope": "getViewSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "NotificationsBusinessHandler", 
+      "scope": "getBusinessHandlers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "VIEW_ALIAS", 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "super", 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "NotificationsBusinessHandler", 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "listeners", 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "app_settings", 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "EVENT_BUS_SCOPE", 
+      "scope": "NotificationsBusinessHandler.__init__"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }, 
+        {
+          "alias": "", 
+          "name": "division"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WindowLayer"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "VIEW_ALIAS"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.daapi.settings.views"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "GroupedViewSettings"
+        }, 
+        {
+          "alias": "", 
+          "name": "ScopeTemplates"
+        }, 
+        {
+          "alias": "", 
+          "name": "ComponentSettings"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.framework"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "PackageBusinessHandler"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.Scaleform.framework.package_layout"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "app_settings", 
+          "name": "settings"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.app_loader"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EVENT_BUS_SCOPE"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "gui.shared"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NotificationListView"
+        }
+      ], 
+      "line_number": 15, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "notification.NotificationListView"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NotificationPopUpViewer"
+        }
+      ], 
+      "line_number": 16, 
+      "relation_type": "IMPORTS", 
+      "source_name": "__init__", 
+      "target_name": "notification.NotificationPopUpViewer"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 24, 
+      "relation_type": "INHERITS", 
+      "source_name": "__init__.NotificationsBusinessHandler", 
+      "target_name": "PackageBusinessHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "10952110a6a4079f94b54136f41fd91d704118d5", 
+  "size_bytes": 1443, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/lobby/notifications/__init__.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getContextMenuHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "getContextMenuHandlers", 
+      "qualified_name": "getContextMenuHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getViewSettings|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "getViewSettings", 
+      "qualified_name": "getViewSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getBusinessHandlers|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "getBusinessHandlers", 
+      "qualified_name": "getBusinessHandlers", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='PackageBusinessHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "PackageBusinessHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "NotificationsBusinessHandler|class", 
+      "kind": "class", 
+      "line": 24, 
+      "name": "NotificationsBusinessHandler", 
+      "qualified_name": "NotificationsBusinessHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "NotificationsBusinessHandler.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "__init__", 
+      "qualified_name": "NotificationsBusinessHandler.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "NotificationsBusinessHandler.__init__.listeners|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "listeners", 
+      "qualified_name": "NotificationsBusinessHandler.__init__.listeners", 
+      "value_expression": "Tuple(elts=[Tuple(elts=[Attribute(value=Name(id='VIEW_ALIAS', ctx=Load()), attr='NOTIFICATIONS_LIST', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='loadViewByCtxEvent', ctx=Load())], ctx=Load())], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

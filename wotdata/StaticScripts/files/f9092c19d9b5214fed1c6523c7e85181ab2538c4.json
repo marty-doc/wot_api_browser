@@ -1,0 +1,420 @@
+{
+  "analyzed_source_sha1": "ac3a53a19d324543cc5218fa814e3e1391456d66", 
+  "attribute_accesses": [
+    {
+      "attribute": "_getViewSettingByID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super()._getViewSettingByID", 
+      "line_number": 9, 
+      "scope": "Comp7BattleLoading._getViewSettingByID"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.update", 
+      "line_number": 10, 
+      "scope": "Comp7BattleLoading._getViewSettingByID"
+    }, 
+    {
+      "attribute": "MINIMAP", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleLoadingTipSetting.OPTIONS.MINIMAP", 
+      "line_number": 15, 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "attribute": "OPTIONS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleLoadingTipSetting.OPTIONS", 
+      "line_number": 15, 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "attribute": "getID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._arenaVisitor.type.getID", 
+      "line_number": 18, 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "attribute": "type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._arenaVisitor.type", 
+      "line_number": 18, 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "attribute": "_arenaVisitor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._arenaVisitor", 
+      "line_number": 18, 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "attribute": "getNumberOfTeam", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "arenaDP.getNumberOfTeam", 
+      "line_number": 19, 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "attribute": "update", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vo.update", 
+      "line_number": 22, 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "attribute": "_getViewSettingByID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._getViewSettingByID", 
+      "line_number": 22, 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BattleLoading._getViewSettingByID", 
+      "target_name": "super()._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 9, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BattleLoading._getViewSettingByID", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BattleLoading._getViewSettingByID", 
+      "target_name": "result.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BattleLoading._makeVisualTipVO", 
+      "target_name": "self._arenaVisitor.type.getID"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BattleLoading._makeVisualTipVO", 
+      "target_name": "arenaDP.getNumberOfTeam"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BattleLoading._makeVisualTipVO", 
+      "target_name": "vo.update"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Comp7BattleLoading._makeVisualTipVO", 
+      "target_name": "self._getViewSettingByID"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "Comp7BattleLoading._getViewSettingByID", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 23, 
+      "scope": "Comp7BattleLoading._makeVisualTipVO", 
+      "value_expression": "Name(id='vo', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "battle_loading", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "super", 
+      "scope": "Comp7BattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "Comp7BattleLoading", 
+      "scope": "Comp7BattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "Comp7BattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "settingID", 
+      "scope": "Comp7BattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "result", 
+      "scope": "Comp7BattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "result", 
+      "scope": "Comp7BattleLoading._getViewSettingByID"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "BattleLoadingTipSetting", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "settingID", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "None", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "arenaDP", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "True", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "True", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "vo", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "settingID", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "vo", 
+      "scope": "Comp7BattleLoading._makeVisualTipVO"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_loading", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleLoading"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_loading", 
+      "target_name": "gui.Scaleform.daapi.view.battle.shared.battle_loading"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BattleLoadingTipSetting"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "battle_loading", 
+      "target_name": "account_helpers.settings_core.options"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "battle_loading.Comp7BattleLoading", 
+      "target_name": "BattleLoading"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ac3a53a19d324543cc5218fa814e3e1391456d66", 
+  "size_bytes": 1027, 
+  "source_path": "scripts/client/comp7_core/gui/Scaleform/daapi/view/battle/battle_loading.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BattleLoading', ctx=Load())"
+      ], 
+      "bases": [
+        "BattleLoading"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BattleLoading|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "Comp7BattleLoading", 
+      "qualified_name": "Comp7BattleLoading", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "settingID"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BattleLoading._getViewSettingByID|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "_getViewSettingByID", 
+      "qualified_name": "Comp7BattleLoading._getViewSettingByID", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BattleLoading._getViewSettingByID.result|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "result", 
+      "qualified_name": "Comp7BattleLoading._getViewSettingByID.result", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='Comp7BattleLoading', ctx=Load()), Name(id='self', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='_getViewSettingByID', ctx=Load()), args=[Name(id='settingID', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "arenaDP", 
+        "tip"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BattleLoading._makeVisualTipVO|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "_makeVisualTipVO", 
+      "qualified_name": "Comp7BattleLoading._makeVisualTipVO", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BattleLoading._makeVisualTipVO.settingID|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "settingID", 
+      "qualified_name": "Comp7BattleLoading._makeVisualTipVO.settingID", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='BattleLoadingTipSetting', ctx=Load()), attr='OPTIONS', ctx=Load()), attr='MINIMAP', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Comp7BattleLoading._makeVisualTipVO.vo|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "vo", 
+      "qualified_name": "Comp7BattleLoading._makeVisualTipVO.vo", 
+      "value_expression": "Dict(keys=[Str(s='settingID'), Str(s='tipIcon'), Str(s='arenaTypeID'), Str(s='minimapTeam'), Str(s='showMinimap'), Str(s='showTipsBackground')], values=[Name(id='settingID', ctx=Load()), Name(id='None', ctx=Load()), Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_arenaVisitor', ctx=Load()), attr='type', ctx=Load()), attr='getID', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Call(func=Attribute(value=Name(id='arenaDP', ctx=Load()), attr='getNumberOfTeam', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), Name(id='True', ctx=Load()), Name(id='True', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

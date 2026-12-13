@@ -1,0 +1,504 @@
+{
+  "analyzed_source_sha1": "e66367c86dc735d14a25d5e3626fe6f7bd007518", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "bonus"
+    }, 
+    {
+      "attribute": "intCD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "item.intCD", 
+      "line_number": 29, 
+      "scope": "SMItemBonusUIPacker._itemsSortFunction"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "bonus.getItems().items", 
+      "line_number": 35, 
+      "scope": "SMItemsBonusFormatter._getItems"
+    }, 
+    {
+      "attribute": "getItems", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "bonus.getItems", 
+      "line_number": 35, 
+      "scope": "SMItemsBonusFormatter._getItems"
+    }, 
+    {
+      "attribute": "intCD", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "i.intCD", 
+      "line_number": 35, 
+      "scope": "SMItemsBonusFormatter._getItems"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getSMFormattersMap", 
+      "target_name": "getDefaultFormattersMap"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getSMFormattersMap", 
+      "target_name": "SMItemsBonusFormatter"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getSMBonusPackersMap", 
+      "target_name": "getDefaultBonusPackersMap"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getSMBonusPackersMap", 
+      "target_name": "SMItemBonusUIPacker"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getSMBonusPacker", 
+      "target_name": "BonusUIPacker"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "getSMBonusPacker", 
+      "target_name": "getSMBonusPackersMap"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "key"
+      ], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "SMItemsBonusFormatter._getItems", 
+      "target_name": "sorted"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SMItemsBonusFormatter._getItems", 
+      "target_name": "bonus.getItems().items"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SMItemsBonusFormatter._getItems", 
+      "target_name": "bonus.getItems"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "bonus", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "getSMFormattersMap", 
+      "value_expression": "Name(id='formattersMap', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "getSMBonusPackersMap", 
+      "value_expression": "Name(id='bonusMap', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "getSMBonusPacker", 
+      "value_expression": "Call(func=Name(id='BonusUIPacker', ctx=Load()), args=[Call(func=Name(id='getSMBonusPackersMap', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 29, 
+      "scope": "SMItemBonusUIPacker._itemsSortFunction", 
+      "value_expression": "UnaryOp(op=USub(), operand=Attribute(value=Subscript(value=Name(id='item', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load()), attr='intCD', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 35, 
+      "scope": "SMItemsBonusFormatter._getItems", 
+      "value_expression": "Call(func=Name(id='sorted', ctx=Load()), args=[Call(func=Attribute(value=Call(func=Attribute(value=Name(id='bonus', ctx=Load()), attr='getItems', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='items', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], keywords=[keyword(arg='key', value=Lambda(args=arguments(args=[Name(id='i', ctx=Param())], vararg=None, kwarg=None, defaults=[]), body=UnaryOp(op=USub(), operand=Attribute(value=Subscript(value=Name(id='i', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load()), attr='intCD', ctx=Load()))))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "bonus", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "bonus"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "getDefaultFormattersMap", 
+      "scope": "getSMFormattersMap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "formattersMap", 
+      "scope": "getSMFormattersMap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "SMItemsBonusFormatter", 
+      "scope": "getSMFormattersMap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "formattersMap", 
+      "scope": "getSMFormattersMap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "getDefaultBonusPackersMap", 
+      "scope": "getSMBonusPackersMap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "bonusMap", 
+      "scope": "getSMBonusPackersMap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "SMItemBonusUIPacker", 
+      "scope": "getSMBonusPackersMap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "bonusMap", 
+      "scope": "getSMBonusPackersMap"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "BonusUIPacker", 
+      "scope": "getSMBonusPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "getSMBonusPackersMap", 
+      "scope": "getSMBonusPacker"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "item", 
+      "scope": "SMItemBonusUIPacker._itemsSortFunction"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "sorted", 
+      "scope": "SMItemsBonusFormatter._getItems"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "bonus", 
+      "scope": "SMItemsBonusFormatter._getItems"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "i", 
+      "scope": "SMItemsBonusFormatter._getItems"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonus", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonus", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "getDefaultFormattersMap"
+        }, 
+        {
+          "alias": "", 
+          "name": "ItemsBonusFormatter"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonus", 
+      "target_name": "gui.server_events.awards_formatters"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ItemBonusUIPacker"
+        }, 
+        {
+          "alias": "", 
+          "name": "BonusUIPacker"
+        }, 
+        {
+          "alias": "", 
+          "name": "getDefaultBonusPackersMap"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonus", 
+      "target_name": "gui.shared.missions.packers.bonus"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Dict"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "bonus", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 25, 
+      "relation_type": "INHERITS", 
+      "source_name": "bonus.SMItemBonusUIPacker", 
+      "target_name": "ItemBonusUIPacker"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 32, 
+      "relation_type": "INHERITS", 
+      "source_name": "bonus.SMItemsBonusFormatter", 
+      "target_name": "ItemsBonusFormatter"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e66367c86dc735d14a25d5e3626fe6f7bd007518", 
+  "size_bytes": 1081, 
+  "source_path": "scripts/client/story_mode/gui/shared/packers/bonus.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSMFormattersMap|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "getSMFormattersMap", 
+      "qualified_name": "getSMFormattersMap", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSMFormattersMap.formattersMap|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "formattersMap", 
+      "qualified_name": "getSMFormattersMap.formattersMap", 
+      "value_expression": "Call(func=Name(id='getDefaultFormattersMap', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSMBonusPackersMap|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getSMBonusPackersMap", 
+      "qualified_name": "getSMBonusPackersMap", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSMBonusPackersMap.bonusMap|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "bonusMap", 
+      "qualified_name": "getSMBonusPackersMap.bonusMap", 
+      "value_expression": "Call(func=Name(id='getDefaultBonusPackersMap', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getSMBonusPacker|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "getSMBonusPacker", 
+      "qualified_name": "getSMBonusPacker", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ItemBonusUIPacker', ctx=Load())"
+      ], 
+      "bases": [
+        "ItemBonusUIPacker"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SMItemBonusUIPacker|class", 
+      "kind": "class", 
+      "line": 25, 
+      "name": "SMItemBonusUIPacker", 
+      "qualified_name": "SMItemBonusUIPacker", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "item"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SMItemBonusUIPacker._itemsSortFunction|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "_itemsSortFunction", 
+      "qualified_name": "SMItemBonusUIPacker._itemsSortFunction", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='ItemsBonusFormatter', ctx=Load())"
+      ], 
+      "bases": [
+        "ItemsBonusFormatter"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SMItemsBonusFormatter|class", 
+      "kind": "class", 
+      "line": 32, 
+      "name": "SMItemsBonusFormatter", 
+      "qualified_name": "SMItemsBonusFormatter", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "bonus"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SMItemsBonusFormatter._getItems|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 34, 
+      "name": "_getItems", 
+      "qualified_name": "SMItemsBonusFormatter._getItems", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

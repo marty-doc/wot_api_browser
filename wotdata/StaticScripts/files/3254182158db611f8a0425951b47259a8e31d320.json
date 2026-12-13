@@ -1,0 +1,577 @@
+{
+  "analyzed_source_sha1": "6cadc8721453e5988d02edfa0497e7b9a022ef8c", 
+  "attribute_accesses": [
+    {
+      "attribute": "SET_ROUND", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CBM_OP.SET_ROUND", 
+      "line_number": 13, 
+      "scope": "ClanBattleMgrMsgProcessor"
+    }, 
+    {
+      "attribute": "SET_RESULTS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CBM_OP.SET_RESULTS", 
+      "line_number": 14, 
+      "scope": "ClanBattleMgrMsgProcessor"
+    }, 
+    {
+      "attribute": "SET_ENEMY_READY", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "CBM_OP.SET_ENEMY_READY", 
+      "line_number": 15, 
+      "scope": "ClanBattleMgrMsgProcessor"
+    }, 
+    {
+      "attribute": "_unit", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._unit", 
+      "line_number": 18, 
+      "scope": "ClanBattleMgrMsgProcessor.__init__"
+    }, 
+    {
+      "attribute": "_extras", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._unit._extras", 
+      "line_number": 22, 
+      "scope": "ClanBattleMgrMsgProcessor._setRound"
+    }, 
+    {
+      "attribute": "_unit", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._unit", 
+      "line_number": 22, 
+      "scope": "ClanBattleMgrMsgProcessor._setRound"
+    }, 
+    {
+      "attribute": "_extras", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._unit._extras", 
+      "line_number": 27, 
+      "scope": "ClanBattleMgrMsgProcessor._setResults"
+    }, 
+    {
+      "attribute": "_unit", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._unit", 
+      "line_number": 27, 
+      "scope": "ClanBattleMgrMsgProcessor._setResults"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "extras.append", 
+      "line_number": 28, 
+      "scope": "ClanBattleMgrMsgProcessor._setResults"
+    }, 
+    {
+      "attribute": "_extras", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._unit._extras", 
+      "line_number": 32, 
+      "scope": "ClanBattleMgrMsgProcessor._setEnemyReady"
+    }, 
+    {
+      "attribute": "_unit", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._unit", 
+      "line_number": 32, 
+      "scope": "ClanBattleMgrMsgProcessor._setEnemyReady"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanBattleMgrMsgProcessor", 
+      "target_name": "initOpsFormatDef"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanBattleMgrMsgProcessor._setRound", 
+      "target_name": "LOG_DEBUG_DEV"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanBattleMgrMsgProcessor._setRound", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanBattleMgrMsgProcessor._setResults", 
+      "target_name": "LOG_DEBUG_DEV"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanBattleMgrMsgProcessor._setResults", 
+      "target_name": "extras.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ClanBattleMgrMsgProcessor._setEnemyReady", 
+      "target_name": "LOG_DEBUG_DEV"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "ClanBattleMgrMsgProcessor.__init__", 
+      "target": "self._unit", 
+      "value_expression": "Name(id='unit', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "MsgProcessor", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "initOpsFormatDef", 
+      "scope": "ClanBattleMgrMsgProcessor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "CBM_OP", 
+      "scope": "ClanBattleMgrMsgProcessor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "CBM_OP", 
+      "scope": "ClanBattleMgrMsgProcessor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "CBM_OP", 
+      "scope": "ClanBattleMgrMsgProcessor"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "ClanBattleMgrMsgProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "unit", 
+      "scope": "ClanBattleMgrMsgProcessor.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "LOG_DEBUG_DEV", 
+      "scope": "ClanBattleMgrMsgProcessor._setRound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "isBattleRound", 
+      "scope": "ClanBattleMgrMsgProcessor._setRound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "ClanBattleMgrMsgProcessor._setRound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "extras", 
+      "scope": "ClanBattleMgrMsgProcessor._setRound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "int", 
+      "scope": "ClanBattleMgrMsgProcessor._setRound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "isBattleRound", 
+      "scope": "ClanBattleMgrMsgProcessor._setRound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "LOG_DEBUG_DEV", 
+      "scope": "ClanBattleMgrMsgProcessor._setResults"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "result", 
+      "scope": "ClanBattleMgrMsgProcessor._setResults"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "ClanBattleMgrMsgProcessor._setResults"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "extras", 
+      "scope": "ClanBattleMgrMsgProcessor._setResults"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "result", 
+      "scope": "ClanBattleMgrMsgProcessor._setResults"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "LOG_DEBUG_DEV", 
+      "scope": "ClanBattleMgrMsgProcessor._setEnemyReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "enemyReady", 
+      "scope": "ClanBattleMgrMsgProcessor._setEnemyReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "self", 
+      "scope": "ClanBattleMgrMsgProcessor._setEnemyReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "extras", 
+      "scope": "ClanBattleMgrMsgProcessor._setEnemyReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "enemyReady", 
+      "scope": "ClanBattleMgrMsgProcessor._setEnemyReady"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "MsgProcessor", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LOG_DEBUG_DEV"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "MsgProcessor", 
+      "target_name": "debug_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "OpsPacker"
+        }, 
+        {
+          "alias": "", 
+          "name": "OpsUnpacker"
+        }, 
+        {
+          "alias": "", 
+          "name": "initOpsFormatDef"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "MsgProcessor", 
+      "target_name": "ops_pack"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "MsgProcessor.ClanBattleMgrMsgProcessor", 
+      "target_name": "OpsUnpacker"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 36, 
+      "relation_type": "INHERITS", 
+      "source_name": "MsgProcessor.ClanBattleMgrOpsPacker", 
+      "target_name": "OpsPacker"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 36, 
+      "relation_type": "INHERITS", 
+      "source_name": "MsgProcessor.ClanBattleMgrOpsPacker", 
+      "target_name": "ClanBattleMgrMsgProcessor"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "6cadc8721453e5988d02edfa0497e7b9a022ef8c", 
+  "size_bytes": 1310, 
+  "source_path": "scripts/common/unit_helpers/MsgProcessor.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [], 
+      "bases": [], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CBM_OP|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "CBM_OP", 
+      "qualified_name": "CBM_OP", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CBM_OP.SET_ROUND|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "SET_ROUND", 
+      "qualified_name": "CBM_OP.SET_ROUND", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CBM_OP.SET_RESULTS|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "SET_RESULTS", 
+      "qualified_name": "CBM_OP.SET_RESULTS", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CBM_OP.SET_ENEMY_READY|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "SET_ENEMY_READY", 
+      "qualified_name": "CBM_OP.SET_ENEMY_READY", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='OpsUnpacker', ctx=Load())"
+      ], 
+      "bases": [
+        "OpsUnpacker"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanBattleMgrMsgProcessor|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "ClanBattleMgrMsgProcessor", 
+      "qualified_name": "ClanBattleMgrMsgProcessor", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanBattleMgrMsgProcessor._opsFormatDefs|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "_opsFormatDefs", 
+      "qualified_name": "ClanBattleMgrMsgProcessor._opsFormatDefs", 
+      "value_expression": "Call(func=Name(id='initOpsFormatDef', ctx=Load()), args=[Dict(keys=[Attribute(value=Name(id='CBM_OP', ctx=Load()), attr='SET_ROUND', ctx=Load()), Attribute(value=Name(id='CBM_OP', ctx=Load()), attr='SET_RESULTS', ctx=Load()), Attribute(value=Name(id='CBM_OP', ctx=Load()), attr='SET_ENEMY_READY', ctx=Load())], values=[Tuple(elts=[Str(s='B'), Str(s='_setRound')], ctx=Load()), Tuple(elts=[Str(s='b'), Str(s='_setResults')], ctx=Load()), Tuple(elts=[Str(s='B'), Str(s='_setEnemyReady')], ctx=Load())])], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "unit"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanBattleMgrMsgProcessor.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "__init__", 
+      "qualified_name": "ClanBattleMgrMsgProcessor.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isBattleRound"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanBattleMgrMsgProcessor._setRound|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "_setRound", 
+      "qualified_name": "ClanBattleMgrMsgProcessor._setRound", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanBattleMgrMsgProcessor._setRound.extras|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "extras", 
+      "qualified_name": "ClanBattleMgrMsgProcessor._setRound.extras", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_unit', ctx=Load()), attr='_extras', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "result"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanBattleMgrMsgProcessor._setResults|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "_setResults", 
+      "qualified_name": "ClanBattleMgrMsgProcessor._setResults", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanBattleMgrMsgProcessor._setResults.extras|assignment", 
+      "kind": "assignment", 
+      "line": 27, 
+      "name": "extras", 
+      "qualified_name": "ClanBattleMgrMsgProcessor._setResults.extras", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_unit', ctx=Load()), attr='_extras', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "enemyReady"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanBattleMgrMsgProcessor._setEnemyReady|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "_setEnemyReady", 
+      "qualified_name": "ClanBattleMgrMsgProcessor._setEnemyReady", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanBattleMgrMsgProcessor._setEnemyReady.extras|assignment", 
+      "kind": "assignment", 
+      "line": 32, 
+      "name": "extras", 
+      "qualified_name": "ClanBattleMgrMsgProcessor._setEnemyReady.extras", 
+      "value_expression": "Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_unit', ctx=Load()), attr='_extras', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='OpsPacker', ctx=Load())", 
+        "Name(id='ClanBattleMgrMsgProcessor', ctx=Load())"
+      ], 
+      "bases": [
+        "OpsPacker", 
+        "ClanBattleMgrMsgProcessor"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClanBattleMgrOpsPacker|class", 
+      "kind": "class", 
+      "line": 36, 
+      "name": "ClanBattleMgrOpsPacker", 
+      "qualified_name": "ClanBattleMgrOpsPacker", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

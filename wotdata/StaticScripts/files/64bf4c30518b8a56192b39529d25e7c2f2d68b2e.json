@@ -1,0 +1,758 @@
+{
+  "analyzed_source_sha1": "1c93a371d14102c6d70fc609a94d318c42c7ebfd", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 11, 
+      "scope": "start_countdown_sound_player"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 17, 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "attribute": "__soundID", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__soundID", 
+      "line_number": 18, 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "attribute": "getCountdownTimerSound", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance().arenaVisitor.type.getCountdownTimerSound", 
+      "line_number": 18, 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "attribute": "type", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance().arenaVisitor.type", 
+      "line_number": 18, 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "attribute": "arenaVisitor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance().arenaVisitor", 
+      "line_number": 18, 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "attribute": "instance", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dependency.instance", 
+      "line_number": 18, 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "attribute": "__soundID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__soundID", 
+      "line_number": 19, 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "attribute": "warning", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.warning", 
+      "line_number": 20, 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "attribute": "START", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "COUNTDOWN_STATE.START", 
+      "line_number": 23, 
+      "scope": "StartCountdownSoundPlayer.setCountdown"
+    }, 
+    {
+      "attribute": "__updateSound", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__updateSound", 
+      "line_number": 24, 
+      "scope": "StartCountdownSoundPlayer.setCountdown"
+    }, 
+    {
+      "attribute": "__checkNotReplay", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__checkNotReplay", 
+      "line_number": 27, 
+      "scope": "StartCountdownSoundPlayer.__updateSound"
+    }, 
+    {
+      "attribute": "__playSound", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__playSound", 
+      "line_number": 28, 
+      "scope": "StartCountdownSoundPlayer.__updateSound"
+    }, 
+    {
+      "attribute": "g_replayCtrl", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BattleReplay.g_replayCtrl", 
+      "line_number": 31, 
+      "scope": "StartCountdownSoundPlayer.__checkNotReplay"
+    }, 
+    {
+      "attribute": "isPlaying", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "replay.isPlaying", 
+      "line_number": 32, 
+      "scope": "StartCountdownSoundPlayer.__checkNotReplay"
+    }, 
+    {
+      "attribute": "playbackSpeed", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "replay.playbackSpeed", 
+      "line_number": 33, 
+      "scope": "StartCountdownSoundPlayer.__checkNotReplay"
+    }, 
+    {
+      "attribute": "__soundID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__soundID", 
+      "line_number": 37, 
+      "scope": "StartCountdownSoundPlayer.__playSound"
+    }, 
+    {
+      "attribute": "WW_setRTCPGlobal", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WWISE.WW_setRTCPGlobal", 
+      "line_number": 38, 
+      "scope": "StartCountdownSoundPlayer.__playSound"
+    }, 
+    {
+      "attribute": "WW_eventGlobal", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WWISE.WW_eventGlobal", 
+      "line_number": 39, 
+      "scope": "StartCountdownSoundPlayer.__playSound"
+    }, 
+    {
+      "attribute": "__soundID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__soundID", 
+      "line_number": 39, 
+      "scope": "StartCountdownSoundPlayer.__playSound"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StartCountdownSoundPlayer.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StartCountdownSoundPlayer.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StartCountdownSoundPlayer.__init__", 
+      "target_name": "dependency.instance().arenaVisitor.type.getCountdownTimerSound"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StartCountdownSoundPlayer.__init__", 
+      "target_name": "dependency.instance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StartCountdownSoundPlayer.__init__", 
+      "target_name": "_logger.warning"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StartCountdownSoundPlayer.setCountdown", 
+      "target_name": "self.__updateSound"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 27, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "StartCountdownSoundPlayer.__updateSound", 
+      "target_name": "self.__checkNotReplay"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StartCountdownSoundPlayer.__updateSound", 
+      "target_name": "self.__playSound"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "StartCountdownSoundPlayer.__playSound", 
+      "target_name": "WWISE.WW_setRTCPGlobal"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "StartCountdownSoundPlayer.__playSound", 
+      "target_name": "WWISE.WW_eventGlobal"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "StartCountdownSoundPlayer.__init__", 
+      "target": "self.__soundID", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Attribute(value=Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='instance', ctx=Load()), args=[Name(id='IBattleSessionProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='arenaVisitor', ctx=Load()), attr='type', ctx=Load()), attr='getCountdownTimerSound', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "StartCountdownSoundPlayer.__init__", 
+      "test": "UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='__soundID', ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "StartCountdownSoundPlayer.setCountdown", 
+      "test": "Compare(left=Name(id='state', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='COUNTDOWN_STATE', ctx=Load()), attr='START', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "StartCountdownSoundPlayer.__updateSound", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='__checkNotReplay', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "StartCountdownSoundPlayer.__checkNotReplay", 
+      "test": "Attribute(value=Name(id='replay', ctx=Load()), attr='isPlaying', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "StartCountdownSoundPlayer.__checkNotReplay", 
+      "value_expression": "Compare(left=Attribute(value=Name(id='replay', ctx=Load()), attr='playbackSpeed', ctx=Load()), ops=[NotEq()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "StartCountdownSoundPlayer.__checkNotReplay", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 37, 
+      "scope": "StartCountdownSoundPlayer.__playSound", 
+      "test": "Attribute(value=Name(id='self', ctx=Load()), attr='__soundID', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "start_countdown_sound_player", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "logging", 
+      "scope": "start_countdown_sound_player"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "__name__", 
+      "scope": "start_countdown_sound_player"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "super", 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "StartCountdownSoundPlayer", 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "dependency", 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "IBattleSessionProvider", 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "_logger", 
+      "scope": "StartCountdownSoundPlayer.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "state", 
+      "scope": "StartCountdownSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "COUNTDOWN_STATE", 
+      "scope": "StartCountdownSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "StartCountdownSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "timeLeft", 
+      "scope": "StartCountdownSoundPlayer.setCountdown"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "StartCountdownSoundPlayer.__updateSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "StartCountdownSoundPlayer.__updateSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "timeLeft", 
+      "scope": "StartCountdownSoundPlayer.__updateSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "BattleReplay", 
+      "scope": "StartCountdownSoundPlayer.__checkNotReplay"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "replay", 
+      "scope": "StartCountdownSoundPlayer.__checkNotReplay"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "replay", 
+      "scope": "StartCountdownSoundPlayer.__checkNotReplay"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "True", 
+      "scope": "StartCountdownSoundPlayer.__checkNotReplay"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "self", 
+      "scope": "StartCountdownSoundPlayer.__playSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "WWISE", 
+      "scope": "StartCountdownSoundPlayer.__playSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "_RTPC", 
+      "scope": "StartCountdownSoundPlayer.__playSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "timeLeft", 
+      "scope": "StartCountdownSoundPlayer.__playSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "WWISE", 
+      "scope": "StartCountdownSoundPlayer.__playSound"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "self", 
+      "scope": "StartCountdownSoundPlayer.__playSound"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "logging"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "WWISE"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "helpers"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "BattleReplay"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "COUNTDOWN_STATE"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "gui.battle_control.battle_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IAbstractPeriodView"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "gui.battle_control.controllers.period_ctrl"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IViewComponentsCtrlListener"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "gui.battle_control.view_components"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBattleSessionProvider"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "start_countdown_sound_player", 
+      "target_name": "skeletons.gui.battle_session"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "start_countdown_sound_player.StartCountdownSoundPlayer", 
+      "target_name": "IAbstractPeriodView"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "start_countdown_sound_player.StartCountdownSoundPlayer", 
+      "target_name": "IViewComponentsCtrlListener"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1c93a371d14102c6d70fc609a94d318c42c7ebfd", 
+  "size_bytes": 1628, 
+  "source_path": "scripts/client/gui/Scaleform/daapi/view/battle/shared/start_countdown_sound_player.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_RTPC|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "_RTPC", 
+      "qualified_name": "_RTPC", 
+      "value_expression": "Str(s='RTPC_ext_battle_countdown_timer')", 
+      "value_node_type": "Str", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IAbstractPeriodView', ctx=Load())", 
+        "Name(id='IViewComponentsCtrlListener', ctx=Load())"
+      ], 
+      "bases": [
+        "IAbstractPeriodView", 
+        "IViewComponentsCtrlListener"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StartCountdownSoundPlayer|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "StartCountdownSoundPlayer", 
+      "qualified_name": "StartCountdownSoundPlayer", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StartCountdownSoundPlayer.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 16, 
+      "name": "__init__", 
+      "qualified_name": "StartCountdownSoundPlayer.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state", 
+        "timeLeft"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StartCountdownSoundPlayer.setCountdown|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "setCountdown", 
+      "qualified_name": "StartCountdownSoundPlayer.setCountdown", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "timeLeft"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StartCountdownSoundPlayer.__updateSound|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "__updateSound", 
+      "qualified_name": "StartCountdownSoundPlayer.__updateSound", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StartCountdownSoundPlayer.__checkNotReplay|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "__checkNotReplay", 
+      "qualified_name": "StartCountdownSoundPlayer.__checkNotReplay", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StartCountdownSoundPlayer.__checkNotReplay.replay|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "replay", 
+      "qualified_name": "StartCountdownSoundPlayer.__checkNotReplay.replay", 
+      "value_expression": "Attribute(value=Name(id='BattleReplay', ctx=Load()), attr='g_replayCtrl', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "timeLeft"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "StartCountdownSoundPlayer.__playSound|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "__playSound", 
+      "qualified_name": "StartCountdownSoundPlayer.__playSound", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

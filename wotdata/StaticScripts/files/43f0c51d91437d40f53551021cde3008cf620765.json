@@ -1,0 +1,422 @@
+{
+  "analyzed_source_sha1": "26b5017bbfe36846be358c52d9a4557618dfde38", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "interfaces"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "interfaces", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 15, 
+      "scope": "IVehicleEntityTrackerLogic.trackedVehicle"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 18, 
+      "scope": "IVehicleEntityTrackerLogic.startTracking"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 21, 
+      "scope": "IVehicleEntityTrackerLogic.stopTracking"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 24, 
+      "scope": "IVehicleEntityTrackerLogic.updateTracking"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "interfaces", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "interfaces"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "None", 
+      "scope": "IVehicleEntityTrackerLogic"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "None", 
+      "scope": "IVehicleEntityTrackerLogic"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "NotImplementedError", 
+      "scope": "IVehicleEntityTrackerLogic.trackedVehicle"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "NotImplementedError", 
+      "scope": "IVehicleEntityTrackerLogic.startTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "NotImplementedError", 
+      "scope": "IVehicleEntityTrackerLogic.stopTracking"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "NotImplementedError", 
+      "scope": "IVehicleEntityTrackerLogic.updateTracking"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "UNKNOWN_VEHICLE_ID"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IClientEventsContainer"
+        }, 
+        {
+          "alias": "", 
+          "name": "IClientEventsContainerListener"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "events_containers.common.containers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Vehicle"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "interfaces", 
+      "target_name": "Vehicle"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IVehicleEntityTrackerLogic", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 27, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IVehicleEntityTracker", 
+      "target_name": "IClientEventsContainer"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 27, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IVehicleEntityTracker", 
+      "target_name": "IVehicleEntityTrackerLogic"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 31, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IVehicleEntityTrackerListenerLogic", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 40, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IVehicleEntityTrackerListener", 
+      "target_name": "IClientEventsContainerListener"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 40, 
+      "relation_type": "INHERITS", 
+      "source_name": "interfaces.IVehicleEntityTrackerListener", 
+      "target_name": "IVehicleEntityTrackerListenerLogic"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "26b5017bbfe36846be358c52d9a4557618dfde38", 
+  "size_bytes": 1197, 
+  "source_path": "scripts/client/vehicles/entities/vehicle_trackers/interfaces.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerLogic|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "IVehicleEntityTrackerLogic", 
+      "qualified_name": "IVehicleEntityTrackerLogic", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerLogic.onVehicleEntityCatching|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "onVehicleEntityCatching", 
+      "qualified_name": "IVehicleEntityTrackerLogic.onVehicleEntityCatching", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerLogic.onVehicleEntityReleasing|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "onVehicleEntityReleasing", 
+      "qualified_name": "IVehicleEntityTrackerLogic.onVehicleEntityReleasing", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerLogic.trackedVehicle|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "trackedVehicle", 
+      "qualified_name": "IVehicleEntityTrackerLogic.trackedVehicle", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerLogic.startTracking|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "startTracking", 
+      "qualified_name": "IVehicleEntityTrackerLogic.startTracking", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerLogic.stopTracking|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "stopTracking", 
+      "qualified_name": "IVehicleEntityTrackerLogic.stopTracking", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehicleID", 
+        "vehicle"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='UNKNOWN_VEHICLE_ID', ctx=Load())", 
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerLogic.updateTracking|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "updateTracking", 
+      "qualified_name": "IVehicleEntityTrackerLogic.updateTracking", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IClientEventsContainer', ctx=Load())", 
+        "Name(id='IVehicleEntityTrackerLogic', ctx=Load())"
+      ], 
+      "bases": [
+        "IClientEventsContainer", 
+        "IVehicleEntityTrackerLogic"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTracker|class", 
+      "kind": "class", 
+      "line": 27, 
+      "name": "IVehicleEntityTracker", 
+      "qualified_name": "IVehicleEntityTracker", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerListenerLogic|class", 
+      "kind": "class", 
+      "line": 31, 
+      "name": "IVehicleEntityTrackerListenerLogic", 
+      "qualified_name": "IVehicleEntityTrackerListenerLogic", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehicle"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerListenerLogic.onVehicleEntityCatching|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "onVehicleEntityCatching", 
+      "qualified_name": "IVehicleEntityTrackerListenerLogic.onVehicleEntityCatching", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehicle"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerListenerLogic.onVehicleEntityReleasing|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 36, 
+      "name": "onVehicleEntityReleasing", 
+      "qualified_name": "IVehicleEntityTrackerListenerLogic.onVehicleEntityReleasing", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IClientEventsContainerListener', ctx=Load())", 
+        "Name(id='IVehicleEntityTrackerListenerLogic', ctx=Load())"
+      ], 
+      "bases": [
+        "IClientEventsContainerListener", 
+        "IVehicleEntityTrackerListenerLogic"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IVehicleEntityTrackerListener|class", 
+      "kind": "class", 
+      "line": 40, 
+      "name": "IVehicleEntityTrackerListener", 
+      "qualified_name": "IVehicleEntityTrackerListener", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

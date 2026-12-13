@@ -1,0 +1,131 @@
+{
+  "analyzed_source_sha1": "2648e57f5250e054df90eb029edc7cff53feb1e2", 
+  "attribute_accesses": [
+    {
+      "attribute": "Union", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.Union", 
+      "line_number": 4, 
+      "scope": "types"
+    }, 
+    {
+      "attribute": "Union", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.Union", 
+      "line_number": 5, 
+      "scope": "types"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "types", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "typing", 
+      "scope": "types"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "ConfigSequenceModel", 
+      "scope": "types"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "LocalSequenceModel", 
+      "scope": "types"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "typing", 
+      "scope": "types"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "ConfigSlideModel", 
+      "scope": "types"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "LocalSlideModel", 
+      "scope": "types"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "types", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ConfigSequenceModel"
+        }, 
+        {
+          "alias": "", 
+          "name": "ConfigSlideModel"
+        }, 
+        {
+          "alias": "", 
+          "name": "LocalSlideModel"
+        }, 
+        {
+          "alias": "", 
+          "name": "LocalSequenceModel"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "types", 
+      "target_name": "gui.game_loading.resources.cdn.models"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "2648e57f5250e054df90eb029edc7cff53feb1e2", 
+  "size_bytes": 348, 
+  "source_path": "scripts/client/gui/game_loading/resources/cdn/types.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SequenceType|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "SequenceType", 
+      "qualified_name": "SequenceType", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='typing', ctx=Load()), attr='Union', ctx=Load()), slice=Index(value=Tuple(elts=[Name(id='ConfigSequenceModel', ctx=Load()), Name(id='LocalSequenceModel', ctx=Load())], ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SlideType|assignment", 
+      "kind": "assignment", 
+      "line": 5, 
+      "name": "SlideType", 
+      "qualified_name": "SlideType", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='typing', ctx=Load()), attr='Union', ctx=Load()), slice=Index(value=Tuple(elts=[Name(id='ConfigSlideModel', ctx=Load()), Name(id='LocalSlideModel', ctx=Load())], ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

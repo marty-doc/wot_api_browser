@@ -1,0 +1,831 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "88cfe14bc98654540e16439730ca8a9623897ffb", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 4, 
+      "scope": "section2dict"
+    }, 
+    {
+      "attribute": "Dict", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.Dict", 
+      "line_number": 6, 
+      "scope": "section2dict"
+    }, 
+    {
+      "attribute": "Callable", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.Callable", 
+      "line_number": 6, 
+      "scope": "section2dict"
+    }, 
+    {
+      "attribute": "asString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dataSection.asString", 
+      "line_number": 11, 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "attribute": "asString", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dataSection.asString", 
+      "line_number": 12, 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "attribute": "values", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "dataSection.values", 
+      "line_number": 14, 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "attribute": "isAttribute", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "section.isAttribute", 
+      "line_number": 15, 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "section.name", 
+      "line_number": 17, 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.append", 
+      "line_number": 24, 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "attribute": "isdigit", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "value.isdigit", 
+      "line_number": 34, 
+      "scope": "_normalizeValue"
+    }
+  ], 
+  "bytecode_size_bytes": 1425, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_parseDataSection", 
+      "target_name": "_normalizeValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_parseDataSection", 
+      "target_name": "dataSection.values"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_parseDataSection", 
+      "target_name": "readers"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "_parseDataSection", 
+      "target_name": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_parseDataSection", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_parseDataSection", 
+      "target_name": "result.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 34, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "_normalizeValue", 
+      "target_name": "value.isdigit"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 35, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_normalizeValue", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 38, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "_normalizeValue", 
+      "target_name": "float"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 48, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "parse", 
+      "target_name": "_parseDataSection"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "section2dict", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "_parseDataSection", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='dataSection', ctx=Load()))"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "_parseDataSection", 
+      "test": "Name(id='normalizeValues', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "_parseDataSection", 
+      "value_expression": "Call(func=Name(id='_normalizeValue', ctx=Load()), args=[Attribute(value=Name(id='dataSection', ctx=Load()), attr='asString', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "_parseDataSection", 
+      "value_expression": "Attribute(value=Name(id='dataSection', ctx=Load()), attr='asString', ctx=Load())"
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='dataSection', ctx=Load()), attr='values', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 14, 
+      "scope": "_parseDataSection", 
+      "target": "Name(id='section', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 15, 
+      "scope": "_parseDataSection", 
+      "test": "Attribute(value=Name(id='section', ctx=Load()), attr='isAttribute', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 18, 
+      "scope": "_parseDataSection", 
+      "test": "BoolOp(op=And(), values=[Name(id='readers', ctx=Load()), Compare(left=Name(id='key', ctx=Load()), ops=[In()], comparators=[Name(id='readers', ctx=Load())])])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 22, 
+      "scope": "_parseDataSection", 
+      "test": "Compare(left=Name(id='key', ctx=Load()), ops=[In()], comparators=[Name(id='result', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "_parseDataSection", 
+      "test": "Call(func=Name(id='isinstance', ctx=Load()), args=[Subscript(value=Name(id='result', ctx=Load()), slice=Index(value=Name(id='key', ctx=Load())), ctx=Load()), Name(id='list', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 30, 
+      "scope": "_parseDataSection", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 34, 
+      "scope": "_normalizeValue", 
+      "test": "Call(func=Attribute(value=Name(id='value', ctx=Load()), attr='isdigit', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 37, 
+      "scope": "_normalizeValue"
+    }, 
+    {
+      "exception_type": "Name(id='ValueError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 39, 
+      "scope": "_normalizeValue", 
+      "target": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 42, 
+      "scope": "_normalizeValue", 
+      "value_expression": "Name(id='value', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 46, 
+      "scope": "parse", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='data', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 47, 
+      "scope": "parse", 
+      "value_expression": "Dict(keys=[], values=[])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 48, 
+      "scope": "parse", 
+      "value_expression": "Call(func=Name(id='_parseDataSection', ctx=Load()), args=[Name(id='data', ctx=Load()), Name(id='readers', ctx=Load()), Name(id='normalizeValues', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_cruvgg', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\3f772e247869_section2dict.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1413, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1425, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:33:29 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:33:29 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "section2dict", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "typing", 
+      "scope": "section2dict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "section2dict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "str", 
+      "scope": "section2dict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "section2dict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "DataSection", 
+      "scope": "section2dict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "dict", 
+      "scope": "section2dict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "dataSection", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "normalizeValues", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "_normalizeValue", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "dataSection", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "dataSection", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "dataSection", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "section", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "section", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "readers", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "key", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "readers", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "readers", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "key", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "section", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "_parseDataSection", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "section", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "readers", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "normalizeValues", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "key", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "result", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "isinstance", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "result", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "key", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "list", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "result", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "key", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "value", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "result", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "key", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "result", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "key", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "value", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "result", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "key", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "value", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "result", 
+      "scope": "_parseDataSection"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 34, 
+      "name": "value", 
+      "scope": "_normalizeValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "int", 
+      "scope": "_normalizeValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 35, 
+      "name": "value", 
+      "scope": "_normalizeValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "float", 
+      "scope": "_normalizeValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "value", 
+      "scope": "_normalizeValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "ValueError", 
+      "scope": "_normalizeValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 42, 
+      "name": "value", 
+      "scope": "_normalizeValue"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 46, 
+      "name": "data", 
+      "scope": "parse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "_parseDataSection", 
+      "scope": "parse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "data", 
+      "scope": "parse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "readers", 
+      "scope": "parse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 48, 
+      "name": "normalizeValues", 
+      "scope": "parse"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "section2dict", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "section2dict", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DataSection"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "section2dict", 
+      "target_name": "ResMgr"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "493888c870b6cff92450eb6e1ffcacd5b80d4bea", 
+  "size_bytes": 1413, 
+  "source_path": "scripts/common/section2dict.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TReaders|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "TReaders", 
+      "qualified_name": "TReaders", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='typing', ctx=Load()), attr='Dict', ctx=Load()), slice=Index(value=Tuple(elts=[Name(id='str', ctx=Load()), Subscript(value=Attribute(value=Name(id='typing', ctx=Load()), attr='Callable', ctx=Load()), slice=Index(value=Tuple(elts=[List(elts=[Name(id='DataSection', ctx=Load())], ctx=Load()), Name(id='dict', ctx=Load())], ctx=Load())), ctx=Load())], ctx=Load())), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "dataSection", 
+        "readers", 
+        "normalizeValues"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_parseDataSection|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "_parseDataSection", 
+      "qualified_name": "_parseDataSection", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_parseDataSection.result|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "result", 
+      "qualified_name": "_parseDataSection.result", 
+      "value_expression": "Dict(keys=[], values=[])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_parseDataSection.key|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "key", 
+      "qualified_name": "_parseDataSection.key", 
+      "value_expression": "Attribute(value=Name(id='section', ctx=Load()), attr='name', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_parseDataSection.value|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "value", 
+      "qualified_name": "_parseDataSection.value", 
+      "value_expression": "Call(func=Subscript(value=Name(id='readers', ctx=Load()), slice=Index(value=Name(id='key', ctx=Load())), ctx=Load()), args=[Name(id='section', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_parseDataSection.value|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "value", 
+      "qualified_name": "_parseDataSection.value", 
+      "value_expression": "Call(func=Name(id='_parseDataSection', ctx=Load()), args=[Name(id='section', ctx=Load()), Name(id='readers', ctx=Load()), Name(id='normalizeValues', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "value"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_normalizeValue|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 33, 
+      "name": "_normalizeValue", 
+      "qualified_name": "_normalizeValue", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_normalizeValue.value|assignment", 
+      "kind": "assignment", 
+      "line": 35, 
+      "name": "value", 
+      "qualified_name": "_normalizeValue.value", 
+      "value_expression": "Call(func=Name(id='int', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_normalizeValue.value|assignment", 
+      "kind": "assignment", 
+      "line": 38, 
+      "name": "value", 
+      "qualified_name": "_normalizeValue.value", 
+      "value_expression": "Call(func=Name(id='float', ctx=Load()), args=[Name(id='value', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "data", 
+        "readers", 
+        "normalizeValues"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())", 
+        "Name(id='False', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "parse|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 45, 
+      "name": "parse", 
+      "qualified_name": "parse", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

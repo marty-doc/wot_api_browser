@@ -1,0 +1,380 @@
+{
+  "analyzed_source_sha1": "f1b90ee72263adadb5e78ca7b30e7642453cbc60", 
+  "attribute_accesses": [
+    {
+      "attribute": "__cooldowns", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__cooldowns", 
+      "line_number": 10, 
+      "scope": "SpamCooldownManager.__init__"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__cooldowns.clear", 
+      "line_number": 13, 
+      "scope": "SpamCooldownManager.destroy"
+    }, 
+    {
+      "attribute": "__cooldowns", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__cooldowns", 
+      "line_number": 13, 
+      "scope": "SpamCooldownManager.destroy"
+    }, 
+    {
+      "attribute": "__cooldowns", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__cooldowns", 
+      "line_number": 16, 
+      "scope": "SpamCooldownManager.isInProcess"
+    }, 
+    {
+      "attribute": "__cooldowns", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__cooldowns", 
+      "line_number": 17, 
+      "scope": "SpamCooldownManager.isInProcess"
+    }, 
+    {
+      "attribute": "time", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.time", 
+      "line_number": 17, 
+      "scope": "SpamCooldownManager.isInProcess"
+    }, 
+    {
+      "attribute": "__cooldowns", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__cooldowns", 
+      "line_number": 22, 
+      "scope": "SpamCooldownManager.process"
+    }, 
+    {
+      "attribute": "time", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.time", 
+      "line_number": 22, 
+      "scope": "SpamCooldownManager.process"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SpamCooldownManager.destroy", 
+      "target_name": "self.__cooldowns.clear"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SpamCooldownManager.isInProcess", 
+      "target_name": "BigWorld.time"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "SpamCooldownManager.process", 
+      "target_name": "BigWorld.time"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "SpamCooldownManager.__init__", 
+      "target": "self.__cooldowns", 
+      "value_expression": "Dict(keys=[], values=[])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 16, 
+      "scope": "SpamCooldownManager.isInProcess", 
+      "test": "Compare(left=Name(id='eventKey', ctx=Load()), ops=[In()], comparators=[Attribute(value=Name(id='self', ctx=Load()), attr='__cooldowns', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "SpamCooldownManager.isInProcess", 
+      "value_expression": "Compare(left=Subscript(value=Attribute(value=Name(id='self', ctx=Load()), attr='__cooldowns', ctx=Load()), slice=Index(value=Name(id='eventKey', ctx=Load())), ctx=Load()), ops=[Gt()], comparators=[Call(func=Attribute(value=Name(id='BigWorld', ctx=Load()), attr='time', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "SpamCooldownManager.isInProcess", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "cooldown_manager", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "SpamCooldownManager.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "SpamCooldownManager.destroy"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "eventKey", 
+      "scope": "SpamCooldownManager.isInProcess"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "SpamCooldownManager.isInProcess"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "SpamCooldownManager.isInProcess"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "eventKey", 
+      "scope": "SpamCooldownManager.isInProcess"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "BigWorld", 
+      "scope": "SpamCooldownManager.isInProcess"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "False", 
+      "scope": "SpamCooldownManager.isInProcess"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "coolDown", 
+      "scope": "SpamCooldownManager.process"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "DEFAULT_COOLDOWN", 
+      "scope": "SpamCooldownManager.process"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "SpamCooldownManager.process"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "eventKey", 
+      "scope": "SpamCooldownManager.process"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "BigWorld", 
+      "scope": "SpamCooldownManager.process"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "coolDown", 
+      "scope": "SpamCooldownManager.process"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cooldown_manager", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cooldown_manager", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cooldown_manager", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "DEFAULT_COOLDOWN"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cooldown_manager", 
+      "target_name": "gui.battle_control.controllers.spam_protection.spam_constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "cooldown_manager.SpamCooldownManager", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f1b90ee72263adadb5e78ca7b30e7642453cbc60", 
+  "size_bytes": 759, 
+  "source_path": "scripts/client/gui/battle_control/controllers/spam_protection/cooldown_manager.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SpamCooldownManager|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "SpamCooldownManager", 
+      "qualified_name": "SpamCooldownManager", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SpamCooldownManager.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "SpamCooldownManager.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SpamCooldownManager.destroy|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "destroy", 
+      "qualified_name": "SpamCooldownManager.destroy", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "eventKey"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SpamCooldownManager.isInProcess|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "isInProcess", 
+      "qualified_name": "SpamCooldownManager.isInProcess", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "eventKey", 
+        "coolDown"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SpamCooldownManager.process|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "process", 
+      "qualified_name": "SpamCooldownManager.process", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SpamCooldownManager.process.coolDown|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "coolDown", 
+      "qualified_name": "SpamCooldownManager.process.coolDown", 
+      "value_expression": "BoolOp(op=Or(), values=[Name(id='coolDown', ctx=Load()), Name(id='DEFAULT_COOLDOWN', ctx=Load())])", 
+      "value_node_type": "BoolOp", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

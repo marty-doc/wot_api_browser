@@ -1,0 +1,408 @@
+{
+  "analyzed_source_sha1": "d6d8864cab20ce574bd5765092278fab3d05436c", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 7, 
+      "scope": "VehiclesSpawnListStorage"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 12, 
+      "scope": "VehiclesSpawnListStorage.__init__"
+    }, 
+    {
+      "attribute": "onSpawnListUpdated", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onSpawnListUpdated", 
+      "line_number": 13, 
+      "scope": "VehiclesSpawnListStorage.__init__"
+    }, 
+    {
+      "attribute": "loads", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "pickle.loads", 
+      "line_number": 25, 
+      "scope": "VehiclesSpawnListStorage.updateSpawnList"
+    }, 
+    {
+      "attribute": "onSpawnListUpdated", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.onSpawnListUpdated", 
+      "line_number": 26, 
+      "scope": "VehiclesSpawnListStorage.updateSpawnList"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesSpawnListStorage", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesSpawnListStorage.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesSpawnListStorage.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesSpawnListStorage.__init__", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesSpawnListStorage.updateSpawnList", 
+      "target_name": "convertTuplesToVehicleSpawnData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesSpawnListStorage.updateSpawnList", 
+      "target_name": "pickle.loads"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehiclesSpawnListStorage.updateSpawnList", 
+      "target_name": "self.onSpawnListUpdated"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "VehiclesSpawnListStorage.__init__", 
+      "target": "self.onSpawnListUpdated", 
+      "value_expression": "Call(func=Name(id='Event', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "VehiclesSpawnListStorage", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "logging", 
+      "scope": "VehiclesSpawnListStorage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "__name__", 
+      "scope": "VehiclesSpawnListStorage"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "super", 
+      "scope": "VehiclesSpawnListStorage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "VehiclesSpawnListStorage", 
+      "scope": "VehiclesSpawnListStorage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "VehiclesSpawnListStorage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "VehiclesSpawnListStorage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "Event", 
+      "scope": "VehiclesSpawnListStorage.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "convertTuplesToVehicleSpawnData", 
+      "scope": "VehiclesSpawnListStorage.updateSpawnList"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "pickle", 
+      "scope": "VehiclesSpawnListStorage.updateSpawnList"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "spawnListData", 
+      "scope": "VehiclesSpawnListStorage.updateSpawnList"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "self", 
+      "scope": "VehiclesSpawnListStorage.updateSpawnList"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "spawnList", 
+      "scope": "VehiclesSpawnListStorage.updateSpawnList"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehiclesSpawnListStorage", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehiclesSpawnListStorage", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "pickle"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehiclesSpawnListStorage", 
+      "target_name": "future.moves"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Event"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehiclesSpawnListStorage", 
+      "target_name": "Event"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "convertTuplesToVehicleSpawnData"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehiclesSpawnListStorage", 
+      "target_name": "VehiclesSpawnListStorageCommon"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "VehiclesSpawnListStorage.VehiclesSpawnListStorage", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d6d8864cab20ce574bd5765092278fab3d05436c", 
+  "size_bytes": 815, 
+  "source_path": "scripts/client/avatar_components/VehiclesSpawnListStorage.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesSpawnListStorage|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "VehiclesSpawnListStorage", 
+      "qualified_name": "VehiclesSpawnListStorage", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesSpawnListStorage.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "__init__", 
+      "qualified_name": "VehiclesSpawnListStorage.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "isDown", 
+        "key", 
+        "mods"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesSpawnListStorage.handleKey|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "handleKey", 
+      "qualified_name": "VehiclesSpawnListStorage.handleKey", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesSpawnListStorage.onBecomePlayer|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "onBecomePlayer", 
+      "qualified_name": "VehiclesSpawnListStorage.onBecomePlayer", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesSpawnListStorage.onBecomeNonPlayer|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "onBecomeNonPlayer", 
+      "qualified_name": "VehiclesSpawnListStorage.onBecomeNonPlayer", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "spawnListData"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesSpawnListStorage.updateSpawnList|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "updateSpawnList", 
+      "qualified_name": "VehiclesSpawnListStorage.updateSpawnList", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehiclesSpawnListStorage.updateSpawnList.spawnList|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "spawnList", 
+      "qualified_name": "VehiclesSpawnListStorage.updateSpawnList.spawnList", 
+      "value_expression": "Call(func=Name(id='convertTuplesToVehicleSpawnData', ctx=Load()), args=[Call(func=Attribute(value=Name(id='pickle', ctx=Load()), attr='loads', ctx=Load()), args=[Name(id='spawnListData', ctx=Load())], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

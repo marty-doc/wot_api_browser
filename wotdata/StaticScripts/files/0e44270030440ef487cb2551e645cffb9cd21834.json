@@ -1,0 +1,714 @@
+{
+  "analyzed_source_sha1": "a3e9423eea1911773b7ed932b700a4056d9d8f2d", 
+  "attribute_accesses": [
+    {
+      "attribute": "getLogger", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "logging.getLogger", 
+      "line_number": 7, 
+      "scope": "blur_controller"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 12, 
+      "scope": "BlurController.__init__"
+    }, 
+    {
+      "attribute": "_settings", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._settings", 
+      "line_number": 13, 
+      "scope": "BlurController.__init__"
+    }, 
+    {
+      "attribute": "_manager", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._manager", 
+      "line_number": 14, 
+      "scope": "BlurController.__init__"
+    }, 
+    {
+      "attribute": "_settings", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._settings", 
+      "line_number": 18, 
+      "scope": "BlurController.init"
+    }, 
+    {
+      "attribute": "_manager", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._manager", 
+      "line_number": 19, 
+      "scope": "BlurController.init"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._settings.clear", 
+      "line_number": 22, 
+      "scope": "BlurController.fini"
+    }, 
+    {
+      "attribute": "_settings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._settings", 
+      "line_number": 22, 
+      "scope": "BlurController.fini"
+    }, 
+    {
+      "attribute": "fini", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._manager.fini", 
+      "line_number": 23, 
+      "scope": "BlurController.fini"
+    }, 
+    {
+      "attribute": "_manager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._manager", 
+      "line_number": 23, 
+      "scope": "BlurController.fini"
+    }, 
+    {
+      "attribute": "_manager", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._manager", 
+      "line_number": 24, 
+      "scope": "BlurController.fini"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._manager.clear", 
+      "line_number": 28, 
+      "scope": "BlurController.onAccountBecomeNonPlayer"
+    }, 
+    {
+      "attribute": "_manager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._manager", 
+      "line_number": 28, 
+      "scope": "BlurController.onAccountBecomeNonPlayer"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._settings.get", 
+      "line_number": 31, 
+      "scope": "BlurController.getSettingsByAlias"
+    }, 
+    {
+      "attribute": "_settings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._settings", 
+      "line_number": 31, 
+      "scope": "BlurController.getSettingsByAlias"
+    }, 
+    {
+      "attribute": "warning", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_logger.warning", 
+      "line_number": 33, 
+      "scope": "BlurController.getSettingsByAlias"
+    }, 
+    {
+      "attribute": "_manager", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._manager", 
+      "line_number": 39, 
+      "scope": "BlurController.createBlur"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "blur_controller", 
+      "target_name": "logging.getLogger"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BlurController.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BlurController.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BlurController.init", 
+      "target_name": "readBlurSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BlurController.init", 
+      "target_name": "BlurManager"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BlurController.fini", 
+      "target_name": "self._settings.clear"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BlurController.fini", 
+      "target_name": "self._manager.fini"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BlurController.onAccountBecomeNonPlayer", 
+      "target_name": "self._manager.clear"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BlurController.getSettingsByAlias", 
+      "target_name": "self._settings.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BlurController.getSettingsByAlias", 
+      "target_name": "_logger.warning"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 39, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BlurController.createBlur", 
+      "target_name": "BlurEffect"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "BlurController.__init__", 
+      "target": "self._settings", 
+      "value_expression": "Dict(keys=[], values=[])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 14, 
+      "scope": "BlurController.__init__", 
+      "target": "self._manager", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "BlurController.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 18, 
+      "scope": "BlurController.init", 
+      "target": "self._settings", 
+      "value_expression": "Call(func=Name(id='readBlurSettings', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 19, 
+      "scope": "BlurController.init", 
+      "target": "self._manager", 
+      "value_expression": "Call(func=Name(id='BlurManager', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 24, 
+      "scope": "BlurController.fini", 
+      "target": "self._manager", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "BlurController.fini", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 32, 
+      "scope": "BlurController.getSettingsByAlias", 
+      "test": "Compare(left=Name(id='settings', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 34, 
+      "scope": "BlurController.getSettingsByAlias", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 36, 
+      "scope": "BlurController.getSettingsByAlias", 
+      "value_expression": "Name(id='settings', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 39, 
+      "scope": "BlurController.createBlur", 
+      "value_expression": "Call(func=Name(id='BlurEffect', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='_manager', ctx=Load()), Name(id='config', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "blur_controller", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "logging", 
+      "scope": "blur_controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "__name__", 
+      "scope": "blur_controller"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "super", 
+      "scope": "BlurController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "BlurController", 
+      "scope": "BlurController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "BlurController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "BlurController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "BlurController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "None", 
+      "scope": "BlurController.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "self", 
+      "scope": "BlurController.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "readBlurSettings", 
+      "scope": "BlurController.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "BlurController.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "BlurManager", 
+      "scope": "BlurController.init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "self", 
+      "scope": "BlurController.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "self", 
+      "scope": "BlurController.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "BlurController.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "None", 
+      "scope": "BlurController.fini"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "BlurController.onAccountBecomeNonPlayer"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "self", 
+      "scope": "BlurController.getSettingsByAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "alias", 
+      "scope": "BlurController.getSettingsByAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "settings", 
+      "scope": "BlurController.getSettingsByAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "None", 
+      "scope": "BlurController.getSettingsByAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "_logger", 
+      "scope": "BlurController.getSettingsByAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "alias", 
+      "scope": "BlurController.getSettingsByAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "settings", 
+      "scope": "BlurController.getSettingsByAlias"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "BlurEffect", 
+      "scope": "BlurController.createBlur"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "self", 
+      "scope": "BlurController.createBlur"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 39, 
+      "name": "config", 
+      "scope": "BlurController.createBlur"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "blur_controller", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "blur_controller", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "readBlurSettings"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "blur_controller", 
+      "target_name": "gui.doc_loaders.blur_loader"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BlurManager"
+        }, 
+        {
+          "alias": "", 
+          "name": "BlurEffect"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "blur_controller", 
+      "target_name": "gui.shared.view_helpers.blur_manager"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IBlurController"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "blur_controller", 
+      "target_name": "skeletons.gui.game_control"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "blur_controller.BlurController", 
+      "target_name": "IBlurController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a3e9423eea1911773b7ed932b700a4056d9d8f2d", 
+  "size_bytes": 1205, 
+  "source_path": "scripts/client/gui/game_control/blur_controller.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_logger|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "_logger", 
+      "qualified_name": "_logger", 
+      "value_expression": "Call(func=Attribute(value=Name(id='logging', ctx=Load()), attr='getLogger', ctx=Load()), args=[Name(id='__name__', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IBlurController', ctx=Load())"
+      ], 
+      "bases": [
+        "IBlurController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlurController|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "BlurController", 
+      "qualified_name": "BlurController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlurController.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "__init__", 
+      "qualified_name": "BlurController.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlurController.init|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "init", 
+      "qualified_name": "BlurController.init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlurController.fini|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "fini", 
+      "qualified_name": "BlurController.fini", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlurController.onAccountBecomeNonPlayer|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 27, 
+      "name": "onAccountBecomeNonPlayer", 
+      "qualified_name": "BlurController.onAccountBecomeNonPlayer", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "alias"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlurController.getSettingsByAlias|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "getSettingsByAlias", 
+      "qualified_name": "BlurController.getSettingsByAlias", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlurController.getSettingsByAlias.settings|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "settings", 
+      "qualified_name": "BlurController.getSettingsByAlias.settings", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='_settings', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='alias', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "config"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlurController.createBlur|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 38, 
+      "name": "createBlur", 
+      "qualified_name": "BlurController.createBlur", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

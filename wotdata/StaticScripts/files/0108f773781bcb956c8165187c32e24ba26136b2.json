@@ -1,0 +1,569 @@
+{
+  "analyzed_source_sha1": "f3e9bc634cfe88c54eb735acd7b953b850890d97", 
+  "attribute_accesses": [
+    {
+      "attribute": "__clearIDsToBlockingStates", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__clearIDsToBlockingStates", 
+      "line_number": 10, 
+      "scope": "BlockingStateClearObserver.__init__"
+    }, 
+    {
+      "attribute": "__clearIDsToBlockingStates", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__clearIDsToBlockingStates", 
+      "line_number": 13, 
+      "scope": "BlockingStateClearObserver.clear"
+    }, 
+    {
+      "attribute": "__clearIDsToBlockingStates", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__clearIDsToBlockingStates", 
+      "line_number": 19, 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "attribute": "getMachine", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "state.getMachine", 
+      "line_number": 22, 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "attribute": "getRecursiveChildrenStates", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "machine.getRecursiveChildrenStates", 
+      "line_number": 23, 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__clearIDsToBlockingStates.append", 
+      "line_number": 25, 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "attribute": "__clearIDsToBlockingStates", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__clearIDsToBlockingStates", 
+      "line_number": 25, 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "attribute": "blockerClearLifetimeStateID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "child.blockerClearLifetimeStateID", 
+      "line_number": 25, 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__clearIDsToBlockingStates.get", 
+      "line_number": 30, 
+      "scope": "BlockingStateClearObserver.onExitState"
+    }, 
+    {
+      "attribute": "__clearIDsToBlockingStates", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__clearIDsToBlockingStates", 
+      "line_number": 30, 
+      "scope": "BlockingStateClearObserver.onExitState"
+    }, 
+    {
+      "attribute": "getStateID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "state.getStateID", 
+      "line_number": 30, 
+      "scope": "BlockingStateClearObserver.onExitState"
+    }, 
+    {
+      "attribute": "clearBlockers", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "blockerState.clearBlockers", 
+      "line_number": 31, 
+      "scope": "BlockingStateClearObserver.onExitState"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BlockingStateClearObserver.__init__", 
+      "target_name": "defaultdict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BlockingStateClearObserver.clear", 
+      "target_name": "defaultdict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BlockingStateClearObserver.onEnterState", 
+      "target_name": "state.getMachine"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BlockingStateClearObserver.onEnterState", 
+      "target_name": "machine.getRecursiveChildrenStates"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BlockingStateClearObserver.onEnterState", 
+      "target_name": "isinstance"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 25, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "BlockingStateClearObserver.onEnterState", 
+      "target_name": "self.__clearIDsToBlockingStates.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "BlockingStateClearObserver.onExitState", 
+      "target_name": "self.__clearIDsToBlockingStates.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BlockingStateClearObserver.onExitState", 
+      "target_name": "state.getStateID"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "BlockingStateClearObserver.onExitState", 
+      "target_name": "blockerState.clearBlockers"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 10, 
+      "scope": "BlockingStateClearObserver.__init__", 
+      "target": "self.__clearIDsToBlockingStates", 
+      "value_expression": "Call(func=Name(id='defaultdict', ctx=Load()), args=[Name(id='list', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 13, 
+      "scope": "BlockingStateClearObserver.clear", 
+      "target": "self.__clearIDsToBlockingStates", 
+      "value_expression": "Call(func=Name(id='defaultdict', ctx=Load()), args=[Name(id='list', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "BlockingStateClearObserver.isObservingState", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "BlockingStateClearObserver.onEnterState", 
+      "test": "BoolOp(op=Or(), values=[Compare(left=Name(id='event', ctx=Load()), ops=[IsNot()], comparators=[Name(id='None', ctx=Load())]), Attribute(value=Name(id='self', ctx=Load()), attr='__clearIDsToBlockingStates', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "BlockingStateClearObserver.onEnterState", 
+      "value_expression": ""
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Name(id='machine', ctx=Load()), attr='getRecursiveChildrenStates', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 23, 
+      "scope": "BlockingStateClearObserver.onEnterState", 
+      "target": "Name(id='child', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 24, 
+      "scope": "BlockingStateClearObserver.onEnterState", 
+      "test": "Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='child', ctx=Load()), Name(id='BlockingStateMixin', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "BlockingStateClearObserver.onEnterState", 
+      "value_expression": ""
+    }, 
+    {
+      "iterator": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__clearIDsToBlockingStates', ctx=Load()), attr='get', ctx=Load()), args=[Call(func=Attribute(value=Name(id='state', ctx=Load()), attr='getStateID', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), List(elts=[], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 30, 
+      "scope": "BlockingStateClearObserver.onExitState", 
+      "target": "Name(id='blockerState', ctx=Store())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "observers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "BlockingStateClearObserver.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "defaultdict", 
+      "scope": "BlockingStateClearObserver.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "list", 
+      "scope": "BlockingStateClearObserver.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "BlockingStateClearObserver.clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "defaultdict", 
+      "scope": "BlockingStateClearObserver.clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "list", 
+      "scope": "BlockingStateClearObserver.clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "True", 
+      "scope": "BlockingStateClearObserver.isObservingState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "event", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "None", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "state", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "machine", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "isinstance", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "child", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "BlockingStateMixin", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "child", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "child", 
+      "scope": "BlockingStateClearObserver.onEnterState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "BlockingStateClearObserver.onExitState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "state", 
+      "scope": "BlockingStateClearObserver.onExitState"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "blockerState", 
+      "scope": "BlockingStateClearObserver.onExitState"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "observers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "defaultdict"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "observers", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BaseStateObserver"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "observers", 
+      "target_name": "frameworks_common.state_machine"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BlockingStateMixin"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "observers", 
+      "target_name": "gameplay.blockers"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "observers.BlockingStateClearObserver", 
+      "target_name": "BaseStateObserver"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f3e9bc634cfe88c54eb735acd7b953b850890d97", 
+  "size_bytes": 1151, 
+  "source_path": "scripts/client/gameplay/observers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='BaseStateObserver', ctx=Load())"
+      ], 
+      "bases": [
+        "BaseStateObserver"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlockingStateClearObserver|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "BlockingStateClearObserver", 
+      "qualified_name": "BlockingStateClearObserver", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlockingStateClearObserver.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "__init__", 
+      "qualified_name": "BlockingStateClearObserver.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlockingStateClearObserver.clear|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "clear", 
+      "qualified_name": "BlockingStateClearObserver.clear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlockingStateClearObserver.isObservingState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "isObservingState", 
+      "qualified_name": "BlockingStateClearObserver.isObservingState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state", 
+        "event"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlockingStateClearObserver.onEnterState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "onEnterState", 
+      "qualified_name": "BlockingStateClearObserver.onEnterState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlockingStateClearObserver.onEnterState.machine|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "machine", 
+      "qualified_name": "BlockingStateClearObserver.onEnterState.machine", 
+      "value_expression": "Call(func=Attribute(value=Name(id='state', ctx=Load()), attr='getMachine', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "state", 
+        "event"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BlockingStateClearObserver.onExitState|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "onExitState", 
+      "qualified_name": "BlockingStateClearObserver.onExitState", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

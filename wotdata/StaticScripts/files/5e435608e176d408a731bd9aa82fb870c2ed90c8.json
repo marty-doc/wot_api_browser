@@ -1,0 +1,373 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "845430a1cc9e216abfa63607865cc3d4e50e2af7", 
+  "attribute_accesses": [
+    {
+      "attribute": "targetID", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "action.targetID", 
+      "line_number": 18, 
+      "scope": "packGameplayActionFeedback"
+    }, 
+    {
+      "attribute": "value", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "action.value", 
+      "line_number": 18, 
+      "scope": "packGameplayActionFeedback"
+    }, 
+    {
+      "attribute": "id", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "action.id", 
+      "line_number": 18, 
+      "scope": "packGameplayActionFeedback"
+    }
+  ], 
+  "bytecode_size_bytes": 1490, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 4, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "ls_battle_feedback", 
+      "target_name": "namedtuple"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "packGameplayActionFeedback", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "packGameplayActionFeedback", 
+      "target_name": "int"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "targetID", 
+        "value", 
+        "id"
+      ], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "unpackGameplayActionFeedback", 
+      "target_name": "LSGameplayAction"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "packGameplayActionFeedback", 
+      "value_expression": "BinOp(left=BinOp(left=BinOp(left=BinOp(left=Call(func=Name(id='int', ctx=Load()), args=[Attribute(value=Name(id='action', ctx=Load()), attr='targetID', ctx=Load())], keywords=[], starargs=None, kwargs=None), op=BitAnd(), right=Num(n=4294967295L)), op=LShift(), right=Num(n=32)), op=BitOr(), right=BinOp(left=BinOp(left=Call(func=Name(id='int', ctx=Load()), args=[Attribute(value=Name(id='action', ctx=Load()), attr='value', ctx=Load())], keywords=[], starargs=None, kwargs=None), op=BitAnd(), right=Num(n=65535)), op=LShift(), right=Num(n=16))), op=BitOr(), right=BinOp(left=Attribute(value=Name(id='action', ctx=Load()), attr='id', ctx=Load()), op=BitAnd(), right=Num(n=65535)))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 22, 
+      "scope": "unpackGameplayActionFeedback", 
+      "value_expression": "Call(func=Name(id='LSGameplayAction', ctx=Load()), args=[], keywords=[keyword(arg='targetID', value=BinOp(left=BinOp(left=Name(id='packedData', ctx=Load()), op=RShift(), right=Num(n=32)), op=BitAnd(), right=Num(n=4294967295L))), keyword(arg='value', value=BinOp(left=BinOp(left=Name(id='packedData', ctx=Load()), op=RShift(), right=Num(n=16)), op=BitAnd(), right=Num(n=65535))), keyword(arg='id', value=BinOp(left=Name(id='packedData', ctx=Load()), op=BitAnd(), right=Num(n=65535)))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_fpu7c2', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\5e435608e176_ls_battle_feedback.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 859, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1490, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:21:24 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:21:24 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "ls_battle_feedback", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "namedtuple", 
+      "scope": "ls_battle_feedback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "int", 
+      "scope": "packGameplayActionFeedback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "action", 
+      "scope": "packGameplayActionFeedback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "int", 
+      "scope": "packGameplayActionFeedback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "action", 
+      "scope": "packGameplayActionFeedback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "action", 
+      "scope": "packGameplayActionFeedback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "LSGameplayAction", 
+      "scope": "unpackGameplayActionFeedback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "packedData", 
+      "scope": "unpackGameplayActionFeedback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "packedData", 
+      "scope": "unpackGameplayActionFeedback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "packedData", 
+      "scope": "unpackGameplayActionFeedback"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_battle_feedback", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "namedtuple"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "ls_battle_feedback", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "ls_battle_feedback.LSGameplayActionID", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e3bf49b6e4a62eb860be3b7e4628a270297fef63", 
+  "size_bytes": 859, 
+  "source_path": "scripts/common/last_stand_common/ls_battle_feedback.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSGameplayAction|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "LSGameplayAction", 
+      "qualified_name": "LSGameplayAction", 
+      "value_expression": "Call(func=Name(id='namedtuple', ctx=Load()), args=[Str(s='LSGameplayAction'), Tuple(elts=[Str(s='value'), Str(s='targetID'), Str(s='id')], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSGameplayActionID|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "LSGameplayActionID", 
+      "qualified_name": "LSGameplayActionID", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSGameplayActionID.UNKNOWN|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "UNKNOWN", 
+      "qualified_name": "LSGameplayActionID.UNKNOWN", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSGameplayActionID.VEHICLE_REPAIR_INCOMING|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "VEHICLE_REPAIR_INCOMING", 
+      "qualified_name": "LSGameplayActionID.VEHICLE_REPAIR_INCOMING", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSGameplayActionID.VEHICLE_REPAIR_OUTCOMING|assignment", 
+      "kind": "assignment", 
+      "line": 9, 
+      "name": "VEHICLE_REPAIR_OUTCOMING", 
+      "qualified_name": "LSGameplayActionID.VEHICLE_REPAIR_OUTCOMING", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSGameplayActionID.MODULES_DAMAGE_BLOCKED|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "MODULES_DAMAGE_BLOCKED", 
+      "qualified_name": "LSGameplayActionID.MODULES_DAMAGE_BLOCKED", 
+      "value_expression": "Num(n=3)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSGameplayActionID.HEALTH_DRAINED_BY_PASSIVE_VAMPIRE|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "HEALTH_DRAINED_BY_PASSIVE_VAMPIRE", 
+      "qualified_name": "LSGameplayActionID.HEALTH_DRAINED_BY_PASSIVE_VAMPIRE", 
+      "value_expression": "Num(n=4)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSGameplayActionID.EQUIPMENT_ACTIVATED|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "EQUIPMENT_ACTIVATED", 
+      "qualified_name": "LSGameplayActionID.EQUIPMENT_ACTIVATED", 
+      "value_expression": "Num(n=5)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSGameplayActionID.HEAL_BY_SELF_SITUATIONAL|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "HEAL_BY_SELF_SITUATIONAL", 
+      "qualified_name": "LSGameplayActionID.HEAL_BY_SELF_SITUATIONAL", 
+      "value_expression": "Num(n=6)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LSGameplayActionID.HEAL_BY_OBELISK|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "HEAL_BY_OBELISK", 
+      "qualified_name": "LSGameplayActionID.HEAL_BY_OBELISK", 
+      "value_expression": "Num(n=7)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "action"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "packGameplayActionFeedback|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "packGameplayActionFeedback", 
+      "qualified_name": "packGameplayActionFeedback", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "packedData"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "unpackGameplayActionFeedback|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "unpackGameplayActionFeedback", 
+      "qualified_name": "unpackGameplayActionFeedback", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "analyzed_source_sha1": "322757b956fc8875b60d9539cf81d46b4f243755", 
+  "attribute_accesses": [
+    {
+      "attribute": "DEFAULT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ConsumableTabs.DEFAULT", 
+      "line_number": 10, 
+      "scope": "LastStandTabsController._getAllProviders"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "LastStandTabsController._getAllProviders", 
+      "value_expression": "Dict(keys=[Attribute(value=Name(id='ConsumableTabs', ctx=Load()), attr='DEFAULT', ctx=Load())], values=[Name(id='LSConsumableProvider', ctx=Load())])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "configuration", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "ConsumableTabs", 
+      "scope": "LastStandTabsController._getAllProviders"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "LSConsumableProvider", 
+      "scope": "LastStandTabsController._getAllProviders"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "configuration", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ConsumableTabsController"
+        }, 
+        {
+          "alias": "", 
+          "name": "ConsumableTabs"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "configuration", 
+      "target_name": "gui.impl.lobby.tank_setup.configurations.consumable"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "LSConsumableProvider"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "configuration", 
+      "target_name": "last_stand.gui.impl.lobby.tank_setup.array_provider"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "configuration.LastStandTabsController", 
+      "target_name": "ConsumableTabsController"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "322757b956fc8875b60d9539cf81d46b4f243755", 
+  "size_bytes": 511, 
+  "source_path": "scripts/client/last_stand/gui/impl/lobby/tank_setup/configuration.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ConsumableTabsController', ctx=Load())"
+      ], 
+      "bases": [
+        "ConsumableTabsController"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LastStandTabsController|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "LastStandTabsController", 
+      "qualified_name": "LastStandTabsController", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LastStandTabsController.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "__slots__", 
+      "qualified_name": "LastStandTabsController.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "LastStandTabsController._getAllProviders|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "_getAllProviders", 
+      "qualified_name": "LastStandTabsController._getAllProviders", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

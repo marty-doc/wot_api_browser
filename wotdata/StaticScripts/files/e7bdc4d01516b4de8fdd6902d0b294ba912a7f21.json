@@ -1,0 +1,370 @@
+{
+  "analyzed_source_sha1": "965a0209e0e7d9ff3e13c258de245133de80d0b4", 
+  "attribute_accesses": [
+    {
+      "attribute": "factors", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.factors", 
+      "line_number": 9, 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "attribute": "extend", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.factors.extend", 
+      "line_number": 13, 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "attribute": "factors", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.factors", 
+      "line_number": 13, 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "attribute": "factors", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.factors", 
+      "line_number": 16, 
+      "scope": "VehicleEnhancements.onCollectFactors"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "factor.name", 
+      "line_number": 17, 
+      "scope": "VehicleEnhancements.onCollectFactors"
+    }, 
+    {
+      "attribute": "applyFactor", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "factor.applyFactor", 
+      "line_number": 17, 
+      "scope": "VehicleEnhancements.onCollectFactors"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "factor.name", 
+      "line_number": 17, 
+      "scope": "VehicleEnhancements.onCollectFactors"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleEnhancements.__init__", 
+      "target_name": "viewvalues"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleEnhancements.__init__", 
+      "target_name": "viewvalues"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleEnhancements.__init__", 
+      "target_name": "self.factors.extend"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleEnhancements.__init__", 
+      "target_name": "EnhancementItem"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "VehicleEnhancements.onCollectFactors", 
+      "target_name": "factor.applyFactor"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 9, 
+      "scope": "VehicleEnhancements.__init__", 
+      "target": "self.factors", 
+      "value_expression": "List(elts=[], ctx=Load())"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='viewvalues', ctx=Load()), args=[Name(id='enhancements', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 10, 
+      "scope": "VehicleEnhancements.__init__", 
+      "target": "Name(id='items', ctx=Store())"
+    }, 
+    {
+      "iterator": "Call(func=Name(id='viewvalues', ctx=Load()), args=[Name(id='items', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "kind": "FOR", 
+      "line": 11, 
+      "scope": "VehicleEnhancements.__init__", 
+      "target": "Name(id='enhancement', ctx=Store())"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "VehicleEnhancements.__init__", 
+      "test": "Compare(left=Str(s='factors'), ops=[In()], comparators=[Name(id='enhancement', ctx=Load())])"
+    }, 
+    {
+      "iterator": "Attribute(value=Name(id='self', ctx=Load()), attr='factors', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 16, 
+      "scope": "VehicleEnhancements.onCollectFactors", 
+      "target": "Name(id='factor', ctx=Store())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "VehicleEnhancements", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "self", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "viewvalues", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "enhancements", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "viewvalues", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "items", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "enhancement", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "EnhancementItem", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "factor", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "factor", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "factor", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "enhancement", 
+      "scope": "VehicleEnhancements.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "VehicleEnhancements.onCollectFactors"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "factors", 
+      "scope": "VehicleEnhancements.onCollectFactors"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "factor", 
+      "scope": "VehicleEnhancements.onCollectFactors"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "factor", 
+      "scope": "VehicleEnhancements.onCollectFactors"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "factors", 
+      "scope": "VehicleEnhancements.onCollectFactors"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "factor", 
+      "scope": "VehicleEnhancements.onCollectFactors"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleEnhancements", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "viewvalues"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleEnhancements", 
+      "target_name": "future.utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EnhancementItem"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "VehicleEnhancements", 
+      "target_name": "items.vehicles"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 6, 
+      "relation_type": "INHERITS", 
+      "source_name": "VehicleEnhancements.VehicleEnhancements", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "965a0209e0e7d9ff3e13c258de245133de80d0b4", 
+  "size_bytes": 742, 
+  "source_path": "scripts/common/VehicleEnhancements.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleEnhancements|class", 
+      "kind": "class", 
+      "line": 6, 
+      "name": "VehicleEnhancements", 
+      "qualified_name": "VehicleEnhancements", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "enhancements"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleEnhancements.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "__init__", 
+      "qualified_name": "VehicleEnhancements.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "factors"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "VehicleEnhancements.onCollectFactors|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "onCollectFactors", 
+      "qualified_name": "VehicleEnhancements.onCollectFactors", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

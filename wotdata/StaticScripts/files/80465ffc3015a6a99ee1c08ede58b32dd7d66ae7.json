@@ -1,0 +1,275 @@
+{
+  "analyzed_source_sha1": "e135cb5981784633be5217330f879e44ad2b7ede", 
+  "attribute_accesses": [
+    {
+      "attribute": "filterwarnings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_warnings.filterwarnings", 
+      "line_number": 37, 
+      "scope": "pct_warnings"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "category", 
+        "append"
+      ], 
+      "line_number": 37, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "pct_warnings", 
+      "target_name": "_warnings.filterwarnings"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "pct_warnings", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "_warnings", 
+      "scope": "pct_warnings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 37, 
+      "name": "ClockRewindWarning", 
+      "scope": "pct_warnings"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "pct_warnings.CryptoWarning", 
+      "target_name": "Warning"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "pct_warnings.CryptoDeprecationWarning", 
+      "target_name": "DeprecationWarning"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "pct_warnings.CryptoDeprecationWarning", 
+      "target_name": "CryptoWarning"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "pct_warnings.CryptoRuntimeWarning", 
+      "target_name": "RuntimeWarning"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 12, 
+      "relation_type": "INHERITS", 
+      "source_name": "pct_warnings.CryptoRuntimeWarning", 
+      "target_name": "CryptoWarning"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 16, 
+      "relation_type": "INHERITS", 
+      "source_name": "pct_warnings.RandomPool_DeprecationWarning", 
+      "target_name": "CryptoDeprecationWarning"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 20, 
+      "relation_type": "INHERITS", 
+      "source_name": "pct_warnings.ClockRewindWarning", 
+      "target_name": "CryptoRuntimeWarning"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 24, 
+      "relation_type": "INHERITS", 
+      "source_name": "pct_warnings.GetRandomNumber_DeprecationWarning", 
+      "target_name": "CryptoDeprecationWarning"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 28, 
+      "relation_type": "INHERITS", 
+      "source_name": "pct_warnings.DisableShortcut_DeprecationWarning", 
+      "target_name": "CryptoDeprecationWarning"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 32, 
+      "relation_type": "INHERITS", 
+      "source_name": "pct_warnings.PowmInsecureWarning", 
+      "target_name": "CryptoRuntimeWarning"
+    }, 
+    {
+      "alias": "_warnings", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 36, 
+      "relation_type": "IMPORTS", 
+      "source_name": "pct_warnings", 
+      "target_name": "warnings"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e135cb5981784633be5217330f879e44ad2b7ede", 
+  "size_bytes": 744, 
+  "source_path": "scripts/common/Lib/Crypto/pct_warnings.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Warning', ctx=Load())"
+      ], 
+      "bases": [
+        "Warning"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CryptoWarning|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "CryptoWarning", 
+      "qualified_name": "CryptoWarning", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='DeprecationWarning', ctx=Load())", 
+        "Name(id='CryptoWarning', ctx=Load())"
+      ], 
+      "bases": [
+        "DeprecationWarning", 
+        "CryptoWarning"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CryptoDeprecationWarning|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "CryptoDeprecationWarning", 
+      "qualified_name": "CryptoDeprecationWarning", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='RuntimeWarning', ctx=Load())", 
+        "Name(id='CryptoWarning', ctx=Load())"
+      ], 
+      "bases": [
+        "RuntimeWarning", 
+        "CryptoWarning"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "CryptoRuntimeWarning|class", 
+      "kind": "class", 
+      "line": 12, 
+      "name": "CryptoRuntimeWarning", 
+      "qualified_name": "CryptoRuntimeWarning", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CryptoDeprecationWarning', ctx=Load())"
+      ], 
+      "bases": [
+        "CryptoDeprecationWarning"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "RandomPool_DeprecationWarning|class", 
+      "kind": "class", 
+      "line": 16, 
+      "name": "RandomPool_DeprecationWarning", 
+      "qualified_name": "RandomPool_DeprecationWarning", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CryptoRuntimeWarning', ctx=Load())"
+      ], 
+      "bases": [
+        "CryptoRuntimeWarning"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "ClockRewindWarning|class", 
+      "kind": "class", 
+      "line": 20, 
+      "name": "ClockRewindWarning", 
+      "qualified_name": "ClockRewindWarning", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CryptoDeprecationWarning', ctx=Load())"
+      ], 
+      "bases": [
+        "CryptoDeprecationWarning"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GetRandomNumber_DeprecationWarning|class", 
+      "kind": "class", 
+      "line": 24, 
+      "name": "GetRandomNumber_DeprecationWarning", 
+      "qualified_name": "GetRandomNumber_DeprecationWarning", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CryptoDeprecationWarning', ctx=Load())"
+      ], 
+      "bases": [
+        "CryptoDeprecationWarning"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DisableShortcut_DeprecationWarning|class", 
+      "kind": "class", 
+      "line": 28, 
+      "name": "DisableShortcut_DeprecationWarning", 
+      "qualified_name": "DisableShortcut_DeprecationWarning", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='CryptoRuntimeWarning', ctx=Load())"
+      ], 
+      "bases": [
+        "CryptoRuntimeWarning"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PowmInsecureWarning|class", 
+      "kind": "class", 
+      "line": 32, 
+      "name": "PowmInsecureWarning", 
+      "qualified_name": "PowmInsecureWarning", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

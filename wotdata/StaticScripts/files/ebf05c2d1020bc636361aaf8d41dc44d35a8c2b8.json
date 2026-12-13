@@ -1,0 +1,471 @@
+{
+  "analyzed_source_sha1": "3629a42195c0ae84ee442bfff9b5a7061544442c", 
+  "attribute_accesses": [
+    {
+      "attribute": "curdir", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.curdir", 
+      "line_number": 6, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "environ", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.environ", 
+      "line_number": 7, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "environ", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.environ", 
+      "line_number": 8, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.name", 
+      "line_number": 9, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "expanduser", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.path.expanduser", 
+      "line_number": 10, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "path", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.path", 
+      "line_number": 10, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "name", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.name", 
+      "line_number": 11, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "environ", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.environ", 
+      "line_number": 12, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "environ", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.environ", 
+      "line_number": 13, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "environ", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.environ", 
+      "line_number": 14, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "environ", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.environ", 
+      "line_number": 14, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "environ", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.environ", 
+      "line_number": 16, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "join", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.path.join", 
+      "line_number": 17, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "path", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "os.path", 
+      "line_number": 17, 
+      "scope": "user"
+    }, 
+    {
+      "attribute": "close", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "f.close", 
+      "line_number": 23, 
+      "scope": "user"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "stacklevel"
+      ], 
+      "line_number": 3, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "user", 
+      "target_name": "warnpy3k"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "user", 
+      "target_name": "os.path.expanduser"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "user", 
+      "target_name": "os.path.join"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "user", 
+      "target_name": "open"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 23, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "user", 
+      "target_name": "f.close"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "user", 
+      "target_name": "execfile"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "DELETE", 
+      "line": 4, 
+      "scope": "user", 
+      "targets": [
+        "Name(id='warnpy3k', ctx=Del())"
+      ]
+    }, 
+    {
+      "kind": "IF", 
+      "line": 7, 
+      "scope": "user", 
+      "test": "Compare(left=Str(s='HOME'), ops=[In()], comparators=[Attribute(value=Name(id='os', ctx=Load()), attr='environ', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 9, 
+      "scope": "user", 
+      "test": "Compare(left=Attribute(value=Name(id='os', ctx=Load()), attr='name', ctx=Load()), ops=[Eq()], comparators=[Str(s='posix')])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 11, 
+      "scope": "user", 
+      "test": "Compare(left=Attribute(value=Name(id='os', ctx=Load()), attr='name', ctx=Load()), ops=[Eq()], comparators=[Str(s='nt')])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 12, 
+      "scope": "user", 
+      "test": "Compare(left=Str(s='HOMEPATH'), ops=[In()], comparators=[Attribute(value=Name(id='os', ctx=Load()), attr='environ', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 13, 
+      "scope": "user", 
+      "test": "Compare(left=Str(s='HOMEDRIVE'), ops=[In()], comparators=[Attribute(value=Name(id='os', ctx=Load()), attr='environ', ctx=Load())])"
+    }, 
+    {
+      "handler_count": 1, 
+      "kind": "TRY_EXCEPT", 
+      "line": 18, 
+      "scope": "user"
+    }, 
+    {
+      "exception_type": "Name(id='IOError', ctx=Load())", 
+      "kind": "EXCEPT", 
+      "line": 20, 
+      "scope": "user", 
+      "target": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "user", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 3, 
+      "name": "warnpy3k", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 9, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "os", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "home", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "open", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "pythonrc", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "IOError", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "f", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "execfile", 
+      "scope": "user"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "pythonrc", 
+      "scope": "user"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "warnpy3k"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "user", 
+      "target_name": "warnings"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "user", 
+      "target_name": "os"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "3629a42195c0ae84ee442bfff9b5a7061544442c", 
+  "size_bytes": 689, 
+  "source_path": "scripts/common/Lib/user.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "home|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "home", 
+      "qualified_name": "home", 
+      "value_expression": "Attribute(value=Name(id='os', ctx=Load()), attr='curdir', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "home|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "home", 
+      "qualified_name": "home", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='os', ctx=Load()), attr='environ', ctx=Load()), slice=Index(value=Str(s='HOME')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "home|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "home", 
+      "qualified_name": "home", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='os', ctx=Load()), attr='path', ctx=Load()), attr='expanduser', ctx=Load()), args=[Str(s='~/')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "home|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "home", 
+      "qualified_name": "home", 
+      "value_expression": "BinOp(left=Subscript(value=Attribute(value=Name(id='os', ctx=Load()), attr='environ', ctx=Load()), slice=Index(value=Str(s='HOMEDRIVE')), ctx=Load()), op=Add(), right=Subscript(value=Attribute(value=Name(id='os', ctx=Load()), attr='environ', ctx=Load()), slice=Index(value=Str(s='HOMEPATH')), ctx=Load()))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "home|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "home", 
+      "qualified_name": "home", 
+      "value_expression": "Subscript(value=Attribute(value=Name(id='os', ctx=Load()), attr='environ', ctx=Load()), slice=Index(value=Str(s='HOMEPATH')), ctx=Load())", 
+      "value_node_type": "Subscript", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "pythonrc|assignment", 
+      "kind": "assignment", 
+      "line": 17, 
+      "name": "pythonrc", 
+      "qualified_name": "pythonrc", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='os', ctx=Load()), attr='path', ctx=Load()), attr='join', ctx=Load()), args=[Name(id='home', ctx=Load()), Str(s='.pythonrc.py')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "f|assignment", 
+      "kind": "assignment", 
+      "line": 19, 
+      "name": "f", 
+      "qualified_name": "f", 
+      "value_expression": "Call(func=Name(id='open', ctx=Load()), args=[Name(id='pythonrc', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

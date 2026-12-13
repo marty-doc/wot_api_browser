@@ -1,0 +1,309 @@
+{
+  "analyzed_source_sha1": "e5f91634c3a6e8f136daff41a160201f30ce6f96", 
+  "attribute_accesses": [
+    {
+      "attribute": "_readyCallback", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._readyCallback", 
+      "line_number": 7, 
+      "scope": "BasePbhSubSystem.__init__"
+    }, 
+    {
+      "attribute": "_readyCallback", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._readyCallback", 
+      "line_number": 25, 
+      "scope": "BasePbhSubSystem.clear"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 7, 
+      "scope": "BasePbhSubSystem.__init__", 
+      "target": "self._readyCallback", 
+      "value_expression": "Name(id='readyCallback', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 10, 
+      "scope": "BasePbhSubSystem.subscribe"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 13, 
+      "scope": "BasePbhSubSystem.unsubscribe"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 16, 
+      "scope": "BasePbhSubSystem.isReady"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 19, 
+      "scope": "BasePbhSubSystem.startFlow"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 22, 
+      "scope": "BasePbhSubSystem.stopFlow"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 25, 
+      "scope": "BasePbhSubSystem.clear", 
+      "target": "self._readyCallback", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "BasePbhSubSystem.clear", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "base_sub_system", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "BasePbhSubSystem.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "readyCallback", 
+      "scope": "BasePbhSubSystem.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "NotImplementedError", 
+      "scope": "BasePbhSubSystem.subscribe"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "NotImplementedError", 
+      "scope": "BasePbhSubSystem.unsubscribe"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "NotImplementedError", 
+      "scope": "BasePbhSubSystem.isReady"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "NotImplementedError", 
+      "scope": "BasePbhSubSystem.startFlow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "NotImplementedError", 
+      "scope": "BasePbhSubSystem.stopFlow"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "BasePbhSubSystem.clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "None", 
+      "scope": "BasePbhSubSystem.clear"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "base_sub_system", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "base_sub_system.BasePbhSubSystem", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "e5f91634c3a6e8f136daff41a160201f30ce6f96", 
+  "size_bytes": 671, 
+  "source_path": "scripts/client/gui/battle_control/controllers/prebattle_highlights/sub_systems/base_sub_system.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePbhSubSystem|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "BasePbhSubSystem", 
+      "qualified_name": "BasePbhSubSystem", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "readyCallback"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePbhSubSystem.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "__init__", 
+      "qualified_name": "BasePbhSubSystem.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePbhSubSystem.subscribe|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "subscribe", 
+      "qualified_name": "BasePbhSubSystem.subscribe", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePbhSubSystem.unsubscribe|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "unsubscribe", 
+      "qualified_name": "BasePbhSubSystem.unsubscribe", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePbhSubSystem.isReady|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "isReady", 
+      "qualified_name": "BasePbhSubSystem.isReady", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePbhSubSystem.startFlow|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "startFlow", 
+      "qualified_name": "BasePbhSubSystem.startFlow", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePbhSubSystem.stopFlow|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 21, 
+      "name": "stopFlow", 
+      "qualified_name": "BasePbhSubSystem.stopFlow", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "BasePbhSubSystem.clear|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 24, 
+      "name": "clear", 
+      "qualified_name": "BasePbhSubSystem.clear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

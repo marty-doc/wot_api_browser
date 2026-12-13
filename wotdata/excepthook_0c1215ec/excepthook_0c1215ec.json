@@ -1,0 +1,379 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "excepthook|IMPORTS|BigWorld", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/excepthook", 
+      "source_name": "excepthook", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "excepthook|IMPORTS|linecache", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/excepthook", 
+      "source_name": "excepthook", 
+      "target_name": "linecache"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "excepthook|IMPORTS|sys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/excepthook", 
+      "source_name": "excepthook", 
+      "target_name": "sys"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "f9352103fa85cd6be1d2dea1572f54023b6bc197", 
+      "source": {
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 15 symbols and 3 relationships.", 
+      "timestamp_utc": "2026-12-12T22:40:26Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-12T22:40:26Z", 
+  "module": "excepthook", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 15 runtime symbols and 3 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 29, 
+        "attribute_names": [
+          "BigWorld", 
+          "IS_BASEAPP", 
+          "_ENABLE_EXTENDED_TRACEBACK", 
+          "_LINE_LIMIT", 
+          "_MAX_DEPTH", 
+          "_MAX_OBJECT_SIZE", 
+          "_SEQUENCE_TYPES", 
+          "absolute_import", 
+          "extendedTracebackAsList", 
+          "extendedTracebackAsString", 
+          "formatLocation", 
+          "format_exception_only", 
+          "getLocationFromCode", 
+          "init", 
+          "linecache", 
+          "sys", 
+          "viewitems", 
+          "viewvalues", 
+          "wraps"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook", 
+      "kind": "module", 
+      "module": "excepthook", 
+      "name": "excepthook", 
+      "qualified_name": "excepthook", 
+      "representation": "scripts/common/excepthook.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook.IS_BASEAPP", 
+      "kind": "constant", 
+      "module": "excepthook", 
+      "name": "IS_BASEAPP", 
+      "qualified_name": "excepthook.IS_BASEAPP", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook._ENABLE_EXTENDED_TRACEBACK", 
+      "kind": "constant", 
+      "module": "excepthook", 
+      "name": "_ENABLE_EXTENDED_TRACEBACK", 
+      "qualified_name": "excepthook._ENABLE_EXTENDED_TRACEBACK", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook._LINE_LIMIT", 
+      "kind": "constant", 
+      "module": "excepthook", 
+      "name": "_LINE_LIMIT", 
+      "qualified_name": "excepthook._LINE_LIMIT", 
+      "representation": "25", 
+      "signature": "", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook._MAX_DEPTH", 
+      "kind": "constant", 
+      "module": "excepthook", 
+      "name": "_MAX_DEPTH", 
+      "qualified_name": "excepthook._MAX_DEPTH", 
+      "representation": "10", 
+      "signature": "", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook._MAX_OBJECT_SIZE", 
+      "kind": "constant", 
+      "module": "excepthook", 
+      "name": "_MAX_OBJECT_SIZE", 
+      "qualified_name": "excepthook._MAX_OBJECT_SIZE", 
+      "representation": "16384", 
+      "signature": "", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook.extendedTracebackAsList", 
+      "kind": "function", 
+      "module": "excepthook", 
+      "name": "extendedTracebackAsList", 
+      "qualified_name": "excepthook.extendedTracebackAsList", 
+      "representation": "", 
+      "signature": "(fileNameToTrim, wrapperName, orgName, exctype, value, traceback)", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook.extendedTracebackAsString", 
+      "kind": "function", 
+      "module": "excepthook", 
+      "name": "extendedTracebackAsString", 
+      "qualified_name": "excepthook.extendedTracebackAsString", 
+      "representation": "", 
+      "signature": "(fileNameToTrim, wrapperName, orgName, etype, value, tb)", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook.formatLocation", 
+      "kind": "function", 
+      "module": "excepthook", 
+      "name": "formatLocation", 
+      "qualified_name": "excepthook.formatLocation", 
+      "representation": "", 
+      "signature": "(filename, lineno, name)", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook.format_exception_only", 
+      "kind": "function", 
+      "module": "excepthook", 
+      "name": "format_exception_only", 
+      "qualified_name": "excepthook.format_exception_only", 
+      "representation": "", 
+      "signature": "(etype, value)", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook.getLocationFromCode", 
+      "kind": "function", 
+      "module": "excepthook", 
+      "name": "getLocationFromCode", 
+      "qualified_name": "excepthook.getLocationFromCode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook.init", 
+      "kind": "function", 
+      "module": "excepthook", 
+      "name": "init", 
+      "qualified_name": "excepthook.init", 
+      "representation": "", 
+      "signature": "(enableExtendedTraceBack, fileNameToTrim)", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook.viewitems", 
+      "kind": "function", 
+      "module": "excepthook", 
+      "name": "viewitems", 
+      "qualified_name": "excepthook.viewitems", 
+      "representation": "", 
+      "signature": "(obj, **kwargs)", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook.viewvalues", 
+      "kind": "function", 
+      "module": "excepthook", 
+      "name": "viewvalues", 
+      "qualified_name": "excepthook.viewvalues", 
+      "representation": "", 
+      "signature": "(obj, **kwargs)", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "excepthook.wraps", 
+      "kind": "function", 
+      "module": "excepthook", 
+      "name": "wraps", 
+      "qualified_name": "excepthook.wraps", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "excepthook", 
+        "path": "scripts/common/excepthook.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "excepthook runtime API", 
+  "unknowns": []
+}

@@ -1,0 +1,298 @@
+{
+  "analyzed_source_sha1": "480aea0b47589d93cd3a6002318514e22f8560a4", 
+  "attribute_accesses": [
+    {
+      "attribute": "findWrite", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "vehicleGameObject.findWrite", 
+      "line_number": 16, 
+      "scope": "getVehicleEntityByVehicleGameObject"
+    }, 
+    {
+      "attribute": "activate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "gameObject.activate", 
+      "line_number": 22, 
+      "scope": "tryActivateGameObject"
+    }, 
+    {
+      "attribute": "deactivate", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "gameObject.deactivate", 
+      "line_number": 28, 
+      "scope": "tryDeactivateGameObject"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "getVehicleEntityByVehicleGameObject", 
+      "target_name": "vehicleGameObject.findWrite"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "tryActivateGameObject", 
+      "target_name": "gameObject.activate"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "tryDeactivateGameObject", 
+      "target_name": "gameObject.deactivate"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "cgf_helpers", 
+      "test": "BoolOp(op=Or(), values=[Name(id='IS_EDITOR', ctx=Load()), Name(id='IS_CGF_DUMP', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "getVehicleEntityByVehicleGameObject", 
+      "value_expression": "Call(func=Attribute(value=Name(id='vehicleGameObject', ctx=Load()), attr='findWrite', ctx=Load()), args=[Name(id='Vehicle', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 20, 
+      "scope": "tryActivateGameObject", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='gameObject', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "tryActivateGameObject", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 26, 
+      "scope": "tryDeactivateGameObject", 
+      "test": "UnaryOp(op=Not(), operand=Name(id='gameObject', ctx=Load()))"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 27, 
+      "scope": "tryDeactivateGameObject", 
+      "value_expression": ""
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "cgf_helpers", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "IS_EDITOR", 
+      "scope": "cgf_helpers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "IS_CGF_DUMP", 
+      "scope": "cgf_helpers"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "vehicleGameObject", 
+      "scope": "getVehicleEntityByVehicleGameObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "Vehicle", 
+      "scope": "getVehicleEntityByVehicleGameObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "gameObject", 
+      "scope": "tryActivateGameObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "gameObject", 
+      "scope": "tryActivateGameObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "gameObject", 
+      "scope": "tryDeactivateGameObject"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "gameObject", 
+      "scope": "tryDeactivateGameObject"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cgf_helpers", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cgf_helpers", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cgf_helpers", 
+      "target_name": "CGF"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IS_EDITOR"
+        }, 
+        {
+          "alias": "", 
+          "name": "IS_CGF_DUMP"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cgf_helpers", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "cgf_helpers.Vehicle", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Vehicle"
+        }
+      ], 
+      "line_number": 13, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cgf_helpers", 
+      "target_name": "Vehicle"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "480aea0b47589d93cd3a6002318514e22f8560a4", 
+  "size_bytes": 631, 
+  "source_path": "scripts/common/cgf_common/cgf_helpers.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Vehicle|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "Vehicle", 
+      "qualified_name": "Vehicle", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "vehicleGameObject"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getVehicleEntityByVehicleGameObject|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getVehicleEntityByVehicleGameObject", 
+      "qualified_name": "getVehicleEntityByVehicleGameObject", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "gameObject"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "tryActivateGameObject|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "tryActivateGameObject", 
+      "qualified_name": "tryActivateGameObject", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "gameObject"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "tryDeactivateGameObject|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "tryDeactivateGameObject", 
+      "qualified_name": "tryDeactivateGameObject", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

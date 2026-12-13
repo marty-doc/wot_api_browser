@@ -1,0 +1,521 @@
+{
+  "analyzed_source_sha1": "1a141a519f70bc516641b232a0c60e2bb16039f8", 
+  "attribute_accesses": [
+    {
+      "attribute": "PAINT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "C11nSerializationTypes.PAINT", 
+      "line_number": 14, 
+      "scope": "PaintComponent"
+    }, 
+    {
+      "attribute": "PAINT_REGIONS_VALUE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ApplyArea.PAINT_REGIONS_VALUE", 
+      "line_number": 15, 
+      "scope": "PaintComponent"
+    }, 
+    {
+      "attribute": "id", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.id", 
+      "line_number": 19, 
+      "scope": "PaintComponent.__init__"
+    }, 
+    {
+      "attribute": "appliedTo", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.appliedTo", 
+      "line_number": 20, 
+      "scope": "PaintComponent.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 21, 
+      "scope": "PaintComponent.__init__"
+    }, 
+    {
+      "attribute": "appliedTo", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.appliedTo", 
+      "line_number": 24, 
+      "scope": "PaintComponent.toDict"
+    }, 
+    {
+      "attribute": "id", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.id", 
+      "line_number": 25, 
+      "scope": "PaintComponent.toDict"
+    }, 
+    {
+      "attribute": "RANGE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ApplyArea.RANGE", 
+      "line_number": 26, 
+      "scope": "PaintComponent.toDict"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PaintComponent", 
+      "target_name": "OrderedDict"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PaintComponent", 
+      "target_name": "intField"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "PaintComponent", 
+      "target_name": "applyAreaEnumField"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "PaintComponent.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 21, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "PaintComponent.__init__", 
+      "target_name": "super"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 19, 
+      "scope": "PaintComponent.__init__", 
+      "target": "self.id", 
+      "value_expression": "Name(id='id', ctx=Load())"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 20, 
+      "scope": "PaintComponent.__init__", 
+      "target": "self.appliedTo", 
+      "value_expression": "Name(id='appliedTo', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "PaintComponent.toDict", 
+      "value_expression": "DictComp(key=Name(id='i', ctx=Load()), value=Name(id='p', ctx=Load()), generators=[comprehension(target=Name(id='i', ctx=Store()), iter=Attribute(value=Name(id='ApplyArea', ctx=Load()), attr='RANGE', ctx=Load()), ifs=[BinOp(left=Name(id='i', ctx=Load()), op=BitAnd(), right=Name(id='at', ctx=Load()))])])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "paint", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "C11nSerializationTypes", 
+      "scope": "PaintComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "OrderedDict", 
+      "scope": "PaintComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "intField", 
+      "scope": "PaintComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "applyAreaEnumField", 
+      "scope": "PaintComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "ApplyArea", 
+      "scope": "PaintComponent"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "PaintComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "id", 
+      "scope": "PaintComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "PaintComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "appliedTo", 
+      "scope": "PaintComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "super", 
+      "scope": "PaintComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "PaintComponent", 
+      "scope": "PaintComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "PaintComponent.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "PaintComponent.toDict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "self", 
+      "scope": "PaintComponent.toDict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "i", 
+      "scope": "PaintComponent.toDict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "p", 
+      "scope": "PaintComponent.toDict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "ApplyArea", 
+      "scope": "PaintComponent.toDict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "i", 
+      "scope": "PaintComponent.toDict"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "at", 
+      "scope": "PaintComponent.toDict"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "paint", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "OrderedDict"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "paint", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Dict"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "paint", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ApplyArea"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "paint", 
+      "target_name": "items.components.c11n_constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "with_metaclass"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "paint", 
+      "target_name": "py2to3.patched_future"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "intField"
+        }, 
+        {
+          "alias": "", 
+          "name": "applyAreaEnumField"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "paint", 
+      "target_name": "serialization.field"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "SerializableComponent"
+        }
+      ], 
+      "line_number": 8, 
+      "relation_type": "IMPORTS", 
+      "source_name": "paint", 
+      "target_name": "serialization.serializable_component"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ReflectionMetaclass"
+        }
+      ], 
+      "line_number": 9, 
+      "relation_type": "IMPORTS", 
+      "source_name": "paint", 
+      "target_name": "wrapped_reflection_framework"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "C11nSerializationTypes"
+        }
+      ], 
+      "line_number": 10, 
+      "relation_type": "IMPORTS", 
+      "source_name": "paint", 
+      "target_name": "..types"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "paint.PaintComponent", 
+      "target_name": "with_metaclass()"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1a141a519f70bc516641b232a0c60e2bb16039f8", 
+  "size_bytes": 1156, 
+  "source_path": "scripts/common/serializable_types/customizations/paint.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "__all__|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "__all__", 
+      "qualified_name": "__all__", 
+      "value_expression": "Tuple(elts=[Str(s='PaintComponent')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Call(func=Name(id='with_metaclass', ctx=Load()), args=[Name(id='ReflectionMetaclass', ctx=Load()), Name(id='SerializableComponent', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+      ], 
+      "bases": [
+        "with_metaclass()"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaintComponent|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "PaintComponent", 
+      "qualified_name": "PaintComponent", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaintComponent.customType|assignment", 
+      "kind": "assignment", 
+      "line": 14, 
+      "name": "customType", 
+      "qualified_name": "PaintComponent.customType", 
+      "value_expression": "Attribute(value=Name(id='C11nSerializationTypes', ctx=Load()), attr='PAINT', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaintComponent.fields|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "fields", 
+      "qualified_name": "PaintComponent.fields", 
+      "value_expression": "Call(func=Name(id='OrderedDict', ctx=Load()), args=[Tuple(elts=[Tuple(elts=[Str(s='id'), Call(func=Name(id='intField', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)], ctx=Load()), Tuple(elts=[Str(s='appliedTo'), Call(func=Name(id='applyAreaEnumField', ctx=Load()), args=[Attribute(value=Name(id='ApplyArea', ctx=Load()), attr='PAINT_REGIONS_VALUE', ctx=Load())], keywords=[], starargs=None, kwargs=None)], ctx=Load())], ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaintComponent.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "__slots__", 
+      "qualified_name": "PaintComponent.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='id'), Str(s='appliedTo')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "id", 
+        "appliedTo"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Num(n=0)", 
+        "Attribute(value=Name(id='ApplyArea', ctx=Load()), attr='PAINT_REGIONS_VALUE', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaintComponent.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "__init__", 
+      "qualified_name": "PaintComponent.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaintComponent.toDict|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "toDict", 
+      "qualified_name": "PaintComponent.toDict", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaintComponent.toDict.at|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "at", 
+      "qualified_name": "PaintComponent.toDict.at", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='appliedTo', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PaintComponent.toDict.p|assignment", 
+      "kind": "assignment", 
+      "line": 25, 
+      "name": "p", 
+      "qualified_name": "PaintComponent.toDict.p", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='id', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

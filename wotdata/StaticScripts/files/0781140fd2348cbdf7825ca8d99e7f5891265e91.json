@@ -1,0 +1,282 @@
+{
+  "analyzed_source_sha1": "76f5ddbafb386fdd253bedadcb7b3f7ae22f49b2", 
+  "attribute_accesses": [
+    {
+      "attribute": "create", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().create", 
+      "line_number": 12, 
+      "scope": "HolidayOpsControllerRepository.create"
+    }, 
+    {
+      "attribute": "addController", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "repository.addController", 
+      "line_number": 13, 
+      "scope": "HolidayOpsControllerRepository.create"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "HolidayOpsControllerRepository.create", 
+      "target_name": "super().create"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "HolidayOpsControllerRepository.create", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "HolidayOpsControllerRepository.create", 
+      "target_name": "repository.addController"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "HolidayOpsControllerRepository.create", 
+      "target_name": "HolidayOpsSoundController"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "registerHolidayOpsBattleRepo", 
+      "target_name": "registerDynamicBattleControllerRepo"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "HolidayOpsControllerRepository.create", 
+      "value_expression": "Name(id='repository', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "repository", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "super", 
+      "scope": "HolidayOpsControllerRepository.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "HolidayOpsControllerRepository", 
+      "scope": "HolidayOpsControllerRepository.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "cls", 
+      "scope": "HolidayOpsControllerRepository.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "setup", 
+      "scope": "HolidayOpsControllerRepository.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "repository", 
+      "scope": "HolidayOpsControllerRepository.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "HolidayOpsSoundController", 
+      "scope": "HolidayOpsControllerRepository.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "repository", 
+      "scope": "HolidayOpsControllerRepository.create"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "registerDynamicBattleControllerRepo", 
+      "scope": "registerHolidayOpsBattleRepo"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "HolidayOpsControllerRepository", 
+      "scope": "registerHolidayOpsBattleRepo"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "repository", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ClassicControllersRepository"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "repository", 
+      "target_name": "gui.battle_control.controllers.repositories"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "registerDynamicBattleControllerRepo"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "repository", 
+      "target_name": "gui.shared.system_factory"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "HolidayOpsSoundController"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "repository", 
+      "target_name": "holiday_ops.gui.battle_control.controllers.sound_ctrls.holiday_ops_battle_sounds"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "repository.HolidayOpsControllerRepository", 
+      "target_name": "ClassicControllersRepository"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "76f5ddbafb386fdd253bedadcb7b3f7ae22f49b2", 
+  "size_bytes": 849, 
+  "source_path": "scripts/client/holiday_ops/gui/battle_control/controllers/repository.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='ClassicControllersRepository', ctx=Load())"
+      ], 
+      "bases": [
+        "ClassicControllersRepository"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HolidayOpsControllerRepository|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "HolidayOpsControllerRepository", 
+      "qualified_name": "HolidayOpsControllerRepository", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HolidayOpsControllerRepository.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "__slots__", 
+      "qualified_name": "HolidayOpsControllerRepository.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "setup"
+      ], 
+      "decorators": [
+        "Name(id='classmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HolidayOpsControllerRepository.create|classmethod", 
+      "kind": "classmethod", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "create", 
+      "qualified_name": "HolidayOpsControllerRepository.create", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HolidayOpsControllerRepository.create.repository|assignment", 
+      "kind": "assignment", 
+      "line": 12, 
+      "name": "repository", 
+      "qualified_name": "HolidayOpsControllerRepository.create.repository", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Name(id='super', ctx=Load()), args=[Name(id='HolidayOpsControllerRepository', ctx=Load()), Name(id='cls', ctx=Load())], keywords=[], starargs=None, kwargs=None), attr='create', ctx=Load()), args=[Name(id='setup', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "registerHolidayOpsBattleRepo|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "registerHolidayOpsBattleRepo", 
+      "qualified_name": "registerHolidayOpsBattleRepo", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

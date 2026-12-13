@@ -1,0 +1,363 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "6246483d9a15709ed25884e4286207430c2c8cef", 
+  "attribute_accesses": [
+    {
+      "attribute": "getCacheValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getCacheValue", 
+      "line_number": 12, 
+      "scope": "AnonymizerRequester.isPlayerAnonymized"
+    }, 
+    {
+      "attribute": "getCacheValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getCacheValue", 
+      "line_number": 16, 
+      "scope": "AnonymizerRequester.contactsFeedback"
+    }, 
+    {
+      "attribute": "getCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().anonymizer.getCache", 
+      "line_number": 19, 
+      "scope": "AnonymizerRequester._requestCache"
+    }, 
+    {
+      "attribute": "anonymizer", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().anonymizer", 
+      "line_number": 19, 
+      "scope": "AnonymizerRequester._requestCache"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 19, 
+      "scope": "AnonymizerRequester._requestCache"
+    }, 
+    {
+      "attribute": "_response", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._response", 
+      "line_number": 19, 
+      "scope": "AnonymizerRequester._requestCache"
+    }
+  ], 
+  "bytecode_size_bytes": 1649, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AnonymizerRequester.isPlayerAnonymized", 
+      "target_name": "bool"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AnonymizerRequester.isPlayerAnonymized", 
+      "target_name": "self.getCacheValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "AnonymizerRequester.contactsFeedback", 
+      "target_name": "self.getCacheValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "AnonymizerRequester._requestCache", 
+      "target_name": "BigWorld.player().anonymizer.getCache"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "AnonymizerRequester._requestCache", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "AnonymizerRequester._requestCache", 
+      "target_name": "self._response"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 12, 
+      "scope": "AnonymizerRequester.isPlayerAnonymized", 
+      "value_expression": "Call(func=Name(id='bool', ctx=Load()), args=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getCacheValue', ctx=Load()), args=[Str(s='enabled'), Num(n=0)], keywords=[], starargs=None, kwargs=None)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 16, 
+      "scope": "AnonymizerRequester.contactsFeedback", 
+      "value_expression": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getCacheValue', ctx=Load()), args=[Str(s='contactsFeedback'), List(elts=[], ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_vtgpgb', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\7b4a12a848f3_anonymizer_requester.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 760, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1649, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 23:19:54 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 23:19:55 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "anonymizer_requester", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "bool", 
+      "scope": "AnonymizerRequester.isPlayerAnonymized"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "AnonymizerRequester.isPlayerAnonymized"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "AnonymizerRequester.contactsFeedback"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "BigWorld", 
+      "scope": "AnonymizerRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "self", 
+      "scope": "AnonymizerRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "resID", 
+      "scope": "AnonymizerRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "value", 
+      "scope": "AnonymizerRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "callback", 
+      "scope": "AnonymizerRequester._requestCache"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "anonymizer_requester", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "anonymizer_requester", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "anonymizer_requester", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AbstractSyncDataRequester"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "anonymizer_requester", 
+      "target_name": "gui.shared.utils.requesters.abstract"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IAnonymizerRequester"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "anonymizer_requester", 
+      "target_name": "skeletons.gui.shared.utils.requesters"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "anonymizer_requester.AnonymizerRequester", 
+      "target_name": "AbstractSyncDataRequester"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "anonymizer_requester.AnonymizerRequester", 
+      "target_name": "IAnonymizerRequester"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "5c00fcf244d8198de16f2ba160b0dbead1e6ca82", 
+  "size_bytes": 760, 
+  "source_path": "scripts/client/gui/shared/utils/requesters/anonymizer_requester.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AbstractSyncDataRequester', ctx=Load())", 
+        "Name(id='IAnonymizerRequester', ctx=Load())"
+      ], 
+      "bases": [
+        "AbstractSyncDataRequester", 
+        "IAnonymizerRequester"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AnonymizerRequester|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "AnonymizerRequester", 
+      "qualified_name": "AnonymizerRequester", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AnonymizerRequester.isPlayerAnonymized|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "isPlayerAnonymized", 
+      "qualified_name": "AnonymizerRequester.isPlayerAnonymized", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AnonymizerRequester.contactsFeedback|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "contactsFeedback", 
+      "qualified_name": "AnonymizerRequester.contactsFeedback", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "AnonymizerRequester._requestCache|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "_requestCache", 
+      "qualified_name": "AnonymizerRequester._requestCache", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

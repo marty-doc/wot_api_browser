@@ -1,0 +1,536 @@
+{
+  "analyzed_source_sha1": "ee8a5f6aa6dd30f9d52c4a097e6158f57d6b2ee8", 
+  "attribute_accesses": [
+    {
+      "attribute": "getCacheValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getCacheValue", 
+      "line_number": 13, 
+      "scope": "GameRestrictionsRequester.session"
+    }, 
+    {
+      "attribute": "SESSION", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "RESTRICTION_KEY.SESSION", 
+      "line_number": 13, 
+      "scope": "GameRestrictionsRequester.session"
+    }, 
+    {
+      "attribute": "session", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.session", 
+      "line_number": 17, 
+      "scope": "GameRestrictionsRequester.hasSessionLimit"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.session.get", 
+      "line_number": 20, 
+      "scope": "GameRestrictionsRequester.getKickAt"
+    }, 
+    {
+      "attribute": "session", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.session", 
+      "line_number": 20, 
+      "scope": "GameRestrictionsRequester.getKickAt"
+    }, 
+    {
+      "attribute": "getCacheValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getCacheValue", 
+      "line_number": 24, 
+      "scope": "GameRestrictionsRequester.settings"
+    }, 
+    {
+      "attribute": "SETTINGS", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "RESTRICTION_KEY.SETTINGS", 
+      "line_number": 24, 
+      "scope": "GameRestrictionsRequester.settings"
+    }, 
+    {
+      "attribute": "getCacheValue", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.getCacheValue", 
+      "line_number": 28, 
+      "scope": "GameRestrictionsRequester.privateChat"
+    }, 
+    {
+      "attribute": "PRIVATE_CHAT", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "RESTRICTION_KEY.PRIVATE_CHAT", 
+      "line_number": 28, 
+      "scope": "GameRestrictionsRequester.privateChat"
+    }, 
+    {
+      "attribute": "getCache", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().gameRestrictions.getCache", 
+      "line_number": 31, 
+      "scope": "GameRestrictionsRequester._requestCache"
+    }, 
+    {
+      "attribute": "gameRestrictions", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player().gameRestrictions", 
+      "line_number": 31, 
+      "scope": "GameRestrictionsRequester._requestCache"
+    }, 
+    {
+      "attribute": "player", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "BigWorld.player", 
+      "line_number": 31, 
+      "scope": "GameRestrictionsRequester._requestCache"
+    }, 
+    {
+      "attribute": "_response", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._response", 
+      "line_number": 31, 
+      "scope": "GameRestrictionsRequester._requestCache"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GameRestrictionsRequester.session", 
+      "target_name": "self.getCacheValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GameRestrictionsRequester.hasSessionLimit", 
+      "target_name": "len"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GameRestrictionsRequester.getKickAt", 
+      "target_name": "self.session.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GameRestrictionsRequester.settings", 
+      "target_name": "self.getCacheValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GameRestrictionsRequester.privateChat", 
+      "target_name": "self.getCacheValue"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "GameRestrictionsRequester._requestCache", 
+      "target_name": "BigWorld.player().gameRestrictions.getCache"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GameRestrictionsRequester._requestCache", 
+      "target_name": "BigWorld.player"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 31, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "GameRestrictionsRequester._requestCache", 
+      "target_name": "self._response"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "GameRestrictionsRequester.session", 
+      "value_expression": "BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getCacheValue', ctx=Load()), args=[Attribute(value=Name(id='RESTRICTION_KEY', ctx=Load()), attr='SESSION', ctx=Load())], keywords=[], starargs=None, kwargs=None), Dict(keys=[], values=[])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "GameRestrictionsRequester.hasSessionLimit", 
+      "value_expression": "Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='session', ctx=Load())], keywords=[], starargs=None, kwargs=None), ops=[Gt()], comparators=[Num(n=0)])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "GameRestrictionsRequester.getKickAt", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='session', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='kick_at'), Num(n=0)], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "GameRestrictionsRequester.settings", 
+      "value_expression": "BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getCacheValue', ctx=Load()), args=[Attribute(value=Name(id='RESTRICTION_KEY', ctx=Load()), attr='SETTINGS', ctx=Load())], keywords=[], starargs=None, kwargs=None), Dict(keys=[], values=[])])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 28, 
+      "scope": "GameRestrictionsRequester.privateChat", 
+      "value_expression": "BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='getCacheValue', ctx=Load()), args=[Attribute(value=Name(id='RESTRICTION_KEY', ctx=Load()), attr='PRIVATE_CHAT', ctx=Load())], keywords=[], starargs=None, kwargs=None), Dict(keys=[], values=[])])"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "game_restrictions_requester", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "self", 
+      "scope": "GameRestrictionsRequester.session"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "RESTRICTION_KEY", 
+      "scope": "GameRestrictionsRequester.session"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "len", 
+      "scope": "GameRestrictionsRequester.hasSessionLimit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "self", 
+      "scope": "GameRestrictionsRequester.hasSessionLimit"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "self", 
+      "scope": "GameRestrictionsRequester.getKickAt"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "self", 
+      "scope": "GameRestrictionsRequester.settings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "RESTRICTION_KEY", 
+      "scope": "GameRestrictionsRequester.settings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "self", 
+      "scope": "GameRestrictionsRequester.privateChat"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "RESTRICTION_KEY", 
+      "scope": "GameRestrictionsRequester.privateChat"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "BigWorld", 
+      "scope": "GameRestrictionsRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "self", 
+      "scope": "GameRestrictionsRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "resID", 
+      "scope": "GameRestrictionsRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "value", 
+      "scope": "GameRestrictionsRequester._requestCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "callback", 
+      "scope": "GameRestrictionsRequester._requestCache"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "game_restrictions_requester", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "game_restrictions_requester", 
+      "target_name": "typing"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "game_restrictions_requester", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "RESTRICTION_KEY"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "game_restrictions_requester", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "AbstractSyncDataRequester"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "game_restrictions_requester", 
+      "target_name": "gui.shared.utils.requesters.abstract"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IGameRestrictionsRequester"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "game_restrictions_requester", 
+      "target_name": "skeletons.gui.shared.utils.requesters"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "game_restrictions_requester.GameRestrictionsRequester", 
+      "target_name": "AbstractSyncDataRequester"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "game_restrictions_requester.GameRestrictionsRequester", 
+      "target_name": "IGameRestrictionsRequester"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "ee8a5f6aa6dd30f9d52c4a097e6158f57d6b2ee8", 
+  "size_bytes": 1108, 
+  "source_path": "scripts/client/gui/shared/utils/requesters/game_restrictions_requester.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='AbstractSyncDataRequester', ctx=Load())", 
+        "Name(id='IGameRestrictionsRequester', ctx=Load())"
+      ], 
+      "bases": [
+        "AbstractSyncDataRequester", 
+        "IGameRestrictionsRequester"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameRestrictionsRequester|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "GameRestrictionsRequester", 
+      "qualified_name": "GameRestrictionsRequester", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameRestrictionsRequester.session|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 11, 
+      "name": "session", 
+      "qualified_name": "GameRestrictionsRequester.session", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameRestrictionsRequester.hasSessionLimit|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "hasSessionLimit", 
+      "qualified_name": "GameRestrictionsRequester.hasSessionLimit", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameRestrictionsRequester.getKickAt|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "getKickAt", 
+      "qualified_name": "GameRestrictionsRequester.getKickAt", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameRestrictionsRequester.settings|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 22, 
+      "name": "settings", 
+      "qualified_name": "GameRestrictionsRequester.settings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameRestrictionsRequester.privateChat|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "privateChat", 
+      "qualified_name": "GameRestrictionsRequester.privateChat", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "callback"
+      ], 
+      "decorators": [], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GameRestrictionsRequester._requestCache|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 30, 
+      "name": "_requestCache", 
+      "qualified_name": "GameRestrictionsRequester._requestCache", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

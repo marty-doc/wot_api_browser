@@ -1,0 +1,451 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "da95611e2b569dc40ad522072d5dd96cb97d3e12", 
+  "attribute_accesses": [
+    {
+      "attribute": "__data", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__data", 
+      "line_number": 27, 
+      "scope": "GFNotificationsCache.__init__"
+    }, 
+    {
+      "attribute": "__data", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__data", 
+      "line_number": 30, 
+      "scope": "GFNotificationsCache.setPayload"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__data.get", 
+      "line_number": 33, 
+      "scope": "GFNotificationsCache.getPayload"
+    }, 
+    {
+      "attribute": "__data", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__data", 
+      "line_number": 33, 
+      "scope": "GFNotificationsCache.getPayload"
+    }, 
+    {
+      "attribute": "clear", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__data.clear", 
+      "line_number": 36, 
+      "scope": "GFNotificationsCache.clear"
+    }, 
+    {
+      "attribute": "__data", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__data", 
+      "line_number": 36, 
+      "scope": "GFNotificationsCache.clear"
+    }
+  ], 
+  "bytecode_size_bytes": 2135, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 33, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "GFNotificationsCache.getPayload", 
+      "target_name": "self.__data.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 36, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "GFNotificationsCache.clear", 
+      "target_name": "self.__data.clear"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 6, 
+      "scope": "getCache", 
+      "value_expression": "Name(id='GFNotificationsCache', ctx=Load())"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 13, 
+      "scope": "IGFNotificationsCache.setPayload"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 16, 
+      "scope": "IGFNotificationsCache.getPayload"
+    }, 
+    {
+      "exception_expression": "Name(id='NotImplementedError', ctx=Load())", 
+      "kind": "RAISE", 
+      "line": 19, 
+      "scope": "IGFNotificationsCache.clear"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 27, 
+      "scope": "GFNotificationsCache.__init__", 
+      "target": "self.__data", 
+      "value_expression": "Dict(keys=[], values=[])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "GFNotificationsCache.getPayload", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='__data', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='id', ctx=Load()), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_rbtswi', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\f5d6c154441a_cache.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 782, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 2135, 
+      "stderr": "", 
+      "stdout": "# 2026.12.12 22:06:59 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.12 22:06:59 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "cache", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "GFNotificationsCache", 
+      "scope": "getCache"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "NotImplementedError", 
+      "scope": "IGFNotificationsCache.setPayload"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "NotImplementedError", 
+      "scope": "IGFNotificationsCache.getPayload"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "NotImplementedError", 
+      "scope": "IGFNotificationsCache.clear"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "self", 
+      "scope": "GFNotificationsCache.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "self", 
+      "scope": "GFNotificationsCache.setPayload"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "id", 
+      "scope": "GFNotificationsCache.setPayload"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "payload", 
+      "scope": "GFNotificationsCache.setPayload"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "self", 
+      "scope": "GFNotificationsCache.getPayload"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "id", 
+      "scope": "GFNotificationsCache.getPayload"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 36, 
+      "name": "self", 
+      "scope": "GFNotificationsCache.clear"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cache", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "singleton"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "cache", 
+      "target_name": "wotdecorators"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "cache.IGFNotificationsCache", 
+      "target_name": "object"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 22, 
+      "relation_type": "INHERITS", 
+      "source_name": "cache.GFNotificationsCache", 
+      "target_name": "IGFNotificationsCache"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "a59f4e945c7e2d69a837b56af9ad99d95bc67504", 
+  "size_bytes": 782, 
+  "source_path": "scripts/client/gui/impl/lobby/gf_notifications/cache.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "getCache|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 5, 
+      "name": "getCache", 
+      "qualified_name": "getCache", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IGFNotificationsCache|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "IGFNotificationsCache", 
+      "qualified_name": "IGFNotificationsCache", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IGFNotificationsCache.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__slots__", 
+      "qualified_name": "IGFNotificationsCache.__slots__", 
+      "value_expression": "Tuple(elts=[Str(s='__data')], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "id", 
+        "payload"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IGFNotificationsCache.setPayload|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "setPayload", 
+      "qualified_name": "IGFNotificationsCache.setPayload", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "id"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IGFNotificationsCache.getPayload|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getPayload", 
+      "qualified_name": "IGFNotificationsCache.getPayload", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "IGFNotificationsCache.clear|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "clear", 
+      "qualified_name": "IGFNotificationsCache.clear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='IGFNotificationsCache', ctx=Load())"
+      ], 
+      "bases": [
+        "IGFNotificationsCache"
+      ], 
+      "decorators": [
+        "Name(id='singleton', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GFNotificationsCache|class", 
+      "kind": "class", 
+      "line": 22, 
+      "name": "GFNotificationsCache", 
+      "qualified_name": "GFNotificationsCache", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GFNotificationsCache.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 26, 
+      "name": "__init__", 
+      "qualified_name": "GFNotificationsCache.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "id", 
+        "payload"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GFNotificationsCache.setPayload|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 29, 
+      "name": "setPayload", 
+      "qualified_name": "GFNotificationsCache.setPayload", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "id"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GFNotificationsCache.getPayload|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 32, 
+      "name": "getPayload", 
+      "qualified_name": "GFNotificationsCache.getPayload", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "GFNotificationsCache.clear|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 35, 
+      "name": "clear", 
+      "qualified_name": "GFNotificationsCache.clear", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

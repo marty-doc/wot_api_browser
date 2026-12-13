@@ -1,0 +1,455 @@
+{
+  "analyzed_source_sha1": "9f59d0ee5bb7d468f81241b805df7aac23657c75", 
+  "attribute_accesses": [
+    {
+      "attribute": "HofAttrs", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "items.HofAttrs", 
+      "line_number": 17, 
+      "scope": "_BaseHofRequestCtx.getDataObj"
+    }, 
+    {
+      "attribute": "HOF_USER_INFO", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.HOF_USER_INFO", 
+      "line_number": 26, 
+      "scope": "HofUserInfoCtx.getRequestType"
+    }, 
+    {
+      "attribute": "HOF_USER_EXCLUDE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.HOF_USER_EXCLUDE", 
+      "line_number": 32, 
+      "scope": "HofUserExcludeCtx.getRequestType"
+    }, 
+    {
+      "attribute": "HOF_USER_RESTORE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "WebRequestDataType.HOF_USER_RESTORE", 
+      "line_number": 38, 
+      "scope": "HofUserRestoreCtx.getRequestType"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 17, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "_BaseHofRequestCtx.getDataObj", 
+      "target_name": "makeTupleByDict"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "RETURN", 
+      "line": 10, 
+      "scope": "_BaseHofRequestCtx.isAuthorizationRequired", 
+      "value_expression": "Name(id='True', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 13, 
+      "scope": "_BaseHofRequestCtx.isClanSyncRequired", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "_BaseHofRequestCtx.getDataObj", 
+      "value_expression": "Call(func=Name(id='makeTupleByDict', ctx=Load()), args=[Attribute(value=Name(id='items', ctx=Load()), attr='HofAttrs', ctx=Load()), Name(id='incomeData', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "_BaseHofRequestCtx.isCaching", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "HofUserInfoCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='HOF_USER_INFO', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 32, 
+      "scope": "HofUserExcludeCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='HOF_USER_EXCLUDE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 38, 
+      "scope": "HofUserRestoreCtx.getRequestType", 
+      "value_expression": "Attribute(value=Name(id='WebRequestDataType', ctx=Load()), attr='HOF_USER_RESTORE', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "contexts", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "True", 
+      "scope": "_BaseHofRequestCtx.isAuthorizationRequired"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "False", 
+      "scope": "_BaseHofRequestCtx.isClanSyncRequired"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "incomeData", 
+      "scope": "_BaseHofRequestCtx.getDataObj"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "makeTupleByDict", 
+      "scope": "_BaseHofRequestCtx.getDataObj"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "items", 
+      "scope": "_BaseHofRequestCtx.getDataObj"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 17, 
+      "name": "incomeData", 
+      "scope": "_BaseHofRequestCtx.getDataObj"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "False", 
+      "scope": "_BaseHofRequestCtx.isCaching"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "WebRequestDataType", 
+      "scope": "HofUserInfoCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "WebRequestDataType", 
+      "scope": "HofUserExcludeCtx.getRequestType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 38, 
+      "name": "WebRequestDataType", 
+      "scope": "HofUserRestoreCtx.getRequestType"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "items"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "gui.clans"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CommonWebRequestCtx"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "gui.wgcg.base.contexts"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "WebRequestDataType"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "gui.wgcg.settings"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "makeTupleByDict"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "contexts", 
+      "target_name": "shared_utils"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 7, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts._BaseHofRequestCtx", 
+      "target_name": "CommonWebRequestCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 23, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts.HofUserInfoCtx", 
+      "target_name": "_BaseHofRequestCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 29, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts.HofUserExcludeCtx", 
+      "target_name": "_BaseHofRequestCtx"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 35, 
+      "relation_type": "INHERITS", 
+      "source_name": "contexts.HofUserRestoreCtx", 
+      "target_name": "_BaseHofRequestCtx"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "9f59d0ee5bb7d468f81241b805df7aac23657c75", 
+  "size_bytes": 999, 
+  "source_path": "scripts/client/gui/wgcg/hof/contexts.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CommonWebRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "CommonWebRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_BaseHofRequestCtx|class", 
+      "kind": "class", 
+      "line": 7, 
+      "name": "_BaseHofRequestCtx", 
+      "qualified_name": "_BaseHofRequestCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_BaseHofRequestCtx.isAuthorizationRequired|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "isAuthorizationRequired", 
+      "qualified_name": "_BaseHofRequestCtx.isAuthorizationRequired", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_BaseHofRequestCtx.isClanSyncRequired|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "isClanSyncRequired", 
+      "qualified_name": "_BaseHofRequestCtx.isClanSyncRequired", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "incomeData"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_BaseHofRequestCtx.getDataObj|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "getDataObj", 
+      "qualified_name": "_BaseHofRequestCtx.getDataObj", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_BaseHofRequestCtx.getDataObj.incomeData|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "incomeData", 
+      "qualified_name": "_BaseHofRequestCtx.getDataObj.incomeData", 
+      "value_expression": "BoolOp(op=Or(), values=[Name(id='incomeData', ctx=Load()), Dict(keys=[], values=[])])", 
+      "value_node_type": "BoolOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "_BaseHofRequestCtx.isCaching|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "isCaching", 
+      "qualified_name": "_BaseHofRequestCtx.isCaching", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_BaseHofRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_BaseHofRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HofUserInfoCtx|class", 
+      "kind": "class", 
+      "line": 23, 
+      "name": "HofUserInfoCtx", 
+      "qualified_name": "HofUserInfoCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HofUserInfoCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 25, 
+      "name": "getRequestType", 
+      "qualified_name": "HofUserInfoCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_BaseHofRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_BaseHofRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HofUserExcludeCtx|class", 
+      "kind": "class", 
+      "line": 29, 
+      "name": "HofUserExcludeCtx", 
+      "qualified_name": "HofUserExcludeCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HofUserExcludeCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 31, 
+      "name": "getRequestType", 
+      "qualified_name": "HofUserExcludeCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='_BaseHofRequestCtx', ctx=Load())"
+      ], 
+      "bases": [
+        "_BaseHofRequestCtx"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HofUserRestoreCtx|class", 
+      "kind": "class", 
+      "line": 35, 
+      "name": "HofUserRestoreCtx", 
+      "qualified_name": "HofUserRestoreCtx", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "HofUserRestoreCtx.getRequestType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 37, 
+      "name": "getRequestType", 
+      "qualified_name": "HofUserRestoreCtx.getRequestType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

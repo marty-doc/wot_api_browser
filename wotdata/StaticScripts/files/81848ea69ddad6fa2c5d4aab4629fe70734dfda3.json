@@ -1,0 +1,508 @@
+{
+  "analyzed_source_sha1": "d3369c1f2b2191cde314a4372558a487f9fd9e7d", 
+  "attribute_accesses": [
+    {
+      "attribute": "__notificationName", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__notificationName", 
+      "line_number": 11, 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "super().__init__", 
+      "line_number": 12, 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "attribute": "__makeEntity", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__makeEntity", 
+      "line_number": 12, 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "attribute": "savedData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "notificationData.savedData", 
+      "line_number": 12, 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "attribute": "__makeSettings", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__makeSettings", 
+      "line_number": 12, 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "attribute": "priorityLevel", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "notificationData.priorityLevel", 
+      "line_number": 12, 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "attribute": "OFFER", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "NotificationGroup.OFFER", 
+      "line_number": 15, 
+      "scope": "DoorsAvailableDecorator.getGroup"
+    }, 
+    {
+      "attribute": "ADVENT_CALENDAR_DOORS_AVAILABLE", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "NOTIFICATION_TYPE.ADVENT_CALENDAR_DOORS_AVAILABLE", 
+      "line_number": 18, 
+      "scope": "DoorsAvailableDecorator.getType"
+    }, 
+    {
+      "attribute": "format", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_settings.msgTemplates.format", 
+      "line_number": 21, 
+      "scope": "DoorsAvailableDecorator.__makeEntity"
+    }, 
+    {
+      "attribute": "msgTemplates", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_settings.msgTemplates", 
+      "line_number": 21, 
+      "scope": "DoorsAvailableDecorator.__makeEntity"
+    }, 
+    {
+      "attribute": "__notificationName", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__notificationName", 
+      "line_number": 21, 
+      "scope": "DoorsAvailableDecorator.__makeEntity"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "DoorsAvailableDecorator.__init__", 
+      "target_name": "super().__init__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "DoorsAvailableDecorator.__init__", 
+      "target_name": "super"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DoorsAvailableDecorator.__init__", 
+      "target_name": "self.__makeEntity"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 12, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "DoorsAvailableDecorator.__init__", 
+      "target_name": "self.__makeSettings"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "data"
+      ], 
+      "line_number": 21, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "DoorsAvailableDecorator.__makeEntity", 
+      "target_name": "g_settings.msgTemplates.format"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "isNotify", 
+        "priorityLevel"
+      ], 
+      "line_number": 25, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "DoorsAvailableDecorator.__makeSettings", 
+      "target_name": "NotificationGuiSettings"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 11, 
+      "scope": "DoorsAvailableDecorator.__init__", 
+      "target": "self.__notificationName", 
+      "value_expression": "Name(id='notificationName', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "DoorsAvailableDecorator.getGroup", 
+      "value_expression": "Attribute(value=Name(id='NotificationGroup', ctx=Load()), attr='OFFER', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "DoorsAvailableDecorator.getType", 
+      "value_expression": "Attribute(value=Name(id='NOTIFICATION_TYPE', ctx=Load()), attr='ADVENT_CALENDAR_DOORS_AVAILABLE', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 21, 
+      "scope": "DoorsAvailableDecorator.__makeEntity", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='g_settings', ctx=Load()), attr='msgTemplates', ctx=Load()), attr='format', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='__notificationName', ctx=Load())], keywords=[keyword(arg='data', value=Dict(keys=[Str(s='linkageData')], values=[Name(id='linkageData', ctx=Load())]))], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 25, 
+      "scope": "DoorsAvailableDecorator.__makeSettings", 
+      "value_expression": "Call(func=Name(id='NotificationGuiSettings', ctx=Load()), args=[], keywords=[keyword(arg='isNotify', value=Name(id='True', ctx=Load())), keyword(arg='priorityLevel', value=Name(id='priority', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "decorators", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "notificationName", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "super", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "DoorsAvailableDecorator", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "entityID", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "notificationData", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "self", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "notificationData", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "model", 
+      "scope": "DoorsAvailableDecorator.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "NotificationGroup", 
+      "scope": "DoorsAvailableDecorator.getGroup"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "NOTIFICATION_TYPE", 
+      "scope": "DoorsAvailableDecorator.getType"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "g_settings", 
+      "scope": "DoorsAvailableDecorator.__makeEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "DoorsAvailableDecorator.__makeEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "linkageData", 
+      "scope": "DoorsAvailableDecorator.__makeEntity"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "NotificationGuiSettings", 
+      "scope": "DoorsAvailableDecorator.__makeSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "True", 
+      "scope": "DoorsAvailableDecorator.__makeSettings"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "priority", 
+      "scope": "DoorsAvailableDecorator.__makeSettings"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "decorators", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NotificationGroup"
+        }, 
+        {
+          "alias": "", 
+          "name": "NotificationGuiSettings"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "decorators", 
+      "target_name": "gui.shared.notifications"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_settings"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "decorators", 
+      "target_name": "messenger"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "MessageDecorator"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "decorators", 
+      "target_name": "notification.decorators"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "NOTIFICATION_TYPE"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "decorators", 
+      "target_name": "notification.settings"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "decorators.DoorsAvailableDecorator", 
+      "target_name": "MessageDecorator"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d3369c1f2b2191cde314a4372558a487f9fd9e7d", 
+  "size_bytes": 1160, 
+  "source_path": "scripts/client/advent_calendar/notification/decorators.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='MessageDecorator', ctx=Load())"
+      ], 
+      "bases": [
+        "MessageDecorator"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DoorsAvailableDecorator|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "DoorsAvailableDecorator", 
+      "qualified_name": "DoorsAvailableDecorator", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "entityID", 
+        "model", 
+        "notificationData", 
+        "notificationName"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DoorsAvailableDecorator.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "__init__", 
+      "qualified_name": "DoorsAvailableDecorator.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DoorsAvailableDecorator.getGroup|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 14, 
+      "name": "getGroup", 
+      "qualified_name": "DoorsAvailableDecorator.getGroup", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DoorsAvailableDecorator.getType|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "getType", 
+      "qualified_name": "DoorsAvailableDecorator.getType", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "linkageData"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DoorsAvailableDecorator.__makeEntity|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 20, 
+      "name": "__makeEntity", 
+      "qualified_name": "DoorsAvailableDecorator.__makeEntity", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "priority"
+      ], 
+      "decorators": [
+        "Name(id='staticmethod', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "DoorsAvailableDecorator.__makeSettings|staticmethod", 
+      "kind": "staticmethod", 
+      "kwarg": null, 
+      "line": 23, 
+      "name": "__makeSettings", 
+      "qualified_name": "DoorsAvailableDecorator.__makeSettings", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

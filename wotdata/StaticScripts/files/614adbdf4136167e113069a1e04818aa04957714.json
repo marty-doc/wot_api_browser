@@ -1,0 +1,116 @@
+{
+  "analyzed_source_sha1": "500d4b77329e678f177f9c0bfa6f3762cb30c650", 
+  "attribute_accesses": [
+    {
+      "attribute": "showTournamentWindow", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "g_eventDispatcher.showTournamentWindow", 
+      "line_number": 8, 
+      "scope": "TournamentActionsHandler.showGUI"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 8, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "TournamentActionsHandler.showGUI", 
+      "target_name": "g_eventDispatcher.showTournamentWindow"
+    }
+  ], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "action_handler", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 8, 
+      "name": "g_eventDispatcher", 
+      "scope": "TournamentActionsHandler.showGUI"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "g_eventDispatcher"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handler", 
+      "target_name": "gui.prb_control.events_dispatcher"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StrongholdActionsHandler"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "action_handler", 
+      "target_name": "gui.prb_control.entities.stronghold.unit.actions_handler"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "action_handler.TournamentActionsHandler", 
+      "target_name": "StrongholdActionsHandler"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "500d4b77329e678f177f9c0bfa6f3762cb30c650", 
+  "size_bytes": 392, 
+  "source_path": "scripts/client/gui/prb_control/entities/tournament/unit/action_handler.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='StrongholdActionsHandler', ctx=Load())"
+      ], 
+      "bases": [
+        "StrongholdActionsHandler"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TournamentActionsHandler|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "TournamentActionsHandler", 
+      "qualified_name": "TournamentActionsHandler", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "TournamentActionsHandler.showGUI|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 7, 
+      "name": "showGUI", 
+      "qualified_name": "TournamentActionsHandler.showGUI", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

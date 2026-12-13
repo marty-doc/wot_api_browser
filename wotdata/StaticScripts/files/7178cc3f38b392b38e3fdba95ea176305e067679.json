@@ -1,0 +1,240 @@
+{
+  "analyzed_source_sha1": "d08686f0c5a120b8cf371ca638495c7bb4fea6d0", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 5, 
+      "scope": "carousel_vehicle_tooltip"
+    }, 
+    {
+      "attribute": "getVehicleProgression", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._battlePass.getVehicleProgression", 
+      "line_number": 14, 
+      "scope": "FLCarouselVehicleTooltipView._getBpProgression"
+    }, 
+    {
+      "attribute": "_battlePass", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._battlePass", 
+      "line_number": 14, 
+      "scope": "FLCarouselVehicleTooltipView._getBpProgression"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FLCarouselVehicleTooltipView._getBpProgression", 
+      "target_name": "self._battlePass.getVehicleProgression"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 5, 
+      "scope": "carousel_vehicle_tooltip", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "FLCarouselVehicleTooltipView._getDailyXPFactor", 
+      "value_expression": "Num(n=-1)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 15, 
+      "scope": "FLCarouselVehicleTooltipView._getBpProgression", 
+      "value_expression": "Tuple(elts=[Name(id='bpPoints', ctx=Load()), Num(n=0)], ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 18, 
+      "scope": "FLCarouselVehicleTooltipView._getIsBpEntityValid", 
+      "value_expression": "Name(id='False', ctx=Load())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "carousel_vehicle_tooltip", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 5, 
+      "name": "typing", 
+      "scope": "carousel_vehicle_tooltip"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "FLCarouselVehicleTooltipView._getBpProgression"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "vehicleIntCD", 
+      "scope": "FLCarouselVehicleTooltipView._getBpProgression"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "bpPoints", 
+      "scope": "FLCarouselVehicleTooltipView._getBpProgression"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "False", 
+      "scope": "FLCarouselVehicleTooltipView._getIsBpEntityValid"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "carousel_vehicle_tooltip", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "carousel_vehicle_tooltip", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "CarouselVehicleTooltipView"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "carousel_vehicle_tooltip", 
+      "target_name": "gui.impl.lobby.tooltips.carousel_vehicle_tooltip"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Vehicle"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "carousel_vehicle_tooltip", 
+      "target_name": "gui.shared.gui_items.Vehicle"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 8, 
+      "relation_type": "INHERITS", 
+      "source_name": "carousel_vehicle_tooltip.FLCarouselVehicleTooltipView", 
+      "target_name": "CarouselVehicleTooltipView"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "d08686f0c5a120b8cf371ca638495c7bb4fea6d0", 
+  "size_bytes": 679, 
+  "source_path": "scripts/client/frontline/gui/impl/lobby/tooltips/carousel_vehicle_tooltip.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='CarouselVehicleTooltipView', ctx=Load())"
+      ], 
+      "bases": [
+        "CarouselVehicleTooltipView"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLCarouselVehicleTooltipView|class", 
+      "kind": "class", 
+      "line": 8, 
+      "name": "FLCarouselVehicleTooltipView", 
+      "qualified_name": "FLCarouselVehicleTooltipView", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehicle"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLCarouselVehicleTooltipView._getDailyXPFactor|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 10, 
+      "name": "_getDailyXPFactor", 
+      "qualified_name": "FLCarouselVehicleTooltipView._getDailyXPFactor", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "vehicleIntCD"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLCarouselVehicleTooltipView._getBpProgression|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 13, 
+      "name": "_getBpProgression", 
+      "qualified_name": "FLCarouselVehicleTooltipView._getBpProgression", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FLCarouselVehicleTooltipView._getIsBpEntityValid|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "_getIsBpEntityValid", 
+      "qualified_name": "FLCarouselVehicleTooltipView._getIsBpEntityValid", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

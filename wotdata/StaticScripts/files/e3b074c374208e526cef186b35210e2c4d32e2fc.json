@@ -1,0 +1,543 @@
+{
+  "analyzed_source_sha1": "452307eb996d84942b9a76e7f318c222e39fd979", 
+  "attribute_accesses": [
+    {
+      "attribute": "TYPE_CHECKING", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "typing.TYPE_CHECKING", 
+      "line_number": 6, 
+      "scope": "statuses"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.data.get", 
+      "line_number": 14, 
+      "scope": "SteamAccEmailStatus.email"
+    }, 
+    {
+      "attribute": "data", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.data", 
+      "line_number": 14, 
+      "scope": "SteamAccEmailStatus.email"
+    }, 
+    {
+      "attribute": "UNDEFINED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "StatusTypes.UNDEFINED", 
+      "line_number": 18, 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "attribute": "isSuccess", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "response.isSuccess", 
+      "line_number": 19, 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "response.getData().get", 
+      "line_number": 20, 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "attribute": "getData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "response.getData", 
+      "line_number": 20, 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "attribute": "ADD_NEEDED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "StatusTypes.ADD_NEEDED", 
+      "line_number": 22, 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "attribute": "ADDED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "StatusTypes.ADDED", 
+      "line_number": 24, 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "response.getData().get", 
+      "line_number": 24, 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "attribute": "getData", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "response.getData", 
+      "line_number": 24, 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "attribute": "CONFIRMED", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "StatusTypes.CONFIRMED", 
+      "line_number": 28, 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "attribute": "code", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "response.code", 
+      "line_number": 30, 
+      "scope": "createEmailStatusFromResponse"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "SteamAccEmailStatus.email", 
+      "target_name": "self.data.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 19, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "createEmailStatusFromResponse", 
+      "target_name": "response.isSuccess"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "createEmailStatusFromResponse", 
+      "target_name": "response.getData().get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "createEmailStatusFromResponse", 
+      "target_name": "response.getData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "createEmailStatusFromResponse", 
+      "target_name": "response.getData().get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "createEmailStatusFromResponse", 
+      "target_name": "response.getData"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 30, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "createEmailStatusFromResponse", 
+      "target_name": "Codes"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [
+        "statusType", 
+        "data"
+      ], 
+      "line_number": 31, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "createEmailStatusFromResponse", 
+      "target_name": "SteamAccEmailStatus"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 6, 
+      "scope": "statuses", 
+      "test": "Attribute(value=Name(id='typing', ctx=Load()), attr='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 14, 
+      "scope": "SteamAccEmailStatus.email", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='data', ctx=Load()), attr='get', ctx=Load()), args=[Str(s='email'), Str(s='')], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "createEmailStatusFromResponse", 
+      "test": "Call(func=Attribute(value=Name(id='response', ctx=Load()), attr='isSuccess', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 21, 
+      "scope": "createEmailStatusFromResponse", 
+      "test": "Compare(left=Name(id='state', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Str(s='no_active_request'), Str(s='spa_email_already_taken'), Str(s='confirmation_code_expired')], ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 23, 
+      "scope": "createEmailStatusFromResponse", 
+      "test": "Compare(left=Name(id='state', ctx=Load()), ops=[Eq()], comparators=[Str(s='email_sent')])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "createEmailStatusFromResponse", 
+      "test": "Compare(left=Name(id='state', ctx=Load()), ops=[Eq()], comparators=[Str(s='spa_generic_conflict')])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 31, 
+      "scope": "createEmailStatusFromResponse", 
+      "value_expression": "Call(func=Name(id='SteamAccEmailStatus', ctx=Load()), args=[], keywords=[keyword(arg='statusType', value=Name(id='statusType', ctx=Load())), keyword(arg='data', value=Name(id='data', ctx=Load()))], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "statuses", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "typing", 
+      "scope": "statuses"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "self", 
+      "scope": "SteamAccEmailStatus.email"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "StatusTypes", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "None", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "response", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "response", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "state", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "StatusTypes", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "state", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "StatusTypes", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "response", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "state", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "StatusTypes", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "Codes", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "response", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "SteamAccEmailStatus", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "statusType", 
+      "scope": "createEmailStatusFromResponse"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "data", 
+      "scope": "createEmailStatusFromResponse"
+    }
+  ], 
+  "relationships": [
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "statuses", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Codes"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "statuses", 
+      "target_name": "gui.platform.base.response"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "StatusTypes"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "statuses", 
+      "target_name": "gui.platform.base.statuses.constants"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "Status"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "statuses", 
+      "target_name": "gui.platform.base.statuses.status"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "EmailStatusParams"
+        }
+      ], 
+      "line_number": 7, 
+      "relation_type": "IMPORTS", 
+      "source_name": "statuses", 
+      "target_name": "gui.platform.wgnp.steam_account.request"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 9, 
+      "relation_type": "INHERITS", 
+      "source_name": "statuses.SteamAccEmailStatus", 
+      "target_name": "Status"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "452307eb996d84942b9a76e7f318c222e39fd979", 
+  "size_bytes": 1252, 
+  "source_path": "scripts/client/gui/platform/wgnp/steam_account/statuses.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='Status', ctx=Load())"
+      ], 
+      "bases": [
+        "Status"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SteamAccEmailStatus|class", 
+      "kind": "class", 
+      "line": 9, 
+      "name": "SteamAccEmailStatus", 
+      "qualified_name": "SteamAccEmailStatus", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SteamAccEmailStatus.__slots__|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "__slots__", 
+      "qualified_name": "SteamAccEmailStatus.__slots__", 
+      "value_expression": "Tuple(elts=[], ctx=Load())", 
+      "value_node_type": "Tuple", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "SteamAccEmailStatus.email|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "email", 
+      "qualified_name": "SteamAccEmailStatus.email", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "response"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createEmailStatusFromResponse|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 17, 
+      "name": "createEmailStatusFromResponse", 
+      "qualified_name": "createEmailStatusFromResponse", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createEmailStatusFromResponse.state|assignment", 
+      "kind": "assignment", 
+      "line": 20, 
+      "name": "state", 
+      "qualified_name": "createEmailStatusFromResponse.state", 
+      "value_expression": "Call(func=Attribute(value=Call(func=Attribute(value=Name(id='response', ctx=Load()), attr='getData', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None), attr='get', ctx=Load()), args=[Str(s='state')], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createEmailStatusFromResponse.statusType|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "statusType", 
+      "qualified_name": "createEmailStatusFromResponse.statusType", 
+      "value_expression": "Attribute(value=Name(id='StatusTypes', ctx=Load()), attr='ADD_NEEDED', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createEmailStatusFromResponse.data|assignment", 
+      "kind": "assignment", 
+      "line": 26, 
+      "name": "data", 
+      "qualified_name": "createEmailStatusFromResponse.data", 
+      "value_expression": "Dict(keys=[Str(s='error')], values=[Str(s='spa_generic_conflict')])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createEmailStatusFromResponse.statusType|assignment", 
+      "kind": "assignment", 
+      "line": 28, 
+      "name": "statusType", 
+      "qualified_name": "createEmailStatusFromResponse.statusType", 
+      "value_expression": "Attribute(value=Name(id='StatusTypes', ctx=Load()), attr='CONFIRMED', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "createEmailStatusFromResponse.data|assignment", 
+      "kind": "assignment", 
+      "line": 30, 
+      "name": "data", 
+      "qualified_name": "createEmailStatusFromResponse.data", 
+      "value_expression": "Dict(keys=[Str(s='error')], values=[Call(func=Name(id='Codes', ctx=Load()), args=[Attribute(value=Name(id='response', ctx=Load()), attr='code', ctx=Load())], keywords=[], starargs=None, kwargs=None)])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

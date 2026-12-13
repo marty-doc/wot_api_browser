@@ -1,0 +1,397 @@
+{
+  "analyzed_source_sha1": "f979760d71cfa0b5b2ff551b74d30e79e4b7b9e2", 
+  "attribute_accesses": [
+    {
+      "attribute": "__call__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "type.__call__", 
+      "line_number": 15, 
+      "scope": "with_metaclass.metaclass"
+    }, 
+    {
+      "attribute": "__init__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "type.__init__", 
+      "line_number": 16, 
+      "scope": "with_metaclass.metaclass"
+    }, 
+    {
+      "attribute": "__new__", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "type.__new__", 
+      "line_number": 20, 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "attribute": "__temporaryBase__", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "result.__temporaryBase__", 
+      "line_number": 23, 
+      "scope": "with_metaclass.metaclass.__new__"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "with_metaclass", 
+      "target_name": "meta"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 20, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "with_metaclass.metaclass.__new__", 
+      "target_name": "type.__new__"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 22, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "with_metaclass.metaclass.__new__", 
+      "target_name": "meta"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "with_metaclass", 
+      "target_name": "metaclass"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 4, 
+      "scope": "patched_future", 
+      "test": "Name(id='TYPE_CHECKING', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 7, 
+      "scope": "with_metaclass", 
+      "value_expression": "Call(func=Name(id='meta', ctx=Load()), args=[Str(s='temporary_class'), Name(id='bases', ctx=Load()), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 19, 
+      "scope": "with_metaclass.metaclass.__new__", 
+      "test": "Compare(left=Name(id='this_bases', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 20, 
+      "scope": "with_metaclass.metaclass.__new__", 
+      "value_expression": "Call(func=Attribute(value=Name(id='type', ctx=Load()), attr='__new__', ctx=Load()), args=[Name(id='cls', ctx=Load()), Name(id='name', ctx=Load()), Tuple(elts=[], ctx=Load()), Name(id='d', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 23, 
+      "scope": "with_metaclass.metaclass.__new__", 
+      "target": "result.__temporaryBase__", 
+      "value_expression": "Subscript(value=Name(id='this_bases', ctx=Load()), slice=Index(value=Num(n=0)), ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 24, 
+      "scope": "with_metaclass.metaclass.__new__", 
+      "value_expression": "Name(id='result', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 26, 
+      "scope": "with_metaclass", 
+      "value_expression": "Call(func=Name(id='metaclass', ctx=Load()), args=[Str(s='temporary_class'), Name(id='None', ctx=Load()), Dict(keys=[], values=[])], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "patched_future", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "TYPE_CHECKING", 
+      "scope": "patched_future"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "meta", 
+      "scope": "with_metaclass"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "bases", 
+      "scope": "with_metaclass"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "type", 
+      "scope": "with_metaclass.metaclass"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "type", 
+      "scope": "with_metaclass.metaclass"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "this_bases", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 19, 
+      "name": "None", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "type", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "cls", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "name", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 20, 
+      "name": "d", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "meta", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "name", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "bases", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "d", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "result", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "this_bases", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "result", 
+      "scope": "with_metaclass.metaclass.__new__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "metaclass", 
+      "scope": "with_metaclass"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "None", 
+      "scope": "with_metaclass"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "patched_future", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TYPE_CHECKING"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "patched_future", 
+      "target_name": "typing"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 14, 
+      "relation_type": "INHERITS", 
+      "source_name": "patched_future.with_metaclass.metaclass", 
+      "target_name": "meta"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "f979760d71cfa0b5b2ff551b74d30e79e4b7b9e2", 
+  "size_bytes": 789, 
+  "source_path": "scripts/common/py2to3/patched_future.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "meta"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "with_metaclass|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "with_metaclass", 
+      "qualified_name": "with_metaclass", 
+      "return_annotation": "", 
+      "vararg": "bases", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "meta"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "with_metaclass|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 12, 
+      "name": "with_metaclass", 
+      "qualified_name": "with_metaclass", 
+      "return_annotation": "", 
+      "vararg": "bases", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='meta', ctx=Load())"
+      ], 
+      "bases": [
+        "meta"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "with_metaclass.metaclass|class", 
+      "kind": "class", 
+      "line": 14, 
+      "name": "metaclass", 
+      "qualified_name": "with_metaclass.metaclass", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "with_metaclass.metaclass.__call__|assignment", 
+      "kind": "assignment", 
+      "line": 15, 
+      "name": "__call__", 
+      "qualified_name": "with_metaclass.metaclass.__call__", 
+      "value_expression": "Attribute(value=Name(id='type', ctx=Load()), attr='__call__', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "with_metaclass.metaclass.__init__|assignment", 
+      "kind": "assignment", 
+      "line": 16, 
+      "name": "__init__", 
+      "qualified_name": "with_metaclass.metaclass.__init__", 
+      "value_expression": "Attribute(value=Name(id='type', ctx=Load()), attr='__init__', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "cls", 
+        "name", 
+        "this_bases", 
+        "d"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "with_metaclass.metaclass.__new__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 18, 
+      "name": "__new__", 
+      "qualified_name": "with_metaclass.metaclass.__new__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "with_metaclass.metaclass.__new__.result|assignment", 
+      "kind": "assignment", 
+      "line": 22, 
+      "name": "result", 
+      "qualified_name": "with_metaclass.metaclass.__new__.result", 
+      "value_expression": "Call(func=Name(id='meta', ctx=Load()), args=[Name(id='name', ctx=Load()), Name(id='bases', ctx=Load()), Name(id='d', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

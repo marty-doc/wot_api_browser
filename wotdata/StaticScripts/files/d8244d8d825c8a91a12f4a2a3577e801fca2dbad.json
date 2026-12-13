@@ -1,0 +1,105 @@
+{
+  "analyzed_source_sha1": "48ec43d7a78776e45b2e1a164479fc58981eea60", 
+  "attribute_accesses": [], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "consts", 
+  "package_path": "", 
+  "references": [], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "consts", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IntEnum"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "consts", 
+      "target_name": "enum"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 5, 
+      "relation_type": "INHERITS", 
+      "source_name": "consts.EntryPointStates", 
+      "target_name": "IntEnum"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "48ec43d7a78776e45b2e1a164479fc58981eea60", 
+  "size_bytes": 245, 
+  "source_path": "scripts/client/story_mode/gui/impl/lobby/consts.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='IntEnum', ctx=Load())"
+      ], 
+      "bases": [
+        "IntEnum"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EntryPointStates|class", 
+      "kind": "class", 
+      "line": 5, 
+      "name": "EntryPointStates", 
+      "qualified_name": "EntryPointStates", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EntryPointStates.UNKNOWN|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "UNKNOWN", 
+      "qualified_name": "EntryPointStates.UNKNOWN", 
+      "value_expression": "Num(n=0)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EntryPointStates.NEW_EVENT|assignment", 
+      "kind": "assignment", 
+      "line": 7, 
+      "name": "NEW_EVENT", 
+      "qualified_name": "EntryPointStates.NEW_EVENT", 
+      "value_expression": "Num(n=1)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "EntryPointStates.TASKS_UNLOCKED|assignment", 
+      "kind": "assignment", 
+      "line": 8, 
+      "name": "TASKS_UNLOCKED", 
+      "qualified_name": "EntryPointStates.TASKS_UNLOCKED", 
+      "value_expression": "Num(n=2)", 
+      "value_node_type": "Num", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

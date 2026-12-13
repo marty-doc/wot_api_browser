@@ -1,0 +1,78 @@
+{
+  "analyzed_source_sha1": "feb34f539db70e5401f6234c4d59e0684ea1b988", 
+  "attribute_accesses": [
+    {
+      "attribute": "major", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.version_info.major", 
+      "line_number": 4, 
+      "scope": "utils"
+    }, 
+    {
+      "attribute": "version_info", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "sys.version_info", 
+      "line_number": 4, 
+      "scope": "utils"
+    }
+  ], 
+  "calls": [], 
+  "control_flow": [], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "utils", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 4, 
+      "name": "sys", 
+      "scope": "utils"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "__future__"
+    }, 
+    {
+      "alias": "", 
+      "evidence": "Import statement in parsed source", 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "utils", 
+      "target_name": "sys"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "feb34f539db70e5401f6234c4d59e0684ea1b988", 
+  "size_bytes": 139, 
+  "source_path": "scripts/common/py2to3/utils.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "PY3|assignment", 
+      "kind": "assignment", 
+      "line": 4, 
+      "name": "PY3", 
+      "qualified_name": "PY3", 
+      "value_expression": "Compare(left=Attribute(value=Attribute(value=Name(id='sys', ctx=Load()), attr='version_info', ctx=Load()), attr='major', ctx=Load()), ops=[GtE()], comparators=[Num(n=3)])", 
+      "value_node_type": "Compare", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "analyzed_source_sha1": "0603082485b6243793472023bca0726a644b11e0", 
+  "attribute_accesses": [
+    {
+      "attribute": "_printOverrideError", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._printOverrideError", 
+      "line_number": 7, 
+      "scope": "FrontlineCarouselFilterPopoverMeta.onPlayListsChange"
+    }, 
+    {
+      "attribute": "_isDAAPIInited", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self._isDAAPIInited", 
+      "line_number": 10, 
+      "scope": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS"
+    }, 
+    {
+      "attribute": "as_updatePlayLists", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject.as_updatePlayLists", 
+      "line_number": 11, 
+      "scope": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS"
+    }, 
+    {
+      "attribute": "flashObject", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.flashObject", 
+      "line_number": 11, 
+      "scope": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 7, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineCarouselFilterPopoverMeta.onPlayListsChange", 
+      "target_name": "self._printOverrideError"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS", 
+      "target_name": "self._isDAAPIInited"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 11, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS", 
+      "target_name": "self.flashObject.as_updatePlayLists"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "IF", 
+      "line": 10, 
+      "scope": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS", 
+      "test": "Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_isDAAPIInited', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 11, 
+      "scope": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS", 
+      "value_expression": "Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='flashObject', ctx=Load()), attr='as_updatePlayLists', ctx=Load()), args=[Name(id='dataProvider', ctx=Load())], keywords=[], starargs=None, kwargs=None)"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "FrontlineCarouselFilterPopoverMeta", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 7, 
+      "name": "self", 
+      "scope": "FrontlineCarouselFilterPopoverMeta.onPlayListsChange"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "self", 
+      "scope": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "self", 
+      "scope": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 11, 
+      "name": "dataProvider", 
+      "scope": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "TankCarouselFilterPopover"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "FrontlineCarouselFilterPopoverMeta", 
+      "target_name": "gui.Scaleform.daapi.view.common.filter_popover"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 4, 
+      "relation_type": "INHERITS", 
+      "source_name": "FrontlineCarouselFilterPopoverMeta.FrontlineCarouselFilterPopoverMeta", 
+      "target_name": "TankCarouselFilterPopover"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "0603082485b6243793472023bca0726a644b11e0", 
+  "size_bytes": 542, 
+  "source_path": "scripts/client/frontline/gui/Scaleform/daapi/view/meta/FrontlineCarouselFilterPopoverMeta.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "base_expressions": [
+        "Name(id='TankCarouselFilterPopover', ctx=Load())"
+      ], 
+      "bases": [
+        "TankCarouselFilterPopover"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlineCarouselFilterPopoverMeta|class", 
+      "kind": "class", 
+      "line": 4, 
+      "name": "FrontlineCarouselFilterPopoverMeta", 
+      "qualified_name": "FrontlineCarouselFilterPopoverMeta", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "playListId"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlineCarouselFilterPopoverMeta.onPlayListsChange|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 6, 
+      "name": "onPlayListsChange", 
+      "qualified_name": "FrontlineCarouselFilterPopoverMeta.onPlayListsChange", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self", 
+        "dataProvider"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 9, 
+      "name": "as_updatePlayListsS", 
+      "qualified_name": "FrontlineCarouselFilterPopoverMeta.as_updatePlayListsS", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

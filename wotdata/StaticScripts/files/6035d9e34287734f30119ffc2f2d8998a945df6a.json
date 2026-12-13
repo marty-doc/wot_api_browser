@@ -1,0 +1,598 @@
+{
+  "analysis_method": "DECOMPILED_PYC_STATIC_AST", 
+  "analyzed_source_sha1": "d06564f486ea77b9c2aebdd84d391e334a28c5d1", 
+  "attribute_accesses": [
+    {
+      "attribute": "__commonConfig", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__commonConfig", 
+      "line_number": 16, 
+      "scope": "Cache.__init__"
+    }, 
+    {
+      "attribute": "__commonConfig", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__commonConfig", 
+      "line_number": 21, 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "attribute": "openSection", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ResMgr.openSection", 
+      "line_number": 24, 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "attribute": "raiseWrongXml", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "_xml.raiseWrongXml", 
+      "line_number": 26, 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "attribute": "readExtras", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "common_extras.readExtras", 
+      "line_number": 28, 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "attribute": "__commonConfig", 
+      "context": "STORE", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "self.__commonConfig", 
+      "line_number": 29, 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "attribute": "purge", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "ResMgr.purge", 
+      "line_number": 32, 
+      "scope": "Cache.commonConfig"
+    }
+  ], 
+  "bytecode_size_bytes": 1570, 
+  "bytecode_version": "Python 2.7", 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 10, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "init", 
+      "target_name": "Cache"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 24, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "Cache.commonConfig", 
+      "target_name": "ResMgr.openSection"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 26, 
+      "positional_argument_count": 3, 
+      "relation_type": "CALLS", 
+      "source_name": "Cache.commonConfig", 
+      "target_name": "_xml.raiseWrongXml"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 28, 
+      "positional_argument_count": 4, 
+      "relation_type": "CALLS", 
+      "source_name": "Cache.commonConfig", 
+      "target_name": "common_extras.readExtras"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 32, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "Cache.commonConfig", 
+      "target_name": "ResMgr.purge"
+    }
+  ], 
+  "control_flow": [
+    {
+      "kind": "GLOBAL", 
+      "line": 9, 
+      "names": [
+        "g_cache"
+      ], 
+      "scope": "init"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 16, 
+      "scope": "Cache.__init__", 
+      "target": "self.__commonConfig", 
+      "value_expression": "Name(id='None', ctx=Load())"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 17, 
+      "scope": "Cache.__init__", 
+      "value_expression": ""
+    }, 
+    {
+      "kind": "IF", 
+      "line": 22, 
+      "scope": "Cache.commonConfig", 
+      "test": "Compare(left=Name(id='config', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 25, 
+      "scope": "Cache.commonConfig", 
+      "test": "Compare(left=Name(id='configXml', ctx=Load()), ops=[Is()], comparators=[Name(id='None', ctx=Load())])"
+    }, 
+    {
+      "kind": "IF", 
+      "line": 27, 
+      "scope": "Cache.commonConfig", 
+      "test": "BoolOp(op=Or(), values=[Name(id='IS_CLIENT', ctx=Load()), Name(id='IS_CELLAPP', ctx=Load())])"
+    }, 
+    {
+      "kind": "ATTRIBUTE_ASSIGNMENT", 
+      "line": 29, 
+      "scope": "Cache.commonConfig", 
+      "target": "self.__commonConfig", 
+      "value_expression": "Dict(keys=[Str(s='extras'), Str(s='extrasDict')], values=[Name(id='extras', ctx=Load()), Name(id='extrasDict', ctx=Load())])"
+    }, 
+    {
+      "kind": "RETURN", 
+      "line": 33, 
+      "scope": "Cache.commonConfig", 
+      "value_expression": "Name(id='config', ctx=Load())"
+    }
+  ], 
+  "decompilation": {
+    "code": "OK", 
+    "details": {
+      "actual_magic": "03f30d0a", 
+      "command": "['C:\\\\Python27\\\\python.exe', 'C:\\\\Python27\\\\Scripts\\\\uncompyle2', '-o', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\wot_pyc_dnzjlf', u'D:\\\\Denis\\\\github\\\\wot_api_browser\\\\wot_api_browser\\\\temp\\\\static_pyc\\\\6035d9e34287_avatars.pyc']", 
+      "decompiler": "uncompyle2", 
+      "decompiler_path": "C:\\Python27\\Scripts\\uncompyle2", 
+      "expected_magic": "03f30d0a", 
+      "interpreter_version": "2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:19:08) [MSC v.1500 32 bit (Intel)]", 
+      "output_size": 1130, 
+      "python_version": "2.7.18", 
+      "return_code": 0, 
+      "scratch_directory_cleaned": true, 
+      "source_size": 1570, 
+      "stderr": "", 
+      "stdout": "# 2026.12.13 00:20:26 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\ndecompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\r\n# decompiled 1 files: 1 okay, 0 failed, 0 verify failed\r\n# 2026.12.13 00:20:26 \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd (\ufffd\ufffd\ufffd\ufffd)\r\n", 
+      "temp_copy_retained": false
+    }, 
+    "message": "Bytecode statically decompiled; output was not executed.", 
+    "status": "success"
+  }, 
+  "decompiled_source_retained": false, 
+  "errors": [], 
+  "line_number_basis": "DECOMPILED_SOURCE", 
+  "module_docstring": "", 
+  "module_name": "avatars", 
+  "package_path": "", 
+  "pyc_magic_hex": "03f30d0a", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 6, 
+      "name": "None", 
+      "scope": "avatars"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "Cache", 
+      "scope": "init"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "self", 
+      "scope": "Cache.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "None", 
+      "scope": "Cache.__init__"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 21, 
+      "name": "self", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "config", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 22, 
+      "name": "None", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 23, 
+      "name": "ITEM_DEFS_PATH", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "ResMgr", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 24, 
+      "name": "configXmlPath", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "configXml", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 25, 
+      "name": "None", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "_xml", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "None", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 26, 
+      "name": "configXmlPath", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "IS_CLIENT", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 27, 
+      "name": "IS_CELLAPP", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "common_extras", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "None", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "configXmlPath", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 28, 
+      "name": "configXml", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "self", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 29, 
+      "name": "extras", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 30, 
+      "name": "extrasDict", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 31, 
+      "name": "None", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "ResMgr", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "configXmlPath", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 32, 
+      "name": "True", 
+      "scope": "Cache.commonConfig"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 33, 
+      "name": "config", 
+      "scope": "Cache.commonConfig"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "avatars", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "ResMgr"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "avatars", 
+      "target_name": "extension_utils"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "_xml"
+        }, 
+        {
+          "alias": "", 
+          "name": "common_extras"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "avatars", 
+      "target_name": "items"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IS_CLIENT"
+        }, 
+        {
+          "alias": "", 
+          "name": "IS_CELLAPP"
+        }, 
+        {
+          "alias": "", 
+          "name": "ITEM_DEFS_PATH"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "avatars", 
+      "target_name": "constants"
+    }, 
+    {
+      "evidence": "Class base expression in parsed source", 
+      "line_number": 13, 
+      "relation_type": "INHERITS", 
+      "source_name": "avatars.Cache", 
+      "target_name": "object"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "1a4e273ddf2720dfe908fb1038b35f9f5bea2bf0", 
+  "size_bytes": 1130, 
+  "source_path": "scripts/common/items/avatars.pyc", 
+  "source_type": "loose", 
+  "status": "BYTECODE_DECOMPILED", 
+  "symbols": [
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "g_cache|assignment", 
+      "kind": "assignment", 
+      "line": 6, 
+      "name": "g_cache", 
+      "qualified_name": "g_cache", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "init|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "init", 
+      "qualified_name": "init", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "init.g_cache|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "g_cache", 
+      "qualified_name": "init.g_cache", 
+      "value_expression": "Call(func=Name(id='Cache', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "base_expressions": [
+        "Name(id='object', ctx=Load())"
+      ], 
+      "bases": [
+        "object"
+      ], 
+      "decorators": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache|class", 
+      "kind": "class", 
+      "line": 13, 
+      "name": "Cache", 
+      "qualified_name": "Cache", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.__init__|method", 
+      "kind": "method", 
+      "kwarg": null, 
+      "line": 15, 
+      "name": "__init__", 
+      "qualified_name": "Cache.__init__", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "arguments": [
+        "self"
+      ], 
+      "decorators": [
+        "Name(id='property', ctx=Load())"
+      ], 
+      "defaults": [], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.commonConfig|property", 
+      "kind": "property", 
+      "kwarg": null, 
+      "line": 19, 
+      "name": "commonConfig", 
+      "qualified_name": "Cache.commonConfig", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.commonConfig.config|assignment", 
+      "kind": "assignment", 
+      "line": 21, 
+      "name": "config", 
+      "qualified_name": "Cache.commonConfig.config", 
+      "value_expression": "Attribute(value=Name(id='self', ctx=Load()), attr='__commonConfig', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.commonConfig.configXmlPath|assignment", 
+      "kind": "assignment", 
+      "line": 23, 
+      "name": "configXmlPath", 
+      "qualified_name": "Cache.commonConfig.configXmlPath", 
+      "value_expression": "BinOp(left=Name(id='ITEM_DEFS_PATH', ctx=Load()), op=Add(), right=Str(s='avatar.xml'))", 
+      "value_node_type": "BinOp", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.commonConfig.configXml|assignment", 
+      "kind": "assignment", 
+      "line": 24, 
+      "name": "configXml", 
+      "qualified_name": "Cache.commonConfig.configXml", 
+      "value_expression": "Call(func=Attribute(value=Name(id='ResMgr', ctx=Load()), attr='openSection', ctx=Load()), args=[Name(id='configXmlPath', ctx=Load())], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.commonConfig.config|assignment", 
+      "kind": "assignment", 
+      "line": 29, 
+      "name": "config", 
+      "qualified_name": "Cache.commonConfig.config", 
+      "value_expression": "Dict(keys=[Str(s='extras'), Str(s='extrasDict')], values=[Name(id='extras', ctx=Load()), Name(id='extrasDict', ctx=Load())])", 
+      "value_node_type": "Dict", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "Cache.commonConfig.configXml|assignment", 
+      "kind": "assignment", 
+      "line": 31, 
+      "name": "configXml", 
+      "qualified_name": "Cache.commonConfig.configXml", 
+      "value_expression": "Name(id='None', ctx=Load())", 
+      "value_node_type": "Name", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}

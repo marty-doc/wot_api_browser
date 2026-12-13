@@ -1,0 +1,343 @@
+{
+  "analyzed_source_sha1": "fdff9dbce5636f20478d7a4bc440383245b26a0b", 
+  "attribute_accesses": [
+    {
+      "attribute": "money", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itemsCache.items.stats.money", 
+      "line_number": 10, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "stats", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itemsCache.items.stats", 
+      "line_number": 10, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "items", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "itemsCache.items", 
+      "line_number": 10, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "setCurrency", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cur.setCurrency", 
+      "line_number": 14, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "setAmount", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "cur.setAmount", 
+      "line_number": 15, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "get", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "money.get", 
+      "line_number": 15, 
+      "scope": "initBalance"
+    }, 
+    {
+      "attribute": "append", 
+      "context": "LOAD", 
+      "evidence": "Attribute expression in parsed source", 
+      "expression": "currencyModelsList.append", 
+      "line_number": 16, 
+      "scope": "initBalance"
+    }
+  ], 
+  "calls": [
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 13, 
+      "positional_argument_count": 0, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "BalanceModel"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 14, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "cur.setCurrency"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "cur.setAmount"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 15, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "money.get"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 16, 
+      "positional_argument_count": 1, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "currencyModelsList.append"
+    }, 
+    {
+      "evidence": "Call expression in parsed source", 
+      "keyword_names": [], 
+      "line_number": 18, 
+      "positional_argument_count": 2, 
+      "relation_type": "CALLS", 
+      "source_name": "initBalance", 
+      "target_name": "fillViewModelsArray"
+    }
+  ], 
+  "control_flow": [
+    {
+      "iterator": "Name(id='currencies', ctx=Load())", 
+      "kind": "FOR", 
+      "line": 12, 
+      "scope": "initBalance", 
+      "target": "Name(id='currency', ctx=Store())"
+    }
+  ], 
+  "errors": [], 
+  "line_number_basis": "SOURCE_FILE", 
+  "module_docstring": "", 
+  "module_name": "dialog_helper", 
+  "package_path": "", 
+  "references": [
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 10, 
+      "name": "itemsCache", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 12, 
+      "name": "currencies", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 13, 
+      "name": "BalanceModel", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "cur", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 14, 
+      "name": "currency", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "cur", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "money", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 15, 
+      "name": "currency", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "currencyModelsList", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 16, 
+      "name": "cur", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "fillViewModelsArray", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "currencyModelsList", 
+      "scope": "initBalance"
+    }, 
+    {
+      "evidence": "Name load in parsed source", 
+      "line_number": 18, 
+      "name": "balanceArray", 
+      "scope": "initBalance"
+    }
+  ], 
+  "relationships": [
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "absolute_import"
+        }
+      ], 
+      "line_number": 2, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dialog_helper", 
+      "target_name": "__future__"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "fillViewModelsArray"
+        }
+      ], 
+      "line_number": 3, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dialog_helper", 
+      "target_name": "frameworks.wulf.view.array"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "BalanceModel"
+        }
+      ], 
+      "line_number": 4, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dialog_helper", 
+      "target_name": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.balance_model"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "dependency"
+        }
+      ], 
+      "line_number": 5, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dialog_helper", 
+      "target_name": "helpers"
+    }, 
+    {
+      "evidence": "Import-from statement in parsed source", 
+      "imported_names": [
+        {
+          "alias": "", 
+          "name": "IItemsCache"
+        }
+      ], 
+      "line_number": 6, 
+      "relation_type": "IMPORTS", 
+      "source_name": "dialog_helper", 
+      "target_name": "skeletons.gui.shared"
+    }
+  ], 
+  "schema_version": 2, 
+  "sha1": "fdff9dbce5636f20478d7a4bc440383245b26a0b", 
+  "size_bytes": 829, 
+  "source_path": "scripts/client/holiday_ops/gui/impl/lobby/dialogs/dialog_helper.py", 
+  "source_type": "loose", 
+  "status": "SOURCE_PARSED", 
+  "symbols": [
+    {
+      "arguments": [
+        "balanceArray", 
+        "currencies", 
+        "itemsCache"
+      ], 
+      "decorators": [
+        "Call(func=Attribute(value=Name(id='dependency', ctx=Load()), attr='replace_none_kwargs', ctx=Load()), args=[], keywords=[keyword(arg='itemsCache', value=Name(id='IItemsCache', ctx=Load()))], starargs=None, kwargs=None)"
+      ], 
+      "defaults": [
+        "Name(id='None', ctx=Load())"
+      ], 
+      "docstring": "", 
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "initBalance|function", 
+      "kind": "function", 
+      "kwarg": null, 
+      "line": 8, 
+      "name": "initBalance", 
+      "qualified_name": "initBalance", 
+      "return_annotation": "", 
+      "vararg": null, 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "initBalance.money|assignment", 
+      "kind": "assignment", 
+      "line": 10, 
+      "name": "money", 
+      "qualified_name": "initBalance.money", 
+      "value_expression": "Attribute(value=Attribute(value=Attribute(value=Name(id='itemsCache', ctx=Load()), attr='items', ctx=Load()), attr='stats', ctx=Load()), attr='money', ctx=Load())", 
+      "value_node_type": "Attribute", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "initBalance.currencyModelsList|assignment", 
+      "kind": "assignment", 
+      "line": 11, 
+      "name": "currencyModelsList", 
+      "qualified_name": "initBalance.currencyModelsList", 
+      "value_expression": "List(elts=[], ctx=Load())", 
+      "value_node_type": "List", 
+      "verification_status": "SOURCE_PARSED"
+    }, 
+    {
+      "evidence_type": "STATIC_SOURCE_ANALYSIS", 
+      "id": "initBalance.cur|assignment", 
+      "kind": "assignment", 
+      "line": 13, 
+      "name": "cur", 
+      "qualified_name": "initBalance.cur", 
+      "value_expression": "Call(func=Name(id='BalanceModel', ctx=Load()), args=[], keywords=[], starargs=None, kwargs=None)", 
+      "value_node_type": "Call", 
+      "verification_status": "SOURCE_PARSED"
+    }
+  ]
+}
