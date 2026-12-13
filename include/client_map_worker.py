@@ -356,7 +356,7 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                     break
                 try:
                     stat = os.stat(source_path)
-                    relative = os.path.relpath(source_path, client_root).replace('\\\\', '/')
+                    relative = os.path.relpath(source_path, client_root).replace(chr(92), '/')
                     if relative in local_seen:
                         continue
                     record = {
@@ -386,7 +386,7 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                 if stop_event is not None and stop_event.is_set():
                     stopped = True
                     break
-                relative_package = os.path.relpath(package_path, client_root).replace('\\\\', '/')
+                relative_package = os.path.relpath(package_path, client_root).replace(chr(92), '/')
                 item_error = ''
                 try:
                     archive = zipfile.ZipFile(package_path, 'r')
@@ -596,7 +596,7 @@ def _count_tree_files(node):
 
 
 def _file_extension(path):
-    name = _text(path).replace('\\\\', '/').replace('\\', '/').rsplit('/', 1)[-1]
+    name = _text(path).replace(chr(92), '/').rsplit('/', 1)[-1]
     # Keep all dot-prefixed files together as one selectable category,
     # including names such as .gitignore and .config.json.
     if name.startswith('.') and len(name) > 1:
