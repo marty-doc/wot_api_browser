@@ -22,6 +22,18 @@ def run():
     assert parsed['parse_status'] == 'parsed', parsed
     assert parsed['parser_version'] == 2, parsed
     assert len(parsed['structure_index']) >= 10, parsed
+    try:
+        _unicode_type = unicode
+    except NameError:
+        _unicode_type = str
+    declared_text = definition.decode('utf-8') if not isinstance(
+        definition, _unicode_type) else definition
+    declared_text = _unicode_type(
+        '<?xml version="1.0" encoding="utf-16"?>') + declared_text
+    declared = analyze_entity_definition(
+        declared_text, 'scripts/entity_defs/Vehicle.def')
+    assert declared['parse_status'] == 'parsed', declared
+
     assert parsed['entity_name'] == 'Vehicle', parsed
     assert parsed['counts']['properties'] == 2, parsed
     assert parsed['counts']['interfaces'] == 2, parsed
