@@ -717,7 +717,7 @@ class LiveScanner(threading.Thread):
 
     def _build_vfs_directory_script(self, directory, inspected_paths = None):
         """Build one small, read-only ResMgr inventory job."""
-        return '''\nimport json, os\n_result = {"directory": %s, "entries": [], "sections": [], "error": ""}\n_skip_paths = set(%s)\ntry:\n    import ResMgr\nexcept Exception as _exc:\n    _result["error"] = "ResMgr import failed: " + str(_exc)\n    print(json.dumps(_result, ensure_ascii=True))\nelse:\n    _path = %s\n    try:\n        _raw = ResMgr.readDirectory(_path)\n        _items = []\n        if isinstance(_raw, (list, tuple)):\n            for _part in _raw:\n                if isinstance(_part, (list, tuple)):\n                    _items.extend(list(_part))\n                else:\n                    _items.append(_part)\n        elif _raw:\n            _items = [_raw]\n        _seen = set()\n        _files = []\n        for _entry in _items:\n            try:\n                if isinstance(_entry, unicode):\n                    _name = _entry\n                else:\n                    _name = unicode(_entry, "utf-8", "replace")\n            except Exception:\n                _name = str(_entry)\n            _name = _name.strip().replace("\\\\\\\\", "/")\n            if not _name or _name in _seen:\n                continue\n            _seen.add(_name)\n            _clean_name = _name.strip("/")\n            _base = _path.rstrip("/")\n            if _base and (_clean_name == _base or _clean_name.startswith(_base + "/")):\n                _full = _clean_name\n            else:\n                _full = (_base + "/" if _base else "") + _clean_name\n            try:\n                _is_dir = bool(ResMgr.isDir(_full))\n            except Exception:\n                _is_dir = _name.endswith("/")\n            try:\n                _is_file = bool(ResMgr.isFile(_full))\n            except Exception:\n                _is_file = not _is_dir\n            _ext = os.path.splitext(_name)[1].lower()\n            _kind = "directory" if _is_dir else ("file" if _is_file else "unknown")\n            _result["entries"].append({\n                "name": _name, "path": _full, "kind": _kind,\n                "extension": _ext\n            })\n            if (_is_file and _full not in _skip_paths and\n                    _ext in (".xml", ".gui", ".def", ".json", ".visual", ".model", ".primitives_processed")):\n                _files.append(_full)\n            if %d and len(_result["entries"]) >= %d:\n                break\n\n        def _safe_value(_section):\n            try:\n                _method = getattr(_section, "asString", None)\n                _value = _method() if callable(_method) else _method\n                if _value is None:\n                    return ""\n                if isinstance(_value, unicode):\n                    return _value[:500]\n                return unicode(_value, "utf-8", "replace")[:500]\n            except Exception:\n                return ""\n\n        def _walk(_root, _prefix, _out):\n            # Iterative traversal avoids arbitrary node/depth caps and Python\n            # recursion limits while keeping each REPL request serialized.\n            _stack = [(_root, _prefix)]\n            while _stack:\n                _section, _section_prefix = _stack.pop()\n                try:\n                    _keys = list(_section.keys())\n                except Exception:\n                    _keys = []\n                _children = []\n                for _index in range(len(_keys) - 1, -1, -1):\n                    try:\n                        _key_text = unicode(_keys[_index])\n                        _child = _section.child(_index)\n                    except Exception:\n                        continue\n                    _child_path = _section_prefix + "/" + _key_text\n                    _value = _safe_value(_child)\n                    if _value:\n                        _out.append({"path": _child_path, "value": _value})\n                    _children.append((_child, _child_path))\n                _stack.extend(_children)\n\n        # Prioritise primitive sections: their detailed local decoder is intentionally disabled.
+        return '''\nimport json, os\n_result = {"directory": %s, "entries": [], "sections": [], "error": ""}\n_skip_paths = set(%s)\ntry:\n    import ResMgr\nexcept Exception as _exc:\n    _result["error"] = "ResMgr import failed: " + str(_exc)\n    print(json.dumps(_result, ensure_ascii=True))\nelse:\n    _path = %s\n    try:\n        _raw = ResMgr.readDirectory(_path)\n        _items = []\n        if isinstance(_raw, (list, tuple)):\n            for _part in _raw:\n                if isinstance(_part, (list, tuple)):\n                    _items.extend(list(_part))\n                else:\n                    _items.append(_part)\n        elif _raw:\n            _items = [_raw]\n        _seen = set()\n        _files = []\n        for _entry in _items:\n            try:\n                if isinstance(_entry, unicode):\n                    _name = _entry\n                else:\n                    _name = unicode(_entry, "utf-8", "replace")\n            except Exception:\n                _name = str(_entry)\n            _name = _name.strip().replace("\\\\\\\\", "/")\n            if not _name or _name in _seen:\n                continue\n            _seen.add(_name)\n            _clean_name = _name.strip("/")\n            _base = _path.rstrip("/")\n            if _base and (_clean_name == _base or _clean_name.startswith(_base + "/")):\n                _full = _clean_name\n            else:\n                _full = (_base + "/" if _base else "") + _clean_name\n            try:\n                _is_dir = bool(ResMgr.isDir(_full))\n            except Exception:\n                _is_dir = _name.endswith("/")\n            try:\n                _is_file = bool(ResMgr.isFile(_full))\n            except Exception:\n                _is_file = not _is_dir\n            _ext = os.path.splitext(_name)[1].lower()\n            _kind = "directory" if _is_dir else ("file" if _is_file else "unknown")\n            _result["entries"].append({\n                "name": _name, "path": _full, "kind": _kind,\n                "extension": _ext\n            })\n            if (_is_file and _full not in _skip_paths and\n                    _ext in (".xml", ".gui", ".def", ".json", ".visual", ".model", ".visual_processed", ".primitives_processed")):\n                _files.append(_full)\n            if %d and len(_result["entries"]) >= %d:\n                break\n\n        def _safe_value(_section):\n            try:\n                _method = getattr(_section, "asString", None)\n                _value = _method() if callable(_method) else _method\n                if _value is None:\n                    return ""\n                if isinstance(_value, unicode):\n                    return _value[:500]\n                return unicode(_value, "utf-8", "replace")[:500]\n            except Exception:\n                return ""\n\n        def _walk(_root, _prefix, _out):\n            # Iterative traversal avoids arbitrary node/depth caps and Python\n            # recursion limits while keeping each REPL request serialized.\n            _stack = [(_root, _prefix)]\n            while _stack:\n                _section, _section_prefix = _stack.pop()\n                try:\n                    _keys = list(_section.keys())\n                except Exception:\n                    _keys = []\n                _children = []\n                for _index in range(len(_keys) - 1, -1, -1):\n                    try:\n                        _key_text = unicode(_keys[_index])\n                        _child = _section.child(_index)\n                    except Exception:\n                        continue\n                    _child_path = _section_prefix + "/" + _key_text\n                    _value = _safe_value(_child)\n                    if _value:\n                        _out.append({"path": _child_path, "value": _value})\n                    _children.append((_child, _child_path))\n                _stack.extend(_children)\n\n        # Prioritise primitive sections: their detailed local decoder is intentionally disabled.
         _files.sort(key=lambda _item: (0 if _item.lower().endswith('.primitives_processed') else 1, _item.lower()))
         for _file_path in _files:\n            _section_result = {"path": _file_path, "nodes": [], "error": ""}\n            try:\n                _section = ResMgr.openSection(_file_path)\n                if _section is None:\n                    _section_result["error"] = "openSection returned None"\n                else:\n                    _walk(_section, "", _section_result["nodes"])\n            except Exception as _exc:\n                _section_result["error"] = str(_exc)[:1000]\n            _result["sections"].append(_section_result)\n    except Exception as _exc:\n        _result["error"] = str(_exc)[:2000]\nprint(json.dumps(_result, ensure_ascii=True))\n''' % (repr(_text(directory)),
          repr(list(inspected_paths or [])),
@@ -727,24 +727,12 @@ class LiveScanner(threading.Thread):
 
     def _run_vfs_research(self, force_full = False):
         """Breadth-first VFS research with batched durable checkpoints."""
-        roots = ['scripts',
-         'gui',
-         'maps',
-         'vehicles',
-         'content',
-         'particles',
-         'objects',
-         'spaces',
-         'text',
-         'audio',
-         'fonts',
-         'system',
-         'shaders',
-         'environment',
-         'flora',
-         'res_mods',
-         'mods',
-         'res/packages']
+        # Discover the actual VFS root first. Known roots remain as
+        # compatibility fallbacks for clients with incomplete root listings.
+        roots = ['', 'scripts', 'gui', 'maps', 'vehicles', 'content',
+         'particles', 'objects', 'spaces', 'text', 'audio', 'fonts',
+         'system', 'shaders', 'environment', 'flora', 'res_mods',
+         'mods', 'res', 'packages']
         state_dir = os.path.join(self.checkpoint_root, 'vfs')
         if not os.path.isdir(state_dir):
             os.makedirs(state_dir)
@@ -763,6 +751,11 @@ class LiveScanner(threading.Thread):
                 self.vfs_inspected_sections = set()
                 self._write_runtime_checkpoints()
                 self.emit(u'REPL: Full Scan is rebuilding the VFS inventory.')
+            elif int(saved_state.get('scan_version', 0) or 0) < 2:
+                # Invalidate the fixed-root checkpoint once after this upgrade.
+                completed_paths = []
+                pending = list(roots)
+                self.emit(u'REPL: VFS scan version changed; rebuilding the directory queue.')
             elif saved_state.get('status') == 'complete':
                 completed_paths = saved_state.get('completed', list(roots))
                 pending = []
@@ -797,7 +790,8 @@ class LiveScanner(threading.Thread):
             for failed_path in failed_paths:
                 if failed_path not in pending_checkpoint:
                     pending_checkpoint.append(failed_path)
-            payload = {'status': status,
+            payload = {'scan_version': 2,
+             'status': status,
              'completed': completed_paths,
              'pending': pending_checkpoint,
              'updated_at': now_string()}
