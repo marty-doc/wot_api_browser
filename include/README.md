@@ -42,7 +42,7 @@ The browser client follows the protocol implemented by `repl/mod_tcpserver.py` a
 
 The selected **Game res folder** is the original client `res` directory and is a read-only export source. Use **Scan res** to build its resource index, then **Export .py to project res** to copy loose `.py` scripts and `.py` members from indexed PKG archives into the separate `wot_api_browser\\res` folder. All local static analysis then runs only against that project-local copy. The original game `res` path is never used as the static-analysis root.
 
-The **Full Scan** and **Scan** buttons use a strict two-stage workflow. **Clean Full Scan has been removed**; neither scan mode archives or deletes existing knowledge.
+The **Full Scan** and **Scan** buttons use a strict two-stage Python/API workflow. **Clean Full Scan has been removed**; neither scan mode archives or deletes existing knowledge.
 
 1. **Static source research** reads only loose `.py` files recursively from
    the project-local `../res/` directory (`wot_api_browser\\res`). It does
@@ -54,19 +54,20 @@ The **Full Scan** and **Scan** buttons use a strict two-stage workflow. **Clean 
    session. Runtime findings are merged with static findings while retaining
    their separate evidence provenance.
 
-- **Full Scan** re-analyzes every discovered `.py` source file under project-local
-  `res/`, even when its hash and prior analysis version are unchanged. It merges
+- **Full Scan** re-analyzes every discovered `.py`/`.pyc` file and Python member
+  of `.pkg` archives under project-local `res/`, even when its hash and prior
+  analysis version are unchanged. It merges
   results and does not delete existing findings, annotations, unknowns or tasks.
 - **Scan** resumes from the last static and runtime checkpoints. Completed,
   unchanged source files are skipped; interrupted or not-yet-analyzed files
   continue from the saved state. A changed source hash is analyzed again.
-- Static `.py` analysis can run before the REPL is connected. If the source stage
+- Static Python analysis can run before the REPL is connected. If the source stage
   completes while disconnected, its checkpoint is saved and the UI waits for a
   connection; connect to the running client and press **Scan** to begin REPL research.
 - If static analysis is paused or fails fatally, the REPL stage is not started.
   A later **Scan** resumes static analysis first.
 - Static per-file records are stored under `wotdata/StaticScripts/files/`.
-  The static manifest and source checkpoint are stored beside them.
+  The static manifest and source checkpoint are stored beside them. `.pyc` decompilation requires a compatible `uncompyle2` installation; unsupported bytecode is recorded explicitly and retained in TEMP for later diagnosis.
 - Knowledge artifacts may use `.md`, `.json`, and `.jsonl`. Every
   individual file is limited to 99 MiB (103,809,024 bytes). Large collections
   are partitioned into multiple files rather than exceeding the limit.
@@ -88,7 +89,7 @@ The research browser must not close or restart the game client, enter battle, ch
 
 ### Client file handling invariant
 
-The selected WoT installation is a read-only source. Resource workers may open source files for reading, but every decoder/decompiler input that requires transformation must be a copy under the browser's TEMP workspace. PKG/WOTMOD/ZIP members are extracted one at a time into TEMP and validated before processing. No generated output is written beneath the client root. A TEMP source copy is deleted only after its output and knowledge record are saved and verified. Failed jobs retain their TEMP copy for diagnosis. Static Python research is limited to loose `.py` source files in the project-local `res/`; `.pyc` files and archive members are excluded from that stage. The separate on-demand resource decompiler remains available for explicitly selected resources. Scan errors are persisted as per-source JSON/Markdown diagnostics and checkpointed by source hash plus analysis version to avoid repeatedly adding the same unchanged failure. Scan startup and the individual static/resource/package workers reject workspaces or generated outputs located inside the selected client root.
+The selected WoT installation is a read-only source. VFS discovery starts at the virtual root when supported and also checks known roots as fallback; it recursively queues every discovered directory. The client-root `mods/` and `res_mods/` namespaces are excluded before inspection. Resource workers may open source files for reading, but every decoder/decompiler input that requires transformation must be a copy under the browser's TEMP workspace. PKG/WOTMOD/ZIP members are extracted one at a time into TEMP and validated before processing. No generated output is written beneath the client root. A TEMP source copy is deleted only after its output and knowledge record are saved and verified. Failed jobs retain their TEMP copy for diagnosis. Static Python research covers loose `.py`/`.pyc` files and `.py`/`.pyc` members in `.pkg` archives under project-local `res/`; `.wotmod` archives and non-Python resources are excluded from AST analysis. The separate on-demand resource decompiler remains available for explicitly selected resources. Scan errors are persisted as per-source JSON/Markdown diagnostics and checkpointed by source hash plus analysis version to avoid repeatedly adding the same unchanged failure. Scan startup and the individual static/resource/package workers reject workspaces or generated outputs located inside the selected client root.
 ## Model inspection and extraction
 
 - `model_catalog_worker.py` builds the metadata-only model catalog from the client virtual map.
@@ -120,7 +121,7 @@ The selected WoT installation is a read-only source. Resource workers may open s
 
 ## Unlimited discovery and resumability
 
-- Runtime inventory and deep inspection cover all modules currently present in `sys.modules`; the scanner does not import every unloaded module because imports may execute code or alter client state.
+- Runtime inventory and deep inspection cover already-loaded modules in `sys.modules`, excluding modules whose files are under the client-root `mods/` or `res_mods/` trees. The scanner does not import unloaded modules because imports may execute code or alter client state.
 - Module-object, total-module, VFS-directory, per-directory-entry, DataSection-section and DataSection-node count caps are disabled. DataSection trees are traversed iteratively.
 - The REPL still uses one request at a time, bounded module batches and a 16 MiB response-frame safety limit.
 - Stop checkpoints static source analysis and runtime module/VFS research. Scan resumes these research queues. The separate `Scan res` action manages the original-client resource map; after that, **Export .py to project res** copies Python sources into the project-local analysis folder.
