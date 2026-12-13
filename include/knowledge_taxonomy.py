@@ -165,10 +165,10 @@ def classify_module(name,path=''):
  if n.startswith(('gui','scaleform','gameface')): return ('03_python_scripts','04_gui')
  if n.startswith(('items','vehicle','tankmen','components')): return ('03_python_scripts','06_items_economy')
  if n.startswith(('constants','localization','i18n','dictionaries')): return ('03_python_scripts','11_data_localization')
- if n.startswith(('account_helpers','avatar_helpers','inventory')): return ('03_python_scripts','07_account_services')
+ if n in ('account','accountcomponent','hangar','hangarvehicle') or n.startswith(('account_helpers','avatar_helpers','inventory')): return ('03_python_scripts','07_account_services')
  if n.startswith(('messenger','event','player_events')): return ('03_python_scripts','08_messaging_events')
  if n.startswith(('helpers','common')): return ('03_python_scripts','10_shared_utilities')
- if n.startswith(('avatar','battle','arena')): return ('03_python_scripts','05_gameplay')
+ if n in ('avatar','vehicle','vehiclecomponent') or n.startswith(('avatar','battle','arena')): return ('03_python_scripts','05_gameplay')
  if n in ('bwpersonality','client','bootcamp') or 'personality' in n: return ('03_python_scripts','01_bootstrap_lifecycle')
  if p.endswith(('.py','.pyc')): return ('03_python_scripts','11_other_packages')
  return ('03_python_scripts','02_packages_modules')
@@ -297,7 +297,7 @@ class KnowledgeTaxonomy(object):
       continue
      row['digest']=digest
      line=json.dumps(row,ensure_ascii=True,sort_keys=True,
-                     separators=(',',':')).encode('utf-8')+b'\\x0a'
+                     separators=(',',':')).encode('utf-8')+chr(10).encode('ascii')
      if len(line)>self.limit:
       raise ValueError('Single taxonomy record exceeds 99 MiB')
      if current_size and current_size+len(line)>self.shard_limit:
