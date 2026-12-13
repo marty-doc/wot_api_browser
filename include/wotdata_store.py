@@ -1073,7 +1073,7 @@ class WotDataStore(object):
                          'classification': classification,
                          'verification_status': _u(item.get('verification_status') or 'UNKNOWN'),
                          'artifact': artifact})
-                    if item.get('verification_status') != 'SIGNATURE_CANDIDATE':
+                    if item.get('verification_status') == 'UNKNOWN':
                         self.taxonomy.register_unknown(
                             'native_signature_probe', target, artifact,
                             classification)
