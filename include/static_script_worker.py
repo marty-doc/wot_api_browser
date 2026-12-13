@@ -605,7 +605,9 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
             if _candidate(relative):
                 candidates.append(('loose', relative, path, ''))
     candidates.sort(key=lambda x: (x[0], x[3].lower(), x[1].lower()))
-    current_state = dict(previous)
+    current_state = dict((key, value) for key, value in previous.items()
+                         if _text(value.get('source_path', key.split('|')[-1])).lower().endswith('.py')
+                         and value.get('source_type', 'loose') == 'loose')
     analyzed = skipped = errors = decompiled_count = 0
     needs_decompiler = unsupported_bytecode = 0
     total = len(candidates)
