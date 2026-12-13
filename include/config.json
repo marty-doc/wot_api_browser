@@ -86,7 +86,7 @@
     "max_text_resource_bytes": 16777216,
     "max_items_per_resource_scan": 0,
     "static_analysis_version": 13,
-    "resource_pipeline_version": 3,
+    "resource_pipeline_version": 4,
     "vfs_checkpoint_version": 3,
     "runtime_inventory_version": 3,
     "research_guidance_version": 9,
@@ -103,7 +103,18 @@
       "api_signatures",
       "diagnostics_docs"
     ],
-    "deduplicate_identical_logical_python_sources": true
+    "deduplicate_identical_logical_python_sources": true,
+    "resource_priority_order": [
+      "entity_definitions_and_entities_xml",
+      "vehicle_and_item_contract_data",
+      "maps_and_spaces",
+      "structured_xml_datasection_and_config",
+      "models_and_geometry",
+      "textures_and_shaders",
+      "gui_assets",
+      "audio_and_effects",
+      "other_supported_resources"
+    ]
   },
   "client_safety": {
     "never_close_client": true,
