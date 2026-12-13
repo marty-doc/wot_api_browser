@@ -622,6 +622,8 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                       analyze_entities_registry is not None):
                     contract_analysis = analyze_entities_registry(value, source_rel)
                 if contract_analysis is not None:
+                    if contract_analysis.get('parse_status') != 'parsed':
+                        warnings += 1
                     contract_counts = contract_analysis.get('counts', {})
                     details['contract_analysis'] = {
                         'contract_type': contract_analysis.get('contract_type'),
