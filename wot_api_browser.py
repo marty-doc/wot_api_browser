@@ -1218,8 +1218,11 @@ print(json.dumps(_rows))
                     'doc': _text(row.get('doc'))[:4000],
                     'probe_policy': 'EXPLICIT_READ_ONLY_NATIVE_ALLOWLIST_ZERO_ARGUMENT',
                     'parser_version': PARSER_VERSION,
-                    'verification_status': 'INSPECTED',
-                    'note': 'No signature inferred from this outcome.'}
+                    'verification_status': ('UNKNOWN' if status in (
+                        'MODULE_NOT_LOADED', 'NOT_EXPORTED',
+                        'ZERO_ARGUMENT_CALL_SUCCEEDED') else
+                        'DOC_SIGNATURE_AVAILABLE' if status == 'DOC_SIGNATURE_AVAILABLE' else 'INSPECTED'),
+                    'note': 'No new signature inferred from this outcome.'}
                 if status not in ('MODULE_NOT_LOADED', 'NOT_EXPORTED',
                                   'SKIPPED_NOT_NATIVE_CALLABLE',
                                   'DOC_SIGNATURE_AVAILABLE',
