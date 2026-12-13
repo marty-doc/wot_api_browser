@@ -30,9 +30,9 @@ GUIDANCE = {
         'Record provenance: source, module or resource path, observation method, and timestamp.',
         'Use DISCOVERED for names, INSPECTED for safe metadata, and BEHAVIOR_VERIFIED only after a safe controlled test.',
         'When evidence is missing, write UNKNOWN or UNAVAILABLE and state what prevented verification.',
-        'Do not infer absence from sys.modules alone; a native engine API may be exposed lazily or through C/C++ bindings.'
-        'A sys.modules key whose value is None is an import placeholder, not a loaded module; count it diagnostically but exclude it from deep inspection.'
-        , 'If a module disappears between inventory and inspection, record a bounded diagnostic and do not classify its API as absent.'
+        'Do not infer absence from sys.modules alone; a native engine API may be exposed lazily or through C/C++ bindings.',
+        'A sys.modules key whose value is None is an import placeholder, not a loaded module; count it diagnostically but exclude it from deep inspection.',
+        'If a module disappears between inventory and inspection, record a bounded diagnostic and do not classify its API as absent.'
     ],
     'static_source_method': [
         'Recursively inspect every .py and .pyc file beneath the project res root, including files outside scripts/ and mods/ named folders.',
