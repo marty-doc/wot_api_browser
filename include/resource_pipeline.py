@@ -65,7 +65,7 @@ MAX_RESOURCE_BYTES = _configured_limit(
 MAX_TEXT_BYTES = _configured_limit(
     'max_text_resource_bytes', 16 * 1024 * 1024)
 MAX_ITEMS_PER_RUN = None
-RESOURCE_PIPELINE_VERSION = 8
+RESOURCE_PIPELINE_VERSION = 9
 FLUSH_EVERY = 20
 
 
@@ -240,15 +240,31 @@ def _load_candidates(map_paths):
         0 if _text(row.get('source_type')).lower() != 'package' else 1,
         _text(row.get('virtual_path')).lower(),
         _text(row.get('package_path')).lower()))
-    unique = []
-    seen_paths = set()
+    unique_by_path = {}
     for row in candidates:
         logical_path = _text(row.get('virtual_path')).replace(chr(92), '/').lower()
-        if logical_path in seen_paths:
+        existing = unique_by_path.get(logical_path)
+        if existing is None:
+            row['source_aliases'] = []
+            row['source_variant_conflict'] = False
+            unique_by_path[logical_path] = row
             continue
-        seen_paths.add(logical_path)
-        unique.append(row)
-    return unique
+        alias = {
+            'source_type': _text(row.get('source_type')),
+            'package_path': _text(row.get('package_path')),
+            'member_path': _text(row.get('member_path')),
+            'size_bytes': int(row.get('size_bytes', 0) or 0),
+            'crc32': _text(row.get('crc32')).lower(),
+            'encrypted': bool(row.get('encrypted'))
+        }
+        existing.setdefault('source_aliases', []).append(alias)
+        primary_size = int(existing.get('size_bytes', 0) or 0)
+        alias_size = alias['size_bytes']
+        primary_crc = _text(existing.get('crc32')).lower()
+        if (primary_size and alias_size and primary_size != alias_size) or (
+                primary_crc and alias['crc32'] and primary_crc != alias['crc32']):
+            existing['source_variant_conflict'] = True
+    return list(unique_by_path.values())
 
 def _worker_decode(worker_path, source_path, output_path, python_exe,
                    temp_root=None, client_root=None):
@@ -466,6 +482,8 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
         extension = row.get('extension') or os.path.splitext(row.get('virtual_path', ''))[1].lower()
         source_rel = row.get('virtual_path', '')
         source_type = row.get('source_type')
+        if row.get('source_variant_conflict'):
+            warnings += 1
         copy_path = os.path.join(work_root, resource_id + extension)
         output_path = ''
         retry_pending = False
