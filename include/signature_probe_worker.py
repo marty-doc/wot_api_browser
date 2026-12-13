@@ -4,7 +4,7 @@ from __future__ import print_function
 import re
 import types
 
-PARSER_VERSION = 2
+PARSER_VERSION = 3
 
 
 def _text(value, limit=4000):
@@ -99,7 +99,8 @@ def parse_typeerror_signature(target, error_type, message, traceback_text=''):
         candidates = []
         for line in block.splitlines():
             line = line.strip()
-            if line and (line.startswith('(') or '->' in line or ' : ' in line):
+            if line and (line.startswith('(') or '->' in line or ' : ' in line or
+                         ('(' in line and ')' in line):
                 candidates.append(line[:2000])
             if len(candidates) >= 100:
                 break
@@ -116,6 +117,7 @@ def parse_typeerror_signature(target, error_type, message, traceback_text=''):
         (r'(?:expected\s+(\d+)\s+arguments?\s*,?\s*got|takes exactly\s+(\d+)\s+arguments?)', 'EXACT_ARGUMENT_COUNT'),
         (r'takes at least\s+(\d+)\s+arguments?', 'MINIMUM_ARGUMENT_COUNT'),
         (r'takes at most\s+(\d+)\s+arguments?', 'MAXIMUM_ARGUMENT_COUNT'),
+        (r'takes\s+(\d+)\s+positional arguments?\s+but\s+\d+\s+were given', 'EXACT_ARGUMENT_COUNT'),
         (r'takes no arguments', 'ZERO_ARGUMENTS_ONLY')
     ]
     for pattern, classification in patterns:
