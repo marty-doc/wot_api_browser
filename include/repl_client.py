@@ -39,7 +39,7 @@ class REPLClient(object):
 
     MAX_HEADER_SIZE = 128
     MAX_COMMAND_SIZE = 1024 * 1024
-    MAX_RESPONSE_SIZE = 16 * 1024 * 1024
+    MAX_RESPONSE_SIZE = 256 * 1024 * 1024
 
     def __init__(self, host=DEFAULT_HOST, port=DEFAULT_PORT, timeout=REPL_TIMEOUT):
         self.host = host
@@ -49,11 +49,19 @@ class REPLClient(object):
         self.sequence = 0
         self.last_error = ''
         self.sock = None
+        self._reader = None
         self._read_context = 'waiting for server data'
 
     def _close_socket(self):
         sock = self.sock
         self.sock = None
+        reader = self._reader
+        self._reader = None
+        if reader is not None:
+            try:
+                reader.close()
+            except Exception:
+                pass
         if sock is not None:
             try:
                 sock.shutdown(socket.SHUT_RDWR)
@@ -74,24 +82,22 @@ class REPLClient(object):
             self.port = new_port
 
     def _recv_header(self):
-        data = []
-        while True:
-            chunk = self.sock.recv(1)
-            if not chunk:
-                if data:
-                    raise socket.error('REPL disconnected in the middle of a frame header.')
-                raise socket.error('REPL server closed the connection %s.' % self._read_context)
-            if chunk == b'\n':
-                return b''.join(data).decode('ascii', 'strict')
-            data.append(chunk)
-            if len(data) > self.MAX_HEADER_SIZE:
-                raise ValueError('REPL response frame header is too long.')
+        if self._reader is None:
+            raise socket.error('REPL response reader is not available.')
+        line = self._reader.readline(self.MAX_HEADER_SIZE + 1)
+        if not line:
+            raise socket.error('REPL server closed the connection %s.' % self._read_context)
+        if len(line) > self.MAX_HEADER_SIZE or not line.endswith(b'\n'):
+            raise ValueError('REPL response frame header is too long or incomplete.')
+        return line[:-1].decode('ascii', 'strict')
 
     def _recv_exactly(self, size):
+        if self._reader is None:
+            raise socket.error('REPL response reader is not available.')
         chunks = []
         remaining = size
         while remaining:
-            chunk = self.sock.recv(remaining)
+            chunk = self._reader.read(remaining)
             if not chunk:
                 raise socket.error('REPL disconnected in the middle of a frame payload.')
             chunks.append(chunk)
@@ -125,6 +131,7 @@ class REPLClient(object):
                 sock = socket.create_connection((self.host, self.port), self.timeout)
                 sock.settimeout(self.timeout)
                 self.sock = sock
+                self._reader = sock.makefile('rb')
                 self._read_context = 'before sending the initial HELLO frame'
                 frame_type, command_id, payload = self._read_frame()
                 if frame_type != 'HELLO' or command_id != 0:
