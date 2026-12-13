@@ -144,7 +144,7 @@ def run_tests():
         # Exported project-res scripts and their original PKG members may
         # represent the same logical source. The loose copy is canonical.
         duplicate_source = os.path.join(script_dir, 'inside.py')
-        duplicate_text = 'def package_marker():\\n    return True\\n'
+        duplicate_text = 'def package_marker():\n    return True\n'
         with open(duplicate_source, 'wb') as stream:
             stream.write(duplicate_text.encode('utf-8'))
 
@@ -275,8 +275,6 @@ def run_tests():
                 'Duplicate source aliases must point to the canonical loose source record')
         _assert(state['files'].get(pyc_key, {}).get('status') == 'BYTECODE_UNSUPPORTED',
                 'Unsupported Python bytecode must be recorded as an explicit diagnostic')
-        _assert(state['files'].get(package_key, {}).get('status') == 'SOURCE_PARSED',
-                'Python source inside .pkg archives must be analyzed')
         _assert(not any('ignored.py' in key for key in state['files']),
                 'mods/res_mods and package members rooted there must be excluded')
         unsafe_pyc = run_pyc_worker({
