@@ -946,7 +946,7 @@ class WotDataStore(object):
             name = 'NetworkContracts'
             folder, jp, mp = self._paths(name)
             data = self._read(jp, self._default(name))
-            contract_id = _hash(source_path.lower())
+            contract_id = _hash(source_path.lower() + '|' + _u(source_sha256))
             counts = analysis.get('counts', {})
             if not isinstance(counts, dict):
                 counts = {}
