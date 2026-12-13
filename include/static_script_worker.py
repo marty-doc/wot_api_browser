@@ -67,7 +67,7 @@ def _normalized_source_sha1(data):
         data = data.encode('utf-8')
     elif not isinstance(data, bytes):
         data = _text(data).encode('utf-8', 'replace')
-    data = data.replace(b'\\r\\n', b'\\n').replace(b'\\r', b'\\n')
+    data = data.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
     return _sha(data)
 
 def _inside(root, path):
