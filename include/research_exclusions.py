@@ -26,7 +26,7 @@ def is_excluded_vfs_path(path):
     except Exception:
         value = ''
     value = value.replace('\\', '/').strip('/')
-    parts = [part.lower() for part in value.split('/') if part]
+    parts = [part.lower() for part in value.split('/') if part and part != '.']
     return bool(parts and parts[0] in EXCLUDED_CLIENT_ROOTS)
 
 
