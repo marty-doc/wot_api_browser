@@ -98,6 +98,7 @@ def analyze_entity_definition(xml_text, source_path=''):
         'properties': [],
         'method_groups': {},
         'section_names': [],
+        'top_level_sections': [],
         'section_counts': {},
         'type_counts': {},
         'flag_counts': {},
@@ -117,6 +118,10 @@ def analyze_entity_definition(xml_text, source_path=''):
     result['root_tag'] = _tag(root)
     result['root_attributes'] = dict(getattr(root, 'attrib', {}) or {})
     result['entity_name'] = _safe_entity_name(source_path, root)
+    result['top_level_sections'] = [_tag(node) for node in list(root)]
+    for key, value in result['root_attributes'].items():
+        if _text(key).lower() in ('parent', 'parentname', 'base', 'basetype'):
+            result['parent_candidates'].append({'field': _text(key), 'value': _text(value)})
     sections = _find_sections(root)
     result['section_names'] = sorted(sections.keys())
     for name, node in sections.items():
@@ -131,10 +136,15 @@ def analyze_entity_definition(xml_text, source_path=''):
 
     implements = sections.get('Implements')
     if implements is not None:
+        if not list(implements) and _node_value(implements):
+            result['interfaces'].append({
+                'name': 'Implements', 'value': _node_value(implements),
+                'attributes': dict(getattr(implements, 'attrib', {}) or {}),
+                'fields': {}})
         for child in list(implements):
             value = _node_value(child) or _text(getattr(child, 'attrib', {}).get('name', ''))
             result['interfaces'].append({
-                'name': _tag(child), 'value': value,
+                'name': _text(getattr(child, 'attrib', {}).get('name')) or _tag(child), 'value': value,
                 'attributes': dict(getattr(child, 'attrib', {}) or {}),
                 'fields': _direct_fields(child)})
 
@@ -145,7 +155,7 @@ def analyze_entity_definition(xml_text, source_path=''):
             type_value = fields.get('Type', '')
             flags_value = fields.get('Flags', '')
             result['properties'].append({
-                'name': _tag(prop),
+                'name': _text(getattr(prop, 'attrib', {}).get('name')) or _tag(prop),
                 'attributes': dict(getattr(prop, 'attrib', {}) or {}),
                 'fields': fields})
             if isinstance(type_value, dict):
@@ -167,7 +177,7 @@ def analyze_entity_definition(xml_text, source_path=''):
         if group is not None:
             for method in list(group):
                 methods.append({
-                    'name': _tag(method),
+                    'name': _text(getattr(method, 'attrib', {}).get('name')) or _tag(method),
                     'attributes': dict(getattr(method, 'attrib', {}) or {}),
                     'fields': _direct_fields(method)})
         result['method_groups'][group_name] = methods
