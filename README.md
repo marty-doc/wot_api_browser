@@ -27,7 +27,7 @@ Before using updated source files, run `build_wot_api_browser.bat` with the same
 1. **Static Python research** — loose `.py` and `.pyc` files plus Python members inside `.pkg` archives in project-local `res/`. Source is never imported or executed; supported bytecode is decompiled from TEMP copies.
 2. **Runtime API research** — already-loaded `sys.modules`, module/class dictionaries, signatures, docstrings, inheritance and references. Unloaded modules are not imported automatically.
 3. **VFS research** — dynamically discovers the virtual root when supported, recursively enumerates reachable namespaces, and also checks known roots as fallback.
-4. **Resource research** — when a current **Scan res** map exists, Full Scan automatically processes all supported loose resources and PKG members across every map shard. Supported families include text/DataSection resources, compiled XML, DDS, Python bytecode, models, visual-processed and primitives-processed data.
+4. **Resource research** — when a current **Scan res** map exists, Full Scan automatically processes all supported loose resources and PKG members across every map shard. Supported families include text/DataSection resources, compiled XML, DDS, models, visual-processed and primitives-processed data. Python source and bytecode remain in the filtered static-analysis layer.
 5. **Knowledge validation** — stores JSON/Markdown/JSONL artifacts, checkpoints, provenance, errors, unresolved questions and coverage status.
 
 ## Mandatory exclusions and safety
