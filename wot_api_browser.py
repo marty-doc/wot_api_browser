@@ -2378,14 +2378,104 @@ class WoTApiBrowser(object):
                     u'Scan paused during static analysis. REPL was not started; completed file records and checkpoints were preserved.'))
                 return
 
+            def run_local_resource_research(runtime_resources=None):
+                """Decode every supported mapped resource, preserving per-item checkpoints."""
+                if run_resource_pipeline is None:
+                    self.ui_queue.put(('log', u'Resource research is unavailable: %s' %
+                                       to_unicode(RESOURCE_PIPELINE_IMPORT_ERROR[-900:])))
+                    return {'status': 'error', 'errors': 1, 'pending': 0}
+                res_root = _text(self.settings.res_root).strip()
+                if not res_root or not os.path.isdir(res_root):
+                    self.ui_queue.put(('log',
+                        u'Resource research skipped: select the original Game res folder and run Scan res first.'))
+                    return None
+                manifest_path = os.path.join(
+                    CLIENT_MAP_DIR, 'client_map_manifest.json')
+                try:
+                    with open(manifest_path, 'rb') as manifest_stream:
+                        map_manifest = json.loads(
+                            manifest_stream.read().decode('utf-8'))
+                except Exception:
+                    self.ui_queue.put(('log',
+                        u'Resource research skipped: no readable client resource map. Run Scan res first.'))
+                    return None
+                if (not map_manifest.get('complete') or
+                        os.path.normcase(os.path.realpath(
+                            map_manifest.get('client_root', ''))) !=
+                        os.path.normcase(os.path.realpath(res_root))):
+                    self.ui_queue.put(('log',
+                        u'Resource research skipped: the res map is incomplete or belongs to another installation. Run Scan res again.'))
+                    return None
+                resource_started = time.time()
+
+                def resource_progress(completed, total, current, detail):
+                    if completed == 0 or completed % 10 == 0 or completed >= total:
+                        self.ui_queue.put(('scan_status', u'Resource Research',
+                            u'Resources: %d / %d; %s' % (
+                                int(completed or 0), int(total or 0),
+                                to_unicode(detail or current or '')),
+                            int(completed or 0), int(total or 0),
+                            to_unicode(current or ''),
+                            time.time() - resource_started, 1,
+                            1 if detail else 0))
+
+                self.ui_queue.put(('log',
+                    u'Resource research: processing all supported resources from every client-map shard.'))
+                try:
+                    result = run_resource_pipeline(
+                        res_root, CLIENT_MAP_DIR, TEMP_DIR, WOTDATA_DIR,
+                        _INCLUDE_DIR, wotdata_store,
+                        self.settings.python27_path,
+                        stop_event=self.stop_event,
+                        progress_callback=resource_progress,
+                        max_items=None,
+                        runtime_resources=runtime_resources)
+                    wotdata_store.register_external_source(
+                        'resource_pipeline', 'Decoded and inspected resources',
+                        '_system/checkpoints/resource_scan.json',
+                        result.get('status', 'unknown'),
+                        record_count=result.get('total', 0),
+                        counts=result,
+                        description=('Resumable read-only inspection of every supported '
+                                     'loose resource and PKG member from all virtual-map shards.'))
+                    if result.get('errors'):
+                        error_reporter.save_error(
+                            'RESOURCE_PIPELINE', 'resource_scan',
+                            json.dumps(result, ensure_ascii=True, sort_keys=True))
+                    self.ui_queue.put(('log',
+                        u'Resource research %s: processed %d / %d; pending %d; errors %d; warnings %d.' % (
+                            to_unicode(result.get('status', 'unknown')),
+                            int(result.get('processed', 0)),
+                            int(result.get('total', 0)),
+                            int(result.get('pending', 0)),
+                            int(result.get('errors', 0)),
+                            int(result.get('warnings', 0)))))
+                    return result
+                except Exception:
+                    error_text = traceback.format_exc()
+                    error_reporter.save_error(
+                        'RESOURCE_PIPELINE', 'resource_scan', error_text)
+                    self.ui_queue.put(('log',
+                        u'Resource research failed; other knowledge remains saved: %s' %
+                        to_unicode(error_text[-1200:])))
+                    return {'status': 'error', 'errors': 1, 'pending': 0}
+
             if not self.repl_connected:
+                resource_result = run_local_resource_research()
+                if self.stop_event.is_set():
+                    scan_status = 'paused'
+                    checkpoints.write_checkpoint({'status': 'paused',
+                        'stage': 'resource_research',
+                        'note': 'Resource processing paused; completed artifacts and checkpoints were preserved.'})
+                    return
                 scan_status = 'awaiting_repl'
                 checkpoints.write_checkpoint({
                     'status': 'awaiting_repl',
                     'stage': 'runtime_research',
                     'scan_mode': mode,
                     'static_source_analysis': 'complete',
-                    'note': 'Static .py analysis is complete. Connect to the running game through REPL, then press Scan to continue runtime research.'})
+                    'resource_research': (resource_result.get('status') if resource_result else 'skipped_no_map'),
+                    'note': 'Static Python and any available resource research are complete. Connect to the running game through REPL, then press Scan to continue runtime research.'})
                 self.ui_queue.put(('log',
                     u'Static .py analysis is complete. REPL is not connected; connect to the running client and press Scan to begin runtime research.'))
                 return
@@ -2404,21 +2494,33 @@ class WoTApiBrowser(object):
 
             if repl_worker.client_disconnected:
                 self.ui_queue.put(('repl_connection', False, u'REPL transport disconnected; game client was not closed or restarted.'))
+            resource_result = None
+            if not self.stop_event.is_set():
+                resource_result = run_local_resource_research(
+                    list(repl_worker.vfs_files))
             if self.stop_event.is_set():
                 scan_status = 'paused'
                 checkpoints.write_checkpoint({'status': 'paused', 'stage': 'interrupted',
                     'note': 'Completed REPL observations and wotdata JSON/Markdown/JSONL records are preserved.'})
                 self.ui_queue.put(('log', u'Scan paused. Completed observations and knowledge files were preserved.'))
             else:
-                scan_status = 'complete_with_errors' if (repl_worker.errors or static_errors) else 'complete'
+                resource_errors = int(resource_result.get('errors', 0)) if resource_result else 0
+                resource_pending = int(resource_result.get('pending', 0)) if resource_result else 0
+                resource_warnings = int(resource_result.get('warnings', 0)) if resource_result else 0
+                scan_status = 'complete_with_errors' if (
+                    repl_worker.errors or static_errors or resource_errors or
+                    resource_pending or resource_warnings) else 'complete'
                 checkpoints.write_checkpoint({'status': scan_status, 'stage': 'finished',
                     'static_source_analysis': 'complete',
                     'runtime_modules_inspected': repl_worker.modules_deep_scanned,
-                    'runtime_vfs_paths': len(repl_worker.vfs_files)})
-                self.ui_queue.put(('log', u'Two-stage research completed. Static Python files analyzed: %d; runtime modules inspected: %d; VFS paths: %d; errors: %d.' % (
+                    'runtime_vfs_paths': len(repl_worker.vfs_files),
+                    'resource_research': resource_result or {'status': 'skipped_no_map'}})
+                self.ui_queue.put(('log', u'Research completed. Python files analyzed: %d; runtime modules inspected: %d; VFS paths: %d; resources processed: %d; resource pending: %d; errors: %d.' % (
                     int(static_counts.get('analyzed_this_run', 0)),
                     repl_worker.modules_deep_scanned, len(repl_worker.vfs_files),
-                    repl_worker.errors + static_errors)))
+                    int(resource_result.get('processed', 0)) if resource_result else 0,
+                    resource_pending,
+                    repl_worker.errors + static_errors + resource_errors)))
         except Exception:
             error_text = traceback.format_exc()
             log_message(error_text)
