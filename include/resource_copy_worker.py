@@ -14,6 +14,8 @@ import tempfile
 import zipfile
 import zlib
 
+from research_exclusions import is_excluded_vfs_path
+
 
 def _safe_relative(value):
     value = value.replace('\\', '/').strip('/')
@@ -78,6 +80,8 @@ def copy_resource_candidate(res_root, row, destination_root,
     relative = _safe_relative(row.get('virtual_path') or
                               row.get('member_path') or
                               row.get('source_path') or '')
+    if is_excluded_vfs_path(relative):
+        raise ValueError('Excluded client modification resource: ' + relative)
     if source_type == 'package':
         member = _safe_relative(row.get('member_path') or relative)
         package_relative = _safe_relative(row.get('package_path') or '')
@@ -89,6 +93,7 @@ def copy_resource_candidate(res_root, row, destination_root,
         try:
             info = archive.getinfo(member)
             if info.flag_bits & 1:
+                archive.close()
                 return {'status': 'skipped_encrypted', 'path': relative,
                         'size': int(info.file_size), 'bytes': 0}
             size = int(info.file_size)
