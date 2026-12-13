@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 from __future__ import print_function
 
-"""Build local and virtual resource maps without extracting whole PKG archives.
+"""Index local paths and PKG directory tables without extracting payloads.
 
-Python 2.7 compatible. Game-client paths are read-only. Individual resources
-are copied to TEMP only when a later research task explicitly requests them.
+Python 2.7 compatible. The original Game res is read-only and is used only as
+an index/copy source. Selected payloads are copied into project-local res and
+verified before any decoder or local analysis reads them.
 """
 
 import hashlib
