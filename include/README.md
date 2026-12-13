@@ -67,7 +67,7 @@ The **Full Scan** and **Scan** buttons use a strictly sequential top-down resear
 - The client installation remains read-only. Runtime research does not close
   or restart the game client, enter battle, change game mode, or mutate
   resources.
-- The resource pipeline is part of Full Scan / Scan. The Model Viewer and selected-resource tools remain available for manual, focused inspection.
+- The resource pipeline is part of Full Scan / Scan. It processes `.def`/`entities.xml` contracts and structured text before models, geometry, textures, GUI, audio and effects. The Model Viewer and selected-resource tools remain available for manual, focused inspection.
 
 ## Hierarchical knowledge tree
 
@@ -130,6 +130,12 @@ The research browser must not close or restart the game client, enter battle, ch
 ### Client file handling invariant
 
 The selected WoT installation is a read-only source. VFS discovery starts at the virtual root when supported and also checks known roots as fallback; it recursively queues every discovered directory. The client-root `mods/` and `res_mods/` namespaces are excluded before inspection. Resource workers may open source files for reading, but every decoder/decompiler input that requires transformation must be a copy under the browser's TEMP workspace. PKG/WOTMOD/ZIP members are extracted one at a time into TEMP and validated before processing. No generated output is written beneath the client root. A TEMP source copy is deleted only after its output and knowledge record are saved and verified. Failed jobs retain their TEMP copy for diagnosis. Static Python research covers loose `.py`/`.pyc` files and `.py`/`.pyc` members in `.pkg` archives under project-local `res/`; `.wotmod` archives and non-Python resources are excluded from AST analysis. The integrated resource pipeline processes every supported candidate from every local/virtual map shard, including text resources, compiled XML, DDS, `.model`, `.visual_processed`, and `.primitives_processed`. Python source and bytecode are handled separately by the static analyzer, which filters the prohibited BigWorld APIs. The Model Viewer remains available for focused manual inspection. Resources over the configured size thresholds are recorded as skipped; unsupported extensions remain visible in the FileTypes inventory and are not claimed decoded. Scan errors are persisted as per-source JSON/Markdown diagnostics and checkpointed by source hash plus analysis version to avoid repeatedly adding the same unchanged failure. Scan startup and the individual static/resource/package workers reject workspaces or generated outputs located inside the selected client root.
+## Entity definitions and network contracts
+
+The resource pipeline processes `.def` files and `entities.xml` before lower-level binary resources. `entity_def_worker.py` preserves the exact observed entity name, parent candidates, `Implements` entries, `Properties` fields (including `Type`, `Flags`, `Persistent`, and `DatabaseLength`), and the `ClientMethods`, `CellMethods`, and `BaseMethods` groups with their argument fields. `entities.xml` is stored as a complete path/tag/attribute registry. Unknown tags and fields are retained as observed structure; the parser does not invent semantics.
+
+Structured results are stored in `wotdata/NetworkContracts/` and linked into `wotdata/04_network_contracts/` taxonomy topics. The original decoded text artifact remains under `wotdata/resources/text/`, so the structured summary never replaces the source evidence. Parse failures are recorded as unresolved contracts rather than treated as missing entities.
+
 ## Model inspection and extraction
 
 - `model_catalog_worker.py` builds the metadata-only model catalog from the client virtual map.
