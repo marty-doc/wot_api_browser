@@ -42,9 +42,21 @@ class SignatureProbeTests(unittest.TestCase):
             'isFile() takes exactly 1 argument (0 given)',
             'Traceback (most recent call last):\\n  File "probe.py", line 12, in run\\nTypeError: isFile() takes exactly 1 argument (0 given)')
         self.assertEqual(result['classification'], 'EXACT_ARGUMENT_COUNT')
-        self.assertEqual(result['parser_version'], 2)
+        self.assertEqual(result['parser_version'], 3)
         self.assertEqual(result['required_argument_count'], 1)
         self.assertEqual(result['traceback_frames'][0]['function'], 'run')
+
+    def test_boost_python_overload_candidates(self):
+        message = ('Python argument types in\\n'
+                   '    ResMgr.isFile()\\n'
+                   'did not match C++ signature:\\n'
+                   '    isFile(char const*)\\n'
+                   '    isFile(wchar_t const*)')
+        result = parse_typeerror_signature(
+            'ResMgr.isFile', 'TypeError', message)
+        self.assertEqual(result['classification'], 'BOOST_PYTHON_OVERLOAD_MISMATCH')
+        self.assertEqual(len(result['signature_candidates']), 2)
+        self.assertIn('isFile(char const*)', result['signature_candidates'][0])
 
     def test_missing_argument_names(self):
         result = parse_typeerror_signature(
