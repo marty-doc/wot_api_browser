@@ -25,6 +25,12 @@ from client_map_worker import (
 
 from model_catalog_worker import build_model_catalog
 from research_exclusions import is_excluded_vfs_path
+try:
+    from entity_def_worker import (analyze_entity_definition,
+                                   analyze_entities_registry)
+except Exception:
+    analyze_entity_definition = None
+    analyze_entities_registry = None
 
 try:
     from packed_section_worker import run_task as run_packed_section_task
@@ -59,7 +65,7 @@ MAX_RESOURCE_BYTES = _configured_limit(
 MAX_TEXT_BYTES = _configured_limit(
     'max_text_resource_bytes', 16 * 1024 * 1024)
 MAX_ITEMS_PER_RUN = None
-RESOURCE_PIPELINE_VERSION = 4
+RESOURCE_PIPELINE_VERSION = 5
 FLUSH_EVERY = 20
 
 
@@ -607,9 +613,41 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                     check = stream.read()
                 if not check:
                     raise ValueError('Saved text artifact is empty')
+                contract_analysis = None
+                if (extension == '.def' and
+                        analyze_entity_definition is not None):
+                    contract_analysis = analyze_entity_definition(value, source_rel)
+                elif (extension == '.xml' and
+                      os.path.basename(source_rel).lower() == 'entities.xml' and
+                      analyze_entities_registry is not None):
+                    contract_analysis = analyze_entities_registry(value, source_rel)
+                if contract_analysis is not None:
+                    contract_counts = contract_analysis.get('counts', {})
+                    details['contract_analysis'] = {
+                        'contract_type': contract_analysis.get('contract_type'),
+                        'parse_status': contract_analysis.get('parse_status'),
+                        'entity_name': contract_analysis.get('entity_name', ''),
+                        'counts': contract_counts,
+                        'section_names': contract_analysis.get('section_names', []),
+                        'warnings': contract_analysis.get('warnings', [])}
+                    save_contract = getattr(store, 'save_network_contract', None)
+                    if callable(save_contract):
+                        try:
+                            contract_artifact = os.path.relpath(
+                                output_path, wotdata_root).replace('\\\\', '/')
+                            save_contract(source_rel, contract_analysis,
+                                          contract_artifact, digest)
+                        except Exception:
+                            details['contract_index_error'] = _text(
+                                traceback.format_exc()[-1000:])
+                            warnings += 1
                 status = 'inspected'
                 summary = 'Text resource decoded as %s; %s characters.' % (
                     details.get('encoding'), details.get('character_count'))
+                if contract_analysis is not None:
+                    summary += ' Structured %s: %s.' % (
+                        contract_analysis.get('contract_type'),
+                        contract_analysis.get('parse_status'))
             record = {
                 'id': resource_id, 'path': source_rel, 'kind': 'decoded_resource',
                 'extension': extension, 'status': status,
