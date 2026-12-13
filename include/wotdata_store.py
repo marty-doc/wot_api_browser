@@ -746,7 +746,19 @@ class WotDataStore(object):
                     rel['id'] = '|'.join([_u(rel.get('source_name')),
                         _u(rel.get('relation_type')), _u(rel.get('target_name'))])
                     rels.append(rel)
+            data['dependencies'] = [
+                row for row in data.get('dependencies', [])
+                if not (is_forbidden_bigworld_target(row.get('source_name')) or
+                        is_forbidden_bigworld_target(row.get('target_name')))]
             data['dependencies'] = self._merge(data.get('dependencies', []), rels, 'id')
+            data['unknowns'] = [
+                value for value in data.get('unknowns', [])
+                if not is_forbidden_bigworld_target(value)]
+            data['follow_up_tasks'] = [
+                task for task in data.get('follow_up_tasks', [])
+                if not (isinstance(task, dict) and
+                        (is_forbidden_bigworld_target(task.get('title')) or
+                         is_forbidden_bigworld_target(task.get('id'))))]
             stamp = _now()
             digest = _hash(self._dump({'symbols': symbols, 'relationships': rels}))
             evidence = data.setdefault('evidence', [])
