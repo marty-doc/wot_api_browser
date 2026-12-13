@@ -858,7 +858,7 @@ class WotDataStore(object):
     def save_network_contract(self, source_path, analysis, source_artifact='',
                               source_sha256=''):
         """Store parsed .def/entities.xml evidence once per logical source path."""
-        source_path = _u(source_path).replace('\\\\', '/').strip()
+        source_path = _u(source_path).replace('\\', '/').strip()
         analysis = dict(analysis or {})
         contract_type = _u(analysis.get('contract_type') or 'unknown_contract')
         if not source_path:
