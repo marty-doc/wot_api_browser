@@ -104,10 +104,9 @@ GUIDANCE = {
     'knowledge_hierarchy': [
         {'order': 0, 'id': '00_runtime_environment', 'goal': 'Identify the process, Python 2.7 runtime, client build, platform, paths and loaded-module inventory.'},
         {'order': 1, 'id': '01_cpp_core', 'goal': 'Map native BigWorld/Core modules, native types, engine subsystems and VFS interfaces without invoking unknown callables.'},
-        {'order': 2, 'id': '03_data_resources', 'goal': 'Inventory VFS roots, directories, package archives and resource provenance before analyzing individual contents.'},
+        {'order': 2, 'id': '03_data_resources', 'goal': 'Inventory VFS roots, directories, package archives and resource provenance first; decode individual resource contents after Python and network-contract analysis.'},
         {'order': 3, 'id': '02_python_scripts', 'goal': 'Build the complete package/module/class/function hierarchy from project-local res/scripts and the rest of project-local Python source.'},
         {'order': 4, 'id': '04_network_contracts', 'goal': 'Parse entity definitions, entities.xml, interfaces, replicated properties and RPC direction/signatures.'},
-        {'order': 5, 'id': '03_data_resources_content', 'goal': 'Decode supported DataSection/XML, vehicle, map, model, texture, GUI, audio and effect resources and link them to consumers.'},
         {'order': 6, 'id': '05_live_runtime', 'goal': 'Observe safe object types and structure separately for voluntarily presented login, hangar, battle or replay states.'},
         {'order': 7, 'id': '07_api_reference', 'goal': 'Deepen each symbol into signatures, defaults, descriptors, inheritance, constants and exceptions.'},
         {'order': 8, 'id': '06_execution_flows', 'goal': 'Connect static call sites, event subscriptions, callbacks, UI transitions, resource consumers and network flows.'},
