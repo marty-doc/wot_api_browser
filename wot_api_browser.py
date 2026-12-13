@@ -766,11 +766,19 @@ class LiveScanner(threading.Thread):
                 self._write_runtime_checkpoints()
                 self.emit(u'REPL: Full Scan is rebuilding the VFS inventory.')
             elif saved_state.get('status') == 'complete':
+                saved_completed = saved_state.get('completed', list(roots))
                 completed_paths = [
-                    path for path in saved_state.get('completed', list(roots))
+                    path for path in saved_completed
                     if not _is_excluded_vfs_path(path)]
-                pending = []
-                self.emit(u'REPL: VFS inventory is already complete; Scan will skip it. Use Full Scan to refresh VFS resources.')
+                if len(completed_paths) != len(saved_completed):
+                    completed_paths = []
+                    pending = list(roots)
+                    self.vfs_inspected_sections = set()
+                    self._write_runtime_checkpoints()
+                    self.emit(u'REPL: Legacy VFS checkpoint contained excluded mod paths; rebuilding the filtered inventory.')
+                else:
+                    pending = []
+                    self.emit(u'REPL: VFS inventory is already complete; Scan will skip it. Use Full Scan to refresh VFS resources.')
             elif saved_pending:
                 pending = saved_pending
                 self.emit(u'REPL: resuming saved VFS research queue.')
