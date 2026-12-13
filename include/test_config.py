@@ -48,6 +48,16 @@ def run():
     assert research['resource_pipeline_version'] == RESOURCE_PIPELINE_VERSION
     assert research['research_guidance_version'] == GUIDANCE_VERSION
 
+    scanner = object.__new__(wot_api_browser.LiveScanner)
+    vfs_script = scanner._build_vfs_directory_script('', set())
+    module_script = scanner._build_module_scan_script(['BigWorld'])
+    compile(vfs_script, '<generated-vfs-script>', 'exec')
+    compile(module_script, '<generated-module-script>', 'exec')
+    assert 'import ResMgr' not in vfs_script
+    assert 'sys.modules.get("ResMgr")' in vfs_script
+    assert '_forbidden_objects' in module_script
+    assert 'clearAllSpaces' in module_script
+
     print('PASS: config.json limits and REPL protocol match the implementation')
 
 
