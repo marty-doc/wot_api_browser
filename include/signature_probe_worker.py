@@ -4,6 +4,8 @@ from __future__ import print_function
 import re
 import types
 
+PARSER_VERSION = 2
+
 
 def _text(value, limit=4000):
     try:
@@ -63,6 +65,7 @@ def parse_typeerror_signature(target, error_type, message, traceback_text=''):
     message = _text(message, 12000)
     result = {
         'target': _text(target, 1000),
+        'parser_version': PARSER_VERSION,
         'error_type': error_type,
         'raw_message': message,
         'raw_traceback': _text(traceback_text, 12000),
@@ -169,6 +172,7 @@ def make_signature_candidate(module_name, qualified_name, callable_obj,
     return {
         'module': _text(module_name, 500),
         'qualified_name': _text(qualified_name, 1200),
+        'parser_version': PARSER_VERSION,
         'callable_type': _text(callable_type, 200),
         'doc': doc,
         'python_signature': details,
