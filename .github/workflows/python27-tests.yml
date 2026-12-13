@@ -20,7 +20,7 @@ jobs:
       - name: Compile research and knowledge modules
         run: python -m py_compile include/research_exclusions.py include/research_plan.py include/knowledge_reset_worker.py include/knowledge_taxonomy.py include/research_guidance.py include/signature_probe_worker.py include/wotdata_store.py
       - name: Compile resource and source workers
-        run: python -m py_compile include/static_script_worker.py include/resource_pipeline.py include/client_map_worker.py include/pkg_scanner.py include/resource_copy_worker.py include/dictionary_worker.py
+        run: python -m py_compile include/static_script_worker.py include/entity_def_worker.py include/resource_pipeline.py include/client_map_worker.py include/pkg_scanner.py include/resource_copy_worker.py include/dictionary_worker.py
       - name: Compile engine and format workers
         run: python -m py_compile include/dds_worker.py include/model_catalog_worker.py include/model_viewer_worker.py include/model_worker.py include/packed_section_worker.py include/primitives_processed_worker.py include/pyc_decompiler_worker.py include/visual_processed_worker.py
       - name: Compile browser support workers
@@ -36,6 +36,7 @@ jobs:
           python test_resource_copy_worker.py
           python test_model_viewer_worker.py
           python test_resource_pipeline.py
+          python test_entity_def_worker.py
           python test_static_script_worker.py
           python test_signature_probe_worker.py
           python test_knowledge_taxonomy.py
