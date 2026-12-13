@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "application": {
     "entry_point": "../wot_api_browser.pyc",
     "language": "en"
@@ -34,10 +34,10 @@
     "record_unconfirmed_findings_separately": true,
     "create_follow_up_tasks_from_observations": true,
     "checkpoint_after_each_task": true,
-    "full_scan_behavior": "reanalyze_all_project_res_python_source_and_bytecode_then_refresh_all_supported_mapped_resources_and_merge_repl_findings_never_delete",
-    "scan_behavior": "resume_static_runtime_vfs_and_resource_checkpoints",
+    "full_scan_behavior": "top_down_runtime_native_vfs_then_project_res_scripts_then_remaining_python_then_network_contracts_and_resource_details_then_reviewed_signature_probes; reanalyze all candidates; merge existing knowledge; never delete",
+    "scan_behavior": "resume the current ordered research phase from checkpoints; do not start later phases before prerequisites complete",
     "static_source_root": "../res",
-    "static_stage_precedes_repl": true,
+    "static_stage_precedes_repl": false,
     "static_file_extensions": [
       ".py",
       ".pyc",
@@ -85,11 +85,25 @@
     "max_resource_bytes": 268435456,
     "max_text_resource_bytes": 16777216,
     "max_items_per_resource_scan": 0,
-    "static_analysis_version": 12,
+    "static_analysis_version": 13,
     "resource_pipeline_version": 3,
     "vfs_checkpoint_version": 3,
     "runtime_inventory_version": 3,
-    "research_guidance_version": 7
+    "research_guidance_version": 9,
+    "static_scripts_priority_root": "../res/scripts",
+    "research_order": [
+      "runtime_baseline",
+      "native_engine",
+      "vfs_inventory",
+      "python_source",
+      "network_contracts",
+      "resource_details",
+      "cross_references",
+      "live_states",
+      "api_signatures",
+      "diagnostics_docs"
+    ],
+    "deduplicate_identical_logical_python_sources": true
   },
   "client_safety": {
     "never_close_client": true,
@@ -103,7 +117,20 @@
     "invoke_discovered_callables": false,
     "allowlisted_read_only_accessors": [
       "BigWorld.player"
-    ]
+    ],
+    "allowlisted_signature_probe_targets": [
+      "ResMgr.isFile",
+      "ResMgr.isDir",
+      "ResMgr.openSection",
+      "ResMgr.resolveToAbsolutePath",
+      "BigWorld.isKeyDown",
+      "BigWorld.wg_getHardPointMatrix",
+      "BigWorld.wg_collideSegment",
+      "BigWorld.getGraphicsSetting"
+    ],
+    "signature_probe_zero_arguments_only": true,
+    "signature_probe_skip_when_docstring_has_signature": true,
+    "signature_probe_never_save_frame_locals": true
   },
   "workers": {
     "max_parallel_analysis_workers": 1,
