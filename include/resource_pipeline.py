@@ -45,6 +45,7 @@ SUPPORTED_TEXT = set([
 MAX_RESOURCE_BYTES = 128 * 1024 * 1024
 MAX_TEXT_BYTES = 4 * 1024 * 1024
 MAX_ITEMS_PER_RUN = None
+RESOURCE_PIPELINE_VERSION = 2
 FLUSH_EVERY = 20
 
 
@@ -340,19 +341,24 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
     shard_signature = '|'.join(
         '%s:%s' % (os.path.basename(path), os.path.getsize(path))
         for path in map_paths)
-    map_signature = _hash('%s|%s|%s' % (
+    supported_signature = ','.join(sorted(
+        list(SUPPORTED_BINARY.keys()) + list(SUPPORTED_TEXT)))
+    map_signature = _hash('%s|%s|%s|%s' % (
         manifest.get('created_utc'), manifest.get('virtual_candidate_count'),
-        shard_signature))
+        shard_signature, supported_signature + '|v%s' % RESOURCE_PIPELINE_VERSION))
     state = _read_json(checkpoint_path, {})
     if (full_scan or state.get('map_signature') != map_signature or
+            state.get('pipeline_version') != RESOURCE_PIPELINE_VERSION or
             not isinstance(state.get('pending'), list)):
         candidates = _load_candidates(map_paths)
-        state = {'schema_version': 1, 'map_signature': map_signature,
+        state = {'schema_version': 2, 'pipeline_version': RESOURCE_PIPELINE_VERSION,
+                 'map_signature': map_signature,
                  'total_candidates': len(candidates),
                  'pending': candidates, 'completed': [], 'failed': [],
                  'updated_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
         _atomic_json(checkpoint_path, state)
 
+    state['pipeline_version'] = RESOURCE_PIPELINE_VERSION
     state['research_guidance_version'] = guidance_version
     state['runtime_api_context_modules'] = runtime_context_modules
     pending = list(state.get('pending', []))
