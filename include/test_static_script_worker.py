@@ -121,6 +121,16 @@ def run_tests():
         )
         with open(source_path, 'wb') as stream:
             stream.write(source.encode('utf-8'))
+        bigworld_path = os.path.join(script_dir, 'BigWorld.py')
+        bigworld_source = (
+            'def quit():\\n    return must_not_be_studied()\\n'
+            'def restartGame():\\n    return must_not_be_studied()\\n'
+            'def disconnect():\\n    return must_not_be_studied()\\n'
+            'def resetEntityManager():\\n    return must_not_be_studied()\\n'
+            'def clearAllSpaces():\\n    return must_not_be_studied()\\n'
+            'def player():\\n    return True\\n')
+        with open(bigworld_path, 'wb') as stream:
+            stream.write(bigworld_source.encode('utf-8'))
 
         # A Python file outside any scripts/mods folder must still be scanned
         # because the selected source root is the complete res tree.
@@ -173,7 +183,7 @@ def run_tests():
         manifest = scan_static_scripts(res_root, output, temp_root=os.path.join(temp, 'temp'))
         counts = manifest.get('counts', {})
         _assert(manifest.get('complete'), 'First scan should complete')
-        _assert(counts.get('candidates') == 4, 'Loose .py/.pyc and .pkg Python members must be scanned; mods/res_mods and .wotmod must be excluded')
+        _assert(counts.get('candidates') == 5, 'Loose .py/.pyc and .pkg Python members must be scanned; mods/res_mods and .wotmod must be excluded')
         state_path = os.path.join(output, 'StaticScripts', 'scan_state.json')
         with open(state_path, 'rb') as stream:
             state = json.loads(stream.read().decode('utf-8'))
@@ -196,6 +206,16 @@ def run_tests():
         _assert(source_record.get('calls'), 'Call relationships missing')
         _assert(source_record.get('attribute_accesses'), 'Attribute access missing')
         _assert(source_record.get('control_flow'), 'Control-flow metadata missing')
+        bigworld_key = 'loose||scripts/client/BigWorld.py'
+        bigworld_record = _read_record(
+            output, state['files'][bigworld_key]['record_id'])
+        bigworld_text = json.dumps(bigworld_record, sort_keys=True).lower()
+        _assert('player' in bigworld_text,
+                'Safe BigWorld.player metadata should remain discoverable')
+        for forbidden_name in ('quit', 'restartgame', 'disconnect',
+                                'resetentitymanager', 'clearallspaces'):
+            _assert(forbidden_name not in bigworld_text,
+                    'Forbidden BigWorld function definitions and bodies must not be studied')
         forbidden_text = json.dumps(source_record, sort_keys=True).lower()
         _assert('bigworld.quit' not in forbidden_text and
                 'quit_alias' not in forbidden_text and
