@@ -236,61 +236,6 @@ def ensure_directories():
             os.makedirs(path)
 
 
-def archive_wotdata_for_clean_scan(root):
-    """Move prior knowledge and scan checkpoints into a timestamped archive.
-
-    Application settings, logs, and client resource maps are deliberately kept.
-    The game client and its installation are never touched.
-    """
-    root = os.path.abspath(root)
-    system_root = os.path.join(root, '_system')
-    archive_root = os.path.join(
-        system_root, 'archive',
-        'clean_scan_' + datetime.datetime.utcnow().strftime('%Y%m%dT%H%M%S%fZ'))
-    if not os.path.isdir(archive_root):
-        os.makedirs(archive_root)
-    moved = []
-    content_root = os.path.join(archive_root, 'content')
-    if not os.path.isdir(content_root):
-        os.makedirs(content_root)
-    try:
-        names = sorted(os.listdir(root))
-    except Exception:
-        names = []
-    for name in names:
-        if name.startswith('_') or name in ('index.json', 'index.md', '.gitkeep'):
-            continue
-        source = os.path.join(root, name)
-        if not os.path.exists(source):
-            continue
-        destination = os.path.join(content_root, name)
-        if os.path.exists(destination):
-            raise IOError('Clean-scan archive destination already exists: ' + destination)
-        shutil.move(source, destination)
-        moved.append(destination)
-
-    for name in ('index.json', 'index.md'):
-        source = os.path.join(root, name)
-        if os.path.isfile(source):
-            shutil.move(source, os.path.join(archive_root, name))
-
-    preserve_system = set(['config', 'logs', 'client_maps', 'archive'])
-    try:
-        system_names = sorted(os.listdir(system_root))
-    except Exception:
-        system_names = []
-    for name in system_names:
-        if name in preserve_system:
-            continue
-        source = os.path.join(system_root, name)
-        destination = os.path.join(archive_root, 'system', name)
-        if os.path.exists(destination):
-            raise IOError('Clean-scan system archive destination already exists: ' + destination)
-        shutil.move(source, destination)
-
-    return archive_root
-
-
 
 def to_unicode(value):
     if value is None:
@@ -1242,6 +1187,8 @@ class WoTApiBrowser(object):
         self.package_scan_thread = None
         self.client_map_active = False
         self.client_map_thread = None
+        self.resource_export_active = False
+        self.resource_export_thread = None
         self.status_var = tk.StringVar(value=u'Ready')
         self.progress_var = tk.StringVar(value='')
         self.scan_stage_var = tk.StringVar(value=u'Idle')
@@ -1258,7 +1205,7 @@ class WoTApiBrowser(object):
         maintenance_thread = threading.Thread(target=self.initialize_wotdata_store)
         maintenance_thread.daemon = True
         maintenance_thread.start()
-        self.show_text(u'WoT API Browser is ready.\n\nConnect to the running WoT client through REPL. Full Scan re-analyzes every Python file under project res, then performs REPL research; Scan resumes saved checkpoints. Knowledge is merged and never deleted by Full Scan. Knowledge files use JSON, Markdown and JSONL with a 99 MiB per-file limit. The client is never closed, restarted, or moved into battle.')
+        self.show_text(u'WoT API Browser is ready.\n\nThe selected Game res folder is a read-only source used to export .py scripts into the separate project-local wot_api_browser\\res folder. Scan analyzes only .py files in that local folder, then continues with read-only REPL research. Full Scan re-analyzes all local .py files; Scan resumes checkpoints. Existing knowledge is merged, not erased. The game client is never closed, restarted, or moved into battle.')
         self.load_tree()
         self.root.after(100, self.process_queue)
         self.root.protocol('WM_DELETE_WINDOW', self.on_close)
@@ -1295,8 +1242,6 @@ class WoTApiBrowser(object):
         self.repl_status_label.pack(side=tk.LEFT, padx=5)
         self.full_scan_button = ttk.Button(top, text=u'Full Scan', command=lambda : self.start_scan('full'), state=tk.DISABLED)
         self.full_scan_button.pack(side=tk.LEFT, padx=3)
-        self.clean_scan_button = ttk.Button(top, text=u'Clean Full Scan', command=lambda : self.start_scan('clean'), state=tk.DISABLED)
-        self.clean_scan_button.pack(side=tk.LEFT, padx=3)
         self.scan_button = ttk.Button(top, text=u'Scan', command=lambda : self.start_scan('incremental'), state=tk.DISABLED)
         self.scan_button.pack(side=tk.LEFT, padx=3)
         self.stop_button = ttk.Button(top, text=u'Stop Scan', command=self.stop_scan, state=tk.DISABLED)
@@ -1315,7 +1260,7 @@ class WoTApiBrowser(object):
         ttk.Button(second, text=u'Refresh Tree', command=self.load_tree).pack(side=tk.LEFT, padx=5)
         client_frame = ttk.LabelFrame(self.root, text=u'Game Client Resource Maps', padding=5)
         client_frame.pack(fill=tk.X, padx=5, pady=(0, 4))
-        ttk.Label(client_frame, text=u'res folder:').pack(side=tk.LEFT)
+        ttk.Label(client_frame, text=u'Game res folder (source):').pack(side=tk.LEFT)
         ttk.Entry(client_frame, textvariable=self.res_root_var, state='readonly').pack(
             side=tk.LEFT, fill=tk.X, expand=True, padx=5)
         ttk.Button(client_frame, text=u'Choose res', command=self.choose_res_folder).pack(
@@ -1328,6 +1273,8 @@ class WoTApiBrowser(object):
             client_frame, text=u'View res map', command=self.show_client_maps,
             state=tk.DISABLED)
         self.view_res_map_button.pack(side=tk.LEFT, padx=2)
+        self.export_scripts_button = ttk.Button(client_frame, text=u'Export .py to project res', command=self.export_python_scripts, state=tk.DISABLED)
+        self.export_scripts_button.pack(side=tk.LEFT, padx=2)
         python_frame = ttk.LabelFrame(self.root, text=u'Python 2.7', padding=5)
         python_frame.pack(fill=tk.X, padx=5, pady=(0, 4))
         ttk.Label(python_frame, text=u'Interpreter:').pack(side=tk.LEFT)
@@ -1676,13 +1623,15 @@ class WoTApiBrowser(object):
             self.pkg_scan_button.configure(state=scan_state)
         if hasattr(self, 'view_res_map_button'):
             self.view_res_map_button.configure(state=view_state)
+        if hasattr(self, 'export_scripts_button'):
+            export_state = tk.NORMAL if self.client_map_valid and not self.resource_export_active and not self.client_map_active and not self.scan_active else tk.DISABLED
+            self.export_scripts_button.configure(state=export_state)
         enabled = (not self.scan_active and not self.client_map_active and
                    self.wotdata_ready and self.wotdata_store is not None)
         state = tk.NORMAL if enabled else tk.DISABLED
         if hasattr(self, 'scan_button'):
             self.scan_button.configure(state=state)
             self.full_scan_button.configure(state=state)
-            self.clean_scan_button.configure(state=state)
         if hasattr(self, 'scan_readiness_label'):
             if self.client_map_valid:
                 message = u'res resource map: ready'
@@ -1710,7 +1659,7 @@ class WoTApiBrowser(object):
             self.settings.client_root = os.path.dirname(os.path.normpath(selected))
             self.settings.res_root = selected
             self.settings.save()
-            self.status_var.set(u'WoT res folder saved. Scan res is ready.')
+            self.status_var.set(u'Game res source saved. Run Scan res, then export .py scripts into the project res folder.')
 
     def start_client_map_scan(self):
         if self.client_map_active:
@@ -1806,6 +1755,49 @@ class WoTApiBrowser(object):
             self.ui_queue.put(('client_map_finished', result, ''))
         except Exception:
             self.ui_queue.put(('client_map_finished', None, traceback.format_exc()))
+
+    def export_python_scripts(self):
+        """Copy only .py files from the selected game res into project-local res/."""
+        if self.resource_export_active or self.client_map_active or self.scan_active:
+            return
+        source_root = self.res_root_var.get().strip()
+        destination_root = RES_DIR
+        if not self._client_map_matches_selected_root():
+            tkMessageBox.showwarning(
+                APP_TITLE,
+                u'Run Scan res first so the exporter can identify loose and PKG Python scripts.')
+            return
+        if not os.path.isdir(destination_root):
+            os.makedirs(destination_root)
+        if os.path.normcase(os.path.realpath(source_root)) == os.path.normcase(os.path.realpath(destination_root)):
+            tkMessageBox.showerror(APP_TITLE,
+                u'The original game res and project-local res folders must be different.')
+            return
+        if not tkMessageBox.askyesno(
+                APP_TITLE,
+                u'Export Python scripts (.py only) from the selected game res into:\\n%s\\n\\n'
+                u'Existing files with the same relative path will be replaced. '
+                u'The original game files remain read-only. Continue?' % destination_root):
+            return
+        self.resource_export_active = True
+        self.refresh_scan_readiness()
+        self.status_var.set(u'Exporting Python scripts from game res to project res...')
+        self.scan_stage_var.set(u'Export Python scripts')
+        self.scan_detail_var.set(u'Copying loose .py files and .py members from indexed PKG archives.')
+        def worker():
+            try:
+                from resource_copy_worker import copy_resource_type
+                result = copy_resource_type(
+                    source_root, CLIENT_MAP_DIR,
+                    os.path.join(CLIENT_MAP_DIR, 'client_map_manifest.json'),
+                    '.py', destination_root)
+                self.ui_queue.put(('resource_export_finished', result, ''))
+            except Exception:
+                self.ui_queue.put(('resource_export_finished', None, traceback.format_exc()))
+        self.resource_export_thread = threading.Thread(
+            target=worker, name='PythonScriptExportWorker')
+        self.resource_export_thread.daemon = True
+        self.resource_export_thread.start()
 
     def show_client_maps(self):
         if not self._client_map_matches_selected_root():
@@ -2194,7 +2186,6 @@ class WoTApiBrowser(object):
         self.scan_active = active
         if active:
             self.full_scan_button.configure(state=tk.DISABLED)
-            self.clean_scan_button.configure(state=tk.DISABLED)
             self.scan_button.configure(state=tk.DISABLED)
             self.stop_button.configure(state=tk.NORMAL)
         else:
@@ -2206,7 +2197,7 @@ class WoTApiBrowser(object):
     def start_scan(self, mode = 'incremental'):
         if self.scan_active:
             return
-        if mode not in ('full', 'incremental', 'clean'):
+        if mode not in ('full', 'incremental'):
             raise ValueError('Unknown scan mode: %s' % mode)
         if not self.wotdata_ready:
             tkMessageBox.showinfo(APP_TITLE, u'The knowledge store is still being checked or repaired. Try again when initialization finishes.')
@@ -2220,10 +2211,6 @@ class WoTApiBrowser(object):
         if mode == 'full':
             if not tkMessageBox.askyesno(APP_TITLE,
                     u'Full Scan will re-analyze every Python source/bytecode file under this project’s res folder, then perform detailed read-only REPL research. Existing knowledge is merged; records are not deleted. Continue?'):
-                return
-        elif mode == 'clean':
-            if not tkMessageBox.askyesno(APP_TITLE,
-                    u'Clean Full Scan will archive the current knowledge records and checkpoints, then rebuild knowledge from project res followed by read-only REPL research. Settings, logs, the game installation, and the running client will be preserved. Continue?'):
                 return
         try:
             self.settings.host = self.host_var.get().strip()
@@ -2255,30 +2242,10 @@ class WoTApiBrowser(object):
             return
         self.settings.save()
         self.repl_client.set_endpoint(self.settings.host, self.settings.port)
-        if mode == 'clean':
-            self.wotdata_store = None
-            self.wotdata_ready = False
-            try:
-                archive_path = archive_wotdata_for_clean_scan(WOTDATA_DIR)
-                self.wotdata_store = WotDataStore(
-                    WOTDATA_DIR,
-                    progress_callback=lambda message: log_message(message))
-                self.wotdata_error = ''
-                self.wotdata_ready = True
-                self.clean_archive_path = archive_path
-                log_message(u'CLEAN_SCAN_ARCHIVE_CREATED: %s' % archive_path)
-            except Exception:
-                error_text = traceback.format_exc()
-                log_message(u'CLEAN_SCAN_PREPARE_FAILED: %s' % to_unicode(error_text))
-                tkMessageBox.showerror(APP_TITLE,
-                    u'Could not prepare a clean knowledge base. Previous data, if already moved, is preserved in wotdata/_system/archive.\n%s' % to_unicode(error_text[-1800:]))
-                self.refresh_scan_readiness()
-                return
         self.scan_mode = mode
         self.stop_event.clear()
         self.set_scan_controls(True)
-        mode_label = (u'Clean Full Scan' if mode == 'clean' else
-                      (u'Full Scan' if mode == 'full' else u'Scan'))
+        mode_label = u'Full Scan' if mode == 'full' else u'Scan'
         self.status_var.set(u'Starting %s...' % mode_label)
         self.progress_var.set('')
         self.scan_stage_var.set(u'Preparing static analysis of project res')
@@ -2301,7 +2268,7 @@ class WoTApiBrowser(object):
 
     def scan_coordinator(self, mode = 'incremental'):
         """Coordinate read-only REPL discovery and selective local resource processing."""
-        force_full = mode in ('full', 'clean')
+        force_full = mode == 'full'
         scan_status = 'failed'
         try:
             if not self.repl_connected:
@@ -2322,14 +2289,13 @@ class WoTApiBrowser(object):
                 'stage': 'static_source_analysis',
                 'runtime_repl': False,
                 'storage': 'wotdata-json-markdown-jsonl',
-                'full_scan_reexamines_all_res_python': mode in ('full', 'clean'),
-                'full_scan_preserves_existing': mode != 'clean',
-                'clean_scan_archive': getattr(self, 'clean_archive_path', '') if mode == 'clean' else ''})
+                'full_scan_reexamines_all_project_py': mode == 'full',
+                'full_scan_preserves_existing': True})
             checkpoints.write_checkpoint({'status': 'running',
                 'stage': 'static_source_analysis', 'scan_mode': mode,
                 'source_root': RES_DIR})
             self.ui_queue.put(('scan_status', u'Static Python Research',
-                u'Analyzing all .py and .pyc files under the project res folder before starting REPL.',
+                u'Analyzing only .py files under wot_api_browser\\res before starting REPL.',
                 0, 0, u'', 0.0, 1, 0))
 
             static_worker = StaticScriptScanner(
@@ -2355,8 +2321,8 @@ class WoTApiBrowser(object):
                     'complete' if static_worker.manifest.get('complete') else 'paused',
                     record_count=int(static_counts.get('candidates', 0)),
                     counts=static_counts,
-                    description=('Static AST/decompilation analysis of every .py/.pyc '
-                                 'under the project res tree; source code is never executed.'))
+                    description=('Static AST analysis of .py files only under the '
+                                 'project-local wot_api_browser/res tree; source code is never executed.'))
             except Exception:
                 static_errors += 1
                 error_reporter.save_error(
@@ -2468,7 +2434,7 @@ class WoTApiBrowser(object):
                     self.wotdata_error = to_unicode(item[2])
                     self.wotdata_ready = True
                     if self.wotdata_store is not None:
-                        self.status_var.set(u'Knowledge store ready. Full Scan starts with static analysis of project res, then continues through REPL.')
+                        self.status_var.set(u'Knowledge store ready. Scan analyzes project-local res/*.py first, then continues through REPL.')
                     else:
                         self.status_var.set(u'Knowledge store maintenance failed: %s' % self.wotdata_error[-300:])
                     self.refresh_scan_readiness()
@@ -2509,6 +2475,27 @@ class WoTApiBrowser(object):
                         log_message(u'RES_MAP_FAILED_OR_INCOMPLETE: %s' % error)
                         if error:
                             tkMessageBox.showerror(APP_TITLE, u'Scan res failed:\\n%s' % error[-1500:])
+                elif kind == 'resource_export_finished':
+                    self.resource_export_active = False
+                    self.refresh_scan_readiness()
+                    result, error = item[1], to_unicode(item[2])
+                    if result is not None:
+                        self.status_var.set(
+                            u'Python export completed: %d copied, %d replaced, %d errors.' % (
+                                result.get('copied', 0), result.get('replaced', 0),
+                                result.get('errors', 0)))
+                        self.scan_stage_var.set(u'Python script export completed')
+                        self.scan_detail_var.set(
+                            u'Project-local res now contains exported .py files. Press Scan to analyze them.')
+                        log_message(u'PYTHON_SCRIPT_EXPORT: %s' % to_unicode(result))
+                        if result.get('errors'):
+                            tkMessageBox.showwarning(APP_TITLE,
+                                u'Export completed with %d errors. See application.log.' % result.get('errors'))
+                    else:
+                        self.status_var.set(u'Python script export failed.')
+                        self.scan_detail_var.set(error[-1500:])
+                        log_message(u'PYTHON_SCRIPT_EXPORT_FAILED: %s' % error)
+                        tkMessageBox.showerror(APP_TITLE, u'Python script export failed:\\n%s' % error[-1500:])
                 elif kind == 'repl_connection':
                     self.update_repl_connection_status(item[1], item[2])
                 elif kind == 'scan_finished':
