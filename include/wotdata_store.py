@@ -855,6 +855,92 @@ class WotDataStore(object):
         return self.save_runtime_module(item)
 
 
+    def save_network_contract(self, source_path, analysis, source_artifact='',
+                              source_sha256=''):
+        """Store parsed .def/entities.xml evidence once per logical source path."""
+        source_path = _u(source_path).replace('\\\\', '/').strip()
+        analysis = dict(analysis or {})
+        contract_type = _u(analysis.get('contract_type') or 'unknown_contract')
+        if not source_path:
+            return None
+        if contract_type == 'entity_registry':
+            topic_id = '06_entities_xml'
+            domain_id = '04_network_contracts'
+            label = 'Entity registry'
+        else:
+            topic_id = '01_entity_definitions'
+            domain_id = '04_network_contracts'
+            label = 'Entity definition'
+        with self.lock:
+            name = 'NetworkContracts'
+            folder, jp, mp = self._paths(name)
+            data = self._read(jp, self._default(name))
+            contract_id = _hash(source_path.lower())
+            counts = analysis.get('counts', {})
+            if not isinstance(counts, dict):
+                counts = {}
+            entity_name = _u(analysis.get('entity_name') or '')
+            summary = ('%s %s: %d properties, %d interfaces, %d client/cell/base methods.' %
+                (label, entity_name or source_path,
+                 int(counts.get('properties', 0)),
+                 int(counts.get('interfaces', 0)),
+                 int(counts.get('client_methods', 0)) +
+                 int(counts.get('cell_methods', 0)) +
+                 int(counts.get('base_methods', 0))))
+            if contract_type == 'entity_registry':
+                summary = ('Entity registry %s: %d entries across %d tags.' %
+                    (source_path, int(counts.get('entries', 0)),
+                     int(counts.get('tags', 0))))
+            row = {
+                'id': contract_id,
+                'claim': summary,
+                'contract_type': contract_type,
+                'entity_name': entity_name,
+                'source_path': source_path,
+                'source_artifact': _u(source_artifact),
+                'source_sha256': _u(source_sha256),
+                'parse_status': _u(analysis.get('parse_status') or 'unknown'),
+                'contract_analysis': analysis
+            }
+            data['findings'] = self._merge(
+                data.get('findings', []), [row], 'id')
+            data['title'] = 'WoT entity definitions and network contracts'
+            data['status'] = ('inspected' if analysis.get('parse_status') == 'parsed'
+                              else 'needs_review')
+            data['last_researched_utc'] = _now()
+            data['summary'] = 'Structured .def and entities.xml declarations, preserving exact field names and values.'
+            evidence = data.setdefault('evidence', [])
+            evidence_id = _hash(source_path + '|' + _u(source_sha256))
+            if not any(item.get('id') == evidence_id for item in evidence
+                       if isinstance(item, dict)):
+                evidence.append({
+                    'id': evidence_id,
+                    'timestamp_utc': _now(),
+                    'classification': 'parsed_entity_contract' if
+                        analysis.get('parse_status') == 'parsed' else 'unparsed_entity_contract',
+                    'summary': summary,
+                    'source': {'type': 'local_read_only_resource_copy',
+                               'path': source_path,
+                               'artifact': _u(source_artifact)}
+                })
+            saved_path = self._save(name, data)
+            if self.taxonomy is not None:
+                try:
+                    artifact = os.path.relpath(jp, self.root).replace('\\\\', '/')
+                    self.taxonomy.register(domain_id, topic_id, {
+                        'id': 'network-contract:' + contract_id,
+                        'kind': contract_type,
+                        'entity_name': entity_name,
+                        'source_path': source_path,
+                        'artifact': artifact,
+                        'source_artifact': _u(source_artifact),
+                        'parse_status': _u(analysis.get('parse_status') or 'unknown'),
+                        'counts': counts})
+                except Exception:
+                    pass
+            return saved_path
+
+
     def save_signature_probe(self, item):
         """Persist a bounded TypeError signature candidate from the reviewed probe allowlist."""
         item = dict(item or {})
