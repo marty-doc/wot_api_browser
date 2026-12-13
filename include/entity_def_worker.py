@@ -234,7 +234,7 @@ def analyze_entities_registry(xml_text, source_path=''):
         'warnings': []
     }
     try:
-        raw = xml_text.encode('utf-8') if isinstance(xml_text, unicode) else xml_text
+        raw = xml_text.encode('utf-8') if isinstance(xml_text, _UNICODE) else xml_text
         root = ET.fromstring(raw)
     except Exception as exc:
         result['warnings'].append('XML parse failed: ' + _text(exc)[:1000])
