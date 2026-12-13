@@ -18,7 +18,7 @@ A read-only research browser for exploring the World of Tanks client, its BigWor
 4. Run **Scan res** to build the local resource/package map.
 5. Use **Export Python to project res** to copy `.py` and `.pyc` files, including Python members of PKG archives, into the separate project-local `res/` tree.
 6. Connect to the already-running game client through the existing REPL TCP server.
-7. Run **Full Scan** for a full refresh, or **Scan** to resume unfinished work. If the current resource map is complete, both modes also run the resumable resource pipeline; Full Scan reprocesses all supported resources.
+7. Run **Full Scan** for a complete top-down pass, or **Scan** to resume the current phase. The order is runtime → native engine → VFS → project-local `res/scripts` → remaining Python → entity/network contracts and resource details → reviewed signature probes. The scan waits for REPL before starting lower-level work.
 
 Before using updated source files, run `build_wot_api_browser.bat` with the same Python 2.7 interpreter. The build compiles the browser and runs the repository's self-tests.
 
@@ -39,15 +39,15 @@ State-specific login/hangar/battle/replay observations remain separate follow-up
 - The client-root `mods/` and `res_mods/` trees, including all descendants, are excluded from VFS discovery, local resource maps, PKG member indexing, static Python analysis, runtime module inventory and persisted resource records. Stock nested paths such as `scripts/client/gui/mods/` remain in scope.
 - Never research, document, recommend, introspect or invoke `BigWorld.quit()`, `BigWorld.restartGame()`, `BigWorld.disconnect()`, `BigWorld.resetEntityManager()` or `BigWorld.clearAllSpaces()`. Static analysis filters their definitions, imports, aliases and call sites; runtime discovery filters direct entries and aliases by object identity.
 - Do not import unloaded game modules, call arbitrary discovered functions, evaluate descriptors, or mutate client resources.
-- The only currently approved **BigWorld** callable is the explicitly reviewed, read-only `BigWorld.player()` accessor, used only to identify object type and non-sensitive attribute names. Read-only `ResMgr` inventory methods are used separately for VFS discovery.
+- The explicitly reviewed probes are `BigWorld.player()` for safe object-type discovery and a small native signature allowlist (`ResMgr.isFile`, `ResMgr.isDir`, `ResMgr.openSection`, `ResMgr.resolveToAbsolutePath`, `BigWorld.isKeyDown`, `BigWorld.wg_getHardPointMatrix`, `BigWorld.wg_collideSegment`, `BigWorld.getGraphicsSetting`). Signature probes use zero arguments only, skip Python functions/methods/constructors, and run after source/resource research. No arbitrary discovered callable is invoked.
 - All client files are read-only. Decoder/decompiler inputs requiring transformation must be copied to TEMP first.
 - Runtime REPL commands are serialized over one persistent TCP connection. Do not run parallel commands inside the game client.
 
 ## Hierarchical knowledge tree
 
 The knowledge store builds a navigable top-down taxonomy under `wotdata/`:
-runtime environment → native engine → Python architecture → static resources
-→ network contracts → state-specific live runtime → execution flows → API
+runtime environment → native engine → VFS inventory → Python architecture
+→ network contracts → resource formats → state-specific live runtime → execution flows → API
 symbols → diagnostics/documentation → unknowns and coverage. Every domain and
 topic has its own folder, bounded JSONL observation shards, and Markdown/JSON
 metadata. The tree is also visible in the GUI. Detailed module/resource
@@ -57,9 +57,7 @@ The taxonomy is a coverage plan, not a claim that every subsystem is reachable
 in every client state. Empty topics remain explicit research gaps. Individual
 knowledge files are capped at 99 MiB; topic JSONL shards rotate below that cap.
 
-Native signature discovery prefers docstrings and static metadata. Error-based
-signature probing is restricted to explicitly reviewed read-only targets;
-arbitrary discovered functions are never called just to provoke TypeError.
+Native signature discovery prefers docstrings and static metadata. The scanner only attempts zero-argument TypeError probes against its explicit read-only allowlist after higher-level phases; arbitrary discovered functions are never called just to provoke TypeError.
 Traceback values and live player/account/session data are redacted.
 
 ## Knowledge and architecture
