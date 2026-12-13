@@ -2004,6 +2004,27 @@ class WoTApiBrowser(object):
         index_md = os.path.join(WOTDATA_DIR, 'index.md')
         if os.path.isfile(index_md):
             self.add_tree_item(root_id, u'index.md', 'runtime_file', index_md)
+        taxonomy_index = os.path.join(WOTDATA_DIR, '_index', 'tree.json')
+        taxonomy_md = os.path.join(WOTDATA_DIR, '_index', 'tree_overview.md')
+        if os.path.isfile(taxonomy_md):
+            self.add_tree_item(root_id, u'_index/tree_overview.md', 'runtime_file', taxonomy_md)
+        try:
+            with open(taxonomy_index, 'rb') as taxonomy_stream:
+                taxonomy = json.loads(taxonomy_stream.read().decode('utf-8'))
+            for domain in taxonomy.get('domains', []):
+                if not isinstance(domain, dict):
+                    continue
+                domain_id = to_unicode(domain.get('id'))
+                domain_path = os.path.join(WOTDATA_DIR, domain_id)
+                self._add_runtime_category(
+                    root_id,
+                    u'%s [%s]' % (to_unicode(domain.get('title')), domain_id),
+                    domain_path,
+                    u'Hierarchical research domain. Topic folders contain topic.json, topic.md and bounded JSONL observation shards.')
+        except Exception as taxonomy_error:
+            self.add_tree_item(root_id,
+                u'[Research taxonomy unavailable: %s]' % to_unicode(taxonomy_error),
+                'info')
         system_root = os.path.join(WOTDATA_DIR, '_system')
         if os.path.isdir(system_root):
             self._add_runtime_category(root_id, u'Scan State and Checkpoints', system_root,
