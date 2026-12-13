@@ -9,6 +9,10 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 import wot_api_browser
+from resource_pipeline import (
+    MAX_RESOURCE_BYTES, MAX_TEXT_BYTES, RESOURCE_PIPELINE_VERSION)
+from static_script_worker import ANALYSIS_VERSION
+from research_guidance import GUIDANCE_VERSION
 
 
 def run():
@@ -38,6 +42,11 @@ def run():
     assert workers['repl_serialized'] is True
     assert workers['multiprocessing_enabled'] is False
     assert research['local_file_scanning'] is False
+    assert research['max_resource_bytes'] == MAX_RESOURCE_BYTES
+    assert research['max_text_resource_bytes'] == MAX_TEXT_BYTES
+    assert research['static_analysis_version'] == ANALYSIS_VERSION
+    assert research['resource_pipeline_version'] == RESOURCE_PIPELINE_VERSION
+    assert research['research_guidance_version'] == GUIDANCE_VERSION
 
     print('PASS: config.json limits and REPL protocol match the implementation')
 
