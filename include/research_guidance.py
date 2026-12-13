@@ -13,18 +13,18 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 8
+GUIDANCE_VERSION = 9
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
     'purpose': (
-        'Use complete static analysis of project res as the source map, then verify and deepen findings through the running Python/BigWorld client via safe REPL research.'
+        'Research the WoT client strictly top-down: establish the live Python/runtime and native engine surface, map VFS, analyze project-local scripts, then inspect contracts/resources and deepen symbol-level evidence.'
     ),
     'evidence_rules': [
         'Separate static source findings, runtime REPL observations, documentation, and hypotheses.',
-        'Complete recursive static analysis of loose .py/.pyc files and Python members of .pkg archives in project-local wot_api_browser/res before starting runtime REPL research.',
-        'Full Scan re-analyzes all project-local res Python source/bytecode candidates and .pkg archive members, merging results without deleting prior knowledge.',
-        'Scan resumes static and runtime research from their persisted checkpoints.',
+        'Start each Full Scan with the already-running client: inventory Python runtime, native engine modules and VFS before analyzing lower-level project-local scripts and resources.',
+        'Full Scan executes the ordered research plan from runtime/native/VFS to project-local res/scripts, remaining Python source, network contracts and resource details. It re-analyzes all source candidates and merges results; it does not erase prior knowledge.',
+        'Scan resumes the current ordered phase from its checkpoint; later phases do not start until the preceding phase is complete.',
         'Knowledge files may be .md, .json, or .jsonl; every individual file must remain at or below 99 MiB.',
         'Never promote a hypothesis or a name-only discovery to a verified behavior claim.',
         'Record provenance: source, module or resource path, observation method, and timestamp.',
@@ -77,23 +77,26 @@ GUIDANCE = {
         'Preserve original client files; use the project temp directory for copies and retain failed temp data for diagnosis.'
     ],
     'stages': [
-        {'order': 1, 'name': 'Project-local Python source analysis', 'goal': 'Analyze loose .py/.pyc files and Python members of .pkg archives in project-local wot_api_browser/res before REPL research.'},
-        {'id': 'python_runtime', 'order': 2, 'name': 'Python Runtime Discovery',
-         'goal': 'Establish the Python runtime surface and safe introspection capabilities.'},
-        {'id': 'bigworld_core', 'order': 3, 'name': 'BigWorld Core Discovery',
-         'goal': 'Establish the available BigWorld and engine core API surface.'},
-        {'id': 'engine_systems', 'order': 4, 'name': 'Engine Systems Discovery',
-         'goal': 'Expand core findings into subsystem APIs and their relationships.'},
-        {'id': 'runtime_expansion', 'order': 5, 'name': 'Runtime API Expansion',
-         'goal': 'Find additional loaded modules, object relationships, and gaps.'},
-        {'id': 'resmgr_inventory', 'order': 6, 'name': 'ResMgr Directory Discovery',
-         'goal': 'Map virtual directories, archives, files, and package relationships.'},
-        {'id': 'resource_classification', 'order': 7, 'name': 'Resource Classification',
-         'goal': 'Classify resource families and link them to verified engine evidence.'},
-        {'id': 'resource_research', 'order': 8, 'name': 'Resource Research',
-         'goal': 'Inspect supported resource content without assuming undocumented formats.'},
-        {'id': 'validation', 'order': 9, 'name': 'Validation and Knowledge Build',
-         'goal': 'Validate evidence, preserve unknowns, and update the knowledge base.'}
+        {'id': 'runtime_baseline', 'order': 1, 'name': 'Runtime and Client Baseline',
+         'goal': 'Establish Python 2.7, process/build metadata, sys.path, built-ins and loaded module inventory.'},
+        {'id': 'native_engine', 'order': 2, 'name': 'Native Engine APIs',
+         'goal': 'Inspect BigWorld, ResMgr, Math, GUI, Physics, input/audio and native extensions before source-level details.'},
+        {'id': 'vfs_inventory', 'order': 3, 'name': 'VFS and Archive Topology',
+         'goal': 'Enumerate reachable virtual roots, directories, files and package membership.'},
+        {'id': 'python_source', 'order': 4, 'name': 'Python Client Implementation',
+         'goal': 'Analyze project-local res/scripts first, then all other loose Python source/bytecode and .pkg Python members.'},
+        {'id': 'network_contracts', 'order': 5, 'name': 'Entity and Network Contracts',
+         'goal': 'Parse .def, entities.xml, interfaces, replicated properties and RPC declarations.'},
+        {'id': 'resource_details', 'order': 6, 'name': 'Resource Formats and Dependencies',
+         'goal': 'Inspect DataSection/XML, models, geometry, textures, GUI, audio, maps, effects and unknown formats.'},
+        {'id': 'cross_references', 'order': 7, 'name': 'Cross-Layer Architecture',
+         'goal': 'Connect script implementations, native APIs, entity contracts, resource consumers and event/call flows.'},
+        {'id': 'live_states', 'order': 8, 'name': 'State-Specific Live Objects',
+         'goal': 'Inspect only the state voluntarily presented by the user; never force login, hangar or battle transitions.'},
+        {'id': 'api_signatures', 'order': 9, 'name': 'API Signatures and Binding Errors',
+         'goal': 'Use Python code metadata and native docstrings first; run only reviewed read-only TypeError probes.'},
+        {'id': 'diagnostics_docs', 'order': 10, 'name': 'Tracebacks, Documentation and Coverage',
+         'goal': 'Attach redacted diagnostics and versioned documentation; track unsupported and unresolved areas.'}
     ],
     'knowledge_hierarchy': [
         {'order': 0, 'id': '00_runtime_environment', 'goal': 'Identify the process, Python 2.7 runtime, client build, platform, paths and loaded-module inventory.'},
