@@ -21,6 +21,11 @@ def run():
                     'diagnostics_docs']
         assert ids == expected
         assert [row.get('order') for row in data['phases']] == list(range(1, 11))
+        rows_by_id = dict((row['id'], row) for row in data['phases'])
+        assert rows_by_id['python_source']['source_priority'][0] == 'res/scripts'
+        assert rows_by_id['network_contracts']['requires'] == ['python_source']
+        assert rows_by_id['resource_details']['requires'] == ['network_contracts']
+        assert rows_by_id['api_signatures']['requires'] == ['cross_references']
         update_phase(root, 'runtime_baseline', 'complete', {'loaded_modules': 12})
         update_phase(root, 'python_source', 'running', {'source_root': 'res/scripts'})
         with open(path, 'rb') as stream:
