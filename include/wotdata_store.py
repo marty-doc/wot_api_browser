@@ -862,9 +862,8 @@ class WotDataStore(object):
             name = 'RuntimeEnvironment'
             folder, jp, mp = self._paths(name)
             data = self._read(jp, self._default(name))
-            environment_id = _hash(_u(environment.get('python_version')) + '|' +
-                                   _u(environment.get('executable')) + '|' +
-                                   _u(environment.get('platform')))
+            environment_id = _hash(json.dumps(
+                environment, ensure_ascii=True, sort_keys=True))
             summary = ('Python %s on %s; executable=%s; loaded_modules=%s.' %
                 (_u(environment.get('python_version')).splitlines()[0][:200],
                  _u(environment.get('platform')),
