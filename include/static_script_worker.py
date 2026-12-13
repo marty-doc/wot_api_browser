@@ -843,10 +843,10 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         'schema_version': 3, 'res_root': res_root,
         'updated_utc': state['updated_utc'], 'complete': state['complete'],
         'counts': state['counts'], 'records_directory': 'files',
-        'note': ('Loose .py and .pyc files beneath project-local res/ are analyzed; '
-                 'Python source and Python 2.7 bytecode members inside .pkg ZIP '
-                 'archives are also indexed. .wotmod, mods/, res_mods/ and all '
-                 'non-Python resources are excluded from static AST research; package members rooted at mods/ or res_mods/ are excluded.')}
+        'note': ('Loose .py/.pyc files beneath project-local res/ are analyzed; '
+                 'Python .py/.pyc members inside .pkg ZIP archives are also analyzed. '
+                 '.wotmod archives and package members rooted at mods/ or res_mods/ '
+                 'are excluded. Non-Python resources are handled by resource workers.')}
     _atomic(os.path.join(root, 'manifest.json'), json.dumps(
         _json_safe(manifest), ensure_ascii=True, sort_keys=True, indent=2).encode('utf-8'))
     return manifest
