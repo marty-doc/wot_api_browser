@@ -21,7 +21,7 @@ from research_exclusions import (
 
 MAX_SOURCE_BYTES = 99 * 1024 * 1024
 MAX_KB_FILE_BYTES = 99 * 1024 * 1024
-ANALYSIS_VERSION = 12
+ANALYSIS_VERSION = 13
 MARKERS = ('scripts/', '/scripts/', 'res_mods/', 'mods/')
 PY27_MAGIC = '\x03\xf3\r\n'
 SUCCESS_STATUSES = ('SOURCE_PARSED', 'BYTECODE_DECOMPILED')
@@ -724,11 +724,19 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 except Exception as exc:
                     package_errors.append({'package': package_relative,
                                            'error': _text(exc)[:500]})
-    candidates.sort(key=lambda x: (x[0], x[3].lower(), x[1].lower()))
+    # Analyze the exported project-local scripts/ tree first. Loose files are
+    # preferred over identical PKG members so one logical script is not parsed
+    # twice when it was both exported and left inside its source archive.
+    candidates.sort(key=lambda x: (
+        0 if x[1].lower().startswith('scripts/') else 1,
+        0 if x[0] == 'loose' else 1,
+        x[3].lower(), x[1].lower()))
     current_state = dict((key, value) for key, value in previous.items()
                          if _text(value.get('source_path', key.split('|')[-1])).lower().endswith(('.py', '.pyc'))
                          and value.get('source_type', 'loose') in ('loose', 'package'))
     analyzed = skipped = errors = decompiled_count = 0
+    deduplicated = 0
+    seen_logical_sources = {}
     needs_decompiler = unsupported_bytecode = 0
     total = len(candidates)
     for index, item in enumerate(candidates):
@@ -761,6 +769,23 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 continue
             digest = _sha(raw)
             old = previous.get(key, {})
+            logical_key = relative.lower() + '|' + os.path.splitext(relative)[1].lower()
+            canonical_record_id = seen_logical_sources.get(logical_key)
+            if canonical_record_id:
+                current_state[key] = {
+                    'sha1': digest, 'analysis_version': ANALYSIS_VERSION,
+                    'status': 'DUPLICATE_CONTENT',
+                    'record_id': canonical_record_id,
+                    'source_path': _text(relative),
+                    'source_type': source_type,
+                    'package_path': _text(package_path),
+                    'duplicate_of': canonical_record_id}
+                skipped += 1
+                deduplicated += 1
+                if progress_callback is not None:
+                    progress_callback(index + 1, total, relative,
+                                      analyzed, skipped, errors)
+                continue
             old_status = old.get('status')
             terminal_unchanged = old_status in (
                 SUCCESS_STATUSES + ('BYTECODE_UNSUPPORTED',
@@ -776,9 +801,12 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
             if (not full_scan and old.get('sha1') == digest and
                     old.get('analysis_version') == ANALYSIS_VERSION and terminal_unchanged):
                 current_state[key] = old
+                record_id = old.get('record_id') or _sha(_text(key).encode('utf-8', 'replace'))
+                seen_logical_sources[logical_key] = record_id
                 skipped += 1
                 continue
             record_id = _sha(_text(key).encode('utf-8', 'replace'))
+            seen_logical_sources[logical_key] = record_id
             decompiler_temp_paths = []
             if relative.lower().endswith('.pyc'):
                 decompilation, decoded_source = _decompile_pyc(
@@ -889,16 +917,19 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                    'decompiled_this_run': decompiled_count,
                    'needs_decompiler': needs_decompiler,
                    'unsupported_bytecode': unsupported_bytecode,
+                   'deduplicated_sources': deduplicated,
                    'errors': errors}})
     _atomic(checkpoint, json.dumps(
         _json_safe(state), ensure_ascii=True, sort_keys=True, indent=2).encode('utf-8'))
     manifest = {
-        'schema_version': 3, 'res_root': res_root,
+        'schema_version': 4, 'res_root': res_root,
         'updated_utc': state['updated_utc'], 'complete': state['complete'],
         'counts': state['counts'], 'records_directory': 'files',
         'package_errors': package_errors,
         'note': ('Loose .py/.pyc files beneath project-local res/ are analyzed; '
                  'Python .py/.pyc members inside .pkg ZIP archives are also analyzed. '
+                 'The project-local scripts/ tree is processed first. Identical loose/package '
+                 'copies of the same logical path are analyzed once and recorded as aliases. '
                  '.wotmod archives and package members rooted at mods/ or res_mods/ '
                  'are excluded. Non-Python resources are handled by resource workers.')}
     _atomic(os.path.join(root, 'manifest.json'), json.dumps(
