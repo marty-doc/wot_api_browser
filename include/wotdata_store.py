@@ -855,6 +855,78 @@ class WotDataStore(object):
         return self.save_runtime_module(item)
 
 
+    def save_runtime_environment(self, environment):
+        """Persist read-only Python/OS runtime metadata without environment values."""
+        environment = dict(environment or {})
+        with self.lock:
+            name = 'RuntimeEnvironment'
+            folder, jp, mp = self._paths(name)
+            data = self._read(jp, self._default(name))
+            environment_id = _hash(_u(environment.get('python_version')) + '|' +
+                                   _u(environment.get('executable')) + '|' +
+                                   _u(environment.get('platform')))
+            summary = ('Python %s on %s; executable=%s; loaded_modules=%s.' %
+                (_u(environment.get('python_version')).splitlines()[0][:200],
+                 _u(environment.get('platform')),
+                 _u(environment.get('executable')),
+                 _u(environment.get('loaded_module_count'))))
+            row = {
+                'id': environment_id,
+                'claim': summary,
+                'runtime_environment': environment,
+                'source': {'type': 'read_only_repl_runtime_inventory'}
+            }
+            data['findings'] = self._merge(
+                data.get('findings', []), [row], 'id')
+            data['title'] = 'WoT client Python and process runtime baseline'
+            data['status'] = 'inspected'
+            data['last_researched_utc'] = _now()
+            data['summary'] = summary
+            saved_path = self._save(name, data)
+            if self.taxonomy is not None:
+                try:
+                    artifact = os.path.relpath(jp, self.root).replace('\\\\', '/')
+                    self.taxonomy.register('00_runtime_environment',
+                        '01_python_runtime', {
+                            'id': 'runtime-environment:' + environment_id,
+                            'kind': 'python_runtime_environment',
+                            'python_version': _u(environment.get('python_version')).splitlines()[0][:200],
+                            'platform': _u(environment.get('platform')),
+                            'executable': _u(environment.get('executable')),
+                            'artifact': artifact})
+                    self.taxonomy.register('00_runtime_environment',
+                        '02_client_build', {
+                            'id': 'client-platform:' + environment_id,
+                            'kind': 'client_platform_baseline',
+                            'os_name': _u(environment.get('os_name')),
+                            'machine': _u(environment.get('machine')),
+                            'architecture': _u(environment.get('architecture')),
+                            'artifact': artifact})
+                    self.taxonomy.register('00_runtime_environment',
+                        '03_loaded_modules', {
+                            'id': 'loaded-modules:' + environment_id,
+                            'kind': 'loaded_module_inventory_summary',
+                            'count': int(environment.get('loaded_module_count', 0)),
+                            'builtin_count': len(environment.get('builtin_module_names', [])),
+                            'artifact': artifact})
+                    self.taxonomy.register('00_runtime_environment',
+                        '04_paths_configuration', {
+                            'id': 'runtime-paths:' + environment_id,
+                            'kind': 'runtime_search_paths',
+                            'path_count': len(environment.get('sys_path', [])),
+                            'artifact': artifact})
+                    self.taxonomy.register('00_runtime_environment',
+                        '05_process_environment', {
+                            'id': 'environment-names:' + environment_id,
+                            'kind': 'environment_variable_name_inventory',
+                            'variable_count': len(environment.get('environment_variable_names', [])),
+                            'values_collected': False,
+                            'artifact': artifact})
+                except Exception:
+                    pass
+            return saved_path
+
+
     def save_network_contract(self, source_path, analysis, source_artifact='',
                               source_sha256=''):
         """Store parsed .def/entities.xml evidence once per logical source path."""
