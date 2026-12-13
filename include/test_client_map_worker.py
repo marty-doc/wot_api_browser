@@ -73,7 +73,7 @@ def main():
                            for name in manifest.get('local_maps', [manifest['local_map']])]
         virtual_map_paths = [os.path.join(output, name)
                              for name in manifest.get('virtual_maps', [manifest['virtual_map']])]
-        assert len(manifest.get('virtual_maps', [])) > 1
+        assert len(manifest.get('local_maps', [])) > 1
         for shard_name in manifest.get('local_maps', []) + manifest.get('virtual_maps', []):
             assert os.path.getsize(os.path.join(output, shard_name)) <= manifest.get('jsonl_shard_limit_bytes', client_map_worker.MAX_JSONL_SHARD_BYTES)
         catalog = build_file_type_catalog(local_map_paths, virtual_map_paths, catalog_dir)
