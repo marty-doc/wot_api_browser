@@ -516,17 +516,23 @@ class LiveScanner(threading.Thread):
 
     def _load_runtime_checkpoints(self):
         vfs_data = self._read_checkpoint('vfs_resources.json', {'inspected': []})
-        self.vfs_inspected_sections = set(
-            _text(item).strip('/') for item in vfs_data.get('inspected', [])
-            if item and not _is_excluded_vfs_path(item))
-        module_data = self._read_checkpoint('runtime_modules.json', {'inspected': {}})
-        self.runtime_inspected_modules = dict(module_data.get('inspected', {}))
+        if int(vfs_data.get('version', 0) or 0) < 2:
+            self.vfs_inspected_sections = set()
+        else:
+            self.vfs_inspected_sections = set(
+                _text(item).strip('/') for item in vfs_data.get('inspected', [])
+                if item and not _is_excluded_vfs_path(item))
+        module_data = self._read_checkpoint('runtime_modules.json', {'version': 2, 'inspected': {}})
+        if int(module_data.get('version', 0) or 0) < 2:
+            self.runtime_inspected_modules = {}
+        else:
+            self.runtime_inspected_modules = dict(module_data.get('inspected', {}))
 
     def _write_runtime_checkpoints(self):
-        self._write_checkpoint('vfs_resources.json', {'version': 1,
+        self._write_checkpoint('vfs_resources.json', {'version': 2,
          'inspected': sorted(self.vfs_inspected_sections),
          'updated_at': now_string()})
-        self._write_checkpoint('runtime_modules.json', {'version': 1,
+        self._write_checkpoint('runtime_modules.json', {'version': 2,
          'inspected': self.runtime_inspected_modules,
          'updated_at': now_string()})
 
@@ -753,6 +759,8 @@ class LiveScanner(threading.Thread):
         try:
             with open(state_path, 'rb') as state_stream:
                 saved_state = json.loads(state_stream.read().decode('utf-8'))
+            if int(saved_state.get('version', 0) or 0) < 2:
+                force_full = True
             completed_paths = [
                 path for path in saved_state.get('completed', [])
                 if not _is_excluded_vfs_path(path)]
@@ -817,14 +825,14 @@ class LiveScanner(threading.Thread):
             for failed_path in failed_paths:
                 if failed_path not in pending_checkpoint:
                     pending_checkpoint.append(failed_path)
-            payload = {'status': status,
+            payload = {'version': 2, 'status': status,
              'completed': completed_paths,
              'pending': pending_checkpoint,
              'updated_at': now_string()}
             _atomic_write(state_path, _json_bytes(payload))
 
         def _write_vfs_checkpoint():
-            self._write_checkpoint('vfs_resources.json', {'version': 1,
+            self._write_checkpoint('vfs_resources.json', {'version': 2,
              'inspected': sorted(self.vfs_inspected_sections),
              'updated_at': now_string()})
 
