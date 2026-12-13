@@ -78,6 +78,7 @@ def main():
         archive = zipfile.ZipFile(package_path, 'w', zipfile.ZIP_STORED)
         try:
             archive.writestr('gui/sample.gui', b'<gui><window/></gui>')
+            archive.writestr('loose/sample.xml', b'<package-version/>')
             archive.writestr('mods/custom/ignored.gui', b'<mod/>')
             archive.writestr('res_mods/custom/ignored.gui', b'<mod/>')
         finally:
@@ -133,6 +134,10 @@ def main():
         assert '.visual_processed' in [item['extension'] for item in catalog['models'][0]['resources']]
         assert len(store.records) == 7, store.records
         assert len(store.contracts) == 2, store.contracts
+        sample_record = [record for topic, record in store.records
+                         if record.get('path') == 'res/loose/sample.xml'][0]
+        assert sample_record.get('source_variant_conflict') is True, sample_record
+        assert len(sample_record.get('source_aliases', [])) == 1, sample_record
         contract_paths = [row[0] for row in store.contracts]
         assert any(path.endswith('Vehicle.def') for path in contract_paths), contract_paths
         assert any(path.endswith('entities.xml') for path in contract_paths), contract_paths
@@ -142,7 +147,7 @@ def main():
         assert not any(record['extension'] in ('.py', '.pyc')
                        for topic, record in store.records)
         for topic, record in store.records:
-            assert record['status'] in ('inspected', 'decoded', 'decoded_xml_fallback')
+            assert record['status'] in ('inspected', 'decoded', 'decoded_xml_fallback', 'needs_review')
             artifact = os.path.join(wotdata, *record['artifact_path'].split('/'))
             assert os.path.isfile(artifact)
             assert os.path.getsize(artifact) > 0
