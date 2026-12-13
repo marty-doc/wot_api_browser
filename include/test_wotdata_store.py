@@ -256,6 +256,25 @@ def run():
         assert any(row.get('qualified_name') == 'BigWorld.player'
                    for row in bigworld_data.get('symbols', []))
 
+        # Parsed entity contracts are stored as structured findings and
+        # linked into the network-contract taxonomy.
+        store.save_network_contract('scripts/entity_defs/Account.def', {
+            'contract_type': 'entity_definition',
+            'entity_name': 'Account',
+            'parse_status': 'parsed',
+            'counts': {'properties': 3, 'interfaces': 1,
+                       'client_methods': 2, 'cell_methods': 1,
+                       'base_methods': 0},
+            'properties': [{'name': 'name', 'fields': {
+                'Type': 'STRING', 'Flags': 'BASE_AND_CLIENT',
+                'Persistent': 'true', 'DatabaseLength': '96'}}]
+        }, 'resources/text/account.txt', 'abc123')
+        contract_data = _read(store._paths('NetworkContracts')[1])
+        assert any(row.get('contract_analysis', {}).get('entity_name') == 'Account'
+                   for row in contract_data.get('findings', []))
+        assert os.path.isfile(os.path.join(
+            root, '04_network_contracts', '01_entity_definitions', 'topic.json'))
+
         # Native signature probes retain binding-level TypeError evidence
         # without treating generic exceptions as confirmed signatures.
         store.save_signature_probe({
