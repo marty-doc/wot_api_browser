@@ -14,12 +14,14 @@ import subprocess
 import shutil
 import sys
 import time
+import zipfile
 
-from research_exclusions import is_forbidden_bigworld_target
+from research_exclusions import (
+    is_excluded_vfs_path, is_forbidden_bigworld_target)
 
 MAX_SOURCE_BYTES = 99 * 1024 * 1024
 MAX_KB_FILE_BYTES = 99 * 1024 * 1024
-ANALYSIS_VERSION = 8
+ANALYSIS_VERSION = 9
 MARKERS = ('scripts/', '/scripts/', 'res_mods/', 'mods/')
 PY27_MAGIC = '\x03\xf3\r\n'
 SUCCESS_STATUSES = ('SOURCE_PARSED', 'BYTECODE_DECOMPILED')
@@ -94,7 +96,7 @@ def _atomic(path, payload):
 def _candidate(path):
     """Accept only Python source files at every depth beneath project-local res/."""
     normalized = _text(path).replace(chr(92), '/').lower()
-    return normalized.endswith('.py')
+    return normalized.endswith(('.py', '.pyc'))
 
 def _expr(node):
     if node is None: return ''
@@ -129,11 +131,25 @@ class Visitor(ast.NodeVisitor):
         self.module = module
         self.scope = []
         self.scope_kinds = []
+        self.bigworld_aliases = set(['bigworld'])
+        self.forbidden_aliases = set()
         self.symbols, self.relationships, self.calls = [], [], []
         self.attribute_accesses, self.control_flow, self.references = [], [], []
 
     def _qualified(self, name):
         return '.'.join(self.scope + [name])
+
+    def _forbidden_target(self, target):
+        if is_forbidden_bigworld_target(target):
+            return True
+        value = _text(target).strip().lower()
+        while value.endswith('()'):
+            value = value[:-2]
+        parts = value.split('.')
+        if len(parts) > 1 and parts[0] in self.bigworld_aliases:
+            return parts[-1] in ('quit', 'restartgame', 'disconnect',
+                                 'resetentitymanager', 'clearallspaces')
+        return value in self.forbidden_aliases
 
     def add(self, name, kind, node, extra=None):
         if is_forbidden_bigworld_target(name):
@@ -154,7 +170,11 @@ class Visitor(ast.NodeVisitor):
         self.control_flow.append(row)
 
     def visit_ClassDef(self, node):
-        base_names = [_name(x) or _expr(x) for x in node.bases\n                      if not is_forbidden_bigworld_target(_name(x))]
+        base_names = []
+        for base_node in node.bases:
+            base_name = _name(base_node)
+            if not self._forbidden_target(base_name):
+                base_names.append(base_name or _expr(base_node))
         self.add(node.name, 'class', node, {
             'bases': base_names,
             'base_expressions': [_expr(x) for x in node.bases],
@@ -204,6 +224,8 @@ class Visitor(ast.NodeVisitor):
 
     def visit_Import(self, node):
         for alias in node.names:
+            if alias.name.lower() == 'bigworld':
+                self.bigworld_aliases.add((alias.asname or alias.name).lower())
             self.relationships.append({
                 'source_name': self.module, 'target_name': alias.name,
                 'alias': alias.asname or '', 'relation_type': 'IMPORTS',
@@ -212,9 +234,12 @@ class Visitor(ast.NodeVisitor):
 
     def visit_ImportFrom(self, node):
         target = '.' * int(getattr(node, 'level', 0) or 0) + (node.module or '')
-        imported_names = [x for x in node.names
-                          if not (target.lower() == 'bigworld' and
-                                  is_forbidden_bigworld_target(x.name))]
+        imported_names = []
+        for imported in node.names:
+            if target.lower() == 'bigworld' and is_forbidden_bigworld_target(imported.name):
+                self.forbidden_aliases.add((imported.asname or imported.name).lower())
+            else:
+                imported_names.append(imported)
         if not imported_names:
             return
         self.relationships.append({
@@ -226,7 +251,7 @@ class Visitor(ast.NodeVisitor):
 
     def visit_Call(self, node):
         target = _name(node.func)
-        if is_forbidden_bigworld_target(target):
+        if self._forbidden_target(target):
             return
         if target:
             self.calls.append({
@@ -240,7 +265,7 @@ class Visitor(ast.NodeVisitor):
 
     def visit_Attribute(self, node):
         target = _name(node)
-        if is_forbidden_bigworld_target(target):
+        if self._forbidden_target(target):
             return
         if target:
             self.attribute_accesses.append({
@@ -252,7 +277,8 @@ class Visitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_Name(self, node):
-        if is_forbidden_bigworld_target(node.id):
+        if (is_forbidden_bigworld_target(node.id) or
+                node.id.lower() in self.forbidden_aliases):
             return
         if isinstance(getattr(node, 'ctx', None), ast.Load):
             self.references.append({
@@ -615,20 +641,49 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
     except Exception: state = {'schema_version': 1, 'files': {}}
     previous = state.get('files', {})
     candidates = []
+    package_errors = []
     for current, dirs, names in os.walk(res_root):
+        relative_dir = os.path.relpath(current, res_root).replace(chr(92), '/')
         dirs[:] = [name for name in dirs
-                   if not os.path.islink(os.path.join(current, name))]
+                   if not os.path.islink(os.path.join(current, name))
+                   and not (relative_dir == '.' and
+                            name.lower() in ('mods', 'res_mods'))]
         for filename in names:
             path = os.path.join(current, filename)
             if os.path.islink(path):
                 continue
             relative = os.path.relpath(path, res_root).replace(chr(92), '/')
+            if is_excluded_vfs_path(relative):
+                continue
             if _candidate(relative):
                 candidates.append(('loose', relative, path, ''))
+            elif filename.lower().endswith('.pkg'):
+                package_relative = relative
+                try:
+                    archive = zipfile.ZipFile(path, 'r')
+                    try:
+                        seen_members = set()
+                        for info in archive.infolist():
+                            if info.filename.endswith('/'):
+                                continue
+                            member = _text(info.filename).replace(chr(92), '/').strip('/')
+                            parts = member.split('/')
+                            if (not member or any(part in ('', '.', '..') for part in parts)
+                                    or is_excluded_vfs_path(member)
+                                    or member.lower() in seen_members
+                                    or not _candidate(member)):
+                                continue
+                            seen_members.add(member.lower())
+                            candidates.append(('package', member, path, package_relative))
+                    finally:
+                        archive.close()
+                except Exception as exc:
+                    package_errors.append({'package': package_relative,
+                                           'error': _text(exc)[:500]})
     candidates.sort(key=lambda x: (x[0], x[3].lower(), x[1].lower()))
     current_state = dict((key, value) for key, value in previous.items()
-                         if _text(value.get('source_path', key.split('|')[-1])).lower().endswith('.py')
-                         and value.get('source_type', 'loose') == 'loose')
+                         if _text(value.get('source_path', key.split('|')[-1])).lower().endswith(('.py', '.pyc'))
+                         and value.get('source_type', 'loose') in ('loose', 'package'))
     analyzed = skipped = errors = decompiled_count = 0
     needs_decompiler = unsupported_bytecode = 0
     total = len(candidates)
@@ -783,6 +838,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         'files': current_state,
         'updated_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'complete': not (stop_event is not None and stop_event.is_set()),
+        'package_errors': package_errors,
         'counts': {'candidates': total, 'analyzed_this_run': analyzed,
                    'unchanged_or_skipped': skipped,
                    'decompiled_this_run': decompiled_count,
@@ -795,9 +851,10 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         'schema_version': 3, 'res_root': res_root,
         'updated_utc': state['updated_utc'], 'complete': state['complete'],
         'counts': state['counts'], 'records_directory': 'files',
-        'note': ('Only loose .py source files beneath project-local res/ are '
-                 'analyzed. .pyc files, archives and all other resource types '
-                 'are intentionally excluded from this research stage.')}
+        'note': ('Loose .py and .pyc files beneath project-local res/ are analyzed; '
+                 'Python source and Python 2.7 bytecode members inside .pkg ZIP '
+                 'archives are also indexed. .wotmod, mods/, res_mods/ and all '
+                 'non-Python resources are excluded from static AST research.')}
     _atomic(os.path.join(root, 'manifest.json'), json.dumps(
         _json_safe(manifest), ensure_ascii=True, sort_keys=True, indent=2).encode('utf-8'))
     return manifest
