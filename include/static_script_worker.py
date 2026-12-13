@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from __future__ import print_function
-"""Incremental, read-only Python source and bytecode research for WoT.
+"""Incremental, read-only Python source research for WoT.
 Python 2.7 compatible. Client code and bytecode are parsed/decompiled only;
 they are never imported, evaluated or executed by this worker.
 """
@@ -14,7 +14,6 @@ import subprocess
 import shutil
 import sys
 import time
-import zipfile
 
 MAX_SOURCE_BYTES = 99 * 1024 * 1024
 MAX_KB_FILE_BYTES = 99 * 1024 * 1024
