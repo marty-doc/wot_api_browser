@@ -146,23 +146,23 @@ class JsonlShardWriter(object):
         self.names = list(names or [])
         self.building_names = list(building_names or [])
         self.stream = None
+        self.current_size = 0
         if not self.names:
             raise ValueError('At least one JSONL shard name is required')
         self._open_last('ab' if resume else 'wb')
 
     def _open_last(self, mode):
         path = os.path.join(self.output_dir, self.building_names[-1])
+        self.current_size = (os.path.getsize(path)
+                             if mode == 'ab' and os.path.isfile(path) else 0)
         self.stream = open(path, mode)
 
     def write(self, record):
         payload = json.dumps(
             record, ensure_ascii=True, sort_keys=True,
             separators=(',', ':')).encode('utf-8') + b'\n'
-        current_path = os.path.join(
-            self.output_dir, self.building_names[-1])
-        current_size = os.path.getsize(current_path) if os.path.isfile(
-            current_path) else 0
-        if current_size and current_size + len(payload) > MAX_JSONL_SHARD_BYTES:
+        if (self.current_size and
+                self.current_size + len(payload) > MAX_JSONL_SHARD_BYTES):
             self.stream.close()
             number = len(self.names) + 1
             base = os.path.splitext(self.names[0])[0]
@@ -173,6 +173,7 @@ class JsonlShardWriter(object):
             self.building_names.append(building)
             self._open_last('wb')
         self.stream.write(payload)
+        self.current_size += len(payload)
 
     def close(self):
         if self.stream is not None:
