@@ -2429,7 +2429,8 @@ class WoTApiBrowser(object):
                         stop_event=self.stop_event,
                         progress_callback=resource_progress,
                         max_items=None,
-                        runtime_resources=runtime_resources)
+                        runtime_resources=runtime_resources,
+                        full_scan=force_full)
                     wotdata_store.register_external_source(
                         'resource_pipeline', 'Decoded and inspected resources',
                         '_system/checkpoints/resource_scan.json',
