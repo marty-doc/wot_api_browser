@@ -47,7 +47,7 @@ def run_tests():
                 'A nested stock scripts/client/gui/mods path must remain in scope')
 
         decompile_root = os.path.join(temp, 'decompiled_res')
-        decompiled_bytes = b'# Decompiled from Python 2.7 bytecode\\nvalue = 42\\n'
+        decompiled_bytes = b'# Decompiled from Python 2.7 bytecode\nvalue = 42\\n'
         retained = static_worker._retain_decompiled_source(
             decompile_root, 'scripts/client/sample.pyc', decompiled_bytes)
         _assert(retained.get('status') == 'saved',
