@@ -132,17 +132,12 @@ def run_tests():
                                      'def package_marker():\n    return True\n')
             package_archive.writestr('mods/custom/ignored.py',
                                      'def must_not_be_scanned():\n    return True\n')
+            package_archive.writestr('res_mods/custom/ignored_res_mod.py',
+                                     'def must_not_be_scanned_either():\n    return True\n')
         finally:
             package_archive.close()
 
-        ignored_mod_dir = os.path.join(client, 'res', 'mods')
-        ignored_res_mods_dir = os.path.join(client, 'res', 'res_mods')
-        os.makedirs(ignored_mod_dir)
-        os.makedirs(ignored_res_mods_dir)
-        with open(os.path.join(ignored_mod_dir, 'ignored.py'), 'wb') as stream:
-            stream.write(b'def ignored_mod():\n    pass\n')
-        with open(os.path.join(ignored_res_mods_dir, 'ignored.py'), 'wb') as stream:
-            stream.write(b'def ignored_res_mod():\n    pass\n')
+
 
         fake_pyc = os.path.join(script_dir, 'unknown.pyc')
         with open(fake_pyc, 'wb') as stream:
