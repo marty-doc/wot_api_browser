@@ -80,7 +80,7 @@ def main():
         archive = zipfile.ZipFile(package_path, 'w', zipfile.ZIP_STORED)
         try:
             archive.writestr('gui/sample.gui', b'<gui><window/></gui>')
-            archive.writestr('loose/sample.xml', b'<package-version/>')
+            archive.writestr('loose/sample.xml', b'<root><child value="2"/></root>')
         finally:
             archive.close()
 
