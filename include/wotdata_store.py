@@ -832,7 +832,7 @@ class WotDataStore(object):
             saved_path = self._save(name, data, update_index)
             if self.taxonomy is not None:
                 try:
-                    artifact = os.path.relpath(jp, self.root).replace('\\\\', '/')
+                    artifact = os.path.relpath(jp, self.root).replace('\\', '/')
                     self.taxonomy.register_module(name, item, artifact)
                 except Exception:
                     pass
@@ -879,7 +879,15 @@ class WotDataStore(object):
             data['status'] = 'needs_review'
             data['last_researched_utc'] = stamp
             data['summary'] = 'Structured diagnostics from the research browser.'
-            return self._save(name, data)
+            saved_path = self._save(name, data)
+            if self.taxonomy is not None:
+                try:
+                    artifact = os.path.relpath(jp, self.root).replace('\\\\', '/')
+                    self.taxonomy.register_unknown(
+                        category, target, artifact, detail[-1200:])
+                except Exception:
+                    pass
+            return saved_path
 
 
     def save_resource_artifact(self, topic, record, update_index=True):
@@ -918,7 +926,7 @@ class WotDataStore(object):
             saved_path = self._save(topic, data, update_index)
             if self.taxonomy is not None:
                 try:
-                    artifact = os.path.relpath(self._paths(topic)[1], self.root).replace('\\\\', '/')
+                    artifact = os.path.relpath(self._paths(topic)[1], self.root).replace('\\', '/')
                     self.taxonomy.register_resource(
                         resource_path, row.get('extension') or os.path.splitext(resource_path)[1],
                         artifact, row.get('status') or 'inspected',
@@ -1048,7 +1056,7 @@ class WotDataStore(object):
             saved_path = self._save(name, data, update_index)
             if self.taxonomy is not None:
                 try:
-                    artifact = os.path.relpath(jp, self.root).replace('\\\\', '/')
+                    artifact = os.path.relpath(jp, self.root).replace('\\', '/')
                     self.taxonomy.register_vfs_batch(
                         directory, len(incoming), len(sections or []), artifact,
                         'partial' if (error or unresolved) else 'inspected', error)
