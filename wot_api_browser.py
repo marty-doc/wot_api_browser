@@ -2015,41 +2015,9 @@ class WoTApiBrowser(object):
         try:
             def progress(completed, total, current, error):
                 self.ui_queue.put(('client_map_progress', completed, total, current, error))
-            manifest_path = os.path.join(
-                CLIENT_MAP_DIR, 'client_map_manifest.json')
-            result = None
-            if (os.path.isfile(manifest_path) and not os.path.isfile(
-                    os.path.join(CLIENT_MAP_DIR, 'client_map_incomplete.json'))):
-                try:
-                    with open(manifest_path, 'rb') as manifest_stream:
-                        saved_manifest = json.loads(
-                            manifest_stream.read().decode('utf-8'))
-                    saved_root = saved_manifest.get('client_root', '')
-                    same_root = (
-                        os.path.normcase(os.path.realpath(saved_root)) ==
-                        os.path.normcase(os.path.realpath(res_root)))
-                    local_name = saved_manifest.get('local_map', '')
-                    virtual_name = saved_manifest.get('virtual_map', '')
-                    local_names = saved_manifest.get('local_maps', [local_name])
-                    virtual_names = saved_manifest.get('virtual_maps', [virtual_name])
-                    safe_names = (
-                        local_names and virtual_names and
-                        all(name and os.path.basename(name) == name
-                            for name in local_names + virtual_names))
-                    maps_exist = (
-                        safe_names and
-                        all(os.path.isfile(os.path.join(CLIENT_MAP_DIR, name))
-                            for name in local_names + virtual_names))
-                    if (int(saved_manifest.get('schema_version', 0) or 0) >= 2 and
-                            saved_manifest.get('complete') and same_root and maps_exist):
-                        result = saved_manifest
-                        self.ui_queue.put((
-                            'client_map_progress', 1, 1,
-                            u'Reusing completed resource index; rebuilding catalog and tree.', ''))
-                except Exception:
-                    result = None
-            if result is None:
-                result = scan_client(res_root, CLIENT_MAP_DIR, progress)
+            # Scan res is an explicit refresh: always rebuild the source index
+            # so client updates and newly added/removed PKG members are visible.
+            result = scan_client(res_root, CLIENT_MAP_DIR, progress)
             local_paths = [os.path.join(CLIENT_MAP_DIR, name)
                            for name in result.get('local_maps', [result['local_map']])]
             virtual_paths = [os.path.join(CLIENT_MAP_DIR, name)
