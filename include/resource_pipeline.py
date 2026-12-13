@@ -19,9 +19,8 @@ import time
 import traceback
 import xml.etree.ElementTree as ET
 
-from client_map_worker import (
-    copy_local_resource, copy_package_resource, remove_temp_copy
-)
+from client_map_worker import remove_temp_copy
+from resource_copy_worker import copy_resource_candidate
 
 from model_catalog_worker import build_model_catalog
 from research_exclusions import is_excluded_vfs_path
@@ -65,7 +64,7 @@ MAX_RESOURCE_BYTES = _configured_limit(
 MAX_TEXT_BYTES = _configured_limit(
     'max_text_resource_bytes', 16 * 1024 * 1024)
 MAX_ITEMS_PER_RUN = None
-RESOURCE_PIPELINE_VERSION = 7
+RESOURCE_PIPELINE_VERSION = 8
 FLUSH_EVERY = 20
 
 
@@ -234,12 +233,22 @@ def _load_candidates(map_paths):
         return 9
 
     # Read high-level contracts and structured text before large binary assets.
+    # Keep one effective VFS resource per logical path; loose files win ties,
+    # matching the project-res copy policy and avoiding duplicate decoding.
     candidates.sort(key=lambda row: (
         research_priority(row),
+        0 if _text(row.get('source_type')).lower() != 'package' else 1,
         _text(row.get('virtual_path')).lower(),
-        _text(row.get('source_type')).lower(),
         _text(row.get('package_path')).lower()))
-    return candidates
+    unique = []
+    seen_paths = set()
+    for row in candidates:
+        logical_path = _text(row.get('virtual_path')).replace(chr(92), '/').lower()
+        if logical_path in seen_paths:
+            continue
+        seen_paths.add(logical_path)
+        unique.append(row)
+    return unique
 
 def _worker_decode(worker_path, source_path, output_path, python_exe,
                    temp_root=None, client_root=None):
@@ -330,17 +339,24 @@ def _save_text_artifact(output_path, value):
 def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                           include_dir, store, python_exe, stop_event=None,
                           progress_callback=None, max_items=MAX_ITEMS_PER_RUN,
-                          runtime_resources=None):
-    """Process selected local resources; unfinished work remains checkpointed."""
+                          runtime_resources=None, project_res_root=None):
+    """Copy selected resources into project res, then inspect only those copies."""
     client_root = os.path.realpath(os.path.abspath(client_root))
     temp_root = os.path.realpath(os.path.abspath(temp_root))
     wotdata_root = os.path.realpath(os.path.abspath(wotdata_root))
     client_maps_dir = os.path.realpath(os.path.abspath(client_maps_dir))
+    if project_res_root is None:
+        project_res_root = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'res')
+    project_res_root = os.path.realpath(os.path.abspath(project_res_root))
     if not os.path.isdir(client_root):
         raise IOError('Selected game client folder does not exist: %s' % client_root)
     _assert_outside_client(client_root, temp_root, 'TEMP workspace')
     _assert_outside_client(client_root, wotdata_root, 'Knowledge output')
     _assert_outside_client(client_root, client_maps_dir, 'Client resource maps')
+    _assert_outside_client(client_root, project_res_root, 'Project-local res copy')
+    if not os.path.isdir(project_res_root):
+        os.makedirs(project_res_root)
     try:
         from research_guidance import load_research_guidance
         research_guidance = load_research_guidance(wotdata_root)
