@@ -65,7 +65,7 @@ MAX_RESOURCE_BYTES = _configured_limit(
 MAX_TEXT_BYTES = _configured_limit(
     'max_text_resource_bytes', 16 * 1024 * 1024)
 MAX_ITEMS_PER_RUN = None
-RESOURCE_PIPELINE_VERSION = 5
+RESOURCE_PIPELINE_VERSION = 6
 FLUSH_EVERY = 20
 
 
