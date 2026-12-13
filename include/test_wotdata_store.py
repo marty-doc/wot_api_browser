@@ -270,6 +270,23 @@ def run():
         assert any(row.get('path') == 'scripts/client/gui/mods/stock_mod.py'
                    for row in resmgr.get('resources', []))
 
+        # Generic resource decoding must not retain Python code artifacts;
+        # Python source and bytecode belong exclusively to filtered AST analysis.
+        store.save_resource_artifact('Resources.py.test', {
+            'path': 'scripts/client/example.py', 'extension': '.py',
+            'status': 'inspected'
+        })
+        store.save_resource_artifact('Resources.pyc.test', {
+            'path': 'scripts/client/example.pyc', 'extension': '.pyc',
+            'status': 'inspected'
+        })
+        store.purge_resource_extensions(['.py', '.pyc'])
+        assert not os.path.exists(store._paths('Resources.py.test')[1])
+        assert not os.path.exists(store._paths('Resources.pyc.test')[1])
+        index_after_purge = _read(store.index_json)
+        assert not any(_u(row.get('id')).startswith(('Resources.py.', 'Resources.pyc.'))
+                       for row in index_after_purge.get('modules', []))
+
         print('PASS: JSON/Markdown/JSONL store, merge, evidence, diagnostics and 99 MiB policy')
     finally:
         shutil.rmtree(root, ignore_errors=True)
