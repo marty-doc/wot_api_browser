@@ -1008,7 +1008,8 @@ class LiveScanner(threading.Thread):
         if self.client_disconnected:
             return {'attempted': 0, 'parsed': 0, 'errors': 0,
                     'skipped': 'REPL disconnected'}
-        from signature_probe_worker import parse_typeerror_signature
+        from signature_probe_worker import (PARSER_VERSION,
+                                            parse_typeerror_signature)
         targets = [
             ('ResMgr', 'isFile'),
             ('ResMgr', 'isDir'),
@@ -1119,6 +1120,7 @@ print(json.dumps(_rows))
                     'callable_type': _text(row.get('callable_type')),
                     'doc': _text(row.get('doc'))[:4000],
                     'probe_policy': 'EXPLICIT_READ_ONLY_NATIVE_ALLOWLIST_ZERO_ARGUMENT',
+                    'parser_version': PARSER_VERSION,
                     'verification_status': 'INSPECTED',
                     'note': 'No signature inferred from this outcome.'}
                 if status not in ('MODULE_NOT_LOADED', 'NOT_EXPORTED',
