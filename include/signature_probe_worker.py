@@ -71,8 +71,18 @@ def parse_typeerror_signature(target, error_type, message, traceback_text=''):
         'argument_count': None,
         'required_argument_count': None,
         'argument_type_hint': None,
-        'evidence_confidence': 'LOW'
+        'evidence_confidence': 'LOW',
+        'traceback_frames': []
     }
+    for frame_match in re.finditer(
+            r'File ["\']([^"\']+)["\'], line (\d+), in ([^\r\n]+)',
+            _text(traceback_text, 12000)):
+        result['traceback_frames'].append({
+            'file': frame_match.group(1)[:1000],
+            'line': int(frame_match.group(2)),
+            'function': frame_match.group(3)[:300]})
+        if len(result['traceback_frames']) >= 50:
+            break
     if error_type.lower() != 'typeerror':
         result['classification'] = 'NOT_TYPEERROR'
         return result
@@ -100,14 +110,16 @@ def parse_typeerror_signature(target, error_type, message, traceback_text=''):
         return result
 
     patterns = [
-        (r'(?:expected|takes exactly)\s+(\d+)\s+arguments?', 'EXACT_ARGUMENT_COUNT'),
+        (r'(?:expected\s+(\d+)\s+arguments?\s*,?\s*got|takes exactly\s+(\d+)\s+arguments?)', 'EXACT_ARGUMENT_COUNT'),
         (r'takes at least\s+(\d+)\s+arguments?', 'MINIMUM_ARGUMENT_COUNT'),
-        (r'takes at most\s+(\d+)\s+arguments?', 'MAXIMUM_ARGUMENT_COUNT')
+        (r'takes at most\s+(\d+)\s+arguments?', 'MAXIMUM_ARGUMENT_COUNT'),
+        (r'takes no arguments', 'ZERO_ARGUMENTS_ONLY')
     ]
     for pattern, classification in patterns:
         match = re.search(pattern, lower)
         if match:
-            count = int(match.group(1))
+            count_text = next((group for group in match.groups() if group), '0')
+            count = int(count_text)
             result['classification'] = classification
             result['required_argument_count'] = count
             result['evidence_confidence'] = 'MEDIUM'
@@ -122,6 +134,16 @@ def parse_typeerror_signature(target, error_type, message, traceback_text=''):
             'position': int(type_match.group(1)) if type_match.group(1) else None,
             'expected_type': type_match.group(2).strip()[:200]
         }
+        result['evidence_confidence'] = 'MEDIUM'
+
+    missing = re.search(
+        r'missing (\d+) required positional arguments?: (.+)',
+        message, re.I)
+    if missing:
+        names = re.findall(r"['\"]([^'\"]+)['\"]", missing.group(2))
+        result['classification'] = 'MISSING_REQUIRED_ARGUMENTS'
+        result['required_argument_count'] = int(missing.group(1))
+        result['argument_names'] = names[:100]
         result['evidence_confidence'] = 'MEDIUM'
 
     if result['classification'] == 'UNCLASSIFIED_TYPEERROR':
