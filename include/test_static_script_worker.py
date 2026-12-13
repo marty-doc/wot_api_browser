@@ -170,6 +170,11 @@ def run_tests():
             stream.write(b'NOPE' + b'\x00' * 24)
 
         res_root = os.path.join(client, 'res')
+        for excluded_root in ('mods', 'res_mods'):
+            excluded_dir = os.path.join(res_root, excluded_root)
+            os.makedirs(excluded_dir)
+            with open(os.path.join(excluded_dir, 'ignored.py'), 'wb') as stream:
+                stream.write(b'def custom_mod_must_not_be_scanned():\\n    return True\\n')
 
         # Research output and TEMP must never be placed inside the scanned res tree.
         unsafe_rejected = False
@@ -192,6 +197,9 @@ def run_tests():
         other_key = 'loose||misc/deep/outside_scripts.py'
         _assert(state['files'].get(other_key, {}).get('status') == 'SOURCE_PARSED',
                 'Python files outside scripts/mods folders must be analyzed')
+        _assert(not any(key.startswith(('loose||mods/', 'loose||res_mods/'))
+                        for key in state['files']),
+                'Client-root mods and res_mods must be excluded from static scanning')
         _assert(state['files'][source_key].get('analysis_version') == static_worker.ANALYSIS_VERSION,
                 'Current AST analysis version should be checkpointed')
         source_record = _read_record(output, state['files'][source_key]['record_id'])
