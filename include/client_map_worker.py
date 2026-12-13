@@ -413,6 +413,8 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                                 member = _safe_relative(info.filename)
                             except ValueError:
                                 continue
+                            if is_excluded_vfs_path(member):
+                                continue
                             virtual_key = 'package|' + relative_package + '|' + member
                             if virtual_key in virtual_seen:
                                 continue
