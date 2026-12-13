@@ -609,10 +609,10 @@ def _count_tree_files(node):
 
 def _file_extension(path):
     name = _text(path).replace(chr(92), '/').rsplit('/', 1)[-1]
-    # Keep all dot-prefixed files together as one selectable category,
-    # including names such as .gitignore and .config.json.
-    if name.startswith('.') and len(name) > 1:
-        return 'Hidden files'
+    # A lone dotfile has its own extension-like category; dotfiles with a
+    # second suffix (for example .config.json) use the actual final suffix.
+    if name.startswith('.') and len(name) > 1 and name.count('.') == 1:
+        return name.lower()
     extension = os.path.splitext(name)[1].lower()
     return extension if extension else '[no extension]'
 
