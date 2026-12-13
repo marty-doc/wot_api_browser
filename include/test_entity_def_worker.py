@@ -20,6 +20,8 @@ def run():
     </root>'''
     parsed = analyze_entity_definition(definition, 'scripts/entity_defs/Vehicle.def')
     assert parsed['parse_status'] == 'parsed', parsed
+    assert parsed['parser_version'] == 2, parsed
+    assert len(parsed['structure_index']) >= 10, parsed
     assert parsed['entity_name'] == 'Vehicle', parsed
     assert parsed['counts']['properties'] == 2, parsed
     assert parsed['counts']['interfaces'] == 2, parsed
@@ -38,6 +40,7 @@ def run():
     </ClientServerEntities>'''
     index = analyze_entities_registry(registry, 'scripts/entities.xml')
     assert index['parse_status'] == 'parsed', index
+    assert index['parser_version'] == 2, index
     assert index['root_tag'] == 'ClientServerEntities', index
     assert index['counts']['entries'] >= 5, index
     assert index['tag_counts'].get('Vehicle') == 1, index
