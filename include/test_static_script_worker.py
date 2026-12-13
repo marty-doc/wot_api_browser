@@ -110,7 +110,7 @@ def run_tests():
         with open(other_source, 'wb') as stream:
             stream.write(b'def outside_marker():\n    return True\n')
 
-        package_path = os.path.join(client, 'mods', 'sample.wotmod')
+        package_path = os.path.join(client, 'res', 'packages', 'sample.wotmod')
         package_dir = os.path.dirname(package_path)
         if not os.path.isdir(package_dir):
             os.makedirs(package_dir)
