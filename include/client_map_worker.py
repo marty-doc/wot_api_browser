@@ -377,6 +377,11 @@ def scan_client(client_root, output_dir, progress_callback=None, stop_event=None
                     local_writer.write(record)
                     local_seen.add(relative)
                     local_count = len(local_seen)
+                    # Keep extensionless dotfiles in the local catalog, but do
+                    # not treat editor/tool control files as VFS resources.
+                    if (os.path.basename(relative).startswith('.') and
+                            not os.path.splitext(relative)[1]):
+                        continue
                     if os.path.normcase(os.path.realpath(source_path)) not in package_set:
                         virtual_key = 'loose|' + relative
                         if virtual_key not in virtual_seen:
