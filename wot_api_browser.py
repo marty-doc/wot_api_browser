@@ -2790,7 +2790,7 @@ class WoTApiBrowser(object):
                         not map_manifest.get('complete') or
                         os.path.normcase(os.path.realpath(
                             map_manifest.get('client_root', ''))) !=
-                        os.path.normcase(os.path.realpath(res_root)):
+                        os.path.normcase(os.path.realpath(res_root))):
                     self.ui_queue.put(('log',
                         u'Resource research skipped: the res map is incomplete or belongs to another installation. Run Scan res again.'))
                     return None
