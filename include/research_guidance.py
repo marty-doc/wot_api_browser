@@ -35,9 +35,9 @@ GUIDANCE = {
         'If a module disappears between inventory and inspection, record a bounded diagnostic and do not classify its API as absent.'
     ],
     'static_source_method': [
-        'Recursively inspect every .py and .pyc file beneath the project res root, including files outside scripts/ and mods/ named folders.',
-        'Parse source without importing or executing client modules; decompile Python 2.7 bytecode only from isolated TEMP copies.',
-        'Record source-relative path, package provenance, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow, and parse/decompilation errors.',
+        'Recursively inspect loose .py source files only beneath project-local wot_api_browser/res, including files outside scripts/ and mods/ named folders.',
+        'Parse source without importing or executing client modules. Exclude .pyc, archives and every non-.py resource from this static stage.',
+        'Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors.',
         'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Only loose .py files in project-local res/ are in scope; do not scan .pyc, archives or other resource types in this stage.',
         'Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.',
         'Full Scan re-analyzes all project-local .py candidates; Scan uses source hashes and checkpoints to resume unfinished work.'
