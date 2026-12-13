@@ -153,7 +153,8 @@ def classify_module(name,path=''):
  if n=='resmgr': return ('01_cpp_core','02_resmgr_vfs')
  if n=='math': return ('01_cpp_core','03_math_types')
  if n in ('gui','_scaleform','_gfw','cohtml','pygui'): return ('01_cpp_core','04_gui_render')
- if n in ('wwise','soundgroups','keys','physics','playerevents'): return ('01_cpp_core','06_audio_input')
+ if n == 'physics': return ('01_cpp_core','05_physics_world')
+ if n in ('wwise','soundgroups','keys','playerevents'): return ('01_cpp_core','06_audio_input')
  if n in ('bw','_bw','_wg','wg'): return ('01_cpp_core','07_native_extensions')
  if n.startswith(('_bw','_wg')): return ('01_cpp_core','07_native_extensions')
  if n.startswith(('scripts.entity_defs','entity_defs')) or p.endswith('.def'): return ('04_network_contracts','01_entity_definitions')
@@ -286,6 +287,22 @@ class KnowledgeTaxonomy(object):
    'symbol_count':len(item.get('objects',[]) or []),
    'relationship_count':len(item.get('relationships',[]) or []),
    'truncated':bool(item.get('truncated'))})
+
+ def register_static_manifest(self,manifest,artifact='StaticScripts/manifest.json'):
+  counts=manifest.get('counts',{}) if isinstance(manifest,dict) else {}
+  return self.register('02_python_scripts','02_packages_modules',{
+   'id':'static-python-manifest',
+   'kind':'static_python_source_manifest',
+   'source_root':'res/scripts',
+   'scan_root':'res',
+   'artifact':_u(artifact),
+   'status':'complete' if manifest.get('complete') else 'partial',
+   'candidate_count':int(counts.get('candidates',0)),
+   'analyzed_this_run':int(counts.get('analyzed_this_run',0)),
+   'unchanged_or_skipped':int(counts.get('unchanged_or_skipped',0)),
+   'deduplicated_sources':int(counts.get('deduplicated_sources',0)),
+   'errors':int(counts.get('errors',0)),
+   'note':'Canonical per-file AST/bytecode records are stored under StaticScripts/files; scan_state.json maps source paths to record IDs. The source tree is not copied into topic shards.'})
 
  def register_resource(self,path,extension,artifact,status='inspected',summary=''):
   did,tid=classify_resource(path,extension)
