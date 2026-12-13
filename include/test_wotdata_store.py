@@ -113,6 +113,26 @@ def run():
         store.flush_index()
         assert not os.path.exists(os.path.join(root, '_system', 'index_dirty.json'))
 
+        # VFS script paths are discovery candidates, not proof of importability.
+        store.save_resource_batch(u'scripts/client', [
+            {'name': u'HiddenModule.pyc',
+             'path': u'scripts/client/HiddenModule.pyc',
+             'kind': 'file', 'extension': u'.pyc'},
+            {'name': u'native_extension.pyd',
+             'path': u'scripts/client/native_extension.pyd',
+             'kind': 'file', 'extension': u'.pyd'}
+        ], [], update_index=False)
+        resmgr = _read(resmgr_path)
+        candidates = [row for row in resmgr['resources']
+                      if row.get('module_candidate')]
+        assert any(row.get('path') == u'scripts/client/HiddenModule.pyc' and
+                   row.get('module_candidate_status') == 'DISCOVERED_PATH_ONLY' and
+                   row.get('module_candidate_type') == 'python_bytecode'
+                   for row in candidates)
+        assert any(row.get('path') == u'scripts/client/native_extension.pyd' and
+                   row.get('module_candidate_type') == 'native_or_extension_binary'
+                   for row in candidates)
+
         store.save_resource_artifact('Resources.model', {
             'id': 'resource-test-001', 'path': 'res/models/example.model',
             'kind': 'decoded_resource', 'extension': '.model',
