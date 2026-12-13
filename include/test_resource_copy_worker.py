@@ -8,7 +8,7 @@ import tempfile
 import unittest
 import zipfile
 
-from resource_copy_worker import copy_resource_type
+from resource_copy_worker import copy_resource_candidate, copy_resource_type
 
 
 class ResourceCopyWorkerTests(unittest.TestCase):
@@ -102,6 +102,31 @@ class ResourceCopyWorkerTests(unittest.TestCase):
             self.assertEqual(stream.read(), b'loose-def')
         finally:
             stream.close()
+
+    def test_copy_one_mapped_resource_and_skip_identical_copy(self):
+        loose_row = {
+            'source_type': 'local',
+            'virtual_path': 'scripts/Loose.def',
+            'source_path': 'scripts/Loose.def'
+        }
+        first = copy_resource_candidate(
+            self.res_root, loose_row, self.destination, max_bytes=1024)
+        self.assertEqual(first['status'], 'copied')
+        second = copy_resource_candidate(
+            self.res_root, loose_row, self.destination, max_bytes=1024)
+        self.assertEqual(second['status'], 'skipped_existing')
+        package_row = {
+            'source_type': 'package',
+            'virtual_path': 'scripts/Packaged.def',
+            'package_path': 'packages/scripts.pkg',
+            'member_path': 'scripts/Packaged.def'
+        }
+        packaged = copy_resource_candidate(
+            self.res_root, package_row, self.destination, max_bytes=1024)
+        self.assertEqual(packaged['status'], 'copied')
+        limited = copy_resource_candidate(
+            self.res_root, loose_row, self.destination, max_bytes=2)
+        self.assertEqual(limited['status'], 'skipped_size_limit')
 
     def test_package_member_uses_internal_path_without_package_folder(self):
         result = copy_resource_type(
