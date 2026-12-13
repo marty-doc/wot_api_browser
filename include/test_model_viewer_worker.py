@@ -2,6 +2,7 @@
 from __future__ import print_function
 
 import os
+import tempfile
 import unittest
 
 import model_viewer_worker
@@ -45,6 +46,30 @@ class ModelViewerWorkerTests(unittest.TestCase):
         root = os.path.abspath(os.path.join(os.getcwd(), 'model-viewer-temp'))
         self.assertRaises(ValueError,
             model_viewer_worker._analysis_workspace, root, root)
+
+    def test_model_source_is_copied_through_project_res_before_temp(self):
+        root = tempfile.mkdtemp()
+        source_root = os.path.join(root, 'client', 'res')
+        project_root = os.path.join(root, 'browser', 'res')
+        temp_root = os.path.join(root, 'browser', 'TEMP')
+        os.makedirs(os.path.join(source_root, 'vehicles'))
+        source_path = os.path.join(source_root, 'vehicles', 'sample.model')
+        stream = open(source_path, 'wb')
+        stream.write(b'model-payload')
+        stream.close()
+        resource = {
+            'path': 'vehicles/sample.model',
+            'source_type': 'loose',
+            'package_path': '',
+            'member_path': ''
+        }
+        temp_path = model_viewer_worker._source_temp(
+            resource, source_root, temp_root, project_root)
+        project_copy = os.path.join(project_root, 'vehicles', 'sample.model')
+        self.assertTrue(os.path.isfile(project_copy))
+        self.assertTrue(os.path.isfile(temp_path))
+        self.assertEqual(open(project_copy, 'rb').read(), b'model-payload')
+        self.assertEqual(open(temp_path, 'rb').read(), b'model-payload')
 
     def test_inside_rejects_parent_path(self):
         root = os.path.abspath(os.path.join(os.getcwd(), 'model-viewer-test-root'))
