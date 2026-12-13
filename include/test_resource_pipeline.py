@@ -45,6 +45,8 @@ def main():
         os.makedirs(packages)
         with open(os.path.join(loose, 'sample.xml'), 'wb') as stream:
             stream.write(b'<root><child value="1"/></root>')
+        with open(os.path.join(loose, 'Vehicle.def'), 'wb') as stream:
+            stream.write(b'<root><Properties/></root>')
         packed = encode_xml_bytes(b'<root><node>value</node></root>')
         with open(os.path.join(loose, 'sample.model'), 'wb') as stream:
             stream.write(packed)
@@ -111,7 +113,7 @@ def main():
             client, maps, temp_root, wotdata, include_dir, store,
             sys.executable)
         assert result['status'] in ('complete', 'complete_with_warnings'), result
-        assert result['processed'] == 5, result
+        assert result['processed'] == 6, result
         assert result['pending'] == 0, result
         catalog_path = os.path.join(wotdata, 'Models', 'catalog.json')
         assert os.path.isfile(catalog_path), catalog_path
@@ -119,7 +121,8 @@ def main():
             catalog = json.loads(catalog_stream.read().decode('utf-8'))
         assert catalog['model_count'] == 1, catalog
         assert '.visual_processed' in [item['extension'] for item in catalog['models'][0]['resources']]
-        assert len(store.records) == 5, store.records
+        assert len(store.records) == 6, store.records
+        assert store.records[0][1]['extension'] == '.def', store.records[0]
         assert not any(record['extension'] in ('.py', '.pyc')
                        for topic, record in store.records)
         for topic, record in store.records:
