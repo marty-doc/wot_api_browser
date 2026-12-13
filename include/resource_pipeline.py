@@ -346,7 +346,8 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
         list(SUPPORTED_BINARY.keys()) + list(SUPPORTED_TEXT)))
     map_signature = _hash('%s|%s|%s|%s' % (
         manifest.get('created_utc'), manifest.get('virtual_candidate_count'),
-        shard_signature, supported_signature + '|v%s' % RESOURCE_PIPELINE_VERSION))
+        shard_signature, supported_signature + '|v%s|limits:%s:%s' % (
+            RESOURCE_PIPELINE_VERSION, MAX_RESOURCE_BYTES, MAX_TEXT_BYTES)))
     state = _read_json(checkpoint_path, {})
     if (full_scan or state.get('map_signature') != map_signature or
             state.get('pipeline_version') != RESOURCE_PIPELINE_VERSION or
