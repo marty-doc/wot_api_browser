@@ -2693,10 +2693,13 @@ class WoTApiBrowser(object):
             runtime_phase_status = ('partial' if self.stop_event.is_set() else
                 'complete_with_errors' if repl_worker.errors else 'complete')
             try:
+                runtime_environment = getattr(repl_worker, 'runtime_environment', {}) or {}
                 phase_details = {'loaded_modules': repl_worker.modules_seen,
                     'deep_inspected_modules': repl_worker.modules_deep_scanned,
                     'vfs_paths': len(repl_worker.vfs_files),
-                    'runtime_environment_saved': bool(getattr(repl_worker, 'runtime_environment', {})),
+                    'runtime_environment_saved': bool(runtime_environment),
+                    'python_version': _text(runtime_environment.get('python_version')).splitlines()[0][:100],
+                    'platform': _text(runtime_environment.get('platform')),
                     'errors': repl_worker.errors}
                 if update_research_phase is not None:
                     update_research_phase(WOTDATA_DIR, 'runtime_baseline', runtime_phase_status, phase_details)
