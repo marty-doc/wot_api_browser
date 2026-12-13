@@ -1,0 +1,29 @@
+name: Python 2.7 compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python27-tests:
+    runs-on: ubuntu-latest
+    container:
+      image: python:2.7.18-buster
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile all project Python sources
+        run: python -m compileall -q wot_api_browser.py include
+      - name: Run worker and storage tests
+        working-directory: include
+        run: |
+          python test_config.py
+          python test_dictionary_worker.py
+          python test_client_map_worker.py
+          python test_resource_copy_worker.py
+          python test_model_viewer_worker.py
+          python test_resource_pipeline.py
+          python test_static_script_worker.py
+          python test_pyc_decompiler_worker.py
+          python test_wotdata_store.py
