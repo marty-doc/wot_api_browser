@@ -22,8 +22,8 @@ GUIDANCE = {
     ),
     'evidence_rules': [
         'Separate static source findings, runtime REPL observations, documentation, and hypotheses.',
-        'Complete recursive static analysis of the project res tree before starting runtime REPL research.',
-        'Full Scan re-analyzes all project res Python files and merges results without deleting prior knowledge.',
+        'Complete recursive static analysis of .py files in project-local wot_api_browser/res before starting runtime REPL research.',
+        'Full Scan re-analyzes all project-local res .py files and merges results without deleting prior knowledge.',
         'Scan resumes static and runtime research from their persisted checkpoints.',
         'Knowledge files may be .md, .json, or .jsonl; every individual file must remain at or below 99 MiB.',
         'Never promote a hypothesis or a name-only discovery to a verified behavior claim.',
@@ -38,9 +38,9 @@ GUIDANCE = {
         'Recursively inspect every .py and .pyc file beneath the project res root, including files outside scripts/ and mods/ named folders.',
         'Parse source without importing or executing client modules; decompile Python 2.7 bytecode only from isolated TEMP copies.',
         'Record source-relative path, package provenance, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow, and parse/decompilation errors.',
-        'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests.',
+        'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Only loose .py files in project-local res/ are in scope; do not scan .pyc, archives or other resource types in this stage.',
         'Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.',
-        'Full Scan re-analyzes all candidates; Scan uses source hashes and checkpoints to resume unfinished work.'
+        'Full Scan re-analyzes all project-local .py candidates; Scan uses source hashes and checkpoints to resume unfinished work.'
     ],
     'safe_probe_allowlist': [
         'BigWorld.player() may be called only as an explicitly reviewed read-only probe to identify the returned object type and non-sensitive attribute names; never persist live values.',
@@ -72,7 +72,7 @@ GUIDANCE = {
         'Preserve original client files; use the project temp directory for copies and retain failed temp data for diagnosis.'
     ],
     'stages': [
-        {'order': 1, 'name': 'Project res static analysis', 'goal': 'Recursively analyze every .py/.pyc file before any REPL research.'},
+        {'order': 1, 'name': 'Project-local Python source analysis', 'goal': 'Recursively analyze every .py source file in project-local wot_api_browser/res before any REPL research.'},
         {'id': 'python_runtime', 'order': 2, 'name': 'Python Runtime Discovery',
          'goal': 'Establish the Python runtime surface and safe introspection capabilities.'},
         {'id': 'bigworld_core', 'order': 3, 'name': 'BigWorld Core Discovery',
